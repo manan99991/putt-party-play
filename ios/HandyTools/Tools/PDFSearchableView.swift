@@ -6,6 +6,7 @@ import UniformTypeIdentifiers
 /// and copy, by reading every page with on-device OCR. Shows live page-by-page progress with time left,
 /// then previews the text it found before you Save or Share. On device, nothing uploaded.
 struct PDFSearchableView: View {
+    @Environment(\.startAgain) private var startAgain
     @State private var sourceData: Data?
     @State private var preview: UIImage?
     @State private var pageCount = 0
@@ -15,7 +16,9 @@ struct PDFSearchableView: View {
     @State private var resultURL: URL?
     @State private var foundText = ""
     @State private var words = 0
+    @State private var left = 0
     @State private var working = false
+    @State private var runTask: Task<Void, Never>?
     @State private var errorText: String?
     @State private var showFiles = false
 
@@ -45,7 +48,7 @@ struct PDFSearchableView: View {
                 Label(L("Choose a PDF"), systemImage: "folder").frame(maxWidth: .infinity)
             }.primaryButton()
             PickAnyFileButton(accepts: [.pdf]) { load($0) }
-            if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let e = errorText { SayText(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
         }
         .cardStyle(padding: HandySpacing.s16)
     }
@@ -61,7 +64,7 @@ struct PDFSearchableView: View {
             Text("\(pageCount) \(pageCount == 1 ? L("page") : L("pages"))")
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
             if alreadyText {
-                Label(L("This PDF already has searchable text. Running it again re-reads the pages — fine for a patchy scan."),
+                Label(L("This PDF already has searchable text. Tenzy reads every page again and adds only what is missing."),
                       systemImage: "info.circle")
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -73,16 +76,17 @@ struct PDFSearchableView: View {
             Button { run() } label: {
                 Label(L("Make it searchable"), systemImage: "text.magnifyingglass").frame(maxWidth: .infinity)
             }.primaryButton().disabled(working)
-            if working { ToolProgressBar(value: progress, label: "Reading page \(min(pageCount, Int(progress * Double(pageCount)) + 1)) of \(pageCount)…") }
+            if working { ToolProgressBar(value: progress, label: "Reading page \(min(pageCount, Int(progress * Double(pageCount)) + 1)) of \(pageCount)…"); StopJob { stop() } }
             Button(L("Choose a different PDF")) { reset() }.textButton().font(HandyFont.caption)
         }
     }
 
     private func result(_ url: URL) -> some View {
         VStack(alignment: .leading, spacing: HandySpacing.s12) {
-            Label("\(L("Searchable now")) — \(words) \(L("words found"))", systemImage: "checkmark.circle.fill")
+            Label(words == 0 && left > 0 ? L("Every word can be found already, so nothing was changed.") : "\(L("Searchable now")) — \(words) \(L("words found"))", systemImage: "checkmark.circle.fill")
                 .font(HandyFont.caption).foregroundStyle(HandyColor.success)
-            Text(L("Here's the text it can now find and copy:")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+            if left > 0, words > 0 { Text(LF("%d pages had their words already and were left as they were.", left)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+            Text(L("The pages look exactly as before. Here's the text it can now find and copy:")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
             ScrollView {
                 Text(foundText.isEmpty ? L("(No readable words were found — the scan may be too faint or handwritten.)") : foundText)
                     .font(HandyFont.body).textSelection(.enabled)
@@ -93,7 +97,7 @@ struct PDFSearchableView: View {
             .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous).stroke(HandyColor.border, lineWidth: 1))
             KeepShare(url, tool: "Searchable PDF")
-            Button(L("Do another")) { reset() }.textButton().font(HandyFont.caption)
+            Button(L("Do another")) { reset(); startAgain?() }.textButton().font(HandyFont.caption)
         }
     }
 
@@ -122,13 +126,18 @@ struct PDFSearchableView: View {
         sourceData = nil; preview = nil; pageCount = 0; resultURL = nil; foundText = ""; errorText = nil; progress = 0
     }
 
+    /// Stop: the page is free at once and what was picked stays; the stopped job's result is nobody's.
+    private func stop() { runTask?.cancel(); runTask = nil; working = false; progress = 0; HandyHaptics.light() }
+
     private func run() {
         guard let data = sourceData else { return }
         working = true; errorText = nil; progress = 0
+        let again = alreadyText
         let name = fileName.components(separatedBy: CharacterSet(charactersIn: "/\\:")).joined(separator: "-")
-        Task {
-            let made = await PDFSearchable.make(data) { p in Task { @MainActor in progress = p } }
+        runTask = Task {
+            let made = await PDFSearchable.make(data, every: again) { p in Task { @MainActor in progress = p } }
             await MainActor.run {
+                if Task.isCancelled { return }
                 working = false
                 guard let made else { errorText = "Couldn't read that PDF — try again."; return }
                 let url = FileManager.default.temporaryDirectory
@@ -139,7 +148,7 @@ struct PDFSearchableView: View {
                 }
                 // Preview what the REAL output can now find.
                 foundText = String((doc.string ?? "").prefix(4000))
-                words = made.words
+                words = made.words; left = made.left
                 resultURL = url
                 HandyHaptics.success()
             }

@@ -31,6 +31,21 @@ struct SmartRunsView: View {
     @State private var photosDenied = false
     @State private var seeded = false   // UI tests: the test media is in the library
 
+    /// Auto into Photos needs Photos to let Tenzy add: asked here, once. Refused: it stays "Let me look first", and says so.
+    private func setAuto(_ k: SmartRuns.Kind, _ on: Bool) async {
+        var q = store.plan(k)
+        if on, k != .receipts {
+            var st = PHPhotoLibrary.authorizationStatus(for: .addOnly)
+            if st == .notDetermined { st = await PHPhotoLibrary.requestAuthorization(for: .addOnly) }
+            guard st == .authorized || st == .limited else {
+                noteFor = k; note = L("Photos won't let Tenzy save there, so your results wait in Tenzy for you. Allow it in Settings › Tenzy › Photos.")
+                q.auto = false; store.set(k, q); return
+            }
+        }
+        q.auto = on; store.set(k, q)
+        noteFor = k; note = on ? L(k == .receipts ? "New receipts will go straight into your expense sheet. You'll get one note saying how many." : "It will be saved in Photos for you. You'll get one note when it's there.") : nil
+    }
+
     var body: some View {
         ScrollViewReader { reader in
         ScrollView {
@@ -49,7 +64,7 @@ struct SmartRunsView: View {
                 if noteFor == nil, let note { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.accent).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("smartruns-note") }
                 if photosDenied {
                     VStack(alignment: .leading, spacing: 6) {
-                        Text(L("To find today's receipts, Tenzy needs to look through your photos. It reads them on this phone only — nothing is uploaded."))
+                        Text(L("To find your receipts, Tenzy needs to look through your photos. It reads them on this phone only — nothing is uploaded."))
                             .font(HandyFont.caption).fixedSize(horizontal: false, vertical: true)
                         Button { Permission.openSettings() } label: { Label(L("Allow Full Access in Settings"), systemImage: "gearshape") }.textButton()
                     }.cardStyle(padding: HandySpacing.s12)
@@ -285,6 +300,12 @@ struct SmartRunsView: View {
             Toggle(isOn: Binding(get: { p.on }, set: { on in Task { await turn(k, on: on) } })) { Text(L("Do this for me")).font(HandyFont.bodyStrong) }
                 .tint(HandyColor.accent).accessibilityIdentifier("smartrun-on-\(k.rawValue)")
             if p.on {
+                if k.canAuto {
+                    // Review: made and waiting for a look. Auto: finished for you (into the sheet, into Photos).
+                    Segments(L("When it's made"), selection: Binding(get: { p.auto == true }, set: { a in Task { await setAuto(k, a) } })) {
+                        Text(L("Let me look first")).tag(false); Text(L(k == .receipts ? "Add it for me" : "Save it for me")).tag(true)
+                    }.accessibilityIdentifier("smartrun-auto-\(k.rawValue)")
+                }
                 if k.weekly {
                     // Which day of the week: seven chips that wrap, never a sideways scroller.
                     HandyFlow(spacing: 6) {
@@ -294,9 +315,9 @@ struct SmartRunsView: View {
                         }
                     }
                 } else {
-                    Picker(L("How often"), selection: Binding(get: { p.twice }, set: { var q = p; q.twice = $0; store.set(k, q) })) {
+                    Segments(L("How often"), selection: Binding(get: { p.twice }, set: { var q = p; q.twice = $0; store.set(k, q) })) {
                         Text(L("Once a day")).tag(false); Text(L("Twice a day")).tag(true)
-                    }.pickerStyle(.segmented)
+                    }
                 }
                 DatePicker(L(p.twice ? "First time" : "Time"), selection: Binding(get: {
                     Calendar.current.date(from: DateComponents(hour: p.hour, minute: p.minute)) ?? Date()
@@ -348,6 +369,8 @@ struct SmartRunsView: View {
                 }
             }
             // Under the button that was tapped: what it's doing, then what it found.
+            if store.working == nil, !left(k).isEmpty { InCloudRow(kind: k) }
+            if k == .receipts, store.working == nil, !store.unread.isEmpty { UnreadRow() }
             if store.working == k { workingCard(k) }
             else if noteFor == k, let note {
                 Label { Text(L(note)).fixedSize(horizontal: false, vertical: true) } icon: { Image(systemName: "checkmark.circle.fill") }
@@ -398,7 +421,7 @@ struct SmartRunsView: View {
             // Nothing to read on the phone: the invoices are Tenzy's own.
         } else if on, k == .voiceNotes {
             if SmartVoice.folder == nil { pickingMemoFolder = true }
-            let asked = await withCheckedContinuation { c in Permission.speech { c.resume(returning: $0) } }
+            let asked = await withCheckedContinuation { c in Permission.speech { c.resume(returning: $0) } }  // waits: a person
             guard asked == .authorized else {
                 note = L("Tenzy needs Speech Recognition to write up memos — allow it in Settings › Apps › Tenzy. It runs on your phone."); return
             }
@@ -495,7 +518,7 @@ struct SmartRunsView: View {
                              : L("Test run worked: no photos of letters, bills or forms from the last 24 hours.")
                                + (Launch.uitest ? " [" + ([SmartPapers.seedNote] + SmartPapers.trail).joined(separator: " | ") + "]" : "")
         } else if k == .dayCollage {
-            note = found > 0 ? L("Test run made today's collage. Tap Check to see it.")
+            note = found > 0 ? L("Test run made a collage. Tap Check to see it.")
                              : L("Test run worked: fewer than three good photos of people from the last 24 hours, so no collage yet.")
         } else if k == .readyToPost {
             note = found > 0 ? "\(L("Test run made")) \(found) \(L(found == 1 ? "clip ready to post" : "clips ready to post")). \(L("Tap Check to watch them."))"
@@ -505,8 +528,10 @@ struct SmartRunsView: View {
                              : L("Test run worked: no video from the last 24 hours could be made noticeably smaller without losing quality.")
                                + (Launch.uitest ? " [" + SmartVideos.trail.joined(separator: " | ") + "]" : "")
         } else {
-            note = found > 0 ? "\(L("Test run found")) \(found) \(L(found == 1 ? "receipt" : "receipts")). \(L("Check them before they're added."))"
-                             : L("Test run worked: no receipts in your photos or PDFs from the last 24 hours.")
+            let left = store.waitingCount(k)
+            note = left == 0 && !store.unread.isEmpty ? L("The phone's text reader didn't answer, so these photos aren't read yet. Try again below.")
+                 : left > 0 ? "\(left) \(L(left == 1 ? "receipt waiting" : "receipts waiting")). \(L("Check them before they're added."))"
+                             : L("Test run worked: no receipt in your new photos or PDFs that isn't dealt with already.")
                                + (Launch.uitest ? Self.photoTrail() : "")
         }
         HandyHaptics.success()
@@ -518,6 +543,7 @@ struct SmartReceiptsReview: View {
     @ObservedObject private var store = SmartRunStore.shared
     @Environment(\.dismiss) private var dismiss
     @State private var done: String?
+    @State private var skipped: SmartReceipts.Entry?
 
     var body: some View {
         ScrollView {
@@ -526,20 +552,28 @@ struct SmartReceiptsReview: View {
                     Button { dismiss() } label: { Label(L("Back"), systemImage: "chevron.left").font(HandyFont.bodyStrong) }.accessibilityIdentifier("page-back")
                     Spacer()
                 }
-                Text(L("Today's receipts")).font(HandyFont.display).accessibilityAddTraits(.isHeader)
+                Text(L("Receipts waiting")).font(HandyFont.display).accessibilityAddTraits(.isHeader)
                 let file = (RunningList.target(pattern: RunningList.defaultName) as NSString).deletingPathExtension
-                Text("\(L("Check each one, then add them to")) \u{201C}\(file)\u{201D}.")
+                Text("\(L("Not in your sheet yet. They wait here until you add or skip them. Check each one, then add them to")) \u{201C}\(file)\u{201D}.")
                     .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
                 if let done { Label(done, systemImage: "checkmark.seal.fill").font(HandyFont.bodyStrong).foregroundStyle(HandyColor.success).fixedSize(horizontal: false, vertical: true) }
                 if store.receipts.isEmpty && done == nil {
                     EmptyState(icon: "receipt", line: "Nothing waiting", sub: "New receipts show up here after the next run.")
                 }
-                ForEach(store.receipts) { e in ReceiptEntryCard(entry: e) }
+                if store.working == .receipts { SmartRunWorkingCard(started: store.started) } else {
+                    if !store.inCloud.isEmpty { InCloudRow(kind: .receipts) }
+                    if !store.unread.isEmpty { UnreadRow() }
+                }
+                if let skipped {
+                    Button { store.putBack(skipped); self.skipped = nil } label: { Label("\(L("Put it back")) · \(skipped.merchant.isEmpty ? L("Receipt") : skipped.merchant)", systemImage: "arrow.uturn.backward") }
+                        .compactButton().accessibilityIdentifier("smartreceipt-undo")
+                }
+                ForEach(store.receipts) { e in ReceiptEntryCard(entry: e) { skipped = store.drop(e.id) } }
                 let ready = store.receipts.filter(\.ready).count
                 if ready > 0 {
                     Button {
                         let r = store.addReady()
-                        done = "\(r.added) \(L(r.added == 1 ? "receipt added to" : "receipts added to")) \u{201C}\(r.sheet)\u{201D}" + (r.already > 0 ? ". \(r.already) \(L("were already in it.")) " : ".")
+                        done = SmartReceipts.said(r)
                         HandyHaptics.success()
                     } label: { Text("\(L("Add")) \(ready) \(L("to my sheet"))").frame(maxWidth: .infinity) }
                         .primaryButton().accessibilityIdentifier("smartreceipts-add")
@@ -558,30 +592,83 @@ struct SmartReceiptsReview: View {
 
 /// One found receipt: where it came from, the fields that go into the sheet (shop and total editable, anything
 /// unsure marked), and why it's held back if it is.
-private struct ReceiptEntryCard: View {
+/// "3 photos are still in iCloud. Try them": said instead of waiting for them.
+private struct InCloudRow: View {
+    let kind: SmartRuns.Kind
+    @ObservedObject private var store = SmartRunStore.shared
+    var body: some View {
+        let n = left(kind).count
+        HStack(spacing: HandySpacing.s8) {
+            Image(systemName: "icloud.and.arrow.down").foregroundStyle(HandyColor.accent).accessibilityHidden(true)
+            Text(n == 1 ? L("1 photo is still in iCloud.") : String(format: L("%d photos are still in iCloud."), n)).font(HandyFont.caption).fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
+            Button(L("Try them")) { Task { if kind == .receipts { await store.tryInCloud() } else { await store.run(kind, test: true) } } }.compactButton().accessibilityIdentifier("smartrun-try-icloud")
+        }.accessibilityElement(children: .contain)
+    }
+}
+/// The photos of this job that iCloud didn't hand over.
+@MainActor private func left(_ k: SmartRuns.Kind) -> [String] {
+    k == .receipts ? SmartRunStore.shared.inCloud : k == .businessCards || k == .paperPDFs ? PhotosLeft.ids(k) : []
+}
+/// The phone's own text reader didn't answer: plain words and a way on, never "no receipts found".
+private struct UnreadRow: View {
+    @ObservedObject private var store = SmartRunStore.shared
+    var body: some View {
+        HStack(spacing: HandySpacing.s8) {
+            Image(systemName: "exclamationmark.triangle").foregroundStyle(HandyColor.amber).accessibilityHidden(true)
+            Text(store.unread.count == 1 ? L("1 photo couldn't be read just now.") : String(format: L("%d photos couldn't be read just now."), store.unread.count)).font(HandyFont.caption).fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
+            Button(L("Try again")) { Task { await store.tryInCloud() } }.compactButton().accessibilityIdentifier("smartrun-try-unread")
+        }.accessibilityElement(children: .contain)
+    }
+}
+
+struct ReceiptEntryCard: View {
     let entry: SmartReceipts.Entry
+    /// The receipt itself, small, so each card can be checked against its photo.
+    var picture: UIImage? = nil
+    /// Where an edit goes: the autorun's list, unless the page keeps its own.
+    var change: ((SmartReceipts.Entry) -> Void)? = nil
+    let skip: () -> Void
+    init(entry: SmartReceipts.Entry, picture: UIImage? = nil, change: ((SmartReceipts.Entry) -> Void)? = nil, skip: @escaping () -> Void) {
+        self.entry = entry; self.picture = picture; self.change = change; self.skip = skip
+    }
+    private func keep(_ e: SmartReceipts.Entry) { if let change { change(e) } else { store.update(e) } }
     @ObservedObject private var store = SmartRunStore.shared
     @State private var shop = ""
     @State private var total = ""
+    @State private var tax = ""
+
+    /// "Photo taken 12 Dec. Saved to your phone 21 Dec." — so it's plain why an older receipt is here.
+    private var when: String {
+        let day = { (d: Date) in d.formatted(date: .abbreviated, time: .omitted) }
+        if entry.from.hasPrefix("PDF") { return String(format: L("Saved %@"), day(entry.taken)) }
+        guard let s = entry.saved, !Calendar.current.isDate(s, inSameDayAs: entry.taken) else { return String(format: L("Photo taken %@"), day(entry.taken)) }
+        return String(format: L("Photo taken %1$@, saved to your phone %2$@"), day(entry.taken), day(s))
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
+            // Nothing could be read: the photo itself, to type from.
+            if let picture, entry.block == DataGrab.typeIt || (entry.merchant.isEmpty && entry.total == nil) {
+                Image(uiImage: picture).resizable().scaledToFit().frame(maxWidth: .infinity, maxHeight: 300).opensFullSize(picture).accessibilityLabel(L("The receipt")).accessibilityIdentifier("receipt-photo")
+            }
             HStack {
+                if let picture { Image(uiImage: picture).resizable().scaledToFill().frame(width: 44, height: 56).clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous)).accessibilityHidden(true) }
                 Label(L(entry.from.hasPrefix("PDF") ? "PDF" : entry.from), systemImage: entry.from.hasPrefix("PDF") ? "doc.richtext" : "photo")
                     .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
                 if entry.from.hasPrefix("PDF: ") { Text(String(entry.from.dropFirst(5))).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).lineLimit(1) }
                 Spacer()
-                Button(role: .destructive) { store.drop(entry.id) } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(HandyColor.textSecondary) }
+                Button(role: .destructive, action: skip) { Image(systemName: "xmark.circle.fill").foregroundStyle(HandyColor.textSecondary).frame(width: 44, height: 44).contentShape(Rectangle()) }
                     .accessibilityLabel(L("Not a business receipt — leave it out"))
             }
+            if entry.dated != false { Text(when).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("smartreceipt-when") }
             TextField(L("Shop"), text: $shop).font(HandyFont.cardTitle)
                 .padding(4).background(entry.unsure.contains("shop") ? HandyColor.amber.opacity(0.18) : .clear, in: RoundedRectangle(cornerRadius: 6))
                 .onSubmit(save)
             HStack {
-                Text(entry.date.map { $0.formatted(date: .abbreviated, time: .omitted) } ?? L("No date on it — the day it was taken is used"))
-                    .font(HandyFont.caption).padding(4)
-                    .background(entry.unsure.contains("date") ? HandyColor.amber.opacity(0.18) : .clear, in: RoundedRectangle(cornerRadius: 6))
-                Text("· \(L(entry.category))").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                if let d = entry.date { Text(d.formatted(date: .abbreviated, time: .omitted) + " ·").font(HandyFont.caption).padding(.leading, 4) }
+                Text(L(entry.category)).lineLimit(1).minimumScaleFactor(0.75).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 Spacer()
                 Text(entry.currency).font(HandyFont.cardTitle)
                 TextField("0.00", text: $total).keyboardType(.decimalPad).multilineTextAlignment(.trailing)
@@ -589,13 +676,20 @@ private struct ReceiptEntryCard: View {
                     .padding(4).background(entry.unsure.contains("total") ? HandyColor.amber.opacity(0.18) : .clear, in: RoundedRectangle(cornerRadius: 6))
                     .onSubmit(save)
             }
-            if let t = entry.tax { Text("\(L("Tax")) \(entry.currency)\(String(format: "%.2f", t))").font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary) }
+            DateAsk(date: entry.date, start: entry.dated == false ? nil : entry.taken) { d in var e = entry; e.date = d; keep(e) }
+            if entry.tax != nil || entry.unsure.contains("tax") {
+                HStack {
+                    Text(L("Tax")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary); Spacer(); Text(entry.currency).font(HandyFont.caption)
+                    TextField("0.00", text: $tax).keyboardType(.decimalPad).multilineTextAlignment(.trailing).font(HandyFont.caption.monospacedDigit()).frame(maxWidth: 110)
+                        .padding(4).background(entry.unsure.contains("tax") ? HandyColor.amber.opacity(0.18) : .clear, in: RoundedRectangle(cornerRadius: 6)).onSubmit(save).accessibilityLabel(L("Tax"))
+                }
+            }
             if !entry.lines.isEmpty {
                 Text(entry.lines.prefix(4).joined(separator: " · ") + (entry.lines.count > 4 ? " …" : ""))
                     .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).lineLimit(2)
             }
             if entry.keep != nil {
-                Toggle(isOn: Binding(get: { entry.keep == true }, set: { var e = entry; e.keep = $0; store.update(e) })) {
+                Toggle(isOn: Binding(get: { entry.keep == true }, set: { var e = entry; e.keep = $0; keep(e) })) {
                     VStack(alignment: .leading, spacing: 1) {
                         Text(L("Also keep it in Warranty")).font(HandyFont.caption.weight(.semibold))
                         Text(keepLine).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
@@ -604,34 +698,35 @@ private struct ReceiptEntryCard: View {
             }
             if let b = entry.block {
                 Label(L(b), systemImage: "exclamationmark.triangle.fill").font(HandyFont.caption).foregroundStyle(HandyColor.amber).fixedSize(horizontal: false, vertical: true)
-                Toggle(isOn: Binding(get: { entry.confirmed }, set: { var e = entry; e.confirmed = $0; store.update(e) })) {
+                Toggle(isOn: Binding(get: { entry.confirmed }, set: { var e = entry; e.confirmed = $0; keep(e) })) {
                     Text(L("I've checked it against the receipt, add it as shown")).font(HandyFont.caption)
                 }.tint(HandyColor.amber)
             }
         }
         .cardStyle(padding: HandySpacing.s12)
         .overlay(RoundedRectangle(cornerRadius: HandyRadius.card, style: .continuous).stroke(entry.block == nil ? .clear : HandyColor.amber, lineWidth: 1.5))
-        .onAppear { shop = entry.merchant; total = entry.total.map { String(format: "%.2f", $0) } ?? "" }
+        .onAppear { shop = entry.merchant; total = entry.total.map { String(format: "%.2f", $0) } ?? ""; tax = entry.tax.map { String(format: "%.2f", $0) } ?? "" }
         .onChange(of: shop) { _, _ in save() }
         .onChange(of: total) { _, _ in save() }
+        .onChange(of: tax) { _, _ in save() }
         .accessibilityElement(children: .contain).accessibilityIdentifier("smartreceipt-card")
     }
 
     /// "Return by Dec 25 · 1-year warranty reminder", from what the small print said.
     private var keepLine: String {
         var parts: [String] = []
-        if let d = entry.returnDays, let by = Calendar.current.date(byAdding: .day, value: d, to: entry.date ?? entry.taken) {
+        if let d = entry.returnDays, let bought = entry.date, let by = Calendar.current.date(byAdding: .day, value: d, to: bought) {
             parts.append("\(L("Return by")) \(by.formatted(date: .abbreviated, time: .omitted))")
         }
-        if entry.warrantyMonths != nil { parts.append(L("a reminder before the 1-year warranty ends")) }
+        if entry.warrantyMonths != nil, entry.date != nil { parts.append(L("a reminder before the warranty ends")) }
         return parts.isEmpty ? L("With its photo, to find it again") : parts.joined(separator: " · ")
     }
 
     private func save() {
         var e = entry
         e.merchant = shop.trimmingCharacters(in: .whitespaces)
-        e.total = Double(total.replacingOccurrences(of: ",", with: "."))
-        store.update(e)
+        e.total = Amount.parse(total); e.tax = tax.trimmingCharacters(in: .whitespaces).isEmpty ? nil : Amount.parse(tax)
+        if e != entry { keep(e) }
     }
 }
 
@@ -670,7 +765,7 @@ struct SmartDrivesReview: View {
                     let logged = list.filter { (purpose[$0.id] ?? nil) != nil }.count
                     Button {
                         let picks = Dictionary(uniqueKeysWithValues: list.map { d in
-                            (d.id, (purpose: purpose[d.id] ?? nil, miles: Double((miles[d.id] ?? "").replacingOccurrences(of: ",", with: ".")) ?? d.miles, why: why[d.id] ?? ""))
+                            (d.id, (purpose: purpose[d.id] ?? nil, miles: Amount.parse(miles[d.id] ?? "") ?? d.miles, why: why[d.id] ?? ""))
                         })
                         let n = store.logDrives(picks, places: places)
                         done = n == 0 ? L("Done. Nothing was logged — all personal.") : "\(n) \(L(n == 1 ? "drive logged in your mileage." : "drives logged in your mileage."))"
@@ -840,7 +935,11 @@ struct SmartTidyReview: View {
                     EmptyState(icon: "sparkles.rectangle.stack", line: "Nothing to tidy", sub: "Old screenshots, duplicates and extra burst frames show up here after a run.")
                 }
                 ForEach(store.tidy) { g in group(g) }
-                let chosen = store.tidy.filter(\.selected)
+                if store.working == .tidyPhotos {
+                    ToolProgressBar(value: store.progress.0, label: L(store.progress.1))
+                    StopJob { store.stop() }
+                }
+                let chosen = store.tidy.filter { $0.selected && !$0.ids.isEmpty }
                 if !chosen.isEmpty {
                     let n = chosen.reduce(0) { $0 + $1.ids.count }, bytes = chosen.reduce(Int64(0)) { $0 + $1.bytes }
                     Button(role: .destructive) {
@@ -865,25 +964,32 @@ struct SmartTidyReview: View {
 
     private func group(_ g: SmartTidy.Group) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Toggle(isOn: Binding(get: { g.selected }, set: { on in
+            if let left = g.unread {
+                HStack {
+                    Label("\(L(SmartTidy.title(g))) · \(left.count)", systemImage: "icloud").font(HandyFont.bodyStrong)
+                    Spacer(minLength: 0)
+                    Button(L("Try them")) { Task { await store.run(.tidyPhotos, test: true) } }.compactButton().disabled(store.working != nil).accessibilityIdentifier("smarttidy-try")
+                }
+            } else { Toggle(isOn: Binding(get: { g.selected }, set: { on in
                 if let i = store.tidy.firstIndex(where: { $0.id == g.id }) { store.tidy[i].selected = on; store.persistTidy() }
             })) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("\(L(SmartTidy.title(g))) · \(g.ids.count)").font(HandyFont.bodyStrong)
                     Text(PhotoCleaner.format(g.bytes)).font(HandyFont.caption.monospacedDigit()).foregroundStyle(HandyColor.accent)
                 }
-            }.tint(HandyColor.accent).accessibilityIdentifier("smarttidy-\(g.id)")
+            }.tint(HandyColor.accent).accessibilityIdentifier("smarttidy-\(g.id)") }
             Text(SmartTidy.why(g)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
             // A look at what would go: a wrapping grid, the first 12 shown, the rest one tap away.
-            let assets = PHAsset.fetchAssets(withLocalIdentifiers: Array(g.ids.prefix(open == g.id ? 60 : 12)), options: nil)
+            let shownIDs = g.unread ?? g.ids
+            let assets = PHAsset.fetchAssets(withLocalIdentifiers: Array(shownIDs.prefix(open == g.id ? 60 : 12)), options: nil)
             let list: [PHAsset] = (0..<assets.count).map { assets.object(at: $0) }
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 4), spacing: 4) {
                 ForEach(list, id: \.localIdentifier) { a in
                     PhotoThumb(asset: a).aspectRatio(1, contentMode: .fill).clipShape(RoundedRectangle(cornerRadius: 6)).contentShape(Rectangle())
                 }
             }
-            if g.ids.count > 12 {
-                Button { open = open == g.id ? nil : g.id } label: { Text(open == g.id ? L("Show fewer") : "\(L("Show more")) (\(g.ids.count - 12))") }.textButton()
+            if shownIDs.count > 12 {
+                Button { open = open == g.id ? nil : g.id } label: { Text(open == g.id ? L("Show fewer") : "\(L("Show more")) (\(shownIDs.count - 12))") }.textButton()
             }
         }
         .cardStyle(padding: HandySpacing.s12)
@@ -907,7 +1013,7 @@ struct SmartInvoicesReview: View {
                     Spacer()
                 }
                 Text(L("Overdue invoices")).font(HandyFont.display).accessibilityAddTraits(.isHeader)
-                if let note { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.accent).fixedSize(horizontal: false, vertical: true) }
+                if let note { SayText(note).font(HandyFont.caption).foregroundStyle(HandyColor.accent).fixedSize(horizontal: false, vertical: true) }
                 let list = store.overdue
                 if list.isEmpty {
                     EmptyState(icon: "checkmark.seal", line: "Nothing overdue", sub: "Invoices show up here the day after their pay-by date.")
@@ -945,7 +1051,7 @@ struct SmartInvoicesReview: View {
                     Button { mail = d } label: { Label(L("Send the reminder"), systemImage: "paperplane").frame(maxWidth: .infinity) }
                         .primaryButton().accessibilityIdentifier("smartinvoice-send")
                 } else {
-                    ShareLink(item: SmartInvoices.reminder(d).body) { Label(L("Share the reminder"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }
+                    ShareButton(item: SmartInvoices.reminder(d).body) { Label(L("Share the reminder"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }
                         .primaryButton()
                 }
                 Button { invoices.setPaid(d.id, true); note = "\(d.number) \(L("marked paid."))"; store.objectWillChange.send() } label: {
@@ -973,7 +1079,7 @@ struct SmartCardsReview: View {
                     Button { dismiss() } label: { Label(L("Back"), systemImage: "chevron.left").font(HandyFont.bodyStrong) }.accessibilityIdentifier("page-back")
                     Spacer()
                 }
-                Text(L("Today's business cards")).font(HandyFont.display).accessibilityAddTraits(.isHeader)
+                Text(L("New business cards")).font(HandyFont.display).accessibilityAddTraits(.isHeader)
                 if let done { Label(done, systemImage: "checkmark.seal.fill").font(HandyFont.bodyStrong).foregroundStyle(HandyColor.success).fixedSize(horizontal: false, vertical: true) }
                 if store.cards.isEmpty && done == nil {
                     EmptyState(icon: "person.text.rectangle", line: "Nothing waiting", sub: "Business cards show up here after the next run.")
@@ -1069,7 +1175,7 @@ struct SmartCollageReview: View {
                     Button { dismiss() } label: { Label(L("Back"), systemImage: "chevron.left").font(HandyFont.bodyStrong) }.accessibilityIdentifier("page-back")
                     Spacer()
                 }
-                Text(L("Today's collage")).font(HandyFont.display).accessibilityAddTraits(.isHeader)
+                Text(L("Your collage")).font(HandyFont.display).accessibilityAddTraits(.isHeader)
                 if let r = store.collages.first {
                     let url = SmartCollage.folder.appendingPathComponent(r.file)
                     let key = "\(r.file)|\(r.layout)"
@@ -1109,10 +1215,10 @@ struct SmartCollageReview: View {
                             Task { saved = await store.saveCollage(r.id); HandyHaptics.success() }
                         } label: { Label(L(r.saved || saved ? "Saved to Photos" : "Save to Photos"), systemImage: r.saved || saved ? "checkmark.circle.fill" : "square.and.arrow.down").frame(maxWidth: .infinity) }
                             .primaryButton().disabled(r.saved || saved || busy).accessibilityIdentifier("smartcollage-save")
-                        ShareLink(item: url) { Label(L("Send"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
+                        ShareButton(item: url) { Label(L("Send"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
                     }
                 } else {
-                    EmptyState(icon: "square.grid.3x3.fill", line: "Nothing waiting", sub: "Today's collage shows up here after the next run.")
+                    EmptyState(icon: "square.grid.3x3.fill", line: "Nothing waiting", sub: "Your collage shows up here after the next run.")
                 }
             }
             .padding(HandySpacing.gutter)
@@ -1141,7 +1247,7 @@ struct SmartPostsReview: View {
                 Text(L("Tall 9:16, your look, sound kept. Watch each one, then save it and post it from the app."))
                     .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
                 if store.posts.isEmpty {
-                    EmptyState(icon: "sparkles.tv", line: "Nothing waiting", sub: "Today's best clips show up here after the next run.")
+                    EmptyState(icon: "sparkles.tv", line: "Nothing waiting", sub: "Your best new clips show up here after the next run.")
                 }
                 ForEach(store.posts) { r in card(r) }
             }
@@ -1226,7 +1332,7 @@ struct SmartPapersReview: View {
                     Button { dismiss() } label: { Label(L("Back"), systemImage: "chevron.left").font(HandyFont.bodyStrong) }.accessibilityIdentifier("page-back")
                     Spacer()
                 }
-                Text(L("Today's paper, as PDFs")).font(HandyFont.display).accessibilityAddTraits(.isHeader)
+                Text(L("Your paper, as PDFs")).font(HandyFont.display).accessibilityAddTraits(.isHeader)
                 Text(L("Each page was found in the photo, flattened and cleaned, and its words can be searched, selected and copied."))
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
                 if let done { Label(done, systemImage: "checkmark.seal.fill").font(HandyFont.bodyStrong).foregroundStyle(HandyColor.success).fixedSize(horizontal: false, vertical: true) }
@@ -1298,7 +1404,7 @@ struct SmartPapersReview: View {
             }
             HStack(spacing: HandySpacing.s16) {
                 if let u = shareCopies[e.id] {
-                    ShareLink(item: u) { Label(L("Share"), systemImage: "square.and.arrow.up") }.font(HandyFont.caption)
+                    ShareButton(item: u) { Label(L("Share"), systemImage: "square.and.arrow.up") }.shareTarget().font(HandyFont.caption)
                 }
                 if let n = next {
                     Button { Task { busy = e.id; _ = await store.joinPaper(e.id, with: n.id); busy = nil } } label: {
@@ -1383,7 +1489,7 @@ struct SmartWeekReview: View {
                 Text(L("Your week's film")).font(HandyFont.display).accessibilityAddTraits(.isHeader)
                 Text(L("The best moments of the week, day by day — the whole of every photo, the liveliest seconds of your clips."))
                     .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
-                if let note { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true) }
+                if let note { SayText(note).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true) }
                 if store.films.isEmpty {
                     EmptyState(icon: "film.stack", line: "Nothing waiting", sub: "Your week's film shows up here after its next run.")
                 }
@@ -1433,7 +1539,7 @@ struct SmartWeekReview: View {
                     Label(busy == f.id ? L("Saving…") : L("Save to Photos"), systemImage: "square.and.arrow.down").frame(maxWidth: .infinity)
                 }.primaryButton().disabled(busy != nil).accessibilityIdentifier("smartweek-save")
             }
-            ShareLink(item: url) { Label(L("Share"), systemImage: "square.and.arrow.up") }.font(HandyFont.caption)
+            ShareButton(item: url) { Label(L("Share"), systemImage: "square.and.arrow.up") }.shareTarget().font(HandyFont.caption)
             if busy == f.id { ProgressView() }
         }
         .cardStyle(padding: HandySpacing.s12)
@@ -1485,7 +1591,7 @@ struct SmartContactsReview: View {
                 if MailDraft.canSend {
                     Button { mail = true } label: { Label(L("Email it to myself"), systemImage: "envelope").frame(maxWidth: .infinity) }.secondaryButton()
                 }
-                ShareLink(item: url) { Label(L("Share"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
+                ShareButton(item: url) { Label(L("Share"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
             }
         }
         .cardStyle(padding: HandySpacing.s12)
@@ -1599,7 +1705,7 @@ struct SmartMemosReview: View {
                 }.padding(.top, 6)
             }.font(HandyFont.caption)
             HStack(spacing: HandySpacing.s16) {
-                ShareLink(item: e.text + "\n" + e.transcript.joined(separator: "\n\n")) { Label(L("Share"), systemImage: "square.and.arrow.up") }
+                ShareButton(item: e.text + "\n" + e.transcript.joined(separator: "\n\n")) { Label(L("Share"), systemImage: "square.and.arrow.up") }.shareTarget()
                 if MailDraft.canSend { Button { mail = e } label: { Label(L("Email the notes"), systemImage: "envelope") } }
                 Spacer()
                 Button { store.memoDone(e.id) } label: { Label(L("Done"), systemImage: "checkmark") }.accessibilityIdentifier("smartmemo-done")
@@ -1615,15 +1721,17 @@ struct SmartMemosReview: View {
 private struct SmartRunWorkingCard: View {
     let started: Date?
     @ObservedObject private var meter = RunMeter.shared
+    @State private var guess = TimeLeft()
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack { BusySpinner(); Text(L(meter.what)).font(HandyFont.caption) }
             ProgressView(value: meter.share).tint(HandyColor.accent)
+                .onChange(of: meter.share) { _, v in if let s = started { guess.saw(v, at: Date().timeIntervalSince(s)) } }
+            StopJob { SmartRunStore.shared.stop() }
             if let s = started {
                 TimelineView(.periodic(from: s, by: 1)) { ctx in
                     let gone = ctx.date.timeIntervalSince(s)
-                    let left = meter.share > 0.05 ? gone / meter.share - gone : nil
-                    Text(left.map { "\(L("About")) \(Int($0.rounded(.up)))s \(L("left"))" } ?? "\(Int(gone))s")
+                    Text(guess.seconds(at: gone).map { "\(L("About")) \(Int($0.rounded(.up)))s \(L("left"))" } ?? "\(Int(gone))s")
                         .font(HandyFont.micro.monospacedDigit()).foregroundStyle(HandyColor.textSecondary)
                 }
             }

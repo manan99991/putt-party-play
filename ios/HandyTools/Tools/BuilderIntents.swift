@@ -22,7 +22,7 @@ struct ToolEntity: AppEntity {
 
     init(_ c: Chain) {
         id = c.id; name = c.name
-        steps = c.steps.map(\.block.title).joined(separator: ", ")
+        steps = c.steps.map { L($0.block.title) }.joined(separator: ", ")
     }
 }
 
@@ -49,16 +49,16 @@ enum ToolIntentSupport {
     }
 
     static func chain(_ id: String) throws -> Chain {
-        guard let c = all().first(where: { $0.id == id }) else { throw ToolIntentError(message: "That tool isn't in Tenzy any more. Pick another one in this shortcut.") }
+        guard let c = all().first(where: { $0.id == id }) else { throw ToolIntentError(message: L("That tool isn't in Tenzy any more. Pick another one in this shortcut.")) }
         return c
     }
 
     static func words(_ f: ChainRunner.Failure) -> String {
         switch f {
-        case .invalid(let why): return why
-        case .wrongInput(let b): return "\(b.title) needs \(b.takes.label)."
-        case .nothingFound(let b): return "\(b.title) didn't find anything to work with."
-        case .failed(let b): return "\(b.title) couldn't finish."
+        case .invalid(let why): return L(why)
+        case .wrongInput(let b): return LF("%1$@ needs %2$@.", L(b.title), L(b.takes.label))
+        case .nothingFound(let b): return LF("%@ didn't find anything to work with.", L(b.title))
+        case .failed(let b): return LF("%@ couldn't finish.", L(b.title))
         }
     }
 
@@ -95,7 +95,7 @@ struct RunToolOnPhotoIntent: AppIntent {
 
     func perform() async throws -> some IntentResult & ReturnsValue<IntentFile> {
         let chain = try ToolIntentSupport.chain(tool.id)
-        guard chain.steps.first?.block.takes != .text else { throw ToolIntentError(message: "\(chain.name) starts with text, not a photo. Use Run a Tool on Text.") }
+        guard chain.steps.first?.takes != .text else { throw ToolIntentError(message: "\(chain.name) starts with text, not a photo. Use Run a Tool on Text.") }
         guard let image = UIImage(data: photo.data) else { throw ToolIntentError(message: "That isn't a photo Tenzy can open.") }
         return .result(value: try await ToolIntentSupport.run(chain, on: .image(image)))
     }
@@ -113,7 +113,7 @@ struct RunToolOnTextIntent: AppIntent {
 
     func perform() async throws -> some IntentResult & ReturnsValue<IntentFile> {
         let chain = try ToolIntentSupport.chain(tool.id)
-        guard chain.steps.first?.block.takes == .text else { throw ToolIntentError(message: "\(chain.name) starts with a photo, not text. Use Run a Tool on a Photo.") }
+        guard chain.steps.first?.takes == .text else { throw ToolIntentError(message: "\(chain.name) starts with a photo, not text. Use Run a Tool on a Photo.") }
         return .result(value: try await ToolIntentSupport.run(chain, on: .text(text)))
     }
 }

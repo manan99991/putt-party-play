@@ -7,18 +7,21 @@ import UIKit
 /// scene drawn on the phone, in real perspective, lit by the scene — it reads as part of the place, not a flat paste.
 /// Nothing is downloaded.
 ///
+/// 22 Dec: every place but the hologram is a photo now, placed by `BillboardFX`; the drawn versions are gone.
+///
 /// The off-device reference (`tools/effects-ref/stages.py`) proves every scene composites the clip and animates, on
 /// portrait and landscape input. These are the exact same geometry constants (y flipped for Core Image's y-up space).
-/// Billboard keeps its own engine (`BillboardFX`); `wrap` routes to it.
 enum StageFX {
     struct Scene: Identifiable, Equatable { let id: String, name: String, emoji: String }
 
     /// The scenes, in the order the Scene tab shows them. Billboard first (the original), then the set.
     static let scenes: [Scene] = [
-        Scene(id: "billboard", name: "On a billboard", emoji: "📺"),
+        Scene(id: "billboard", name: "New York billboard", emoji: "🗽"),
+        Scene(id: "billboard-highway", name: "Highway billboard", emoji: "🛣️"),
+        Scene(id: "billboard-tokyo", name: "Tokyo big screen", emoji: "🏙️"),
+        Scene(id: "billboard-busstop", name: "Bus stop poster", emoji: "🚏"),
         Scene(id: "mirror", name: "In a mirror", emoji: "🪞"),
         Scene(id: "beach", name: "At the beach", emoji: "🏝️"),
-        Scene(id: "timessquare", name: "Times Square", emoji: "🌆"),
         Scene(id: "cinema", name: "On the big screen", emoji: "🎦"),
         Scene(id: "tv", name: "On the TV", emoji: "📺"),
         Scene(id: "phone", name: "On a phone", emoji: "📱"),
@@ -27,13 +30,16 @@ enum StageFX {
         Scene(id: "magazine", name: "Magazine cover", emoji: "📔"),
         Scene(id: "hologram", name: "As a hologram", emoji: "👾"),
     ]
-    static func scene(_ id: String?) -> Scene? { id.flatMap { i in scenes.first { $0.id == i } } }
+    /// The drawn "Times Square" (until Dec 2026) is the photo of New York now; a draft saved with it opens on that.
+    private static func current(_ id: String) -> String { id == "timessquare" ? "billboard" : id }
+    static func scene(_ id: String?) -> Scene? { id.flatMap { i in scenes.first { $0.id == current(i) } } }
 
     // MARK: - Entry
 
     /// Place the finished `clip` (upright, corner at zero, `size` big) into the scene `id`. Returns the same size.
     static func wrap(_ id: String, _ clip: CIImage, t: Double, size: CGSize) -> CIImage {
-        if id == "billboard" { return BillboardFX.wrap(clip, t: t, size: size) }
+        let id = current(id)
+        if BillboardFX.places[id] != nil { return BillboardFX.wrap(id, clip, t: t, size: size) }
         let rect = CGRect(origin: .zero, size: size)
         guard let built = cached(id, size) else { return clip }
         let W = size.width, H = size.height
@@ -153,142 +159,18 @@ enum StageFX {
         ])?.outputImage?.cropped(to: rect) ?? CIImage(color: col(top)).cropped(to: rect)
     }
 
-    /// A frame ring: the panel expanded by `thick` (fraction), filled with `c` behind the clip.
-    private static func border(_ base: CIImage, _ q: [CGPoint], _ c: CIColor, _ thick: Double, _ s: CGSize, _ rect: CGRect) -> CIImage {
-        let cx = (q[0].x + q[1].x + q[2].x + q[3].x) / 4, cy = (q[0].y + q[1].y + q[2].y + q[3].y) / 4
-        let tw = CGFloat(thick) * s.width, th = CGFloat(thick) * s.height
-        let outer = q.map { p in CGPoint(x: p.x + (p.x > cx ? tw : -tw), y: p.y + (p.y > cy ? th : -th)) }
-        return fill(base, outer, c, rect)
-    }
-
     // MARK: - The scenes (geometry identical to stages.py)
 
     private static func build(_ id: String, _ s: CGSize) -> Built? {
         let rect = CGRect(origin: .zero, size: s), W = s.width, H = s.height
         var bg = CIImage(color: .black).cropped(to: rect)
-        var occ: CIImage? = nil
-        var flip = false, scan = false
+        let occ: CIImage? = nil, flip = false
+        var scan = false
         var tint: (Double, Double, Double)? = nil
         var glow: (Double, Double, Double) = (0.9, 0.92, 1.0)
         var quad: [CGPoint] = rq(0.2, 0.1, 0.8, 0.8, s)
 
-        func occlude(_ q: [CGPoint], _ c: (Double, Double, Double), _ a: Double = 1) {
-            occ = fill(occ ?? CIImage.empty().cropped(to: rect), q, col(c, a), rect)
-        }
-
         switch id {
-        case "mirror":
-            bg = vgrad((0.86, 0.84, 0.90), (0.62, 0.60, 0.68), s)
-            bg = fill(bg, rq(0, 0.88, 1, 1, s), col((0.42, 0.40, 0.46)), rect)
-            quad = rq(0.17, 0.09, 0.83, 0.87, s)
-            bg = border(bg, quad, col((0.55, 0.42, 0.16)), 0.055, s, rect)
-            bg = border(bg, quad, col((0.80, 0.64, 0.30)), 0.035, s, rect)
-            flip = true; glow = (0.9, 0.9, 1.0)
-
-        case "beach":
-            bg = vgrad((0.42, 0.72, 0.98), (0.80, 0.90, 0.98), s)
-            bg = fill(bg, rq(0, 0.46, 1, 0.60, s), col((0.10, 0.50, 0.66)), rect)
-            bg = fill(bg, rq(0, 0.58, 1, 1, s), col((0.90, 0.80, 0.55)), rect)
-            if let sun = VideoFX.gradient(P(0.78, 0.16, s), max(W, H) * 0.5, (1, 0.95, 0.7), 0.5) { bg = VideoFX.screen(sun.cropped(to: rect), over: bg) }
-            quad = [P(0.20, 0.26, s), P(0.82, 0.20, s), P(0.84, 0.74, s), P(0.22, 0.80, s)]
-            bg = border(bg, quad, col((0.98, 0.98, 0.96)), 0.03, s, rect)
-            glow = (1.0, 0.95, 0.8)
-
-        case "timessquare":
-            bg = vgrad((0.03, 0.03, 0.10), (0.18, 0.10, 0.26), s)
-            for (bx0, bx1) in [(0.0, 0.26), (0.74, 1.0)] {
-                bg = fill(bg, rq(bx0, 0.0, bx1, 1.0, s), col((0.05, 0.05, 0.09)), rect)
-                let cols = Int((bx1 - bx0) * 6) + 2
-                for ci in 0..<cols {
-                    for ri in 0..<14 where (ci * 7 + ri * 13) % 3 == 0 {
-                        let x = bx0 + (Double(ci) + 0.5) / Double(cols) * (bx1 - bx0)
-                        let y = 0.04 + Double(ri) * 0.066
-                        let hue = Double((ci + ri) % 5) / 5.0
-                        let c = (0.9 * (0.5 + 0.5 * sin(6.28 * hue)), 0.5, 0.9 * (0.5 + 0.5 * sin(6.28 * (hue + 0.3))))
-                        bg = fill(bg, rq(x - 0.012, y, x + 0.012, y + 0.03, s), col(c, 0.9), rect)
-                    }
-                }
-            }
-            if let st = VideoFX.gradient(P(0.5, 0.95, s), max(W, H) * 0.7, (1, 0.5, 0.3), 0.25) { bg = VideoFX.screen(st.cropped(to: rect), over: bg) }
-            quad = rq(0.28, 0.07, 0.72, 0.72, s)
-            bg = border(bg, quad, col((0.02, 0.02, 0.04)), 0.02, s, rect)
-            glow = (0.6, 0.8, 1.0)
-
-        case "cinema":
-            bg = vgrad((0.02, 0.02, 0.04), (0.06, 0.05, 0.08), s)
-            if let beam = VideoFX.gradient(P(0.5, 0.37, s), max(W, H) * 0.7, (0.6, 0.6, 0.7), 0.10) { bg = VideoFX.screen(beam.cropped(to: rect), over: bg) }
-            quad = rq(0.10, 0.10, 0.90, 0.64, s)
-            for (ri, yy) in [(0, 0.72), (1, 0.82), (2, 0.93)] {
-                for ci in 0..<7 {
-                    let x = (Double(ci) + 0.5) / 7, r = 0.05 - Double(ri) * 0.004
-                    bg = fill(bg, rq(x - r, yy, x + r, yy + 0.08 + Double(ri) * 0.02, s), col((0.02, 0.02, 0.03)), rect)
-                }
-            }
-            bg = border(bg, quad, col((0.01, 0.01, 0.02)), 0.02, s, rect)
-            glow = (0.8, 0.8, 0.9)
-
-        case "tv":
-            bg = vgrad((0.30, 0.28, 0.34), (0.20, 0.19, 0.24), s)
-            bg = fill(bg, rq(0.06, 0.80, 0.94, 0.90, s), col((0.26, 0.18, 0.12)), rect)
-            bg = fill(bg, rq(0.10, 0.90, 0.90, 0.93, s), col((0.18, 0.12, 0.08)), rect)
-            if let lamp = VideoFX.gradient(P(0.90, 0.30, s), max(W, H) * 0.4, (1.0, 0.82, 0.5), 0.35) { bg = VideoFX.screen(lamp.cropped(to: rect), over: bg) }
-            for k in 0..<5 {
-                let ang = -1.2 + Double(k) * 0.28, x = 0.10 + 0.03 * sin(Double(k))
-                bg = fill(bg, [P(x, 0.80, s), P(x + 0.02, 0.80, s),
-                               P(x + 0.02 + 0.12 * cos(ang), 0.80 - 0.22 * abs(sin(ang)), s),
-                               P(x + 0.10 * cos(ang), 0.80 - 0.22 * abs(sin(ang)), s)], col((0.10, 0.34, 0.16)), rect)
-            }
-            quad = rq(0.15, 0.18, 0.85, 0.70, s)
-            bg = border(bg, quad, col((0.05, 0.05, 0.06)), 0.03, s, rect)
-            glow = (0.8, 0.85, 1.0)
-
-        case "phone":
-            bg = vgrad((0.55, 0.60, 0.72), (0.30, 0.34, 0.44), s)
-            bg = bg.clampedToExtent().applyingGaussianBlur(sigma: Double(max(W, H)) * 0.02).cropped(to: rect)
-            bg = fill(bg, rq(0.26, 0.10, 0.74, 0.86, s), col((0.08, 0.08, 0.10)), rect)
-            quad = rq(0.29, 0.14, 0.71, 0.82, s)
-            occlude([P(0.60, 1.0, s), P(0.99, 1.0, s), P(0.99, 0.62, s), P(0.70, 0.80, s)], (0.86, 0.68, 0.55))
-            occlude([P(0.70, 0.80, s), P(0.80, 0.70, s), P(0.84, 0.78, s), P(0.78, 0.90, s)], (0.80, 0.62, 0.50))
-            glow = (0.85, 0.9, 1.0)
-
-        case "frame":
-            bg = vgrad((0.90, 0.88, 0.84), (0.74, 0.71, 0.66), s)
-            quad = rq(0.18, 0.14, 0.82, 0.82, s)
-            // soft drop shadow down-right
-            let sh = quad.map { CGPoint(x: $0.x + 0.02 * W, y: $0.y - 0.02 * H) }
-            let shadow = fill(CIImage.empty().cropped(to: rect), sh, CIColor(red: 0, green: 0, blue: 0, alpha: 0.35), rect)
-                .clampedToExtent().applyingGaussianBlur(sigma: Double(max(W, H)) * 0.01).cropped(to: rect)
-            bg = shadow.composited(over: bg).cropped(to: rect)
-            bg = border(bg, quad, col((0.46, 0.32, 0.18)), 0.045, s, rect)
-            bg = border(bg, quad, col((0.80, 0.64, 0.36)), 0.03, s, rect)
-            bg = fill(bg, rq(0.10, 0.88, 0.90, 0.90, s), col((0.60, 0.56, 0.50)), rect)
-            glow = (1.0, 0.98, 0.92)
-
-        case "jumbotron":
-            bg = vgrad((0.30, 0.55, 0.85), (0.10, 0.22, 0.40), s)
-            bg = fill(bg, rq(0, 0.70, 1, 1, s), col((0.08, 0.10, 0.16)), rect)
-            var rng = SystemRandom(seed: 5)
-            // The reference draws 500 crowd specks; on device 160 reads the same and keeps the one-time build graph light.
-            for _ in 0..<160 {
-                let x = rng.next(), y = 0.72 + rng.next() * 0.26
-                let c = (rng.next() * 0.6 + 0.3, rng.next() * 0.6 + 0.3, rng.next() * 0.6 + 0.3)
-                bg = fill(bg, rq(x, y, x + 0.004, y + 0.004, s), col(c, 0.8), rect)
-            }
-            quad = rq(0.14, 0.08, 0.86, 0.60, s)
-            bg = border(bg, quad, col((0.03, 0.03, 0.05)), 0.03, s, rect)
-            glow = (0.9, 0.95, 1.0)
-
-        case "magazine":
-            bg = vgrad((0.12, 0.12, 0.16), (0.04, 0.04, 0.06), s)
-            quad = rq(0.06, 0.05, 0.94, 0.95, s)
-            occlude(rq(0.06, 0.05, 0.94, 0.17, s), (0.92, 0.12, 0.28), 0.92)
-            occlude(rq(0.08, 0.78, 0.66, 0.84, s), (1.0, 1.0, 1.0), 0.16)
-            occlude(rq(0.80, 0.86, 0.94, 0.95, s), (1.0, 1.0, 1.0), 0.92)
-            for bx in 0..<10 {
-                occlude(rq(0.81 + Double(bx) * 0.012, 0.87, 0.815 + Double(bx) * 0.012, 0.94, s), (0, 0, 0), 0.9)
-            }
-            glow = (1.0, 1.0, 1.0)
-
         case "hologram":
             bg = vgrad((0.01, 0.02, 0.05), (0.02, 0.05, 0.10), s)
             bg = fill(bg, rq(0.40, 0.90, 0.60, 0.96, s), col((0.10, 0.30, 0.40)), rect)
@@ -303,15 +185,5 @@ enum StageFX {
         guard let bgCG = ctx.createCGImage(bg, from: rect) else { return nil }
         let occCG = occ.flatMap { ctx.createCGImage($0, from: rect) }
         return Built(bg: bgCG, occ: occCG, quad: quad, flip: flip, tint: tint, scan: scan, glow: glow)
-    }
-}
-
-/// A tiny deterministic generator so the jumbotron crowd is the same every build (matches stages.py's seeded rng).
-private struct SystemRandom {
-    private var state: UInt64
-    init(seed: UInt64) { state = seed &* 0x9E3779B97F4A7C15 &+ 1 }
-    mutating func next() -> Double {
-        state ^= state << 13; state ^= state >> 7; state ^= state << 17
-        return Double(state >> 11) / Double(1 << 53)
     }
 }

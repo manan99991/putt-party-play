@@ -62,16 +62,16 @@ enum ScanSmart {
         }
 
         // When it's due: the date on a "due / pay by" line.
-        for l in lines where l.range(of: #"\b(due|pay by|payment date|deadline|respond by|reply by|before)\b"#, options: [.regularExpression, .caseInsensitive]) != nil {
+        for l in lines where l.range(of: #"\b(due|pay by|payment date|deadline|respond by|reply by|before|fällig|zahlbar bis|vencimiento|vence|fecha límite|échéance|à payer avant|scadenza|vencimento|pagar até)\b|支払期限|お支払い?期日|到期|截止|देय तिथि"#, options: [.regularExpression, .caseInsensitive]) != nil {
             let d = DataGrab.printedDates(in: l).first ?? DataGrab.calendarDates(in: l).first ?? DataGrab.monthDay(in: l, now: now)
             if let d { r.due = d; break }
         }
         // How much: the amount on the "amount due / total due / balance" line, else the receipt total.
-        for l in lines where l.range(of: #"\b(amount due|total due|balance due|new balance|total amount|please pay|amount payable)\b"#, options: [.regularExpression, .caseInsensitive]) != nil {
-            if let m = l.range(of: DataGrab.moneyPattern, options: .regularExpression),
-               let v = Double(l[m].filter { $0.isNumber || $0 == "." }) { r.amount = v; break }
+        for l in lines where l.range(of: #"\b(amount due|total due|balance due|new balance|total amount|please pay|amount payable|zu zahlen|rechnungsbetrag|gesamtbetrag|total a pagar|importe total|montant (?:dû|à payer|total)|total à payer|importo (?:totale|da pagare)|totale da pagare|valor (?:total|a pagar))\b|ご請求(?:金)?額|应付金额|应缴|देय राशि"#, options: [.regularExpression, .caseInsensitive]) != nil {
+            if let m = l.range(of: BillMoney.pattern, options: .regularExpression) ?? l.range(of: DataGrab.moneyPattern, options: .regularExpression),
+               let v = BillMoney.split(String(l[m]))?.value { r.amount = v; break }
         }
-        if r.amount == nil, r.kind == .receipt { r.amount = DataGrab.receipt(text).total }
+        if r.amount == nil, r.kind == .receipt { let one = DataGrab.receipt(text); if DataGrab.check(one) == nil { r.amount = one.total } }
 
         // The name a person would give the file.
         r.name = fileName(r, text: text, now: now)

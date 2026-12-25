@@ -116,7 +116,7 @@ final class VideoFXTests: XCTestCase {
     }
 
     func testEveryVibeIsDistinctAndNamed() {
-        let mixes = VideoFX.vibes.map { "\($0.recipe.look)|\($0.recipe.light)|\($0.recipe.motion)|\($0.recipe.texture)|\($0.recipe.sparkle)" }
+        let mixes = VideoFX.vibes.map { "\($0.recipe.look)|\($0.recipe.light)|\($0.recipe.motion)|\($0.recipe.texture)|\($0.recipe.sparkle)|\($0.recipe.stage ?? "none")" }
         XCTAssertEqual(Set(mixes).count, mixes.count)
         for v in VideoFX.vibes { XCTAssertEqual(VideoFX.vibe(of: v.recipe)?.id, v.id) }
         for s in VideoFX.sparkles where s.id != "none" { XCTAssertNotNil(VideoFX.sparkleTheme(s.id), s.id) }

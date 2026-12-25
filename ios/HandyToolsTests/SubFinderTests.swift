@@ -54,4 +54,13 @@ final class SubFinderTests: XCTestCase {
         let subs = SubFinder.find(in: "Dec 2  SPOTIFY P2A9C\n$11.99\nDec 5 COFFEE 4.50", now: now)
         XCTAssertEqual(subs.first { $0.name == "Spotify" }?.amount, 11.99)
     }
+
+    func testAReminderIsStillSetWhenItRenewsSoon() throws {
+        var cal = Calendar(identifier: .gregorian); cal.timeZone = TimeZone(identifier: "America/Chicago")!
+        func d(_ day: Int, _ h: Int) -> Date { cal.date(from: DateComponents(year: 2027, month: 3, day: day, hour: h))! }
+        let far = try XCTUnwrap(SubFinder.reminder(before: d(20, 12), now: d(1, 10), cal: cal)); XCTAssertEqual(far.at, d(18, 9)); XCTAssertEqual(far.days, 2)
+        let near = try XCTUnwrap(SubFinder.reminder(before: d(20, 12), now: d(18, 15), cal: cal)); XCTAssertEqual(near.at, d(19, 9)); XCTAssertEqual(near.days, 1)
+        let today = try XCTUnwrap(SubFinder.reminder(before: d(20, 12), now: d(20, 14), cal: cal)); XCTAssertEqual(today.at, d(20, 15)); XCTAssertEqual(today.days, 0)
+        XCTAssertNil(SubFinder.reminder(before: d(20, 12), now: d(21, 8), cal: cal), "it has already renewed")
+    }
 }

@@ -18,7 +18,7 @@ enum PaperworkExport {
     /// "2026-03-14 Costco.jpg" — sortable, readable, safe on Windows and Mac. Repeats get " 2", " 3".
     static func photoName(_ r: Receipt, taken: inout Set<String>) -> String {
         let store = r.store.components(separatedBy: CharacterSet(charactersIn: "/\\:?*\"<>|")).joined(separator: "-").trimmingCharacters(in: .whitespaces)
-        let base = "\(day(r.purchaseDate ?? r.addedAt)) \(store.isEmpty ? "Receipt" : String(store.prefix(40)))"
+        let base = "\(r.purchaseDate.map { day($0) + " " } ?? "")\(store.isEmpty ? "Receipt" : String(store.prefix(40)))"
         var name = base + ".jpg", n = 2
         while taken.contains(name.lowercased()) { name = "\(base) \(n).jpg"; n += 1 }
         taken.insert(name.lowercased())
@@ -28,7 +28,7 @@ enum PaperworkExport {
     static func receiptRows(_ rs: [Receipt], photoNames: [UUID: String]) -> [[String]] {
         [["Date", "Store", "Total", "Items", "Warranty ends", "Return by", "Note", "Photo"]] +
         rs.sorted { ($0.purchaseDate ?? $0.addedAt) < ($1.purchaseDate ?? $1.addedAt) }.map { r in
-            [day(r.purchaseDate ?? r.addedAt), r.store, r.total, r.items.joined(separator: "; "), day(r.warrantyEnds), day(r.returnBy), r.note,
+            [day(r.purchaseDate), r.store, r.total, r.items.joined(separator: "; "), day(r.warrantyEnds), day(r.returnBy), r.note,
              photoNames[r.id].map { "Receipt photos/" + $0 } ?? ""]
         }
     }
@@ -90,12 +90,12 @@ struct PaperworkExportCard: View {
             Label(L("Paperwork for the year"), systemImage: "archivebox").font(HandyFont.bodyStrong)
             Text(L("One .zip for taxes, your accountant or a claim: a spreadsheet of every receipt, one of your bills and letters, and every receipt photo named by date and store."))
                 .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
-            Picker(L("Year"), selection: $year) { ForEach(years, id: \.self) { Text(String($0)).tag($0) } }.pickerStyle(.segmented)
+            Segments(L("Year"), selection: $year) { ForEach(years, id: \.self) { Text(String($0)).tag($0) } }
                 .onChange(of: year) { _, _ in pack = nil }
             if let p = pack {
                 Label("\(p.receipts) \(L("receipts")) · \(p.letters) \(L("bills and letters")) · \(p.photos) \(L("photos"))", systemImage: "checkmark.circle.fill")
                     .font(HandyFont.caption).foregroundStyle(HandyColor.success)
-                ShareLink(item: p.url) { Label("\(L("Save or send")) \(p.url.lastPathComponent)", systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.primaryButton()
+                ShareButton(item: p.url) { Label("\(L("Save or send")) \(p.url.lastPathComponent)", systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.primaryButton()
             } else {
                 Button { make() } label: {
                     HStack { if working { ProgressView() }; Label(L("Make the paperwork pack"), systemImage: "doc.zipper") }.frame(maxWidth: .infinity)

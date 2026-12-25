@@ -21,9 +21,9 @@ struct FromVideosButton: View {
         }.frame(maxWidth: .infinity)
         Group {
             if primary {
-                PhotosPicker(selection: $items, maxSelectionCount: multiple ? 20 : 1, matching: .videos) { label }.primaryButton()
+                PhotosPicker(selection: $items, maxSelectionCount: 50, matching: .videos) { label }.primaryButton()
             } else {
-                PhotosPicker(selection: $items, maxSelectionCount: multiple ? 20 : 1, matching: .videos) { label }.secondaryButton()
+                PhotosPicker(selection: $items, maxSelectionCount: 50, matching: .videos) { label }.secondaryButton()
             }
         }
         .disabled(loading)
@@ -40,7 +40,10 @@ struct FromVideosButton: View {
                     let named = dir.appendingPathComponent("\(L("Video")) \(i + 1).\(m.url.pathExtension.isEmpty ? "mov" : m.url.pathExtension)")
                     if (try? FileManager.default.moveItem(at: m.url, to: named)) != nil { urls.append(named) } else { urls.append(m.url) }
                 }
-                await MainActor.run { loading = false; if !urls.isEmpty { onURLs(urls) } }
+                await MainActor.run { loading = false; if urls.isEmpty { return }
+                    // One at a time: the first opens, the rest wait in line on the page.
+                    if multiple { onURLs(urls) } else { PickLine.open(urls) { onURLs([$0]) } }
+                }
             }
         }
     }
@@ -55,7 +58,6 @@ struct RecordOrSampleRow: View {
     let took: (URL) -> Void
 
     @StateObject private var rec = QuickRecorder()
-    @State private var started: Date?
     @State private var problem: String?
     @State private var making = false
 
@@ -64,20 +66,17 @@ struct RecordOrSampleRow: View {
             HStack(spacing: HandySpacing.s8) {
                 Button {
                     if rec.running {
-                        started = nil
                         if let u = rec.stop() { took(u) }
                     } else {
                         problem = nil
                         rec.start { p in problem = L(MicCheck.text(p)) }
-                        started = Date()
                     }
                 } label: {
-                    TimelineView(.periodic(from: .now, by: 1)) { ctx in
-                        let secs = started.map { Int(ctx.date.timeIntervalSince($0)) } ?? 0
-                        Label(rec.running ? "\(L("Stop")) \(secs / 60):\(String(format: "%02d", secs % 60))" : L("Record now"),
-                              systemImage: rec.running ? "stop.circle.fill" : "mic.fill")
-                            .frame(maxWidth: .infinity)
-                    }
+                    HStack(spacing: 6) {
+                        Image(systemName: rec.running ? "stop.circle.fill" : "mic.fill")
+                        Text(rec.running ? L("Stop") : L("Record now"))
+                        if rec.running { RecordingClock(since: rec.startedAt) }
+                    }.frame(maxWidth: .infinity)
                 }
                 .secondaryButton()
                 .accessibilityIdentifier("audio-record-now")
@@ -98,8 +97,9 @@ struct RecordOrSampleRow: View {
                 .disabled(making || rec.running)
                 .accessibilityIdentifier("audio-try-sample")
             }
-            if rec.interrupted { Text(L(MicCheck.text(.onCall))).font(HandyFont.caption).foregroundStyle(HandyColor.amber) }
-            if let problem { Text(L(problem)).font(HandyFont.caption).foregroundStyle(HandyColor.amber).multilineTextAlignment(.center) }
+            if rec.running, rec.silent { MicSilence() }
+            if rec.interrupted { Text(L(MicCheck.cut)).font(HandyFont.caption).foregroundStyle(HandyColor.amber) }
+            if let problem { SayText(problem).font(HandyFont.caption).foregroundStyle(HandyColor.amber).multilineTextAlignment(.center) }
         }
         .onDisappear { if rec.running { _ = rec.stop() } }
     }
@@ -116,21 +116,31 @@ enum SpokenSample {
         utterance.voice = AVSpeechSynthesisVoice(language: Localizer.shared.language) ?? AVSpeechSynthesisVoice(language: "en-US")
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(L("Sample")) \(UUID().uuidString.prefix(4)).caf")
         let box = Box()
-        let ok: Bool = await withCheckedContinuation { cont in
+        let said = Once<Bool>()
+        do {
             var finished = false
             synth.write(utterance) { buffer in
                 guard !finished else { return }
                 guard let pcm = buffer as? AVAudioPCMBuffer else { return }
                 if pcm.frameLength == 0 {
-                    finished = true; box.file = nil; cont.resume(returning: box.wrote); return
+                    finished = true; box.file = nil; said.finish(box.wrote); return
                 }
                 if box.file == nil { box.file = try? AVAudioFile(forWriting: url, settings: pcm.format.settings, commonFormat: pcm.format.commonFormat, interleaved: pcm.format.isInterleaved) }
                 if (try? box.file?.write(from: pcm)) != nil { box.wrote = true }
             }
         }
-        guard ok else { return nil }
+        // The phone's voice service can stop answering (9 Dec).
+        guard await Deadline.wait(for: .speech, 20, { await said.value(ifStopped: false) }) == true else { synth.stopSpeaking(at: .immediate); return nil }
         memo[text] = url
         return url
     }
     private final class Box { var file: AVAudioFile?; var wrote = false }
+}
+
+/// Said under a recording for as long as nothing at all comes in.
+struct MicSilence: View {
+    var body: some View {
+        Label(MicCheck.text(.silent), systemImage: "mic.slash.fill").font(HandyFont.caption).foregroundStyle(HandyColor.amber)
+            .fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("mic-silent")
+    }
 }

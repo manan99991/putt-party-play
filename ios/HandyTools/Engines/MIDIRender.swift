@@ -93,9 +93,13 @@ enum MIDIRender {
         return Float(sin(x) + 0.45 * sin(2 * x) + 0.2 * sin(3 * x) + 0.08 * sin(4 * x)) / 1.73
     }
 
-    /// The song as samples (mono, 22 kHz), capped at ten minutes.
+    /// The longest song that is played out whole; a longer one is refused with the reason, never cut.
+    static let longest = 1_800.0
+    static func tooLong(_ url: URL) -> Bool { (try? Data(contentsOf: url)).flatMap(parse).map { $0.length > longest } ?? false }
+
+    /// The song as samples (mono, 22 kHz).
     static func render(_ song: Song) -> [Float] {
-        let total = Int(min(song.length, 600) * rate)
+        let total = Int(min(song.length, longest) * rate)
         var out = [Float](repeating: 0, count: max(1, total))
         var noise: UInt32 = 0x2545_F491
         for n in song.notes {

@@ -27,7 +27,7 @@ enum VaultCrypto {
 
     /// Authenticate an LAContext exactly once, via a single Face ID / Touch ID / passcode prompt.
     private static func authenticate(_ ctx: LAContext, reason: String) async throws {
-        try await withCheckedThrowingContinuation { (cont: CheckedContinuation<Void, Error>) in
+        try await withCheckedThrowingContinuation { (cont: CheckedContinuation<Void, Error>) in  // waits: a person
             ctx.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: reason) { ok, error in
                 if ok { cont.resume() }
                 else if let e = error as? LAError, e.code == .userCancel || e.code == .appCancel || e.code == .systemCancel {
@@ -111,9 +111,13 @@ enum VaultCrypto {
         var bytes: Int = 0
         var expires: Date? = nil       // for a passport, licence, visa, card — read from its photo
         var travel: Bool? = nil        // in the travel pack: true = added, false = taken out, nil = decided by what it is
+        var deletedAt: Date? = nil     // in the Vault's own Recently deleted; shredded 30 days later
     }
 
     @Published private(set) var items: [Item] = []
+    /// Deleted in the last 30 days, still encrypted, only seen in here.
+    @Published private(set) var deleted: [Item] = []
+    nonisolated static let keepDays = 30.0
     @Published private(set) var unlocked = false
     @Published var errorText: String?
     private var key: SymmetricKey?
@@ -122,45 +126,77 @@ enum VaultCrypto {
         try? FileManager.default.createDirectory(at: d, withIntermediateDirectories: true, attributes: [.protectionKey: FileProtectionType.complete])
         return d
     }()
-    private var indexURL: URL { Self.dir.appendingPathComponent("index.enc") }
+    private let folder: URL
+    private var indexURL: URL { folder.appendingPathComponent("index.enc") }
+    init(folder: URL? = nil) { self.folder = folder ?? Self.dir }
 
     func unlock() async {
         errorText = nil
         do {
             // Face ID / passcode (the system sheet; does not block main). Unlock must be INSTANT.
             let k = try await VaultCrypto.unlockKey()
+            await open(with: k)
+        } catch { errorText = error.localizedDescription; unlocked = false }
+    }
+
+    /// Opens what's on disk with a key already in hand.
+    func open(with k: SymmetricKey, now: Date = Date()) async {
             // Read + AES-GCM decrypt + JSON decode the index OFF the main thread so the unlock never
             // hangs the UI (defect-patterns #23 sync file read on main, #30 heavy work in a view Task).
             // Returns nil only when a present index can't be decrypted (corrupt); an empty array means
             // there is no index yet. (Sendable-clean: no error type crosses the task boundary.)
             let url = indexURL
             let loaded: [Item]? = await Task.detached(priority: .userInitiated) {
-                guard let data = try? Data(contentsOf: url) else { return [] }   // no index yet
+                guard let data = try? Data(contentsOf: url) else {
+                    // No index yet is an empty vault; one that's there but can't be read is not, or the next save would empty it.
+                    return FileManager.default.fileExists(atPath: url.path) ? nil : []
+                }
                 guard let plain = try? VaultCrypto.open(data, with: k) else { return nil }   // corrupt
-                return (try? JSONDecoder().decode([Item].self, from: plain)) ?? []
+                return (try? SafeList.decode([Item].self, from: plain, aside: nil)) ?? []
             }.value
-            if let loaded { key = k; items = loaded; unlocked = true }
-            else { errorText = VaultCrypto.VaultError.corrupt.errorDescription; unlocked = false }
-        } catch { errorText = error.localizedDescription; unlocked = false }
+            guard let loaded else { errorText = VaultCrypto.VaultError.corrupt.errorDescription; unlocked = false; return }
+            key = k; unlocked = true
+            items = loaded.filter { $0.deletedAt == nil }; deleted = loaded.filter { $0.deletedAt != nil }
+            for old in deleted where now.timeIntervalSince(old.deletedAt ?? now) > Self.keepDays * 86_400 { shred(old) }
     }
 
-    func lock() { key = nil; items = []; unlocked = false }
+    func lock() { key = nil; items = []; deleted = []; unlocked = false }
 
-    private func persist() {
-        guard let key, let plain = try? JSONEncoder().encode(items), let sealed = try? VaultCrypto.seal(plain, with: key) else { return }
-        try? sealed.write(to: indexURL, options: [.completeFileProtection, .atomic])
+    /// True when the list on disk opens again as what was written.
+    @discardableResult private func persist() -> Bool {
+        guard let key, let plain = try? JSONEncoder().encode(items + deleted), let sealed = try? VaultCrypto.seal(plain, with: key), (try? Self.put(sealed, indexURL)) != nil else { return false }
+        return (try? Data(contentsOf: indexURL)).flatMap { try? VaultCrypto.open($0, with: key) } == plain
+    }
+    /// How a file gets onto the disk; tests put one here that stops halfway.
+    nonisolated(unsafe) static var put: @Sendable (Data, URL) throws -> Void = { try $0.write(to: $1, options: [.completeFileProtection, .atomic]) }
+    /// Locks `data` away and opens it again: only when exactly the same bytes come back does it count. The name of its file, or nil with nothing left behind.
+    nonisolated private static func store(_ data: Data, _ key: SymmetricKey, _ folder: URL) -> String? {
+        let name = UUID().uuidString + ".enc", url = folder.appendingPathComponent(name)
+        let wrote: Bool = autoreleasepool { guard let sealed = try? VaultCrypto.seal(data, with: key) else { return false }; return (try? put(sealed, url)) != nil }
+        let same: Bool = wrote && autoreleasepool { (try? Data(contentsOf: url, options: .mappedIfSafe)).flatMap { try? VaultCrypto.open($0, with: key) } == data }
+        if !same { try? FileManager.default.removeItem(at: url); return nil }
+        return name
+    }
+    /// Into the list; out again, file and all, when the list can't be saved.
+    private func enter(_ name: String, _ data: Data, kind: Item.Kind, title: String, ext: String?) -> UUID? {
+        let item = Item(kind: kind, title: title, file: name, fileExt: ext, bytes: data.count)
+        items.insert(item, at: 0); if persist() { return item.id }
+        items.removeAll { $0.id == item.id }; try? FileManager.default.removeItem(at: folder.appendingPathComponent(name)); return nil
+    }
+    /// The same as `addBlob`, off the screen's own thread: for photos and films whose originals are deleted afterwards.
+    func keepBlob(_ data: Data, kind: Item.Kind, title: String, ext: String?) async -> UUID? {
+        guard let key else { return nil }
+        let folder = folder; guard let name = await Task.detached(priority: .userInitiated, operation: { Self.store(data, key, folder) }).value else { return nil }
+        guard unlocked else { try? FileManager.default.removeItem(at: folder.appendingPathComponent(name)); return nil }      // locked meanwhile: the list isn't open
+        return enter(name, data, kind: kind, title: title, ext: ext)
     }
 
-    func addNote(title: String, text: String) { items.insert(Item(kind: .note, title: title.isEmpty ? "Note" : title, text: text), at: 0); persist() }
-    func addSecret(title: String, value: String) { items.insert(Item(kind: .secret, title: title.isEmpty ? "Secret" : title, text: value), at: 0); persist() }
+    func addNote(title: String, text: String) { items.insert(Item(kind: .note, title: title.isEmpty ? L("Note") : title, text: text), at: 0); persist() }
+    func addSecret(title: String, value: String) { items.insert(Item(kind: .secret, title: title.isEmpty ? L("Secret") : title, text: value), at: 0); persist() }
 
     @discardableResult func addBlob(_ data: Data, kind: Item.Kind, title: String, ext: String?) -> UUID? {
-        guard let key, let sealed = try? VaultCrypto.seal(data, with: key) else { return nil }
-        let name = UUID().uuidString + ".enc"
-        guard (try? sealed.write(to: Self.dir.appendingPathComponent(name), options: [.completeFileProtection, .atomic])) != nil else { return nil }
-        let item = Item(kind: kind, title: title, file: name, fileExt: ext, bytes: data.count)
-        items.insert(item, at: 0); persist()
-        return item.id
+        guard let key, let name = Self.store(data, key, folder) else { return nil }
+        return enter(name, data, kind: kind, title: title, ext: ext)
     }
 
     /// Name it and set when it runs out; reminders follow (6 months and 1 month before).
@@ -179,7 +215,7 @@ enum VaultCrypto {
     }
 
     func data(for item: Item) -> Data? {
-        guard let key, let f = item.file, let sealed = try? Data(contentsOf: Self.dir.appendingPathComponent(f)) else { return nil }
+        guard let key, let f = item.file, let sealed = try? Data(contentsOf: folder.appendingPathComponent(f)) else { return nil }
         return try? VaultCrypto.open(sealed, with: key)
     }
 
@@ -191,10 +227,38 @@ enum VaultCrypto {
         return (try? d.write(to: url, options: [.completeFileProtection])) != nil ? url : nil
     }
 
+    /// Out of the list, but kept (still encrypted) for 30 days in the Vault's own Recently deleted. Until 23 Dec one tap
+    /// in a menu shredded it on the spot, with no way back.
     func delete(_ item: Item) {
+        guard var gone = items.first(where: { $0.id == item.id }) else { return }
         VaultExpiry.schedule(id: item.id, expires: nil)
-        if let f = item.file { VaultCrypto.shred(Self.dir.appendingPathComponent(f)) }
-        items.removeAll { $0.id == item.id }; persist()
+        gone.deletedAt = Date(); items.removeAll { $0.id == item.id }; deleted.insert(gone, at: 0); persist()
+    }
+    func restore(_ item: Item) {
+        guard var back = deleted.first(where: { $0.id == item.id }) else { return }
+        back.deletedAt = nil; deleted.removeAll { $0.id == item.id }; items.insert(back, at: 0); persist()
+        if let e = back.expires { VaultExpiry.schedule(id: back.id, expires: e) }
+    }
+    /// Gone for good: the file is written over, then removed.
+    func shred(_ item: Item) {
+        if let f = item.file { VaultCrypto.shred(folder.appendingPathComponent(f)) }
+        deleted.removeAll { $0.id == item.id }; persist()
+    }
+
+    /// A note or secret as it was changed.
+    func edit(_ id: UUID, title: String, text: String) {
+        guard let i = items.firstIndex(where: { $0.id == id }) else { return }
+        items[i].title = title.trimmingCharacters(in: .whitespaces).isEmpty ? items[i].title : title; items[i].text = text; persist()
+    }
+    func rename(_ id: UUID, _ title: String) {
+        guard let i = items.firstIndex(where: { $0.id == id }), !title.trimmingCharacters(in: .whitespaces).isEmpty else { return }
+        items[i].title = title; persist()
+    }
+
+    /// By name or by what a note says. A secret is found by its name only, never by its value.
+    nonisolated static func find(_ q: String, in items: [Item]) -> [Item] {
+        let words = q.split(separator: " ").map(String.init); guard !words.isEmpty else { return items }
+        return items.filter { i in words.allSatisfy { w in i.title.localizedStandardContains(w) || (i.kind == .note && i.text.localizedStandardContains(w)) } }
     }
 
     var totalBytes: Int { items.reduce(0) { $0 + $1.bytes + $1.text.utf8.count } }

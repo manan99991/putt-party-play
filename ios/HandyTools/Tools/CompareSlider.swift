@@ -1,3 +1,4 @@
+import AVFoundation
 import SwiftUI
 import Photos
 
@@ -55,15 +56,18 @@ enum PhotoSaver {
         guard status == .authorized || status == .limited else { return false }
         do {
             try await PHPhotoLibrary.shared().performChanges { PHAssetCreationRequest.forAsset().addResource(with: .photo, data: data, options: nil) }
-            return true
+            await SavedMark.now(); return true
         } catch { return false }
     }
     static func saveVideo(_ url: URL) async -> Bool {
         let status = await PHPhotoLibrary.requestAuthorization(for: .addOnly)
         guard status == .authorized || status == .limited else { return false }
         do {
-            try await PHPhotoLibrary.shared().performChanges { PHAssetCreationRequest.forAsset().addResource(with: .video, fileURL: url, options: nil) }
-            return true
+            // The day it was filmed, when the file says so.
+            var day: Date?; if let i = try? await AVURLAsset(url: url).load(.creationDate) { day = try? await i.load(.dateValue) }
+            let filmed = day
+            try await PHPhotoLibrary.shared().performChanges { let r = PHAssetCreationRequest.forAsset(); r.addResource(with: .video, fileURL: url, options: nil); if let filmed { r.creationDate = filmed } }
+            await SavedMark.now(); return true
         } catch { return false }
     }
 }

@@ -24,22 +24,41 @@ enum Look {
 struct AuroraGround: View {
     /// Drawn ONCE, at the screen's size, and reused by every page for every size (14 Dec: drawing it per size froze
     /// All helpers — while the keyboard slid up the size changed every frame, so it redrew every frame on the main thread).
-    @MainActor private static let picture: UIImage? = {
-        let size = UIScreen.main.bounds.size
-        guard size.width > 10, size.height > 10 else { return nil }
-        let r = ImageRenderer(content: AuroraArt().frame(width: size.width, height: size.height))
-        r.scale = 1   // soft light and gradients only: full resolution adds nothing but memory
-        return r.uiImage
-    }()
+    /// 22 Dec: that one drawing was the longest single thing the first screen waited for. It's now kept as a file: read in the
+    /// background at every later launch, and drawn once after the first screen is up on the first one.
+    @MainActor fileprivate final class Picture: ObservableObject {
+        static let shared = Picture()
+        @Published private(set) var image: UIImage?
+        private var asked = false
+        func ask() {
+            guard !asked else { return }
+            asked = true
+            let size = UIScreen.main.bounds.size
+            guard size.width > 10, size.height > 10 else { return }
+            let build = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "0"
+            let file = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("aurora-\(Int(size.width))x\(Int(size.height))-\(build).png")
+            Task {
+                if let kept = await Task.detached(priority: .userInitiated, operation: { UIImage(contentsOfFile: file.path)?.preparingForDisplay() }).value { image = kept; return }
+                try? await Task.sleep(for: .milliseconds(Launch.screenshots ? 0 : 900))
+                let r = ImageRenderer(content: AuroraArt().frame(width: size.width, height: size.height))
+                r.scale = 1   // soft light and gradients only: full resolution adds nothing but memory
+                guard let drawn = r.uiImage else { return }
+                withAnimation(.easeOut(duration: 0.3)) { image = drawn }
+                Task.detached(priority: .utility) { try? drawn.pngData()?.write(to: file, options: .atomic) }
+            }
+        }
+    }
+    @ObservedObject private var picture = Picture.shared
     var body: some View {
         Group {
-            if let img = Self.picture {
+            if let img = picture.image {
                 // Takes exactly the space it is given; the picture fills it without ever pushing the layout.
                 Color.clear.overlay { Image(uiImage: img).resizable().scaledToFill() }.clipped().contentShape(Rectangle())
             } else {
-                Look.navy
+                LinearGradient(colors: [Color(hex: 0x0B0A2E), Color(hex: 0x2A2190), Color(hex: 0x120D45)], startPoint: .top, endPoint: .bottom)
             }
         }
+        .onAppear { picture.ask() }
         .ignoresSafeArea()
         .allowsHitTesting(false)
         .accessibilityHidden(true)

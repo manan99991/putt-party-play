@@ -195,17 +195,4 @@ final class Locked<T>: @unchecked Sendable {
     init(_ v: T) { self.v = v }
     var value: T { l.lock(); defer { l.unlock() }; return v }
     func mutate(_ f: (inout T) -> Void) { l.lock(); f(&v); l.unlock() }
-
-    /// 5 Dec (Manan): one speed bar, middle = as recorded, 10× slower to 100× faster, landing on round speeds.
-    func testSpeedBarRunsFromTenTimesSlowerToAHundredTimesFaster() {
-        XCTAssertEqual(SpeedFinishCard.rate(at: 0), 1)
-        XCTAssertEqual(SpeedFinishCard.rate(at: 100), 100)
-        XCTAssertEqual(SpeedFinishCard.rate(at: -100), 0.1)
-        XCTAssertEqual(SpeedFinishCard.rate(at: SpeedFinishCard.position(of: 1.5)), 1.5)
-        XCTAssertEqual(SpeedFinishCard.rate(at: SpeedFinishCard.position(of: 2)), 2)
-        XCTAssertEqual(SpeedFinishCard.rate(at: SpeedFinishCard.position(of: 0.5)), 0.5)
-        XCTAssertEqual(ChainText.speedRate("1.5"), 1.5)
-        XCTAssertEqual(ChainText.speedRate("slow"), 0.5)
-        XCTAssertEqual(ChainText.speedRate("500"), 100)
-    }
 }

@@ -38,23 +38,17 @@ enum VideoPro {
     static func finish(_ img: CIImage, plan: Plan) -> CIImage {
         let e = img.extent
         var out = img
-        if let deg = plan.tilt {
-            let s = SceneSense.coverScale(degrees: deg, size: e.size)
-            let c = CGPoint(x: e.midX, y: e.midY)
-            out = out.clampedToExtent().transformed(by: CGAffineTransform(translationX: -c.x, y: -c.y)
-                .concatenating(CGAffineTransform(rotationAngle: CGFloat(-deg * Double.pi / 180)))
-                .concatenating(CGAffineTransform(scaleX: s, y: s))
-                .concatenating(CGAffineTransform(translationX: c.x, y: c.y))).cropped(to: e)
-        }
+        if let deg = plan.tilt { out = SceneSense.level(img, degrees: deg) }
         if let params = plan.params { out = PhotoBrain.apply(out, params) }
         return out.cropped(to: e)
     }
 
     /// Plays and exports with the finish applied (the player shows it live, before anything is saved).
     static func composition(for asset: AVAsset, plan: Plan) async -> AVVideoComposition? {
-        try? await AVVideoComposition.videoComposition(with: asset) { request in
+        let made = try? await AVMutableVideoComposition.videoComposition(with: asset) { request in
             request.finish(with: finish(request.sourceImage, plan: plan), context: nil)
         }
+        return made?.inStandardColor()
     }
 
     /// Write the finished clip (sound kept) to a new file. nil if the phone couldn't export it — the caller keeps the original.
@@ -62,7 +56,8 @@ enum VideoPro {
         guard let s = AVAssetExportSession(asset: asset, presetName: AVAssetExportPresetHighestQuality) else { return nil }
         let out = FileManager.default.temporaryDirectory.appendingPathComponent("pro-\(UUID().uuidString).mov")
         s.videoComposition = composition
-        do { try await s.export(to: out, as: .mov) } catch { return nil }
+        s.outputURL = out; s.outputFileType = .mov
+        guard await VideoEngine.run(s, seconds: 0) else { return nil }
         return FileManager.default.fileExists(atPath: out.path) ? out : nil
     }
 }

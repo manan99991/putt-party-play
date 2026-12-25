@@ -1,0 +1,21 @@
+name: Engine lab
+# Runs the plain-logic engines' own tests on a Linux machine (no Mac used). Runs only when the lab folder changes on the upgrades branch.
+on:
+  push:
+    branches: [tenzy-upgrades-21dec]
+    paths: ['.github/engine-lab/**']
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    container: swift:6.0
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "ios/HandyTools\nios/Shared\nios/HandyToolsTests\n.github", fetch-depth: 1 }
+      - run: apt-get update -qq && apt-get install -y -qq python3 >/dev/null
+      - run: |
+          set +e
+          python3 .github/engine-lab/build.py /tmp/lab && cd /tmp/lab
+          TENZY_TRANSLATIONS=/tmp/lab/translations.json swift test > log.txt 2>&1; r=$?
+          grep -E "error:|warning: unre|Executed|passed|failed" log.txt | sed "s/^/LAB /" | cut -c1-400 | head -200; [ $r = 0 ] || tail -15 log.txt | sed 's/^/LAB . /'; exit $r

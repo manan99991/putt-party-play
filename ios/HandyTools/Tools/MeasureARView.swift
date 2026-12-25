@@ -89,7 +89,7 @@ struct MeasureARView: View {
                 .navigationTitle(m.name).navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .confirmationAction) { Button(L("Done")) { viewing = nil } }
-                    ToolbarItem(placement: .primaryAction) { ShareLink(item: "\(m.name): \(m.value)") { Image(systemName: "square.and.arrow.up") } }
+                    ToolbarItem(placement: .primaryAction) { ShareButton(item: "\(m.name): \(m.value)") { Image(systemName: "square.and.arrow.up") } }
                 }
             }
         }
@@ -103,7 +103,7 @@ struct MeasureARView: View {
                 .navigationTitle(L("Measurement photo")).navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .confirmationAction) { Button(L("Done")) { photo = nil } }
-                    ToolbarItem(placement: .primaryAction) { ShareLink(item: p.url) { Image(systemName: "square.and.arrow.up") } }
+                    ToolbarItem(placement: .primaryAction) { ShareButton(item: p.url) { Image(systemName: "square.and.arrow.up") } }
                 }
             }
         }
@@ -186,8 +186,7 @@ struct MeasureARView: View {
                 Button { ar.reset() } label: { Image(systemName: "arrow.counterclockwise").accessibilityLabel(L("Start over")).frame(width: 36, height: 36) }
                     .compactButton().disabled(ar.points.isEmpty)
             }
-            Picker(L("Units"), selection: $metric) { Text(L("ft/in")).tag(false); Text(L("m/cm")).tag(true) }
-                .pickerStyle(.segmented).frame(width: 180)
+            Segments(L("Units"), selection: $metric) { Text(L("ft/in")).tag(false); Text(L("m/cm")).tag(true) }.frame(width: 180)
                 .onChange(of: metric) { _, m in ar.metric = m; ar.redraw() }
                 .onAppear { ar.metric = metric }
             results(j)
@@ -303,7 +302,7 @@ struct MeasureARView: View {
                 HStack {
                     Button { Copier.copy(summary(j)) } label: { Label(L("Copy"), systemImage: "doc.on.doc") }.compactButton()
                     Button { capturePhoto(j) } label: { Label(capturing ? "…" : L("Photo"), systemImage: "camera") }.compactButton().disabled(capturing)
-                    ShareLink(item: summary(j)) { Label(L("Share"), systemImage: "square.and.arrow.up") }.compactButton()
+                    ShareButton(item: summary(j)) { Label(L("Share"), systemImage: "square.and.arrow.up") }.compactButton()
                     Button { saveName = ""; naming = true } label: { Label(L("Save"), systemImage: "bookmark") }.compactButton()
                         .accessibilityIdentifier("measure-save")
                     Spacer()
@@ -390,7 +389,7 @@ struct MeasureARView: View {
             }
             row(L("Tiles (10% spare)"), "\(n.tiles)")
             Text(L("Usual numbers: a litre of paint covers about 10 m² per coat; check the can. Doors and windows are taken off the walls.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
-            ShareLink(item: buyList(n)) { Label(L("Share the shopping list"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
+            ShareButton(item: buyList(n)) { Label(L("Share the shopping list"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
         }
         .cardStyle()
     }
@@ -413,7 +412,7 @@ struct MeasureARView: View {
             }
             if let room {
                 RoomPlanCard(room: room, metric: metric)
-                ShareLink(item: room.text(metric: metric)) { Label(L("Share the room's sizes"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
+                ShareButton(item: room.text(metric: metric)) { Label(L("Share the room's sizes"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
                 Button { saveName = L("Room"); RoomMath.add(name: L("Room"), value: room.text(metric: metric), photo: room.planImage(metric: metric)); saved = RoomMath.load(); CopyToast.shared.flash(L("Saved to My measurements")) } label: {
                     Label(L("Save this room"), systemImage: "bookmark").frame(maxWidth: .infinity)
                 }.secondaryButton()
@@ -452,9 +451,10 @@ struct MeasureARView: View {
             let base = await ar.snapshot()
             let composed = base.map { label($0, with: text) }
             defer { capturing = false }
-            guard let composed else { return }
             let url = FileManager.default.temporaryDirectory.appendingPathComponent("Measurement-\(UUID().uuidString.prefix(4)).png")
-            if let d = composed.pngData() { try? d.write(to: url) }
+            guard let composed, let d = composed.pngData(), (try? d.write(to: url)) != nil else {
+                ar.warning = "The photo didn't work. The measurement is still here, so tap the photo button again."; return
+            }
             photo = MeasurePhoto(url: url, image: composed)
         }
     }
@@ -693,9 +693,10 @@ struct MeasureARView: View {
 
     func snapshot() async -> UIImage? {
         guard let v = view else { return nil }
-        return await withCheckedContinuation { cont in
-            v.snapshot(saveToHDR: false) { img in cont.resume(returning: img) }
-        }
+        nonisolated(unsafe) let view = v
+        return await Deadline.wait(for: .photos, 6) { @MainActor () -> UIImage? in await withCheckedContinuation { (cont: CheckedContinuation<UIImage?, Never>) in
+            view.snapshot(saveToHDR: false) { img in cont.resume(returning: img) }
+        } } ?? nil
     }
 }
 

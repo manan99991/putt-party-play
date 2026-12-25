@@ -356,7 +356,7 @@ struct MonthSharePreview: View {
                         .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
                         .shadow(color: .black.opacity(0.25), radius: 16, y: 8)
                     if let url = shareURL {
-                        ShareLink(item: url) { Label(L("Share"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }
+                        ShareButton(item: url) { Label(L("Share"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }
                             .primaryButton()
                     } else {
                         ProgressView()
@@ -442,8 +442,8 @@ enum MonthReviewNotify {
 
     static func schedule(hour: Int, minute: Int) {
         let c = UNMutableNotificationContent()
-        c.title = "Your month, looked back on"
-        c.body = "A gentle look back at the month just gone — the few things that mattered, and how it felt. Only you can read it."
+        c.title = L("Your month, looked back on")
+        c.body = L("A gentle look back at the month just gone — the few things that mattered, and how it felt. Only you can read it.")
         c.sound = .default
         c.userInfo = ["open": "daydiary-month"]
         var dc = DateComponents(); dc.day = 1; dc.hour = hour; dc.minute = minute
@@ -459,8 +459,8 @@ enum MonthReviewNotify {
 
     static func sendTest() {
         let c = UNMutableNotificationContent()
-        c.title = "Test — your month in review"
-        c.body = "This is what you'll get on the 1st. Tap it and your month's review opens."
+        c.title = AlertWords.test + L("Your month, looked back on")
+        c.body = L("This is what you'll get on the 1st. Tap it and your month's review opens.")
         c.sound = .default
         c.userInfo = ["open": "daydiary-month"]
         UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "month-review-test-\(UUID().uuidString)",

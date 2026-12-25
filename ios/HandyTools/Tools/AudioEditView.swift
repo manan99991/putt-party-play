@@ -15,26 +15,28 @@ struct AudioEditView: View {
         var seconds: (Double, Double) { self == .cut ? (0, 0) : self == .soft ? (0.4, 1.2) : (2, 4) }
     }
 
-    @State private var sourceURL: URL?
-    @State private var fileName = "Audio"
-    @State private var total: Double = 0
-    @State private var start: Double = 0
-    @State private var end: Double = 0
-    @State private var analysis: AudioEdit.Analysis?
-    @State private var bars: [Float] = []
-    @State private var reading: Double = 0
-    @State private var autoNote: String?
-    @State private var cutPauses = false
-    @State private var evenVolume = false
-    @State private var ends: Ends = .soft
-    @State private var format: AudioConvert.Format = .m4a
-    @State private var progress: Double = 0
-    @State private var working = false
-    @State private var resultURL: URL?
-    @State private var resultFacts: [String] = []
-    @State private var errorText: String?
+    @Kept("AudioEditView.sourceURL") private var sourceURL: URL?
+    @Kept("AudioEditView.fileName") private var fileName = "Audio"
+    @Kept("AudioEditView.total") private var total: Double = 0
+    @Kept("AudioEditView.start") private var start: Double = 0
+    @Kept("AudioEditView.end") private var end: Double = 0
+    @Kept("AudioEditView.analysis") private var analysis: AudioEdit.Analysis?
+    @Kept("AudioEditView.bars") private var bars: [Float] = []
+    @Kept("AudioEditView.reading") private var reading: Double = 0
+    @Kept("AudioEditView.autoNote") private var autoNote: String?
+    @Kept("AudioEditView.cutPauses") private var cutPauses = false
+    @Kept("AudioEditView.evenVolume") private var evenVolume = false
+    @Kept("AudioEditView.ends") private var ends: Ends = .soft
+    @Kept("AudioEditView.format") private var format: AudioConvert.Format = .m4a
+    @Kept("AudioEditView.cutOut") private var cutOut = false            // the chosen part goes, the rest stays
+    @Kept("AudioEditView.progress") private var progress: Double = 0
+    @Kept("AudioEditView.working") private var working = false
+    @Kept("AudioEditView.runTask") private var runTask: Task<Void, Never>?
+    @Kept("AudioEditView.resultURL") private var resultURL: URL?
+    @Kept("AudioEditView.resultFacts") private var resultFacts: [String] = []
+    @Kept("AudioEditView.errorText") private var errorText: String?
     @State private var showFiles = false
-    @State private var job: Task<Void, Never>?
+    @Kept("AudioEditView.job") private var job: Task<Void, Never>?
     @StateObject private var player = SlicePlayer()
 
     private let outputFormats: [AudioConvert.Format] = [.m4a, .wav]
@@ -49,9 +51,9 @@ struct AudioEditView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
+        .keepsWork("AudioEditView", page: "audioedit", title: "Trim & Fade", has: sourceURL != nil)
         .toolFiles(isPresented: $showFiles, accepts: [.audio, .movie, .mpeg4Movie]) { load($0) }
         .handoff("audioedit") { p in if let u = ToolHandoff.fileURL(p) { load(u) } }
-        .finishes(working, tool: "Trim & Fade")
         .onDisappear { player.stop() }
     }
 
@@ -98,7 +100,7 @@ struct AudioEditView: View {
                     }
                     .primaryButton().disabled(working)
                     .accessibilityIdentifier("audioedit-make")
-                    if working { ToolProgressBar(value: progress, label: "Making your clip…") }
+                    if working { ToolProgressBar(value: progress, label: "Making your clip…") ; StopJob { stop() } }
                 }
             }
         }
@@ -134,16 +136,30 @@ struct AudioEditView: View {
     // MARK: Waveform
 
     private var pauses: [Range<Double>] {
-        analysis?.pauses(from: start, to: end) ?? []
+        guard let a = analysis else { return [] }
+        return cutOut ? a.pauses(from: 0, to: start) + a.pauses(from: end, to: total) : a.pauses(from: start, to: end)
     }
+    /// How long what's kept is, before the pauses come out.
+    private var keptLength: Double { cutOut ? max(0, total - (end - start)) : end - start }
 
     private var waveCard: some View {
         let cuts = cutPauses ? pauses : []
         let saved = cuts.reduce(0) { $0 + ($1.upperBound - $1.lowerBound) }
-        let newLength = max(0, end - start - saved)
+        let newLength = max(0, keptLength - saved)
         return VStack(alignment: .leading, spacing: HandySpacing.s8) {
+            Segments("", selection: $cutOut) {
+                Text(L("Keep this part")).tag(false)
+                Text(L("Cut this part out")).tag(true)
+            }
+            .accessibilityIdentifier("audioedit-cutout")
+            .onChange(of: cutOut) { _, out in
+                // Nothing would be left if the whole recording is chosen: start with the middle of it.
+                if out { autoNote = nil }
+                if out, start < 0.5, end > total - 0.5 { start = total * 0.4; end = total * 0.6 }
+                edited()
+            }
             TrimWave(bars: bars, total: total, start: $start, end: $end, cuts: cuts,
-                     playhead: player.now, enabled: !working)
+                     playhead: player.now, enabled: !working, takesOut: cutOut)
                 .frame(height: 112)
                 .onChange(of: start) { _, _ in edited() }
                 .onChange(of: end) { _, _ in edited() }
@@ -152,17 +168,17 @@ struct AudioEditView: View {
                 Spacer(minLength: 0)
                 Button { listen() } label: {
                     Image(systemName: player.now == nil ? "play.fill" : "stop.fill")
-                        .font(.nunito(size: 18, weight: .semibold)).foregroundStyle(.white)
+                        .font(.nunito(size: 18, weight: .semibold)).foregroundStyle(HandyColor.onAccent)
                         .frame(width: 48, height: 48).background(HandyColor.accent, in: Circle())
                 }
-                .accessibilityLabel(L(player.now == nil ? "Play the part you're keeping" : "Stop"))
+                .accessibilityLabel(L(player.now == nil ? (cutOut ? "Play the part you're cutting out" : "Play the part you're keeping") : "Stop"))
                 Spacer(minLength: 0)
                 nudger(value: $end, label: "End", lo: start + 0.5, hi: total)
             }
             if let note = autoNote {
                 HStack(spacing: 6) {
                     Image(systemName: "sparkles").foregroundStyle(HandyColor.accent)
-                    Text(L(note)).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
+                    SayText(note).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
                         .fixedSize(horizontal: false, vertical: true)
                     Spacer(minLength: 4)
                     Button(L("Undo")) { start = 0; end = total; autoNote = nil }.textButton().font(HandyFont.micro)
@@ -226,11 +242,9 @@ struct AudioEditView: View {
             Divider()
             VStack(alignment: .leading, spacing: HandySpacing.s8) {
                 Text(L("Start and end")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
-                Picker("", selection: $ends) { ForEach(Ends.allCases) { Text(L($0.title)).tag($0) } }
-                    .pickerStyle(.segmented)
+                Segments("", selection: $ends) { ForEach(Ends.allCases) { Text(L($0.title)).tag($0) } }
                 Text(L("Save as")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
-                Picker("", selection: $format) { ForEach(outputFormats) { Text($0.title).tag($0) } }
-                    .pickerStyle(.segmented)
+                Segments("", selection: $format) { ForEach(outputFormats) { Text($0.title).tag($0) } }
                     .accessibilityIdentifier("audioedit-format")
                 Text(L(format == .m4a ? "Small, plays everywhere." : "Full quality, larger file."))
                     .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
@@ -279,6 +293,9 @@ struct AudioEditView: View {
 
     // MARK: - Actions
 
+    /// Stop: the page is free at once, what was picked stays, and whatever the stopped job still hands back is ignored.
+    private func stop() { runTask?.cancel(); runTask = nil; working = false; progress = 0; errorText = nil; HandyHaptics.light() }
+
     private func load(_ url: URL) {
         let access = url.startAccessingSecurityScopedResource()
         defer { if access { url.stopAccessingSecurityScopedResource() } }
@@ -290,7 +307,7 @@ struct AudioEditView: View {
         job?.cancel(); player.stop()
         sourceURL = took.url; fileName = took.name
         total = 0; start = 0; end = 0; analysis = nil; bars = []; reading = 0; autoNote = nil
-        cutPauses = false; evenVolume = false; ends = .soft
+        cutPauses = false; evenVolume = false; ends = .soft; cutOut = false
         clearResult()
         let local = took.url
         job = Task {
@@ -350,22 +367,23 @@ struct AudioEditView: View {
         let gainDB = evenVolume ? 20 * log10(Double(a.boost(from: start, to: end))) : 0
         let opts = AudioEdit.Options(start: start, end: end, fadeIn: fi, fadeOut: fo,
                                      removeSilence: cutPauses && !p.isEmpty, keepPause: 0.3,
-                                     normalize: evenVolume)
+                                     normalize: evenVolume, cutOut: cutOut)
         let target = format, name = safeName(fileName)
-        var facts = ["\(Self.clock(max(0, end - start - saved))) \(L("long"))"]
+        var facts = ["\(Self.clock(max(0, keptLength - saved))) \(L("long"))"]
+        if cutOut { facts.append("\(L("Cut out")) \(Self.clock(start)) – \(Self.clock(end))") }
         if !p.isEmpty { facts.append("\(p.count) \(L(p.count == 1 ? "pause cut" : "pauses cut"))") }
         if abs(gainDB) >= 1 { facts.append(String(format: "%+d dB", Int(gainDB.rounded()))) }
         if ends != .cut { facts.append(ends.title) }
-        Task {
+        runTask = Task {
             let outcome = await AudioEdit.edit(src, options: opts, format: target, analysis: a) { v in
                 Task { @MainActor in progress = v }
             }
             await MainActor.run {
+                if Task.isCancelled { return }      // stopped: this result is nobody's
                 working = false
                 switch outcome {
                 case .success(let tmp):
-                    let named = FileManager.default.temporaryDirectory.appendingPathComponent("\(name)-edited.\(target.ext)")
-                    try? FileManager.default.removeItem(at: named)
+                    let named = ResultFile.spot("\(name)-edited.\(target.ext)")
                     resultURL = (try? FileManager.default.moveItem(at: tmp, to: named)) != nil ? named : tmp
                     resultFacts = facts
                     HandyHaptics.success()
@@ -405,6 +423,7 @@ struct TrimWave: View {
     let cuts: [Range<Double>]
     let playhead: Double?
     let enabled: Bool
+    var takesOut = false      // the part between the handles goes, the rest stays
 
     var body: some View {
         GeometryReader { g in
@@ -416,7 +435,7 @@ struct TrimWave: View {
                     let step = size.width / CGFloat(n)
                     for (i, v) in bars.enumerated() {
                         let t = (Double(i) + 0.5) / Double(n) * total
-                        let inside = t >= start && t <= end
+                        let inside = (t >= start && t <= end) != takesOut
                         let cut = cuts.contains { $0.contains(t) }
                         let bh = max(3, CGFloat(v) * size.height * 0.9)
                         let r = CGRect(x: CGFloat(i) * step + step * 0.18, y: (size.height - bh) / 2,
@@ -440,7 +459,7 @@ struct TrimWave: View {
             .coordinateSpace(name: "trimwave")
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(L("Waveform. Drag the handles to choose the part to keep."))
+        .accessibilityLabel(L(takesOut ? "Waveform. Drag the handles to choose the part to cut out." : "Waveform. Drag the handles to choose the part to keep."))
     }
 
     private func handle(at px: CGFloat, h: CGFloat, w: CGFloat, isStart: Bool) -> some View {

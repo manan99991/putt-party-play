@@ -143,14 +143,16 @@ enum ContactsEngine {
         return true
     }
 
-    /// Safe to join without looking: the cards share a number or an email, or carry the same full name, or one adds
-    /// nothing. Two cards that only say "John", with different numbers, are shown but left for the person to decide.
+    /// Safe to join without looking: every card carries the same full name, or the same short name with a shared number or
+    /// email, or the names differ a little and an email is shared. A shared number never settles names that differ: "J Smith"
+    /// and "Jane Smith" on one landline may be two people. Those are shown, for the person to join one by one.
     static func sure(_ group: [ContactRec]) -> Bool {
         guard let first = group.first else { return false }
-        if nameWords(first.name).count >= 2 { return true }
+        let name = nameWords(first.name).sorted(), oneName = group.allSatisfy { nameWords($0.name).sorted() == name }
+        if oneName, name.count >= 2 { return true }
         let full = group.filter { !$0.numbers.isEmpty || !$0.emails.isEmpty }
-        func marks(_ r: ContactRec) -> Set<String> { Set(r.normNumbers()).union(r.emails.map { $0.lowercased() }) }
-        guard let base = full.first else { return true }
+        func marks(_ r: ContactRec) -> Set<String> { Set(r.emails.map { $0.lowercased() }).union(oneName ? r.normNumbers() : []) }
+        guard let base = full.first else { return oneName }
         let shared = marks(base)
         return full.dropFirst().allSatisfy { !marks($0).isDisjoint(with: shared) }
     }
@@ -192,40 +194,13 @@ enum ContactsEngine {
 
     /// Merge a duplicate group: build one contact with the union of names/numbers/emails, then remove
     /// the originals. The originals are kept in ContactsBin for 30 days first.
-    static func merge(_ group: [ContactRec]) throws {
+    static func merge(_ group: [ContactRec], name: String? = nil) throws {
         try ContactsBin.keep(ids: group.map(\.id))   // the originals are kept for 30 days before they go
         guard group.count > 1 else { return }
         let store = CNContactStore()
         let members = group.compactMap { try? store.unifiedContact(withIdentifier: $0.id, keysToFetch: fetchKeys + mergeKeys) }
         guard members.count > 1 else { return }
-
-        let merged = CNMutableContact()
-        let named = members.first { !$0.givenName.isEmpty || !$0.familyName.isEmpty } ?? members[0]
-        merged.givenName = named.givenName
-        merged.familyName = named.familyName
-        merged.organizationName = members.first { !$0.organizationName.isEmpty }?.organizationName ?? ""
-
-        var nums = Set<String>(); var mails = Set<String>()
-        for m in members {
-            for p in m.phoneNumbers where nums.insert(p.value.stringValue).inserted { merged.phoneNumbers.append(p) }
-            for e in m.emailAddresses where mails.insert(e.value as String).inserted { merged.emailAddresses.append(e) }
-        }
-
-        // The rest of the card, from the first duplicate that has it: a merge used to keep only the name, numbers and emails.
-        merged.middleName = named.middleName; merged.namePrefix = named.namePrefix; merged.nameSuffix = named.nameSuffix
-        merged.nickname = members.first { !$0.nickname.isEmpty }?.nickname ?? ""
-        merged.jobTitle = members.first { !$0.jobTitle.isEmpty }?.jobTitle ?? ""
-        merged.departmentName = members.first { !$0.departmentName.isEmpty }?.departmentName ?? ""
-        merged.birthday = members.compactMap(\.birthday).first
-        merged.imageData = members.compactMap(\.imageData).first
-        for m in members {
-            for p in m.postalAddresses where !merged.postalAddresses.contains(where: { $0.value == p.value }) { merged.postalAddresses.append(p) }
-            for u in m.urlAddresses where !merged.urlAddresses.contains(where: { $0.value == u.value }) { merged.urlAddresses.append(u) }
-            for d in m.dates where !merged.dates.contains(where: { $0.value == d.value }) { merged.dates.append(d) }
-            for r in m.contactRelations where !merged.contactRelations.contains(where: { $0.value == r.value }) { merged.contactRelations.append(r) }
-            for q in m.socialProfiles where !merged.socialProfiles.contains(where: { $0.value == q.value }) { merged.socialProfiles.append(q) }
-            for q in m.instantMessageAddresses where !merged.instantMessageAddresses.contains(where: { $0.value == q.value }) { merged.instantMessageAddresses.append(q) }
-        }
+        let merged = joined(members, name: name)
 
         // Every linked card of each duplicate (iCloud + Gmail + …), found before the merged one exists — deleting only
         // the card you see left a linked one to show up again (29 Nov).
@@ -235,6 +210,61 @@ enum ContactsEngine {
         save.add(merged, toContainerWithIdentifier: nil)
         for c in (cards.isEmpty ? members : Array(cards.values)) { if let del = c.mutableCopy() as? CNMutableContact { save.delete(del) } }
         try store.execute(save)
+    }
+
+    /// What merging makes, to look at first.
+    struct Joined: Equatable { var names: [String]; var company = ""; var lines: [String] = []; var photo: Data? }
+    static func preview(_ group: [ContactRec]) -> Joined? {
+        let store = CNContactStore(), members = group.compactMap { try? store.unifiedContact(withIdentifier: $0.id, keysToFetch: fetchKeys + mergeKeys) }
+        return members.count > 1 ? shown(joined(members), of: members) : nil
+    }
+    static func shown(_ m: CNContact, of members: [CNContact]) -> Joined {
+        var lines = m.phoneNumbers.map { "☎︎ " + $0.value.stringValue } + m.emailAddresses.map { "✉︎ " + ($0.value as String) }
+        lines += m.postalAddresses.map { "⌂ " + CNPostalAddressFormatter.string(from: $0.value, style: .mailingAddress).replacingOccurrences(of: "\n", with: ", ") }
+        lines += m.urlAddresses.map { $0.value as String }
+        if let b = m.birthday, let d = Calendar.current.date(from: b) { lines.append("🎂 " + (b.year == nil ? d.formatted(Date.FormatStyle(locale: Localizer.shared.locale).day().month(.wide)) : d.saidDay)) }
+        return Joined(names: names(members), company: [m.jobTitle, m.organizationName].filter { !$0.isEmpty }.joined(separator: ", "), lines: lines, photo: m.imageData)
+    }
+    static func fullName(_ c: CNContact) -> String { [c.namePrefix, c.givenName, c.middleName, c.familyName, c.nameSuffix].filter { !$0.isEmpty }.joined(separator: " ") }
+    /// The names on the cards, the best first: the fullest, and written normally rather than in capitals.
+    static func names(_ members: [CNContact]) -> [String] {
+        var seen = Set<String>()
+        return members.map(fullName).filter { !$0.isEmpty && seen.insert($0).inserted }.sorted { a, b in
+            func shouts(_ s: String) -> Bool { let l = s.filter(\.isLetter); return l == l.uppercased() || l == l.lowercased() }
+            return shouts(a) != shouts(b) ? !shouts(a) : nameWords(a).joined().count > nameWords(b).joined().count
+        }
+    }
+
+    /// One card out of several: the chosen (or fullest) name, every number and address once, and the rest from the first card that has it.
+    static func joined(_ members: [CNContact], name: String? = nil) -> CNMutableContact {
+        let merged = CNMutableContact(), best = name ?? names(members).first
+        let named = members.first { fullName($0) == best } ?? members.first { !$0.givenName.isEmpty || !$0.familyName.isEmpty } ?? members[0]
+        merged.givenName = named.givenName; merged.familyName = named.familyName
+        merged.organizationName = members.first { !$0.organizationName.isEmpty }?.organizationName ?? ""
+        // 24 Dec: "+1 630 555 0100" and "(630) 555-0100" both stayed. The fuller writing stays, with its label.
+        for m in members {
+            for p in m.phoneNumbers {
+                if let i = merged.phoneNumbers.firstIndex(where: { ContactTidy.same($0.value.stringValue, p.value.stringValue) }) {
+                    if ContactTidy.digits(p.value.stringValue).count > ContactTidy.digits(merged.phoneNumbers[i].value.stringValue).count { merged.phoneNumbers[i] = CNLabeledValue(label: p.label ?? merged.phoneNumbers[i].label, value: p.value) }
+                } else { merged.phoneNumbers.append(p) }
+            }
+            for e in m.emailAddresses where !merged.emailAddresses.contains(where: { ($0.value as String).lowercased() == (e.value as String).lowercased() }) { merged.emailAddresses.append(e) }
+        }
+        merged.middleName = named.middleName; merged.namePrefix = named.namePrefix; merged.nameSuffix = named.nameSuffix
+        merged.nickname = members.first { !$0.nickname.isEmpty }?.nickname ?? ""
+        merged.jobTitle = members.first { !$0.jobTitle.isEmpty }?.jobTitle ?? ""
+        merged.departmentName = members.first { !$0.departmentName.isEmpty }?.departmentName ?? ""
+        merged.birthday = members.compactMap(\.birthday).first
+        merged.imageData = members.compactMap(\.imageData).max { $0.count < $1.count }
+        for m in members {
+            for p in m.postalAddresses where !merged.postalAddresses.contains(where: { $0.value == p.value }) { merged.postalAddresses.append(p) }
+            for u in m.urlAddresses where !merged.urlAddresses.contains(where: { $0.value == u.value }) { merged.urlAddresses.append(u) }
+            for d in m.dates where !merged.dates.contains(where: { $0.value == d.value }) { merged.dates.append(d) }
+            for r in m.contactRelations where !merged.contactRelations.contains(where: { $0.value == r.value }) { merged.contactRelations.append(r) }
+            for q in m.socialProfiles where !merged.socialProfiles.contains(where: { $0.value == q.value }) { merged.socialProfiles.append(q) }
+            for q in m.instantMessageAddresses where !merged.instantMessageAddresses.contains(where: { $0.value == q.value }) { merged.instantMessageAddresses.append(q) }
+        }
+        return merged
     }
 
     /// Export every contact to a .vcf backup file and return its URL (to share or save).

@@ -12,7 +12,9 @@ struct ContactsView: View {
     @State private var busy = false
     @State private var error: String?
     @State private var backupURL: URL?
-    @State private var pendingMerge: [ContactRec]?
+    @State private var pendingMerge: MergeGroup?
+    @State private var tidyNames = false
+    struct MergeGroup: Identifiable { let id = UUID(); let recs: [ContactRec] }
     @State private var pendingMergeAll: [[ContactRec]]?
     @State private var mergeProgress: String?
     @State private var tidy: TidyGroup?
@@ -29,7 +31,7 @@ struct ContactsView: View {
     struct TidyGroup: Identifiable { let id = UUID(); let title: String; let icon: String; let recs: [ContactRec]; let deletable: Bool }
 
     var body: some View {
-        ToolPage(title: "Contacts", subtitle: "Find anyone by what they have or what's missing, then send, save, back up or fix them together. Duplicates merged, backups on a schedule. All on your phone.", working: busy) {
+        ToolPage(title: "Contacts", subtitle: "Find people by what they have or what's missing. Send, save or fix them together.", working: busy) {
             HowTo("contacts", [
                 "Find contacts that…: tap any box — No email, Has a company, No birthday… — to see just those people.",
                 "They open all ticked: send them to someone, save a spreadsheet, back up, mark, group, fix or delete them together.",
@@ -47,6 +49,16 @@ struct ContactsView: View {
                 Text(L("Clean up")).font(HandyFont.title).padding(.top, HandySpacing.s8)
                 if scanning { HStack { BusySpinner(); Text(L("Reading your contacts…")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) } }
                 if let r = report { reportBody(r) }
+                Button { tidyNames = true } label: {
+                    HStack {
+                        Image(systemName: "textformat").font(.nunito(size: 22)).foregroundStyle(HandyColor.accent).frame(width: 30)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(L("Tidy names and numbers")).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
+                            Text(L("Names in capitals, mistyped emails, numbers saved twice.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                        }
+                        Spacer(); Image(systemName: "chevron.right").foregroundStyle(HandyColor.textSecondary)
+                    }.cardStyle(padding: HandySpacing.s12)
+                }.buttonStyle(.plain).accessibilityIdentifier("tidy-names")
                 Button { showTransfer = true } label: {
                     HStack {
                         Image(systemName: "arrow.left.arrow.right.circle.fill").font(.nunito(size: 26)).foregroundStyle(HandyColor.accent)
@@ -57,7 +69,7 @@ struct ContactsView: View {
                         Spacer(); Image(systemName: "chevron.right").foregroundStyle(HandyColor.textSecondary)
                     }.cardStyle(padding: HandySpacing.s12)
                 }.buttonStyle(.plain).accessibilityIdentifier("move-contacts")
-                if let error { Text(L(error)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+                if let error { SayText(error).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
                 Text(L("Back up")).font(HandyFont.title).padding(.top, HandySpacing.s8)
                 autoBackupCard
                 RecentlyDeletedContacts()
@@ -86,18 +98,14 @@ struct ContactsView: View {
                 MailComposer(subject: "My contacts backup", body: "Attached is a backup of my contacts (.vcf). Keep it somewhere safe.", attachment: url)
             }
         }
-        .confirmationDialog(L("Merge these contacts?"),
-                            isPresented: Binding(get: { pendingMerge != nil }, set: { if !$0 { pendingMerge = nil } }),
-                            titleVisibility: .visible) {
-            Button("Merge \(pendingMerge?.count ?? 0) into one", role: .destructive) { if let g = pendingMerge { doMerge(g) }; pendingMerge = nil }
-            Button(L("Cancel"), role: .cancel) { pendingMerge = nil }
-        } message: {
-            Text(L("Every number and email is kept on one contact; the duplicates are removed. A copy of each is kept in Recently deleted for 30 days."))
+        .sheet(item: $pendingMerge) { g in MergePreview(group: g.recs) { name in doMerge(g.recs, name: name) } }
+        .sheet(isPresented: $tidyNames) {
+            ContactsTidyNames(backup: { do { _ = try await autoBackup.runBackup(); return true } catch { return false } }, changed: { scan() })
         }
         .confirmationDialog(L("Merge all duplicate groups?"),
                             isPresented: Binding(get: { pendingMergeAll != nil }, set: { if !$0 { pendingMergeAll = nil } }),
                             titleVisibility: .visible) {
-            Button("Merge all \(pendingMergeAll?.count ?? 0) groups", role: .destructive) { if let gs = pendingMergeAll { doMergeAll(gs) }; pendingMergeAll = nil }
+            Button(L("Merge all \(pendingMergeAll?.count ?? 0) groups"), role: .destructive) { if let gs = pendingMergeAll { doMergeAll(gs) }; pendingMergeAll = nil }
             Button(L("Cancel"), role: .cancel) { pendingMergeAll = nil }
         } message: {
             Text(L("Each group collapses to one contact, keeping every number and email. A copy of each is kept in Recently deleted for 30 days."))
@@ -128,7 +136,7 @@ struct ContactsView: View {
 
     @ViewBuilder private func reportBody(_ r: ContactsReport) -> some View {
         HStack {
-            Text("\(r.total) contacts · \(r.duplicateCount) duplicate\(r.duplicateCount == 1 ? "" : "s")")
+            Text(L("\(r.total) contacts · \(r.duplicateCount) duplicate\(r.duplicateCount == 1 ? "" : "s")"))
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
             Spacer()
             Button { scan() } label: { Label(L("Rescan"), systemImage: "arrow.clockwise") }.textButton().disabled(scanning || busy)
@@ -158,8 +166,8 @@ struct ContactsView: View {
                         if !rec.subtitle.isEmpty { Text(rec.subtitle).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
                     }.frame(maxWidth: .infinity, alignment: .leading)
                 }
-                Button { pendingMerge = g } label: {
-                    Label("Merge \(g.count) into one", systemImage: "arrow.triangle.merge").frame(maxWidth: .infinity)
+                Button { pendingMerge = MergeGroup(recs: g) } label: {
+                    Label(L("See the merged card"), systemImage: "arrow.triangle.merge").frame(maxWidth: .infinity)
                 }.secondaryButton().disabled(busy)
             }.cardStyle()
         }
@@ -246,7 +254,7 @@ struct ContactsView: View {
                     .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
                 HStack(spacing: HandySpacing.s8) {
                     if MailComposer.canSend { Button { showMail = true } label: { Label(L("Email a copy"), systemImage: "envelope") }.compactButton() }
-                    if let u = autoBackup.lastBackupURL { ShareLink(item: u) { Label(L("Share the backup"), systemImage: "square.and.arrow.up") }.compactButton() }
+                    if let u = autoBackup.lastBackupURL { ShareButton(item: u) { Label(L("Share the backup"), systemImage: "square.and.arrow.up") }.compactButton() }
                 }
             }
         }.cardStyle(padding: HandySpacing.s12)
@@ -276,7 +284,7 @@ struct ContactsView: View {
                     Button { showMail = true } label: { Label(L("Email me the copy now"), systemImage: "envelope.fill").frame(maxWidth: .infinity) }
                         .primaryButton().accessibilityIdentifier("backup-request-email")
                 } else if let u = autoBackup.lastBackupURL {
-                    ShareLink(item: u) { Label(L("Send me the copy"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }
+                    ShareButton(item: u) { Label(L("Send me the copy"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }
                         .primaryButton().accessibilityIdentifier("backup-request-share")
                 }
             }
@@ -301,11 +309,11 @@ struct ContactsView: View {
         catch { /* silent — the manual button and reminder still cover the user */ }
     }
 
-    private func doMerge(_ g: [ContactRec]) {
+    private func doMerge(_ g: [ContactRec], name: String? = nil) {
         busy = true; error = nil
         Task {
             do {
-                try await Task.detached { try ContactsEngine.merge(g) }.value
+                try await Task.detached { try ContactsEngine.merge(g, name: name) }.value
                 await MainActor.run { busy = false; HandyHaptics.success(); NotificationCenter.default.post(name: .contactsBinChanged, object: nil); DeletedNote.show(.contacts); scan() }
             } catch {
                 await MainActor.run { self.error = "Couldn't merge those contacts."; busy = false }
@@ -373,14 +381,14 @@ private struct ContactsTidySheet: View {
         .safeAreaInset(edge: .bottom) {
             HStack(spacing: HandySpacing.s8) {
                 if let url = shareURL {
-                    ShareLink(item: url) { Label(L("Share .vcf"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
+                    ShareButton(item: url) { Label(L("Share .vcf"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
                 } else {
                     Button { exportGroup() } label: {
                         HStack { if busy { BusySpinner() }; Label(L("Export (.vcf)"), systemImage: "square.and.arrow.up") }.frame(maxWidth: .infinity)
                     }.secondaryButton().disabled(busy)
                 }
                 if group.deletable {
-                    Button(role: .destructive) { confirmDelete = true } label: { Label("Delete \(group.recs.count)", systemImage: "trash").frame(maxWidth: .infinity) }.primaryButton().disabled(busy)
+                    Button(role: .destructive) { confirmDelete = true } label: { Label(L("Delete \(group.recs.count)"), systemImage: "trash").frame(maxWidth: .infinity) }.primaryButton().disabled(busy)
                 }
             }.padding(HandySpacing.s12).background(.ultraThinMaterial)
         }
@@ -388,7 +396,7 @@ private struct ContactsTidySheet: View {
             AppleContactCard(close: { editing = nil; onChanged() }) { ContactEditor(id: t.id) { editing = nil; onChanged() } }
         }
         .confirmationDialog("Delete \(group.recs.count) empty contacts?", isPresented: $confirmDelete, titleVisibility: .visible) {
-            Button("Delete \(group.recs.count)", role: .destructive) { deleteAll() }
+            Button(L("Delete \(group.recs.count)"), role: .destructive) { deleteAll() }
             Button(L("Cancel"), role: .cancel) {}
         } message: { Text(L("They have no name and no number. They're kept in Recently deleted for 30 days.")) }
     }

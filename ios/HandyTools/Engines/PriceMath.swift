@@ -14,6 +14,22 @@ enum PriceMath {
         return Sale(final: p + tax, saved: price - p, realPercent: (1 - p / price) * 100, tax: tax)
     }
 
+    /// One line of a shopping cart, kept between visits.
+    struct CartLine: Identifiable, Equatable, Codable { var id = UUID(); var name = ""; var price = ""; var count = 1 }
+    /// What the cart comes to at the till: each price times how many, then sales tax on top.
+    static func cart(_ lines: [CartLine], taxPercent: Double = 0) -> (goods: Double, tax: Double, total: Double) {
+        let goods = lines.reduce(0) { $0 + (PriceBrain.price($1.price) ?? 0) * Double(max(1, $1.count)) }
+        let tax = (goods * max(0, taxPercent)).rounded() / 100
+        return (goods, tax, goods + tax)
+    }
+    static func cartText(_ lines: [CartLine], taxPercent: Double) -> String {
+        let t = cart(lines, taxPercent: taxPercent)
+        return (lines.filter { !$0.name.isEmpty || PriceBrain.price($0.price) != nil }.map { l in
+            let p = PriceBrain.price(l.price) ?? 0
+            return "\(l.name.isEmpty ? L("Item") : l.name)\(l.count > 1 ? " × \(l.count)" : ""): \(PriceBrain.money(p * Double(max(1, l.count))))"
+        } + ["\(L("Total")): \(PriceBrain.money(t.total))"]).joined(separator: "\n")
+    }
+
     static func percent(_ v: Double) -> String {
         let r = (v * 10).rounded() / 10
         return r == r.rounded() ? String(Int(r)) : String(format: "%.1f", r)

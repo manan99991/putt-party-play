@@ -26,9 +26,9 @@ enum ParkingMeter {
 
     /// The words, with how far away the car is when we know it.
     static func messages(lead: Int, walk: String?) -> (soon: (String, String), end: (String, String)) {
-        let away = walk.map { " Your car is \($0) away." } ?? ""
-        return (("Parking ends in \(lead) minutes", "Time to head back.\(away) Tap for walking directions."),
-                ("Parking time is up", "Your meter just ran out.\(away) Tap for walking directions."))
+        let away = walk.map { " " + String(format: L("Your car is %@ away."), $0) } ?? "", tap = " " + L("Tap for walking directions.")
+        return ((String(format: L("Parking ends in %d minutes"), lead), L("Time to head back.") + away + tap),
+                (L("Parking time is up"), L("Your meter just ran out.") + away + tap))
     }
 
     static func schedule(ends: Date, lead: Int, walk: String?) async {
@@ -58,7 +58,7 @@ enum ParkingMeter {
     static func testRun(walk: String?) async {
         let m = messages(lead: lead, walk: walk).soon
         let c = UNMutableNotificationContent()
-        c.title = "Test · " + m.0; c.body = m.1; c.sound = .default
+        c.title = L("Test") + " · " + m.0; c.body = m.1; c.sound = .default
         c.userInfo = ["open": "gpsdash"]
         try? await UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "park-meter-test-\(UUID().uuidString)", content: c,
                                                                                 trigger: UNTimeIntervalNotificationTrigger(timeInterval: 5, repeats: false)))

@@ -54,7 +54,7 @@ struct WatchCard: View {
                         note = L("Test sent — it arrives in 5 seconds. That's what you'll see when it crosses."); note = await NotifyCheck.report()
                     }
                 } label: { Label(L("Test run"), systemImage: "checkmark.seal").frame(maxWidth: .infinity) }.secondaryButton()
-                if let note { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.success) }
+                if let note { SayText(note).font(HandyFont.caption).foregroundStyle(HandyColor.success) }
             }
         }
         .cardStyle()
@@ -121,12 +121,12 @@ struct PriceWatchView: View {
             }
             Text(L(p.watch.condition == .changes ? "Tells you when it changes" : "Tells you when it \(p.watch.condition.label) \(NumberReader.plain(p.watch.value))"))
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
-            if let problem = p.problem { Text(L(problem)).font(HandyFont.caption).foregroundStyle(HandyColor.danger).fixedSize(horizontal: false, vertical: true) }
+            if let problem = p.problem { SayText(problem).font(HandyFont.caption).foregroundStyle(HandyColor.danger).fixedSize(horizontal: false, vertical: true) }
             else if let t = p.lastChecked { Text("\(L("Checked")) \(t.formatted(.relative(presentation: .named)))").font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary) }
             HStack {
                 Button { openURL(p.url) } label: { Label(L("Open page"), systemImage: "safari") }.compactButton()
                 Spacer()
-                Button(role: .destructive) { pages.removeAll { $0.id == p.id }; PageWatcher.save(pages) } label: { Image(systemName: "trash").accessibilityLabel(L("Stop watching")) }.compactButton()
+                Button(role: .destructive) { AppBin.keep(.watch, title: p.name, item: p); pages.removeAll { $0.id == p.id }; PageWatcher.save(pages) } label: { Image(systemName: "trash").accessibilityLabel(L("Stop watching")) }.compactButton()
             }
         }
         .cardStyle(padding: HandySpacing.s12)
@@ -167,7 +167,7 @@ struct PriceWatchView: View {
                                 Task { await testNow() }
                             } label: {
                                 VStack(alignment: .leading, spacing: 1) {
-                                    Text("$" + NumberReader.plain(c.value)).font(HandyFont.bodyStrong.monospacedDigit())
+                                    Text(NumberReader.plain(c.value)).font(HandyFont.bodyStrong.monospacedDigit())
                                     if !c.words.isEmpty { Text(c.words).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).lineLimit(1) }
                                 }
                                 .padding(.horizontal, 10).padding(.vertical, 6)
@@ -214,7 +214,7 @@ struct PriceWatchView: View {
             var m = WatchMemory()
             let past = watch.condition != .changes && NumberReader.evaluate(watch, value: v, memory: &m)
             let near = watch.near.trimmingCharacters(in: .whitespaces)
-            found = "\(L("Found")) $\(NumberReader.plain(v))\(near.isEmpty ? "" : " " + L("next to") + " “\(near)”"). " + (watch.condition == .changes ? L("You'll hear when it changes.")
+            found = "\(L("Found")) \(NumberReader.plain(v))\(near.isEmpty ? "" : " " + L("next to") + " “\(near)”"). " + (watch.condition == .changes ? L("You'll hear when it changes.")
                     : (past ? L("It's already past your number — you'd get an alert on the first check.") : L("Not past your number yet — you'll get one alert when it is.")))
             if valueText.isEmpty, watch.condition == .below { valueText = NumberReader.plain((v * 0.9).rounded()) }
         } else {

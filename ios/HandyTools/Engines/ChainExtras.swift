@@ -15,7 +15,7 @@ extension Block {
 extension Chain {
     /// nil when every step works on this phone; otherwise a sentence naming the first one that doesn't.
     var unavailable: String? {
-        for s in steps { if let why = s.block.unavailable { return "\(s.block.title) isn't available on this phone. \(why)" } }
+        for s in steps { if let why = s.block.unavailable { return LF("%@ isn't available on this phone.", L(s.block.title)) + " " + L(why) } }
         return nil
     }
 }
@@ -61,7 +61,7 @@ enum ChainExtras {
         case (.pdfShrink, .file(let d, _)):
             guard PDFDocument(data: d) != nil else { return .failure(.invalid(cantOpen(b))) }
             // Best effort: the smallest copy that fits the limit, or the smallest one this PDF allows. Never bigger than it came in.
-            var target = ChainText.pdfLimit(step.settings["mb"]) * 1_000_000   // "1 MB" as upload sites count it, same as photos
+            var target = ChainText.bytes(ChainText.pdfLimit(step.settings["mb"]))   // "1 MB" as upload sites count it, same as photos
             while target < d.count {
                 if let out = await SizeTarget.pdf(d, targetBytes: target), out.count < d.count { return .success(.file(out, ext: "pdf")) }
                 target *= 2
@@ -95,13 +95,9 @@ enum ChainExtras {
             return .success(.file(data, ext: "pdf"))
 
         case (.pdfText, .file(let d, _)):
-            guard let doc = PDFDocument(data: d), doc.pageCount > 0 else { return .failure(.invalid(cantOpen(b))) }
-            var words = (doc.string ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
-            if words.isEmpty {
-                // A scan has no words of its own, so read its pages as pictures (the first 20).
-                words = (0..<min(doc.pageCount, 20)).compactMap { doc.page(at: $0) }.map { ChainRunner.rows(DocEngine.recognize(picture(of: $0))) }
-                    .joined(separator: "\n\n").trimmingCharacters(in: .whitespacesAndNewlines)
-            }
+            guard let doc = PDFDocument(data: d), doc.pageCount > 0, !doc.isLocked else { return .failure(.invalid(cantOpen(b))) }
+            // The same reader as "PDF to Word or photos": every page, typed or scanned.
+            let words = DocEngine.pdfText(d).trimmingCharacters(in: .whitespacesAndNewlines)
             return words.isEmpty ? .failure(.invalid("Read the PDF's words found no words in that PDF.")) : .success(.text(words))
 
         default:
@@ -111,7 +107,7 @@ enum ChainExtras {
         }
     }
 
-    private static func cantOpen(_ b: Block) -> String { "\(b.title) couldn't open that PDF. It may be damaged or locked with a password." }
+    private static func cantOpen(_ b: Block) -> String { LF("%@ couldn't open that PDF. It may be damaged or locked with a password.", L(b.title)) }
 
     // MARK: codes
 
@@ -130,7 +126,7 @@ enum ChainExtras {
         for revision in [VNDetectBarcodesRequest.currentRevision, VNDetectBarcodesRequestRevision1] {
             let request = VNDetectBarcodesRequest()
             request.revision = revision
-            try? VNImageRequestHandler(cgImage: cg, orientation: .up).perform([request])
+            try? VNImageRequestHandler(cgImage: cg, orientation: .up).look([request])
             let found = (request.results ?? []).filter { !($0.payloadStringValue ?? "").isEmpty }
             if let hit = found.first(where: { $0.symbology == .qr }) ?? found.first { return hit.payloadStringValue }
         }
@@ -143,7 +139,8 @@ enum ChainExtras {
     static func fetch(_ url: URL) async -> String? {
         var request = URLRequest(url: url, timeoutInterval: 20)
         request.setValue("Mozilla/5.0 (Mobile) Tenzy", forHTTPHeaderField: "User-Agent")
-        guard let (data, response) = try? await URLSession.shared.data(for: request) else { return nil }
+        let ask = request
+        guard let (data, response) = await Deadline.wait(for: .network, 25, { try? await URLSession.shared.data(for: ask) }) ?? nil else { return nil }
         if let http = response as? HTTPURLResponse, !(200..<300).contains(http.statusCode) { return nil }
         guard data.count < 6_000_000 else { return nil }
         return String(data: data, encoding: .utf8) ?? String(data: data, encoding: .isoLatin1)

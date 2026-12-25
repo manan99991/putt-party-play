@@ -135,7 +135,7 @@ struct WorkingCard: View {
                 .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(L("Working on it")).font(HandyFont.cardTitle).foregroundStyle(HandyColor.textPrimary)
-                    if let note { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true) }
+                    if let note { SayText(note).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true) }
                 }
                 Spacer(minLength: 0)
             }

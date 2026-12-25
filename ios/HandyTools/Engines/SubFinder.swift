@@ -60,7 +60,7 @@ enum SubFinder {
         Service(name: "Zoom", match: ["ZOOM.US", "ZOOM VIDEO"], cancel: nil),
     ]
 
-    struct Charge: Equatable { var line: String; var name: String; var amount: Double; var date: Date? }
+    struct Charge: Equatable { var line: String; var name: String; var amount: Double; var date: Date?; var currency: String? = nil }
 
     struct Sub: Identifiable, Equatable, Codable {
         var id: String { name }
@@ -71,10 +71,16 @@ enum SubFinder {
         var times: Int
         var cancelURL: URL?
         var known: Bool
-        var perYear: Double { yearly ? amount : amount * 12 }
-        var perMonth: Double { yearly ? amount / 12 : amount }
+        var every: PayEvery?
+        var currency: String?
+        /// What it cost before the last rise or drop.
+        var was: Double?
+        var byHand: Bool?
+        var rate: PayEvery { every ?? (yearly ? .yearly : .monthly) }
+        var perYear: Double { amount * rate.perYear }
+        var perMonth: Double { perYear / 12 }
         /// When it should charge again: a month (or a year) after the last charge.
-        func next(cal: Calendar = .current) -> Date? { lastCharged.flatMap { cal.date(byAdding: yearly ? .year : .month, value: 1, to: $0) } }
+        func next(cal: Calendar = .current) -> Date? { lastCharged.flatMap { rate.after($0, cal: cal) } }
     }
 
     /// "$15.49", "15.49", "-15.49", "15,49 €", "£7.99" → the number. Statement money always has two decimals.
@@ -128,8 +134,8 @@ enum SubFinder {
             if amts.isEmpty, i + 1 < lines.count, service(for: l) != nil { amts = amounts(in: lines[i + 1]) }
             guard let amt = amts.last else { continue }
             let d = date(in: l, now: now) ?? (i > 0 ? date(in: lines[i - 1], now: now) : nil)
-            if let s = service(for: l) { out.append(Charge(line: l, name: s.name, amount: amt, date: d)) }
-            else if let m = merchant(l) { out.append(Charge(line: l, name: m, amount: amt, date: d)) }
+            if let s = service(for: l) { out.append(Charge(line: l, name: s.name, amount: amt, date: d, currency: currency(in: l) ?? (i + 1 < lines.count ? currency(in: lines[i + 1]) : nil))) }
+            else if let m = merchant(l) { out.append(Charge(line: l, name: m, amount: amt, date: d, currency: currency(in: l))) }
         }
         return out
     }
@@ -162,6 +168,22 @@ enum SubFinder {
             let last = days.max()
             subs[c.name] = Sub(name: c.name, amount: c.amount, yearly: false, lastCharged: last, times: group.count, cancelURL: nil, known: false)
         }
+        // Unknown merchants whose price went up: at least three charges in an even rhythm, never far apart in price.
+        for (name, group) in Dictionary(grouping: others, by: \.name) {
+            let dated = group.filter { $0.date != nil }.sorted { $0.date! < $1.date! }
+            guard dated.count >= 3, let every = PayEvery.rhythm(dated.map { $0.date! }), every != .weekly, let lo = dated.map(\.amount).min(), let hi = dated.map(\.amount).max(), hi <= lo * 1.35, let c = dated.last else { continue }
+            subs[name] = Sub(name: name, amount: c.amount, yearly: every == .yearly, lastCharged: c.date, times: dated.count, cancelURL: nil, known: false)
+        }
+        // How often, in what money, and whether the price changed: from every charge of the same name.
+        for (name, group) in Dictionary(grouping: cs, by: \.name) {
+            guard var s = subs[name] else { continue }
+            s.currency = group.last { $0.currency != nil }?.currency
+            if let r = PayEvery.rhythm(group.compactMap(\.date)) { s.every = r; s.yearly = r == .yearly }
+            let dated = group.filter { $0.date != nil }.sorted { $0.date! < $1.date! }
+            // Two plans of one company on the same day aren't a rise.
+            if Set(dated.map { Calendar.current.startOfDay(for: $0.date!) }).count == dated.count, let before = dated.last(where: { $0.amount != s.amount })?.amount, s.every != nil { s.was = before }
+            subs[name] = s
+        }
         return subs.values.sorted { $0.perYear > $1.perYear }
     }
 
@@ -170,6 +192,17 @@ enum SubFinder {
         var c = URLComponents(string: "https://www.google.com/search")!
         c.queryItems = [URLQueryItem(name: "q", value: "how to cancel \(s.name) subscription")]
         return c.url!
+    }
+
+    /// When to remind someone about a renewal: 9 in the morning two days before, or the next chance there still is (the day
+    /// before, that morning, or in an hour). nil once the day is over. 22 Dec: anything renewing within two days got no
+    /// reminder and no word about it.
+    static func reminder(before next: Date, now: Date = Date(), cal: Calendar = .current) -> (at: Date, days: Int)? {
+        for days in [2, 1, 0] {
+            if let day = cal.date(byAdding: .day, value: -days, to: next), let at = cal.date(bySettingHour: 9, minute: 0, second: 0, of: day), at > now { return (at, days) }
+        }
+        let soon = now.addingTimeInterval(3600)
+        return cal.isDate(soon, inSameDayAs: next) ? (soon, 0) : nil
     }
 
     static func money(_ v: Double) -> String {

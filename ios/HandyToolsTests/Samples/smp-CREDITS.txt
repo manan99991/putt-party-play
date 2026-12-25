@@ -1,0 +1,16 @@
+What the output tests are run on. Nothing here is a private photo.
+face-1, face-2: made by an image model, not real people (the app's own sample pictures).
+plainface-1 to -3: made by an image model on a plain white background, not real people.
+face-3: NASA portrait of Eileen Collins, public domain.
+receipt-*, menu-*, poster-*, todo-*, schedule-*, calendar-*: drawn by us, all names and places invented.
+speech-*.wav: made with the flite speech synthesizer. The words:
+  one: The quarterly numbers look good. We will send the report to the whole team on Monday morning.
+  two: Please remember to water the plants in the kitchen, and close the back window before you leave.
+  three: The train to the coast leaves at a quarter past nine from platform four, so we should meet at eight thirty.
+  four: I spoke to the plumber today. He can come on Thursday between ten and twelve, and it will cost ninety dollars.
+pdf-*: made by us.
+redfilm: made by us with ffmpeg: two seconds red, two green, two blue, one key picture at the very start.
+redtrim: made by us (Android tests' trimmed-hidden-red.mp4).
+detail: made by us from poster-jazz, with a made-up place and date in it.
+life: made by us from face-2.
+placed*: made by us (Android tests' located films, with a made-up place added in every spot a phone writes it).

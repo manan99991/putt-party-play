@@ -35,7 +35,7 @@ enum PhotoCleaner {
     // MARK: access
 
     static func authorize() async -> PHAuthorizationStatus {
-        await withCheckedContinuation { cont in
+        await withCheckedContinuation { cont in      // waits: a person
             PHPhotoLibrary.requestAuthorization(for: .readWrite) { cont.resume(returning: $0) }
         }
     }
@@ -72,6 +72,19 @@ enum PhotoCleaner {
         o.sortDescriptors = [NSSortDescriptor(key: "creationDate", ascending: false)]
         return collect(PHAsset.fetchAssets(with: .image, options: o))
     }
+
+    enum VideoKind { case large, received, screen }
+    static func videos(_ k: VideoKind) -> [Item] { k == .screen ? screenRecordings() : videos(receivedOnly: k == .received) }
+    /// Made with iPhone's own screen recorder, known by the name it gives them ("RPReplay_Final…").
+    static func screenRecordings() -> [Item] {
+        let o = PHFetchOptions(); o.sortDescriptors = [NSSortDescriptor(key: "creationDate", ascending: false)]
+        var out: [Item] = []
+        PHAsset.fetchAssets(with: .video, options: o).enumerateObjects { a, _, _ in
+            if isScreenRecording(PHAssetResource.assetResources(for: a).first?.originalFilename ?? "") { out.append(Item(asset: a, bytes: estimatedBytes(of: a))) }
+        }
+        return out
+    }
+    static func isScreenRecording(_ name: String) -> Bool { name.lowercased().hasPrefix("rpreplay") || name.lowercased().hasPrefix("screenrecording") }
 
     /// Videos worth clearing. `receivedOnly == false`: large videos (≥20 MB), any source — the big
     /// files. `receivedOnly == true`: videos that didn't come from this phone's camera (saved,
@@ -128,12 +141,17 @@ enum PhotoCleaner {
         let full = PHImageRequestOptions()
         full.isSynchronous = true; full.deliveryMode = .highQualityFormat; full.resizeMode = .fast; full.isNetworkAccessAllowed = false
         func thumb(_ a: PHAsset) -> CGImage? {
-            var image: UIImage?
-            mgr.requestImage(for: a, targetSize: CGSize(width: 160, height: 160), contentMode: .aspectFit, options: req) { im, _ in image = im }
-            if image == nil {
-                mgr.requestImage(for: a, targetSize: CGSize(width: 160, height: 160), contentMode: .aspectFit, options: full) { im, _ in image = im }
-            }
-            return image?.cgImage
+            // Four seconds at most: one damaged photo mustn't hold up the whole library. It counts as not checked.
+            Deadline.blocking(for: .photos) { () -> UIImage? in
+                var image: UIImage?
+                // waits: inside Deadline.blocking
+                mgr.requestImage(for: a, targetSize: CGSize(width: 160, height: 160), contentMode: .aspectFit, options: req) { im, _ in image = im }
+                if image == nil {
+                    // waits: inside Deadline.blocking
+                    mgr.requestImage(for: a, targetSize: CGSize(width: 160, height: 160), contentMode: .aspectFit, options: full) { im, _ in image = im }
+                }
+                return image
+            }.flatMap { $0 }?.cgImage
         }
 
         // 1. A difference hash for every photo (most come straight from the saved index).
@@ -161,9 +179,13 @@ enum PhotoCleaner {
         // two items are copies when they're the same shape and every small patch of the picture matches (`sameContent`).
         // When a picture can't be read, it isn't called a copy: unsure means no.
         func grey(_ a: PHAsset, rows: Int) -> [UInt8]? {
-            var image: UIImage?
-            mgr.requestImage(for: a, targetSize: CGSize(width: 320, height: 320), contentMode: .aspectFit, options: full) { im, _ in image = im }
-            guard let cg = image?.cgImage else { return nil }
+            let got = Deadline.blocking(for: .photos) { () -> UIImage? in
+                var image: UIImage?
+                // waits: inside Deadline.blocking
+                mgr.requestImage(for: a, targetSize: CGSize(width: 320, height: 320), contentMode: .aspectFit, options: full) { im, _ in image = im }
+                return image
+            }.flatMap { $0 }
+            guard let cg = got?.cgImage else { return nil }
             return GrayPixels.read(cg, w: Self.checkWidth, h: rows)
         }
         // 2. Photos with a near-twin hash.
@@ -196,7 +218,10 @@ enum PhotoCleaner {
             videoMatches.append(p)
         }
         groups += seededGroups(count: videos.count, matches: videoMatches).map { $0.map { Item(asset: videos[$0], bytes: estimatedBytes(of: videos[$0])) } }
+        // The first of a group is kept. One that has more than it (a Live Photo beside its own still, an edited one) isn't a copy to throw away.
+        groups = groups.compactMap { g in g.first.map { k in g.filter { $0.id == k.id || !Shrinker.isMore($0.asset, than: k.asset) } } }.filter { $0.count > 1 }
         progress(1)
+        if scanLimit == nil { copies = groups.map { $0.map(\.id) } }
         return DupScan(groups: groups, skipped: skipped, photos: photos.count, videos: videos.count)
     }
 
@@ -236,13 +261,12 @@ enum PhotoCleaner {
 
     /// The frame halfway through a clip that's on the phone (never downloaded for this), or nil.
     static func middleFrame(_ a: PHAsset, mgr: PHImageManager) async -> CGImage? {
-        let o = PHVideoRequestOptions(); o.isNetworkAccessAllowed = false; o.deliveryMode = .highQualityFormat
-        let asset: AVAsset? = await withCheckedContinuation { c in mgr.requestAVAsset(forVideo: a, options: o) { av, _, _ in c.resume(returning: av) } }
-        guard let asset else { return nil }
+        guard let asset = await PhotoFetch.video(a, cloud: false) else { return nil }
         let g = AVAssetImageGenerator(asset: asset)
         g.appliesPreferredTrackTransform = true
         g.maximumSize = CGSize(width: 320, height: 320)
-        return try? await g.image(at: CMTime(seconds: max(0, a.duration / 2), preferredTimescale: 600)).image
+        nonisolated(unsafe) let gen = g; let at = CMTime(seconds: max(0, a.duration / 2), preferredTimescale: 600)
+        return await Deadline.wait(for: .photos, 8) { try? await gen.image(at: at).image } ?? nil
     }
 
     /// Every pair of hashes at most `within` bits apart, without comparing every photo with every other: split the
@@ -379,12 +403,11 @@ enum PhotoCleaner {
 
     /// Burst photos: iPhone keeps every frame (hidden behind the cover photo) and they all take space. Keep the
     /// one you picked, else the one iPhone picked as best, else the cover — and say which.
-    static func bursts(limit: Int = 4000) -> [Burst] {
+    static func bursts() -> [Burst] {
         let o = PHFetchOptions()
         o.includeAllBurstAssets = true
         o.predicate = NSPredicate(format: "burstIdentifier != nil")
         o.sortDescriptors = [NSSortDescriptor(key: "creationDate", ascending: false)]
-        o.fetchLimit = limit
         var byBurst: [String: [PHAsset]] = [:]
         PHAsset.fetchAssets(with: .image, options: o).enumerateObjects { a, _, _ in
             if let b = a.burstIdentifier { byBurst[b, default: []].append(a) }
@@ -431,14 +454,43 @@ enum PhotoCleaner {
 
     // MARK: delete (iOS shows the confirmation and performs it)
 
-    static func delete(_ assets: [PHAsset]) async -> Bool {
+    /// Every way Tenzy deletes photos ends here, so this is where the last copy is kept: of photos known to be copies of each other, one
+    /// always stays, whatever was ticked (23 Dec: Select all in Duplicates ticked every copy). `spared` says how many stayed.
+    static func delete(_ asked: [PHAsset]) async -> Bool {
+        let ids = asked.map(\.localIdentifier), groups = copies.filter { !Set($0).isDisjoint(with: ids) }
+        var there = Set<String>()
+        if !groups.isEmpty { PHAsset.fetchAssets(withLocalIdentifiers: groups.flatMap { $0 }, options: nil).enumerateObjects { a, _, _ in there.insert(a.localIdentifier) } }
+        let stay = lastCopies(of: ids, groups: groups, there: there), assets = asked.filter { !stay.contains($0.localIdentifier) }
+        spared = stay.count
         guard !assets.isEmpty else { return false }
-        return await withCheckedContinuation { cont in
+        return await withCheckedContinuation { cont in      // waits: a person (iPhone's own Delete question)
             PHPhotoLibrary.shared().performChanges {
                 PHAssetChangeRequest.deleteAssets(assets as NSFastEnumeration)
             } completionHandler: { ok, _ in cont.resume(returning: ok) }
         }
     }
+
+    /// The ones that must stay: the first (best) of each group whose every copy still on the phone was ticked. Pure.
+    static func lastCopies(of ticked: [String], groups: [[String]], there: Set<String>) -> Set<String> {
+        let ticked = Set(ticked)
+        return Set(groups.compactMap { g -> String? in
+            let left = g.filter { there.contains($0) }
+            return left.count > 1 && left.allSatisfy(ticked.contains) ? left.first : nil
+        })
+    }
+    nonisolated(unsafe) private(set) static var spared = 0
+
+    /// Which photos are copies of each other, from the last look through the library; kept, so it's known after Tenzy was closed too.
+    static var copies: [[String]] {
+        get { copiesLock.lock(); defer { copiesLock.unlock() }
+            if let known { return known }
+            let k = (try? Data(contentsOf: copiesURL)).flatMap { try? JSONDecoder().decode([[String]].self, from: $0) } ?? []; known = k; return k }
+        set { copiesLock.lock(); known = newValue; copiesLock.unlock()
+            if let d = try? JSONEncoder().encode(newValue) { try? d.write(to: copiesURL, options: .atomic) } }
+    }
+    nonisolated(unsafe) private static var known: [[String]]?
+    private static let copiesLock = NSLock()
+    private static var copiesURL: URL { FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("photo-copies.json") }
 
     static func format(_ bytes: Int64) -> String {
         ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file)

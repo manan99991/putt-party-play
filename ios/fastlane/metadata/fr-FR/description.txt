@@ -31,7 +31,7 @@ Dites ce qu'il vous faut (« lis-moi ce courrier en anglais », « réduis une p
 ET TOUT LE RESTE
 Un appareil photo qui filme avec des réglages de scène, un changeur de voix, des stickers (fixes ou animés) et des collages, une lampe avec SOS, un mètre en réalité augmentée qui calcule la peinture et le sol d'une pièce, Traduire, du bruit blanc, Vision des couleurs, un tableau de bord GPS et un coffre-fort Face ID.
 
-Sur les iPhone compatibles, les assistants pour réfléchir et écrire utilisent le modèle intégré à votre téléphone et, sous iOS 27, Private Cloud Compute d'Apple pour les questions difficiles : Apple ne garde rien, et vous pouvez le désactiver dans les Réglages. En neuf langues.
+Sur les iPhone compatibles, les assistants pour réfléchir et écrire utilisent le modèle du téléphone ou, sous iOS 27, Private Cloud Compute d'Apple : Apple ne garde rien, désactivable dans Réglages. Reçus, scans et photos sont lus uniquement sur votre téléphone. En neuf langues.
 
 Tenzy vous rappelle ; il ne donne pas d'avis médical. Demandez toujours conseil à votre médecin ou pharmacien pour vos médicaments.
 

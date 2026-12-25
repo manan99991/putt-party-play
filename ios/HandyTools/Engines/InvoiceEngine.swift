@@ -29,10 +29,12 @@ enum Invoice {
         var notes: String
         var currency: String        // ISO code, e.g. "USD"
         var paid: Bool = false
+        var discount: Double?       // percent off, before tax (not in invoices made before 23 Dec)
 
         var subtotal: Double { Invoice.round2(lines.reduce(0) { $0 + $1.amount }) }
-        var tax: Double { Invoice.round2(subtotal * taxPercent / 100) }
-        var total: Double { Invoice.round2(subtotal + tax) }
+        var off: Double { Invoice.round2(subtotal * min(100, max(0, discount ?? 0)) / 100) }
+        var tax: Double { Invoice.round2((subtotal - off) * taxPercent / 100) }
+        var total: Double { Invoice.round2(subtotal - off + tax) }
 
         /// An unpaid invoice whose pay-by day has passed (a quote is never overdue).
         func overdue(now: Date = Date(), cal: Calendar = .current) -> Bool {
@@ -57,6 +59,23 @@ enum Invoice {
             return Int(String(digits.reversed()))
         }
         return prefix + String(format: "%04d", (used.max() ?? 0) + 1)
+    }
+
+    /// The invoice for a quote that was accepted: same customer, same lines, its own number, due in two weeks.
+    static func accepted(_ quote: Doc, after docs: [Doc], now: Date = Date(), cal: Calendar = .current) -> Doc {
+        var d = quote; d.id = UUID(); d.kind = .invoice; d.number = nextNumber(.invoice, after: docs); d.date = now; d.paid = false
+        d.due = cal.date(byAdding: .day, value: 14, to: now)
+        return d
+    }
+
+    /// Everyone invoiced or quoted before, newest first, each once.
+    static func customers(_ docs: [Doc], limit: Int = 20) -> [String] {
+        var seen: Set<String> = [], out: [String] = []
+        for d in docs.sorted(by: { $0.date > $1.date }) {
+            let who = d.to.trimmingCharacters(in: .whitespacesAndNewlines)
+            if !who.isEmpty, seen.insert(who.lowercased()).inserted { out.append(who) }
+        }
+        return Array(out.prefix(limit))
     }
 
     static func madeThisMonth(_ docs: [Doc], now: Date = Date(), cal: Calendar = .current) -> Int {
@@ -86,7 +105,7 @@ enum Invoice {
 
     /// A clean one-colour PDF: the title and number, from / bill to, the lines, the totals, notes. Long lists continue on
     /// further pages with the column heads repeated.
-    static func pdf(_ d: Doc, page: CGSize = pageSize(), locale: Locale = .current) -> Data {
+    static func pdf(_ d: Doc, page: CGSize = pageSize(), locale: Locale = .current, logo: UIImage? = nil) -> Data {
         let m: CGFloat = 48
         let r = UIGraphicsPDFRenderer(bounds: CGRect(origin: .zero, size: page))
         let ink = UIColor(white: 0.08, alpha: 1), grey = UIColor(white: 0.42, alpha: 1), rule = UIColor(white: 0.84, alpha: 1)
@@ -127,6 +146,10 @@ enum Invoice {
 
             ctx.beginPage()
             y = m
+            if let logo, logo.size.width > 0, logo.size.height > 0 {
+                let k = min(150 / logo.size.width, 64 / logo.size.height), box = CGSize(width: logo.size.width * k, height: logo.size.height * k)
+                logo.draw(in: CGRect(x: page.width - m - box.width, y: m, width: box.width, height: box.height))
+            }
             accent.setFill(); UIRectFill(CGRect(x: m, y: y, width: 36, height: 4)); y += 14
             y += text(L(isQuote ? "QUOTE" : "INVOICE"), m, font(26, .bold), ink)
             var meta = "\(d.number)  ·  \(date(d.date))"
@@ -156,6 +179,10 @@ enum Invoice {
             if y > page.height - m - 120 { ctx.beginPage(); y = m }
             y += 4; line(colQty - 40, colAmt); y += 10
             _ = text(L("Subtotal"), colUnit, font(11.5), grey, right: true); y += text(money(d.subtotal), colAmt, font(11.5), ink, right: true) + 4
+            if d.off > 0 {
+                _ = text(L("Discount") + " (\(Invoice.qty(d.discount ?? 0))%)", colUnit, font(11.5), grey, right: true)
+                y += text("−" + money(d.off), colAmt, font(11.5), ink, right: true) + 4
+            }
             if d.taxPercent > 0 {
                 _ = text(L("Tax") + " (\(Invoice.qty(d.taxPercent))%)", colUnit, font(11.5), grey, right: true)
                 y += text(money(d.tax), colAmt, font(11.5), ink, right: true) + 4
@@ -174,7 +201,7 @@ enum Invoice {
 
     /// 2 not 2.0; 1.5 stays 1.5.
     static func qty(_ v: Double) -> String {
-        v == v.rounded() ? String(Int(v)) : String(format: "%g", v)
+        v == v.rounded() ? String(Int(v)) : Amount.typed(v, locale: Locale(identifier: "en_US_POSIX"))
     }
 
     /// The file name people see when they send it: "Invoice INV-0003.pdf".
@@ -188,15 +215,21 @@ enum Invoice {
 final class InvoiceStore: ObservableObject {
     static let shared = InvoiceStore()
     @Published private(set) var docs: [Invoice.Doc] = []
-    private let url: URL
+    private let file: ListFile
 
     init(folder: URL? = nil) {
         let base = folder ?? FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
             .appendingPathComponent("Invoices", isDirectory: true)
         try? FileManager.default.createDirectory(at: base, withIntermediateDirectories: true)
-        url = base.appendingPathComponent("invoices.json")
-        if let data = try? Data(contentsOf: url), let d = try? JSONDecoder().decode([Invoice.Doc].self, from: data) { docs = d }
+        file = ListFile(base.appendingPathComponent("invoices.json"))
+        read(); if file.locked { file.whenUnlocked { [weak self] in self?.catchUp() } }
     }
+    private func read() {
+        guard let d = file.read(), let was = try? SafeList.decode([Invoice.Doc].self, from: d) else { return }
+        docs = ListFile.joined(was, docs)
+    }
+    /// The phone is unlocked: the list as it really is, with anything added meanwhile.
+    private func catchUp() { if file.locked { read(); save() } }
 
     /// Who it's from, typed once and remembered.
     static let fromKey = "invoice.from", currencyKey = "invoice.currency", taxKey = "invoice.tax"
@@ -223,6 +256,17 @@ final class InvoiceStore: ObservableObject {
     /// From Recently deleted. Not counted as a new one this month (it was counted when it was made).
     func restore(_ d: Invoice.Doc) { if !docs.contains(where: { $0.id == d.id }) { docs.append(d); save() } }
 
+    /// Quotes and paid invoices, newest first. Until 23 Dec they were kept but couldn't be opened again.
+    var earlier: [Invoice.Doc] { docs.filter { $0.kind == .quote || $0.paid }.sorted { $0.date > $1.date } }
+
+    // The logo for the top of every page: one picture, kept with the invoices.
+    nonisolated static let logoURL = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("Invoices/logo.png")
+    nonisolated static func logo() -> UIImage? { (try? Data(contentsOf: logoURL)).flatMap { UIImage(data: $0) } }
+    nonisolated static func setLogo(_ img: UIImage?) {
+        guard let d = img?.resized(maxDimension: 900).normalizedUp().pngData() else { try? FileManager.default.removeItem(at: logoURL); return }
+        try? d.write(to: logoURL, options: .atomic)
+    }
+
     /// Unpaid invoices, overdue first.
     var unpaid: [Invoice.Doc] {
         docs.filter { $0.kind == .invoice && !$0.paid }
@@ -230,9 +274,8 @@ final class InvoiceStore: ObservableObject {
     }
 
     private func save() {
-        if let data = try? JSONEncoder().encode(docs) {
-            try? data.write(to: url, options: [.atomic, .completeFileProtection])
-        }
+        if file.locked { read() }
+        file.write(try? JSONEncoder().encode(docs))
     }
 
     /// Writes the PDF to a temporary file named for sending.
@@ -242,6 +285,6 @@ final class InvoiceStore: ObservableObject {
         let dir = FileManager.default.temporaryDirectory.appendingPathComponent("Invoices", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         let u = dir.appendingPathComponent(Invoice.fileName(d))
-        do { try Invoice.pdf(d).write(to: u, options: .atomic); return u } catch { return nil }
+        do { try Invoice.pdf(d, logo: logo()).write(to: u, options: .atomic); return u } catch { return nil }
     }
 }

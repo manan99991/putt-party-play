@@ -17,6 +17,9 @@ enum TextTools {
         return available.first { $0.hasPrefix(base) } ?? (available.contains("en") ? "en" : available.first ?? "en")
     }
 
+    /// Everyday English words, to choose between spelling guesses.
+    private static let everyday = Set("about after again all also always am an and another any are around as ask at away back be because been before being believe better between book both but buy by call came can cannot car change check children clean close could day decide did different difference do does doing done down each early easy email end enough even ever every everyone everything family few find first five for form found four friend friends from full gave get getting give go going good got great had half happen hard has have having he hear hello help her here high him his home house how hope if important in into is it its job just keep kind knew know last late later learn leave left let letter life like list little live long look looking lot love made make making many may maybe me mean meet meeting message might minute minutes money month more morning most much must my name need never new next nice night no not nothing now number of off office often old on once one only open or other our out over own paid part pay people perhaps phone place plan please possible probably problem put question quite read ready really receive received remember right said same saw say school see seen send sent separate should show since small so some someone something soon sorry start still stop such sure take talk tell than thank thanks that the their them then there these they thing things think this those though thought three through time to today together tomorrow tonight too took try trying two under until up us use used usually very wait want was water way we week weekend welcome well went were what when where whether which while who whole why will with without word work working would write wrote year years yes yesterday yet you your".split(separator: " ").map(String.init))
+
     /// Fix misspellings using the system spell checker (keeps the author's words otherwise). The
     /// language hint follows the text, so a Spanish note is checked in Spanish, not flagged wholesale.
     @MainActor static func fixSpelling(_ text: String, language hint: String = "en") -> (text: String, fixes: Int) {
@@ -29,7 +32,14 @@ enum TextTools {
             let r = checker.rangeOfMisspelledWord(in: out as String, range: NSRange(location: offset, length: out.length - offset), startingAt: offset, wrap: false, language: language)
             if r.location == NSNotFound { break }
             let word = out.substring(with: r)
-            if let g = checker.guesses(forWordRange: r, in: out as String, language: language)?.first, g.lowercased() != word.lowercased(), word.rangeOfCharacter(from: .decimalDigits) == nil, word.first?.isUppercase != true || g.first?.isUppercase == true {
+            // Part of a link, an address or a file name isn't a word to correct.
+            let blank = CharacterSet.whitespacesAndNewlines
+            let from = out.rangeOfCharacter(from: blank, options: .backwards, range: NSRange(location: 0, length: r.location)), to = out.rangeOfCharacter(from: blank, range: NSRange(location: NSMaxRange(r), length: out.length - NSMaxRange(r)))
+            let a = from.location == NSNotFound ? 0 : NSMaxRange(from), z = to.location == NSNotFound ? out.length : to.location
+            if out.substring(with: NSRange(location: a, length: z - a)).range(of: #"[@/\\_]|\w\.\w"#, options: .regularExpression) != nil { offset = NSMaxRange(r); continue }
+            let all = checker.guesses(forWordRange: r, in: out as String, language: language) ?? []
+            // The phone's first guess isn't always the likely one ("shoud" → "shout"): an everyday word among the first few wins.
+            if let g = (language.hasPrefix("en") ? all.prefix(5).first { everyday.contains($0.lowercased()) } : nil) ?? all.first, g.lowercased() != word.lowercased(), word.rangeOfCharacter(from: .decimalDigits) == nil, word.first?.isUppercase != true || g.first?.isUppercase == true {
                 out = out.replacingCharacters(in: r, with: g) as NSString
                 fixes += 1
                 offset = r.location + (g as NSString).length
@@ -38,6 +48,8 @@ enum TextTools {
         var s = out as String
         // basic mechanics: double spaces, space before punctuation, capital after sentence end, "i" → "I"
         s = s.replacingOccurrences(of: #" {2,}"#, with: " ", options: .regularExpression)
+        // "think .so we": a stop typed on the wrong side of the space ends a sentence. A lone ".pdf" or ".com" doesn't.
+        s = s.replacingOccurrences(of: #"(?<=\w) +\.(?!(?:pdf|jpe?g|png|gif|heic|docx?|xlsx?|pptx?|txt|csv|zip|mp[34]|mov|m4a|com|org|net|io|gov|edu)\b)(?=[a-z])"#, with: ". ", options: .regularExpression)
         s = s.replacingOccurrences(of: #" +([,.!?;:])"#, with: "$1", options: .regularExpression)
         // "i" → "I" is English-only; in other languages a lone "i" is a real word, so leave it.
         if language.hasPrefix("en") { s = s.replacingOccurrences(of: #"\bi\b"#, with: "I", options: .regularExpression) }
@@ -46,11 +58,13 @@ enum TextTools {
     }
 
     static func capitalizeSentences(_ s: String) -> String {
-        var out = "", capNext = true
+        var out = "", capNext = true, stop = false
         for ch in s {
             if capNext, ch.isLetter { out.append(contentsOf: String(ch).uppercased()); capNext = false }
             else { out.append(ch) }
-            if ".!?".contains(ch) { capNext = true } else if ch.isLetter || ch.isNumber { capNext = false }
+            // A stop only ends a sentence when a space follows: example.com and 3.5 stay as they are.
+            if ".!?".contains(ch) { stop = true } else if ch.isWhitespace { if stop || ch.isNewline { capNext = true }; stop = false }
+            else if ch.isLetter || ch.isNumber { capNext = false; stop = false }
         }
         return out
     }
@@ -101,6 +115,24 @@ enum TextTools {
         // Not enough distinct ones (very repetitive talk): top up with the best remaining.
         for i in pool.sorted(by: { score($0) > score($1) }) where chosen.count < count && !chosen.contains(i) { chosen.append(i) }
         return chosen.sorted().map { tidySpoken(sents[$0]) }
+    }
+
+    /// About half as long, and never without what was asked: a question, a request, a date or a time always stays.
+    static func shorten(_ text: String) -> [String] {
+        let all = sentences(text), n = max(1, all.count / 2)
+        guard all.count > 1 else { return all }
+        let dates = try? NSDataDetector(types: NSTextCheckingResult.CheckingType.date.rawValue)
+        func must(_ s: String) -> Bool {
+            s.contains("?") || dates?.firstMatch(in: s, range: NSRange(s.startIndex..., in: s)) != nil
+                || s.range(of: #"\b(please|can you|could you|would you|need you to|let me know|deadline|due|by (monday|tuesday|wednesday|thursday|friday|saturday|sunday|tomorrow|tonight|noon))\b"#, options: [.regularExpression, .caseInsensitive]) != nil
+        }
+        var keep = Set(all.indices.filter { must(all[$0]) })
+        if keep.count < n {
+            let best = Set(summarize(text, sentences: n))
+            for i in all.indices where keep.count < n && !keep.contains(i) && best.contains(tidySpoken(all[i])) { keep.insert(i) }
+            for i in all.indices where keep.count < n { keep.insert(i) }
+        }
+        return keep.sorted().map { tidySpoken(all[$0]) }
     }
 
     /// Words that are talk-habit, not subject matter.

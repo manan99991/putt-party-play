@@ -46,7 +46,7 @@ struct Receipt: Codable, Identifiable, Equatable {
 /// Pulls the useful fields off a photographed receipt with on-device OCR. Everything is best-effort and
 /// fully editable afterwards — the goal is to save the user typing, never to be the final word.
 enum ReceiptScan {
-    struct Result { let store: String; let date: Date?; let total: String; let items: [String]; let rawText: String }
+    struct Result { let store: String; let date: Date?; let total: String; let items: [String]; let rawText: String; var check: String? = nil }
 
     static func read(_ image: UIImage) async -> Result {
         guard image.normalizedUp().cgImage != nil else { return Result(store: "Receipt", date: nil, total: "", items: [], rawText: "") }
@@ -54,8 +54,12 @@ enum ReceiptScan {
         // receipt tool and the receipts autorun — this one used to read them apart.
         let lines = ChainText.documentText(image.normalizedUp()).components(separatedBy: .newlines)
             .map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
-        return Result(store: guessStore(lines), date: guessDate(lines.joined(separator: " ")),
-                      total: guessTotal(lines), items: guessItems(lines), rawText: lines.joined(separator: "\n"))
+        // 23 Dec: the shop, the date and the total come from the one reader every receipt page uses, with the same question when the total isn't
+        // sure. This page had its own, which took the largest number on the paper when no line said "total": the cash handed over, often.
+        let text = lines.joined(separator: "\n"), r = await ReceiptAI.read(text), known = !DataGrab.unreadableReceipt(text)
+        return Result(store: r.merchant.isEmpty ? guessStore(lines) : r.merchant, date: r.date, total: known ? r.total.map { r.currency + String(format: "%.2f", $0) } ?? "" : "",
+                      items: r.items.isEmpty ? guessItems(lines) : r.items.map(\.0), rawText: text,
+                      check: !known ? DataGrab.typeIt : r.total == nil || DataGrab.looksLikeReceipt(text) ? DataGrab.entryProblems(r).block : nil)
     }
 
     /// The merchant is almost always one of the first few lines, set in big type: mostly letters, not an
@@ -74,6 +78,18 @@ enum ReceiptScan {
     /// The store's return window, read off the receipt's small print: "returns within 30 days",
     /// "30-day return policy", "refund or exchange within 14 days", or an explicit "return by 12/15/2026"
     /// (counted from the purchase date). Nil when the receipt doesn't say.
+    /// "2 YEAR MANUFACTURER WARRANTY", "Warranty: 24 months", "limited warranty 90 days" → months. nil when the paper names no length.
+    static func guessWarrantyMonths(_ text: String) -> Int? {
+        let t = text.lowercased().replacingOccurrences(of: "\n", with: " ")
+        let words = ["one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "ten": 10], n = "(\\d{1,3}|one|two|three|four|five|ten)"
+        for p in ["\\b\(n)[\\s-]*(year|yr|month|mo|day)s?\\b[a-z\\s,&'-]{0,40}\\b(?:warranty|guarantee)", "\\b(?:warranty|guarantee)\\b[a-z\\s,:&'-]{0,30}?\\b\(n)[\\s-]*(year|yr|month|mo|day)s?\\b"] {
+            guard let re = try? NSRegularExpression(pattern: p), let m = re.firstMatch(in: t, range: NSRange(t.startIndex..., in: t)),
+                  let a = Range(m.range(at: 1), in: t), let u = Range(m.range(at: 2), in: t), let v = Int(t[a]) ?? words[String(t[a])] else { continue }
+            let months = t[u].hasPrefix("y") ? v * 12 : t[u].hasPrefix("m") ? v : Int((Double(v) / 30).rounded())
+            if (1...300).contains(months) { return months }
+        }
+        return nil
+    }
     static func guessReturnDays(_ text: String, purchase: Date?) -> Int? {
         let t = text.lowercased().replacingOccurrences(of: "\n", with: " ")
         let patterns = [
@@ -109,20 +125,6 @@ enum ReceiptScan {
 
     /// The total is the amount on (or nearest) a line that says "total" — but not "subtotal". If none is
     /// labelled, fall back to the largest currency amount on the receipt.
-    static func guessTotal(_ lines: [String]) -> String {
-        func amounts(_ s: String) -> [String] {
-            let pat = #"[$€£]?\s?\d{1,3}(?:[,]\d{3})*(?:\.\d{2})"#
-            guard let re = try? NSRegularExpression(pattern: pat) else { return [] }
-            return re.matches(in: s, range: NSRange(s.startIndex..., in: s)).compactMap { Range($0.range, in: s).map { String(s[$0]).trimmingCharacters(in: .whitespaces) } }
-        }
-        for l in lines {
-            let low = l.lowercased()
-            if low.contains("total"), !low.contains("subtotal"), let a = amounts(l).last { return a }
-        }
-        let all = lines.flatMap(amounts)
-        return all.max { numeric($0) < numeric($1) } ?? ""
-    }
-
     static func guessItems(_ lines: [String]) -> [String] {
         lines.filter { l in
             let low = l.lowercased()
@@ -132,7 +134,6 @@ enum ReceiptScan {
         }.prefix(8).map { String($0) }
     }
 
-    private static func numeric(_ s: String) -> Double { Double(s.filter { $0.isNumber || $0 == "." }) ?? 0 }
 }
 
 /// Forgiving receipt search. Typos and vague phrasing still land the right receipt — "cosco tv" finds
@@ -219,7 +220,9 @@ enum ReceiptSearch {
         return d
     }
     nonisolated private static var dbURL: URL { dir.appendingPathComponent("index.json") }
-    nonisolated private static func load() -> [Receipt] { (try? JSONDecoder().decode([Receipt].self, from: Data(contentsOf: dbURL))) ?? [] }
+    nonisolated private static func load() -> [Receipt] { (try? SafeList.decode([Receipt].self, from: Data(contentsOf: dbURL))) ?? [] }
+    /// What's saved, without making a store (Ask your stuff).
+    nonisolated static func saved() -> [Receipt] { load() }
     private func persist() { try? JSONEncoder().encode(receipts).write(to: Self.dbURL) }
 
     private var thumbs: [UUID: UIImage] = [:]
@@ -246,6 +249,7 @@ enum ReceiptSearch {
     }
 
     func add(image: UIImage, scan: ReceiptScan.Result, warrantyMonths: Int?, returnDays: Int? = nil) -> Receipt {
+        Task { @MainActor in SavedMark.now() }
         let name = "\(UUID().uuidString).jpg"
         if let data = image.jpegData(compressionQuality: 0.8) { try? data.write(to: Self.dir.appendingPathComponent(name)) }
         let r = Receipt(imageFile: name, store: scan.store, purchaseDate: scan.date, total: scan.total,
@@ -315,14 +319,16 @@ enum WarrantyReminders {
         return at
     }
 
+    static func body(_ store: String, _ end: Date) -> String { LF("%1$@ — warranty ends %2$@. Tap to find the receipt.", store, end.saidDay) }
+
     static func schedule(_ r: Receipt) {
         guard on, let end = r.warrantyEnds, let fire = fireDate(end: end, lead: leadDays) else { return }
         let center = UNUserNotificationCenter.current()
         center.requestAuthorization(options: [.alert, .sound]) { granted, _ in
             guard granted else { return }
             let c = UNMutableNotificationContent()
-            c.title = "Warranty ending soon"
-            c.body = "\(r.store) — warranty ends \(end.formatted(date: .abbreviated, time: .omitted)). Tap to find the receipt."
+            c.title = L("Warranty ending soon")
+            c.body = WarrantyReminders.body(r.store, end)
             c.sound = .default
             c.userInfo = ["open": "warranty"]
             let comps = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: fire)
@@ -338,8 +344,8 @@ enum WarrantyReminders {
     static func testRun(store: String?, ends: Date?) async {
         let end = ends ?? Calendar.current.date(byAdding: .day, value: leadDays, to: Date()) ?? Date()
         let c = UNMutableNotificationContent()
-        c.title = "Test · Warranty ending soon"
-        c.body = "\(store ?? "Your receipt") — warranty ends \(end.formatted(date: .abbreviated, time: .omitted)). Tap to find the receipt."
+        c.title = AlertWords.test + L("Warranty ending soon")
+        c.body = body(store ?? L("Your receipt"), end)
         c.sound = .default
         c.userInfo = ["open": "warranty"]
         try? await UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "warranty-test-\(UUID().uuidString)", content: c,
@@ -353,6 +359,10 @@ enum ReturnReminders {
 
     static var on: Bool { UserDefaults.standard.object(forKey: "returns.remind") as? Bool ?? true }
 
+    static func message(_ r: Receipt, by end: Date, lastDay: Bool) -> (title: String, body: String) {
+        (L(lastDay ? "Last day to return" : "Return window closing"), LF("%1$@ — return by %2$@. Tap for the receipt.", r.store + (r.total.isEmpty ? "" : " · \(r.total)"), end.saidDay))
+    }
+
     static func schedule(_ r: Receipt) {
         guard on, let end = r.returnBy else { return }
         let center = UNUserNotificationCenter.current()
@@ -362,8 +372,7 @@ enum ReturnReminders {
                 guard let day = Calendar.current.date(byAdding: .day, value: back, to: end),
                       let fire = Calendar.current.date(bySettingHour: hour, minute: 0, second: 0, of: day), fire > Date() else { continue }
                 let c = UNMutableNotificationContent()
-                c.title = back == 0 ? "Last day to return" : "Return window closing"
-                c.body = "\(r.store)\(r.total.isEmpty ? "" : " · \(r.total)") — return by \(end.formatted(date: .abbreviated, time: .omitted)). Tap for the receipt."
+                let m = message(r, by: end, lastDay: back == 0); c.title = m.title; c.body = m.body
                 c.sound = .default
                 c.userInfo = ["open": "warranty"]
                 let comps = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: fire)

@@ -57,7 +57,7 @@ struct WarrantyView: View {
                     .autocorrectionDisabled().textInputAutocapitalization(.never)
 
                 if results.isEmpty {
-                    Text("No receipt matches “\(query)”. Try fewer or rougher words — spelling doesn't have to be exact.")
+                    Text(L("No receipt matches “\(query)”. Try fewer or rougher words — spelling doesn't have to be exact."))
                         .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).frame(maxWidth: .infinity, alignment: .leading).padding(.top, 4)
                 } else {
                     ForEach(results) { r in
@@ -87,7 +87,8 @@ struct WarrantyView: View {
             }
         }
         .onAppear {
-            if Launch.sample, store.receipts.isEmpty { startDraft(SampleAssets.receipt()) }
+            if let u = FileLanding.testURLs("-draftphoto")?.first, let i = UIImage(contentsOfFile: u.path) { startDraft(i) }      // UI tests only
+            else if Launch.sample, store.receipts.isEmpty { startDraft(SampleAssets.receipt()) }
         }
     }
 
@@ -154,7 +155,7 @@ struct WarrantyView: View {
 
     private var expiringCard: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
-            Label("\(expiring.count) warrant\(expiring.count == 1 ? "y" : "ies") ending soon", systemImage: "alarm.fill")
+            Label(L("\(expiring.count) warrant\(expiring.count == 1 ? "y" : "ies") ending soon"), systemImage: "alarm.fill")
                 .font(HandyFont.bodyStrong).foregroundStyle(HandyColor.danger)
             ForEach(expiring.prefix(3)) { r in
                 Button { open = r } label: {
@@ -250,9 +251,17 @@ private struct DraftSheet: View {
     @State private var storeName = ""
     @State private var total = ""
     @State private var months: Int? = nil
+    @State private var bought: Date?
+    @State private var dateFound = false
+    @StateObject private var leaving = LeaveGuard()
     @State private var returnDays: Int? = nil
     @State private var foundReturn: Int? = nil
-    private let options: [(String, Int?)] = [("No warranty", nil), ("1 year", 12), ("2 years", 24), ("3 years", 36)]
+    private var options: [(String, Int?)] {
+        var o: [(String, Int?)] = [("No warranty", nil), ("1 year", 12), ("2 years", 24), ("3 years", 36)]
+        // What the receipt itself says, when it's another length.
+        if let f = ReceiptScan.guessWarrantyMonths(draft.scan.rawText), ![12, 24, 36].contains(f) { o.insert((f % 12 == 0 ? "\(f / 12) years" : "\(f) months", f), at: 1) }
+        return o
+    }
     private var returnOptions: [(String, Int?)] {
         var o: [(String, Int?)] = [("Not tracking", nil), ("14 days", 14), ("30 days", 30), ("60 days", 60), ("90 days", 90)]
         if let f = foundReturn, ![14, 30, 60, 90].contains(f) { o.insert(("\(f) days", f), at: 1) }
@@ -267,6 +276,12 @@ private struct DraftSheet: View {
                         .frame(maxWidth: .infinity).clipShape(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
                     field("Store", text: $storeName)
                     field("Total", text: $total)
+                    if let why = draft.scan.check, total == draft.scan.total {
+                        Label("\(L("Check this total.")) \(L(why))", systemImage: "exclamationmark.triangle.fill").font(HandyFont.caption).foregroundStyle(HandyColor.amber).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("warranty-check")
+                    }
+                    if dateFound { DatePicker(L("Bought on"), selection: Binding(get: { bought ?? Date() }, set: { bought = $0 }), in: ...Date(), displayedComponents: .date).font(HandyFont.bodyStrong).frame(minHeight: 44) }
+                    else { DateAsk(date: bought) { bought = $0 } }
+                    if bought == nil, months != nil || returnDays != nil { Text(L("The warranty and the return day are counted from the date, so it's needed.")).font(HandyFont.caption).foregroundStyle(HandyColor.amber).fixedSize(horizontal: false, vertical: true) }
                     Text(L("Warranty")).font(HandyFont.bodyStrong)
                     HandyFlow(spacing: HandySpacing.s8) {
                         ForEach(options, id: \.0) { o in HChip(text: o.0, selected: months == o.1) { months = o.1 } }
@@ -280,7 +295,7 @@ private struct DraftSheet: View {
                         Label("\(L("Found on the receipt")): \(f)-\(L("day returns"))", systemImage: "text.viewfinder")
                             .font(HandyFont.caption).foregroundStyle(HandyColor.success)
                     }
-                    if let d = returnDays, let by = Calendar.current.date(byAdding: .day, value: d, to: Calendar.current.startOfDay(for: draft.scan.date ?? Date())) {
+                    if let d = returnDays, let bought, let by = Calendar.current.date(byAdding: .day, value: d, to: Calendar.current.startOfDay(for: bought)) {
                         Text("\(L("Return by")) \(by.formatted(date: .abbreviated, time: .omitted)) — \(L("we'll remind you 2 days before and on the last day."))")
                             .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                     }
@@ -288,23 +303,25 @@ private struct DraftSheet: View {
             }
             .navigationTitle(L("Save receipt")).navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button(L("Cancel")) { dismiss() } }
+                ToolbarItem(placement: .cancellationAction) { Button(L("Cancel")) { leaving.leave { dismiss() } } }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(L("Save")) {
                         var scan = draft.scan
-                        scan = ReceiptScan.Result(store: storeName.isEmpty ? scan.store : storeName, date: scan.date,
+                        scan = ReceiptScan.Result(store: storeName.isEmpty ? scan.store : storeName, date: bought,
                                                   total: total, items: scan.items, rawText: scan.rawText)
                         _ = store.add(image: draft.image, scan: scan, warrantyMonths: months, returnDays: returnDays)
-                        HandyHaptics.success(); dismiss()
-                    }
+                        SavedMark.now(); HandyHaptics.success(); dismiss()
+                    }.disabled(bought == nil && (months != nil || returnDays != nil))
                 }
             }
             .onAppear {
-                storeName = draft.scan.store; total = draft.scan.total
+                storeName = draft.scan.store; total = draft.scan.total; bought = draft.scan.date.map { min($0, Date()) }; dateFound = bought != nil
+                if months == nil { months = ReceiptScan.guessWarrantyMonths(draft.scan.rawText) }
                 foundReturn = ReceiptScan.guessReturnDays(draft.scan.rawText, purchase: draft.scan.date)
                 returnDays = foundReturn
             }
         }
+        .asksBeforeLeaving(true, change: storeName + total, with: leaving)
     }
 
     private func field(_ label: String, text: Binding<String>) -> some View {
@@ -351,7 +368,7 @@ private struct ReceiptDetail: View {
         }
         .cardStyle(padding: HandySpacing.s12)
         .onChange(of: problemItem) { _, item in
-            Task { if let d = await item?.loadData(), let img = UIImage(data: d) { problem = img.normalizedUp(); pack = nil } }
+            Task { if let d = await item?.loadData(), let img = BigPhoto.open(d) { problem = img.normalizedUp(); pack = nil } }
         }
     }
 
@@ -378,7 +395,7 @@ private struct ReceiptDetail: View {
                         ForEach(receipt.items, id: \.self) { Text("• \($0)").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
                     }
                     if let img = store.image(receipt) {
-                        ShareLink(item: Image(uiImage: img), preview: SharePreview(receipt.store, image: Image(uiImage: img))) {
+                        ShareButton(item: PictureFile(image: img, name: receipt.store.isEmpty ? L("Receipt") : receipt.store)) {
                             Label(L("Share receipt"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity)
                         }.secondaryButton()
                     }
@@ -388,7 +405,7 @@ private struct ReceiptDetail: View {
             }
             .navigationTitle(receipt.store).navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Done")) { dismiss() } } }
-            .confirmationDialog(L("Delete this receipt? This can't be undone."), isPresented: $confirmDelete, titleVisibility: .visible) {
+            .confirmationDialog(L("Delete this receipt? It stays in Recently deleted for 30 days."), isPresented: $confirmDelete, titleVisibility: .visible) {
                 Button(L("Delete receipt"), role: .destructive) { store.delete(receipt); dismiss() }
                 Button(L("Keep"), role: .cancel) {}
             }

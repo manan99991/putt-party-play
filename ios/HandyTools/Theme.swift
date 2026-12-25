@@ -8,9 +8,14 @@ import SwiftUI
 /// already reads `HandyColor.*`, so switching the theme re-skins the whole app with no call-site
 /// changes. Status colours (danger/success/amber) and the sticky-note/warning tints stay constant.
 enum HandyColor {
-    static let danger = Color(hex: 0xE53935)
-    static let success = Color(hex: 0x2E7D32)
-    static let amber = Color(hex: 0xB26A00)
+    // Made for a light page, these three were dark green, dark orange and deep red on the dark blue one (23 Dec, "receipts added" could
+    // hardly be read): each has a light twin for a dark look.
+    static var danger: Color { twin(0xE53935, 0xFF8A80) }
+    static var success: Color { twin(0x2E7D32, 0x7BE495) }
+    static var amber: Color { twin(0xB26A00, 0xFFC46B) }
+    private static func twin(_ light: UInt32, _ dark: UInt32) -> Color { ActiveTheme.shared.theme.isDark ? Color(hex: dark) : .adaptive(light: light, dark: dark) }
+    /// Behind white words.
+    static let dangerFill = Color(hex: 0xE53935), successFill = Color(hex: 0x2E7D32)
     static let warningSoft = Color.adaptive(light: 0xFFF4E5, dark: 0x2A2214)
     static let sticky = Color.adaptive(light: 0xFFF6B3, dark: 0x3A3418)
 
@@ -76,7 +81,7 @@ enum TenzyTheme: String, CaseIterable, Identifiable {
                 textSecondary: .adaptive(light: 0x5C5F6E, dark: 0xA3A6B5),
                 border: Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor.white.withAlphaComponent(0.10) : UIColor.black.withAlphaComponent(0.08) }),
                 onAccent: .white)
-        case .midnight:  return .fixed(accent: 0x3DE1FF, pressed: 0x16B6D6, bg: 0x0B0E14, surface: 0x141925, raised: 0x1C2230, text: 0xEAF2FF)
+        case .midnight:  return .fixed(accent: 0x3DE1FF, pressed: 0x16B6D6, bg: 0x0B0E14, surface: 0x141925, raised: 0x1C2230, text: 0xEAF2FF, onAccent: 0x04222B)   // white on this bright cyan could not be read
         case .warmPaper: return .fixed(accent: 0xC2502E, pressed: 0x9E3F22, bg: 0xF6F1E7, surface: 0xEFE8D8, raised: 0xFFFFFF, text: 0x1C1A17)
         case .neoPop:    return .fixed(accent: 0xFF2D87, pressed: 0xD81B6C, bg: 0xFBF7F2, surface: 0xFFFFFF, raised: 0xFFFFFF, text: 0x141414)
         case .mono:      return .fixed(accent: 0xFF5A1F, pressed: 0xE04715, bg: 0xFFFFFF, surface: 0xF2F2F2, raised: 0xFFFFFF, text: 0x0A0A0A)
@@ -153,8 +158,8 @@ enum HandySpacing {
     static let gutter: CGFloat = 20
     static let touchTarget: CGFloat = 48
     static let primaryButtonHeight: CGFloat = 52
-    static let compactButtonHeight: CGFloat = 40
-    static let chipHeight: CGFloat = 36
+    static let compactButtonHeight: CGFloat = 44
+    static let chipHeight: CGFloat = 44
     static let adReservedHeight: CGFloat = 60
 }
 
@@ -297,8 +302,9 @@ struct HandyPrimaryButtonStyle: ButtonStyle {
 struct HandyFieldStyle: TextFieldStyle {
     func _body(configuration: TextField<Self._Label>) -> some View {
         configuration
-            .foregroundStyle(HandyColor.textPrimary)
-            .padding(.horizontal, 12).padding(.vertical, 10)
+            // The hint in an empty box was drawn at the system's faintest level, hard to read on the dark pages.
+            .foregroundStyle(HandyColor.textPrimary, HandyColor.textSecondary, HandyColor.textSecondary)
+            .padding(.horizontal, 12).padding(.vertical, 10).frame(minHeight: 44)
             .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(HandyColor.border, lineWidth: 1))
     }
@@ -346,6 +352,23 @@ struct HandyCompactButtonStyle: ButtonStyle {
             .padding(.horizontal, HandySpacing.s16)
             .frame(minHeight: HandySpacing.compactButtonHeight)
             .background(configuration.isPressed ? HandyColor.accentPressed : HandyColor.accent, in: Capsule())
+            .contentShape(Capsule())
+    }
+}
+
+/** The same size, quiet: for a row of several actions, so only the page's one main button is bright (25 Dec). */
+struct HandyQuietCompactButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.nunito(size: 14, weight: .semibold))
+            .foregroundStyle(HandyColor.textPrimary)
+            .lineLimit(1)
+            .fixedSize(horizontal: true, vertical: false)
+            .padding(.horizontal, HandySpacing.s16)
+            .frame(minHeight: HandySpacing.compactButtonHeight)
+            .background(HandyColor.surface.opacity(configuration.isPressed ? 0.95 : 0.7), in: Capsule())
+            .overlay(Capsule().stroke(HandyColor.border, lineWidth: 1))
+            .contentShape(Capsule())
     }
 }
 
@@ -421,7 +444,7 @@ struct EmptyState: View {
                 }
             }
             Text(line).font(HandyFont.body)
-            if let sub { Text(sub).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+            if let sub { Text(sub).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center) }
         }
         .frame(maxWidth: .infinity)
         .padding(.top, HandySpacing.s48)
@@ -432,7 +455,31 @@ struct EmptyState: View {
 struct LimitNote: View {
     let text: String
     init(_ text: String) { self.text = text }
-    var body: some View { Text(text).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+    var body: some View { SayText(text).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+}
+
+/// A message from a tool, in the person's language. When it says a permission is off, the button that opens Tenzy's page in
+/// Settings comes with it, so nobody has to go and find it (22 Dec: most tools only named the place).
+struct SayText: View {
+    let text: String
+    init(_ text: String) { self.text = text }
+    /// About something Tenzy isn't allowed to use. Settings of the iPhone itself (Dictation, voices, Apple Intelligence,
+    /// Background App Refresh, subscriptions) are elsewhere, and the button would lead to the wrong page.
+    static func aboutPermission(_ english: String) -> Bool {
+        let t = english.lowercased()
+        guard t.contains("settings") else { return false }
+        if ["general", "accessibility", "apple intelligence", "voice in", "background app refresh", "subscriptions", "accounts"].contains(where: t.contains) { return false }
+        return ["allow", "access is off", "off for tenzy", "permission", "location is off", "microphone is off", "needs the camera", "needs photos access"].contains(where: t.contains)
+    }
+    static func opensSettings(_ shown: String) -> Bool { aboutPermission(shown) || (shown.count > 12 && Localizer.shared.isTranslation(shown, where: aboutPermission)) }
+    var body: some View {
+        if Self.opensSettings(text) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(L(text)).fixedSize(horizontal: false, vertical: true)
+                Button { Permission.openSettings() } label: { Label(L("Open Settings"), systemImage: "gearshape") }.textButton()
+            }
+        } else { Text(L(text)) }
+    }
 }
 
 /// Lays its children out left-to-right and WRAPS to a new line when the next one wouldn't fit,
@@ -496,6 +543,7 @@ extension View {
     func secondaryButton() -> some View { buttonStyle(HandySecondaryButtonStyle()) }
     func textButton() -> some View { buttonStyle(HandyTextButtonStyle()) }
     func compactButton() -> some View { buttonStyle(HandyCompactButtonStyle()) }
+    func quietCompactButton() -> some View { buttonStyle(HandyQuietCompactButtonStyle()) }
 }
 
 /// Collapsible "How to use" helper pinned at the top of a tool: a few plain steps so someone opening
@@ -519,8 +567,8 @@ struct HowTo: View {
                     Text(L("How to use")).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
                     Spacer()
                     Image(systemName: open ? "chevron.up" : "chevron.down").font(.nunito(size: 12, weight: .semibold)).foregroundStyle(HandyColor.textSecondary)
-                }.contentShape(Rectangle())
-            }.buttonStyle(.plain)
+                }.frame(minHeight: 44).contentShape(Rectangle())
+            }.buttonStyle(.plain).padding(.vertical, -11)
             if open {
                 VStack(alignment: .leading, spacing: HandySpacing.s8) {
                     ForEach(Array(steps.enumerated()), id: \.offset) { i, s in

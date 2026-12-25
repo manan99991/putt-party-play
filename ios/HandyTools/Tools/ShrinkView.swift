@@ -9,8 +9,10 @@ struct ShrinkView: View {
     let media: Shrinker.Media
 
     enum Stage { case start, picking, working, results, done }
+    @Environment(\.startAgain) private var startAgain
     @State private var stage: Stage = .start
     @State private var found: [Shrinker.Candidate] = []
+    @State private var strength = VideoStrength.same
     @State private var picked = Set<String>()
     @State private var made: [Shrinker.Made] = []
     @State private var skipped = 0
@@ -59,8 +61,8 @@ struct ShrinkView: View {
 
     private var start: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s12) {
-            Text(L(videos ? "Each video is saved again in Apple's HEVC format at its own size and frame rate, then checked frame by frame. Only copies that look the same and save real space are offered."
-                          : "JPEG and PNG photos are saved again as HEIC with all their details (date, place, camera), then checked over the whole picture. Only copies that look the same and save real space are offered."))
+            Text(L(videos ? "Videos are saved again with less data, then checked against the original. Play both, then choose. Slow motion, cinematic and 3D videos are left as they are."
+                          : "JPEG and PNG photos are saved again as HEIC with their date, place, HDR and depth, then checked over the whole picture. Live Photos are left as they are, so they keep moving."))
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
             Button { find() } label: { Label(L(videos ? "Find big videos" : "Find big photos"), systemImage: "magnifyingglass").frame(maxWidth: .infinity) }
                 .primaryButton().accessibilityIdentifier("shrink-find")
@@ -86,6 +88,7 @@ struct ShrinkView: View {
                     Button(L(picked.count == found.count ? "Pick none" : "Pick all")) { picked = picked.count == found.count ? [] : Set(found.map(\.id)) }
                         .font(HandyFont.caption.weight(.semibold)).frame(minHeight: 44)
                 }
+                if videos, !picked.isEmpty { StrengthPicker(strength: $strength, bytes: found.filter { picked.contains($0.id) }.reduce(0) { $0 + $1.bytes }) }
                 // 11 Dec, Manan's iPhone: 200 videos (104 GB) were all picked and the Shrink button sat below all of them.
                 // The biggest few are picked; the button is right here too.
                 if found.count > 6 {
@@ -141,7 +144,7 @@ struct ShrinkView: View {
                               : String(format: L("You'll get back %@."), Shrinker.size(saving)))
                 .font(HandyFont.title).fixedSize(horizontal: false, vertical: true)
             if skipped > 0 {
-                Text("\(skipped) \(L(skipped == 1 ? noun : nouns)) \(L("left as they are — smaller copies would have looked different or saved too little."))")
+                Text("\(skipped) \(L(skipped == 1 ? noun : nouns)) \(L("left as they are — smaller copies would have looked different, lost something or saved too little."))")
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
             }
             ForEach($made) { $m in
@@ -153,15 +156,15 @@ struct ShrinkView: View {
                         .buttonStyle(.plain).accessibilityLabel(L("Preview the new copy")).accessibilityIdentifier("shrink-preview")
                         VStack(alignment: .leading, spacing: 2) {
                             Text("\(Shrinker.size(m.before)) → \(Shrinker.size(m.after))").font(HandyFont.bodyStrong)
-                            Text(String(format: L("%@ smaller · looks the same"), Shrinker.size(m.saving))).font(HandyFont.caption).foregroundStyle(HandyColor.success)
+                            Text(m.savingLine).font(HandyFont.caption).foregroundStyle(HandyColor.success)
                         }
                         Spacer(minLength: 0)
+                        if videos { PlayOriginal(id: m.id) { playing = $0 } }
                     }
-                    Picker("", selection: $m.keepNew) {
+                    Segments("", selection: $m.keepNew) {
                         Text(L("Keep new")).tag(true)
                         Text(L("Keep original")).tag(false)
-                    }
-                    .pickerStyle(.segmented).accessibilityIdentifier("shrink-keep")
+                    }.accessibilityIdentifier("shrink-keep")
                 }
                 .padding(HandySpacing.s12)
                 .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
@@ -174,7 +177,7 @@ struct ShrinkView: View {
                 Text(L("The new copies go into Photos with the same date and place. iPhone then asks to delete the originals — they wait in Recently Deleted for 30 days."))
                     .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
             }
-            Button(L("Start over")) { reset() }.compactButton()
+            Button(L("Start over")) { reset(); startAgain?() }.compactButton()
         }
         .cardStyle()
     }
@@ -217,15 +220,7 @@ struct ShrinkView: View {
 
     private func loadThumb(_ id: String) async {
         guard thumbs[id] == nil, let a = PHAsset.fetchAssets(withLocalIdentifiers: [id], options: nil).firstObject else { return }
-        let o = PHImageRequestOptions(); o.isNetworkAccessAllowed = true; o.deliveryMode = .opportunistic
-        let img: UIImage? = await withCheckedContinuation { k in
-            var done = false
-            PHImageManager.default().requestImage(for: a, targetSize: CGSize(width: 160, height: 160), contentMode: .aspectFill, options: o) { i, info in
-                let degraded = (info?[PHImageResultIsDegradedKey] as? Bool) ?? false
-                if !degraded, !done { done = true; k.resume(returning: i) }
-            }
-        }
-        if let img { thumbs[id] = img }
+        if let img = await PhotoFetch.picture(a, size: CGSize(width: 160, height: 160), fill: true) { thumbs[id] = img }
     }
 
     // MARK: Work
@@ -242,6 +237,8 @@ struct ShrinkView: View {
                     await MainActor.run {
                         // Videos take minutes each: the five biggest are picked, the rest are a tap away. Photos are quick: all.
                         found = list; picked = Set((m == .videos ? Array(list.prefix(5)) : list).map(\.id)); stage = .picking
+                        note = Shrinker.leftNote([m])
+                        if list.count == Shrinker.most { note = "These are the 200 biggest. When they're done, look again for the next ones." }
                         if s == .limited { note = "Tenzy can only see the photos you chose. Allow full access in Settings to find everything." }
                     }
                 }
@@ -252,25 +249,18 @@ struct ShrinkView: View {
     private func run() {
         let chosen = found.filter { picked.contains($0.id) }
         stage = .working; made = []; skipped = 0; current = 0; progress = 0
-        let m = media
+        let m = media, how = strength
         job = Task {
             let out: [Shrinker.Made] = await Completion.run(videos ? "Shrink Videos" : "Shrink Photos",
                                                              ok: { !$0.isEmpty },
                                                              body: { r in r.isEmpty ? L("Nothing could get smaller without a visible change.") : String(format: L("%@ ready to save — tap to choose what to keep."), Shrinker.size(r.reduce(0) { $0 + $1.saving })) },
                                                              open: m == .videos ? "shrinkvideos" : "shrinkphotos") {
-                var done: [Shrinker.Made] = []
-                for (i, c) in chosen.enumerated() {
-                    if Task.isCancelled { break }
-                    await MainActor.run { current = i; progress = Double(i) / Double(max(1, chosen.count)) }
-                    let r: Shrinker.Made?
-                    if m == .videos {
-                        r = await Shrinker.video(c) { p in Task { @MainActor in progress = (Double(i) + p) / Double(max(1, chosen.count)) } }
-                    } else {
-                        r = await Shrinker.photo(c)
-                    }
-                    if let r { done.append(r) }
+                let out = await BatchRun.run(chosen, atOnce: BatchRun.comfortable, weight: { Double($0.bytes) },
+                                             report: { p, n in Task { @MainActor in JobLive.report(p); progress = max(progress, p); current = min(chosen.count - 1, max(current, n)) } }) { c, part in
+                    if m == .videos { return await Shrinker.video(c, strength: how, progress: part) }
+                    return await Shrinker.photo(c)
                 }
-                return done
+                return out.compactMap { $0 }
             }
             await MainActor.run {
                 made = out
@@ -282,7 +272,7 @@ struct ShrinkView: View {
     }
 
     @MainActor private func keep() async {
-        let r = await Shrinker.keep(made, media: media)
+        let r = await Shrinker.keep(made)
         freed = r.freed; keptBoth = r.deleted ? 0 : r.kept
         if r.kept == 0 && !r.deleted { note = "Photos didn't take the new copies, so nothing changed. Try again." ; return }
         HandyHaptics.success()
@@ -292,6 +282,38 @@ struct ShrinkView: View {
     private func reset() {
         for m in made { try? FileManager.default.removeItem(at: m.file) }
         made = []; found = []; picked = []; freed = 0; keptBoth = 0; note = nil; stage = .start
+    }
+}
+
+/// How much smaller, for videos: three strengths, what each one means, and about how big they'll be. (Shared with ReclaimView.)
+struct StrengthPicker: View {
+    @Binding var strength: VideoStrength
+    let bytes: Int
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Segments(L("How much smaller"), selection: $strength) { ForEach(VideoStrength.allCases) { Text(L($0.title)).tag($0) } }.accessibilityIdentifier("shrink-strength")
+            Text("\(L(strength.line)) \(Shrinker.size(bytes)) → \(L("about")) \(Shrinker.size(Int(Double(bytes) * strength.share(hevc: true))))")
+                .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+        }
+    }
+}
+
+/// The original beside its smaller copy, to play both before choosing.
+struct PlayOriginal: View {
+    let id: String
+    let play: (URL) -> Void
+    @State private var loading = false
+    var body: some View {
+        Button {
+            loading = true
+            Task {
+                let a = PHAsset.fetchAssets(withLocalIdentifiers: [id], options: nil).firstObject
+                var v: AVAsset?; if let a { v = await PhotoFetch.video(a) }
+                loading = false
+                if let u = (v as? AVURLAsset)?.url { play(u) }
+            }
+        } label: { if loading { ProgressView() } else { Label(L("Original"), systemImage: "play.circle") } }
+            .compactButton().disabled(loading).accessibilityIdentifier("shrink-play-original")
     }
 }
 
@@ -307,10 +329,10 @@ struct PhotoCompare: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: HandySpacing.s12) {
-                Picker("", selection: $showNew) {
+                Segments("", selection: $showNew) {
                     Text("\(L("New")) · \(Shrinker.size(made.after))").tag(true)
                     Text("\(L("Original")) · \(Shrinker.size(made.before))").tag(false)
-                }.pickerStyle(.segmented)
+                }
                 Group {
                     if showNew, let i = UIImage(contentsOfFile: made.file.path) { Image(uiImage: i).resizable().scaledToFit() }
                     else if let o = original { Image(uiImage: o).resizable().scaledToFit() }
@@ -325,10 +347,7 @@ struct PhotoCompare: View {
         .task {
             // The original at full screen size, so the two are compared fairly.
             guard let a = PHAsset.fetchAssets(withLocalIdentifiers: [made.id], options: nil).firstObject else { return }
-            let o = PHImageRequestOptions(); o.isNetworkAccessAllowed = true; o.deliveryMode = .highQualityFormat
-            original = await withCheckedContinuation { k in
-                PHImageManager.default().requestImage(for: a, targetSize: CGSize(width: 2000, height: 2000), contentMode: .aspectFit, options: o) { i, _ in k.resume(returning: i) }
-            }
+            original = await PhotoFetch.picture(a, size: CGSize(width: 2000, height: 2000))
         }
     }
 }

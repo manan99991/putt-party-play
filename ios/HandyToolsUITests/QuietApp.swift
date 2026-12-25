@@ -9,9 +9,21 @@ extension XCUIApplication {
     /// and every-tool tests, which looked like the app freezing. Real phones never mirror logs, so turning it off makes
     /// the test see the app as a person would. Every test makes the app through this.
     static func tenzy() -> XCUIApplication {
+        clearLeftover()
         let app = XCUIApplication()
         app.launchEnvironment["OS_ACTIVITY_DT_MODE"] = "NO"
         return app
+    }
+
+    /// 24 Dec: a unit test that puts a reminder back makes iPhone ask about notifications, and that box stays on the screen, over the app, into the
+    /// next tests: the password question was behind it. One left from before is answered before the app is opened; one that comes up during a
+    /// test stays, as it would for a person.
+    static func clearLeftover() {
+        let left = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.firstMatch
+        guard left.exists else { return }
+        print("DIAG| alerts: left over from before: \(left.label)")
+        // Two can lie on top of each other (24 Dec): each is answered.
+        for _ in 0..<4 { let yes = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.buttons.matching(NSPredicate(format: "label == 'Allow'")).firstMatch; guard yes.exists else { break }; yes.tap(); sleep(1) }
     }
 
     /// Closes the app between tools in the long real-file loops. 8 Dec: on a busy build machine the simulator

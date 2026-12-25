@@ -87,15 +87,15 @@ struct ThinkingHubView: View {
             HowTo("thinking", [
                 "Pick a tool, type or paste what's on your mind, and run it.",
                 "Clear My Head and My Day work on every phone; the rest use Apple Intelligence where you have it.",
-                AIEngine.cloudOn ? "Nothing is collected. Apple's private cloud may help with an answer; it keeps nothing." : "Nothing leaves your phone.",
+                AIEngine.cloudOn ? "We collect nothing. Apple's private cloud may help with an answer and keeps nothing. You can turn it off in Settings." : "Nothing leaves your phone.",
             ])
             LazyVGrid(columns: cols, spacing: HandySpacing.s12) {
                 ForEach(ThinkingTool.allCases) { t in
                     Button { selected = t } label: {
                         VStack(alignment: .leading, spacing: HandySpacing.s8) {
                             Image(systemName: t.icon).font(.nunito(size: 22)).foregroundStyle(HandyColor.accent).frame(height: 26)
-                            Text(t.title).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
-                            Text(t.blurb).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).frame(maxWidth: .infinity, alignment: .leading).lineLimit(3, reservesSpace: true)
+                            Text(L(t.title)).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
+                            Text(L(t.blurb)).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).frame(maxWidth: .infinity, alignment: .leading).lineLimit(3, reservesSpace: true)
                         }.frame(maxWidth: .infinity, alignment: .leading).cardStyle()
                     }.buttonStyle(.plain)
                 }
@@ -132,7 +132,7 @@ struct ThinkingToolView: View {
             ToolPage(title: tool.title, subtitle: tool.blurb, working: working) {
                 VStack(spacing: HandySpacing.s8) {
                     TextEditor(text: $input).focused($focused)
-                        .frame(minHeight: 120).padding(HandySpacing.s8).scrollContentBackground(.hidden)
+                        .frame(minHeight: 120, maxHeight: 260).padding(HandySpacing.s8).scrollContentBackground(.hidden)
                         .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
                         .overlay(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous).stroke(focused ? HandyColor.accent : HandyColor.border, lineWidth: 1))
                         .overlay(alignment: .topLeading) { if input.isEmpty { Text(tool.placeholder).foregroundStyle(HandyColor.textSecondary).padding(HandySpacing.s12).allowsHitTesting(false) } }
@@ -167,7 +167,7 @@ struct ThinkingToolView: View {
                         HStack { if working { BusySpinner().tint(.white) }; Label(L(working ? "Thinking…" : "Think it through"), systemImage: "sparkles") }.frame(maxWidth: .infinity)
                     }.primaryButton().disabled(working || trimmed.isEmpty || (tool.usesModel && overQuota))
                 }
-                if let errorText { Text(L(errorText)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+                if let errorText { SayText(errorText).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
 
                 if !tasks.isEmpty { taskResult }
                 if !output.isEmpty { textResult }
@@ -216,10 +216,10 @@ struct ThinkingToolView: View {
                 }.padding(.vertical, 2)
                 if t.text != tasks.last?.text { Divider() }
             }
-            if !note.isEmpty { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+            if !note.isEmpty { SayText(note).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
             HStack(spacing: HandySpacing.s8) {
                 Button { Copier.copy(plainList); ClipStore.add(plainList) } label: { Label(L("Copy"), systemImage: "doc.on.doc").frame(maxWidth: .infinity) }.primaryButton()
-                ShareLink(item: plainList) { Label(L("Share"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
+                ShareButton(item: plainList) { Label(L("Share"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
             }
             if !tasks.isEmpty {
                 Button {
@@ -237,7 +237,7 @@ struct ThinkingToolView: View {
                 } label: { Label(L("Add to Reminders"), systemImage: "checklist").frame(maxWidth: .infinity) }.secondaryButton()
             }
             if let calendarICS {
-                ShareLink(item: calendarICS) { Label(L("Add dates to Calendar"), systemImage: "calendar.badge.plus").frame(maxWidth: .infinity) }.secondaryButton()
+                ShareButton(item: calendarICS) { Label(L("Add dates to Calendar"), systemImage: "calendar.badge.plus").frame(maxWidth: .infinity) }.secondaryButton()
                 Text(L("First time, your phone asks once; after that it's a silent one-tap.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
             }
         }.cardStyle()
@@ -246,10 +246,10 @@ struct ThinkingToolView: View {
     private var textResult: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
             Text(output).font(HandyFont.body).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading)
-            if !note.isEmpty { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+            if !note.isEmpty { SayText(note).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
             HStack(spacing: HandySpacing.s8) {
                 Button { Copier.copy(output); ClipStore.add(output) } label: { Label(L("Copy"), systemImage: "doc.on.doc").frame(maxWidth: .infinity) }.primaryButton()
-                ShareLink(item: output) { Label(L("Share"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
+                ShareButton(item: output) { Label(L("Share"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
             }
         }.cardStyle()
     }

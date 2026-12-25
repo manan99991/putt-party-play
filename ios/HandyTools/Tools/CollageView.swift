@@ -21,6 +21,8 @@ struct CollageView: View {
     @State private var errorText: String?
     /// An optional line along the bottom ("Lake Tahoe · December 2026").
     @State private var caption = ""
+    @State private var taken: (photo: UIImage, at: Int)?          // the photo just removed, to put back
+    @State private var drawing: Task<Void, Never>?
 
     private let backgrounds: [(String, UIColor)] = [("White", .white), ("Black", .black),
                                                     ("Cream", UIColor(red: 0.97, green: 0.94, blue: 0.88, alpha: 1)),
@@ -36,6 +38,7 @@ struct CollageView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
+        .asksBeforeLeaving(photos.count > 1, change: photos.count)
         .onChange(of: picks) { _, items in load(items) }
         // Whenever the photos change, find their faces (off the main thread), then redraw with every face in frame.
         .task(id: photos.count) {
@@ -47,6 +50,7 @@ struct CollageView: View {
         .handoffPhotos("collage") { imgs in
             let p = imgs.prefix(12).map { $0.resized(maxDimension: 1600).normalizedUp() }
             photos = p; layout = p.count >= 5 ? .mosaic : (p.count == 3 ? .hero : .grid); refresh()
+            if imgs.count > 12 { errorText = String(format: L("The first %d of %d photos are here."), 12, imgs.count) }
         }
     }
 
@@ -59,7 +63,7 @@ struct CollageView: View {
                 Label(L("Choose photos"), systemImage: "photo.on.rectangle.angled").frame(maxWidth: .infinity)
             }.primaryButton()
             if loading { ToolProgressBar(label: "Getting your photos…", showsTime: false) }
-            if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let e = errorText { SayText(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
         }
         .cardStyle(padding: HandySpacing.s16)
         .frame(maxWidth: .infinity)
@@ -78,8 +82,8 @@ struct CollageView: View {
             // Tap a photo to put it first (the big one in Hero layouts); hold it to take it out.
             if photos.count > 1 {
                 Text(L("Tap a photo to make it the big one · hold to remove")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: HandySpacing.s8) {
+                HandyFlow(spacing: HandySpacing.s8) {
+                    Group {
                         ForEach(photos.indices, id: \.self) { i in
                             Button { moveFirst(i) } label: {
                                 Image(uiImage: photos[i]).resizable().scaledToFill().frame(width: 56, height: 56)
@@ -97,6 +101,7 @@ struct CollageView: View {
                     }
                 }
             }
+            if taken != nil { Button { putBack() } label: { Label(L("Put it back"), systemImage: "arrow.uturn.backward") }.compactButton().accessibilityIdentifier("collage-undo") }
             HStack(spacing: HandySpacing.s8) {
                 TextField(L("Add a caption (optional)"), text: $caption).submitLabel(.done)
                     .padding(.horizontal, HandySpacing.s12).frame(height: 44)
@@ -147,7 +152,7 @@ struct CollageView: View {
                     .accessibilityAddTraits(bgIndex == i ? .isSelected : [])
                 }
             }
-            if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let e = errorText { SayText(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
             if let url = resultURL {
                 KeepShare(url, tool: "Collage")
             } else {
@@ -181,9 +186,13 @@ struct CollageView: View {
     }
     private func remove(_ i: Int) {
         guard photos.count > 2, i < photos.count else { return }
-        photos.remove(at: i)
+        taken = (photos.remove(at: i), i)
         if focus.count == photos.count + 1 { focus.remove(at: i) }
         refresh()
+    }
+    private func putBack() {
+        guard let t = taken else { return }
+        photos.insert(t.photo, at: min(t.at, photos.count)); taken = nil
     }
     private func shuffle() {
         let order = Array(photos.indices).shuffled()
@@ -194,11 +203,11 @@ struct CollageView: View {
 
     private func load(_ items: [PhotosPickerItem]) {
         guard !items.isEmpty else { return }
-        loading = true; errorText = nil
+        taken = nil; loading = true; errorText = nil
         Task {
             var imgs: [UIImage] = []
             for item in items.prefix(12) {
-                if let d = await item.loadData(), let img = UIImage(data: d) {
+                if let d = await item.loadData(), let img = BigPhoto.open(d, limit: BigPhoto.many) {
                     imgs.append(img.resized(maxDimension: 1600).normalizedUp())
                 }
             }
@@ -206,6 +215,8 @@ struct CollageView: View {
                 loading = false
                 guard !imgs.isEmpty else { errorText = "Couldn't open those photos — try others."; return }
                 photos = imgs
+                let missed = min(items.count, 12) - imgs.count
+                if missed > 0 { errorText = String(format: L("%d of those photos couldn't be opened. The rest are here."), missed) }
                 layout = imgs.count >= 5 ? .mosaic : (imgs.count == 3 ? .hero : .grid)
                 refresh()
             }
@@ -216,9 +227,14 @@ struct CollageView: View {
     private func refresh() {
         resultURL = nil
         guard !photos.isEmpty else { return }
-        let small = CGSize(width: format.size.width / 3, height: format.size.height / 3)
-        preview = CollageLayout.render(photos, layout: layout, canvas: small, gapRatio: gap, cornerRatio: corner, background: backgrounds[bgIndex].1,
-                                       focus: focus.count == photos.count ? focus : nil, footer: footer)
+        // Off the main thread, newest wins: dragging Spacing with twelve photos used to draw all of them on every step.
+        let small = CGSize(width: format.size.width / 3, height: format.size.height / 3), imgs = photos, l = layout, g = gap, c = corner, bg = backgrounds[bgIndex].1
+        let fx = focus.count == photos.count ? focus : nil, foot = footer
+        drawing?.cancel()
+        drawing = Task {
+            let made = await offMain { CollageLayout.render(imgs, layout: l, canvas: small, gapRatio: g, cornerRatio: c, background: bg, focus: fx, footer: foot) }
+            if !Task.isCancelled { preview = made }
+        }
     }
 
     private func make() {
@@ -230,9 +246,7 @@ struct CollageView: View {
             let url: URL? = await Task.detached(priority: .userInitiated) {
                 let img = CollageLayout.render(imgs, layout: l, canvas: size, gapRatio: g, cornerRatio: c, background: bg, focus: fx, footer: foot)
                 guard let data = img.jpegData(compressionQuality: 0.92) else { return nil }
-                let u = FileManager.default.temporaryDirectory
-                    .appendingPathComponent("Tenzy collage \(name.replacingOccurrences(of: ":", with: "x")).jpg")
-                try? FileManager.default.removeItem(at: u)
+                let u = ResultFile.spot("Tenzy collage \(name.replacingOccurrences(of: ":", with: "x")).jpg")
                 return (try? data.write(to: u)) != nil ? u : nil
             }.value
             await MainActor.run {

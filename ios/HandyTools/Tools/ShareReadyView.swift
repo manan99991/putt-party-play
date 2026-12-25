@@ -38,7 +38,7 @@ struct ShareReadyView: View {
     private var overQuota: Bool { !Usage.hasRoom("shareready", limit: Limits.freeFitPerDay) }
 
     var body: some View {
-        ToolPage(title: "Share‑Ready", subtitle: "Pick what you're sending and where. It converts, strips metadata, and fits the size — in one tap.", working: working) {
+        ToolPage(title: "Share‑Ready", subtitle: "Pick what you're sending and where. It converts, strips metadata, and fits the size — in one tap.", working: working, holds: !outputs.isEmpty) {
             HowTo("shareready", [
                 "Pick the photos you want to post.",
                 "Choose a size or platform preset so they upload fast and look right.",
@@ -51,8 +51,8 @@ struct ShareReadyView: View {
                         HStack(spacing: HandySpacing.s12) {
                             Image(systemName: recipe == r ? "largecircle.fill.circle" : "circle").foregroundStyle(recipe == r ? HandyColor.accent : HandyColor.textSecondary)
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(r.name).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
-                                Text(r.hint).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                                Text(L(r.name)).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
+                                Text(L(r.hint)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                             }
                             Spacer()
                         }
@@ -79,9 +79,10 @@ struct ShareReadyView: View {
             .fileImporter(isPresented: $showFiles, allowedContentTypes: [.pdf], allowsMultipleSelection: true) { res in
                 if case .success(let urls) = res { loadPDFs(urls) }
             }
+            PickUpTo(store.isPremium ? 0 : 10)
 
             if !queue.isEmpty {
-                Text("\(queue.count) file\(queue.count == 1 ? "" : "s") ready · metadata will be stripped from all").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                Text(L("\(queue.count) file\(queue.count == 1 ? "" : "s") ready · metadata will be stripped from all")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 if !store.isPremium { QuotaChip(name: "shareready", limit: Limits.freeFitPerDay).environmentObject(store) }
                 if overQuota { LimitReachedBanner(message: "You've prepared today's \(Limits.freeFitPerDay) free batches.") }
                 Button { run() } label: {
@@ -93,12 +94,12 @@ struct ShareReadyView: View {
             }
 
             if !outputs.isEmpty {
-                Label("\(outputs.count) ready for \(recipe.name.lowercased())", systemImage: "checkmark.seal.fill").font(HandyFont.caption).foregroundStyle(HandyColor.success)
+                Label(L("\(outputs.count) ready for \(recipe.name.lowercased())"), systemImage: "checkmark.seal.fill").font(HandyFont.caption).foregroundStyle(HandyColor.success)
                 OutputPreviewStrip(urls: outputs)   // review before sharing
-                ShareLink(items: outputs) { Label(L("Share them"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.primaryButton()
+                ShareButton(items: outputs) { Label(L("Share them"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.primaryButton()
             }
             if !skipped.isEmpty {
-                Text("Couldn't fit: \(skipped.joined(separator: ", ")). Try a looser recipe for those.").font(HandyFont.caption).foregroundStyle(HandyColor.danger)
+                Text(L("Couldn't fit: \(skipped.joined(separator: ", ")). Try a looser recipe for those.")).font(HandyFont.caption).foregroundStyle(HandyColor.danger)
             }
             ForEach(notes, id: \.self) { n in
                 Label(n, systemImage: "info.circle").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
@@ -113,7 +114,7 @@ struct ShareReadyView: View {
             for item in picked {
                 if item.supportedContentTypes.contains(where: { $0.conforms(to: .movie) }) {
                     if let m = await item.loadMovie() { out.append(.video(m.url)) }
-                } else if let d = await item.loadData(), let img = UIImage(data: d) { out.append(.image(img)) }
+                } else if let d = await item.loadData(), let img = BigPhoto.open(d) { out.append(.image(img)) }
             }
             await MainActor.run { queue.append(contentsOf: out) }
         }
@@ -135,18 +136,17 @@ struct ShareReadyView: View {
         Task { @MainActor in
             var urls: [URL] = []
             for (i, item) in items.enumerated() {
-                let tmp = FileManager.default.temporaryDirectory
                 let n = items.count
                 switch item {
                 case .image(let img):
                     progress = n == 1 ? "Fitting your photo…" : "Fitting photo \(i + 1) of \(n)…"
                     if let d = await SizeTarget.image(img, targetBytes: r.imageBytes) {
-                        let u = tmp.appendingPathComponent("Tenzy-\(i + 1).jpg"); try? d.write(to: u); urls.append(u)
+                        let u = ResultFile.spot("Tenzy-\(i + 1).jpg"); try? d.write(to: u); urls.append(u)
                     } else { skipped.append("photo \(i + 1)") }
                 case .pdf(let d, let name):
                     progress = n == 1 ? "Shrinking the PDF…" : "Shrinking PDF \(i + 1) of \(n)…"
                     if let out = await SizeTarget.pdf(d, targetBytes: r.pdfBytes) {
-                        let u = tmp.appendingPathComponent("\(name)-ready.pdf"); try? out.write(to: u); urls.append(u)
+                        let u = ResultFile.spot("\(name)-ready.pdf"); try? out.write(to: u); urls.append(u)
                     } else { skipped.append(name) }
                 case .video(let src):
                     // A video can't satisfy an image-only destination (ID / govt photo). Say so plainly

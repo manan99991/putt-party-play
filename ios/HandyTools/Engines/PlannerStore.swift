@@ -20,21 +20,35 @@ import UserNotifications
         var isEvent = false
         var source = ""
         var added = Date()
+        var repeats: Repeats?
+        /// An alert at its time.
+        var reminds: Bool?
+        /// The day of the month it's meant for (a 31st that had to be the 30th once).
+        var dayOfMonth: Int?
     }
 
     @Published private(set) var entries: [Entry] = []
-    private let file: URL
+    private let file: ListFile
 
     init(file: URL? = nil) {
-        if let file { self.file = file } else {
+        if let file { self.file = ListFile(file) } else {
             let d = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("Planner", isDirectory: true)
             try? FileManager.default.createDirectory(at: d, withIntermediateDirectories: true)
-            self.file = d.appendingPathComponent("planner.json")
+            self.file = ListFile(d.appendingPathComponent("planner.json"))
         }
-        entries = (try? JSONDecoder().decode([Entry].self, from: Data(contentsOf: self.file))) ?? []
+        read(); if self.file.locked { self.file.whenUnlocked { [weak self] in self?.catchUp() } }
     }
-
-    private func save() { try? JSONEncoder().encode(entries).write(to: file, options: .completeFileProtection) }
+    private func read() {
+        guard let d = file.read(), let was = try? SafeList.decode([Entry].self, from: d) else { return }
+        entries = ListFile.joined(was, entries)
+    }
+    /// The phone is unlocked: the list as it really is, with anything added meanwhile.
+    private func catchUp() { if file.locked { read(); save() } }
+    private func save() {
+        if file.locked { read() }
+        file.write(try? JSONEncoder().encode(entries))
+        Self.rescheduleAlerts(entries)
+    }
 
     // MARK: adding
 
@@ -64,9 +78,26 @@ import UserNotifications
         return fresh.count
     }
 
-    func toggle(_ e: Entry) { if let i = entries.firstIndex(where: { $0.id == e.id }) { entries[i].done.toggle(); save() } }
-    func remove(_ e: Entry) { entries.removeAll { $0.id == e.id }; save() }
-    func update(_ e: Entry) { if let i = entries.firstIndex(where: { $0.id == e.id }) { entries[i] = e; save() } }
+    /// Ticks it off, or back on. One that repeats moves on to its next day instead; that day is returned, to be said.
+    @discardableResult func toggle(_ e: Entry, now: Date = Date()) -> Date? {
+        guard let i = entries.firstIndex(where: { $0.id == e.id }) else { return nil }
+        guard let r = entries[i].repeats, !entries[i].done, let d = entries[i].due else { entries[i].done.toggle(); save(); Self.rescheduleMorning(entries); return nil }
+        let day = entries[i].dayOfMonth ?? Calendar.current.component(.day, from: d)
+        let next = r.next(after: d, now: now, day: r == .monthly ? day : nil)
+        entries[i].due = next; if r == .monthly { entries[i].dayOfMonth = day }
+        save(); Self.rescheduleMorning(entries); return next
+    }
+    func remove(_ e: Entry) { AppBin.keep(.plan, title: e.text, item: e); entries.removeAll { $0.id == e.id }; save() }
+    /// Back from Recently deleted.
+    func restore(_ e: Entry) { if !entries.contains(where: { $0.id == e.id }) { entries.append(e); save() } }
+    func update(_ e: Entry) { if let i = entries.firstIndex(where: { $0.id == e.id }) { entries[i] = e; save(); Self.rescheduleMorning(entries) } }
+    /// A list in the order it was dragged into.
+    func reorder(_ ids: [UUID]) {
+        let at = entries.indices.filter { ids.contains(entries[$0].id) }, new = ids.compactMap { id in entries.first { $0.id == id } }
+        guard at.count == new.count else { return }
+        for (i, e) in zip(at, new) { entries[i] = e }
+        save()
+    }
 
     // MARK: views of it
 
@@ -108,6 +139,7 @@ import UserNotifications
             if let d = e.due {
                 r.dueDateComponents = Calendar.current.dateComponents(e.hasTime ? [.year, .month, .day, .hour, .minute] : [.year, .month, .day], from: d)
                 if e.hasTime { r.addAlarm(EKAlarm(absoluteDate: d)) }
+                if let w = e.repeats { r.addRecurrenceRule(w.rule) }
             }
             if let p = e.person { r.notes = "For \(p)" }
             try store.save(r, commit: false); n += 1
@@ -135,6 +167,18 @@ import UserNotifications
         return n
     }
 
+    /// Things with a beginning and an end (a planned day).
+    static func toCalendar(events: [(title: String, start: Date, end: Date, notes: String)]) async throws -> Int {
+        let store = EKEventStore()
+        guard (try? await store.requestWriteOnlyAccessToEvents()) ?? false else { throw SendError.denied }
+        guard let cal = store.defaultCalendarForNewEvents else { throw SendError.noList }
+        for e in events {
+            let ev = EKEvent(eventStore: store); ev.title = e.title; ev.calendar = cal; ev.startDate = e.start; ev.endDate = e.end; if !e.notes.isEmpty { ev.notes = e.notes }
+            try store.save(ev, span: .thisEvent, commit: false)
+        }
+        try store.commit(); return events.count
+    }
+
     // MARK: morning summary (set once, with a Test run)
 
     static let morningKey = "planner.morning"
@@ -152,7 +196,7 @@ import UserNotifications
             let due = all.filter { !$0.done && ($0.due.map { cal.isDate($0, inSameDayAs: day) } ?? false) }
             guard !due.isEmpty else { continue }
             let c = UNMutableNotificationContent()
-            c.title = due.count == 1 ? "1 thing today" : "\(due.count) things today"; c.userInfo = ["open": "planner"]
+            c.title = things(due.count); c.userInfo = ["open": "planner"]
             c.body = due.prefix(4).map(\.text).joined(separator: " · ")
             c.sound = .default
             center.add(UNNotificationRequest(identifier: "planner.morning.\(i)", content: c,
@@ -160,13 +204,27 @@ import UserNotifications
         }
     }
 
+    static func things(_ n: Int) -> String { n == 0 ? L("Nothing due today") : n == 1 ? L("1 thing today") : LF("%d things today", n) }
+
     static func testMorning(_ all: [Entry]) {
         let today = all.filter { !$0.done && ($0.due.map { Calendar.current.isDateInToday($0) } ?? false) }
         let c = UNMutableNotificationContent()
         c.userInfo = ["open": "planner"]
-        c.title = "Test run · " + (today.isEmpty ? "Nothing due today" : "\(today.count) things today")
-        c.body = today.isEmpty ? "This is how your 8:00 note will look." : today.prefix(4).map(\.text).joined(separator: " · ")
+        c.title = AlertWords.test + things(today.count)
+        c.body = today.isEmpty ? L("This is how your 8:00 note will look.") : today.prefix(4).map(\.text).joined(separator: " · ")
         c.sound = .default
         UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "planner.test", content: c, trigger: UNTimeIntervalNotificationTrigger(timeInterval: 5, repeats: false)))
+    }
+}
+
+extension PlannerStore.Repeats {
+    var rule: EKRecurrenceRule {
+        switch self {
+        case .daily: return EKRecurrenceRule(recurrenceWith: .daily, interval: 1, end: nil)
+        case .weekdays: return EKRecurrenceRule(recurrenceWith: .weekly, interval: 1, daysOfTheWeek: [2, 3, 4, 5, 6].compactMap { EKWeekday(rawValue: $0) }.map { EKRecurrenceDayOfWeek($0) }, daysOfTheMonth: nil, monthsOfTheYear: nil, weeksOfTheYear: nil, daysOfTheYear: nil, setPositions: nil, end: nil)
+        case .weekly: return EKRecurrenceRule(recurrenceWith: .weekly, interval: 1, end: nil)
+        case .monthly: return EKRecurrenceRule(recurrenceWith: .monthly, interval: 1, end: nil)
+        case .yearly: return EKRecurrenceRule(recurrenceWith: .yearly, interval: 1, end: nil)
+        }
     }
 }

@@ -1,15 +1,15 @@
 import AVFoundation
-import CallKit
 
 /// Why the microphone can't record right now, in plain words, so no tool ever says "allow the microphone in
-/// Settings" when the real reason is a phone, FaceTime, Teams or WhatsApp call holding the mic.
+/// Settings" when the real reason is a call or another app holding the mic.
 ///
-///  • Before recording: `blocked()` — a call that's in progress (any app that uses the iPhone's call system)
-///    keeps the microphone, so we say so instead of starting a recorder that captures silence.
-///  • After a failure: `diagnose()` tells apart "not allowed", "on a call" and "another app has it".
-///  • During a recording: `watchInterruptions` stops cleanly when a call comes in and says what happened.
+///  • Before recording: `open()` asks iPhone for the microphone. While a call or another recorder has it, iPhone refuses.
+///  • After a failure: `diagnose()` tells apart "not allowed" and "something else has it". Which of the two, a call or an
+///    app, iPhone doesn't say without the call list, so the words name both. (24 Dec: the call list is out, App Review 5.)
+///  • During a recording: `watchInterruptions` stops cleanly when a call comes in and says what happened, and `Hush`
+///    notices when nothing but dead silence arrives, which is what an app gets while something else holds the microphone.
 enum MicCheck {
-    enum Problem: Equatable { case denied, onCall, busy }
+    enum Problem: Equatable { case denied, busy, silent }
 
     /// Posted when every live mic should stop — on app background, so the orange recording dot never lingers while the
     /// person is in another app (Manan, 21 Dec: the mic indicator stayed on for whistle, find-phone and voice-to-tool
@@ -24,33 +24,67 @@ enum MicCheck {
         NotificationCenter.default.post(name: stopAll, object: nil)
     }
 
-    private static let observer = CXCallObserver()
-
-    /// A call is in progress (phone, FaceTime, or a calling app such as Teams, WhatsApp, Zoom).
-    static var onCall: Bool { observer.calls.contains { !$0.hasEnded } }
     static var denied: Bool { AVAudioApplication.shared.recordPermission == .denied }
 
+    #if DEBUG
+    /// Tests: iPhone refuses the microphone, as during a call.
+    nonisolated(unsafe) static var refuses = false
+    #endif
+
+    /// Asks iPhone for the microphone with this kind of session. False when it refuses: a call or another app has it.
+    static func open(mode: AVAudioSession.Mode = .default, options: AVAudioSession.CategoryOptions) -> Bool {
+        #if DEBUG
+        if refuses { return false }
+        #endif
+        let s = AVAudioSession.sharedInstance()
+        try? s.setCategory(.playAndRecord, mode: mode, options: options)
+        do { try s.setActive(true, options: .notifyOthersOnDeactivation) } catch { return false }
+        return true
+    }
+
     /// Checked before starting: nil means go ahead.
-    static func blocked() -> Problem? { denied ? .denied : (onCall ? .onCall : nil) }
+    static func blocked() -> Problem? { denied ? .denied : nil }
 
     /// After a recorder failed to start: the most likely reason.
-    static func diagnose() -> Problem { denied ? .denied : (onCall ? .onCall : .busy) }
+    static func diagnose() -> Problem { denied ? .denied : .busy }
+
+    /// Dead silence: not a quiet room, which always has some hiss, but nothing at all, for three seconds.
+    struct Hush {
+        static let floor: Float = -119          // dB; iPhone gives -120 or -160 for "nothing"
+        static let wait: TimeInterval = 3
+        private var since: Date?
+        private(set) var said = false
+        /// Feed it the loudest level heard. True once, when it's time to say so.
+        mutating func hears(_ dB: Float, at now: Date = Date()) -> Bool {
+            guard dB <= Self.floor || dB.isNaN else { since = nil; said = false; return false }
+            let from = since ?? now; since = from
+            guard !said, now.timeIntervalSince(from) >= Self.wait else { return false }
+            said = true; return true
+        }
+    }
+    static func loudest(_ b: AVAudioPCMBuffer) -> Float {
+        guard let ch = b.floatChannelData?[0], b.frameLength > 0 else { return 0 }
+        var top: Float = 0; for i in 0..<Int(b.frameLength) { top = max(top, abs(ch[i])) }
+        return top == 0 ? -160 : 20 * log10(top)
+    }
 
     /// The message to show. `denied` is the tool's own words for a refused permission; `meanwhile` is what the
     /// person can do instead right now (e.g. "tap Good or Bad for now").
     static func text(_ p: Problem, denied: String = "Tenzy needs the microphone. Allow it in Settings › Tenzy › Microphone.", meanwhile: String? = nil) -> String {
-        let tail = meanwhile.map { " Or \($0)." } ?? ""
+        let tail = meanwhile.map { " " + L("Or \($0).") } ?? ""
         switch p {
         case .denied: return denied
-        case .onCall: return "You're on a call, so your iPhone keeps the microphone for it. Try again when the call ends." + tail
-        case .busy: return "Another app is using the microphone right now (a call, a voice memo or a video). Close it, then try again." + tail
+case .silent: return L("No sound is reaching the microphone. A call or another app may be using it. End it, then try again.") + tail
+        case .busy: return L("Another app is using the microphone right now (a call, a voice memo or a video). Close it, then try again.") + tail
         }
     }
 
     /// For tools without an error line of their own (meters, tuner): the same words in the app-wide notice.
     @MainActor static func announce(_ p: Problem) {
-        CopyToast.shared.notice(L(text(p)), icon: p == .onCall ? "phone.fill" : "mic.slash.fill", seconds: 6)
+        CopyToast.shared.notice(L(text(p)), icon: "mic.slash.fill", seconds: 6)
     }
+
+    static let cut = "A call or another app took the microphone, so it stopped. Everything before that is kept."
 
     /// Calls `stopped` on the main actor when a call (or another app) takes the microphone mid-recording.
     /// Keep the returned token for as long as the recording runs.

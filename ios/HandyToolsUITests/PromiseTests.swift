@@ -761,10 +761,9 @@ final class PromiseTests: XCTestCase {
         XCTAssertTrue(closed, "Done didn't close the result")
     }
 
-    /// The old SwiftUI ShareLink way on the same page, and another tool's Share button (KeepShare): Done must
-    /// survive both, because it is on the page now, not in the bar.
-    func testTableShareLinkTheOldWay() {
-        let (app, card, grid) = openTableResult(["-sharelink"])
+    /// The CSV button on the same page, and another tool's Share button (KeepShare): Done must survive both.
+    func testTableCSVKeepsDone() {
+        let (app, card, grid) = openTableResult([])
         shareAndClose(app, "table-csv", round: 1, mustSurvive: [card, grid])
     }
     func testKeepShareKeepsDone() {
@@ -1138,7 +1137,7 @@ final class PromiseTests: XCTestCase {
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Northwind Analytics'")).firstMatch.exists, "company not read")
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'priya.raman@northwind-analytics.com'")).firstMatch.exists, "email not read")
         any["smartcards-save"].firstMatch.tap()
-        app.staticTexts["Today's business cards"].firstMatch.tap()   // lets the monitor answer a Contacts prompt
+        app.staticTexts["New business cards"].firstMatch.tap()   // lets the monitor answer a Contacts prompt
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH '1 contact saved'")).firstMatch.waitForExistence(timeout: 15),
                       "the contact wasn't saved")
     }

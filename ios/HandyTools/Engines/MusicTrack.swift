@@ -39,7 +39,7 @@ enum MusicTrack {
 
     static var libraryAccess: MPMediaLibraryAuthorizationStatus { MPMediaLibrary.authorizationStatus() }
     static func askForLibrary() async -> MPMediaLibraryAuthorizationStatus {
-        await withCheckedContinuation { c in MPMediaLibrary.requestAuthorization { c.resume(returning: $0) } }
+        await withCheckedContinuation { c in MPMediaLibrary.requestAuthorization { c.resume(returning: $0) } }  // waits: a person
     }
 
     /// Songs in the Music app that can go into a video, A–Z, and how many are locked (streamed or protected).
@@ -117,8 +117,7 @@ enum MusicTrack {
         if FileManager.default.fileExists(atPath: cache.path) { return cache }
         guard let s = AVAssetExportSession(asset: AVURLAsset(url: song.url), presetName: AVAssetExportPresetAppleM4A) else { return nil }
         s.outputURL = cache; s.outputFileType = .m4a
-        await s.export()
-        return s.status == .completed ? cache : nil
+        return await VideoEngine.run(s, seconds: 0) ? cache : nil
     }
 
     // MARK: - Reading the beat
@@ -128,7 +127,7 @@ enum MusicTrack {
 
     /// How loud each moment is (`energy`) and how sharply it starts (`onset` — drums, plucks, claps), ~86 a second.
     static func envelope(_ url: URL) -> (energy: [Float], onset: [Float])? {
-        guard let file = try? AVAudioFile(forReading: url) else { return nil }
+        guard let file = SoundFile.open(url) else { return nil }
         let fmt = file.processingFormat
         let hop = max(64, Int(fmt.sampleRate / hopRate))
         guard let buf = AVAudioPCMBuffer(pcmFormat: fmt, frameCapacity: AVAudioFrameCount(hop * 256)) else { return nil }
@@ -243,7 +242,7 @@ enum MusicTrack {
     /// The soundtrack: the song from `start` for `length` seconds (round again from the top if it's shorter), a
     /// quick fade in and a soft fade out, as AAC.
     static func soundtrack(_ pick: Pick, length: Double) -> URL? {
-        guard length > 0, let src = try? AVAudioFile(forReading: pick.file) else { return nil }
+        guard length > 0, let src = SoundFile.open(pick.file) else { return nil }
         let fmt = src.processingFormat
         let rate = fmt.sampleRate
         let out = VideoEngine.tempURL("m4a")

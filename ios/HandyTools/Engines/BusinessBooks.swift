@@ -26,8 +26,27 @@ enum Mileage {
         var miles: Double
         var roundTrip: Bool = false
         var purpose: Purpose = .business
+        var km: Double?                  // typed in kilometres: kept as typed, so 12 km never comes back as 12.1
         /// The distance that counts: there and back when it's a round trip.
         var counted: Double { Mileage.round1(roundTrip ? miles * 2 : miles) }
+        func distance(km inKm: Bool) -> Double { inKm ? Mileage.round1((km ?? miles * Mileage.perMile) * (roundTrip ? 2 : 1)) : counted }
+    }
+
+    static let perMile = 1.609344
+
+    /// Kilometres or miles, and a rate of the person's own where the IRS one means nothing (23 Dec: only US miles and US
+    /// rates before). Without a rate of their own, kilometres show no estimate rather than a wrong one.
+    struct Rule: Equatable {
+        var km = false; var own: Double?; var currency = "USD"
+        func rate(_ t: Trip) -> Double { own ?? (km ? 0 : Mileage.rate(t.purpose, on: t.date)) }
+        var unit: String { km ? "km" : "mi" }
+        var money: String { own == nil ? "USD" : currency }
+        static func usual(_ region: String? = Locale.current.region?.identifier) -> Bool { !["US", "GB", "LR", "MM"].contains(region ?? "US") }
+    }
+
+    /// The years with drives in them, newest first; this year always.
+    static func years(_ trips: [Trip], now: Date = Date(), cal: Calendar = .current) -> [Int] {
+        Array(Set(trips.map { cal.component(.year, from: $0.date) } + [cal.component(.year, from: now)])).sorted(by: >)
     }
 
     /// IRS standard mileage rates in dollars a mile, from the day each applies (irs.gov): 2025 business 70¢, medical 21¢;
@@ -65,12 +84,12 @@ enum Mileage {
     }
 
     /// Miles by purpose and the rough deduction for the trips in a period (a month or a year).
-    static func totals(_ trips: [Trip], in period: Calendar.Component, of day: Date, cal: Calendar = .current) -> Totals {
+    static func totals(_ trips: [Trip], in period: Calendar.Component, of day: Date, cal: Calendar = .current, rule: Rule = Rule()) -> Totals {
         var t = Totals()
         for trip in trips where cal.isDate(trip.date, equalTo: day, toGranularity: period) {
             t.trips += 1
-            t.miles[trip.purpose, default: 0] = round1(t.miles[trip.purpose, default: 0] + trip.counted)
-            t.estimate += trip.counted * rate(trip.purpose, on: trip.date, cal: cal)
+            t.miles[trip.purpose, default: 0] = round1(t.miles[trip.purpose, default: 0] + trip.distance(km: rule.km))
+            t.estimate += trip.distance(km: rule.km) * (rule == Rule() ? rate(trip.purpose, on: trip.date, cal: cal) : rule.rate(trip))
         }
         t.estimate = round2(t.estimate)
         return t
@@ -87,17 +106,18 @@ enum Mileage {
     }
 
     /// A spreadsheet the accountant can open in Numbers or Excel: one row a trip, then the totals.
-    static func csv(_ trips: [Trip], locale: Locale = Locale(identifier: "en_US_POSIX")) -> String {
+    static func csv(_ trips: [Trip], locale: Locale = Locale(identifier: "en_US_POSIX"), rule: Rule = Rule()) -> String {
         func cell(_ s: String) -> String { s.contains(where: { ",\"\n".contains($0) }) ? "\"" + s.replacingOccurrences(of: "\"", with: "\"\"") + "\"" : s }
         let df = DateFormatter(); df.locale = locale; df.dateFormat = "yyyy-MM-dd"
-        var rows = ["Date,From,To,Purpose,Why,Round trip,Miles,Rate ($/mile),Estimate ($)"]
+        let sign = rule.money == "USD" ? "$" : rule.money
+        var rows = ["Date,From,To,Purpose,Why,Round trip,\(rule.km ? "Kilometres" : "Miles"),Rate (\(sign)/\(rule.km ? "km" : "mile")),Estimate (\(sign))"]
         var miles = 0.0, est = 0.0
         for t in trips.sorted(by: { $0.date < $1.date }) {
-            let r = rate(t.purpose, on: t.date)
-            let e = round2(t.counted * r)
-            miles += t.counted; est += e
+            let r = rule.rate(t), far = t.distance(km: rule.km)
+            let e = round2(far * r)
+            miles += far; est += e
             rows.append([df.string(from: t.date), cell(t.from), cell(t.to), t.purpose.title, cell(t.why), t.roundTrip ? "Yes" : "No",
-                         String(format: "%.1f", t.counted), String(format: "%.3f", r), String(format: "%.2f", e)].joined(separator: ","))
+                         String(format: "%.1f", far), String(format: "%.3f", r), String(format: "%.2f", e)].joined(separator: ","))
         }
         rows.append(["Total", "", "", "", "", "", String(format: "%.1f", round1(miles)), "", String(format: "%.2f", round2(est))].joined(separator: ","))
         return rows.joined(separator: "\n") + "\n"
@@ -112,31 +132,40 @@ enum Mileage {
 final class MileageStore: ObservableObject {
     static let shared = MileageStore()
     @Published private(set) var trips: [Mileage.Trip] = []
-    private let url: URL
+    private let file: ListFile
 
     init(folder: URL? = nil) {
         let base = folder ?? FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
             .appendingPathComponent("Business", isDirectory: true)
         try? FileManager.default.createDirectory(at: base, withIntermediateDirectories: true)
-        url = base.appendingPathComponent("mileage.json")
-        if let data = try? Data(contentsOf: url), let t = try? JSONDecoder().decode([Mileage.Trip].self, from: data) { trips = t }
+        file = ListFile(base.appendingPathComponent("mileage.json"))
+        read(); if file.locked { file.whenUnlocked { [weak self] in self?.catchUp() } }
     }
+    private func read() {
+        guard let d = file.read(), let was = try? SafeList.decode([Mileage.Trip].self, from: d) else { return }
+        trips = ListFile.joined(was, trips)
+        trips.sort { $0.date > $1.date }
+    }
+    /// The phone is unlocked: the list as it really is, with anything added meanwhile.
+    private func catchUp() { if file.locked { read(); save() } }
     func add(_ t: Mileage.Trip) { trips.insert(t, at: 0); trips.sort { $0.date > $1.date }; save() }
     func remove(_ id: UUID) {
         if let t = trips.first(where: { $0.id == id }) { AppBin.keep(.trip, title: t.binTitle, item: t) }
         trips.removeAll { $0.id == id }; save()
     }
+    func update(_ t: Mileage.Trip) { if let i = trips.firstIndex(where: { $0.id == t.id }) { trips[i] = t; trips.sort { $0.date > $1.date }; save() } }
     func restore(_ t: Mileage.Trip) { if !trips.contains(where: { $0.id == t.id }) { add(t) } }
     private func save() {
-        if let data = try? JSONEncoder().encode(trips) { try? data.write(to: url, options: [.atomic, .completeFileProtection]) }
+        if file.locked { read() }
+        file.write(try? JSONEncoder().encode(trips))
     }
     /// The year's log as a spreadsheet file, named for sending.
-    func file(year: Int) -> URL? {
+    func file(year: Int, rule: Mileage.Rule = .init()) -> URL? {
         let dir = FileManager.default.temporaryDirectory.appendingPathComponent("Business", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         let u = dir.appendingPathComponent(Mileage.fileName(year: year))
         let rows = trips.filter { Calendar.current.component(.year, from: $0.date) == year }
-        do { try Mileage.csv(rows).write(to: u, atomically: true, encoding: .utf8); return u } catch { return nil }
+        do { try Mileage.csv(rows, rule: rule).write(to: u, atomically: true, encoding: .utf8); return u } catch { return nil }
     }
 }
 
@@ -149,6 +178,8 @@ enum PriceList {
         var price: Double
         /// "each", "per hour", "per sq ft" — optional.
         var unit: String = ""
+        /// "Repairs", "Drinks": the heading it stands under.
+        var group: String? = nil
         var label: String {
             unit.trimmingCharacters(in: .whitespaces).isEmpty ? name : "\(name) (\(unit.trimmingCharacters(in: .whitespaces)))"
         }
@@ -180,7 +211,14 @@ enum PriceList {
             y += text(Date().formatted(Date.FormatStyle(date: .long, time: .omitted).locale(locale)), m, font(11), grey) + 14
             let who = from.trimmingCharacters(in: .whitespacesAndNewlines)
             if !who.isEmpty { y += text(who, m, font(11.5), ink) + 20 }
-            for item in items where !item.name.trimmingCharacters(in: .whitespaces).isEmpty {
+            let named = items.filter { !$0.name.trimmingCharacters(in: .whitespaces).isEmpty }
+            for g in grouped(named) {
+            if !g.name.isEmpty {
+                // A heading never stands alone at the foot of a page.
+                if y + 60 > page.height - m - 30 { ctx.beginPage(); y = m }
+                y += 8; y += text(g.name, m, font(14, .bold), accent, width: page.width - 2 * m) + 8
+            }
+            for item in g.items {
                 let nameW = page.width - 2 * m - 130
                 let h = ceil((item.label as NSString).boundingRect(with: CGSize(width: nameW, height: 2000), options: [.usesLineFragmentOrigin], attributes: [.font: font(12.5)], context: nil).height)
                 if y + h > page.height - m - 30 { ctx.beginPage(); y = m }
@@ -189,6 +227,7 @@ enum PriceList {
                 y += max(h, 16) + 8
                 rule.setFill(); UIRectFill(CGRect(x: m, y: y - 4, width: page.width - 2 * m, height: 0.75))
                 y += 4
+            }
             }
             let n = note.trimmingCharacters(in: .whitespacesAndNewlines)
             if !n.isEmpty { y += 14; if y > page.height - m - 40 { ctx.beginPage(); y = m }; _ = text(n, m, font(11), grey) }
@@ -200,25 +239,50 @@ enum PriceList {
 final class PriceListStore: ObservableObject {
     static let shared = PriceListStore()
     @Published private(set) var items: [PriceList.Item] = []
-    private let url: URL
+    private let file: ListFile
 
     init(folder: URL? = nil) {
         let base = folder ?? FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
             .appendingPathComponent("Business", isDirectory: true)
         try? FileManager.default.createDirectory(at: base, withIntermediateDirectories: true)
-        url = base.appendingPathComponent("pricelist.json")
-        if let data = try? Data(contentsOf: url), let i = try? JSONDecoder().decode([PriceList.Item].self, from: data) { items = i }
+        file = ListFile(base.appendingPathComponent("pricelist.json"))
+        read(); if file.locked { file.whenUnlocked { [weak self] in self?.catchUp() } }
     }
+    private func read() {
+        guard let d = file.read(), let was = try? SafeList.decode([PriceList.Item].self, from: d) else { return }
+        items = ListFile.joined(was, items)
+    }
+    /// The phone is unlocked: the list as it really is, with anything added meanwhile.
+    private func catchUp() { if file.locked { read(); save() } }
     func add(_ i: PriceList.Item) { items.append(i); save() }
+    /// Something read off a photo: a known item gets the new price, anything else is added.
+    func take(_ f: PriceRead.Found) {
+        if let id = PriceRead.match(f, in: items).1, var i = items.first(where: { $0.id == id }) {
+            i.price = f.price; if i.unit.isEmpty { i.unit = f.unit }
+            update(i)
+        } else { add(PriceList.Item(name: f.name.trimmingCharacters(in: .whitespaces), price: f.price, unit: f.unit)) }
+    }
     func update(_ i: PriceList.Item) { if let k = items.firstIndex(where: { $0.id == i.id }) { items[k] = i; save() } }
     func remove(_ id: UUID) {
         if let i = items.first(where: { $0.id == id }) { AppBin.keep(.priceItem, title: i.binTitle, item: i) }
         items.removeAll { $0.id == id }; save()
     }
     func restore(_ i: PriceList.Item) { if !items.contains(where: { $0.id == i.id }) { add(i) } }
+    /// All prices changed, or put back.
+    func replace(_ new: [PriceList.Item]) { items = new; save() }
+    /// From a spreadsheet: a known name gets the new price, unit and group, the rest is added.
+    func join(_ new: [PriceList.Item]) {
+        for n in new {
+            if let k = items.firstIndex(where: { $0.name.compare(n.name, options: [.caseInsensitive, .diacriticInsensitive]) == .orderedSame && ($0.unit == n.unit || n.unit.isEmpty || $0.unit.isEmpty) }) {
+                items[k].price = n.price; if !n.unit.isEmpty { items[k].unit = n.unit }; if n.group != nil { items[k].group = n.group }
+            } else { items.append(n) }
+        }
+        save()
+    }
     func move(from: IndexSet, to: Int) { items.move(fromOffsets: from, toOffset: to); save() }
     private func save() {
-        if let data = try? JSONEncoder().encode(items) { try? data.write(to: url, options: [.atomic, .completeFileProtection]) }
+        if file.locked { read() }
+        file.write(try? JSONEncoder().encode(items))
     }
     func file(from: String, currency: String, note: String) -> URL? {
         let dir = FileManager.default.temporaryDirectory.appendingPathComponent("Business", isDirectory: true)

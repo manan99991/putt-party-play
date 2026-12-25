@@ -165,7 +165,7 @@ enum Guide {
         if kind == .video {
             switch id {
             case "video", "audiomix", "celebrate": return "clip"
-            case "fitit", "post": return "share"
+            case "fitit", "post", "formatfix": return "share"
             case "audioconvert", "ringtone", "audioclean", "audioedit", "audiocompress": return "sound"
             case "meetingnotes": return "words"
             default: break
@@ -176,7 +176,7 @@ enum Guide {
         case "celebrate": return "fun"
         case "comicstrip": return count > 1 ? "together" : "fun"
         case "sticker", "faceemoji", "scenes", "meme": return "fun"
-        case "scrub", "fitit": return "share"
+        case "scrub", "fitit", "formatfix": return "share"
         case "menu": return "read"
         case "identify": return "read"
         case "shield": return "read"
@@ -331,13 +331,14 @@ enum Guide {
     /// A choice's name, in plain words: a saved request ("I want an image to convert to pdf") becomes what it does.
     /// Audio tools offered for a video are named for what they do to the video, so the Video list reads as video jobs.
     static let videoNames: [String: (name: String, gets: String)] = [
+        "formatfix": ("Change its format", "MP4, MOV or a GIF, so it opens on their phone or computer"),
         "audioconvert": ("Save the sound as an audio file", "Just the audio from your video — M4A plays everywhere, WAV for editing"),
         "ringtone": ("Ringtone from this video", "Up to 30 seconds of its sound, with the steps to set it"),
         "post": ("Post it to TikTok, Reels, Shorts and more", "The right shape, length and size for where it's going — then the app opens on it"),
         "audioclean": ("Clean up its sound", "Less background noise and hum, an even volume — as a sound file"),
         "audioedit": ("Trim its sound, cut the silences", "Just the audio, trimmed and faded the way you like"),
         "audiocompress": ("Shrink its sound to email it", "Just the audio, small enough for any email"),
-        "meetingnotes": ("Notes from a video call or talk", "Who said what, a summary and the to-dos"),
+        "meetingnotes": ("Notes from a video call or talk", "A summary, the to-dos, and every word to hear again"),
         "audiomix": ("Join videos or change their speed", "One video, or faster / slower with natural voices"),
         "celebrate": ("Make it stunning", "A whole vibe in one tap, or looks, light, motion, sparkle, words and any festival — as subtle or as wild as you like"),
         "beatreel": ("Cut it to the beat", "Your clips cut on the beat of music Tenzy makes"),
@@ -426,7 +427,7 @@ enum Guide {
             let codes = VNDetectBarcodesRequest()
             let kinds = VNClassifyImageRequest()
             let h = VNImageRequestHandler(cgImage: cg, orientation: .up)
-            for r in [faces, text, codes, kinds] as [VNRequest] { try? h.perform([r]) }   // each on its own: one failing model must not blank the rest
+            for r in [faces, text, codes, kinds] as [VNRequest] { try? h.look([r]) }   // each on its own: one failing model must not blank the rest
             c.light = averageLight(cg)
             c.labels = (kinds.results ?? []).filter { $0.confidence > 0.2 }.prefix(12).map { $0.identifier.lowercased().replacingOccurrences(of: "_", with: " ") }
             c.faces = faces.results?.count ?? 0

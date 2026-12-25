@@ -39,7 +39,7 @@ enum ComicStory {
                 character is the person in the user's photo; call them "you" or leave them unnamed. Keep every speech bubble short.
                 """
             if let r = await AIEngine.generate(Written.self, instructions: instructions, prompt: "Write a brand-new four-panel comic about \(premise).",
-                                               options: GenerationOptions(temperature: 1.0)) {
+                                               options: GenerationOptions(temperature: 1.0), cloud: true) {
                 let p = r.panels.prefix(4).map { Panel(scene: $0.scene, line: $0.line) }
                 if p.count == 4 { return Story(title: r.title, panels: Array(p)) }
             }

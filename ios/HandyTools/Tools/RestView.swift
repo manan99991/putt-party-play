@@ -14,6 +14,8 @@ struct RestView: View {
     @State private var bedTime = Calendar.current.date(bySettingHour: RestNight.hour, minute: RestNight.minute, second: 0, of: Date()) ?? Date()
     @State private var bedNote: String?
     @State private var notifyOff = false
+    @State private var own = OwnMix.load()
+    @State private var ownGone: OwnMix?
 
     var body: some View {
         ToolPage(title: "Sleep Sounds", subtitle: "Rich sleep sounds you can mix — rain, waves, fire, birdsong, bowls and more — with a fading timer, a bedtime nudge, and a recorder that keeps only the noisy moments.") {
@@ -24,7 +26,7 @@ struct RestView: View {
                 "Turn on the bedtime nudge once; every night it reminds you to wind down.",
                 "Night recorder: start it, put the phone by the bed, and see in the morning when it was noisy.",
             ])
-            Picker(L(""), selection: $tab) { Text(L("Sounds")).tag(0); Text(L("Night recorder")).tag(1) }.pickerStyle(.segmented)
+            Segments(L(""), selection: $tab) { Text(L("Sounds")).tag(0); Text(L("Night recorder")).tag(1) }
             if tab == 0 { soundsPanel } else { recorderPanel }
         }
         .onDisappear { if !player.playing && !recorder.armed { player.stop() } }
@@ -36,6 +38,15 @@ struct RestView: View {
         VStack(spacing: HandySpacing.s20) {
             mixCard
             VStack(alignment: .leading, spacing: HandySpacing.s8) {
+                if !own.isEmpty || ownGone != nil {
+                    shelf("Your mixes", "The ones you kept.")
+                    RestThreeUp(count: own.count) { i in
+                        let l = NoisePlayer.decode(own[i].code), m = NoiseSynth.Mix(id: "own-\(own[i].id)", title: l.map { L($0.kind.title) }.joined(separator: " + "), icon: "star.fill", layers: l.map { ($0.kind, $0.level) })
+                        mixTile(m).contextMenu { Button(role: .destructive) { forgetMix(i) } label: { Label(L("Remove"), systemImage: "trash") } }
+                            .overlay(alignment: .bottomTrailing) { Button { forgetMix(i) } label: { Image(systemName: "xmark").font(.nunito(size: 11, weight: .bold)).foregroundStyle(.white).frame(width: 36, height: 36) }.buttonStyle(.plain).accessibilityLabel(L("Remove")) }
+                    }
+                    if let g = ownGone { Button { own.append(g); OwnMix.save(own); ownGone = nil } label: { Label(L("Put it back"), systemImage: "arrow.uturn.backward") }.compactButton() }
+                }
                 shelf("Ready-made mixes", "One tap plays sounds that belong together.")
                 RestThreeUp(count: NoiseSynth.mixes.count) { i in mixTile(NoiseSynth.mixes[i]) }
             }
@@ -50,6 +61,9 @@ struct RestView: View {
             bedtimeCard
         }
     }
+
+    private func forgetMix(_ i: Int) { guard own.indices.contains(i) else { return }; ownGone = own.remove(at: i); OwnMix.save(own) }
+    private var canKeep: Bool { player.layers.count > 1 && !NoiseSynth.mixes.contains { player.isMix($0) } && OwnMix.adding(NoisePlayer.encode(player.layers), to: own) != nil }
 
     /// The hero: what's playing, each sound's own level, one big play button, volume and the sleep timer.
     private var mixCard: some View {
@@ -80,7 +94,7 @@ struct RestView: View {
                 ForEach(player.layers) { layerRow($0) }
             }
             if let note = player.note {
-                Text(L(note)).font(HandyFont.caption).foregroundStyle(.white.opacity(0.85)).fixedSize(horizontal: false, vertical: true)
+                SayText(note).font(HandyFont.caption).foregroundStyle(.white.opacity(0.85)).fixedSize(horizontal: false, vertical: true)
             }
             HStack(spacing: HandySpacing.s8) {
                 Image(systemName: "speaker.wave.1")
@@ -88,6 +102,11 @@ struct RestView: View {
                 Image(systemName: "speaker.wave.3")
             }
             .foregroundStyle(.white.opacity(0.8))
+            if canKeep {
+                Button { if let m = OwnMix.adding(NoisePlayer.encode(player.layers), to: own) { own = m; OwnMix.save(m); ownGone = nil; HandyHaptics.success() } } label: {
+                    Label(L("Keep this mix"), systemImage: "star").font(.nunito(size: 14, weight: .semibold)).foregroundStyle(.white).padding(.horizontal, 14).frame(minHeight: 36).background(.white.opacity(0.16), in: Capsule())
+                }.buttonStyle(.plain).accessibilityIdentifier("rest-keep-mix")
+            }
             timerRow
         }
         .padding(HandySpacing.s16)
@@ -252,14 +271,21 @@ struct RestView: View {
 
     private var recorderPanel: some View {
         VStack(spacing: HandySpacing.s12) {
+            Color.clear.frame(height: 0).task(id: "\(recorder.armed)-\(recorder.events.count)") { await recorder.nameClips() }
             VStack(spacing: HandySpacing.s8) {
                 HStack {
                     Circle().fill(recorder.armed ? (recorder.capturing ? HandyColor.danger : HandyColor.success) : HandyColor.border).frame(width: 12, height: 12)
-                    Text(recorder.armed ? (recorder.capturing ? "Recording a loud moment…" : "Listening — quiet") : "Off").font(HandyFont.bodyStrong)
+                    Text(L(recorder.gap != nil && recorder.gap?.until == nil ? "Paused" : recorder.armed ? (recorder.capturing ? "Recording a loud moment…" : "Listening — quiet") : "Off")).font(HandyFont.bodyStrong)
                     Spacer()
                     Text("\(Int(recorder.db)) dB").font(HandyFont.caption).monospacedDigit().foregroundStyle(HandyColor.textSecondary)
                 }
-                if recorder.armed { Text("Room baseline \(Int(recorder.baseline)) dB · triggers above \(Int(recorder.baseline + 12)) dB").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).frame(maxWidth: .infinity, alignment: .leading) }
+                if recorder.armed { Text(L("Room baseline \(Int(recorder.baseline)) dB · triggers above \(Int(recorder.baseline + 12)) dB")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).frame(maxWidth: .infinity, alignment: .leading) }
+                if let g = recorder.gap {
+                    let at = g.from.formatted(date: .omitted, time: .shortened)
+                    Text(g.until == nil ? String(format: L("A call or an alarm took the microphone at %@. Listening starts again when it ends."), at)
+                         : String(format: L("Stopped for a call or an alarm at %@, then started again."), at))
+                        .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).frame(maxWidth: .infinity, alignment: .leading).fixedSize(horizontal: false, vertical: true)
+                }
                 Button { recorder.armed ? recorder.stop() : recorder.start() } label: {
                     Label(L(recorder.armed ? "Stop for tonight" : "Start listening"), systemImage: recorder.armed ? "stop.fill" : "moon.zzz.fill").frame(maxWidth: .infinity)
                 }.primaryButton()
@@ -270,26 +296,62 @@ struct RestView: View {
                 Text(L("Nothing captured yet. Plug the phone in, put it on the nightstand, start listening, and check back in the morning.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
             } else {
                 if let sm = RestNight.summary(recorder.events.map { (date: $0.date, seconds: $0.seconds, peakDB: $0.peakDB) }) { nightCard(sm) }
+                if nights.count > 1 { nightsCard }
                 HStack {
-                    Text("\(recorder.events.count) moment\(recorder.events.count == 1 ? "" : "s") · \(GeoFormat.duration(recorder.events.reduce(0) { $0 + $1.seconds })) total").font(HandyFont.bodyStrong)
+                    Text(L("\(recorder.events.count) moment\(recorder.events.count == 1 ? "" : "s") · \(GeoFormat.duration(recorder.events.reduce(0) { $0 + $1.seconds })) total")).font(HandyFont.bodyStrong)
                     Spacer()
                     Button(role: .destructive) { recorder.clearAll(); playingClip = nil } label: { Text(L("Clear all")) }.textButton()
                 }
-                ForEach(recorder.events.reversed()) { e in
+                if kinds.count > 1 {
+                    HandyFlow(spacing: HandySpacing.s8) {
+                        HChip(text: L("All"), selected: only == nil) { only = nil }
+                        ForEach(kinds, id: \.self) { k in HChip(text: "\(L(k.title)) \(recorder.events.filter { $0.kind == k }.count)", selected: only == k) { only = only == k ? nil : k } }
+                    }
+                }
+                ForEach(recorder.events.reversed().filter { only == nil || $0.kind == only }) { e in
                     HStack(spacing: HandySpacing.s12) {
                         Button { toggle(e) } label: { Image(systemName: playingClip == e.url ? "stop.circle.fill" : "play.circle.fill").accessibilityLabel(L("Play")).font(.nunito(size: 30)).foregroundStyle(HandyColor.accent) }.buttonStyle(.plain)
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(e.date.formatted(date: .abbreviated, time: .shortened)).font(HandyFont.bodyStrong)
-                            Text("\(GeoFormat.duration(e.seconds)) · peak \(Int(e.peakDB)) dB").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                            if let k = e.kind { Label(L(k.title), systemImage: k.icon).font(HandyFont.bodyStrong).accessibilityIdentifier("rest-kind") }
+                            Text(e.date.formatted(date: .abbreviated, time: .shortened)).font(e.kind == nil ? HandyFont.bodyStrong : HandyFont.caption)
+                            Text(L("\(GeoFormat.duration(e.seconds)) · peak \(Int(e.peakDB)) dB")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                         }
                         Spacer()
-                        ShareLink(item: e.url) { Image(systemName: "square.and.arrow.up") }.buttonStyle(.plain).foregroundStyle(HandyColor.textSecondary)
+                        ShareButton(item: e.url) { Image(systemName: "square.and.arrow.up") }.shareTarget(tinted: false).foregroundStyle(HandyColor.textSecondary)
                         Button(role: .destructive) { recorder.delete(e) } label: { Image(systemName: "trash").accessibilityLabel(L("Delete")) }.buttonStyle(.plain).foregroundStyle(HandyColor.textSecondary)
                     }.cardStyle(padding: HandySpacing.s12)
                 }
             }
             Text(L("Clips live only on this phone. A noisy night usually comes back as 5–40 short clips.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         }
+    }
+
+    @State private var only: NightSounds.Kind?
+    private var kinds: [NightSounds.Kind] { NightSounds.Kind.allCases.filter { k in recorder.events.contains { $0.kind == k } } }
+    private var nights: [NightRow] { NightRow.rows(recorder.events.map { ($0.date, $0.seconds, $0.kind == .snoring) }) }
+    /// Up to seven nights beside each other: all the noise, and the snoring in it.
+    private var nightsCard: some View {
+        let n = nights, top = max(1, n.map(\.seconds).max() ?? 1)
+        return VStack(alignment: .leading, spacing: HandySpacing.s8) {
+            Text(L("Night by night")).font(HandyFont.bodyStrong)
+            HStack(alignment: .bottom, spacing: 8) {
+                ForEach(n) { r in
+                    VStack(spacing: 3) {
+                        Text(GeoFormat.duration(r.seconds)).font(.nunito(size: 9)).monospacedDigit().foregroundStyle(HandyColor.textSecondary).lineLimit(1).minimumScaleFactor(0.6)
+                        ZStack(alignment: .bottom) {
+                            RoundedRectangle(cornerRadius: 4).fill(HandyColor.accent.opacity(0.35)).frame(height: max(4, 70 * r.seconds / top))
+                            if r.snoring > 0 { RoundedRectangle(cornerRadius: 4).fill(HandyColor.accent).frame(height: max(3, 70 * r.snoring / top)) }
+                        }
+                        Text(r.night.formatted(.dateTime.weekday(.abbreviated))).font(.nunito(size: 10)).foregroundStyle(HandyColor.textSecondary)
+                    }.frame(maxWidth: .infinity).accessibilityElement(children: .ignore)
+                    .accessibilityLabel("\(r.night.formatted(date: .abbreviated, time: .omitted)): \(GeoFormat.duration(r.seconds)), \(L("Snoring")) \(GeoFormat.duration(r.snoring))")
+                }
+            }
+            HStack(spacing: 12) {
+                Label(L("All sounds"), systemImage: "square.fill").foregroundStyle(HandyColor.accent.opacity(0.5)); Label(L("Snoring"), systemImage: "square.fill").foregroundStyle(HandyColor.accent)
+            }.font(HandyFont.micro)
+            Text(L("Names are a best guess from the sound, not a sleep test.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
+        }.cardStyle()
     }
 
     /// Last night at a glance: how many noisy moments, how long, and which hour was the worst.
@@ -520,7 +582,7 @@ private struct RestStars: View {
             let session = AVAudioSession.sharedInstance()
             // Take over "now playing" (no mixWithOthers) so the sound appears on the Lock Screen and
             // Control Center with a stop control — otherwise you can't turn it off after walking away.
-            try? session.setCategory(.playback, mode: .default)
+            if !RestAudio.listening { try? session.setCategory(.playback, mode: .default) }
             try? session.setActive(true)
             let hwRate = engine.outputNode.outputFormat(forBus: 0).sampleRate
             let rate = hwRate > 0 ? hwRate : 44_100   // hardware can report 0 before the route is ready
@@ -555,6 +617,7 @@ private struct RestStars: View {
                 self?.qNode = n
                 try? engine.start()
                 running = engine.isRunning
+                RestAudio.playing = running
             }
             DispatchQueue.main.async {
                 guard let self else { return }
@@ -577,7 +640,8 @@ private struct RestStars: View {
             engine.stop(); if let n = self?.qNode { engine.detach(n); self?.qNode = nil }
             // start the next play fresh (once the audio thread has stopped): every slot fades in from silence
             for s in 0..<sh.n { sh.sounding[s] = -1; sh.current[s] = 0 }
-            try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+            RestAudio.playing = false
+            if !RestAudio.listening { try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation) }
         }
     }
 
@@ -587,6 +651,19 @@ private struct RestStars: View {
     private func wireRemoteCommands() {
         guard !commandsWired else { return }
         commandsWired = true
+        // A call or an alarm pauses the sound; it comes back when that ends (22 Dec: it stayed silent, still shown as playing).
+        NotificationCenter.default.addObserver(forName: AVAudioSession.interruptionNotification, object: nil, queue: .main) { [weak self] n in
+            guard (n.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt).flatMap(AVAudioSession.InterruptionType.init) == .ended else { return }
+            Task { @MainActor in
+                guard let self, self.playing else { return }
+                let engine = self.engine
+                self.audioQ.async {
+                    guard !engine.isRunning else { return }
+                    try? AVAudioSession.sharedInstance().setActive(true)
+                    try? engine.start()
+                }
+            }
+        }
         let c = MPRemoteCommandCenter.shared()
         c.playCommand.addTarget { [weak self] _ in Task { @MainActor in self?.start() }; return .success }
         c.pauseCommand.addTarget { [weak self] _ in Task { @MainActor in self?.stop() }; return .success }
@@ -642,9 +719,31 @@ private struct RestStars: View {
 
 // MARK: - night recorder
 
+/// The sleep sound and the night recorder share one audio session. 22 Dec: the sleep timer ending the sound switched the
+/// session off for both, so the recorder heard nothing for the rest of the night. Each now asks here first.
+enum RestAudio {
+    nonisolated(unsafe) static var listening = false
+    nonisolated(unsafe) static var playing = false
+}
+
+/// One night clip's file: AAC, about a tenth of the size of the raw sound it used to be.
+enum NightClip {
+    static func open(in dir: URL, format: AVAudioFormat, at: Date = Date()) -> AVAudioFile? {
+        let name = "rest-\(Int(at.timeIntervalSince1970))"
+        let aac: [String: Any] = [AVFormatIDKey: kAudioFormatMPEG4AAC, AVSampleRateKey: format.sampleRate,
+                                  AVNumberOfChannelsKey: format.channelCount, AVEncoderAudioQualityKey: AVAudioQuality.high.rawValue]
+        return (try? AVAudioFile(forWriting: dir.appendingPathComponent(name + ".m4a"), settings: aac,
+                                 commonFormat: format.commonFormat, interleaved: format.isInterleaved))
+            ?? (try? AVAudioFile(forWriting: dir.appendingPathComponent(name + ".caf"), settings: format.settings))
+    }
+}
+
 @MainActor final class NightRecorder: ObservableObject {
     struct Event: Identifiable, Codable, Equatable {
         var id = UUID(); var date: Date; var seconds: Double; var peakDB: Double; var file: String
+        /// What it is (NightSounds); nil: not listened to yet; "": nothing it knows.
+        var what: String?
+        var kind: NightSounds.Kind? { what.flatMap(NightSounds.Kind.init) }
         var url: URL { NightRecorder.dir.appendingPathComponent(file) }
     }
     @Published var armed = false
@@ -666,6 +765,9 @@ private struct RestStars: View {
     private var startTime = Date()
     private var player: AVAudioPlayer?
     private let offset = UserDefaults.standard.double(forKey: "instruments.db.offset")
+    private var observers: [NSObjectProtocol] = []
+    /// When a call or an alarm took the microphone, and when listening came back.
+    @Published private(set) var gap: (from: Date, until: Date?)?
 
     func start() {
         Permission.microphone { [weak self] ok in
@@ -677,55 +779,120 @@ private struct RestStars: View {
         }
     }
     private func begin() {
-        let session = AVAudioSession.sharedInstance()
-        if MicCheck.onCall { MicCheck.announce(.onCall); return }
-        try? session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker, .mixWithOthers, .allowBluetooth])
-        try? session.setActive(true)
-        let input = engine.inputNode
-        let fmt = input.outputFormat(forBus: 0)
-        guard fmt.sampleRate > 0 else { MicCheck.announce(MicCheck.diagnose()); return }
         detector = SoundEventDetector()
-        startTime = Date()
+        startTime = Date(); gap = nil
+        armed = listen()
+        if !armed { MicCheck.announce(MicCheck.diagnose()); return }
+        UIApplication.shared.isIdleTimerDisabled = false
+        guard observers.isEmpty else { return }
+        // 22 Dec: an alarm or a call in the night ended the listening for good while the screen still said "Listening".
+        observers = [
+            NotificationCenter.default.addObserver(forName: AVAudioSession.interruptionNotification, object: nil, queue: .main) { [weak self] n in
+                let ended = (n.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt).flatMap(AVAudioSession.InterruptionType.init) == .ended
+                Task { @MainActor in if ended { self?.resume() } else { self?.interrupted() } }
+            },
+            // Headphones in or out, or a Bluetooth speaker going to sleep, stops the engine too.
+            NotificationCenter.default.addObserver(forName: .AVAudioEngineConfigurationChange, object: engine, queue: .main) { [weak self] _ in
+                Task { @MainActor in if let s = self, !s.engine.isRunning { s.interrupted(); s.resume() } }
+            },
+            NotificationCenter.default.addObserver(forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main) { [weak self] _ in
+                Task { @MainActor in self?.resume() }
+            },
+        ]
+    }
+
+    /// The microphone on, with this room's level going to `handle`. False when the phone won't give it.
+    private func listen() -> Bool {
+        guard MicCheck.open(options: [.defaultToSpeaker, .mixWithOthers, .allowBluetooth]) else { return false }
+        hush = MicCheck.Hush()
+        let input = engine.inputNode
+        input.removeTap(onBus: 0); engine.stop()
+        let fmt = input.outputFormat(forBus: 0)
+        guard fmt.sampleRate > 0, fmt.channelCount > 0 else { return false }
         input.installSendableTap(bufferSize: 4096, format: fmt) { [weak self] buf, when in
             guard let ch = buf.floatChannelData?[0] else { return }
             var sum: Float = 0
             let n = Int(buf.frameLength)
             for i in 0..<n { sum += ch[i] * ch[i] }
             let rms = sqrt(sum / Float(max(1, n)))
-            let power = Double(20 * log10(max(rms, 1e-6)))
+            let power = Double(20 * log10(max(rms, 1e-6))), dead = rms == 0
             nonisolated(unsafe) let b = buf
-            Task { @MainActor in self?.handle(power: power, buffer: b) }
+            Task { @MainActor in self?.still(dead); self?.handle(power: power, buffer: b) }
         }
         try? engine.start()
-        armed = engine.isRunning
-        UIApplication.shared.isIdleTimerDisabled = false
+        RestAudio.listening = engine.isRunning
+        return engine.isRunning
+    }
+
+    private var hush = MicCheck.Hush()
+    /// Nothing at all coming in counts as a gap in the night, like a call does, until sound is back.
+    private func still(_ dead: Bool) {
+        guard armed else { return }
+        if hush.hears(dead ? -160 : 0) { interrupted(); MicCheck.announce(.silent); deaf = true }
+        else if deaf, !dead { deaf = false; gap = (gap?.from ?? Date(), Date()) }
+    }
+    private var deaf = false
+
+    private func interrupted() {
+        guard armed else { return }
+        endClip()
+        if gap == nil || gap?.until != nil { gap = (Date(), nil) }
+    }
+
+    private func resume() {
+        guard armed, !engine.isRunning, listen() else { return }
+        gap = (gap?.from ?? Date(), Date())
     }
 
     private func handle(power: Double, buffer: AVAudioPCMBuffer) {
+        guard armed else { return }
         let level = SensorMath.dbSPL(fromPower: power, offset: offset)
         db = level; baseline = detector.baselineDB
         let t = Date().timeIntervalSince(startTime)
         switch detector.feed(db: level, at: t) {
         case .start:
-            let name = "rest-\(Int(Date().timeIntervalSince1970)).caf"
-            file = try? AVAudioFile(forWriting: Self.dir.appendingPathComponent(name), settings: buffer.format.settings)
+            file = NightClip.open(in: Self.dir, format: buffer.format)
             fileStart = Date(); capturing = file != nil
-        case .stop:
-            if let f = file, let ev = detector.events.last {
-                let e = Event(date: fileStart, seconds: ev.end - ev.start, peakDB: ev.peakDB, file: f.url.lastPathComponent)
-                events.append(e); Self.saveEvents(events)
-            }
-            file = nil; capturing = false
+        case .stop: keepClip()
         case .none: break
         }
         if capturing, let f = file { try? f.write(from: buffer) }
     }
 
+    /// The clip that just ended, into the list.
+    private func keepClip() {
+        if let f = file, let ev = detector.events.last {
+            let e = Event(date: fileStart, seconds: ev.end - ev.start, peakDB: ev.peakDB, file: f.url.lastPathComponent)
+            events.append(e); Self.saveEvents(events)
+        }
+        file = nil; capturing = false
+    }
+
+    /// Names the clips that have none yet, one by one, off the main thread; never while listening, so the night costs no more battery.
+    func nameClips() async {
+        guard !armed, !naming else { return }
+        naming = true; defer { naming = false }
+        for e in events.reversed() where e.what == nil {
+            if armed || Task.isCancelled { return }
+            let u = e.url, k = await Task.detached(priority: .utility) { NightSounds.pick(NightSounds.listen(u)) }.value
+            if let i = events.firstIndex(where: { $0.id == e.id }) { events[i].what = k?.rawValue ?? ""; Self.saveEvents(events) }
+        }
+    }
+    private var naming = false
+
+    /// A clip still being recorded is kept, not dropped (22 Dec: stopping in the morning mid-snore lost it).
+    private func endClip() {
+        if detector.close(at: Date().timeIntervalSince(startTime)) { keepClip() } else { file = nil; capturing = false }
+    }
+
     func stop() {
         engine.inputNode.removeTap(onBus: 0); engine.stop()
-        if file != nil { file = nil; capturing = false }
-        armed = false
-        try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+        endClip()
+        armed = false; gap = nil
+        observers.forEach { NotificationCenter.default.removeObserver($0) }; observers = []
+        RestAudio.listening = false
+        // A sleep sound still playing keeps the audio.
+        if !RestAudio.playing { try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation) }
     }
 
     func play(_ e: Event) {
@@ -746,6 +913,6 @@ private struct RestStars: View {
     }
 
     nonisolated private static var index: URL { dir.appendingPathComponent("events.json") }
-    nonisolated private static func loadEvents() -> [Event] { (try? JSONDecoder().decode([Event].self, from: Data(contentsOf: index))) ?? [] }
+    nonisolated private static func loadEvents() -> [Event] { (try? SafeList.decode([Event].self, from: Data(contentsOf: index))) ?? [] }
     private static func saveEvents(_ e: [Event]) { try? JSONEncoder().encode(e).write(to: index) }
 }

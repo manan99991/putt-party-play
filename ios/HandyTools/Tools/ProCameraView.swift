@@ -33,6 +33,10 @@ struct ProCameraView: View {
     @State private var ring: CGPoint?   // tap-to-focus ring
     @State private var clip: VideoClip?
     @State private var videoNote: String?
+    @Kept("procam.timer") private var timerSeconds = 0
+    @State private var counting: Int?
+    @State private var countdown: Task<Void, Never>?
+    @State private var pinched = 1.0
     private let ctx = CIContext()
     private let timer = Timer.publish(every: 0.5, on: .main, in: .common).autoconnect()
 
@@ -46,15 +50,14 @@ struct ProCameraView: View {
     var body: some View {
         ToolPage(title: "Pro Camera", subtitle: "Photos and video. Point it at anything — it sets itself up for the scene and coaches you to the best shot or clip.") {
             HowTo("procamera", [
-                "Photo: point and tap the big button — it picks the scene and coaches you.",
+                "Photo: point and tap the big button or a volume button. It picks the scene and coaches you.",
                 "Video: pick what you're filming (sports, low light, interview, walk & talk, cinematic) and press record.",
                 "Tips appear while you film — hold steady, more light, turn sideways. Watch the clip before you save it.",
             ])
-            Picker("", selection: Binding(get: { cam.videoMode }, set: { on in cam.setVideoMode(on); videoNote = nil })) {
+            Segments("", selection: Binding(get: { cam.videoMode }, set: { on in cam.setVideoMode(on); videoNote = nil })) {
                 Label(L("Photo"), systemImage: "camera").tag(false)
                 Label(L("Video"), systemImage: "video").tag(true)
-            }
-            .pickerStyle(.segmented).disabled(cam.recording || cam.accumulating)
+            }.disabled(cam.recording || cam.accumulating)
             .accessibilityIdentifier("procam-mode")
             NavigationLink { ShotGuideView() } label: {
                 Label(L("Guided shots: rental car, moving in, selling, damaged parcel — one dated PDF"), systemImage: "checklist").font(HandyFont.caption)
@@ -109,7 +112,7 @@ struct ProCameraView: View {
                             .padding(.horizontal, 12).padding(.vertical, 8).background(.black.opacity(0.55), in: RoundedRectangle(cornerRadius: 12))
                             .transition(.opacity).id(t)
                     }
-                    if cam.accumulating { Text("Exposing… \(cam.accumulated)/\(longSeconds * 30) frames").font(HandyFont.caption).foregroundStyle(.white).padding(6).background(.black.opacity(0.5), in: Capsule()) }
+                    if cam.accumulating { Text(L("Exposing… \(cam.accumulated)/\(longSeconds * 30) frames")).font(HandyFont.caption).foregroundStyle(.white).padding(6).background(.black.opacity(0.5), in: Capsule()) }
                 }.padding(HandySpacing.s8)
                 GeometryReader { g in
                     Color.clear.contentShape(Rectangle())
@@ -119,8 +122,13 @@ struct ProCameraView: View {
                     }
                 }
             }
+            .overlay { if let n = counting { Text("\(n)").font(.nunito(size: 120, weight: .bold)).foregroundStyle(.white).shadow(radius: 8).allowsHitTesting(false).accessibilityIdentifier("procam-count") } }
             .frame(height: 420)
             .clipShape(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
+            .simultaneousGesture(MagnifyGesture().onChanged { cam.zoom(pinched * $0.magnification) }.onEnded { pinched = min(10, max(1, pinched * $0.magnification)) })
+            // The volume buttons and the camera button take the shot, as in the camera people know.
+            .onCameraCaptureEvent(isEnabled: review == nil && clip == nil) { e in if e.phase == .ended { press() } }
+            lensRow
 
             if cam.videoMode {
                 videoControls
@@ -136,10 +144,10 @@ struct ProCameraView: View {
                     Text(cam.lastMessage).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                     Spacer()
                     if let longResult, let d = longResult.jpegData(compressionQuality: 0.95) {
-                        ShareLink(item: JPEGFile(data: d), preview: SharePreview("Long exposure")) { Image(systemName: "square.and.arrow.up") }.compactButton()
+                        ShareButton(item: JPEGFile(data: d)) { Image(systemName: "square.and.arrow.up") }.compactButton()
                     } else if let shareData {
                         // Always offer the full-res photo to save/share — so a denied Photos save never loses it.
-                        ShareLink(item: JPEGFile(data: shareData), preview: SharePreview("Photo")) { Image(systemName: "square.and.arrow.up") }.compactButton()
+                        ShareButton(item: JPEGFile(data: shareData)) { Image(systemName: "square.and.arrow.up") }.compactButton()
                     }
                 }.cardStyle(padding: HandySpacing.s12)
             }
@@ -178,6 +186,7 @@ struct ProCameraView: View {
         .onDisappear {
             // Leaving mid-clip never loses it: the clip is finished and put in Photos.
             if cam.recording { Task { if let u = await cam.stopRecording() { _ = await VideoRecorder.saveToPhotos(u) } } }
+            countdown?.cancel(); counting = nil
             cam.stop(); reader.stop()
         }
         .sheet(item: $clip, onDismiss: { cam.start() }) { c in VideoReview(clip: c) { note in videoNote = note } }
@@ -281,7 +290,7 @@ struct ProCameraView: View {
 
     private var exposurePanel: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
-            Picker(L(""), selection: $cam.current.autoExposure) { Text(L("Auto")).tag(true); Text(L("Manual")).tag(false) }.pickerStyle(.segmented).frame(width: 180)
+            Segments(L(""), selection: $cam.current.autoExposure) { Text(L("Auto")).tag(true); Text(L("Manual")).tag(false) }.frame(width: 180)
                 .onChange(of: cam.current.autoExposure) { _, auto in if !auto { cam.syncFromDevice() }; cam.applyExposure() }
             if cam.current.autoExposure {
                 HStack { Text(L("EV")).font(HandyFont.caption).frame(width: 60, alignment: .leading); Slider(value: $cam.current.ev, in: -3...3, step: 0.3).tint(HandyColor.accent).onChange(of: cam.current.ev) { _, _ in cam.applyExposure() }; Text(String(format: "%+.1f", cam.current.ev)).font(HandyFont.caption).monospacedDigit().frame(width: 40) }
@@ -299,7 +308,7 @@ struct ProCameraView: View {
 
     private var focusPanel: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
-            Picker(L(""), selection: $cam.current.autoFocus) { Text(L("Auto")).tag(true); Text(L("Manual")).tag(false) }.pickerStyle(.segmented).frame(width: 180)
+            Segments(L(""), selection: $cam.current.autoFocus) { Text(L("Auto")).tag(true); Text(L("Manual")).tag(false) }.frame(width: 180)
                 .onChange(of: cam.current.autoFocus) { _, auto in if !auto { cam.syncFromDevice() }; cam.applyFocus() }
             if !cam.current.autoFocus {
                 HStack { Text(L("Near")).font(HandyFont.caption); Slider(value: $cam.current.lens, in: 0...1).tint(HandyColor.accent).onChange(of: cam.current.lens) { _, _ in cam.applyFocus() }; Text(L("Far")).font(HandyFont.caption) }
@@ -312,7 +321,7 @@ struct ProCameraView: View {
 
     private var wbPanel: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
-            Picker(L(""), selection: $cam.current.autoWB) { Text(L("Auto")).tag(true); Text(L("Manual")).tag(false) }.pickerStyle(.segmented).frame(width: 180)
+            Segments(L(""), selection: $cam.current.autoWB) { Text(L("Auto")).tag(true); Text(L("Manual")).tag(false) }.frame(width: 180)
                 .onChange(of: cam.current.autoWB) { _, auto in if !auto { cam.syncFromDevice() }; cam.applyWhiteBalance() }
             if !cam.current.autoWB {
                 HStack { Text(L("Warm")).font(HandyFont.caption); Slider(value: $cam.current.temp, in: cam.ranges.minTemp...cam.ranges.maxTemp, step: 50).tint(HandyColor.accent).onChange(of: cam.current.temp) { _, _ in cam.applyWhiteBalance() }; Text(L("Cool")).font(HandyFont.caption) }
@@ -360,17 +369,61 @@ struct ProCameraView: View {
     }
 
     private var bestButton: some View {
-        Button { panel == .long ? startLong() : shoot() } label: {
+        Button { press() } label: {
             HStack(spacing: 10) {
                 if shooting || cam.saving { BusySpinner().tint(.white) } else { Image(systemName: panel == .long ? "drop.fill" : "camera.aperture") }
-                Text(bestLabel).font(.nunito(size: 17, weight: .semibold))
+                Text(counting == nil ? L(bestLabel) : L("Stop")).font(.nunito(size: 17, weight: .semibold))
             }
             .frame(maxWidth: .infinity, minHeight: 56)
-            .foregroundStyle(.white)
+            .foregroundStyle(HandyColor.onAccent)
             .background(HandyColor.accent, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         }
         .buttonStyle(.plain).disabled(shooting || cam.saving || cam.accumulating || cam.latest == nil)
-        .accessibilityLabel(bestLabel)
+        .accessibilityLabel(counting == nil ? L(bestLabel) : L("Stop"))
+    }
+
+    /// The lenses, the front camera, flash, timer and size: one row, always in sight.
+    private var lensRow: some View {
+        HandyFlow(spacing: HandySpacing.s8) {
+            ForEach(cam.lenses) { l in
+                HChip(text: l.label, selected: cam.lens == l.id) { pinched = l.id == "wide2" ? 2 : 1; cam.use(l.id) }.accessibilityIdentifier("procam-lens-\(l.id)")
+            }
+            if cam.hasFront { rowButton("arrow.triangle.2.circlepath.camera", on: cam.lens == "front", "Front camera") { pinched = 1; cam.use(cam.lens == "front" ? "wide" : "front") } }
+            if !cam.videoMode {
+                if cam.hasFlash { rowButton(cam.flash == .off ? "bolt.slash" : cam.flash == .on ? "bolt.fill" : "bolt.badge.automatic", on: cam.flash != .off, cam.flash == .off ? "Flash off" : cam.flash == .on ? "Flash on" : "Flash when it's dark") { cam.flash = cam.flash == .off ? .auto : cam.flash == .auto ? .on : .off } }
+                Button { timerSeconds = CamChoice.nextTimer(timerSeconds) } label: { Label(timerSeconds == 0 ? L("Off") : "\(timerSeconds) s", systemImage: "timer").font(.nunito(size: 13, weight: .medium)).padding(.horizontal, HandySpacing.s12).frame(minHeight: HandySpacing.chipHeight)
+                    .background(timerSeconds > 0 ? HandyColor.accentSoft : HandyColor.surface, in: Capsule()).overlay(Capsule().stroke(timerSeconds > 0 ? HandyColor.accent : HandyColor.border)) }
+                    .buttonStyle(.plain).foregroundStyle(timerSeconds > 0 ? HandyColor.accent : HandyColor.textPrimary).accessibilityLabel("\(L("Timer")) \(timerSeconds) s").accessibilityIdentifier("procam-timer")
+                if cam.fullSize > 26 { HChip(text: "\(cam.fullSize) MP", selected: cam.everyPixel) { cam.everyPixel.toggle() }.accessibilityIdentifier("procam-full") }
+            } else if cam.canFourK {
+                HChip(text: "4K", selected: cam.fourK) { cam.setFourK(!cam.fourK) }.accessibilityIdentifier("procam-4k")
+                if cam.fourK, CamChoice.width(fourK: true, fps: cam.videoScene.fps) < 3840 { Text(L("Sports is filmed fast, in Full HD.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+            }
+        }
+        .disabled(cam.recording || cam.accumulating || shooting || counting != nil)
+    }
+    private func rowButton(_ icon: String, on: Bool, _ name: String, _ tap: @escaping () -> Void) -> some View {
+        Button(action: tap) { Image(systemName: icon).frame(width: 44, height: HandySpacing.chipHeight) }
+            .buttonStyle(.plain).foregroundStyle(on ? HandyColor.accent : HandyColor.textPrimary)
+            .background(on ? HandyColor.accentSoft : HandyColor.surface, in: Capsule()).overlay(Capsule().stroke(on ? HandyColor.accent : HandyColor.border))
+            .accessibilityLabel(L(name))
+    }
+
+    /// The shutter, from the screen or the volume button: starts or stops a clip, counts down first when the timer is on, and stops the count when pressed again.
+    private func press() {
+        if cam.videoMode { if cam.latest != nil { toggleRecording() }; return }
+        if counting != nil { countdown?.cancel(); counting = nil; return }
+        guard !shooting, !cam.saving, !cam.accumulating, cam.latest != nil else { return }
+        let go = { panel == .long ? startLong() : shoot() }
+        guard timerSeconds > 0 else { go(); return }
+        countdown = Task { @MainActor in
+            for n in stride(from: timerSeconds, to: 0, by: -1) {
+                counting = n; HandyHaptics.light()
+                try? await Task.sleep(for: .seconds(1))
+                if Task.isCancelled { return }
+            }
+            counting = nil; go()
+        }
     }
 
     private var presetRow: some View {
@@ -643,7 +696,7 @@ private struct VideoReview: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .clipShape(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
                     .accessibilityIdentifier("procam-review-player")
-                if !info.isEmpty { Text(L(info)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+                if !info.isEmpty { SayText(info).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
                 proRow
                 Button {
                     saving = true
@@ -663,7 +716,7 @@ private struct VideoReview: View {
                             Label(finishing ? L("Finishing…") : L("Share"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity)
                         }.secondaryButton().disabled(finishing)
                     } else {
-                        ShareLink(item: pro ? (finished ?? clip.url) : clip.url) { Label(L("Share"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
+                        ShareButton(item: pro ? (finished ?? clip.url) : clip.url) { Label(L("Share"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
                     }
                     Button(role: .destructive) { AppBin.keep(.clip, title: L("Pro Camera"), item: clip.url.lastPathComponent, files: [clip.url] + (finished.map { [$0] } ?? [])); done(L("Clip deleted.")); dismiss() } label: {
                         Label(L("Delete"), systemImage: "trash").frame(maxWidth: .infinity)

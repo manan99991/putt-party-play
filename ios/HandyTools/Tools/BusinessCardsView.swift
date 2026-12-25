@@ -37,11 +37,12 @@ struct BusinessCardsView: View {
                 }
                 ForEach(notCards, id: \.self) { t in notACard(t) }
                 if let n = note { Label(L(n), systemImage: "checkmark.circle.fill").font(HandyFont.caption).foregroundStyle(Color.green) }
-                if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+                if let e = errorText { SayText(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
             }
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
+        .asksBeforeLeaving(!entries.isEmpty, change: entries.count)
         .onChange(of: picks) { _, items in load(items) }
         .fullScreenCover(isPresented: $scanning) { DocCameraSheet { imgs in scanning = false; read(imgs) }.ignoresSafeArea() }
         .sheet(item: Binding(get: { adding.map { ContactBox(c: $0) } }, set: { adding = $0?.c })) { ContactAddSheet(contact: $0.c) }
@@ -100,7 +101,7 @@ struct BusinessCardsView: View {
         guard !items.isEmpty else { return }
         Task {
             var imgs: [UIImage] = []
-            for it in items { if let d = await it.loadData(), let i = UIImage(data: d) { imgs.append(i) } }
+            for it in items { if let d = await it.loadData(), let i = BigPhoto.open(d, limit: BigPhoto.many) { imgs.append(i) } }
             await MainActor.run { picks = []; read(imgs) }
         }
     }
@@ -114,8 +115,12 @@ struct BusinessCardsView: View {
             for (i, img) in imgs.enumerated() {
                 // Read row by row, so a two-column card's sides stay apart ("Name    Company") and stacked lines line up.
                 let box = UncheckedImage(img)
-                let t = await Task.detached(priority: .userInitiated) { ChainText.documentText(DocEngine.recognize(box.image.normalizedUp())) }.value
-                texts.append((img, t))
+                // Several cards laid out in one photo are several people. (Front and back of one card: each photo is one side.)
+                let each = await Task.detached(priority: .userInitiated) { () -> [(UncheckedImage, String)] in
+                    if pair { return [(box, ChainText.documentText(DocEngine.recognize(box.image.normalizedUp())))] }
+                    return PaperSplit.read(box.image, of: .card).map { (UncheckedImage($0.picture), $0.text) }
+                }.value
+                texts += each.map { ($0.0.image, $0.1) }
                 await MainActor.run { progress = Double(i + 1) / Double(imgs.count) }
             }
             var found: [CardKit.Entry] = [], other: [String] = []
@@ -169,7 +174,7 @@ struct BusinessCardsView: View {
                     req.add(CardKit.contact(e), toContainerWithIdentifier: nil); added += 1
                     remind(e)
                 }
-                do { try store.execute(req); note = "Saved \(added) to Contacts\(skipped > 0 ? " · \(skipped) already there" : "")."; HandyHaptics.success() }
+                do { try store.execute(req); SavedMark.now(); note = "Saved \(added) to Contacts\(skipped > 0 ? " · \(skipped) already there" : "")."; HandyHaptics.success() }
                 catch { errorText = "Couldn't save to Contacts — try saving one card at a time." }
             }
         }
@@ -227,7 +232,7 @@ private struct CardEditor: View {
                 if let u = CardKit.linkedIn(entry.card) { Link(destination: u) { Label(L("Find on LinkedIn"), systemImage: "magnifyingglass") }.compactButton() }
                 if let p = entry.card.phones.first(where: { !CardKit.digits($0).isEmpty }), let u = URL(string: "tel:\(CardKit.digits(p))") { Link(destination: u) { Label(L("Call"), systemImage: "phone") }.compactButton() }
                 if let m = entry.card.emails.first, let u = URL(string: "mailto:\(m)") { Link(destination: u) { Label(L("Email"), systemImage: "envelope") }.compactButton() }
-                ShareLink(item: VCardFile(data: Data(DataGrab.vcard(entry.card).utf8)), preview: SharePreview(entry.card.name.isEmpty ? "Contact" : entry.card.name)) {
+                ShareButton(item: VCardFile(data: Data(DataGrab.vcard(entry.card).utf8))) {
                     Label(L("Share contact"), systemImage: "square.and.arrow.up")
                 }.compactButton()
                 Button { showQR.toggle() } label: { Label(L("QR code"), systemImage: "qrcode") }.compactButton()

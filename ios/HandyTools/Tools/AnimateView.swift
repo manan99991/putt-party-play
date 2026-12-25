@@ -7,6 +7,7 @@ import AVKit
 /// preview, and "Make video" renders the full-quality MP4 with live progress, finishing in the
 /// background if you leave. 26 styles, five real platform formats, all on device.
 struct AnimateView: View {
+    @Environment(\.startAgain) private var startAgain
     @State private var photos: [UIImage] = []
     @State private var picks: [PhotosPickerItem] = []
     @State private var loading = false
@@ -39,6 +40,9 @@ struct AnimateView: View {
     private var musicPlayer: AVPlayer { get { musicPlayerHold.player } nonmutating set { musicPlayerHold.player = newValue } }
     @State private var note: String?
     @State private var stage = ""
+    @State private var chosen: Int?
+    @State private var runTask: Task<Void, Never>?
+    @State private var removed: (photo: UIImage, words: String, at: Int)?
 
     static let maxPhotos = 24
     private let cols = [GridItem(.flexible(), spacing: HandySpacing.s8), GridItem(.flexible(), spacing: HandySpacing.s8),
@@ -56,8 +60,9 @@ struct AnimateView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
+        .asksBeforeLeaving(photos.count > 1, change: photos.count)
         .onChange(of: picks) { _, items in load(items) }
-        .handoffPhotos("animate") { imgs in adopt(imgs.prefix(Self.maxPhotos).map { $0.resized(maxDimension: 1440).normalizedUp() }) }
+        .handoffPhotos("animate") { imgs in adopt(imgs.prefix(Self.maxPhotos).map { $0.resized(maxDimension: 1440).normalizedUp() }); if imgs.count > Self.maxPhotos { errorText = String(format: L("The first %d of %d photos are here."), Self.maxPhotos, imgs.count) } }
         .onChange(of: settings) { _, _ in schedulePreview() }
         .onChange(of: look) { _, _ in restyle() }
         .onReceive(NotificationCenter.default.publisher(for: .AVPlayerItemDidPlayToEndTime)) { n in
@@ -70,7 +75,6 @@ struct AnimateView: View {
         }
         .sheet(isPresented: $pickingMusic) { MusicPickerSheet { song in useSong(song) } }
         .onDisappear { player.pause(); musicPlayer.pause(); previewTask?.cancel() }
-        .finishes(working, tool: "Animate")
     }
 
     // MARK: - Pick
@@ -84,7 +88,7 @@ struct AnimateView: View {
                 Label(L("Choose photos"), systemImage: "photo.on.rectangle.angled").frame(maxWidth: .infinity)
             }.primaryButton()
             if loading { ToolProgressBar(label: "Getting your photos…", showsTime: false) }
-            if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let e = errorText { SayText(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
         }
         .cardStyle(padding: HandySpacing.s16)
         .frame(maxWidth: .infinity)
@@ -97,15 +101,25 @@ struct AnimateView: View {
             previewBox
             HandyFlow(spacing: HandySpacing.s8) {
                     ForEach(photos.indices, id: \.self) { i in
-                        Image(uiImage: photos[i]).resizable().scaledToFill()
-                            .frame(width: 52, height: 52)
-                            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous)).contentShape(Rectangle())
+                        Button { chosen = chosen == i ? nil : i } label: {
+                            Image(uiImage: photos[i]).resizable().scaledToFill()
+                                .frame(width: 52, height: 52)
+                                .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous)).contentShape(Rectangle())
+                                .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).stroke(chosen == i ? HandyColor.accent : .clear, lineWidth: 3))
+                                .overlay(alignment: .bottomTrailing) { if !word(i).isEmpty { Image(systemName: "textformat").font(.nunito(size: 10, weight: .bold)).foregroundStyle(.white).padding(3).background(.black.opacity(0.6), in: Circle()).padding(2) } }
+                        }.buttonStyle(.plain).accessibilityLabel("\(L("Photo")) \(i + 1)").accessibilityIdentifier("animate-photo-\(i)")
                     }
                     SmartPhotoButton(kind: .photo, max: Self.maxPhotos, picked: { imgs in adopt(imgs.prefix(Self.maxPhotos).map { $0.resized(maxDimension: 1440).normalizedUp() }) }) {
                         Image(systemName: "plus").frame(width: 52, height: 52)
                             .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
                     }.accessibilityLabel(L("Change photos"))
                 }
+
+            if let c = chosen, photos.indices.contains(c) { photoCard(c) }
+            else if photos.count > 1 { Text(L("Tap a photo to move it or put words on it.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+            if let r = removed {
+                Button { photos.insert(r.photo, at: min(r.at, photos.count)); setWords { $0.insert(r.words, at: min(r.at, $0.count)) }; removed = nil; changedPhotos() } label: { Label(L("Put it back"), systemImage: "arrow.uturn.backward") }.compactButton()
+            }
 
             musicCard
 
@@ -120,23 +134,53 @@ struct AnimateView: View {
             section("Where will you post it?")
             PlatformGrid(selected: $postTo, showsShape: true)
             section("Look")
-            Picker("", selection: $look) {
+            Segments("", selection: $look) {
                 ForEach(Animate.Look.allCases) { Text(L($0.title)).tag($0) }
-            }.pickerStyle(.segmented)
-            Picker("", selection: $settings.framing) {
+            }
+            Segments("", selection: $settings.framing) {
                 ForEach(Animate.Framing.allCases) { Text(L($0.title)).tag($0) }
-            }.pickerStyle(.segmented)
-            Picker("", selection: $settings.pace) {
-                ForEach(Animate.Pace.allCases) { Text(L($0.title)).tag($0) }
-            }.pickerStyle(.segmented)
+            }
+            HStack(spacing: HandySpacing.s8) {
+                Text(L("Seconds a photo")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                Slider(value: Binding(get: { settings.secondsEach ?? usual }, set: { settings.secondsEach = ($0 * 4).rounded() / 4 }), in: 0.5...8).tint(HandyColor.accent).accessibilityLabel(L("Seconds a photo")).accessibilityIdentifier("animate-seconds")
+                Text(String(format: "%.2g s", settings.secondsEach ?? usual)).font(HandyFont.caption).monospacedDigit().frame(width: 48, alignment: .trailing)
+            }
 
-            if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let e = errorText { SayText(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
             Button { make() } label: {
                 Label(L("Make video"), systemImage: "film.stack").frame(maxWidth: .infinity)
             }.primaryButton().disabled(working)
             if working { ToolProgressBar(value: progress, label: stage.isEmpty ? "Making your \(Int(settings.format.size.width))×\(Int(settings.format.size.height)) video…" : stage) }
-            Button(L("Start over")) { reset() }.textButton().font(HandyFont.caption).frame(maxWidth: .infinity)
+            if working { Button(L("Stop")) { runTask?.cancel() }.textButton().frame(maxWidth: .infinity) }
+            Button(L("Start over")) { reset(); startAgain?() }.textButton().font(HandyFont.caption).frame(maxWidth: .infinity)
         }
+    }
+
+    /// What the style would give each photo by itself.
+    private var usual: Double { var s = settings; s.secondsEach = nil; let t = Animate.timeline(count: max(1, photos.count), settings: s); return min(8, max(0.5, t.hold + t.trans)) }
+    private func word(_ i: Int) -> String { settings.words.indices.contains(i) ? settings.words[i] : "" }
+    private func setWords(_ change: (inout [String]) -> Void) {
+        var w = settings.words; while w.count < photos.count { w.append("") }
+        change(&w); settings.words = w.allSatisfy(\.isEmpty) ? [] : Array(w.prefix(photos.count))
+    }
+    private func changedPhotos() { resultURL = nil; if look == .original { schedulePreview() } else { styledPhotos = []; restyle() } }
+    private func move(_ i: Int, _ by: Int) {
+        let to = i + by; guard photos.indices.contains(to) else { return }
+        photos.swapAt(i, to); setWords { $0.swapAt(i, to) }; chosen = to; changedPhotos()
+    }
+    private func photoCard(_ i: Int) -> some View {
+        VStack(alignment: .leading, spacing: HandySpacing.s8) {
+            HStack(spacing: HandySpacing.s8) {
+                Text("\(L("Photo")) \(i + 1) \(L("of")) \(photos.count)").font(HandyFont.bodyStrong)
+                Spacer()
+                Button { move(i, -1) } label: { Image(systemName: "arrow.left").frame(width: 32, height: 32) }.compactButton().disabled(i == 0).accessibilityLabel(L("Earlier")).accessibilityIdentifier("animate-earlier")
+                Button { move(i, 1) } label: { Image(systemName: "arrow.right").frame(width: 32, height: 32) }.compactButton().disabled(i == photos.count - 1).accessibilityLabel(L("Later")).accessibilityIdentifier("animate-later")
+                Button {
+                    removed = (photos[i], word(i), i); setWords { $0.remove(at: i) }; photos.remove(at: i); chosen = nil; changedPhotos()
+                } label: { Image(systemName: "trash").frame(width: 32, height: 32) }.compactButton().disabled(photos.count <= max(1, settings.style.minPhotos)).accessibilityLabel(L("Remove"))
+            }
+            TextField(L("Words on this photo (optional)"), text: Binding(get: { word(i) }, set: { v in setWords { $0[i] = String(v.prefix(120)) } })).textFieldStyle(.handy).accessibilityIdentifier("animate-words")
+        }.cardStyle(padding: HandySpacing.s12)
     }
 
     /// The song under the video: add one, hear it in the preview, change or remove it.
@@ -147,7 +191,7 @@ struct AnimateView: View {
                 HStack(spacing: 8) { BusySpinner(); Text(L("Finding the beat and the best part…")).font(HandyFont.caption) }
             } else if let m = music {
                 HStack(spacing: HandySpacing.s12) {
-                    Image(systemName: "music.note").font(.nunito(size: 18, weight: .bold)).foregroundStyle(.white)
+                    Image(systemName: "music.note").font(.nunito(size: 18, weight: .bold)).foregroundStyle(HandyColor.onAccent)
                         .frame(width: 40, height: 40).background(HandyColor.accent, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
                     VStack(alignment: .leading, spacing: 2) {
                         Text(m.song.title).font(HandyFont.bodyStrong).lineLimit(1)
@@ -164,7 +208,7 @@ struct AnimateView: View {
                 }.secondaryButton().accessibilityIdentifier("animate-add-music")
                 Text(L("Pick a song from your phone — the photos change on its beat.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
             }
-            if let note { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+            if let note { SayText(note).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
         }
         .cardStyle(padding: HandySpacing.s12)
     }
@@ -242,9 +286,9 @@ struct AnimateView: View {
                               another: { choosingPlace = true })
                     .id("\(url.lastPathComponent)-\(postTo)")
             }
-            if let note { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).frame(maxWidth: .infinity, alignment: .leading) }
+            if let note { SayText(note).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).frame(maxWidth: .infinity, alignment: .leading) }
             if let g = gifURL {
-                ShareLink(item: g) {
+                ShareButton(item: g) {
                     Label(L("Save or share GIF"), systemImage: "photo.stack").frame(maxWidth: .infinity)
                 }.secondaryButton()
             } else {
@@ -253,7 +297,7 @@ struct AnimateView: View {
                 }.secondaryButton().disabled(makingGIF)
             }
             if let p = printURL {
-                ShareLink(item: p) { Label(L("Save or print the flipbook"), systemImage: "printer").frame(maxWidth: .infinity) }.secondaryButton()
+                ShareButton(item: p) { Label(L("Save or print the flipbook"), systemImage: "printer").frame(maxWidth: .infinity) }.secondaryButton()
             } else {
                 Button { makePrintable() } label: {
                     Label(L("Print it as a paper flipbook"), systemImage: "book.pages").frame(maxWidth: .infinity)
@@ -271,7 +315,7 @@ struct AnimateView: View {
         Task {
             var imgs: [UIImage] = []
             for item in items.prefix(Self.maxPhotos) {
-                if let d = await item.loadData(), let img = UIImage(data: d) {
+                if let d = await item.loadData(), let img = BigPhoto.open(d, limit: BigPhoto.many) {
                     imgs.append(img.resized(maxDimension: 1440).normalizedUp())
                 }
             }
@@ -279,7 +323,7 @@ struct AnimateView: View {
                 loading = false
                 guard !imgs.isEmpty else { errorText = "Couldn't open those photos — try others."; return }
                 if imgs.count < items.count { errorText = "Some photos couldn't be opened." }
-                photos = imgs
+                photos = imgs; chosen = nil; removed = nil; settings.words = []
                 if !styleTouched || photos.count < settings.style.minPhotos {
                     settings.style = Animate.suggestedStyle(count: photos.count)
                 }
@@ -292,7 +336,7 @@ struct AnimateView: View {
     /// Use photos handed in from elsewhere (same as picking them here).
     private func adopt(_ imgs: [UIImage]) {
         guard !imgs.isEmpty else { return }
-        photos = imgs; errorText = nil; resultURL = nil
+        photos = imgs; errorText = nil; resultURL = nil; chosen = nil; removed = nil; settings.words = []
         if !styleTouched || photos.count < settings.style.minPhotos { settings.style = Animate.suggestedStyle(count: photos.count) }
         if look == .original { schedulePreview() } else { restyle() }
     }
@@ -332,10 +376,11 @@ struct AnimateView: View {
         previewTask?.cancel(); player.pause(); musicPlayer.pause()
         working = true; errorText = nil; progress = 0; note = nil; stage = ""
         let imgs = animPhotos, s = settings, song = music
-        Task {
-            var url = await Task.detached(priority: .userInitiated) {
+        runTask = Task {
+            var url = await offMain {
                 await Animate.render(imgs, settings: s) { p in Task { @MainActor in progress = p * (song == nil ? 1 : 0.92) } }
-            }.value
+            }
+            if Task.isCancelled { if let url { try? FileManager.default.removeItem(at: url) }; working = false; stage = ""; errorText = "Stopped."; schedulePreview(); return }
             if let silent = url, let song {
                 await MainActor.run { stage = "Adding your song…"; progress = 0.94 }
                 if let withSong = await MusicTrack.addMusic(song, to: silent) {
@@ -349,9 +394,7 @@ struct AnimateView: View {
                 stage = ""
                 working = false
                 guard let url else { errorText = "Couldn't make the video — try again, or fewer photos."; return }
-                let named = FileManager.default.temporaryDirectory
-                    .appendingPathComponent("Tenzy \(s.style.title) \(s.format.ratio.replacingOccurrences(of: ":", with: "x")).mp4")
-                try? FileManager.default.removeItem(at: named)
+                let named = ResultFile.spot("Tenzy \(s.style.title) \(s.format.ratio.replacingOccurrences(of: ":", with: "x")).mp4")
                 let final = (try? FileManager.default.moveItem(at: url, to: named)) != nil ? named : url
                 resultURL = final
                 player.replaceCurrentItem(with: nil)

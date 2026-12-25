@@ -6,22 +6,23 @@ import UniformTypeIdentifiers
 /// place, size it, and save. The original pages stay as vectors (sharp, text still selectable); the
 /// signed result is reopened and previewed before you Save or Share. On device.
 struct SignPDFView: View {
-    @State private var sourceData: Data?
-    @State private var pages: [UIImage] = []
-    @State private var fileName = "Document"
-    @State private var page = 0
-    @State private var stamps: [Int: [DocEngine.Stamp]] = [:]
-    @State private var selected: UUID?
+    @Kept("SignPDFView.sourceData") private var sourceData: Data?
+    @Kept("SignPDFView.pages") private var pages = PageImages(images: [])
+    @Kept("SignPDFView.fileName") private var fileName = "Document"
+    @Kept("SignPDFView.page") private var page = 0
+    @Kept("SignPDFView.stamps") private var stamps: [Int: [DocEngine.Stamp]] = [:]
+    @Kept("SignPDFView.selected") private var selected: UUID?
     @State private var signature: UIImage? = DocEngine.savedSignature
-    @State private var typed = ""
-    @State private var resultURL: URL?
-    @State private var resultPreview: UIImage?
-    @State private var working = false
-    @State private var errorText: String?
+    @Kept("SignPDFView.typed") private var typed = ""
+    @Kept("SignPDFView.resultURL") private var resultURL: URL?
+    @Kept("SignPDFView.resultPreview") private var resultPreview: UIImage?
+    @Kept("SignPDFView.working") private var working = false
+    @Kept("SignPDFView.runTask") private var runTask: Task<Void, Never>?
+    @Kept("SignPDFView.errorText") private var errorText: String?
     @State private var showFiles = false
     @State private var showPad = false
-    @State private var finding = false
-    @State private var spotNote: String?
+    @Kept("SignPDFView.finding") private var finding = false
+    @Kept("SignPDFView.spotNote") private var spotNote: String?
 
     private var here: [DocEngine.Stamp] { stamps[page] ?? [] }
     private var total: Int { stamps.values.reduce(0) { $0 + $1.count } }
@@ -38,6 +39,7 @@ struct SignPDFView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
+        .keepsWork("SignPDFView", page: "pdfsign", title: "Sign", has: !pages.isEmpty)
         .toolFiles(isPresented: $showFiles, accepts: [.pdf]) { load($0) }
         .sheet(isPresented: $showPad) { SignaturePadSheet { img in signature = img } }
         .onAppear {
@@ -64,7 +66,7 @@ struct SignPDFView: View {
                 Label(L("Choose a PDF"), systemImage: "folder").frame(maxWidth: .infinity)
             }.primaryButton()
             PickAnyFileButton(accepts: [.pdf]) { load($0) }
-            if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let e = errorText { SayText(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
         }
         .cardStyle(padding: HandySpacing.s16)
     }
@@ -145,7 +147,7 @@ struct SignPDFView: View {
             Button { run() } label: {
                 Label(L("Sign & preview"), systemImage: "checkmark.seal.fill").frame(maxWidth: .infinity)
             }.primaryButton().disabled(total == 0 || working)
-            if working { ToolProgressBar(label: "Signing your PDF…") }
+            if working { ToolProgressBar(label: "Signing your PDF…"); StopJob { stop() } }
             Button(L("Choose a different PDF")) { reset() }.textButton().font(HandyFont.caption)
         }
     }
@@ -260,9 +262,7 @@ struct SignPDFView: View {
     private func load(_ url: URL) {
         let access = url.startAccessingSecurityScopedResource()
         defer { if access { url.stopAccessingSecurityScopedResource() } }
-        guard let data = try? Data(contentsOf: url) else { errorText = "Couldn't open that PDF."; return }
-        let imgs = DocEngine.importPDF(url)
-        guard !imgs.isEmpty else { errorText = "That PDF has no pages Tenzy can read."; return }
+        guard let data = try? Data(contentsOf: url), let imgs = PageImages(data) else { errorText = PDFOpen.problem(try? Data(contentsOf: url)); return }
         sourceData = data; pages = imgs; page = 0; stamps = [:]; selected = nil
         fileName = url.deletingPathExtension().lastPathComponent
         resultURL = nil; resultPreview = nil; errorText = nil
@@ -272,12 +272,15 @@ struct SignPDFView: View {
         let doc = SampleAssets.document()
         var opts = DocEngine.PDFOptions(); opts.searchable = false
         guard let data = DocEngine.pdf(images: [doc], ocr: [nil], options: opts) else { return }
-        sourceData = data; pages = [doc]; page = 0; fileName = "Sample"
+        sourceData = data; pages = PageImages(images: [doc]); page = 0; fileName = "Sample"
     }
 
     private func reset() {
-        sourceData = nil; pages = []; stamps = [:]; selected = nil; resultURL = nil; resultPreview = nil; errorText = nil
+        sourceData = nil; pages = PageImages(images: []); stamps = [:]; selected = nil; resultURL = nil; resultPreview = nil; errorText = nil
     }
+
+    /// Stop: the page is free at once and what was picked stays; the stopped job's result is nobody's.
+    private func stop() { runTask?.cancel(); runTask = nil; working = false; HandyHaptics.light() }
 
     private func run() {
         guard let data = sourceData else { return }
@@ -285,15 +288,16 @@ struct SignPDFView: View {
         let plan = stamps
         let firstSigned = plan.keys.filter { !(plan[$0] ?? []).isEmpty }.min() ?? 0
         let name = fileName.components(separatedBy: CharacterSet(charactersIn: "/\\:")).joined(separator: "-")
-        Task { @MainActor in
-            let out: URL? = await Task.detached(priority: .userInitiated) {
+        runTask = Task { @MainActor in
+            let out: URL? = await offMain {
                 guard let signed = PDFOverlay.stamp(data, stamps: plan) else { return nil }
                 let url = FileManager.default.temporaryDirectory
                     .appendingPathComponent("\(name.isEmpty ? "Document" : String(name.prefix(50))) (signed).pdf")
                 try? FileManager.default.removeItem(at: url)
                 guard (try? signed.write(to: url)) != nil else { return nil }
                 return url
-            }.value
+            }
+            if Task.isCancelled { return }
             working = false
             // Preview the REAL output: reopen the saved file and show the first signed page.
             if let url = out, let doc = PDFDocument(url: url), let p = doc.page(at: min(firstSigned, doc.pageCount - 1)) {

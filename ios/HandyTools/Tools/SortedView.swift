@@ -21,6 +21,10 @@ struct SortedView: View {
     @State private var notifOff = false
     @State private var savedNote: String?
     @State private var testNote: String?
+    /// The pages just read, kept with the letter when it's kept.
+    @State private var pages: [UIImage] = []
+    @State private var openPage: PageFile?
+    private struct PageFile: Identifiable { let url: URL; var id: URL { url } }
 
     private var hasText: Bool { text.trimmingCharacters(in: .whitespacesAndNewlines).count >= 4 }
 
@@ -40,7 +44,7 @@ struct SortedView: View {
                 Button { run() } label: { HStack { if working { BusySpinner().tint(.white) }; Label(L(working ? "Thinking…" : "Make sense of it"), systemImage: "wand.and.stars") }.frame(maxWidth: .infinity) }
                     .primaryButton().disabled(working)
             }
-            if let errorText { Text(L(errorText)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let errorText { SayText(errorText).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
             if let parsed, draft != nil { resultCard(parsed) }
             if !letters.items.isEmpty { lettersList }
             if !letters.items.isEmpty { PaperworkExportCard(receipts: receiptStore) }
@@ -50,12 +54,13 @@ struct SortedView: View {
             }
             Text(L("A reading aid, not official advice — always check the original document for the exact terms and deadline.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         }
+        .asksBeforeLeaving(draft != nil)
         .onAppear { if Launch.sample, text.isEmpty { text = "City Water Utility\nAccount 55-2910\nService address: 12 Maple St\nAmount due: $84.20\nPayment due by December 15, 2026\nPlease pay by the due date to avoid a $10 late fee." } }
         .sheet(isPresented: $showScanner) {
             DocCameraSheet { pages in
                 showScanner = false
                 guard !pages.isEmpty else { return }
-                busy = true; parsed = nil; draft = nil
+                busy = true; parsed = nil; draft = nil; self.pages = pages
                 Task {
                     var all: [String] = []
                     for p in pages { all.append(await AIEngine.recognizeText(p)) }
@@ -63,30 +68,38 @@ struct SortedView: View {
                 }
             }.ignoresSafeArea()
         }
+        .sheet(item: $openPage) { p in
+            NavigationStack {
+                ScrollView { VStack(spacing: HandySpacing.s12) { QuickLookPreview(url: p.url).frame(height: UIScreen.main.bounds.height * 0.66); ShareButton(item: p.url) { Label(L("Share"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.primaryButton() }.padding(HandySpacing.gutter) }
+                    .background(Ground()).navigationTitle(L("The letter")).navigationBarTitleDisplayMode(.inline)
+                    .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Done")) { openPage = nil } } }
+            }
+        }
         .onChange(of: draft) { _, d in icsFile = d.flatMap { SortedEngine.icsURL(SortedEngine.Parsed(kind: $0.kind, title: $0.title, amount: $0.amount, due: $0.due, summary: $0.summary)) } }
         .onChange(of: photoItem) { _, item in
             guard let item else { return }
             busy = true; parsed = nil
-            Task { if let d = await item.loadData(), let img = UIImage(data: d) { let t = await AIEngine.recognizeText(img); await MainActor.run { busy = false; text = t } } else { await MainActor.run { busy = false; errorText = "Couldn't read that image." } } }
+            Task { if let d = await item.loadData(), let img = BigPhoto.open(d) { let t = await AIEngine.recognizeText(img); await MainActor.run { busy = false; text = t; pages = [img]; if hasText { run() } } } else { await MainActor.run { busy = false; errorText = "Couldn't read that image." } } }
         }
     }
 
     private func readPhoto(_ img: UIImage) {
-        busy = true; parsed = nil
-        Task { let t = await AIEngine.recognizeText(img); await MainActor.run { busy = false; text = t } }
+        busy = true; parsed = nil; pages = [img]
+        Task { let t = await AIEngine.recognizeText(img); await MainActor.run { busy = false; text = t; if hasText { run() } else { errorText = "Couldn't read any words on that. Try a closer, flatter photo, or add it yourself." } } }
     }
 
     private var inputCard: some View {
         VStack(spacing: HandySpacing.s8) {
-            TextEditor(text: $text).frame(minHeight: 110).padding(HandySpacing.s8).scrollContentBackground(.hidden)
+            TextEditor(text: $text).frame(minHeight: 110, maxHeight: 260).padding(HandySpacing.s8).scrollContentBackground(.hidden)
                 .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous).stroke(HandyColor.border, lineWidth: 1))
                 .overlay(alignment: .topLeading) { if text.isEmpty { Text(L("Snap or paste the document…")).foregroundStyle(HandyColor.textSecondary).padding(HandySpacing.s12).allowsHitTesting(false) } }
             HandyFlow(spacing: HandySpacing.s8) {
                 Button { showScanner = true } label: { Label(L("Scan pages"), systemImage: "doc.viewfinder") }.compactButton()
                 SmartPhotoButton(kind: .document, picked: { if let i = $0.first { readPhoto(i) } }) { Label(L("Photo"), systemImage: "photo") }.compactButton()
-                PasteTextButton { text = $0; parsed = nil }
-                if hasText { Button(L("Clear")) { text = ""; parsed = nil; draft = nil; errorText = nil } .textButton() }
+                PasteTextButton { text = $0; parsed = nil; pages = [] }
+                if hasText { Button(L("Clear")) { text = ""; parsed = nil; draft = nil; errorText = nil; pages = [] } .textButton() }
+                else { Button { byHand() } label: { Label(L("Type it in"), systemImage: "square.and.pencil") }.compactButton().accessibilityIdentifier("sorted-byhand") }
             }
         }
     }
@@ -102,7 +115,7 @@ struct SortedView: View {
             TextField(L("What it is"), text: d.title).font(HandyFont.cardTitle)
             Text(d.wrappedValue.summary).font(HandyFont.body).foregroundStyle(HandyColor.textPrimary).frame(maxWidth: .infinity, alignment: .leading)
             HStack(spacing: HandySpacing.s8) {
-                Image(systemName: "dollarsign.circle.fill").foregroundStyle(HandyColor.accent)
+                Image(systemName: "banknote.fill").foregroundStyle(HandyColor.accent)
                 Text(L("Amount")).foregroundStyle(HandyColor.textSecondary)
                 TextField(L("None"), text: Binding(get: { d.wrappedValue.amount ?? "" }, set: { d.wrappedValue.amount = $0.isEmpty ? nil : $0 }))
                     .multilineTextAlignment(.trailing).font(HandyFont.bodyStrong)
@@ -112,6 +125,12 @@ struct SortedView: View {
             }.tint(HandyColor.accent)
             if d.wrappedValue.due != nil {
                 DatePicker(L("Date"), selection: Binding(get: { d.wrappedValue.due ?? Date() }, set: { d.wrappedValue.due = $0 }), displayedComponents: .date)
+                Text(L("Comes back")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                HandyFlow(spacing: HandySpacing.s8) {
+                    HChip(text: "Just once", selected: d.wrappedValue.repeats == nil) { d.wrappedValue.repeats = nil }
+                    ForEach(SortedLetters.Repeats.allCases, id: \.self) { x in HChip(text: x.title, selected: d.wrappedValue.repeats == x) { d.wrappedValue.repeats = x } }
+                }
+                if d.wrappedValue.repeats != nil { Text(L("When you tick it off, the next one goes in the list by itself, with its reminder.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true) }
                 Text(L("Remind me")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 HandyFlow(spacing: HandySpacing.s8) {
                     ForEach(Array(SortedLetters.remindChoices.enumerated()), id: \.offset) { _, c in
@@ -147,7 +166,7 @@ struct SortedView: View {
                 .primaryButton().accessibilityIdentifier("sorted-keep")
             HStack(spacing: HandySpacing.s8) {
                 if let url = icsFile {
-                    ShareLink(item: url) { Label(L("Add to Calendar"), systemImage: "calendar.badge.plus").frame(maxWidth: .infinity) }.secondaryButton()
+                    ShareButton(item: url) { Label(L("Add to Calendar"), systemImage: "calendar.badge.plus").frame(maxWidth: .infinity) }.secondaryButton()
                 }
                 Button { let t = shareText(p); Copier.copy(t); ClipStore.add(t) } label: { Label(L("Copy"), systemImage: "doc.on.doc").frame(maxWidth: .infinity) }.secondaryButton()
             }
@@ -190,7 +209,7 @@ struct SortedView: View {
                         HStack {
                             Text(m.month.formatted(.dateTime.month(.wide).year())).font(HandyFont.caption.weight(.semibold))
                             Spacer()
-                            Text("\(m.count) \(L("due"))\(m.total > 0 ? String(format: " · %.2f", m.total) : "")").font(HandyFont.caption).monospacedDigit()
+                            Text("\(m.count) \(L("due"))\(m.total.isEmpty ? "" : " · " + m.total)").font(HandyFont.caption).monospacedDigit()
                         }
                     }
                 }.padding(10).background(HandyColor.accentSoft.opacity(0.5), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
@@ -211,11 +230,13 @@ struct SortedView: View {
                                 Text(due.formatted(date: .abbreviated, time: .omitted)).font(HandyFont.micro).foregroundStyle(late ? HandyColor.danger : HandyColor.textSecondary)
                                 if late { Text(L("overdue")).font(HandyFont.micro.weight(.bold)).foregroundStyle(HandyColor.danger) }
                             }
+                            if let x = i.repeats { Image(systemName: "repeat").font(.nunito(size: 9)).foregroundStyle(HandyColor.textSecondary).accessibilityLabel(L(x.title)) }
                             if i.remindDays != nil && !i.done { Image(systemName: "bell.fill").font(.nunito(size: 9)).foregroundStyle(HandyColor.textSecondary).accessibilityLabel(L("Reminder on")) }
                         }
                     }
                     Spacer(minLength: 0)
                     Menu {
+                        if let p = i.page { Button(L("See the letter")) { openPage = PageFile(url: SortedLetters.folder.appendingPathComponent(p)) } }
                         Button(L("Open again")) { draft = i; parsed = SortedEngine.Parsed(kind: i.kind, title: i.title, amount: i.amount, due: i.due, summary: i.summary); acts = SortedLetters.Actions(); savedNote = nil }
                         Button(L("Delete"), role: .destructive) { letters.delete(i) }
                     } label: { Image(systemName: "ellipsis.circle").foregroundStyle(HandyColor.textSecondary) }
@@ -228,9 +249,20 @@ struct SortedView: View {
         }
     }
 
+    private func byHand() {
+        let blank = SortedEngine.Parsed(kind: "Bill", title: "", amount: nil, due: nil, summary: "")
+        parsed = blank; savedNote = nil; pages = []; acts = SortedLetters.Actions()
+        draft = SortedLetters.Item(kind: "Bill", title: "", due: Calendar.current.date(byAdding: .day, value: 7, to: Date()), summary: "", remindDays: 1)
+    }
+
     private func keep() {
-        guard let d = draft else { return }
-        letters.save(d)
+        guard var d = draft else { return }
+        if d.title.trimmingCharacters(in: .whitespaces).isEmpty { d.title = L("Bill") }
+        if d.repeats != nil, d.series == nil { d.series = UUID() }
+        if let due = d.due { let day = Calendar.current.component(.day, from: due); if d.day.map({ $0 <= 28 || day < 28 }) ?? true { d.day = day } }
+        if d.page == nil, !pages.isEmpty { d.page = SortedLetters.keepPages(pages) }
+        draft = d
+        letters.save(d); SavedMark.now()
         savedNote = d.due != nil && d.remindDays != nil && SortedLetters.remindAt(d) != nil ? "Kept, with your reminder set." : "Kept in My letters."
         HandyHaptics.success()
     }
@@ -251,7 +283,7 @@ struct SortedView: View {
         let t = text
         let basic = SortedEngine.basicParse(t)   // instant, reliable
         parsed = basic; savedNote = nil
-        draft = SortedLetters.Item(kind: basic.kind, title: basic.title, amount: basic.amount, due: basic.due, summary: basic.summary, remindDays: basic.due == nil ? nil : 1)
+        draft = SortedLetters.Item(kind: basic.kind, title: basic.title, amount: basic.amount, due: basic.due, summary: basic.summary, remindDays: basic.due == nil ? nil : 1, repeats: basic.due == nil ? nil : SortedLetters.rhythm(in: t))
         acts = SortedLetters.actions(in: t)
         HandyHaptics.success()
         Task { @MainActor in

@@ -278,7 +278,7 @@ struct InstrumentsView: View {
                     ForEach(loud.suffix(4)) { m in
                         Text("\(m.start.formatted(date: .omitted, time: .standard)) · \(Int(m.seconds.rounded())) s · \(Int(m.peak)) dB").font(HandyFont.caption).monospacedDigit()
                     }
-                    ShareLink(item: sound.logText()) { Label(L("Share the noise log"), systemImage: "square.and.arrow.up") }.compactButton()
+                    ShareButton(item: sound.logText()) { Label(L("Share the noise log"), systemImage: "square.and.arrow.up") }.compactButton()
                     Text(L("Keep Tenzy open on a table to log a neighbour's noise with times — useful for a complaint.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
                 }.frame(maxWidth: .infinity, alignment: .leading).cardStyle(padding: HandySpacing.s12)
             }
@@ -302,7 +302,7 @@ struct InstrumentsView: View {
             Text(light.lux < 100 ? String(format: "%.0f", light.lux) : light.lux < 10_000 ? "\(Int(light.lux / 10) * 10)" : "\(Int(light.lux / 100) * 100)")
                 .font(.system(size: 72, weight: .bold, design: .rounded)).monospacedDigit()
                 + Text(L(" lux")).font(HandyFont.body).foregroundStyle(HandyColor.textSecondary)
-            Text(SensorMath.luxLabel(light.lux)).font(HandyFont.bodyStrong)
+            Text(L(SensorMath.luxLabel(light.lux))).font(HandyFont.bodyStrong)
             if let r = lightResult {
                 let v = SensorMath.lightVerdict(r)
                 VStack(alignment: .leading, spacing: 6) {
@@ -380,17 +380,17 @@ struct InstrumentsView: View {
                 .frame(height: 110)
                 .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous).stroke(HandyColor.border, lineWidth: 1))
-            Picker(L("Units"), selection: $rulerInches) { Text(L("cm")).tag(false); Text(L("inches")).tag(true) }.pickerStyle(.segmented).frame(width: 180)
+            Segments(L("Units"), selection: $rulerInches) { Text(L("cm")).tag(false); Text(L("inches")).tag(true) }.frame(width: 180)
             VStack(alignment: .leading, spacing: HandySpacing.s8) {
-                Text(L("Calibrate: lay a bank card along the ruler's top edge and slide until its width reads 85.6 mm.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
-                // A real bank card (85.6 mm) is wider than most phone screens, so keep this preview in a
-                // horizontal scroller — otherwise its fixed width would widen the whole page and clip it.
-                ScrollView(.horizontal, showsIndicators: false) {
+                Text(L("Calibrate: hold a bank card upright over the bar and slide until the bar is as wide as the card (54 mm).")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                // The card's short side (53.98 mm, the same on every bank card) fits on every iPhone; its long side doesn't, so
+                // the bar for it ran off the screen and couldn't be matched.
+                // Laid over the row, so on the narrowest phones it reaches towards the screen's edges without widening the page.
+                Color.clear.frame(height: 34).overlay {
                     Rectangle().fill(HandyColor.accentSoft)
-                        .frame(width: 85.6 * SensorMath.pointsPerMM(nativeScale: UIScreen.main.nativeScale, calibration: rulerCal), height: 28)
-                        .overlay(Text(L("bank card width")).font(HandyFont.micro).foregroundStyle(HandyColor.accent))
+                        .frame(width: SensorMath.cardShortSide * SensorMath.pointsPerMM(nativeScale: UIScreen.main.nativeScale, calibration: rulerCal))
+                        .overlay(Text(L("card's short side")).font(HandyFont.micro).foregroundStyle(HandyColor.accent))
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
                 Slider(value: $rulerCal, in: 0.85...1.15).tint(HandyColor.accent)
                 HStack { Button(L("Reset calibration")) { rulerCal = 1 }.textButton(); Spacer() }
             }.frame(maxWidth: .infinity).cardStyle(padding: HandySpacing.s12)

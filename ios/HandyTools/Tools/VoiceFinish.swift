@@ -21,8 +21,7 @@ struct VoiceFinishCard: View {
 
     @State private var resultURL: URL?
     private func writeResult() {
-        let u = FileManager.default.temporaryDirectory.appendingPathComponent("\(L(name(voice))) \(L("voice")).wav")
-        try? FileManager.default.removeItem(at: u)
+        let u = ResultFile.spot("\(L(name(voice))) \(L("voice")).wav")
         resultURL = (try? result.write(to: u)) != nil ? u : nil
     }
     private func name(_ id: String) -> String { ChainText.voices.first { $0.id == id }?.name ?? "Changed" }
@@ -59,10 +58,10 @@ struct VoiceFinishCard: View {
                         }
                     }
             }
-            if let problem { Text(L(problem)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let problem { SayText(problem).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
             if let u = resultURL {
                 if video != nil {
-                    ShareLink(item: u) { Label(L("Just the sound (WAV)"), systemImage: "waveform").frame(maxWidth: .infinity) }.textButton()
+                    ShareButton(item: u) { Label(L("Just the sound (WAV)"), systemImage: "waveform").frame(maxWidth: .infinity) }.textButton()
                 } else {
                     KeepShare(u, lead: .share, tool: "Voice", record: false)
                 }

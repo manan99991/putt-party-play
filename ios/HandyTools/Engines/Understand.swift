@@ -220,6 +220,13 @@ enum Understand {
         for (i, n) in names.enumerated() where low.range(of: "\\b\(n)[a-z]*\\b", options: .regularExpression) != nil && low.range(of: "\\b(by|on|due|before)\\s+\(n)", options: .regularExpression) != nil {
             return cal.nextDate(after: now, matching: DateComponents(weekday: i + 1), matchingPolicy: .nextTime)
         }
+        // "Return library books by Dec 30", "by 12/30": the next time that day comes.
+        if let d = DataGrab.monthDay(in: s, now: now) { return cal.startOfDay(for: d) }
+        if let m = low.range(of: #"\b(by|on|due|before)\s+\d{1,2}/\d{1,2}\b"#, options: .regularExpression) {
+            let n = low[m].split(whereSeparator: { !$0.isNumber }).compactMap { Int($0) }, us = Locale.current.region?.identifier ?? "US"
+            let (a, b) = ["US", "PH", "CA"].contains(us) || n[1] > 12 ? (n[0], n[1]) : (n[1], n[0])
+            if (1...12).contains(a), (1...31).contains(b) { return cal.nextDate(after: cal.startOfDay(for: now).addingTimeInterval(-1), matching: DateComponents(month: a, day: b), matchingPolicy: .nextTime) }
+        }
         return nil
     }
 
@@ -381,17 +388,10 @@ enum Understand {
         Headings like 'TO PUBLISH:' or 'BUILD-FIX' are section titles.
         """)
         do {
-            let r = try await withThrowingTaskGroup(of: AIBoard?.self) { g in
-                g.addTask {
-                    try await session.respond(generating: AIBoard.self, options: GenerationOptions(samplingMode: .greedy)) {
+            let r = try await AIEngine.ask(25) { () -> Result<AIBoard, Error>? in do { return .success(try await session.respond(generating: AIBoard.self, options: GenerationOptions(samplingMode: .greedy)) {
                         ask
                         Attachment(cg)
-                    }.content
-                }
-                g.addTask { try await Task.sleep(nanoseconds: 25_000_000_000); return nil }
-                defer { g.cancelAll() }
-                return try await g.next() ?? nil
-            }
+                    }.content) } catch { return .failure(error) } }?.get()
             guard let r else { return nil }
             return board(from: r, rulesHint: hint, now: now)
         } catch { return nil }

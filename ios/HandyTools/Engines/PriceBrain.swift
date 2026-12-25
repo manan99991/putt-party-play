@@ -261,41 +261,99 @@ enum PriceBrain {
 }
 
 /// Label decoder — OCR a nutrition or ingredients label and translate the confusing parts into plain
-/// language: flag common allergens and additives, and surface the serving math retailers bury.
+/// language: the allergens it names, the ones it "may contain", common additives, and the serving math.
+/// 23 Dec: words were looked for anywhere inside other words, so eggplant was "egg", buckwheat was "wheat", coconut milk
+/// was dairy, and sesame, fish, mustard, celery, lupin and sulphites were never looked for. Now whole words, in the
+/// app's nine languages, and "may contain" is told apart from an ingredient.
 enum LabelDecode {
-    struct Flag: Identifiable { let id = UUID(); let term: String; let note: String }
-    struct Result { let flags: [Flag]; let servingNote: String?; let rawText: String }
+    enum Kind { case contains, mayContain, additive }
+    struct Flag: Identifiable { let id = UUID(); let term: String; let note: String; var kind: Kind = .additive }
+    struct Result {
+        let flags: [Flag]; let servingNote: String?; let rawText: String
+        var allergens: [String] { flags.filter { $0.kind == .contains }.map(\.term) }
+        var traces: [String] { flags.filter { $0.kind == .mayContain }.map(\.term) }
+    }
 
-    // A small, plain-language dictionary of things people actually wonder about on a label.
-    private static let dictionary: [(terms: [String], note: String)] = [
-        (["high fructose corn syrup", "hfcs"], "A cheap liquid sweetener — a form of added sugar."),
-        (["aspartame"], "Artificial sweetener; avoid if you have PKU."),
-        (["monosodium glutamate", "msg", "e621"], "Flavour enhancer (umami). Safe for most people."),
-        (["sodium nitrite", "e250"], "Preserves cured meats and keeps them pink; limit for heart health."),
-        (["red 40", "allura red", "e129"], "Synthetic food dye; some parents limit it for kids."),
-        (["partially hydrogenated"], "Source of trans fat — the kind to avoid."),
-        (["palm oil"], "Saturated fat; also an environmental concern for some shoppers."),
-        (["carrageenan"], "Thickener from seaweed; a few people find it hard on digestion."),
-        (["xanthan gum", "guar gum"], "Common thickener; generally well tolerated."),
-        (["natural flavors", "natural flavours"], "A catch-all — the exact ingredients aren't disclosed."),
-        (["maltodextrin"], "A starch-based filler/sweetener with a high glycaemic index."),
-        (["soy", "soya"], "Common allergen."),
-        (["milk", "whey", "casein", "lactose"], "Contains dairy — an allergen and not vegan."),
-        (["wheat", "gluten", "barley", "rye"], "Contains gluten."),
-        (["peanut", "tree nut", "almond", "cashew", "hazelnut"], "Nut allergen."),
-        (["egg", "albumen"], "Contains egg — an allergen."),
-        (["shellfish", "crustacean", "shrimp", "crab"], "Shellfish allergen."),
+    // Things people wonder about on a label, in neutral words.
+    private static let additives: [(terms: String, note: String)] = [
+        ("high fructose corn syrup|hfcs|glucose-fructose syrup|glucose-fructose", "A liquid sweetener — a form of added sugar."),
+        ("aspartame?|e ?951", "Artificial sweetener. It contains phenylalanine."),
+        ("monosodium glutamate|msg|e ?621", "Flavour enhancer (umami)."),
+        ("sodium nitrite|e ?250", "Preserves cured meats and keeps them pink."),
+        ("red 40|allura red|e ?129", "Synthetic food dye."),
+        ("partially hydrogenated", "A source of trans fat."),
+        ("palm oil|huile de palme|palmol|aceite de palma|olio di palma|oleo de palma", "A saturated fat from the oil palm."),
+        ("carrageenan|e ?407", "Thickener made from seaweed."),
+        ("xanthan gum|guar gum|e ?415|e ?412", "Common thickener."),
+        ("natural flavou?rs?|natural flavou?rings?", "A catch-all — the exact ingredients aren't named."),
+        ("maltodextrine?", "A starch-based filler or sweetener."),
     ]
 
+    /// The allergens labels must name. `words` are whole words without accents; `other` is for Hindi, Japanese and Chinese.
+    private static let allergens: [(name: String, words: String, other: String)] = [
+        ("Gluten", #"gluten|wheat|barley|rye|spelt|kamut|triticale|semolina|malt|ble|froment|orge|seigle|epeautre|weizen\w*|gersten?\w*|roggen\w*|dinkel\w*|trigo|cebada|centeno|espelta|frumento|grano|orzo|segale|farro|cevada|centeio"#, "गेहूं|गेहूँ|जौ|小麦|大麦|ライ麦|黑麦|麸质|グルテン"),
+        ("Milk", #"milk|dairy|whey|caseinates?|caseins?|lactose|butter|cream|cheese|yogh?urt|ghee|lait|lactoserum|beurre|creme|fromage|\w*milch\w*|molke\w*|butter\w*fett|sahne\w*|kase\w*|leche|lactosa|mantequilla|nata|queso|latte|lattosio|burro|panna|formaggio|leite|manteiga|natas|queijo|soro de leite"#, "दूध|(?<!豆)乳(?!化|酸)|牛奶|奶粉|黄油|バター|チーズ"),
+        ("Egg", #"eggs?|egg ?yolks?|albumen|albumin|(?:oe|œ)ufs?|huevos?|uov[oa]|ovos?|eier|ei|eigelb|vollei\w*|huhnerei\w*"#, "अंडा|अंडे|अण्डा|卵|たまご|鸡蛋|蛋黄|蛋清|蛋粉|全蛋"),
+        ("Peanuts", #"peanuts?|groundnuts?|arachides?|cacahuetes?|erdnuss\w*|erdnusse\w*|cacahuates?|mani|arachidi|amendoins?|amendoim"#, "मूंगफली|落花生|ピーナッツ|花生"),
+        ("Tree nuts", #"tree nuts?|nuts?|almonds?|cashews?|hazelnuts?|walnuts?|pecans?|pistachios?|macadamias?|brazil nuts?|amandes?|noisettes?|noix|pistaches?|mandel\w*|haselnuss\w*|haselnusse\w*|walnuss\w*|walnusse\w*|schalenfruchte|pistazien?\w*|almendras?|avellanas?|nueces|nuez|anacardos?|pistachos?|mandorle?|nocciol[ea]|noci|anacardi|pistacchi\w*|amendoas?|avelas?|nozes|noz|caju"#, "बादाम|काजू|अखरोट|アーモンド|くるみ|カシュー|ヘーゼルナッツ|杏仁|腰果|核桃|榛子|坚果"),
+        ("Soy", #"soy|soya|soybeans?|soja\w*|soia"#, "सोया|大豆|黄豆|豆乳|豆奶"),
+        ("Fish", #"fish|anchov(?:y|ies)|salmon|tuna|poissons?|fisch\w*|pescado|pesce|peixes?|merluza|thon|saumon"#, "मछली|魚|さけ|さば|鱼"),
+        ("Shellfish", #"shellfish|crustaceans?|shrimps?|prawns?|crabs?|lobsters?|crayfish|crustaces?|crevettes?|krebstiere?\w*|garnelen?\w*|crustaceos?|gambas?|camaron(?:es)?|crostacei|gamber(?:i|etti)|camarao|camaroes|marisco"#, "झींगा|केकड़ा|えび|エビ|かに|カニ|虾|蟹"),
+        ("Molluscs", #"mollus[ck]s?|mussels?|oysters?|clams?|scallops?|squid|octopus|mollusques?|moules?|huitres?|weichtiere?\w*|moluscos?|mejillon(?:es)?|calamares|molluschi|cozze|vongole"#, "いか|イカ|あわび|软体动物"),
+        ("Sesame", #"sesame|tahini|sesam\w*|sesamo|gergelim"#, "तिल|ごま|ゴマ|芝麻"),
+        ("Mustard", #"mustard|moutarde|senf\w*|mostaza|senape|mostarda"#, "सरसों|芥末|マスタード"),
+        ("Celery", #"celery|celeriac|celeri|sellerie\w*|apio|sedano|aipo"#, "अजवाइन|セロリ|芹菜"),
+        ("Lupin", #"lupins?|lupinen?\w*|altramuz|altramuces|lupini|tremocos?"#, "羽扇豆"),
+        ("Sulphites", #"sul(?:ph|f)ites?|sul(?:ph|f)ur dioxide|metabisul(?:ph|f)ites?|e ?22[0-8]|sulfiten?|schwefeldioxid|anhydride sulfureux|sulfitos?|dioxido de azufre|solfiti|anidride solforosa|dioxido de enxofre"#, "亜硫酸|二氧化硫|亚硫酸"),
+    ]
+
+    /// Words that hold an allergen's name but aren't it, taken out before looking.
+    private static let lookalikes: [(String, String)] = [
+        (#"\b(?:coconut|almond|oat|rice|soy|soya|hemp|cashew|hazelnut|plant)[ -]+(?:milk|cream|butter|yogh?urt)\b"#, "plantdrink"),
+        (#"\b(?:lait|creme) (?:de|d'|d’) ?(?:coco|amandes?|soja|riz|avoine)\b|\b(?:kokos|mandel|hafer|soja|reis)milch\b|\bleche de (?:coco|almendras?|soja|arroz|avena)\b|\blatte di (?:cocco|mandorla|soia|riso|avena)\b|\bleite de (?:coco|amendoas?|soja|arroz|aveia)\b"#, "plantdrink"),
+        (#"\b(?:cocoa|cacao|shea|peanut|nut|apple|body) butter\b|\bbeurre de (?:cacao|karite)\b|\bmanteca de cacao\b|\bburro di cacao\b|\bmanteiga de cacau\b|\bkakaobutter\b"#, "plantfat"),
+        (#"\bcream of tartar\b|\bmilk thistle\b|\bmilchsaure\w*\b"#, "additive"),
+        (#"\bbuck ?wheat\b|\bble noir\b|\bbuchweizen\w*\b|\btrigo sarraceno\b|\bgrano saraceno\b"#, "buckgrain"),
+        (#"\boyster mushrooms?\b|\bwater chestnuts?\b|\bnoix de (?:coco|muscade)\b|\bnoce moscata\b|\bnuez moscada\b|\bnoz[- ]moscada\b"#, "plant"),
+    ]
+    /// What a plant drink, a nut butter or a nut milk still is: the nut or bean is kept, the "milk" isn't.
+    private static let kept = #"\b(almond|soya?|cashew|hazelnut|peanut|amandes?|mandel|soja|almendras?|mandorla|soia|amendoas?|nut)\b|(mandel|soja)milch"#
+
+    /// "Gluten-free", "sans gluten", "ohne Milch": the word right there is a promise it is not in it.
+    private static let without = #"\b(\w+)[- ]free\b|\b(?:free from|free of|without|no|sans|ohne|sin|senza|sem) (?:added |lactose et )?(\w+)\b|\b(\w+)frei\b|(?:不含|无)[^,，。;；\s]{1,3}|[^,、。\s]{1,3}(?:不使用|フリー)"#
+    private static let mayContain = #"(?:may (?:also )?contain|traces? of|(?:made|produced|packed) (?:in|on) (?:a|an|the same)|peut contenir|traces? (?:de|d'|d’|eventuelles)|kann (?:spuren|auch)|spuren von|puede contener|trazas|puo contenere|tracce|pode conter|vestigios|可能含有|可能含|本品製造工場|同じ工場|含まれる可能性)(?:(?!\b(?:contains|contient|enthalt|contiene|contem|ingredients)\b)[^.。;‖]){0,160}"#
+
+    private static func fold(_ s: String) -> String { s.folding(options: [.diacriticInsensitive, .caseInsensitive, .widthInsensitive], locale: Locale(identifier: "en_US")) }
+    private static func first(_ pattern: String, _ s: String) -> String? {
+        s.range(of: pattern, options: [.regularExpression, .caseInsensitive]).map { String(s[$0]).trimmingCharacters(in: .whitespacesAndNewlines) }
+    }
+    private static func pieces(_ pattern: String, _ s: String) -> [String] {
+        guard let re = try? NSRegularExpression(pattern: pattern, options: .caseInsensitive) else { return [] }
+        return re.matches(in: s, range: NSRange(s.startIndex..., in: s)).compactMap { Range($0.range, in: s).map { String(s[$0]) } }
+    }
+    private static func cut(_ pattern: String, _ s: String, _ with: String = " ") -> String { s.replacingOccurrences(of: pattern, with: with, options: [.regularExpression, .caseInsensitive]) }
+
+    /// The label's text split into what's in it and what it only may contain, with promises and look-alikes taken out.
+    private static func split(_ text: String) -> (main: String, may: String) {
+        // A line break is not a space here: "SOY" over "MILK" is two allergens, not soy milk.
+        // Hindi keeps its own signs: folding would take vowel marks off it, so those words are read in the text as printed.
+        var main = fold(text).replacingOccurrences(of: "\n", with: " ¶ ") + " ‖ " + text.lowercased().filter { !$0.isASCII || $0 == "," || $0 == "." || $0 == " " }
+        for (p, with) in lookalikes { main = pieces(p, main).reduce(main) { s, hit in s.replacingOccurrences(of: hit, with: ([with] + pieces(kept, hit)).joined(separator: " ").replacingOccurrences(of: "milch", with: "")) } }
+        main = cut(without, main)
+        let may = pieces(mayContain, main).joined(separator: " ")
+        return (cut(mayContain, main), may)
+    }
+
     static func decode(_ text: String) -> Result {
-        let low = text.lowercased()
-        var flags: [Flag] = []
-        for entry in dictionary {
-            if let hit = entry.terms.first(where: { low.contains($0) }) {
-                flags.append(Flag(term: hit, note: entry.note))
-            }
+        let low = text.lowercased(), (main, may) = split(text), flat = fold(text).replacingOccurrences(of: "\n", with: " ")
+        var sure: [Flag] = [], maybe: [Flag] = [], other: [Flag] = []
+        for a in allergens {
+            let pattern = "\\b(?:\(a.words))\\b|\(a.other)"
+            if let hit = first(pattern, main) { sure.append(Flag(term: L(a.name), note: String(format: L("The label says “%@”."), hit), kind: .contains)) }
+            else if let hit = first(pattern, may) { maybe.append(Flag(term: L(a.name), note: String(format: L("The label says it may contain “%@”."), hit), kind: .mayContain)) }
         }
-        return Result(flags: flags, servingNote: servingMath(low), rawText: text)
+        for a in additives { if let hit = first("\\b(?:\(a.terms))\\b", flat) { other.append(Flag(term: hit, note: L(a.note))) } }
+        return Result(flags: sure + maybe + other, servingNote: servingMath(low), rawText: text)
     }
 
     /// "6 servings per container" + "150 calories per serving" → the number people actually eat.
@@ -309,6 +367,6 @@ enum LabelDecode {
         let servings = num(#"(\d+(?:\.\d+)?)\s*servings?\s*per\s*container"#)
         let perServ = num(#"(\d+(?:\.\d+)?)\s*(?:cal|calories)"#)
         guard let s = servings, s > 1, let c = perServ else { return nil }
-        return "Heads up: \(Int(s)) servings per container. If you finish it, that's \(Int(s * c)) calories, not \(Int(c))."
+        return String(format: L("Heads up: %1$d servings per container. If you finish it, that's %2$d calories, not %3$d."), Int(s), Int(s * c), Int(c))
     }
 }

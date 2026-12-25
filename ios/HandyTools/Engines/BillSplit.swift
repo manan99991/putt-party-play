@@ -27,6 +27,36 @@ enum BillSplit {
         return raw
     }
 
+    /// What the receipt charged beyond its items, tax and tip: a discount (below zero) or a service charge. 21 Dec: a
+    /// discount line was dropped, so everyone together paid more than the bill. 0 when it adds up, when the receipt shows no
+    /// total, or when the gap is so big that an item was probably misread (then `looksIncomplete`).
+    static func adjustment(items: [Double], tax: Double, tip: Double, total: Double?) -> Double {
+        let g = unlisted(items: items, tax: tax, tip: tip, total: total)
+        return abs(g) <= 0.4 * items.reduce(0, +) ? g : 0
+    }
+    /// True when the items read can't be the whole bill.
+    static func looksIncomplete(items: [Double], tax: Double, tip: Double, total: Double?) -> Bool {
+        let g = unlisted(items: items, tax: tax, tip: tip, total: total)
+        return g != 0 && adjustment(items: items, tax: tax, tip: tip, total: total) == 0
+    }
+    private static func unlisted(items: [Double], tax: Double, tip: Double, total: Double?) -> Double {
+        guard let total, total > 0, !items.isEmpty else { return 0 }
+        let g = ((total - items.reduce(0, +) - tax - tip) * 100).rounded() / 100
+        // Some receipts print the total before a tip that is written in by hand.
+        return abs(g) < 0.02 || (tip > 0 && abs(g + tip) < 0.02) ? 0 : g
+    }
+
+    /// The whole split in one message for the group chat.
+    static func group(people: [String], shares: [Double], place: String) -> String {
+        let head = place.isEmpty ? L("The bill, split:") : String(format: L("The bill at %@, split:"), place)
+        return ([head] + zip(people, shares).map { "\($0): \(SubFinder.money($1))" } + ["\(L("Total")): \(SubFinder.money(shares.reduce(0, +)))"]).joined(separator: "\n")
+    }
+
+    /// One person taken off the table: their things are shared by who's left on them, and everyone after moves up a place.
+    static func without(_ person: Int, _ who: [Set<Int>]) -> [Set<Int>] {
+        who.map { Set($0.filter { $0 != person }.map { $0 > person ? $0 - 1 : $0 }) }
+    }
+
     /// The message to send someone: their items and what they owe.
     static func message(name: String, owes: Double, items: [String], place: String) -> String {
         let what = items.isEmpty ? "" : " (" + items.prefix(4).joined(separator: ", ") + (items.count > 4 ? "…" : "") + ")"

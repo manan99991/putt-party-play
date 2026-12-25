@@ -51,6 +51,17 @@ struct Given: Identifiable {
     var files: [URL] = []
     /// An old video iPhone can't play (VOB, WMV, Flash…): Open converts it, and every tool gets the MP4 copy.
     var needsConvert = false
+    /// It can't be opened: empty, or damaged. Its page says so and offers nothing that can't work.
+    var fault: FileHealth.Fault? = nil
+    /// Damaged or empty files left out of several, by name.
+    var leftOut: [String] = []
+    /// Several files of one kind (three videos, five PDFs): the page for that kind, and a tool takes them all or in line.
+    var alike: Bool { files.count > 1 && count == 1 && payload.kind != .file }
+    /// The other files of an `alike` pick, for the tool that's opened.
+    var rest: [ChainPayload] {
+        guard alike else { return [] }
+        return files.dropFirst().compactMap { FileLanding.given(for: $0).payload }
+    }
 
     /// Markup (HTML/XML) stripped down to its readable words, so a tool — and the chooser preview —
     /// gets the text a person would read, never a wall of tags. Plain text passes straight through.
@@ -186,7 +197,16 @@ struct Given: Identifiable {
         let shared = Self.sharedStrings(sstXml)
         var rows: [String] = []
         for rowXml in Self.allMatches("<row\\b[^>]*>(.*?)</row>", in: sheetXml, group: 1) {
-            let cells = Self.allMatches("<c\\b[^>]*>.*?</c>|<c\\b[^>]*/>", in: rowXml).map { Self.cellValue($0, shared: shared) }
+            // Each cell under its own column: an empty one is often left out of the file, or written as "<c …/>", and everything after it used to
+            // move one column to the left. (23 Dec)
+            var cells: [String] = []
+            for c in Self.allMatches("<c\\b[^>]*/>|<c\\b[^>]*>.*?</c>", in: rowXml) {
+                if let ref = Self.allMatches("<c\\b[^>]*\\br=\"([A-Z]+)\\d+\"", in: c, group: 1).first?.uppercased() {
+                    let at = ref.unicodeScalars.reduce(0) { $0 * 26 + Int($1.value) - 64 } - 1
+                    if at < 16_384 { while cells.count < at { cells.append("") } }
+                }
+                cells.append(c.hasSuffix("/>") ? "" : Self.cellValue(c, shared: shared))
+            }
             rows.append(cells.joined(separator: "\t"))
         }
         while rows.last?.trimmingCharacters(in: .whitespaces).isEmpty == true { rows.removeLast() }
@@ -248,9 +268,10 @@ struct Given: Identifiable {
         struct Entry: Identifiable { let id = UUID(); let name: String; let method: Int; let compSize: Int; let uncompSize: Int; let localOff: Int }
 
         /// Parse the central directory once: the raw bytes plus every entry. nil if it isn't a readable ZIP.
-        private static func catalog(_ url: URL) -> (bytes: [UInt8], entries: [Entry])? {
-            guard let raw = try? Data(contentsOf: url), raw.count > 22 else { return nil }
-            let d = [UInt8](raw); let n = d.count
+        private static func catalog(_ url: URL) -> (bytes: Data, entries: [Entry])? {
+            // Read where it lies (mapped), so a zip bigger than the memory still opens.
+            guard let d = try? Data(contentsOf: url, options: .alwaysMapped), d.count > 22 else { return nil }
+            let n = d.count
             func u16(_ o: Int) -> Int { Int(d[o]) | (Int(d[o + 1]) << 8) }
             func u32(_ o: Int) -> Int { Int(d[o]) | (Int(d[o + 1]) << 8) | (Int(d[o + 2]) << 16) | (Int(d[o + 3]) << 24) }
             // End of central directory (0x06054b50), scanned from the end (a trailing comment is allowed).
@@ -322,9 +343,8 @@ struct Given: Identifiable {
     static func stageZip(_ url: URL) -> URL? {
         let scoped = url.startAccessingSecurityScopedResource()
         defer { if scoped { url.stopAccessingSecurityScopedResource() } }
-        guard let data = try? Data(contentsOf: url) else { return nil }
         let tmp = FileManager.default.temporaryDirectory.appendingPathComponent("tenzy-zip-\(UUID().uuidString).zip")
-        return (try? data.write(to: tmp)) != nil ? tmp : nil
+        return (try? FileManager.default.copyItem(at: url, to: tmp)) != nil ? tmp : nil
     }
 
 }
@@ -478,28 +498,26 @@ struct BuilderView: View {
     /// system call, on every redraw of Home. It is now worked out once per language, off the main thread, and kept.
     @State private var canDictate = false
     @State private var planning = false
-    @State private var sheets: [RunningList.Sheet] = RunningList.all()
-    @State private var showSheets = false
-    @State private var history = RunHistory.all()
+    /// Filled by loadLists() once Home is up. Read here while the view was being made, they held the whole launch (22 Dec).
+    @State private var sheets: [RunningList.Sheet] = []
+    @State private var history: [HistoryItem] = []
+    private func loadLists() async { sheets = await RunningList.load(); history = await RunHistory.load() }
     @State private var showHistory = false
     /// The tool being handed on as a link and a QR code.
     @State private var linking: Chain?
+    @ObservedObject private var inbox = ToolInbox.shared
     /// The how-it-works card, until Got it. Never shown to automated runs, which expect the plain screen.
     @AppStorage("builder.introSeen") private var introSeen = false
     /// "What do you have?": narrows the starters to ones that begin with it. nil shows all.
     @State private var have: ChainKind?
     /// Shown at the top of the editor after Describe it, when the request was only half said.
     @State private var editHint: String?
-    /// What the request asked for that the built tool does, and doesn't, cover (Describe it only).
-    @State private var editGood: [String] = []
-    @State private var editGaps: [String] = []
-    @State private var editAsk = ""
-    /// Describe it found a full Tenzy tool that already does the job; the plan waits behind it.
-    @State private var builtIn: PlanCheck.BuiltIn?
+    /// What Describe it understood, waiting for a yes, and what to do once its page has closed.
+    @State private var planned: Planned?
+    @State private var afterPlan: (() -> Void)?
     /// A remind-me sentence, already set (26 Nov): shown exactly as it will arrive, with Test and Undo.
     @State private var setReminder: OwnReminder?
     @State private var reminderBlocked = false
-    @State private var pendingPlan: ChainPlanner.Plan?
     @State private var renaming: Chain?
     /// "Put on Home Screen": the tool whose how-to is showing.
     @State private var homing: Chain?
@@ -514,6 +532,7 @@ struct BuilderView: View {
     @ObservedObject private var storeState = StoreManager.shared
     @State private var unzipping: UnzipTarget?
     @State private var anyPick: PhotosPickerItem?
+    @State private var anyVideos: [PhotosPickerItem] = []
     @State private var anyPhotos: [PhotosPickerItem] = []
     @State private var pickingAny = false
     @State private var pickTypes: [UTType] = [.item]
@@ -524,6 +543,10 @@ struct BuilderView: View {
     /// "close this page" and comes back once that thing is done.
     @State private var backToMine = false
     @State private var showTemplates = false
+    /// "Show it once": the page, and what it worked out, opened in the editor once the page has closed.
+    @State private var showingOnce = false
+    @State private var onceSteps: Chain?
+    @State private var editExample: ChainPayload?
     /// The Home category tab last picked, remembered between visits.
     @AppStorage("tenzy.homeTab") private var homeTab = "camera"
     @AppStorage(HomeShelves.businessKey) private var businessOn = false
@@ -541,7 +564,7 @@ struct BuilderView: View {
     @State private var forYou: [ForYou.Card] = []
     /// What Today for you is built from: the parked car and today's doses.
     @State private var facts = ForYou.Facts()
-    private var shownCards: [ForYou.Card] { (Launch.screenshots || builtIn != nil) ? [] : Array(forYou.prefix(shortScreen ? 1 : ForYou.maxCards)) }
+    private var shownCards: [ForYou.Card] { Launch.screenshots ? [] : Array(forYou.prefix(shortScreen ? 1 : ForYou.maxCards)) }
     /// Tools tab: the category a tile above was tapped for (the page scrolls to it), and the find-a-tool box.
     @State private var findTool = ""
     /// Ready for you: what Tenzy already noticed in the last two days' photos (a scam screenshot, a receipt, a flyer…).
@@ -550,7 +573,11 @@ struct BuilderView: View {
         let r = await ReadyForYou.scan()
         withAnimation(.easeOut(duration: HandyMotion.fast)) { ready = r }
     }
+    @State private var gathering = false
     private func loadForYou() async {
+        guard !gathering else { return }   // the page appearing and the app becoming active both ask, together
+        gathering = true; defer { gathering = false }
+        await Launch.settled()
         let f = await ForYou.gather()
         let c = ForYou.cards(f, hidden: ForYou.hidden, off: ForYou.off)
         withAnimation(.easeOut(duration: HandyMotion.fast)) { forYou = c; facts = f }
@@ -589,13 +616,27 @@ struct BuilderView: View {
         }
         // 11 Dec: Settings › How Tenzy works › Show me one opened this page only for the demo; closing the demo left a
         // Home-looking page inside Settings with no tab bar. The page goes away with the demo.
-        .sheet(item: $editing, onDismiss: { returnToMine(); if showDemo { dismissPage() } }) { c in
+        .sheet(isPresented: $showingOnce, onDismiss: { if let c = onceSteps { onceSteps = nil; editing = c } }) {
             NavigationStack {
-                ChainEditor(chain: c, hint: editHint, good: editGood, gaps: editGaps, ask: editAsk) { saved in
+                ShowOnceView { c, before, unsure in
+                    editHint = unsure.map { L($0) }; editExample = before; onceSteps = c
+                }
+            }
+        }
+        .sheet(item: $editing, onDismiss: { editExample = nil; returnToMine(); if showDemo { dismissPage() } }) { c in
+            NavigationStack {
+                ChainEditor(chain: c, hint: editHint, example: editExample) { saved in
                     if let i = mine.firstIndex(where: { $0.id == saved.id }) { mine[i] = saved; persist(); editing = nil; editHint = nil }
                     else if BuilderLimits.canSave(savedCount: mine.count, isPremium: StoreManager.shared.isPremium) { mine.append(saved); persist(); editing = nil; editHint = nil }
                     else { proForSave() }   // keep the editor open so the built tool isn't lost; Save works again after upgrading
                 }
+            }
+        }
+        .sheet(item: $planned, onDismiss: { let go = afterPlan; afterPlan = nil; go?() }) { p in
+            NavigationStack {
+                PlanPage(p, onBuild: { c in buildPlanned(c) },
+                         onChange: { c, hint in closePlan { editHint = hint; editing = c } },
+                         onOpen: { b in closePlan { openInstead(b) } })
             }
         }
         .sheet(item: $running, onDismiss: returnToMine) { c in NavigationStack { ChainRunView(chain: c) } }
@@ -684,6 +725,21 @@ struct BuilderView: View {
             let picked = await Task.detached(priority: .userInitiated) { (0..<n).compactMap { k in BuilderView.testPhoto(k).map { ($0, "jpg") } } }.value
             await takePhotos(picked, asked: n)
         }
+        .onChange(of: anyVideos) { _, items in
+            // One video, as always; several go to the chooser together, in the order they were picked.
+            guard !items.isEmpty else { return }
+            anyVideos = []
+            if items.count == 1 { anyPick = items[0]; return }
+            gettingReady = true; note = nil
+            Task {
+                var urls: [URL] = []
+                for it in items { if let m = await loadWithinTimeout(180, { await it.loadMovie() }) { urls.append(m.url) } }
+                gettingReady = false
+                if urls.isEmpty { note = "Those videos didn't load. If they're large iCloud videos, open them once in Photos to download them, then pick them again."; return }
+                if urls.count < items.count { note = "\(items.count - urls.count) \(L("of those videos didn't load from iCloud. The others are ready."))" }
+                landPicked(urls)
+            }
+        }
         .onChange(of: anyPick) { _, item in
             guard let item else { return }
             anyPick = nil; gettingReady = true; note = nil
@@ -706,8 +762,10 @@ struct BuilderView: View {
                 }
             }
         }
-        .sheet(isPresented: $showSheets, onDismiss: { sheets = RunningList.all() }) { NavigationStack { SheetsView() } }
-        .sheet(isPresented: $showHistory, onDismiss: { history = RunHistory.all() }) { NavigationStack { HistoryView() } }
+        .sheet(isPresented: $showHistory, onDismiss: { Task { await loadLists() } }) { NavigationStack { HistoryView() } }
+        .sheet(item: $inbox.offered) { c in
+            NavigationStack { ToolImportSheet(chain: c, room: BuilderLimits.canSave(savedCount: mine.count, isPremium: storeState.isPremium)) { mine.append(c); persist(); note = "Added \(c.name)." } }
+        }
         .sheet(item: $linking, onDismiss: returnToMine) { c in NavigationStack { ToolLinkSheet(chain: c) } }
         .sheet(item: $homing, onDismiss: returnToMine) { c in
             NavigationStack {
@@ -761,7 +819,7 @@ struct BuilderView: View {
                             ForEach(Array(recent)) { t in
                                 Button { fromMine { NotificationCenter.default.post(name: .openTool, object: t.id, userInfo: ["from": "builder"]) } } label: {
                                     ActionRow(icon: t.icon, tint: Color(hex: HomeShelves.shelf(of: t.id)?.hex ?? 0x7B5CFF), art: ToolArt.image(t.id),
-                                              title: L(HomeShelves.jobName(t.id) ?? t.name), line: L(t.blurb))
+                                              title: L(HomeShelves.jobName(t.id) ?? t.name), line: L(t.blurb), tool: t.id)
                                 }
                                 .buttonStyle(.plain).accessibilityIdentifier("recent-\(t.id)")
                             }
@@ -781,7 +839,7 @@ struct BuilderView: View {
                                             .font(.nunito(size: 24)).foregroundStyle(pickedTools.contains(c.id) ? HandyColor.accent : HandyColor.textSecondary)
                                         if let f = c.steps.first { BlockBadge(block: f.block) }
                                         VStack(alignment: .leading, spacing: 2) {
-                                            Text(ChainText.displayName(c)).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary).lineLimit(2).multilineTextAlignment(.leading)
+                                            Text(L(ChainText.displayName(c))).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary).lineLimit(2).multilineTextAlignment(.leading)
                                             if let when = c.schedule {
                                                 Label(when.label(uses24h: ToolSchedules.uses24h), systemImage: "bell").font(HandyFont.caption).foregroundStyle(HandyColor.accent)
                                             }
@@ -851,11 +909,9 @@ struct BuilderView: View {
                                 Text(L("Add a shared tool")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                                 PasteTextButton { clip in
                                     if let c = ToolLink.chain(from: clip) {
-                                        if BuilderLimits.canSave(savedCount: mine.count, isPremium: StoreManager.shared.isPremium) {
-                                            mine.append(c); persist(); pasteNote = nil; note = "Added \(c.name)."; showTemplates = false
-                                        } else {
-                                            pasteNote = "You've saved the \(BuilderLimits.freeSaved) tools the free plan keeps. Go Pro to add more."
-                                        }
+                                        // Its steps are shown before it's added, once this list has closed.
+                                        pasteNote = nil; showTemplates = false
+                                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { ToolInbox.shared.offered = c }
                                     } else {
                                         pasteNote = "That's not a Tenzy tool link. Use a tool's “Copy to share” button, then tap Add a shared tool."
                                     }
@@ -875,14 +931,14 @@ struct BuilderView: View {
                                 .frame(maxWidth: .infinity, alignment: .leading)
                                 .transition(.opacity)
                         }
-                        Picker(L("What do you have?"), selection: $have) {
+                        Segments(L("What do you have?"), selection: $have) {
                             Text(L("All")).tag(ChainKind?.none)
                             Text(L("Photo")).tag(ChainKind?.some(.image))
                             Text(L("Text")).tag(ChainKind?.some(.text))
                             Text(L("Video")).tag(ChainKind?.some(.video))
                             Text(L("Sound")).tag(ChainKind?.some(.audio))
                             Text(L("PDF")).tag(ChainKind?.some(.pdf))
-                        }.pickerStyle(.segmented).accessibilityIdentifier("starter-filter")
+                        }.accessibilityIdentifier("starter-filter")
                         if have == nil {
                             bigJobsSection
                             ForEach(Array(BuilderIntro.sections().enumerated()), id: \.offset) { _, sec in
@@ -903,8 +959,8 @@ struct BuilderView: View {
             }
         }
         .onChange(of: renaming?.id) { _, now in if now == nil { returnToMine() } }   // Rename from My tools → back to the list
-        .onChange(of: running?.id) { _, now in if now == nil { sheets = RunningList.all(); history = RunHistory.all() } }   // a run may have added to a sheet, and to the recent results
-        .onChange(of: given?.id) { _, now in if now == nil { history = RunHistory.all() } }
+        .onChange(of: running?.id) { _, now in if now == nil { Task { await loadLists() } } }   // a run may have added to a sheet, and to the recent results
+        .onChange(of: given?.id) { _, now in if now == nil { Task { await loadLists() } } }
         .onAppear {
             openReminded()
             // Store screenshots: open the Templates or My tools sheet straight away.
@@ -986,7 +1042,7 @@ struct BuilderView: View {
         let made: [(UIImage, ChainPayload)] = await Task.detached(priority: .userInitiated) {
             picked.compactMap { d, ext -> (UIImage, ChainPayload)? in
                 guard let small = UIImage.downsampled(d, maxDimension: 2048) else { return nil }
-                return (small, ChainPayload.isPhoto(ext) ? .file(d, ext: ext) : .image(UIImage(data: d) ?? small))
+                return (small, ChainPayload.isPhoto(ext) ? .file(d, ext: ext) : .image(BigPhoto.open(d) ?? small))
             }
         }.value
         gettingReady = false
@@ -1040,7 +1096,7 @@ struct BuilderView: View {
         // Pure scale ladder — no step changes the CONTENT. Earlier the last two steps flipped Most loved from 6 tiles
         // to 3 mid-fit, which Manan saw as the Home "drawing 6 then dropping to 3" flicker on a tab change.
         return FitSteps(steps: [(1.1, false), (1.0, false), (0.94, false), (0.88, false), (0.82, false), (0.76, false), (0.7, false)],
-                        minScale: 0.7, resetKey: "\(ask.isEmpty)|\(shownCards.count)|\(ready.count)|\(builtIn != nil)|\(note ?? "")|\(canDictate)|\(quickAnswer != nil)", fill: true, freeze: askFocused) { k, compact in
+                        minScale: 0.7, resetKey: "\(ask.isEmpty)|\(shownCards.count)|\(ready.count)|\(note ?? "")|\(canDictate)|\(quickAnswer != nil)", fill: true, freeze: askFocused) { k, compact in
             pad(AnyView(homeFace(k, compact: compact)))
         }
         .frame(maxHeight: .infinity, alignment: .top)
@@ -1053,6 +1109,7 @@ struct BuilderView: View {
         .onAppear { refreshClipKind() }
         .onChange(of: scenePhase) { _, p in if p == .active { refreshClipKind(); Task { await loadForYou(); await loadReady() } } }
         .task { await loadForYou() }
+        .task { await loadLists() }
         .task { await loadReady() }
         .task(id: askVoice.locale.identifier) {
             let id = askVoice.locale.identifier
@@ -1068,9 +1125,8 @@ struct BuilderView: View {
             brandHero(k)
             if let qa = quickAnswer { quickAnswerCard(qa) }
             readyNow
-            if let b = builtIn { builtInCard(b) }
             if let r = setReminder { reminderCard(r) }
-            if let note { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+            if let note { SayText(note).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
             haveRow(k)
             gettingReadyRow
             // The Figma design (Manan, 12 Dec: "looks perfect"), the same on iPhone and Android: Today for you (the car
@@ -1082,7 +1138,7 @@ struct BuilderView: View {
             }
             // One more card at most: a photo Tenzy got ready, or what else today needs (a bill, a birthday…).
             let extra = shownCards.filter { $0.kind != .car && $0.kind != .dose }
-            if let r = ready.first, builtIn == nil { readyCard(r) }
+            if let r = ready.first { readyCard(r) }
             else if let c = extra.first { ForYouCards(cards: [c]) { Task { await loadForYou() } } }
             lovedRow(k, rows: 1)   // always 3 tiles, one row (Manan) — no 6↔3 flip, so no flicker
             if let t = TryNew.suggestion(used: Set(ToolDays.all().keys).union(HomePicks.uses.keys), day: ToolDays.day(Date())) {
@@ -1193,7 +1249,7 @@ struct BuilderView: View {
                     gettingReady = true; note = nil
                     Task { await takePhotos(files, asked: files.count) }
                 }) { HaveTile(kind: "photo", title: "Photo", icon: "photo.on.rectangle.angled", hex: 0xF97316, height: h) }.buttonStyle(.plain).accessibilityIdentifier("have-photo")
-                PhotosPicker(selection: $anyPick, matching: .videos) { HaveTile(kind: "video", title: "Video", icon: "play.fill", hex: 0xEC4899, height: h) }
+                PhotosPicker(selection: $anyVideos, maxSelectionCount: 20, selectionBehavior: .ordered, matching: .videos) { HaveTile(kind: "video", title: "Video", icon: "play.fill", hex: 0xEC4899, height: h) }
                     .buttonStyle(.plain).accessibilityIdentifier("have-video")
                 Button { pickTypes = [.pdf]; pickingAny = true } label: { HaveTile(kind: "pdf", title: "PDF", icon: "doc.richtext.fill", hex: 0x8B5CF6, height: h) }
                     .buttonStyle(.plain).accessibilityIdentifier("have-pdf")
@@ -1277,7 +1333,7 @@ struct BuilderView: View {
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(L("Set once — Tenzy does it every day")).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary).lineLimit(1).minimumScaleFactor(0.8)
-                        Text(L("Receipts, papers, drives, backups and more")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).lineLimit(1).minimumScaleFactor(0.8)
+                        Text(L("Receipts, papers, photos, backups and more")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).lineLimit(1).minimumScaleFactor(0.8)
                     }
                     Spacer(minLength: 0)
                     Image(systemName: "chevron.right").font(.nunito(size: 12, weight: .bold)).foregroundStyle(HandyColor.textSecondary)
@@ -1589,7 +1645,7 @@ struct BuilderView: View {
     private var makeYourOwnBox: some View {
         Button { NotificationCenter.default.post(name: .openTool, object: "buildhelper", userInfo: ["from": "allhelpers"]) } label: {
             HStack(spacing: HandySpacing.s12) {
-                Image(systemName: "wand.and.stars").font(.nunito(size: 20, weight: .bold)).foregroundStyle(.white)
+                Image(systemName: "wand.and.stars").font(.nunito(size: 20, weight: .bold)).foregroundStyle(HandyColor.onAccent)
                     .frame(width: 44, height: 44).background(HandyColor.accent.gradient, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
@@ -1658,13 +1714,23 @@ struct BuilderView: View {
                     buildTile("My helpers", mine.isEmpty ? "The ones you make land here" : "\(mine.count) \(L("saved"))", "tray.full.fill", 0x0EA5E9)
                 }.buttonStyle(.plain).accessibilityIdentifier("build-mine")
             }
+            Button { showingOnce = true } label: {
+                HStack(spacing: HandySpacing.s12) {
+                    Image(systemName: "arrow.left.arrow.right.square.fill").font(.nunito(size: 26, weight: .bold)).foregroundStyle(HandyColor.accent).accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(L("Show it once")).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
+                        Text(L("Give a before and an after. Tenzy works out the steps.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+                    }
+                    Spacer(minLength: 0)
+                    Image(systemName: "chevron.right").foregroundStyle(HandyColor.textSecondary).accessibilityHidden(true)
+                }.cardStyle(padding: HandySpacing.s12).contentShape(Rectangle())
+            }.buttonStyle(.plain).accessibilityIdentifier("build-show-once")
             VStack(alignment: .leading, spacing: HandySpacing.s8) {
                 SectionLabel(text: "Or just say it", icon: "sparkles")
                 hero
                 if let qa = quickAnswer { quickAnswerCard(qa) }
-                if let b = builtIn { builtInCard(b) }
                 if let r = setReminder { reminderCard(r) }
-                if let note { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+                if let note { SayText(note).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
             }
             VStack(alignment: .leading, spacing: HandySpacing.s8) {
                 SectionLabel(text: "How a helper works", icon: "lightbulb.fill")
@@ -1695,7 +1761,7 @@ struct BuilderView: View {
     private func howStep(_ n: Int, _ title: String, _ line: String, _ icon: String) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 5) {
-                Text("\(n)").font(.nunito(size: 12, weight: .heavy)).foregroundStyle(.white)
+                Text("\(n)").font(.nunito(size: 12, weight: .heavy)).foregroundStyle(HandyColor.onAccent)
                     .frame(width: 20, height: 20).background(HandyColor.accent, in: Circle())
                 Image(systemName: icon).font(.nunito(size: 12, weight: .bold)).foregroundStyle(HandyColor.accent)
             }
@@ -1719,6 +1785,7 @@ struct BuilderView: View {
             .labelStyle(.titleAndIcon)
             .buttonBorderShape(.capsule)
             .controlSize(.small)
+            .dynamicTypeSize(.large)        // the system's own button grew over the heading at the largest text
             .tint(Color(hex: 0x14B8A6).mix(with: .black, by: 0.2))
             .fixedSize().layoutPriority(1)
             .accessibilityIdentifier("have-paste")
@@ -1729,7 +1796,8 @@ struct BuilderView: View {
         note = nil; gettingReady = true
         Diagnostics.shared.crumb("Home: picked \(urls.count) file\(urls.count == 1 ? "" : "s")")
         Task {
-            let g = await Task.detached(priority: .userInitiated) { FileLanding.given(for: urls) }.value
+            let open = await LockedPDF.opened(urls)       // a PDF with a password asks for it here
+            let g = await Task.detached(priority: .userInitiated) { FileLanding.given(for: open) }.value
             gettingReady = false
             given = g
         }
@@ -1780,7 +1848,7 @@ struct BuilderView: View {
     /// First visit only: "See it work in 10 seconds" sits in the line under the greeting (23 Nov: as its own card it
     /// pushed a full tab of tools below the screen on short phones). Tapping it runs a real job on a sample.
     private var offerFirstTry: Bool {
-        !triedFirst && !Launch.screenshots && builtIn == nil && ask.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        !triedFirst && !Launch.screenshots && ask.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
     private var firstTry: some View {
         HStack(spacing: 6) {
@@ -1815,7 +1883,7 @@ struct BuilderView: View {
         let q = ask.isEmpty ? "" : askSettled.trimmingCharacters(in: .whitespacesAndNewlines)
         // "Remind me to call mom next Friday at half past 3" is a reminder the arrow sets, not a tool to pick (10 Dec,
         // on Manan's iPhone it offered "Sum up a web page in 3 sentences" for the 3).
-        if q.count >= 3, builtIn == nil, !planning {
+        if q.count >= 3, !planning {
             let named = ReadyNow.kinds(in: q)
             let flows = ChainSame.unique(mine + ChainTemplates.listed)
             let reminder = ReminderWords.isReminder(q)
@@ -1824,7 +1892,7 @@ struct BuilderView: View {
                 // A reminder only ever offers Medicine reminders (for a medicine); anything else is set by the arrow.
                 if reminder { return medicine && h.kind == .tool && h.id == "medreminder" }
                 return h.kind == .tool ? ReadyNow.fits(tool: h.id, kinds: named)
-                    : ReadyNow.fits(start: flows.first { $0.id == h.id }?.steps.first?.block.takes, kinds: named)
+                    : ReadyNow.fits(start: flows.first { $0.id == h.id }?.steps.first?.takes, kinds: named)
             }.prefix(4)
             if !hits.isEmpty {
                 VStack(alignment: .leading, spacing: 8) {
@@ -1833,7 +1901,7 @@ struct BuilderView: View {
                         if h.kind == .tool, let t = TOOLS.first(where: { $0.id == h.id }) {
                             Button { NotificationCenter.default.post(name: .openTool, object: t.id, userInfo: ["from": "builder"]); ask = "" } label: {
                                 ActionRow(icon: t.icon, tint: Color(hex: HomeShelves.shelf(of: t.id)?.hex ?? 0x7B5CFF), art: ToolArt.image(t.id),
-                                          title: L(HomeShelves.jobName(t.id) ?? t.name), line: L(t.blurb))
+                                          title: L(HomeShelves.jobName(t.id) ?? t.name), line: L(t.blurb), tool: t.id)
                             }.buttonStyle(.plain).accessibilityIdentifier("ready-tool-\(t.id)")
                         } else if let c = flows.first(where: { $0.id == h.id }) {
                             Button { running = c } label: {
@@ -1948,7 +2016,8 @@ struct BuilderView: View {
 
     private func buildFromAsk() {
         if askVoice.running { askVoice.stop() }   // submitting is "done talking" — release the mic so the recording dot clears
-        builtIn = nil; note = nil; setReminder = nil; reminderBlocked = false
+        note = nil; setReminder = nil; reminderBlocked = false
+        if ReminderWords.isUnclear(ask) { note = L("It isn't clear which day is meant. Write the date itself, like “12 December”, and try again."); return }
         // "Remind me to call Mum at 6": set it now — one tap — and show exactly what was set, with Undo.
         if let r = ReminderWords.parse(ask) {
             var all = OwnReminders.load(); all.append(r)
@@ -1958,19 +2027,30 @@ struct BuilderView: View {
             ask = ""; HandyHaptics.success()
             return
         }
-        planning = true
+        planning = true; askFocused = false
         let request = ask
         Task {
-            let p = await ChainPlanner.plan(request)
-            await MainActor.run {
-                planning = false
-                pendingPlan = p
-                if let b = PlanCheck.builtIn(request) { withAnimation { builtIn = b }; return }
-                if let p { openPlanned(p, ask: request) }
-                else if let why = PlanCheck.cantBuild(request) { note = why }
-                else { note = "I couldn't tell what you'd like done. Say what you have (a photo, a PDF, a video, a recording, a link or some text) and what should happen to it." }
-            }
+            let said = await PlanModel.said(request)
+            await MainActor.run { planning = false; planned = Planned(ask: request, said: said) }
         }
+    }
+
+    /// The plan's page goes first; what was chosen on it opens once it's gone.
+    private func closePlan(_ then: @escaping () -> Void) { afterPlan = then; planned = nil }
+    /// "Build it": kept exactly as the plan showed it, and opened ready to use.
+    private func buildPlanned(_ c: Chain) -> Bool {
+        let pro = StoreManager.shared.isPremium
+        guard pro || !c.needsPro, BuilderLimits.canSave(savedCount: mine.count, isPremium: pro) else { return false }
+        var made = c; made.name = ChainText.savedName(c)
+        mine.append(made); persist(); HandyHaptics.success(); ask = ""
+        closePlan { running = made }
+        return true
+    }
+    /// A tool of Tenzy's own, opened already set up when the sentence said how.
+    private func openInstead(_ b: PlanCheck.BuiltIn) {
+        if b.id == "contacts", let d = b.days { ContactsBackup.requestSchedule(days: d) }
+        if b.id == "smartruns", let k = b.autorun.flatMap(SmartRuns.Kind.init(rawValue:)) { SmartRunsView.switchOn = k }
+        NotificationCenter.default.post(name: .openTool, object: b.id, userInfo: ["from": "builder"])
     }
 
     /// One line to say it in, with the build button beside it — the same power in a third of the height.
@@ -1987,7 +2067,7 @@ struct BuilderView: View {
         // 28 Nov (Manan): the box takes the row; the mic lives inside it and becomes the blue "Make it" arrow once
         // there are words — so there's never a grey button that can't be tapped. One camera button beside it, for a
         // picture or a video, shown while the box is empty.
-        return HStack(alignment: .bottom, spacing: HandySpacing.s8) {
+        return VStack(alignment: .leading, spacing: 6) { HStack(alignment: .bottom, spacing: HandySpacing.s8) {
                 HStack(alignment: .bottom, spacing: 8) {
                     Image(systemName: "sparkles").font(.nunito(size: 15, weight: .semibold)).foregroundStyle(HandyColor.accent)
                         .frame(height: 40).accessibilityHidden(true)
@@ -2000,7 +2080,7 @@ struct BuilderView: View {
                                 if planning { ProgressView().tint(.white) }
                                 else { Image(systemName: "arrow.up").font(.nunito(size: 17, weight: .bold)) }
                             }
-                            .foregroundStyle(.white)
+                            .foregroundStyle(HandyColor.onAccent)
                             .frame(width: 40, height: 40)
                             .background(HandyColor.accent, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                         }
@@ -2013,7 +2093,7 @@ struct BuilderView: View {
                             Image(systemName: askVoice.running ? "stop.fill" : "mic.fill").font(.nunito(size: 17, weight: .semibold))
                                 .foregroundStyle(askVoice.running ? Color.white : HandyColor.accent)
                                 .frame(width: 40, height: 40)
-                                .background(askVoice.running ? HandyColor.danger : HandyColor.accentSoft,
+                                .background(askVoice.running ? HandyColor.dangerFill : HandyColor.accentSoft,
                                             in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                         }
                         .buttonStyle(.plain)
@@ -2036,6 +2116,12 @@ struct BuilderView: View {
                     .accessibilityLabel(L("Camera")).accessibilityHint(L("Take a photo or a video; Tenzy shows what it can do with it"))
                     .accessibilityIdentifier("home-camera")
                 }
+        }
+            // The phone's own model may take a few seconds: said in words, so nobody taps twice.
+            if planning {
+                HStack(spacing: 8) { ProgressView().controlSize(.small); Text(L("Working out the steps…")).font(HandyFont.caption).foregroundStyle(onBrand ? Color.white : HandyColor.textSecondary) }
+                    .padding(.leading, 14).accessibilityElement(children: .combine).accessibilityIdentifier("describe-reading")
+            }
         }
         .onChange(of: askVoice.live) { _, _ in
             if askVoice.running { ask = (askVoice.committed + [askVoice.live]).filter { !$0.isEmpty }.joined(separator: " ") }
@@ -2062,9 +2148,12 @@ struct BuilderView: View {
     /// The ask box's mic: listening fills the box as you speak; Stop keeps what was said for Build.
     private func dictateAsk() {
         if askVoice.running {
-            askVoice.stop()
-            ask = InputText.joined("", askVoice.committed.joined(separator: " "))
-            askVoice.clear()
+            Task { @MainActor in
+                await askVoice.finish()
+                let words = SpeechStream.tidy(askVoice.committed.joined(separator: " "))
+                if !words.isEmpty { ask = InputText.joined("", words) }
+                askVoice.clear()
+            }
         } else {
             ask = ""; askVoice.clear(); askVoice.start()
         }
@@ -2076,20 +2165,6 @@ struct BuilderView: View {
             given = Given(payload: .image(SampleAssets.receipt()), label: "A photo you just took"); return
         }
         shooting = true
-    }
-
-    /// Open the editor on a planned tool, with an honest note of what it covers and what it can't do.
-    private func openPlanned(_ p: ChainPlanner.Plan, ask request: String) {
-        let r = PlanCheck.report(request, p.chain)
-        // The model's own list of what it couldn't do joins the rules' list, each said once.
-        editGood = r.good; editGaps = r.gaps + p.cannotDo.filter { g in !r.gaps.contains { $0.lowercased() == g.lowercased() } }; editAsk = request
-        // Said back before it's saved (28 Nov, Manan): what the request was read as, then the tool below it.
-        let read = PlanCheck.understood(request)
-        let guess = p.guessed ? "This is my best guess. Change, add or remove any step before you save." : nil
-        let hint = [read, guess].compactMap { $0 }.joined(separator: " ")
-        editHint = hint.isEmpty ? nil : hint
-        builtIn = nil
-        editing = p.chain
     }
 
     /// A reminder said in the ask box, set: what, when, and how to check or take it back.
@@ -2134,7 +2209,6 @@ struct BuilderView: View {
         }
     }
 
-    /// "Tenzy already has this": the full tool first, building a custom one second.
     /// A sum, a tip or a conversion typed in the ask box, answered right there (10 Dec deep pass: "how many ml in
     /// 3 cups" only listed tools).
     private var quickAnswer: QuickAnswer.Answer? { ask.isEmpty ? nil : QuickAnswer.answer(askSettled) }
@@ -2155,27 +2229,6 @@ struct BuilderView: View {
         .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(HandyColor.accent.opacity(0.4), lineWidth: 1))
         .accessibilityIdentifier("home-quick-answer")
-    }
-
-    private func builtInCard(_ b: PlanCheck.BuiltIn) -> some View {
-        VStack(alignment: .leading, spacing: HandySpacing.s8) {
-            Label(L("Tenzy already has a tool for this"), systemImage: "checkmark.seal.fill").font(HandyFont.bodyStrong).foregroundStyle(HandyColor.accent)
-            Text(L(b.name)).font(HandyFont.cardTitle)
-            Text(L(b.why)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
-            Button {
-                let id = b.id; builtIn = nil
-                if id == "contacts", let d = b.days { ContactsBackup.requestSchedule(days: d) }
-                if id == "smartruns", let k = b.autorun.flatMap(SmartRuns.Kind.init(rawValue:)) { SmartRunsView.switchOn = k }
-                NotificationCenter.default.post(name: .openTool, object: id, userInfo: ["from": "builder"])
-            } label: {
-                Label(b.action.map { L($0) } ?? "\(L("Open")) \(L(b.name))", systemImage: "arrow.right.circle.fill").frame(maxWidth: .infinity)
-            }.primaryButton().accessibilityIdentifier("builtin-open")
-            if b.offerBuild, let p = pendingPlan {
-                Button(L("Build my own tool anyway")) { openPlanned(p, ask: ask) }.textButton().font(HandyFont.caption).frame(maxWidth: .infinity)
-            }
-        }
-        .cardStyle(padding: HandySpacing.s16)
-        .overlay(RoundedRectangle(cornerRadius: HandyRadius.card, style: .continuous).stroke(HandyColor.accent, lineWidth: 1.5))
     }
 
     private func templateGrid(_ list: [Chain]) -> some View {
@@ -2259,7 +2312,7 @@ struct BuilderView: View {
         HStack(spacing: HandySpacing.s12) {
             if let f = c.steps.first { BlockBadge(block: f.block) }
             VStack(alignment: .leading, spacing: 2) {
-                Text(ChainText.displayName(c)).font(HandyFont.bodyStrong).lineLimit(3).fixedSize(horizontal: false, vertical: true)
+                Text(L(ChainText.displayName(c))).font(HandyFont.bodyStrong).lineLimit(3).fixedSize(horizontal: false, vertical: true)
                 Text(c.about).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).lineLimit(3).fixedSize(horizontal: false, vertical: true)
                 if let when = c.schedule {
                     Label(when.label(uses24h: ToolSchedules.uses24h), systemImage: "bell").font(HandyFont.caption).foregroundStyle(HandyColor.accent)
@@ -2304,10 +2357,8 @@ private struct ChainEditor: View {
     @State var chain: Chain
     /// A line from Describe it shown above the steps, e.g. that the tool is a best guess.
     var hint: String? = nil
-    /// From Describe it: what was asked for that this tool covers, what it can't do, and the request itself.
-    var good: [String] = []
-    var gaps: [String] = []
-    var ask: String = ""
+    /// The person's own thing to try the steps on from the start (what "Show it once" was given).
+    var example: ChainPayload? = nil
     var onSave: (Chain) -> Void
     @Environment(\.dismiss) private var dismiss
     @ObservedObject private var store = StoreManager.shared
@@ -2315,12 +2366,18 @@ private struct ChainEditor: View {
     @State private var previews: [StepPreview?] = []
     @State private var inputPreview: StepPreview?
 
-    private var startKind: ChainKind { chain.steps.first?.block.takes ?? .image }
+    /// The person's own thing the previews run on, instead of the sample.
+    @State private var own: ChainPayload?
+    @State private var tryingOwn = false
+    private var startKind: ChainKind { chain.steps.first?.takes ?? .image }
     private var endKind: ChainKind? { chain.steps.last?.block.gives }
     /// What the person said they start with, before there is a first step to tell us.
     @State private var startChoice: ChainKind?
     @State private var makingReminder = false
     @State private var phoneAlerts = false
+    @StateObject private var leaving = LeaveGuard()
+    /// The tool as it was when this page opened: only a change is asked about.
+    @State private var asIs: Chain?
     private var fitting: [Block] {
         guard let end = endKind else { return startChoice.map(Block.starting(with:)) ?? [] }
         return Block.allCases.filter { end.feeds($0.takes) }
@@ -2348,12 +2405,12 @@ private struct ChainEditor: View {
                     Label(L(hint), systemImage: "sparkles").font(HandyFont.caption).foregroundStyle(HandyColor.accent)
                         .frame(maxWidth: .infinity, alignment: .leading).cardStyle(padding: HandySpacing.s12).padding(.bottom, HandySpacing.s12)
                 }
-                if !good.isEmpty || !gaps.isEmpty { coverage.padding(.bottom, HandySpacing.s12) }
                 if chain.steps.isEmpty, startChoice == nil {
                     startPicker
                 } else {
                     let k = chain.steps.isEmpty ? (startChoice ?? .image) : startKind
-                    node(icon: Self.icon(for: k), title: "You give it \(k.label)", sub: chain.steps.isEmpty ? "Now add a first step. You only see steps that work with \(k.label)." : "Preview uses a sample so you can see each step work.")
+                    node(icon: Self.icon(for: k), title: "You give it \(k.label)", sub: chain.steps.isEmpty ? "Now add a first step. You only see steps that work with \(k.label)." : own == nil ? "Preview uses a sample so you can see each step work." : "Each step below shows what it did to yours. Nothing is saved.")
+                    if !chain.steps.isEmpty { TryYours(kind: k, own: $own, busy: tryingOwn) { Task { await refreshPreviews() } }.padding(.top, HandySpacing.s8) }
                     if chain.steps.isEmpty {
                         Button(L("Start with something else")) { startChoice = nil }.font(HandyFont.caption).padding(.top, HandySpacing.s8)
                     }
@@ -2392,11 +2449,18 @@ private struct ChainEditor: View {
         }
         .background(Ground())
         .navigationTitle(L("Build a helper")).navigationBarTitleDisplayMode(.inline)
+        .onAppear { if asIs == nil { asIs = chain } }
+        .asksBeforeLeaving(asIs != nil && asIs != chain, change: chain.steps.count, with: leaving)
         .toolbar {
-            ToolbarItem(placement: .cancellationAction) { Button(L("Cancel")) { dismiss() } }
-            ToolbarItem(placement: .confirmationAction) { Button(L("Save")) { if !store.isPremium && chain.needsPro { showPro = true } else { var c = chain; c.name = ChainText.savedName(c); onSave(c) } }.disabled(!valid) }
+            ToolbarItem(placement: .cancellationAction) { Button(L("Cancel")) { leaving.leave { dismiss() } } }
+            ToolbarItem(placement: .confirmationAction) { Button(L("Save")) { if !store.isPremium && chain.needsPro { showPro = true } else { var c = chain; c.name = ChainText.savedName(c); UsualChoices.note(c, before: ChainStore.load().first { $0.id == c.id }); onSave(c) } }.disabled(!valid) }
         }
-        .task(id: chain.steps) { await refreshPreviews() }
+        .onAppear { if own == nil, let example, let k = chain.startsWith, example.kind.feeds(k) { own = example } }
+        .task(id: chain.steps) {
+            // Yours was picked for another kind of start: back to the sample.
+            if let o = own, let k = chain.startsWith, !o.kind.feeds(k) { own = nil }
+            await refreshPreviews()
+        }
         .sheet(isPresented: $showPro) { PaywallView().environmentObject(StoreManager.shared) }
         .sheet(isPresented: $makingReminder) {
             NavigationStack {
@@ -2448,12 +2512,12 @@ private struct ChainEditor: View {
                 Text(L("Write {date} where today's date should go.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
             }
             Text(L("Then")).font(HandyFont.bodyStrong)
-            Picker(L("Then"), selection: kind) {
+            Segments(L("Then"), selection: kind) {
                 Text(L("Share")).tag(ChainFinish.Kind.share)
                 Text(L("Email")).tag(ChainFinish.Kind.mail)
                 Text(L("Message")).tag(ChainFinish.Kind.message)
                 if endKind == .text { Text(L("Open")).tag(ChainFinish.Kind.open) }
-            }.pickerStyle(.segmented).accessibilityIdentifier("finish-kind")
+            }.accessibilityIdentifier("finish-kind")
             if kind.wrappedValue == .open {
                 Text(L("When the tool finishes, the link it made opens.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
             }
@@ -2493,16 +2557,16 @@ private struct ChainEditor: View {
                 Section(g.goal) {
                     ForEach(g.blocks) { b in
                         if b.isProStep, !store.isPremium {
-                            Button { showPro = true } label: { Label("\(b.title) — Pro", systemImage: "lock.fill") }
+                            Button { showPro = true } label: { Label("\(L(b.title)) — Pro", systemImage: "lock.fill") }
                         } else {
-                            Button { chain.steps.append(ChainStep(block: b, settings: defaults(b))) } label: { Label(b.title, systemImage: b.icon) }
+                            Button { chain.steps.append(ChainStep(block: b, settings: UsualChoices.start(b, standard: defaults(b)))) } label: { Label(L(b.title), systemImage: b.icon) }
                         }
                     }
                 }
             }
             if !missing.isEmpty {
                 Section(L("Not on this phone")) {
-                    ForEach(missing) { b in Button {} label: { Label(b.title, systemImage: b.icon) }.disabled(true) }
+                    ForEach(missing) { b in Button {} label: { Label(L(b.title), systemImage: b.icon) }.disabled(true) }
                 }
             }
         } label: {
@@ -2512,36 +2576,6 @@ private struct ChainEditor: View {
     }
 
     /// First question of a new tool: what do you have? Everything offered after this fits the answer.
-    /// What you asked for vs. what this tool does — honest, so nothing is quietly left out.
-    private var coverage: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            if !ask.isEmpty {
-                Text("\u{201C}\(ask)\u{201D}").font(HandyFont.caption.italic()).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
-            }
-            ForEach(good, id: \.self) { g in
-                Label { Text("\(L("Does")): \(L(g))").font(HandyFont.caption) } icon: { Image(systemName: "checkmark.circle.fill").foregroundStyle(Color.green) }
-            }
-            ForEach(gaps, id: \.self) { g in
-                Label { Text("\(L("Can't do yet")): \(L(g))").font(HandyFont.caption) } icon: { Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(HandyColor.amber) }
-            }
-            if !gaps.isEmpty {
-                Text(L("This tool does the rest. Tell us what's missing and we'll add it in a coming update.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
-                if let u = Self.requestURL(ask: ask, gaps: gaps) {
-                    Link(destination: u) { Label(L("Ask for it"), systemImage: "envelope") }.font(HandyFont.caption)
-                }
-            }
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .cardStyle(padding: HandySpacing.s12)
-    }
-
-    static func requestURL(ask: String, gaps: [String]) -> URL? {
-        var c = URLComponents(); c.scheme = "mailto"; c.path = SUPPORT_EMAIL
-        c.queryItems = [URLQueryItem(name: "subject", value: "Tenzy: please add to Build your own"),
-                        URLQueryItem(name: "body", value: "I asked for: \(ask)\n\nMissing: \(gaps.joined(separator: ", "))\n")]
-        return c.url
-    }
-
     /// The start of a new tool (Manan, 23 Nov: "the page is very bland… missing file types… what if they want a reminder
     /// tool?"). A bright card says what building does; then what you start with, each in its own colour with the files
     /// it takes; then the two ways a tool can come to you — at a time, or when something on the phone builds up; then
@@ -2625,7 +2659,7 @@ private struct ChainEditor: View {
                 BlockBadge(block: s.block)
                 VStack(alignment: .leading, spacing: 2) {
                     HStack(spacing: HandySpacing.s8) {
-                        Text("\(i + 1). \(s.block.title)").font(HandyFont.bodyStrong)
+                        Text("\(i + 1). \(L(s.block.title))").font(HandyFont.bodyStrong)
                         if s.block.isProStep, !store.isPremium { ProTag() }
                     }
                     Text(s.block.blurb).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
@@ -2638,8 +2672,23 @@ private struct ChainEditor: View {
                 } label: { Image(systemName: "ellipsis").accessibilityLabel(L("More")).frame(width: 44, height: 44) }
             }
             settings(i)
+            if i < chain.steps.count, UsualChoices.isUsual(chain.steps[i], standard: defaults(s.block)) {
+                HStack(spacing: HandySpacing.s8) {
+                    Text(L("Set to what you usually pick.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                    Button(L("Forget it")) { UsualChoices.forget(); if i < chain.steps.count { chain.steps[i].settings = defaults(s.block) } }.font(HandyFont.caption).accessibilityIdentifier("forget-usual")
+                }
+            }
+            // Read by place, checked: a step just removed must not be looked up again while its card goes away.
+            StepRuleRow(step: Binding(get: { i < chain.steps.count ? chain.steps[i] : s }, set: { if i < chain.steps.count { chain.steps[i] = $0 } }), given: givenKind(i))
             previewView(i < previews.count ? previews[i] : nil)
         }.cardStyle(padding: HandySpacing.s12)
+    }
+
+    /// The kind of thing step `i` is given, for the "only if" choices that make sense there.
+    private func givenKind(_ i: Int) -> ChainKind {
+        var k = startKind
+        for s in chain.steps.prefix(i) { k = s.gives(from: k) ?? s.block.gives }
+        return k
     }
 
     @ViewBuilder private func previewView(_ p: StepPreview?) -> some View {
@@ -2664,11 +2713,39 @@ private struct ChainEditor: View {
         return nil
     }
 
+    /// Every step on the person's own photo, video, file or words, the way a real run does it, and nothing kept.
+    private func tryOwn(_ given: ChainPayload, _ steps: [ChainStep]) async {
+        try? await Task.sleep(nanoseconds: 300_000_000)
+        if Task.isCancelled { return }
+        tryingOwn = true; defer { tryingOwn = false }
+        var value = given
+        for (i, step) in steps.enumerated() {
+            guard step.gives(from: value.kind) != nil else { previews[i] = .failed("Needs \(step.block.takes.label) from the step above."); return }
+            let now = value
+            if let rule = step.only, !rule.isBlank, await !Task.detached(priority: .userInitiated, operation: { await ChainRunner.holds(rule, now) }).value {
+                if Task.isCancelled { return }
+                previews[i] = .file("\(L("Not needed this time:")) \(rule.label)."); continue
+            }
+            let r = await Task.detached(priority: .userInitiated) { await ChainRunner.perform(step, on: now, dryRun: true) }.value
+            if Task.isCancelled { return }
+            switch r {
+            case .success(let next): value = next; previews[i] = Self.preview(next)
+            case .failure(.nothingFound) where i < steps.count - 1 && (step.block.takes == step.block.gives || step.each == true):
+                previews[i] = .file(L("Found nothing here, so it was skipped — the next steps still ran."))
+            case .failure(let f):
+                previews[i] = .failed(ChainRunView.words(f))
+                for j in (i + 1)..<steps.count { previews[j] = .file(steps[j].block.blurb) }
+                return
+            }
+        }
+    }
+
     private func refreshPreviews() async {
         let steps = chain.steps
         previews = Array(repeating: nil, count: steps.count)
         guard let first = steps.first else { return }
-        if [.video, .audio, .pdf].contains(first.block.takes) {
+        if let own { await tryOwn(own, steps); return }
+        if [.video, .audio, .pdf].contains(first.takes) {
             // There is no sample video, recording or PDF to try steps on, so say what each one will do instead of showing a result.
             previews = steps.map { s in s.block.unavailable.map { StepPreview.failed($0) } ?? StepPreview.file(s.block.blurb) }
             return
@@ -2680,12 +2757,12 @@ private struct ChainEditor: View {
         case .readText, .stamp, .photoPdf: value = .image(SampleAssets.receipt())   // paperwork steps preview on a document
         case .readCode: value = ChainText.qr("https://example.com/sale?utm_source=poster").map { .image($0) } ?? .image(SampleAssets.photo())
         case .pageText: value = .text("https://example.com/article")
-        case _ where first.block.takes == .text: value = .text(Self.sampleText)
+        case _ where first.takes == .text: value = .text(Self.sampleText)
         default: value = .image(SampleAssets.person())
         }
         for (i, step) in steps.enumerated() {
             if Task.isCancelled { return }
-            if !value.kind.feeds(step.block.takes) { previews[i] = .failed("Needs \(step.block.takes.label) from the step above."); continue }
+            if step.gives(from: value.kind) == nil { previews[i] = .failed("Needs \(step.block.takes.label) from the step above."); continue }
             if let why = step.block.unavailable { previews[i] = .failed("Not available on this phone. " + why); return }
             if ChainExtras.noPreview.contains(step.block), step.block != .pageText {
                 // These need a voice, a translator or the writing model, so the sample isn't run through them.
@@ -2694,7 +2771,7 @@ private struct ChainEditor: View {
                 for j in (i + 1)..<steps.count { previews[j] = .file(steps[j].block.blurb) }
                 return
             }
-            switch await ChainRunner.apply(step, to: value, dryRun: true) {   // a preview never saves anything
+            switch await ChainRunner.perform(step, on: value, dryRun: true) {   // a preview never saves anything
             case .success(let next):
                 value = next
                 if Task.isCancelled { return }
@@ -2722,169 +2799,169 @@ private struct ChainEditor: View {
         case .text(let t): return .text(t)
         case .image(let i): return .image(i)
         case .file(let d, let ext):
-            if ChainPayload.isPhoto(ext), let i = UIImage(data: d) { return .image(i) }
+            if ChainPayload.isPhoto(ext), let i = BigPhoto.open(d) { return .image(i) }
             if ["csv", "vcf", "ics"].contains(ext), let t = String(data: d, encoding: .utf8) { return .text(t) }
             return .file("\(ext.uppercased()) file · \(SizeTarget.format(d.count))")
         case .video(let u): return .file("Video · " + (SizeTarget.fileSize(u).map(SizeTarget.format) ?? "ready"))
         }
     }
 
-    private func defaults(_ b: Block) -> [String: String] {
-        switch b { case .shrinkImage: return ["mb": "2"]; case .summarize: return ["sentences": "3"]; case .convertImage: return ["format": "JPG"]; case .passportPhoto: return ["country": "us"]
-        case .watermark: return ["text": "For verification only"]; case .resizePhoto: return ["size": "413x531"]
-        case .stamp: return ["marks": StampPlan.standard.text]; case .addToList: return ["list": RunningList.defaultName]
-        case .chatLink: return ["cc": ChainText.callingCode(region: Locale.current.region?.identifier)]
-        case .videoTrim: return ["side": "first", "secs": "30"]; case .videoRotate: return ["turn": "right"]; case .videoShrink: return ["mb": "25"]
-        case .translate: return ["to": "en"]; case .rewrite: return ["style": "clear"]
-        case .pdfShrink: return ["mb": "5"]; case .pdfLock: return ["password": ""]; case .pdfPages: return ["pages": ""]
-        case .emojiFaces: return ["emoji": ChainText.faceEmojis[0]]; case .meme: return ["top": "", "bottom": ""]
-        case .videoSpeed: return ["speed": "slow"]; case .videoLoop: return ["style": "snap"]; case .videoCelebrate: return ["theme": "", "text": ""]; case .postTo: return ["platform": "tiktok"]
-        case .artFilter: return ["style": "sketch"]; case .voiceChange: return ["voice": "chipmunk"]
-        default: return [:] }
-    }
+    private func defaults(_ b: Block) -> [String: String] { Describe.defaults(b) }
 
-    @ViewBuilder private func settings(_ i: Int) -> some View {
-        switch chain.steps[i].block {
+    private func settings(_ i: Int) -> some View {
+        StepSettings(step: Binding(get: { i < chain.steps.count ? chain.steps[i] : ChainStep(block: .cleanText) }, set: { if i < chain.steps.count { chain.steps[i] = $0 } }), page: { pageBefore(i) })
+    }
+}
+
+/// The choices one step has, the same in the editor and on the plan "Describe it" shows.
+struct StepSettings: View {
+    @Binding var step: ChainStep
+    /// The page a stamp is placed on, as it looks before this step.
+    var page: () -> UIImage? = { nil }
+
+    @ViewBuilder var body: some View {
+        switch step.block {
         case .shrinkImage:
             // A short list of limits, down to the 20-50 KB that government and bank upload forms ask for.
-            let mb = Double(chain.steps[i].settings["mb"] ?? "2") ?? 2
-            Picker(L("Size limit"), selection: Binding(get: { mb }, set: { chain.steps[i].settings["mb"] = String($0) })) {
+            let mb = Double(step.settings["mb"] ?? "2") ?? 2
+            Picker(L("Size limit"), selection: Binding(get: { mb }, set: { step.settings["mb"] = String($0) })) {
                 ForEach((ChainImage.limits.contains(mb) ? ChainImage.limits : (ChainImage.limits + [mb]).sorted()), id: \.self) { v in Text(L("Under ") + ChainImage.limitLabel(v)).tag(v) }
             }.pickerStyle(.menu).font(HandyFont.caption)
         case .chatLink:
             HStack {
                 Text(L("Country code  +")).font(HandyFont.caption)
-                TextField(L("1"), text: Binding(get: { chain.steps[i].settings["cc"] ?? "1" }, set: { chain.steps[i].settings["cc"] = $0.filter(\.isNumber) }))
+                TextField(L("1"), text: Binding(get: { step.settings["cc"] ?? "1" }, set: { step.settings["cc"] = $0.filter(\.isNumber) }))
                     .keyboardType(.numberPad).font(HandyFont.caption).frame(width: 60)
                     .padding(HandySpacing.s8).background(HandyColor.bg, in: RoundedRectangle(cornerRadius: 8))
             }
             Text(L("Used when the number is written without one.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         case .addToList:
-            TextField(L("Sheet name"), text: Binding(get: { chain.steps[i].settings["list"] ?? RunningList.defaultName }, set: { chain.steps[i].settings["list"] = $0 }))
+            TextField(L("Sheet name"), text: Binding(get: { step.settings["list"] ?? RunningList.defaultName }, set: { step.settings["list"] = $0 }))
                 .font(HandyFont.caption).autocorrectionDisabled().padding(HandySpacing.s8).background(HandyColor.bg, in: RoundedRectangle(cornerRadius: 8))
             Text(L("Write {month} to start a fresh sheet each month. The sample shown here is not saved.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         case .stamp:
-            StampEditor(marks: Binding(get: { chain.steps[i].settings["marks"] ?? StampPlan.standard.text }, set: { chain.steps[i].settings["marks"] = $0 }), page: pageBefore(i))
+            StampEditor(marks: Binding(get: { step.settings["marks"] ?? StampPlan.standard.text }, set: { step.settings["marks"] = $0 }), page: page())
         case .watermark:
-            TextField(L("Words to write across it"), text: Binding(get: { chain.steps[i].settings["text"] ?? "" }, set: { chain.steps[i].settings["text"] = $0 }))
+            TextField(L("Words to write across it"), text: Binding(get: { step.settings["text"] ?? "" }, set: { step.settings["text"] = $0 }))
                 .font(HandyFont.caption).padding(HandySpacing.s8).background(HandyColor.bg, in: RoundedRectangle(cornerRadius: 8))
-            Text(L("Today's date is added each time it runs.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+            Toggle(L("Add today's date each time it runs"), isOn: Binding(get: { step.settings["date"] != "no" }, set: { step.settings["date"] = $0 ? "yes" : "no" }))
+                .font(HandyFont.caption).tint(HandyColor.accent).accessibilityIdentifier("mark-date")
+        case .hideSensitive:
+            HandyFlow(spacing: HandySpacing.s8) {
+                ForEach(ChainText.hideWhat, id: \.id) { w in HChip(text: L(w.name), selected: step.covers == w.id) { step.settings["what"] = w.id } }
+            }
         case .resizePhoto:
-            Picker(L("Size"), selection: Binding(get: { chain.steps[i].settings["size"] ?? "413x531" }, set: { chain.steps[i].settings["size"] = $0 })) {
+            Picker(L("Size"), selection: Binding(get: { step.settings["size"] ?? "413x531" }, set: { step.settings["size"] = $0 })) {
                 ForEach(ChainImage.sizes, id: \.value) { s in Text(s.label).tag(s.value) }
             }.pickerStyle(.menu).font(HandyFont.caption)
         case .cleanText:
-            Picker(L("Keep as"), selection: Binding(get: { chain.steps[i].settings["shape"] ?? "lines" }, set: { chain.steps[i].settings["shape"] = $0 })) {
+            Segments(L("Keep as"), selection: Binding(get: { step.settings["shape"] ?? "lines" }, set: { step.settings["shape"] = $0 })) {
                 Text(L("Keep lines")).tag("lines"); Text(L("One paragraph")).tag("paragraph")
-            }.pickerStyle(.segmented)
+            }
         case .summarize:
-            let n = Int(chain.steps[i].settings["sentences"] ?? "3") ?? 3
-            Stepper("\(n) sentences", value: Binding(get: { n }, set: { chain.steps[i].settings["sentences"] = String($0) }), in: 1...8).font(HandyFont.caption)
-            Picker(L("As"), selection: Binding(get: { chain.steps[i].settings["format"] ?? "paragraph" }, set: { chain.steps[i].settings["format"] = $0 })) {
+            let n = Int(step.settings["sentences"] ?? "3") ?? 3
+            Stepper("\(n) sentences", value: Binding(get: { n }, set: { step.settings["sentences"] = String($0) }), in: 1...8).font(HandyFont.caption)
+            Segments(L("As"), selection: Binding(get: { step.settings["format"] ?? "paragraph" }, set: { step.settings["format"] = $0 })) {
                 Text(L("Paragraph")).tag("paragraph"); Text(L("Bullets")).tag("bullets")
-            }.pickerStyle(.segmented)
+            }
         case .videoShrink:
-            Picker(L("Size limit"), selection: Binding(get: { ChainText.videoLimit(chain.steps[i].settings["mb"]) }, set: { chain.steps[i].settings["mb"] = String($0) })) {
-                ForEach(ChainText.videoLimits, id: \.self) { Text("\($0) MB").tag($0) }
-            }.pickerStyle(.segmented)
+            let limit = ChainText.videoLimit(step.settings["mb"])
+            Picker(L("Size limit"), selection: Binding(get: { limit }, set: { step.settings["mb"] = ChainPlanner.text($0) })) {
+                ForEach(ChainText.videoLimits.contains(limit) ? ChainText.videoLimits : (ChainText.videoLimits + [limit]).sorted(), id: \.self) { Text(L("Under ") + ChainImage.limitLabel($0)).tag($0) }
+            }.pickerStyle(.menu).font(HandyFont.caption)
         case .returnBy:
-            Picker(L("Return window"), selection: Binding(get: { ChainText.returnDays(chain.steps[i].settings["days"]) }, set: { chain.steps[i].settings["days"] = String($0) })) {
-                ForEach(ChainText.returnWindows, id: \.self) { Text("\($0) days").tag($0) }
-            }.pickerStyle(.segmented)
+            Segments(L("Return window"), selection: Binding(get: { ChainText.returnDays(step.settings["days"]) }, set: { step.settings["days"] = String($0) })) {
+                ForEach(ChainText.returnWindows, id: \.self) { Text(L("\($0) days")).tag($0) }
+            }
         case .videoTrim:
-            Picker(L("Which part"), selection: Binding(get: { chain.steps[i].settings["side"] == "last" ? "last" : "first" }, set: { chain.steps[i].settings["side"] = $0 })) {
+            Segments(L("Which part"), selection: Binding(get: { step.settings["side"] == "last" ? "last" : "first" }, set: { step.settings["side"] = $0 })) {
                 Text(L("The start")).tag("first"); Text(L("The end")).tag("last")
-            }.pickerStyle(.segmented)
-            let secs = Int(chain.steps[i].settings["secs"] ?? "") ?? 30
-            Picker(L("How long"), selection: Binding(get: { secs }, set: { chain.steps[i].settings["secs"] = String($0) })) {
-                ForEach(ChainText.trimLengths.contains(secs) ? ChainText.trimLengths : (ChainText.trimLengths + [secs]).sorted(), id: \.self) { Text("\($0) sec").tag($0) }
-            }.pickerStyle(.segmented)
+            }
+            let secs = Int(step.settings["secs"] ?? "") ?? 30
+            Segments(L("How long"), selection: Binding(get: { secs }, set: { step.settings["secs"] = String($0) })) {
+                ForEach(ChainText.trimLengths.contains(secs) ? ChainText.trimLengths : (ChainText.trimLengths + [secs]).sorted(), id: \.self) { Text(L("\($0) sec")).tag($0) }
+            }
         case .videoRotate:
-            Picker(L("Turn"), selection: Binding(get: { chain.steps[i].settings["turn"] ?? "right" }, set: { chain.steps[i].settings["turn"] = $0 })) {
+            Segments(L("Turn"), selection: Binding(get: { step.settings["turn"] ?? "right" }, set: { step.settings["turn"] = $0 })) {
                 Text(L("Right")).tag("right"); Text(L("Left")).tag("left"); Text(L("Upside down")).tag("flip")
-            }.pickerStyle(.segmented)
+            }
         case .translate:
-            Picker(L("Into"), selection: Binding(get: { ChainText.languageCode(chain.steps[i].settings["to"]) }, set: { chain.steps[i].settings["to"] = $0 })) {
+            Picker(L("Into"), selection: Binding(get: { ChainText.languageCode(step.settings["to"]) }, set: { step.settings["to"] = $0 })) {
                 ForEach(ChainText.languages, id: \.code) { Text($0.name).tag($0.code) }
             }.pickerStyle(.menu).font(HandyFont.caption)
             Text(L("The first time you use a language, the phone may ask to download it.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         case .speechText:
-            let langs: [(code: String, name: String)] = [(code: "auto", name: "Auto (phone language)")] + ChainText.languages.map { (code: $0.code, name: $0.name) }
-            Picker(L("Spoken language"), selection: Binding(get: { chain.steps[i].settings["lang"] ?? "auto" }, set: { chain.steps[i].settings["lang"] = $0 })) {
-                ForEach(langs, id: \.code) { Text($0.name).tag($0.code) }
-            }.pickerStyle(.menu).font(HandyFont.caption)
+            SpokenLanguageMenu(id: Binding(get: { step.settings["lang"] ?? "auto" }, set: { step.settings["lang"] = $0 }))
             Text(L("Set this to the language spoken in the recording. The first time, the phone may ask to download it.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         case .rewrite:
-            Picker(L("Make it"), selection: Binding(get: { ChainText.rewriteStyle(chain.steps[i].settings["style"]) }, set: { chain.steps[i].settings["style"] = $0 })) {
+            Picker(L("Make it"), selection: Binding(get: { ChainText.rewriteStyle(step.settings["style"]) }, set: { step.settings["style"] = $0 })) {
                 ForEach(ChainText.rewriteStyles, id: \.id) { Text($0.name).tag($0.id) }
             }.pickerStyle(.menu).font(HandyFont.caption)
         case .pdfShrink:
-            let limit = ChainText.pdfLimit(chain.steps[i].settings["mb"])
-            Picker(L("Size limit"), selection: Binding(get: { limit }, set: { chain.steps[i].settings["mb"] = String($0) })) {
-                ForEach(ChainText.pdfLimits.contains(limit) ? ChainText.pdfLimits : (ChainText.pdfLimits + [limit]).sorted(), id: \.self) { Text("\($0) MB").tag($0) }
-            }.pickerStyle(.segmented)
+            let limit = ChainText.pdfLimit(step.settings["mb"])
+            Picker(L("Size limit"), selection: Binding(get: { limit }, set: { step.settings["mb"] = ChainPlanner.text($0) })) {
+                ForEach(ChainText.pdfLimits.contains(limit) ? ChainText.pdfLimits : (ChainText.pdfLimits + [limit]).sorted(), id: \.self) { Text(L("Under ") + ChainImage.limitLabel($0)).tag($0) }
+            }.pickerStyle(.menu).font(HandyFont.caption)
         case .pdfLock:
-            SecureField(L("Password"), text: Binding(get: { chain.steps[i].settings["password"] ?? "" }, set: { chain.steps[i].settings["password"] = $0 }))
+            SecureField(L("Password"), text: Binding(get: { step.settings["password"] ?? "" }, set: { step.settings["password"] = $0 }))
                 .textInputAutocapitalization(.never).autocorrectionDisabled()
                 .font(HandyFont.caption).padding(HandySpacing.s8).background(HandyColor.bg, in: RoundedRectangle(cornerRadius: 8))
             Text(L("Kept on this phone with the tool. It is left out when you copy the tool to share.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
-            Toggle(L("Needs a password to open"), isOn: Binding(get: { chain.steps[i].settings["open"] != "0" }, set: { chain.steps[i].settings["open"] = $0 ? "1" : "0" }))
+            Toggle(L("Needs a password to open"), isOn: Binding(get: { step.settings["open"] != "0" }, set: { step.settings["open"] = $0 ? "1" : "0" }))
                 .font(HandyFont.caption).tint(HandyColor.accent)
-            TextField(L("Watermark words (optional)"), text: Binding(get: { chain.steps[i].settings["mark"] ?? "" }, set: { chain.steps[i].settings["mark"] = $0 }))
+            TextField(L("Watermark words (optional)"), text: Binding(get: { step.settings["mark"] ?? "" }, set: { step.settings["mark"] = $0 }))
                 .font(HandyFont.caption).padding(HandySpacing.s8).background(HandyColor.bg, in: RoundedRectangle(cornerRadius: 8))
                 .accessibilityIdentifier("lock-mark")
-            TextField(L("Who is this copy for? (optional)"), text: Binding(get: { chain.steps[i].settings["for"] ?? "" }, set: { chain.steps[i].settings["for"] = $0 }))
+            TextField(L("Who is this copy for? (optional)"), text: Binding(get: { step.settings["for"] ?? "" }, set: { step.settings["for"] = $0 }))
                 .font(HandyFont.caption).padding(HandySpacing.s8).background(HandyColor.bg, in: RoundedRectangle(cornerRadius: 8))
-            Picker(L("Watermark"), selection: Binding(get: { chain.steps[i].settings["style"] ?? "diagonal" }, set: { chain.steps[i].settings["style"] = $0 })) {
+            Segments(L("Watermark"), selection: Binding(get: { step.settings["style"] ?? "diagonal" }, set: { step.settings["style"] = $0 })) {
                 ForEach(PDFSecure.Protection.Style.allCases) { Text(L($0.title)).tag($0.rawValue) }
-            }.pickerStyle(.segmented)
-            Toggle(L("Block printing"), isOn: Binding(get: { chain.steps[i].settings["noprint"] == "1" }, set: { chain.steps[i].settings["noprint"] = $0 ? "1" : "0" }))
+            }
+            Toggle(L("Block printing"), isOn: Binding(get: { step.settings["noprint"] == "1" }, set: { step.settings["noprint"] = $0 ? "1" : "0" }))
                 .font(HandyFont.caption).tint(HandyColor.accent)
-            Toggle(L("Block copying the words"), isOn: Binding(get: { chain.steps[i].settings["nocopy"] == "1" }, set: { chain.steps[i].settings["nocopy"] = $0 ? "1" : "0" }))
+            Toggle(L("Block copying the words"), isOn: Binding(get: { step.settings["nocopy"] == "1" }, set: { step.settings["nocopy"] = $0 ? "1" : "0" }))
                 .font(HandyFont.caption).tint(HandyColor.accent)
         case .pdfPages:
-            TextField(L("Pages, e.g. 1-3, 5 (empty keeps all)"), text: Binding(get: { chain.steps[i].settings["pages"] ?? "" }, set: { chain.steps[i].settings["pages"] = $0 }))
+            TextField(L("Pages, e.g. 1-3, 5 (empty keeps all)"), text: Binding(get: { step.settings["pages"] ?? "" }, set: { step.settings["pages"] = $0 }))
                 .keyboardType(.numbersAndPunctuation).autocorrectionDisabled()
                 .font(HandyFont.caption).padding(HandySpacing.s8).background(HandyColor.bg, in: RoundedRectangle(cornerRadius: 8))
         case .emojiFaces:
-            Picker(L("Emoji"), selection: Binding(get: { ChainText.faceEmoji(chain.steps[i].settings["emoji"]) }, set: { chain.steps[i].settings["emoji"] = $0 })) {
+            Segments(L("Emoji"), selection: Binding(get: { ChainText.faceEmoji(step.settings["emoji"]) }, set: { step.settings["emoji"] = $0 })) {
                 ForEach(ChainText.faceEmojis, id: \.self) { Text($0).tag($0) }
-            }.pickerStyle(.segmented)
+            }
         case .meme:
-            TextField(L("Top line"), text: Binding(get: { chain.steps[i].settings["top"] ?? "" }, set: { chain.steps[i].settings["top"] = $0 }))
+            TextField(L("Top line"), text: Binding(get: { step.settings["top"] ?? "" }, set: { step.settings["top"] = $0 }))
                 .font(HandyFont.caption).padding(HandySpacing.s8).background(HandyColor.bg, in: RoundedRectangle(cornerRadius: 8)).accessibilityIdentifier("meme-top")
-            TextField(L("Bottom line"), text: Binding(get: { chain.steps[i].settings["bottom"] ?? "" }, set: { chain.steps[i].settings["bottom"] = $0 }))
+            TextField(L("Bottom line"), text: Binding(get: { step.settings["bottom"] ?? "" }, set: { step.settings["bottom"] = $0 }))
                 .font(HandyFont.caption).padding(HandySpacing.s8).background(HandyColor.bg, in: RoundedRectangle(cornerRadius: 8)).accessibilityIdentifier("meme-bottom")
             Text(L("Leave them empty to type new words every time you run the tool.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         case .videoSpeed:
-            Picker(L("Speed"), selection: Binding(get: { ChainText.speeds.first { $0.id == chain.steps[i].settings["speed"] }?.id ?? "slow" }, set: { chain.steps[i].settings["speed"] = $0 })) {
-                ForEach(ChainText.speeds, id: \.id) { Text($0.name).tag($0.id) }
-            }.pickerStyle(.segmented)
+            SpeedRows(rate: Binding(get: { ChainText.speedRate(step.settings["speed"]) }, set: { step.settings["speed"] = ChainPlanner.text($0) }))
         case .artFilter:
-            Picker(L("Style"), selection: Binding(get: { PixelArt.style(chain.steps[i].settings["style"]) }, set: { chain.steps[i].settings["style"] = $0 })) {
+            Picker(L("Style"), selection: Binding(get: { PixelArt.style(step.settings["style"]) }, set: { step.settings["style"] = $0 })) {
                 ForEach(PixelArt.styles, id: \.id) { Text($0.name).tag($0.id) }
             }.pickerStyle(.menu).font(HandyFont.caption)
         case .voiceChange:
-            let current = ChainText.voices.first { $0.id == chain.steps[i].settings["voice"] }?.id ?? "chipmunk"
+            let current = ChainText.voices.first { $0.id == step.settings["voice"] }?.id ?? "chipmunk"
             HandyFlow(spacing: HandySpacing.s8) {
                 ForEach(ChainText.voices, id: \.id) { v in
-                    HChip(text: "\(ChainText.voiceLooks[v.id]?.emoji ?? "") \(L(v.name))", selected: current == v.id) { chain.steps[i].settings["voice"] = v.id }
+                    HChip(text: "\(ChainText.voiceLooks[v.id]?.emoji ?? "") \(L(v.name))", selected: current == v.id) { step.settings["voice"] = v.id }
                 }
             }
         case .videoCelebrate:
-            Picker(L("Celebration"), selection: Binding(get: { chain.steps[i].settings["theme"] ?? "" }, set: { chain.steps[i].settings["theme"] = $0 })) {
+            Picker(L("Celebration"), selection: Binding(get: { step.settings["theme"] ?? "" }, set: { step.settings["theme"] = $0 })) {
                 Text(L("The next one coming up")).tag("")
                 ForEach(Celebrate.ordered()) { t in Text("\(t.emoji) \(L(t.name))").tag(t.id) }
             }.pickerStyle(.menu).font(HandyFont.caption)
-            TextField(L("Words on the video (empty = the greeting)"), text: Binding(get: { chain.steps[i].settings["text"] ?? "" }, set: { chain.steps[i].settings["text"] = $0 }))
+            TextField(L("Words on the video (empty = the greeting)"), text: Binding(get: { step.settings["text"] ?? "" }, set: { step.settings["text"] = $0 }))
                 .font(HandyFont.caption).padding(HandySpacing.s8).background(HandyColor.bg, in: RoundedRectangle(cornerRadius: 8))
                 .accessibilityIdentifier("celebrate-block-words")
             Text(L("For looks, light, motion, dragging the words and any typed celebration, open Video effects.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         case .postTo:
-            let current = SocialPost.platform(chain.steps[i].settings["platform"] ?? "")?.id ?? "tiktok"
+            let current = SocialPost.platform(step.settings["platform"] ?? "")?.id ?? "tiktok"
             HandyFlow(spacing: 6) {
                 ForEach(SocialPost.platforms) { p in
-                    HChip(text: L(p.name), selected: current == p.id) { chain.steps[i].settings["platform"] = p.id }
+                    HChip(text: L(p.name), selected: current == p.id) { step.settings["platform"] = p.id }
                 }
             }
             if let p = SocialPost.platform(current) {
@@ -2892,33 +2969,33 @@ private struct ChainEditor: View {
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
             }
         case .videoLoop:
-            let current = Boomerang.style(chain.steps[i].settings["style"]).id
+            let current = Boomerang.style(step.settings["style"]).id
             HandyFlow(spacing: 6) {
                     ForEach(Boomerang.styles) { st in
-                        HChip(text: "\(st.emoji) \(L(st.name))", selected: current == st.id) { chain.steps[i].settings["style"] = st.id }
+                        HChip(text: "\(st.emoji) \(L(st.name))", selected: current == st.id) { step.settings["style"] = st.id }
                     }
                 }
             Text(L(Boomerang.style(current).line)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         case .convertImage:
-            Picker(L("Format"), selection: Binding(get: { chain.steps[i].settings["format"] ?? "JPG" }, set: { chain.steps[i].settings["format"] = $0 })) {
+            Segments(L("Format"), selection: Binding(get: { step.settings["format"] ?? "JPG" }, set: { step.settings["format"] = $0 })) {
                 ForEach(ImageStudio.Format.allCases, id: \.rawValue) { Text($0.rawValue).tag($0.rawValue) }
-            }.pickerStyle(.segmented)
+            }
         case .photoPdf:
-            Picker(L("Page size"), selection: Binding(get: { chain.steps[i].settings["pagesize"] ?? "auto" }, set: { chain.steps[i].settings["pagesize"] = $0 })) {
+            Segments(L("Page size"), selection: Binding(get: { step.settings["pagesize"] ?? "auto" }, set: { step.settings["pagesize"] = $0 })) {
                 Text(L("Fit the photo")).tag("auto"); Text(L("A4")).tag("a4"); Text(L("US Letter")).tag("letter")
-            }.pickerStyle(.segmented)
-            Toggle(L("Searchable text (find & copy)"), isOn: Binding(get: { chain.steps[i].settings["searchable"] != "false" }, set: { chain.steps[i].settings["searchable"] = $0 ? "true" : "false" })).font(HandyFont.caption)
+            }
+            Toggle(L("Searchable text (find & copy)"), isOn: Binding(get: { step.settings["searchable"] != "false" }, set: { step.settings["searchable"] = $0 ? "true" : "false" })).font(HandyFont.caption)
         case .readAloud:
-            Picker(L("Speed"), selection: Binding(get: { chain.steps[i].settings["speed"] ?? "normal" }, set: { chain.steps[i].settings["speed"] = $0 })) {
+            Segments(L("Speed"), selection: Binding(get: { step.settings["speed"] ?? "normal" }, set: { step.settings["speed"] = $0 })) {
                 Text(L("Slow")).tag("slow"); Text(L("Normal")).tag("normal"); Text(L("Fast")).tag("fast")
-            }.pickerStyle(.segmented)
+            }
         case .makeQr:
-            Picker(L("Sturdiness"), selection: Binding(get: { chain.steps[i].settings["sturdiness"] ?? "normal" }, set: { chain.steps[i].settings["sturdiness"] = $0 })) {
+            Segments(L("Sturdiness"), selection: Binding(get: { step.settings["sturdiness"] ?? "normal" }, set: { step.settings["sturdiness"] = $0 })) {
                 Text(L("Normal")).tag("normal"); Text(L("High")).tag("high")
-            }.pickerStyle(.segmented)
+            }
             Text(L("High survives scuffs and a logo in the middle.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         case .passportPhoto:
-            Picker(L("Country"), selection: Binding(get: { chain.steps[i].settings["country"] ?? "us" }, set: { chain.steps[i].settings["country"] = $0 })) {
+            Picker(L("Country"), selection: Binding(get: { step.settings["country"] ?? "us" }, set: { step.settings["country"] = $0 })) {
                 ForEach(PassportPhoto.specs) { Text(L($0.name)).tag($0.id) }
             }.font(HandyFont.caption)
         default: EmptyView()
@@ -2971,6 +3048,8 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
     var initial: ChainPayload? = nil
     /// Several photos picked at once (from "What to do with it"): each one gets the same steps, like a batch picked here.
     var initialMany: [ChainPayload] = []
+    /// The other videos, recordings or PDFs picked with `initial`: each waits in line for its own run.
+    var initialRest: [ChainPayload] = []
     /// Home's first-minute demo on a sample: shown working for everyone, Pro or not (nothing of theirs is used).
     var demo = false
     @State private var started = false
@@ -2982,11 +3061,15 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
     /// The last single run's input and tool, so "Try another look" can run it again with one choice changed.
     @State private var runInput: ChainPayload?
     @State private var runTool: Chain?
+    @State private var runNotes: [String] = []        // said while it works: how long it usually takes, a low battery
     @State private var runSerial = 0
     @State private var scamChecked: String?
     /// A video waiting for you to pick its part (tools that keep a stretch: stories, reels, first minute).
     @State private var choosing: URL?
     @State private var partRange: ClosedRange<Double>?
+    /// The speed picked for the video on this screen, before the run.
+    @State private var speedPicked: Double?
+    @State private var speedRest: [ChainPayload] = []
     @State private var partStart: Double = 0
     @State private var partEnd: Double = 0
     @State private var partLength: Double = 0
@@ -3050,7 +3133,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
     @State private var showPro = false
     @Environment(\.dismiss) private var dismiss
 
-    private var start: ChainKind { chain.steps.first?.block.takes ?? .image }
+    private var start: ChainKind { chain.steps.first?.takes ?? .image }
     private var hasMeme: Bool { chain.steps.contains { $0.block == .meme } }
     /// A QR-making result gets the long-press "what's inside this code" preview; ordinary photos don't.
     private var isQRResult: Bool { chain.steps.contains { [.makeQr, .contactQr, .wifiQr].contains($0.block) } }
@@ -3059,8 +3142,9 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
 
     /// The tool as it runs this time: a meme step takes the words typed on this screen.
     private var runChain: Chain {
-        guard hasMeme || hasWatermark || partRange != nil else { return chain }
+        guard hasMeme || hasWatermark || partRange != nil || speedPicked != nil else { return chain }
         var c = chain
+        if let r = speedPicked, c.steps.first?.block == .videoSpeed { c.steps[0].settings["speed"] = ChainPlanner.text(r) }
         // The part of the video picked on this screen.
         if let r = partRange, let i = c.steps.firstIndex(where: { $0.block == .videoTrim }) {
             c.steps[i].settings["start"] = String(r.lowerBound); c.steps[i].settings["end"] = String(r.upperBound)
@@ -3117,7 +3201,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
 
     private var hero: some View {
         ToolHero(title: chain.name, subtitle: chain.about, tint: heroBlock.tint,
-                 steps: chain.steps.map { ($0.block.icon, $0.block.title) },
+                 steps: chain.steps.map { ($0.block.icon, L($0.block.title)) },
                  hint: chain.wants.map { "Works best with \($0)." }) {
             BlockBadge(block: heroBlock, size: 52)
         }
@@ -3128,10 +3212,11 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
         ScrollView {
             VStack(alignment: .leading, spacing: HandySpacing.s16) {
                 hero
+                StuckNote()
                 VStack(spacing: HandySpacing.s12) {
                     ZStack { Circle().fill(HandyColor.accentSoft).frame(width: 72, height: 72); Image(systemName: "lock.fill").font(.nunito(size: 30)).foregroundStyle(HandyColor.accent) }
                     Text(L("A Pro tool")).font(.nunito(size: 22, weight: .bold))
-                    Text("This tool uses \(chain.proSteps.count == 1 ? "a Pro step" : "Pro steps") (\(chain.proSteps.map(\.title).joined(separator: ", "))). Go Pro to run it — plus every Pro step, every tool, and no daily limits.")
+                    Text(L("This tool uses \(chain.proSteps.count == 1 ? "a Pro step" : "Pro steps") (\(chain.proSteps.map(\.title).joined(separator: ", "))). Go Pro to run it — plus every Pro step, every tool, and no daily limits."))
                         .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
                     Button { showPro = true } label: { Label(store.showsFreeTrial ? String(format: L("Try Pro free for %@"), store.trialLengthWords) : L("See Pro plans"), systemImage: "crown.fill").frame(maxWidth: .infinity) }.primaryButton()
                 }.frame(maxWidth: .infinity).padding(.top, HandySpacing.s24)
@@ -3149,6 +3234,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                 // Tell the person what this flow does, the steps it runs and what good input looks like, the moment
                 // it opens — on the tool's own card, instead of a bare title over file buttons.
                 hero
+                StuckNote()
                 stampSetup
                 watermarkSetup
                 if hasMeme {
@@ -3174,7 +3260,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                         // and tapping again after editing the words re-draws, with no need to pick again.
                         Button { makeMeme() } label: { Label(L("Make meme"), systemImage: "wand.and.stars").frame(maxWidth: .infinity) }
                             .primaryButton().disabled(busy || (memeTop.isEmpty && memeBottom.isEmpty)).accessibilityIdentifier("run-meme-make")
-                        Text("\(memePhotos.count) photo\(memePhotos.count == 1 ? "" : "s") ready. Change the words above and tap Make meme again any time.").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                        Text(L("\(memePhotos.count) photo\(memePhotos.count == 1 ? "" : "s") ready. Change the words above and tap Make meme again any time.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                     }
                 }
                 if let why = chain.unavailable {
@@ -3193,7 +3279,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                     pdfInputs
                 } else if start == .video {
                     Group {
-                        PhotosPicker(selection: $videoPick, matching: .videos) { Label(L(result == nil ? "Choose a video" : "Choose another video"), systemImage: "film").frame(maxWidth: .infinity) }
+                        LinePhotosPicker(selection: $videoPick, matching: .videos) { Label(L(result == nil ? "Choose a video" : "Choose another video"), systemImage: "film").frame(maxWidth: .infinity) }
                             .primaryButton().accessibilityIdentifier("run-video")
                         CameraButton(video: true, took: { t in
                             guard case .video(let u) = t else { return }
@@ -3255,7 +3341,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                         }
                     }
                     if speech.running { Text(speech.live.isEmpty ? "Listening… tap Stop when you're done." : speech.live).font(HandyFont.caption).foregroundStyle(HandyColor.accent) }
-                    if let e = speech.errorText { Text(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+                    if let e = speech.errorText { SayText(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
                     // Capped so a long paste or a whole file scrolls *inside* this box instead of
                     // stretching down the page — the Run button and everything after it stay reachable.
                     // The system editor paints its own opaque black; hidden here so the box sits on the card's
@@ -3275,7 +3361,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                         .cardStyle(padding: HandySpacing.s8)
                         .accessibilityIdentifier("in-text")
                     if text.count > 400 {
-                        Text("\(text.count) characters — scroll inside the box to read it all.").font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
+                        Text(L("\(text.count) characters — scroll inside the box to read it all.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
                     }
                     // One step: the button says what it does ("Make a QR code"), not a bare "Run" (10 Dec, Manan's iPhone).
                     Button(chain.steps.count == 1 ? L(chain.steps[0].block.title) : L("Run")) { go(.text(text)) }.primaryButton().disabled(text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
@@ -3284,7 +3370,9 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                 .cardStyle()
                 .transition(.opacity)
                 }
-                if let v = choosing, !busy {
+                if let v = choosing, !busy, chain.steps.first?.block == .videoSpeed {
+                    SpeedStart(url: v, rate: ChainText.speedRate(chain.steps.first?.settings["speed"])) { r in speedPicked = r; choosing = nil; if !speedRest.isEmpty { PickLine.shared.start(speedRest.map { p in { go(p) } }, arriving: true); speedRest = [] }; go(.video(v)) }.id(v)
+                } else if let v = choosing, !busy {
                     PartPicker(url: v, frames: partFrames, length: partLength, maxSeconds: Double(chain.steps.first?.settings["secs"] ?? "") ?? partLength,
                                start: $partStart, end: $partEnd) {
                         partRange = partStart...partEnd; choosing = nil; go(.video(v))
@@ -3299,8 +3387,8 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                     // 0.3 s tick of ANY export (an autorun shrinking a video, too) redrew the whole Build page, and on a slow
                     // phone the main thread stayed busy for 30 s+.
                     LiveWorkingCard(tint: heroBlock.tint, icon: heroBlock.icon, fallback: progressValue > 0 ? progressValue : nil,
-                                label: progress.isEmpty ? chain.steps.first.map { "\($0.block.title)…" } ?? "" : progress,
-                                note: "New picks wait until this is done.") {
+                                label: progress.isEmpty ? chain.steps.first.map { "\(L($0.block.title))…" } ?? "" : progress,
+                                note: runNotes.isEmpty ? "New picks wait until this is done." : runNotes.joined(separator: " ")) {
                         runTask?.cancel(); runTask = nil
                         busy = false; progress = ""; progressValue = 0; RunProgress.shared.end()
                         message = "Stopped. Nothing was changed — pick it again whenever you like."
@@ -3343,11 +3431,13 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                     // A new result is a new card: finish cards keep their own state (the look picked, the picture shown),
                     // so without this a second photo showed the first one's result (27 Nov, emoji art).
                     output(result).id(result.identity)
+                    if case .text = result { NotRight(tool: chain.name) }      // files have it beside Save and Share
                     otherLooks
                 }
                 if !batch.isEmpty { batchView }
                 sendOn
             }.padding(HandySpacing.gutter)
+            .environment(\.notRight, NotRightOffer(retry: canTryAgain ? { tryAnotherWay() } : nil, steps: chain.steps.map(\.block.title).joined(separator: ", ")))
             .animation(.easeOut(duration: HandyMotion.base), value: busy)
             // 10 Dec, Manan's iPhone: the finished video sat below a big "Choose another video" card, off screen.
             // When a result arrives, the page brings it into view.
@@ -3389,37 +3479,47 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                 if let picked { text = InputText.joined(text, picked) }
             }.ignoresSafeArea()
         }
-        .fileImporter(isPresented: $pickingPDF, allowedContentTypes: start == .audio ? audioImportTypes : [.pdf], allowsMultipleSelection: start == .pdf) { r in
-            guard case .success(let urls) = r, let url = urls.first else { return }
-            if start == .audio {
-                if let d = Self.read(url) { go(.file(d, ext: url.pathExtension.isEmpty ? "m4a" : url.pathExtension.lowercased())) }
-                else { message = "That recording couldn't be opened. Try another." }
-            } else if start == .pdf {
-                // One PDF runs straight away; several each get the tool's steps (and are joined if the tool says so).
-                if urls.count == 1 {
-                    if let d = Self.read(url) { go(.file(d, ext: "pdf")) } else { message = "That PDF couldn't be opened. Try another." }
+        .fileImporter(isPresented: $pickingPDF, allowedContentTypes: start == .audio ? audioImportTypes : [.pdf], allowsMultipleSelection: start == .pdf || start == .audio) { r in
+            guard case .success(let picked) = r, !picked.isEmpty else { return }
+            // A PDF with a password asks for it here, and the tool gets a copy that opens.
+            Task { @MainActor in
+                let urls = start == .audio ? picked : await LockedPDF.opened(picked)
+                guard let url = urls.first else { return }
+                if start == .audio, urls.count > 1 {
+                    runMany(count: urls.count, noun: "Recording") { i in Self.read(urls[i]).map { ChainPayload.file($0, ext: urls[i].pathExtension.isEmpty ? "m4a" : urls[i].pathExtension.lowercased()) } }
+                } else if start == .audio {
+                    if let d = Self.read(url) { go(.file(d, ext: url.pathExtension.isEmpty ? "m4a" : url.pathExtension.lowercased())) }
+                    else { message = "That recording couldn't be opened. Try another." }
+                } else if start == .pdf {
+                    // One PDF runs straight away; several each get the tool's steps (and are joined if the tool says so).
+                    if urls.count == 1 {
+                        if let d = Self.read(url) { go(.file(d, ext: "pdf")) } else { message = "That PDF couldn't be opened. Try another." }
+                    } else {
+                        runMany(count: urls.count, noun: "File") { i in Self.read(urls[i]).map { ChainPayload.file($0, ext: "pdf") } }
+                    }
+                } else if start == .text {
+                    // The words in the PDF become the text the tool works on.
+                    message = nil; busy = true; progress = L("Reading the PDF…")
+                    let words = await offMain { PDFInput.text(from: url) }
+                    busy = false; progress = ""
+                    if let words, !words.isEmpty { text = InputText.joined(text, words) }
+                    else { message = words == nil ? "That PDF couldn't be opened. Try another." : "Tenzy found no words in that PDF." }
                 } else {
-                    runMany(count: urls.count, noun: "File") { i in Self.read(urls[i]).map { ChainPayload.file($0, ext: "pdf") } }
+                    // Each page becomes a picture and gets the tool's steps, like scanned pages.
+                    guard let pages = PDFInput.pages(from: url) else { message = "That PDF couldn't be opened. Try another."; return }
+                    if pages.count == 1 { if let one = pages.image(0) { go(.image(one)) } }
+                    else { runBatch(count: pages.count) { i in await offMain { pages.image(i) } } }
                 }
-            } else if start == .text {
-                // The words in the PDF become the text the tool works on.
-                if let words = PDFInput.text(from: url), !words.isEmpty { text = InputText.joined(text, words); message = nil }
-                else { message = "That PDF has no words Tenzy can read (it may be a scan). Use a photo tool with Read text, and choose the PDF there." }
-            } else {
-                // Each page becomes a picture and gets the tool's steps, like scanned pages.
-                let pages = PDFInput.pages(from: url)
-                if pages.isEmpty { message = "That PDF couldn't be opened. Try another." }
-                else if pages.count == 1 { go(.image(pages[0])) }
-                else { runBatch(count: pages.count) { i in pages[i] } }
             }
         }
+        .pickLine(busy: busy)
         .onDisappear { if speech.running { speech.stop() }; if recorder.running { _ = recorder.stop() } }
         .onChange(of: recorder.interrupted) { _, cut in
-            // A call came in mid-recording: run the tool on what was recorded before it, and say so.
+            // A call or another app took the microphone: run the tool on what was recorded before it, and say so.
             guard cut else { return }
             if let url = recorder.stop(), let d = try? Data(contentsOf: url), d.count > 4000 {
-                go(.file(d, ext: "m4a")); message = "A call came in, so the recording stopped. Tenzy used what you said before it."
-            } else { message = "A call came in, so the recording stopped before anything was said. Try again when the call ends." }
+                go(.file(d, ext: "m4a")); message = MicCheck.cut
+            } else { message = "A call or another app took the microphone before anything was said. Try again when it's free." }
         }
         .onAppear {
             if !memeLoaded, let words = chain.steps.first(where: { $0.block == .meme })?.settings {
@@ -3477,7 +3577,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
             }
             if Launch.uitest, Launch.sample, initial == nil, !started, ResultScreens.screen(for: chain) == "Video finish", start == .video {
                 started = true
-                Task { if let u = await SampleAssets.movie(withSound: true) { await MainActor.run { go(.video(u)) } } }
+                Task { if let u = await SampleAssets.movie(withSound: true) { if Launch.args.contains("-picked") { await takeVideo(u) } else { await MainActor.run { go(.video(u)) } } } }
             }
             if Launch.uitest, Launch.sample, initial == nil, !started, chain.id == "table-to-sheet" {
                 started = true
@@ -3519,6 +3619,16 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
             guard let initial, !started else { return }
             started = true
             if case .text(let t) = initial { text = t }
+            // Several PDFs or recordings: the steps run on every one, results together. Videos take turns (each is long work
+            // with its own preview).
+            if !initialRest.isEmpty, initial.kind != .video {
+                let all = [initial] + initialRest
+                runMany(count: all.count, noun: initial.kind == .audio ? "Recording" : "File") { i in all[i] }
+                return
+            }
+            // "Change video speed" with nothing said about how much: the speeds and the new length first.
+            if chain.id == "video-fast", case .video(let u) = initial { speedRest = initialRest; choosing = u; return }
+            PickLine.shared.start(initialRest.map { p in { go(p) } }, arriving: true)
             go(initial)
         }
         .onChange(of: videoPick) { _, item in
@@ -3556,8 +3666,14 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
 
     /// A tool that starts with a recording: make one here, or pick one.
     @ViewBuilder private var audioInputs: some View {
-            Button { toggleRecording() } label: { Label(L(recorder.running ? "Stop and run" : "Record"), systemImage: recorder.running ? "stop.circle.fill" : "mic").frame(maxWidth: .infinity) }
+            Button { toggleRecording() } label: {
+                HStack(spacing: 6) {
+                    Label(L(recorder.running ? "Stop and run" : "Record"), systemImage: recorder.running ? "stop.circle.fill" : "mic")
+                    if recorder.running { RecordingClock(since: recorder.startedAt) }
+                }.frame(maxWidth: .infinity)
+            }
                 .primaryButton().accessibilityIdentifier("run-record")
+            if recorder.running, recorder.silent { MicSilence() }
             Button { pickingPDF = true } label: { Label(L("Choose a recording"), systemImage: "waveform").frame(maxWidth: .infinity) }
                 .secondaryButton().disabled(recorder.running).accessibilityIdentifier("run-audio")
             Text(L(recorder.running ? "Recording… tap Stop when you're done." : "Record now, or pick a voice memo or any sound file. It never leaves this phone.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
@@ -3672,9 +3788,11 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
     /// Speak: starts listening, and on Stop adds what was said to the text box.
     private func toggleSpeech() {
         if speech.running {
-            speech.stop()
-            text = InputText.joined(text, speech.committed.joined(separator: " "))
-            speech.clear()
+            Task { @MainActor in
+                await speech.finish()       // the last words come a moment after Stop
+                text = InputText.joined(text, speech.committed.joined(separator: " "))
+                speech.clear()
+            }
         } else {
             message = nil; speech.clear(); speech.start()
         }
@@ -3710,10 +3828,11 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                 guard let item = await load(i) else {
                     out.append(BatchItem(n: i + 1, note: "Couldn't open this \(name.lowercased()).")); continue
                 }
-                switch await ChainRunner.runKeepingBest(tool, input: item) {
+                let (outcome, caution) = await ChainRunner.runTelling(tool, input: item)
+                switch outcome {
                 case .done(let p):
                     if combine || collage || gif || versus || flipbook { kept.append(p) }
-                    var made = await Task.detached(priority: .userInitiated) { BatchItem.make(n: i + 1, payload: p, in: dir, named: fileName, tool: toolName) }.value
+                    var made = await Task.detached(priority: .userInitiated) { BatchItem.make(n: i + 1, payload: p, in: dir, named: fileName, tool: toolName, hint: caution) }.value
                     // "4.8 MB → 1.9 MB": what it was and what it is now.
                     if let was = before(i), let u = made.url, let now = SizeTarget.fileSize(u) { made.summary = "\(SizeTarget.format(was)) → \(SizeTarget.format(now))" }
                     out.append(made)
@@ -3736,7 +3855,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
             if versus {
                 let imgs: [UIImage] = kept.compactMap { p in
                     if case .image(let i) = p { return i }
-                    if case .file(let d, let e) = p, ChainPayload.isPhoto(e) { return UIImage(data: d) }
+                    if case .file(let d, let e) = p, ChainPayload.isPhoto(e) { return BigPhoto.open(d) }
                     return nil
                 }
                 if imgs.count >= 2, let before = imgs.first, let after = imgs.last,
@@ -3766,7 +3885,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
             if flipbook {
                 let imgs: [UIImage] = kept.compactMap { p in
                     if case .image(let i) = p { return i }
-                    if case .file(let d, let e) = p, ChainPayload.isPhoto(e) { return UIImage(data: d) }
+                    if case .file(let d, let e) = p, ChainPayload.isPhoto(e) { return BigPhoto.open(d) }
                     return nil
                 }
                 // The same engine and real page curl as the Animate tool, shaped to the photos.
@@ -3811,6 +3930,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
             }
             await MainActor.run {
                 batch = out; busy = false; progress = ""
+                if combine, kept.count > 1 { message = L("They couldn't be put into one PDF, so each is here on its own.") }
                 let ok = out.filter { $0.note == nil }
                 finished(ok.isEmpty ? nil : Outbox(text: ok.compactMap(\.text).isEmpty ? nil : ok.compactMap(\.text).joined(separator: "\n\n"), files: ok.compactMap(\.url)))
             }
@@ -3878,6 +3998,8 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
             }
             return
         }
+        // A speed tool shows the speeds and the new length first.
+        if let url, chain.steps.first?.block == .videoSpeed { await MainActor.run { busy = false; progress = ""; result = nil; choosing = url }; return }
         await MainActor.run {
             if let url { go(.video(url)) }
             else { busy = false; progress = ""; message = "That video didn't load. If it's a large iCloud video, open it once in Photos to download it to this phone, then pick it again." }
@@ -3905,14 +4027,13 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
         guard let box = outbox, let file = box.files.first,
               let bytes = (try? FileManager.default.attributesOfItem(atPath: file.path)[.size] as? NSNumber)?.intValue else { return nil }
         let limits = chain.steps.filter { [.pdfShrink, .shrinkImage, .videoShrink].contains($0.block) }.compactMap { Double($0.settings["mb"] ?? "") }
-        guard let mb = limits.min(), mb > 0, Double(bytes) > mb * 1_048_576 else { return nil }
-        let got = String(format: "%.1f", Double(bytes) / 1_048_576)
+        guard let mb = limits.min(), mb > 0, bytes > ChainText.bytes(mb) else { return nil }       // counted as everywhere else: 1 MB is 1,000,000
+        let got = bytes < 1_000_000 ? "\((bytes + 999) / 1000) KB" : String(format: "%.2f MB", Double(bytes) / 1_000_000)
         return ChainRunView.overLimitNote(got: got, limit: mb)
     }
 
     static func overLimitNote(got: String, limit: Double) -> String {
-        let lim = limit == limit.rounded() ? String(Int(limit)) : String(format: "%.1f", limit)
-        return "The smallest this file goes without becoming unreadable is \(got) MB — over your \(lim) MB. Most email accepts up to 20–25 MB, and Gmail and Outlook send bigger files as a link. Check it above, then send it anyway or save it."
+        return LF("The smallest this file goes without becoming unreadable is %1$@ — over your %2$@. Most email accepts up to 20–25 MB, and Gmail and Outlook send bigger files as a link. Check it above, then send it anyway or save it.", got, ChainImage.limitLabel(limit))
     }
 
     /// The running sheet this tool adds to, when it is one (receipts into this month's expense sheet).
@@ -3943,7 +4064,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
         // A meme keeps its photos so the caption can be typed before or after picking, then applied
         // (and re-applied) with the Make meme button — picking no longer runs it with empty words.
         if hasMeme {
-            let imgs = files.compactMap { UIImage(data: $0.0) }
+            let imgs = files.compactMap { BigPhoto.open($0.0) }
             memePhotos = imgs
             if imgs.isEmpty { message = "Those photos didn't load. If they're large iCloud photos, open them once in Photos, then pick again." }
             else if memeTop.isEmpty, memeBottom.isEmpty { message = "Added \(imgs.count) photo\(imgs.count == 1 ? "" : "s"). Now type a top or bottom line above, then tap Make meme." }
@@ -3953,13 +4074,13 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
         result = nil; message = nil
         if files.count == 1, chain.gif != true, chain.versus != true, chain.flipbook != true, case let (data, ext)? = files.first {
             // Keep the photo as its own file, so its hidden details travel with it and can be reported on.
-            if let img = UIImage(data: data) { go(ChainPayload.isPhoto(ext) ? .file(data, ext: ext) : .image(img)) }
+            if let img = BigPhoto.open(data) { go(ChainPayload.isPhoto(ext) ? .file(data, ext: ext) : .image(img)) }
             else { message = "That photo didn't load. If it's a large iCloud photo, open it once in Photos to download it, then pick it again." }
         } else {
             let sizes = BeforeSizes()
             runMany(count: files.count, noun: "Photo", before: { sizes.get($0) }) { i in
                 let (d, ext) = files[i]
-                guard let img = UIImage(data: d) else { return nil }
+                guard let img = BigPhoto.open(d) else { return nil }
                 sizes.set(i, d.count)
                 return ChainPayload.isPhoto(ext) ? .file(d, ext: ext) : .image(img)
             }
@@ -3977,7 +4098,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
         let ok = batch.filter { $0.note == nil }
         let urls = ok.compactMap(\.url)
         let texts = ok.compactMap { b in b.text.map { "\(noun) \(b.n)\n\($0)" } }
-        Text("\(ok.count) of \(batch.count) done").font(HandyFont.cardTitle)
+        Text(L("\(ok.count) of \(batch.count) done")).font(HandyFont.cardTitle)
         // Posters read into events: show every event in full, each with its own Add, and Add all.
         let events = urls.filter { $0.pathExtension.lowercased() == "ics" }.compactMap { (try? String(contentsOf: $0, encoding: .utf8)).map(ICSParse.parse) }
         if !events.isEmpty, events.count == urls.count { EventsBatchResult(events: events) }
@@ -4006,17 +4127,16 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
         let mergeable = PDFMerge.canMerge(urls)
         // Photos turned into PDFs usually belong in one file; PDFs that came in separately stay separate. Either way
         // the person decides, right above Share.
-        let merging = mergeable && (mergePDFs ?? !chain.steps.contains { $0.block.takes == .pdf })
+        let merging = mergeable && (mergePDFs ?? !chain.steps.contains { $0.takes == .pdf })
         if mergeable {
             VStack(alignment: .leading, spacing: HandySpacing.s8) {
                 SectionLabel(text: "How to save them", icon: "doc.on.doc")
-                Picker("", selection: Binding(get: { merging }, set: { mergePDFs = $0 })) {
+                Segments("", selection: Binding(get: { merging }, set: { mergePDFs = $0 })) {
                     Text(L("One PDF")).tag(true)
-                    Text("\(urls.count) separate PDFs").tag(false)
-                }
-                .pickerStyle(.segmented).accessibilityIdentifier("batch-merge")
+                    Text(L("\(urls.count) separate PDFs")).tag(false)
+                }.accessibilityIdentifier("batch-merge")
                 if merging, let m = mergedPDF {
-                    Label("\(PDFMerge.pageCount(m)) pages in one PDF · \(SizeTarget.fileSize(m).map(SizeTarget.format) ?? "")", systemImage: "doc.richtext")
+                    Label(L("\(PDFMerge.pageCount(m)) pages in one PDF · \(SizeTarget.fileSize(m).map(SizeTarget.format) ?? "")"), systemImage: "doc.richtext")
                         .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                     ResultPreview(kind: .pdfData((try? Data(contentsOf: m)) ?? Data()), maxHeight: 220)
                 } else if merging {
@@ -4139,7 +4259,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                 PhotosGIFFinishCard(photos: collagePhotos, data: d, tool: chain.name)
             } else if lext == "gif" {
                 GIFFinishCard(data: d, shareURL: tempURL(d, ext), tool: chain.name, record: false)
-            } else if chain.steps.last?.block == .sticker, let img = UIImage(data: d) {
+            } else if chain.steps.last?.block == .sticker, let img = BigPhoto.open(d) {
                 FunFinishCard(block: .sticker, original: inputPhoto, result: img, look: "")
             } else if chain.steps.last?.block == .readAloud, ChainPayload.isAudio(ext), let u = tempURL(d, ext) {
                 // Ready to listen: player with speed, how long, and the words it reads.
@@ -4157,7 +4277,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
             // can check it (faces covered, the right pages) and never shares something they haven't seen.
             if lext == "gif" {
                 AnimatedGIFView(data: d).frame(maxWidth: .infinity).frame(maxHeight: 360).cardStyle(padding: HandySpacing.s8)
-            } else if ChainPayload.isPhoto(ext), originalPhoto == nil, let img = UIImage(data: d) {
+            } else if ChainPayload.isPhoto(ext), originalPhoto == nil, let img = BigPhoto.open(d) {
                 // (With the original known, the insight above shows it — with press-and-hold to compare.)
                 Image(uiImage: img).resizable().scaledToFit().frame(maxWidth: .infinity).frame(maxHeight: 360)
                     .opensFullSize(img, tool: chain.name)
@@ -4172,7 +4292,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                     // searchable words, locked when it should be.
                     PDFFactsRows(data: d,
                                  source: { if case .file(let o, let e)? = lastStepInput, e.lowercased() == "pdf", o != d { return o }; return nil }(),
-                                 limitBytes: chain.steps.last(where: { $0.block == .pdfShrink })?.settings["mb"].flatMap { Double($0) }.map { Int($0 * 1_000_000) },
+                                 limitBytes: chain.steps.last(where: { $0.block == .pdfShrink })?.settings["mb"].flatMap { Double($0) }.map(ChainText.bytes),
                                  expectLocked: chain.steps.contains { $0.block == .pdfLock })
                     PDFPreview(data: d).frame(height: 420).clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                     if chain.finish?.kind == .mail {
@@ -4193,7 +4313,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
             if let u = tempURL(d, ext) {
                 Text("\(SizeTarget.format(d.count)) · \(ext.uppercased())").font(HandyFont.caption)
                 KeepShare(u, lead: chain.keepLead, tool: chain.name, record: false)
-                if ChainPayload.isPhoto(ext), let img = UIImage(data: d) { PhotoLandingRow(data: d, image: img) }
+                if ChainPayload.isPhoto(ext), let img = BigPhoto.open(d) { PhotoLandingRow(data: d, image: img) }
             }
             }
         case .video(let u):
@@ -4205,7 +4325,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                 PostReadyCard(source: u, platform: SocialPost.platform(chain.steps.last?.settings["platform"] ?? "") ?? SocialPost.platforms[0]).id(u)
             } else if chain.steps.last?.block == .videoSpeed {
                 // Speed: sound kept at natural pitch, and every other speed one tap away on the same clip.
-                SpeedFinishCard(source: inputVideo, url: u, rate: ChainText.speedRate(chain.steps.last?.settings["speed"])).id(u)
+                SpeedFinishCard(source: inputVideo, url: u, rate: ChainText.speedRate((runTool ?? chain).steps.last?.settings["speed"])).id(u)
             } else {
                 VideoFinishCard(url: u, source: inputVideo, promise: VideoPromise(chain), lead: chain.keepLead, tool: chain.name, record: false).id(u)   // a new result never shows the old player
             }
@@ -4216,12 +4336,13 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
     private func hideInResult(_ d: Data, _ e: String) {
         busy = true; progress = "Hiding faces and personal text…"
         Task {
-            let r = await ChainRunner.apply(ChainStep(block: .hideSensitive), to: .file(d, ext: e))
+            let covered = ChainRunner.Hidden()
+            let r = await ChainRunner.$hidden.withValue(covered) { await ChainRunner.apply(ChainStep(block: .hideSensitive), to: .file(d, ext: e)) }
             let made: ChainPayload? = { if case .success(let p) = r { return p }; return nil }()
             let box = await Self.outbox(made, named: chain.fileName, tool: chain.name)
             await MainActor.run {
                 busy = false; progress = ""
-                if case .success(let p) = r { result = p; finished(box) }
+                if case .success(let p) = r { result = p; if covered.nothing { message = L("No faces or personal text were found, so nothing was covered. Check it before you share it.") }; finished(box) }
                 else { message = "Couldn't cover them on this photo. Try the Hide faces tool for more control." }
             }
         }
@@ -4285,8 +4406,9 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
         return true
     }
 
-    private func go(_ input: ChainPayload) {
-        if needsSignatureFirst({ go(input) }) { return }
+    /// `from`: go on where the last run of this tool stopped, keeping what its finished steps made.
+    private func go(_ input: ChainPayload, from: ChainRunner.Checkpoint? = nil) {
+        if needsSignatureFirst({ go(input, from: from) }) { return }
         markedWith = watermarkWords
         runTask?.cancel()   // one job at a time: a new one replaces the old, so what's shown is always what was picked
         busy = true; result = nil; message = nil; report = nil; batch = []; outbox = nil; progressValue = 0; watchLine = nil
@@ -4304,9 +4426,9 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
             progress = "Transcribing on your phone… about as long as the recording. It never leaves your phone."
         } else { progress = "" }
         let tool = runChain
-        runInput = input; runTool = tool; runSerial += 1
+        runInput = input; runTool = tool; runSerial += 1; runNotes = []
         let multiStep = tool.steps.count > 1
-        let name = chain.name
+        let name = chain.name, mine = runSerial
         runTask = Task {
             let (pic, original) = await Task.detached(priority: .userInitiated) { () -> (UIImage?, Data?) in
                 let pic = ToolHandoff.image(input)
@@ -4318,11 +4440,23 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
             originalPhoto = original; inputPhoto = pic
             passportSource = wantsPassport ? pic : nil
             boardSource = wantsBoard ? pic : nil
+            // Room, an empty or locked file, the battery: said before the work, not after it failed.
+            let (thing, unusable) = await Task.detached(priority: .userInitiated) { await RunCheck.measure(input) }.value
+            let ready = RunCheck.check(tool, thing, phone: RunCheck.phone(), rate: from == nil ? RunCheck.rate(tool) : nil)
+            if Task.isCancelled { return }
+            if let no = unusable ?? ready.stop { busy = false; boardSource = nil; passportSource = nil; message = no; return }
+            runNotes = ready.notes
+            let began = Date()
             // Completion keeps the job alive if the user switches away and notifies them when it's done.
-            let rep = await Completion.run(name, ok: { $0.completed || $0.result != nil }, body: { ChainRunView.notificationLine($0) }, open: "results") {
-                await ChainRunner.runReport(tool, input: input)
+            let rep = await Completion.run(name, ok: { $0.completed || $0.result != nil }, body: { ChainRunView.notificationLine($0) }, open: "results", gpu: JobKeeper.needsGPU(tool)) {
+                await ChainRunner.runReport(tool, input: input, from: from)
             }
-            if Task.isCancelled { return }   // stopped: leave the screen as Stop left it
+            if Task.isCancelled {
+                // Stopped: leave the screen as Stop left it, and offer to go on when some steps were already done.
+                if mine == runSerial, !busy, rep.checkpoint != nil { report = rep; message = nil }
+                return
+            }
+            if rep.completed, from == nil { RunCheck.learn(tool, thing, took: Date().timeIntervalSince(began)) }
             let box = await Self.outbox(rep.result, named: chain.fileName, tool: chain.name)
             await MainActor.run {
                 busy = false
@@ -4333,13 +4467,33 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                 if case .text(let t)? = rep.finalInput { scamChecked = t } else { scamChecked = nil }
                 if let p = rep.result {
                     result = p
-                    message = rep.stopper.map(ChainRunView.bestEffortNote)   // best-effort note if a step couldn't finish
+                    message = rep.stopper.map(ChainRunView.bestEffortNote) ?? rep.caution   // best-effort note if a step couldn't finish; or that nothing had to be hidden
                     if case .text(let t) = p { watchLine = ToolWatch.check(chain, text: t, notify: false) }
                     finished(box)
                 } else if let f = rep.stopper {
                     message = ChainRunView.words(f)
                 }
             }
+        }
+    }
+
+    /// "This isn't right": the same thing given in another form. Words someone typed have only the one.
+    private var canTryAgain: Bool {
+        guard !busy, batch.isEmpty, let i = runInput else { return false }
+        if case .text = i { return false }
+        return true
+    }
+    private func tryAnotherWay() {
+        guard let input = runInput else { return }
+        let before = result, tool = runChain
+        busy = true; progress = "Trying it another way…"; progressValue = 0
+        Task {
+            guard let other = await Task.detached(priority: .userInitiated, operation: { await ChainRunner.anotherWay(input, for: tool) }).value else {
+                busy = false; result = before
+                message = "There's no other way to give this one to the tool. A clearer or closer copy usually helps most."
+                return
+            }
+            go(other)
         }
     }
 
@@ -4353,21 +4507,29 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                 HStack(alignment: .top, spacing: HandySpacing.s8) {
                     switch line.mark {
                     case .ran: Image(systemName: "checkmark.circle.fill").foregroundStyle(HandyColor.success)
-                    case .skipped: Image(systemName: "minus.circle.fill").foregroundStyle(HandyColor.textSecondary)
+                    case .skipped, .notNeeded, .ranEmpty, .ranUnready: Image(systemName: "minus.circle.fill").foregroundStyle(HandyColor.textSecondary)
                     case .stopped: Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(HandyColor.amber)
                     }
                     VStack(alignment: .leading, spacing: 1) {
                         // "Keep only the sound — keeps only the sound" said the same thing twice: show the line once.
-                        Text(line.block.does.lowercased().split(separator: " ").dropFirst() == line.block.title.lowercased().split(separator: " ").dropFirst() ? line.block.title : "\(line.block.title) — \(line.block.does)")
+                        Text(L(line.block.title) != line.block.title ? L(line.block.title) : line.block.does.lowercased().split(separator: " ").dropFirst() == line.block.title.lowercased().split(separator: " ").dropFirst() ? line.block.title : "\(line.block.title) — \(line.block.does)")
                             .font(HandyFont.caption).foregroundStyle(HandyColor.textPrimary)
                         switch line.mark {
                         case .ran: EmptyView()
+                        case .ranUnready: Text(L("Not ready to hand in yet.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
+                        case .ranEmpty: Text(L("No faces or personal text found.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
                         case .skipped: Text(L("Found nothing here, so it was skipped — the next steps still ran.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
+                        case .notNeeded(let r): Text("\(L("Not needed this time:")) \(r.label).").font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
                         case .stopped(let f): Text(ChainRunView.words(f)).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
                         }
                     }
                     Spacer(minLength: 0)
                 }
+            }
+            if let at = r.checkpoint, !busy, let input = runInput, runTool?.steps == runChain.steps {
+                Button { go(input, from: at) } label: { Label(L("Continue from here"), systemImage: "play.fill").frame(maxWidth: .infinity) }
+                    .secondaryButton().accessibilityIdentifier("run-continue")
+                Text(L("The finished steps are kept, so only the rest is done.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
             }
         }.frame(maxWidth: .infinity, alignment: .leading).cardStyle(padding: HandySpacing.s12)
         .accessibilityIdentifier("run-steplog")
@@ -4396,12 +4558,12 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
 
     static func words(_ f: ChainRunner.Failure) -> String {
         switch f {
-        case .invalid(let s): return s
-        case .wrongInput(let b): return "\(b.title) can't use that — it needs \(b.needs)."
+        case .invalid(let s): return L(s)
+        case .wrongInput(let b): return LF("%1$@ can't use that — it needs %2$@.", L(b.title), L(b.needs))
         case .nothingFound(let b):
-            let tail = b.takes == .image ? " Try a clearer or closer photo." : ""
-            return "\(b.title) works best with \(b.needs).\(tail)"
-        case .failed(let b): return "\(b.title) couldn't finish. Give it another go."
+            let tail = b.takes == .image ? " " + L("Try a clearer or closer photo.") : ""
+            return LF("%1$@ works best with %2$@.", L(b.title), L(b.needs)) + tail
+        case .failed(let b): return LF("%@ couldn't finish. Give it another go.", L(b.title))
         }
     }
 
@@ -4409,11 +4571,11 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
     /// step couldn't finish — so the person knows why they got the earlier result and how to get the full one.
     static func bestEffortNote(_ f: ChainRunner.Failure) -> String {
         switch f {
-        case .invalid(let s): return s
+        case .invalid(let s): return L(s)
         case .wrongInput, .nothingFound, .failed:
             // The step card above ("Here's how far it got") already explains why the last step
             // stopped — don't repeat that reason here, just introduce the result it still produced.
-            return "Here's what it got so far, so you still have it:"
+            return L("Here's what it got so far, so you still have it:")
         }
     }
 }

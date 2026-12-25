@@ -27,7 +27,7 @@ struct SummaryActions: View {
             .accessibilityLabel(speaker.speaking ? L("Stop reading") : L("Read aloud"))
             .modifier(StyleFor(compact: compact))
 
-            ShareLink(item: text, subject: Text(title), preview: SharePreview(title)) {
+            ShareButton(item: text) {
                 if compact {
                     Image(systemName: "note.text.badge.plus").frame(width: 36, height: 36)
                 } else {
@@ -43,7 +43,7 @@ struct SummaryActions: View {
     private struct StyleFor: ViewModifier {
         let compact: Bool
         @ViewBuilder func body(content: Content) -> some View {
-            if compact { content.buttonStyle(.plain).foregroundStyle(HandyColor.accent) } else { content.secondaryButton() }
+            if compact { content.buttonStyle(ShareTargetStyle(tinted: false)).foregroundStyle(HandyColor.accent) } else { content.secondaryButton() }
         }
     }
 }

@@ -28,6 +28,12 @@ struct VaultView: View {
     @State private var thumbs: [UUID: UIImage] = [:]
     @State private var loadingThumbs: Set<UUID> = []
     @State private var unlocking = false
+    @State private var query = ""
+    @State private var editing: VaultStore.Item?
+    @State private var draftTitle = ""
+    @State private var draftText = ""
+    @State private var showDeleted = false
+    @State private var shredding: VaultStore.Item?
 
     var body: some View {
         ToolPage(title: "Vault", subtitle: "Notes, secrets, photos, videos and documents — encrypted, opened only by your face or passcode.") {
@@ -40,33 +46,45 @@ struct VaultView: View {
             if let p = importing { ToolProgressBar(value: Double(p.done) / Double(max(1, p.of)), label: "\(L("Locking")) \(p.done) \(L("of")) \(p.of)…") }
             if let toast { Text(toast).font(HandyFont.caption).foregroundStyle(HandyColor.accent) }
         }
-        .onChange(of: scenePhase) { _, p in if p != .active { vault.lock(); thumbs = [:]; revealed = [] } }
+        .onChange(of: scenePhase) { _, p in 
+            guard p != .active else { return }
+            commitEdit()          // while the key is still here
+            vault.lock(); thumbs = [:]; revealed = []; query = ""; showDeleted = false
+            // Nothing that was open stays on screen (or on disk) once the app is left.
+            if p == .background { viewing = nil; if let u = previewURL { try? FileManager.default.removeItem(at: u); previewURL = nil } }
+        }
         .onChange(of: photoItems) { _, items in importMedia(items) }
         .fullScreenCover(isPresented: $showCamera) {
             VaultCamera { data, video in
                 showCamera = false
                 guard let data else { return }
                 let when = Date().formatted(date: .abbreviated, time: .shortened)
-                if video { vault.addBlob(data, kind: .video, title: "\(L("Video")) · \(when)", ext: "mov"); HandyHaptics.success() }
-                else if let id = vault.addBlob(data, kind: .photo, title: "\(L("Photo")) · \(when)", ext: "jpg") { HandyHaptics.success(); readExpiry(id, data) }
+                if video { if vault.addBlob(data, kind: .video, title: "\(L("Video")) · \(when)", ext: "mov") != nil { HandyHaptics.success() } else { toast = L("The recording couldn't be saved. The phone may be full.") } }
+                else if let id = vault.addBlob(data, kind: .photo, title: "\(L("Photo")) · \(when)", ext: "jpg") { HandyHaptics.success(); readExpiry(id, data) } else { toast = L("Couldn't save") }
             }.ignoresSafeArea()
         }
-        .fileImporter(isPresented: $showFiles, allowedContentTypes: [.item]) { res in
-            if case .success(let url) = res {
+        .sheet(isPresented: Binding(get: { editing != nil }, set: { if !$0 { commitEdit() } })) {
+            VaultNoteSheet(secret: editing?.kind == .secret, title: $draftTitle, text: $draftText) { commitEdit() }
+        }
+        .confirmationDialog(L("Shred this for good? It can't be brought back."), isPresented: Binding(get: { shredding != nil }, set: { if !$0 { shredding = nil } }), titleVisibility: .visible, presenting: shredding) { item in
+            Button(L("Shred it"), role: .destructive) { vault.shred(item) }
+        }
+        .fileImporter(isPresented: $showFiles, allowedContentTypes: [.item], allowsMultipleSelection: true) { res in
+            if case .success(let urls) = res { for url in urls {
                 let ok = url.startAccessingSecurityScopedResource(); defer { if ok { url.stopAccessingSecurityScopedResource() } }
-                if let d = try? Data(contentsOf: url) { vault.addBlob(d, kind: VaultView.isVideo(url.pathExtension) ? .video : .document, title: VaultView.niceTitle(url.deletingPathExtension().lastPathComponent, ext: url.pathExtension), ext: url.pathExtension); HandyHaptics.success() }
-            }
+                if let d = try? Data(contentsOf: url), vault.addBlob(d, kind: VaultView.isVideo(url.pathExtension) ? .video : .document, title: VaultView.niceTitle(url.deletingPathExtension().lastPathComponent, ext: url.pathExtension), ext: url.pathExtension) != nil { HandyHaptics.success() } else { toast = L("Couldn't save") + ": " + url.lastPathComponent }
+            } }
         }
         .sheet(item: $viewing) { item in
             if item.kind == .photo, let d = vault.data(for: item), let img = UIImage(data: d) {
                 ZStack(alignment: .topTrailing) {
                     Color.black.ignoresSafeArea()
                     Image(uiImage: img).resizable().scaledToFit()
-                    ShareLink(item: JPEGFile(data: d), preview: SharePreview(item.title)) { Image(systemName: "square.and.arrow.up").padding(10).background(.ultraThinMaterial, in: Circle()) }.padding()
+                    ShareButton(item: JPEGFile(data: d)) { Image(systemName: "square.and.arrow.up").padding(10).background(.ultraThinMaterial, in: Circle()) }.shareTarget().padding()
                 }
             } else if let url = previewURL {
                 QuickLookSheet(url: url).onDisappear { try? FileManager.default.removeItem(at: url); previewURL = nil }
-            } else { Text(L("Couldn't open this item.")).padding() }
+            } else { Text(L(vault.unlocked ? "Couldn't open this item." : "The Vault locked itself. Unlock it and open this again.")).padding() }
         }
     }
 
@@ -85,7 +103,7 @@ struct VaultView: View {
             } label: {
                 HStack { if unlocking { BusySpinner().tint(.white) }; Label(L("Unlock"), systemImage: "faceid") }.frame(maxWidth: .infinity)
             }.primaryButton().disabled(unlocking)
-            if let e = vault.errorText { Text(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger).multilineTextAlignment(.center) }
+            if let e = vault.errorText { SayText(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger).multilineTextAlignment(.center) }
         }.frame(maxWidth: .infinity)
     }
 
@@ -110,14 +128,20 @@ struct VaultView: View {
             travelPack
 
             if vault.items.isEmpty { EmptyState(icon: "lock.open.fill", line: "Nothing here yet", sub: "Add a note, a secret, a photo straight from the camera, or a document.") }
-            ForEach(vault.items) { item in row(item) }
+            if vault.items.count > 5 {
+                TextField(L("Search the Vault"), text: $query).textFieldStyle(.handy).autocorrectionDisabled().accessibilityIdentifier("vault-search")
+            }
+            let shown = VaultStore.find(query, in: vault.items)
+            if shown.isEmpty, !vault.items.isEmpty { Text(L("Nothing by that name.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+            ForEach(shown) { item in row(item) }
+            deletedCard
 
             HStack {
-                Text("\(vault.items.count) item\(vault.items.count == 1 ? "" : "s") · \(SizeTarget.format(vault.totalBytes))").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                Text(L("\(vault.items.count) item\(vault.items.count == 1 ? "" : "s") · \(SizeTarget.format(vault.totalBytes))")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 Spacer()
                 Button { vault.lock(); thumbs = [:]; revealed = [] } label: { Label(L("Lock now"), systemImage: "lock.fill") }.compactButton()
             }
-            Text(L("Camera photos never touch the camera roll or iCloud. Copied secrets leave the clipboard after 30 s. Deleting shreds the file. Lost passcode = lost vault — there is no recovery, by design."))
+            Text(L("Camera photos never touch the camera roll or iCloud. Copied secrets leave the clipboard after 30 s. Deleted things stay in here, locked, for 30 days, then the file is shredded. Lost passcode = lost vault — there is no recovery, by design."))
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         }
     }
@@ -153,7 +177,7 @@ struct VaultView: View {
     }
 
     private func addButton(_ k: VaultStore.Item.Kind, _ label: String, _ icon: String) -> some View {
-        Button { adding = adding == k ? nil : k; title = ""; body_ = "" } label: { VStack(spacing: 4) { Image(systemName: icon); Text(label).font(HandyFont.micro) }.frame(maxWidth: .infinity, minHeight: 56) }.secondaryButton()
+        Button { adding = adding == k ? nil : k; title = ""; body_ = "" } label: { VStack(spacing: 4) { Image(systemName: icon); Text(L(label)).font(HandyFont.micro) }.frame(maxWidth: .infinity, minHeight: 56) }.secondaryButton()
     }
 
     private func composer(_ kind: VaultStore.Item.Kind) -> some View {
@@ -166,7 +190,7 @@ struct VaultView: View {
                     .padding(HandySpacing.s12).background(HandyColor.surface, in: RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
                     .overlay(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous).stroke(HandyColor.border, lineWidth: 1))
             } else {
-                TextEditor(text: $body_).frame(minHeight: 110).padding(HandySpacing.s8).scrollContentBackground(.hidden)
+                TextEditor(text: $body_).frame(minHeight: 110, maxHeight: 260).padding(HandySpacing.s8).scrollContentBackground(.hidden)
                     .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
                     .overlay(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous).stroke(HandyColor.border, lineWidth: 1))
             }
@@ -207,8 +231,8 @@ struct VaultView: View {
                 Button { copySecret(item.text) } label: { Image(systemName: "doc.on.doc").accessibilityLabel(L("Copy")) }.buttonStyle(.plain).foregroundStyle(HandyColor.accent)
             }
             Menu {
-                if item.kind == .note { Button { UIPasteboard.general.string = item.text; toast = "Copied" } label: { Label(L("Copy"), systemImage: "doc.on.doc") } }
-                if item.kind == .document || item.kind == .photo || item.kind == .video, let d = vault.data(for: item) { ShareLink(item: TextFileOrData(data: d, ext: item.fileExt ?? (item.kind == .video ? "mov" : "jpg")), preview: SharePreview(item.title)) { Label(L("Export"), systemImage: "square.and.arrow.up") } }
+                if item.kind == .note { Button { copySecret(item.text) } label: { Label(L("Copy"), systemImage: "doc.on.doc") } }
+                if item.kind == .document || item.kind == .photo || item.kind == .video, let d = vault.data(for: item) { ShareButton(item: TextFileOrData(data: d, ext: item.fileExt ?? (item.kind == .video ? "mov" : "jpg"))) { Label(L("Export"), systemImage: "square.and.arrow.up") }.shareTarget() }
                 if item.kind == .photo || item.kind == .document || item.kind == .video {
                     if item.expires != nil { Button { vault.setExpiry(item.id, expires: nil) } label: { Label(L("No expiry reminders"), systemImage: "bell.slash") } }
                     else if item.kind == .photo, let d = vault.data(for: item) { Button { readExpiry(item.id, d) } label: { Label(L("Read the expiry date"), systemImage: "calendar.badge.clock") } }
@@ -217,7 +241,8 @@ struct VaultView: View {
                     let inPack = TravelPack.belongs(title: item.title, expires: item.expires, chosen: item.travel)
                     Button { vault.setTravel(item.id, !inPack) } label: { Label(L(inPack ? "Take out of the travel pack" : "Add to the travel pack"), systemImage: "airplane") }
                 }
-                Button(role: .destructive) { vault.delete(item); thumbs[item.id] = nil; HandyHaptics.light() } label: { Label(L("Delete (shred)"), systemImage: "trash") }
+                if item.kind == .note || item.kind == .secret { Button { edit(item) } label: { Label(L("Change"), systemImage: "pencil") } }
+                Button(role: .destructive) { vault.delete(item); thumbs[item.id] = nil; HandyHaptics.light(); toast = L("Deleted. It's under Recently deleted, below, for 30 days.") } label: { Label(L("Delete"), systemImage: "trash") }
             } label: { Image(systemName: "ellipsis.circle").accessibilityLabel(L("More")).font(.nunito(size: 20)).foregroundStyle(HandyColor.textSecondary) }
         }
         .padding(HandySpacing.s12)
@@ -225,6 +250,34 @@ struct VaultView: View {
         .overlay(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous).stroke(HandyColor.border, lineWidth: 1))
         .contentShape(Rectangle())
         .onTapGesture { open(item) }
+    }
+
+    private func edit(_ item: VaultStore.Item) { draftTitle = item.title; draftText = item.text; editing = item }
+    /// What was typed is kept when the sheet closes, and when the app is left with it open.
+    private func commitEdit() {
+        guard let e = editing else { return }
+        if draftTitle != e.title || draftText != e.text { vault.edit(e.id, title: draftTitle, text: draftText) }
+        editing = nil; draftTitle = ""; draftText = ""
+    }
+
+    @ViewBuilder private var deletedCard: some View {
+        if !vault.deleted.isEmpty {
+            DisclosureGroup(isExpanded: $showDeleted) {
+                VStack(spacing: HandySpacing.s8) {
+                    ForEach(vault.deleted) { item in
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(item.title).font(HandyFont.body).foregroundStyle(HandyColor.textPrimary).lineLimit(1)
+                            Text(String(format: L("Shredded in %d days"), max(0, Int((VaultStore.keepDays - Date().timeIntervalSince(item.deletedAt ?? Date()) / 86_400).rounded(.up))))).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
+                            HStack(spacing: HandySpacing.s8) {
+                                Button(L("Put it back")) { vault.restore(item); HandyHaptics.success() }.compactButton().accessibilityIdentifier("vault-restore")
+                                Button(L("Shred now"), role: .destructive) { shredding = item }.textButton().font(HandyFont.caption)
+                            }
+                        }.frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                }.padding(.top, HandySpacing.s8)
+            } label: { Label("\(L("Recently deleted")) (\(vault.deleted.count))", systemImage: "trash").font(HandyFont.caption) }
+                .tint(HandyColor.accent).cardStyle(padding: HandySpacing.s12).accessibilityIdentifier("vault-deleted")
+        }
     }
 
     private func thumb(_ item: VaultStore.Item) -> UIImage? {
@@ -250,7 +303,7 @@ struct VaultView: View {
         case .photo: viewing = item
         case .document, .video: previewURL = vault.tempFile(for: item); if previewURL != nil { viewing = item }
         case .secret: if revealed.contains(item.id) { revealed.remove(item.id) } else { revealed.insert(item.id) }
-        case .note: UIPasteboard.general.string = item.text; toast = "Note copied"
+        case .note: edit(item)
         }
     }
 
@@ -270,7 +323,7 @@ struct VaultView: View {
 
     private func copySecret(_ s: String) {
         UIPasteboard.general.setItems([[UTType.utf8PlainText.identifier: s]], options: [.expirationDate: Date().addingTimeInterval(30), .localOnly: true])
-        toast = "Copied — clears from the clipboard in 30 s"; HandyHaptics.success()
+        toast = L("Copied — clears from the clipboard in 30 s"); HandyHaptics.success()
     }
 
     /// 30 Nov (Manan: swipe-select several at once, and "it was still visible in Photos"): any number of photos and
@@ -287,8 +340,8 @@ struct VaultView: View {
                 let isVideo = item.supportedContentTypes.contains { $0.conforms(to: .movie) }
                 let ext = item.supportedContentTypes.first { $0.conforms(to: isVideo ? .movie : .image) }?.preferredFilenameExtension ?? (isVideo ? "mov" : "jpg")
                 let when = Date().formatted(date: .abbreviated, time: .shortened)
+                let id = await vault.keepBlob(data, kind: isVideo ? .video : .photo, title: "\(L(isVideo ? "Video" : "Photo")) · \(when)", ext: ext)
                 let ok: Bool = await MainActor.run {
-                    let id = vault.addBlob(data, kind: isVideo ? .video : .photo, title: "\(L(isVideo ? "Video" : "Photo")) · \(when)", ext: ext)
                     if let id, !isVideo, items.count <= 5 { readExpiry(id, data) }
                     importing = (i + 1, items.count)
                     return id != nil
@@ -308,7 +361,10 @@ struct VaultView: View {
             guard status == .authorized || status == .limited else {
                 await MainActor.run { toast = L("Saved in the Vault, but it's still in Photos: Tenzy needs Photos access to take it out. Settings › Tenzy › Photos.") }; return
             }
-            let assets = PHAsset.fetchAssets(withLocalIdentifiers: saved, options: nil)
+            // A Live Photo, a slow-motion clip or an edited one is in the Vault as a plain file: its original stays in Photos.
+            var fine: [String] = []
+            PHAsset.fetchAssets(withLocalIdentifiers: saved, options: nil).enumerateObjects { a, _, _ in if !Shrinker.losesAsAFile(a) { fine.append(a.localIdentifier) } }
+            let whole = fine, left = saved.count - fine.count, assets = PHAsset.fetchAssets(withLocalIdentifiers: whole, options: nil)
             // Say what really happened: iPhone asks the person, and they can say no.
             var gone = false
             if assets.count > 0 {
@@ -318,8 +374,31 @@ struct VaultView: View {
             await MainActor.run {
                 if gone { toast = String(format: L("Locked %@ in the Vault and took them out of Photos."), what); DeletedNote.show(.photos) }
                 else { toast = String(format: L("Locked %@ in the Vault. Still in Photos — the delete wasn't confirmed."), what) }
+                if left > 0 { toast = (whole.isEmpty ? String(format: L("Locked %@."), what) : toast ?? "") + " " + String(format: L("%d also stay in Photos: Live Photos, slow motion and edited ones would lose something."), left) }
                 if failed > 0 { toast = (toast ?? "") + " " + String(format: L("%d couldn't be read — try those again."), failed) }
             }
+        }
+    }
+}
+
+/// A note or secret, read in full and changed. Closing it keeps what was typed.
+private struct VaultNoteSheet: View {
+    let secret: Bool
+    @Binding var title: String
+    @Binding var text: String
+    let done: () -> Void
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: HandySpacing.s12) {
+                TextField(L("Title"), text: $title).textFieldStyle(.handy)
+                TextEditor(text: $text).font(secret ? .system(.body, design: .monospaced) : HandyFont.body)
+                    .autocorrectionDisabled(secret).textInputAutocapitalization(secret ? .never : .sentences)
+                    .scrollContentBackground(.hidden).padding(HandySpacing.s8)
+                    .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
+                    .accessibilityIdentifier("vault-note-text")
+            }
+            .padding(HandySpacing.s16)
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Done"), action: done) } }
         }
     }
 }

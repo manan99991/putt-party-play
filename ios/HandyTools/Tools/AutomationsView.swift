@@ -146,6 +146,8 @@ struct AutomationsView: View {
         .background { if tab { TenzyBackdrop() } else { Ground() } }
         .accessibilityIdentifier("automations")
         .task { await load() }
+        .task { if tab { await countAll() } }
+        .onAppear { if tab { Task { await countAll() } } }
         .sheet(isPresented: $adding, onDismiss: { Task { await load() } }) {
             NewAutomationSheet(already: Set(rows.map(\.group.key))) { tool in adding = false; open(tool) }
         }
@@ -153,15 +155,23 @@ struct AutomationsView: View {
 
     /// My stuff: the tab's hero with what you have at a glance, then three tiles — your tools, everything they made, and
     /// the sheets they add to.
+    /// Counted off the main thread each time the tab shows. It was counted while drawing, on every redraw: every sheet, every
+    /// result and every deleted-contacts copy read again each time (22 Dec).
+    @State private var counts = (tools: 0, made: 0, sheets: 0, deleted: 0)
+    private func countAll() async {
+        counts = await Task.detached(priority: .userInitiated) {
+            (tools: ChainStore.load().count, made: RunHistory.all().count, sheets: RunningList.all().count, deleted: AppBin.all(purging: false).count + ContactsBin.bins().count)
+        }.value
+    }
     private var tabHeader: some View {
-        let toolCount = ChainStore.load().count
+        let toolCount = counts.tools
         let onCount = rows.count + rules.filter(\.on).count + SmartRunStore.shared.plans.values.filter(\.on).count
-        let made = RunHistory.all().count
+        let made = counts.made
         return VStack(alignment: .leading, spacing: HandySpacing.s16) {
             // The tab's hero, in Tenzy's colours, with what you have at a glance inside it. A row of zeros greets a new
             // person with emptiness (23 Nov audit): the counts show once there's something to count.
             // Three tabs (Manan, 25 Nov): the counts ARE the buttons. Tap one to see that list.
-            let sheetCount = RunningList.all().count
+            let sheetCount = counts.sheets
             TabHero(title: "My stuff", line: "Your helpers, autoruns, results and sheets, all in one place.", symbol: "tray.full.fill") {
                 HStack(spacing: 0) {
                     chip(toolCount, toolCount == 1 ? "helper" : "helpers", "mytools")
@@ -182,13 +192,25 @@ struct AutomationsView: View {
                 bigTile("Build a helper", "Start from one of ours or say what you need", "wand.and.stars", 0x7B5CFF, "buildhelper")
                 bigTile("Set an autorun", "Jobs Tenzy does for you each day, or a nudge at a time", "bolt.badge.clock.fill", 0xF97316, "smartruns")
             }
+            NavigationLink(value: "askstuff") {
+                HStack(spacing: HandySpacing.s8) {
+                    Image(systemName: "text.magnifyingglass").foregroundStyle(HandyColor.accent)
+                    Text(L("Ask your stuff")).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
+                    Spacer(minLength: 0)
+                    Image(systemName: "chevron.right").font(.caption).foregroundStyle(HandyColor.textSecondary)
+                }
+                .frame(minHeight: 44).padding(.horizontal, HandySpacing.s12)
+                .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("mine-askstuff")
             // Nothing deleted in Tenzy is gone for good (29 Nov, Manan): 30 days here, one tap to put back.
             NavigationLink(value: "recentlydeleted") {
                 HStack(spacing: HandySpacing.s8) {
                     Image(systemName: "arrow.uturn.backward.circle.fill").foregroundStyle(HandyColor.accent)
                     Text(L("Recently deleted")).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
                     Spacer(minLength: 0)
-                    let n = AppBin.all(purging: false).count + ContactsBin.bins().count
+                    let n = counts.deleted
                     if n > 0 { Text("\(n)").font(HandyFont.caption).monospacedDigit().foregroundStyle(HandyColor.textSecondary) }
                     Image(systemName: "chevron.right").font(.caption).foregroundStyle(HandyColor.textSecondary)
                 }
@@ -406,7 +428,7 @@ struct NewAutomationSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: HandySpacing.s16) {
-                    Text(L("Pick what Tenzy should look after. Everything runs on your phone."))
+                    Text(L("Pick what Tenzy should look after."))
                         .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
 
                     SectionLabel(text: L("When a count builds up"), icon: "chart.bar.fill")
@@ -417,11 +439,11 @@ struct NewAutomationSheet: View {
                         Label(L("Back up my contacts"), systemImage: "person.crop.circle.badge.checkmark").font(HandyFont.bodyStrong)
                         Text(L("A dated copy of everyone in Files, on the schedule you pick, with a nudge when it's saved."))
                             .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
-                        Picker(L("How often"), selection: $backup.frequency) {
+                        Segments(L("How often"), selection: $backup.frequency) {
                             ForEach([BackupFrequency.off, .weekly, .monthly, .quarterly] + (backup.frequency == .custom ? [.custom] : []), id: \.self) { f in
                                 Text(f == .custom ? String(format: L("Every %@ days"), String(backup.customDays ?? 0)) : L(f.title)).tag(f)
                             }
-                        }.pickerStyle(.segmented)
+                        }
                         if backup.frequency != .off {
                             Button {
                                 Task { await ContactBackupReminder.testRun(); testedBackup = true }

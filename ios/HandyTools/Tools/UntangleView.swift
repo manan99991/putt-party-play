@@ -28,6 +28,7 @@ struct UntangleView: View {
     @State private var arrivals: Set<String> = []          // "show my list when I get here" alerts that are set
     @State private var cardImage: UIImage?                    // the plan as a picture, while the share sheet is up
     @FocusState private var focused: Bool
+    @State private var ordering = false
 
     private let timer = Timer.publish(every: 30, on: .main, in: .common).autoconnect()
     private var trimmed: String { input.trimmingCharacters(in: .whitespacesAndNewlines) }
@@ -48,6 +49,7 @@ struct UntangleView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
+        .asksBeforeLeaving(plan == nil && !input.isEmpty, change: input)
     }
 
     var body: some View {
@@ -59,17 +61,20 @@ struct UntangleView: View {
                 }
             }
         }
-        .onChange(of: speech.transcript) { _, t in if speech.running, !t.isEmpty { input = t } }
+        .onChange(of: speech.transcript) { _, t in if speech.running || speech.closing, !t.isEmpty { input = t } }
         .onChange(of: shot) { _, item in readShot(item) }
         .onChange(of: detail) { _, _ in if plan != nil { build() } }
         .onChange(of: energy) { _, _ in if plan != nil { build() } }
         .onChange(of: startIn) { _, _ in if plan != nil { build() } }
         .onReceive(timer) { tick = $0 }
+        .onChange(of: plan) { _, p in UntanglePlan.keep(p, words: input) }
+        .sheet(isPresented: $ordering) { order }
         .onDisappear { speech.stop() }
         .onAppear {
             // Late at night the plan is for tomorrow (10 Dec, 11:21 PM on Manan's iPhone: "Done by 3:03 AM").
             if plan == nil, Self.isLate() { startIn = Self.tomorrow }
             if !seed.isEmpty, input.isEmpty { input = seed; build() }
+            else if plan == nil, input.isEmpty, let k = UntanglePlan.last() { input = k.words; plan = k.plan }
         }
         .sheet(item: Binding(get: { thinkAbout.map(ThinkSeed.init) }, set: { thinkAbout = $0?.text })) { s in
             NavigationStack {
@@ -84,7 +89,7 @@ struct UntangleView: View {
     private var inputCard: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
             TextEditor(text: $input).focused($focused)
-                .frame(minHeight: plan == nil ? 130 : 70).padding(HandySpacing.s8).scrollContentBackground(.hidden)
+                .frame(minHeight: plan == nil ? 130 : 70, maxHeight: 260).padding(HandySpacing.s8).scrollContentBackground(.hidden)
                 .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous).stroke(focused || speech.running ? HandyColor.accent : HandyColor.border, lineWidth: 1))
                 .overlay(alignment: .topLeading) {
@@ -106,8 +111,8 @@ struct UntangleView: View {
                 }
             if speech.running { Text(L("Listening… say everything you need to do, and how you feel.")).font(HandyFont.caption).foregroundStyle(HandyColor.accent) }
             if reading { ToolProgressBar(label: "Reading your screenshot…", showsTime: false) }
-            if let e = errorText ?? speech.errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
-            Button { speech.stop(); focused = false; build() } label: {
+            if let e = errorText ?? speech.errorText { SayText(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            Button { speech.stopNow(); focused = false; build() } label: {
                 Label(plan == nil ? L("Make my plan") : L("Re-plan"), systemImage: "sparkles").frame(maxWidth: .infinity)
             }.primaryButton().disabled(trimmed.isEmpty)
         }
@@ -123,7 +128,11 @@ struct UntangleView: View {
                 Label { Text(L(c)).font(HandyFont.caption) } icon: { Image(systemName: "cross.case.fill").foregroundStyle(HandyColor.danger) }
                     .cardStyle(padding: HandySpacing.s12)
             }
-            ForEach(p.steps) { s in stepCard(s, current: s.id == p.remaining.first?.id) }
+            if p.remaining.count > 1 { Button { ordering = true } label: { Label(L("Change the order"), systemImage: "arrow.up.arrow.down") }.textButton().accessibilityIdentifier("untangle-order") }
+            ForEach(p.steps) { s in
+                if let m = UntanglePlan.free(before: s, in: p) { Text(LF("Free: %@", duration(m))).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).padding(.leading, HandySpacing.s12) }
+                stepCard(s, current: s.id == p.remaining.first?.id)
+            }
             footer(p)
         }
     }
@@ -179,7 +188,7 @@ struct UntangleView: View {
                         Text(timeLine(s)).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
                     }
                     Spacer()
-                    if current { Text(L("Now")).font(HandyFont.micro.weight(.bold)).foregroundStyle(.white).padding(.horizontal, 8).padding(.vertical, 3).background(HandyColor.accent, in: Capsule()) }
+                    if current { Text(L("Now")).font(HandyFont.micro.weight(.bold)).foregroundStyle(HandyColor.onAccent).padding(.horizontal, 8).padding(.vertical, 3).background(HandyColor.accent, in: Capsule()) }
                 }
             }.buttonStyle(.plain)
 
@@ -194,7 +203,7 @@ struct UntangleView: View {
                 }
                 if let q = s.kind.placeQuery { placesBlock(q, step: s) }
                 Label { Text(L(s.feel)).font(HandyFont.caption.italic()) } icon: { Image(systemName: "sparkles").foregroundStyle(HandyColor.accent) }
-                if s.status != .done { checkIn(s) }
+                if s.status != .done { lengthRow(s); checkIn(s) }
             }
         }
         .cardStyle(padding: HandySpacing.s12)
@@ -207,6 +216,32 @@ struct UntangleView: View {
             Button { update { UntanglePlan.markDone(&$0, s.id) }; HandyHaptics.success() } label: { Label(L("Done"), systemImage: "checkmark") }.compactButton()
             Button { update { UntanglePlan.extend(&$0, s.id, by: 10) } } label: { Label(L("+10 min"), systemImage: "clock.arrow.circlepath") }.compactButton()
             Button { update { UntanglePlan.skip(&$0, s.id) } } label: { Text(L("Skip")) }.textButton()
+        }
+    }
+
+    /// Drag the steps still to do. One with its own time stays at that time.
+    private var order: some View {
+        NavigationStack {
+            List {
+                ForEach(plan?.steps ?? []) { s in HStack { Text(L(s.title)); Spacer(); Text(s.start.formatted(date: .omitted, time: .shortened)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) } }
+                    .onMove { from, to in update { p in let at = p.remaining.map(\.start).min() ?? p.startAt; UntanglePlan.move(&p, from: from, to: to, now: at) } }
+            }
+            .environment(\.editMode, .constant(.active)).navigationTitle(L("Change the order")).navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Done")) { ordering = false } } }
+        }
+    }
+    private func lengthRow(_ s: UntanglePlan.Step) -> some View {
+        HStack(spacing: HandySpacing.s8) {
+            Text(L("Takes")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+            Button { update { UntanglePlan.setLength(&$0, s.id, s.minutes - 5) } } label: { Image(systemName: "minus").accessibilityLabel(L("5 minutes less")) }.compactButton().disabled(s.minutes <= 5)
+            Text(duration(s.minutes)).font(HandyFont.bodyStrong).monospacedDigit().accessibilityIdentifier("step-length")
+            Button { update { UntanglePlan.setLength(&$0, s.id, s.minutes + (s.minutes >= 60 ? 15 : 5)) } } label: { Image(systemName: "plus").accessibilityLabel(L("5 minutes more")) }.compactButton()
+        }
+    }
+    private func toCalendar(_ p: UntanglePlan.Plan) {
+        Task { @MainActor in
+            do { let n = try await PlannerStore.toCalendar(events: UntanglePlan.events(p)); note = LF("%d added to Calendar.", n); HandyHaptics.success() }
+            catch { errorText = "Allow Calendars for Tenzy in Settings, then tap again." }
         }
     }
 
@@ -255,6 +290,7 @@ struct UntangleView: View {
     private func footer(_ p: UntanglePlan.Plan) -> some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
             Button { addToReminders(p) } label: { Label(L("Add the plan to Reminders, with alerts"), systemImage: "checklist").frame(maxWidth: .infinity) }.primaryButton()
+            Button { toCalendar(p) } label: { Label(L("Add the plan to Calendar"), systemImage: "calendar.badge.plus").frame(maxWidth: .infinity) }.secondaryButton().accessibilityIdentifier("untangle-calendar")
             Button { toggleNudges(p) } label: {
                 Label(nudges ? L("Check-ins on — I'll nudge you as each step starts") : L("Nudge me as each step starts"), systemImage: nudges ? "bell.badge.fill" : "bell")
                     .frame(maxWidth: .infinity)
@@ -263,10 +299,10 @@ struct UntangleView: View {
             HStack(spacing: HandySpacing.s8) {
                 Button { cardImage = UntanglePlanCard.image(p) } label: { Label(L("Share as a picture"), systemImage: "photo").frame(maxWidth: .infinity) }
                     .secondaryButton().accessibilityIdentifier("untangle-share-card")
-                ShareLink(item: UntanglePlan.text(p)) { Label(L("Share as text"), systemImage: "text.alignleft").frame(maxWidth: .infinity) }.secondaryButton()
+                ShareButton(item: UntanglePlan.text(p)) { Label(L("Share as text"), systemImage: "text.alignleft").frame(maxWidth: .infinity) }.secondaryButton()
             }
-            if let n = note { Text(L(n)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
-            Text(L("Made on your phone. What you type or say never leaves it — only your rough location is used for maps.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
+            if let n = note { SayText(n).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+            Text(L("To find places nearby, Apple Maps gets your location and what to look for. Tenzy keeps the plan on your phone.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
         }
         .sheet(isPresented: Binding(get: { cardImage != nil }, set: { if !$0 { cardImage = nil } })) {
             if let img = cardImage {
@@ -279,7 +315,7 @@ struct UntangleView: View {
                             .accessibilityLabel(L("Your plan as a picture"))
                     }
                     .safeAreaInset(edge: .bottom) {
-                        ShareLink(item: Image(uiImage: img), preview: SharePreview(L("My plan"), image: Image(uiImage: img))) {
+                        ShareButton(item: PictureFile(image: img, name: L("My plan"))) {
                             Label(L("Send or save the picture"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity)
                         }
                         .primaryButton().padding(HandySpacing.gutter).background(HandyColor.bg)
@@ -379,7 +415,7 @@ struct UntangleView: View {
         reading = true; errorText = nil
         Task {
             var text = ""
-            if let d = await item.loadData(), let img = UIImage(data: d) { text = await AIEngine.recognizeText(img) }
+            if let d = await item.loadData(), let img = BigPhoto.open(d) { text = await AIEngine.recognizeText(img) }
             await MainActor.run {
                 reading = false; shot = nil
                 if text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { errorText = "Couldn't read any text in that picture — try a clearer screenshot." }

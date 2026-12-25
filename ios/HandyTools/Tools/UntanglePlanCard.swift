@@ -24,7 +24,7 @@ struct UntanglePlanCard: View {
                         in: RoundedRectangle(cornerRadius: 20, style: .continuous))
 
             VStack(alignment: .leading, spacing: 0) {
-                ForEach(Array(shown.prefix(14).enumerated()), id: \.element.id) { i, s in
+                ForEach(Array(shown.enumerated()), id: \.element.id) { i, s in
                     HStack(alignment: .top, spacing: 12) {
                         Text(s.start.formatted(date: .omitted, time: .shortened))
                             .font(.nunito(size: 13, weight: .semibold).monospacedDigit()).foregroundStyle(Color(hex: 0x6B6B78))
@@ -32,7 +32,7 @@ struct UntanglePlanCard: View {
                         VStack(spacing: 0) {
                             Circle().fill(s.isRest ? Color(hex: 0x9AD3B0) : (s.status == .done ? Color(hex: 0x2E7D32) : Color(hex: 0x5B4BDB)))
                                 .frame(width: 12, height: 12).padding(.top, 3)
-                            if i < min(shown.count, 14) - 1 { Rectangle().fill(Color(hex: 0xE2E0EE)).frame(width: 2).frame(maxHeight: .infinity) }
+                            if i < shown.count - 1 { Rectangle().fill(Color(hex: 0xE2E0EE)).frame(width: 2).frame(maxHeight: .infinity) }
                         }
                         VStack(alignment: .leading, spacing: 3) {
                             HStack(spacing: 6) {

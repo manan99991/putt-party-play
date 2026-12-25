@@ -16,7 +16,7 @@ import SwiftOGG   // libopus/libogg: decodes WhatsApp/Telegram Ogg-Opus voice no
 enum ChainMedia {
     /// Speech is only ever recognised on the phone. A phone (or language) without on-device recognition can't use
     /// these steps, because Tenzy never sends a recording away.
-    static let canTranscribe: Bool = (SFSpeechRecognizer(locale: Locale.current) ?? SFSpeechRecognizer())?.supportsOnDeviceRecognition == true
+    static let canTranscribe: Bool = SpeechTranscriber.isAvailable || (SFSpeechRecognizer(locale: Locale.current) ?? SFSpeechRecognizer())?.supportsOnDeviceRecognition == true
 
     static func unavailable(_ b: Block) -> String? {
         switch b {
@@ -47,12 +47,15 @@ enum ChainMedia {
                 if !text.isEmpty, !heard.cantDo.isEmpty {
                     text += "\n\n(" + "This phone can't write out \(heard.cantDo.joined(separator: ", ")) on the device, so those parts may be missing or spelled as English." + ")"
                 }
-                return text.isEmpty ? .failure(.invalid("\(b.title) didn't hear any words in that recording.")) : .success(.text(text))
+                hear(text)
+                return text.isEmpty ? .failure(.invalid(LF("%@ didn't hear any words in that recording.", L(b.title)))) : .success(.text(text))
             }
 
         case (.readAloud, .text(let t)):
-            let words = String(t.trimmingCharacters(in: .whitespacesAndNewlines).prefix(20_000))
+            // All of it, or a plain word that it's too much: it used to stop at 20,000 letters without saying so.
+            let words = t.trimmingCharacters(in: .whitespacesAndNewlines)
             guard !words.isEmpty else { return .failure(.nothingFound(b)) }
+            guard words.count <= 300_000 else { return .failure(.invalid("That's too long to read aloud in one go. Pick fewer pages and try again.")) }
             guard let url = await speak(words, rate: ttsRate(step.settings["speed"]), voice: step.settings["voice"]), let d = try? Data(contentsOf: url), !d.isEmpty else {
                 return .failure(.invalid("Read it aloud couldn't make the audio on this phone. Check that a voice is installed in Settings, under Accessibility, Spoken Content."))
             }
@@ -65,16 +68,21 @@ enum ChainMedia {
             let from = NLLanguageGuess.language(of: words)
             if let from, from.hasPrefix(to) { return .success(.text(words)) }      // already in that language
             guard let out = await TranslateBridge.run(words, from: from, to: to), !out.isEmpty else {
-                return .failure(.invalid("Translate couldn't finish. Keep Tenzy open, and if the phone asks to download \(ChainText.languageName(to)), allow it once. After that it works with no connection."))
+                return .failure(.invalid(LF("Translate couldn't finish. Keep Tenzy open, and if the phone asks to download %@, allow it once. After that it works with no connection.", L(ChainText.languageName(to)))))
             }
             return .success(.text(out))
 
         case (.rewrite, .text(let t)):
-            let words = String(t.trimmingCharacters(in: .whitespacesAndNewlines).prefix(6000))
+            let words = t.trimmingCharacters(in: .whitespacesAndNewlines)
             guard !words.isEmpty else { return .failure(.nothingFound(b)) }
             let ask = ChainText.rewriteAsk(ChainText.rewriteStyle(step.settings["style"]))
-            guard let out = try? await AIEngine.run(instructions: ask, prompt: words), !out.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return .failure(.failed(b)) }
-            return .success(.text(out.trimmingCharacters(in: .whitespacesAndNewlines)))
+            // The model reads a page or so at a time, so a long text goes to it in pieces and comes back whole. It used to be cut at 6,000 letters.
+            var done: [String] = []
+            for piece in pieces(words, limit: 5_000) {
+                guard let out = try? await AIEngine.run(instructions: ask, prompt: piece).trimmingCharacters(in: .whitespacesAndNewlines), !out.isEmpty else { return .failure(.failed(b)) }
+                done.append(out)
+            }
+            return .success(.text(done.joined(separator: "\n\n")))
 
         case (.videoTrim, .video(let url)):
             let length = await VideoEngine.duration(url)
@@ -88,7 +96,7 @@ enum ChainMedia {
             // The first six seconds. Put "Keep the start or the end" before this step to pick another part.
             let length = await VideoEngine.duration(url)
             let look = ChainText.videoGifLook(step.settings["look"])
-            guard let gif = await tenzyGIFFromVideo(url: url, start: 0, duration: min(max(length, 0.2), look.secs), fps: look.fps, speed: look.speed, maxDim: look.dim),
+            guard let gif = await tenzyGIFFromVideo(url: url, start: 0, duration: min(max(length, 0.2), ChainText.videoGifSecs(step.settings)), fps: look.fps, speed: look.speed, maxDim: look.dim),
                   let d = try? Data(contentsOf: gif) else { return .failure(.failed(b)) }
             return .success(.file(d, ext: "gif"))
 
@@ -104,6 +112,13 @@ enum ChainMedia {
             }
             let wav = (voiceID.flatMap { id in characters[id].flatMap { revoiceDSP(src, $0, voice: id) } })
                 ?? revoice(src, rate: ChainText.voiceRate(voiceID))
+            // Too long to hold at once: made in parts, joined where it's quiet, and kept as an M4A (a WAV of two hours is over 600 MB).
+            if wav == nil, seconds(src) >= 1_800 {
+                await MainActor.run { RunProgress.shared.begin() }
+                let out = await longVoice(src, voice: voiceID) { f in Task { @MainActor in RunProgress.shared.set(f) } }
+                await MainActor.run { RunProgress.shared.end() }
+                if let out, let d = try? Data(contentsOf: out) { try? FileManager.default.removeItem(at: out); return .success(.file(d, ext: "m4a")) }
+            }
             guard let wav else {
                 return .failure(.invalid("Change the voice couldn't read that recording. Try another one."))
             }
@@ -127,6 +142,7 @@ enum ChainMedia {
         case (.postTo, .video(let url)):
             // The video goes on as it is: the finish is Post it's own card, which makes it ready for the platform
             // (shape, length or story pieces, size) and opens the app — exactly as the Post it tool does.
+            guard await VideoFacts.read(url) != nil else { return .failure(.failed(b)) }      // a damaged video isn't "ready to post"
             return .success(.video(url))
 
         case (.videoLoop, .video(let url)):
@@ -191,6 +207,53 @@ enum ChainMedia {
         }
     }
 
+    /// `text` in pieces of at most `limit` letters, cut between paragraphs, else between sentences; nothing is left out.
+    static func pieces(_ text: String, limit: Int) -> [String] {
+        guard text.count > limit else { return [text] }
+        var out: [String] = [], now = ""
+        func add(_ s: String, _ gap: String) { if !now.isEmpty, now.count + s.count + gap.count > limit { out.append(now); now = "" }; now += (now.isEmpty ? "" : gap) + s }
+        for p in text.components(separatedBy: "\n\n") where !p.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            if p.count <= limit { add(p, "\n\n"); continue }
+            for (i, w) in p.split(separator: " ", omittingEmptySubsequences: false).enumerated() {
+                // A new piece starts after a full stop once there's enough in this one.
+                if now.count > limit * 3 / 4, let l = now.last, ".!?。！？।".contains(l) { out.append(now); now = "" }
+                add(String(w), i == 0 ? "\n\n" : " ")
+            }
+        }
+        if !now.isEmpty { out.append(now) }
+        return out
+    }
+
+    /// The scam checker's second opinion from the phone's own model, as Message Shield has it: the step said less than the tool (24 Dec). nil when there is
+    /// no model or it says nothing useful.
+    static func scamOpinion(_ text: String) async -> (verdict: ScamAnalyzer.Verdict, words: String)? {
+        // A long one is read piece by piece and the worst answer stands: a scam's link sits at the end as often as at the start (24 Dec).
+        var worst: (verdict: ScamAnalyzer.Verdict, words: String)?
+        for p in pieces(text, limit: 4_000) {
+            if Task.isCancelled { break }
+            guard let o = await scamPiece(p) else { continue }
+            if o.verdict == .likelyScam { return o }
+            if worst == nil || (o.verdict == .suspicious && worst?.verdict != .suspicious) { worst = o }
+        }
+        return worst
+    }
+    private static func scamPiece(_ text: String) async -> (verdict: ScamAnalyzer.Verdict, words: String)? {
+        guard AIEngine.isAvailable, let reply = try? await AIEngine.run(instructions: ScamVerdictCard.aiInstructions, prompt: "Message received:\n" + text, timeout: 30, permissive: true),
+              let v = ScamVerdictCard.readAIVerdict(from: reply) else { return nil }
+        return (v, ScamVerdictCard.aiReadable(reply))
+    }
+
+    /// What was said in a recording, remembered for the next step: people commit to things in other words than a list does.
+    nonisolated(unsafe) private static var heard: Set<Int> = []
+    private static let heardLock = NSLock()
+    static func hear(_ t: String) { heardLock.lock(); heard.insert(t.hashValue); heardLock.unlock() }
+    /// The tasks in something said, found the way Meeting Notes finds them; nil for text that wasn't spoken, or when nothing was found.
+    static func spokenTasks(_ t: String) async -> [String]? {
+        heardLock.lock(); let was = heard.contains(t.hashValue); heardLock.unlock(); guard was else { return nil }
+        let r = await MeetingDigest.onDevice(t) { _, _ in } ?? MeetingDigest.builtIn(t)
+        return r.actions.isEmpty ? nil : r.actions.map(\.line)
+    }
+
     /// The speaking rate for "Read it aloud", from the tool's speed option. Normal is the device default.
     static func ttsRate(_ speed: String?) -> Float {
         let d = AVSpeechUtteranceDefaultSpeechRate
@@ -227,11 +290,11 @@ enum ChainMedia {
         return (await Deadline.run(limit) { @MainActor in await reader.exportAudio() }) ?? nil
     }
 
-    /// The recording played faster (higher, like a chipmunk) or slower (deeper), as a .wav file. At most the first ten minutes.
+    /// The recording played faster (higher, like a chipmunk) or slower (deeper), as a .wav file. Longer than half an hour goes through `longVoice`.
     static func revoice(_ url: URL, rate: Double) -> Data? {
-        guard rate > 0, let file = try? AVAudioFile(forReading: url) else { return nil }
+        guard rate > 0, seconds(url) < 1_800, let file = SoundFile.open(url) else { return nil }
         let format = file.processingFormat
-        let limit = Int(min(file.length, Int64(format.sampleRate * 600)))
+        let limit = Int(file.length)
         let lanes = max(1, Int(format.channelCount))
         guard limit > 0, let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: 65_536) else { return nil }
         var pcm: [UInt8] = []
@@ -288,9 +351,10 @@ enum ChainMedia {
     /// Auto-tune's correction, in cents, for each `step` frames of the recording: the distance from the voice's pitch
     /// there to the nearest note of the major scale (C), so speech steps from note to note like a sung line. Silent or
     /// breathy stretches keep the last correction, so nothing jumps between words.
-    static func autotuneCurve(file url: URL, frames: Int64, step: Int) -> [Float] {
-        guard let f = try? AVAudioFile(forReading: url),
-              let buf = AVAudioPCMBuffer(pcmFormat: f.processingFormat, frameCapacity: AVAudioFrameCount(frames)),
+    static func autotuneCurve(file url: URL, from: AVAudioFramePosition = 0, frames: Int64, step: Int) -> [Float] {
+        guard let f = SoundFile.open(url) else { return [] }
+        f.framePosition = from
+        guard let buf = AVAudioPCMBuffer(pcmFormat: f.processingFormat, frameCapacity: AVAudioFrameCount(frames)),
               (try? f.read(into: buf, frameCount: AVAudioFrameCount(frames))) != nil, let ch = buf.floatChannelData else { return [] }
         let n = Int(buf.frameLength), lanes = Int(buf.format.channelCount), rate = buf.format.sampleRate
         var mono = [Float](repeating: 0, count: n)
@@ -302,11 +366,66 @@ enum ChainMedia {
     /// on the phone (no playback, nothing uploaded). Returns 16-bit mono WAV, or nil so the caller falls back to
     /// the simple varispeed path — any failure is graceful, never a crash.
     static func revoiceDSP(_ url: URL, _ c: VoiceCharacter, voice: String = "", maxSeconds: Double? = nil) -> Data? {
-        guard let file = try? AVAudioFile(forReading: url) else { return nil }
+        guard maxSeconds != nil || seconds(url) < 1_800, let (samples, rate) = shaped(url, c, voice: voice, count: maxSeconds) else { return nil }
+        var pcm = [UInt8](); pcm.reserveCapacity(samples.count * 2)
+        for v in samples {
+            let s16 = Int16(max(-1, min(1, v)) * 32767)
+            pcm.append(UInt8(truncatingIfNeeded: s16)); pcm.append(UInt8(truncatingIfNeeded: s16 >> 8))
+        }
+        return Data(ChainText.wavHeader(sampleRate: Int(rate.rounded()), channels: 1, dataBytes: pcm.count)) + Data(pcm)
+    }
+
+    static func seconds(_ url: URL) -> Double { (SoundFile.open(url)).map { Double($0.length) / max(1, $0.processingFormat.sampleRate) } ?? 0 }
+
+    /// A recording of any length in a voice, as an M4A: about ten minutes at a time, cut where nobody speaks, so a two-hour one costs no more memory than a short
+    /// one. (24 Dec: over half an hour was refused.)
+    static func longVoice(_ url: URL, voice: String?, part: Double = 600, progress: ((Double) -> Void)? = nil) async -> URL? {
+        let r = Float(ChainText.voiceRate(voice)), c = voice.flatMap { characters[$0] } ?? VoiceCharacter(pitchCents: 1_200 * log2(r), distortion: nil, wet: 0, rate: r)
+        let whole = seconds(url); guard whole > 0 else { return nil }
+        let out = VideoEngine.tempURL("m4a"); var file: AVAudioFile?, at = 0.0, tail: [Float] = []
+        while at < whole - 0.02 {
+            if Task.isCancelled { file = nil; try? FileManager.default.removeItem(at: out); return nil }
+            let end = at + part >= whole - part / 20 ? whole : max(at + part / 2, quiet(url, near: at + part))      // always onwards
+            let ok: Bool = autoreleasepool {
+                guard let made = shaped(url, c, voice: voice ?? "", from: at, count: end - at) else { return false }
+                var x = made.0; let rate = made.1
+                if file == nil { file = try? AVAudioFile(forWriting: out, settings: AudioStream.settings(.m4a, rate: rate, channels: 1)) }
+                guard let f = file else { return false }
+                for i in 0..<min(tail.count, x.count) { x[i] = max(-1, min(1, x[i] + tail[i])) }        // the room's echo runs on under the next part
+                let own = end >= whole ? x.count : min(x.count, Int((end - at) / Double(max(0.5, min(2, c.rate))) * rate))
+                tail = Array(x[own...])
+                var k = 0
+                while k < own {
+                    let n = min(65_536, own - k); guard let b = AVAudioPCMBuffer(pcmFormat: f.processingFormat, frameCapacity: AVAudioFrameCount(n)), let ch = b.floatChannelData else { return false }
+                    for i in 0..<n { ch[0][i] = x[k + i] }; b.frameLength = AVAudioFrameCount(n); k += n
+                    do { try f.write(from: b) } catch { return false }
+                }
+                return true
+            }
+            guard ok else { file = nil; try? FileManager.default.removeItem(at: out); return nil }
+            at = end; progress?(min(0.99, at / whole))
+        }
+        file = nil; return out
+    }
+    /// The quietest moment near `t`.
+    private static func quiet(_ url: URL, near t: Double) -> Double {
+        guard let f = SoundFile.open(url) else { return t }
+        let rate = f.processingFormat.sampleRate, reach = min(10, t / 4), from = max(0, t - reach), step = Int(rate / 10)
+        f.framePosition = AVAudioFramePosition(from * rate)
+        guard let b = AVAudioPCMBuffer(pcmFormat: f.processingFormat, frameCapacity: AVAudioFrameCount(2 * reach * rate)), (try? f.read(into: b, frameCount: b.frameCapacity)) != nil, let ch = b.floatChannelData, Int(b.frameLength) > step * 4 else { return t }
+        var best = (Float.greatestFiniteMagnitude, t)
+        for k in 0..<(Int(b.frameLength) / step) { var e: Float = 0; for i in (k * step)..<((k + 1) * step) { e += abs(ch[0][i]) }; if e < best.0 { best = (e, from + (Double(k) + 0.5) / 10) } }
+        return best.1
+    }
+
+    /// One stretch of the recording in the voice, as plain samples.
+    private static func shaped(_ url: URL, _ c: VoiceCharacter, voice: String, from: Double = 0, count: Double?) -> ([Float], Double)? {
+        guard let file = SoundFile.open(url) else { return nil }
         let format = file.processingFormat
-        guard format.sampleRate > 0, file.length > 0, file.length < Int64(format.sampleRate * 1800) else { return nil }
+        let start = AVAudioFramePosition(from * format.sampleRate)
+        guard format.sampleRate > 0, file.length > start else { return nil }
         // A preview renders just the opening seconds; the result renders it all.
-        let inFrames = maxSeconds.map { min(file.length, Int64(format.sampleRate * $0)) } ?? file.length
+        let inFrames = count.map { min(file.length - start, Int64(format.sampleRate * $0)) } ?? file.length - start
         let rate = max(0.5, min(2, c.rate))
         let outFrames = Int64(Double(inFrames) / Double(rate)) + (c.reverb != nil ? Int64(format.sampleRate * 1.2) : 0)
         let engine = AVAudioEngine()
@@ -330,8 +449,8 @@ enum ChainMedia {
         } catch { return nil }
         defer { engine.stop() }
         // Auto-tune: how far each stretch must move to land on a note, set on the pitch unit as it renders.
-        let curve: [Float] = voice == "autotune" ? autotuneCurve(file: url, frames: inFrames, step: 1024) : []
-        player.scheduleSegment(file, startingFrame: 0, frameCount: AVAudioFrameCount(inFrames), at: nil)
+        let curve: [Float] = voice == "autotune" ? autotuneCurve(file: url, from: start, frames: inFrames, step: 1024) : []
+        player.scheduleSegment(file, startingFrame: start, frameCount: AVAudioFrameCount(inFrames), at: nil)
         player.play()
         guard let render = AVAudioPCMBuffer(pcmFormat: engine.manualRenderingFormat, frameCapacity: 1024) else { return nil }
         let lanes = max(1, Int(engine.manualRenderingFormat.channelCount))
@@ -354,13 +473,7 @@ enum ChainMedia {
         guard !mono.isEmpty else { return nil }
         // The character itself — ring-modulated robot, radio with static, echoing cave… — then levelled.
         let sampleRate = engine.manualRenderingFormat.sampleRate
-        let shaped = VoiceFX.apply(voice, mono, rate: sampleRate)
-        var pcm = [UInt8](); pcm.reserveCapacity(shaped.count * 2)
-        for v in shaped {
-            let s16 = Int16(max(-1, min(1, v)) * 32767)
-            pcm.append(UInt8(truncatingIfNeeded: s16)); pcm.append(UInt8(truncatingIfNeeded: s16 >> 8))
-        }
-        return Data(ChainText.wavHeader(sampleRate: Int(sampleRate.rounded()), channels: 1, dataBytes: pcm.count)) + Data(pcm)
+        return (VoiceFX.apply(voice, mono, rate: sampleRate), sampleRate)
     }
 
     /// Soundboard: apply one named character voice to an already-readable audio file, returning 16-bit mono WAV.
@@ -372,7 +485,7 @@ enum ChainMedia {
     /// 4 Dec: the voice renderer opens plain audio files only, so the sound inside a video (or any format AVAudioFile can't
     /// open) failed with "That voice couldn't be made". Everything is first turned into a plain WAV here, any length.
     static func voiceSource(_ url: URL) async -> URL? {
-        if let f = try? AVAudioFile(forReading: url), f.length > 0 { return url }
+        if let f = SoundFile.open(url), f.length > 0 { return url }
         guard case .success(let wav) = await AudioEdit.edit(url, options: AudioEdit.Options(), format: .wav) else { return nil }
         return wav
     }
@@ -382,14 +495,19 @@ enum ChainMedia {
         return revoiceDSP(url, c, voice: voice, maxSeconds: seconds)
     }
 
+    /// The file with its ending: a WAV, or an M4A when it's over half an hour.
+    static func voiced(_ url: URL, voice: String, progress: ((Double) -> Void)? = nil) async -> (Data, String)? {
+        if let d = soundboardVoice(url, voice: voice) { return (d, "wav") }
+        guard seconds(url) >= 1_800, let out = await longVoice(url, voice: voice, progress: progress) else { return nil }
+        defer { try? FileManager.default.removeItem(at: out) }
+        return (try? Data(contentsOf: out)).map { ($0, "m4a") }
+    }
     static func soundboardVoice(_ url: URL, voice: String) -> Data? {
         if let c = characters[voice], let dsp = revoiceDSP(url, c, voice: voice) { return dsp }
         return revoice(url, rate: ChainText.voiceRate(voice))
     }
 
-    /// The same video played slower or faster. It comes out without sound, since sound at another speed is only noise.
-    /// Faster or slower, sound kept: voices keep their natural pitch (no chipmunk, no growl), the picture is turned
-    /// upright. (It used to drop the sound entirely.)
+    /// The same video slower or faster, in its own size and quality, sound in step at its natural pitch (see `Respeed`).
     static func respeed(_ url: URL, rate: Double) async -> URL? {
         guard rate > 0 else { return nil }
         await MainActor.run { RunProgress.shared.begin() }
@@ -440,7 +558,7 @@ enum ChainMedia {
         let comp = AVMutableVideoComposition(asset: asset) { request in
             request.finish(with: change(request.sourceImage, request.compositionTime.seconds), context: nil)
         }
-        comp.renderSize = size(comp.renderSize)
+        comp.renderSize = size(comp.renderSize); comp.inStandardColor()
         guard let session = AVAssetExportSession(asset: asset, presetName: AVAssetExportPresetHighestQuality) else { return nil }
         let out = VideoEngine.tempURL("mp4")
         session.outputURL = out; session.outputFileType = .mp4; session.videoComposition = comp; session.metadata = []
@@ -497,6 +615,11 @@ final class Once<T>: @unchecked Sendable {
         waiting = c
         lock.unlock()
     }
+    /// The value, or `other` the moment the job around it is stopped.
+    func value(ifStopped other: T) async -> T {
+        nonisolated(unsafe) let o = other
+        return await withTaskCancellationHandler { await withCheckedContinuation { wait($0) } } onCancel: { finish(o) }  // waits: every caller sets its own time limit
+    }
     var isFinished: Bool { lock.lock(); defer { lock.unlock() }; return done }
     func finish(_ v: T) {
         lock.lock()
@@ -518,15 +641,21 @@ enum Transcriber {
     }
     enum Problem: Error {
         case denied, unavailable, nothing, recognizerFailed
+        /// The file itself can't be played: damaged, empty, or not finished downloading.
+        case damaged
+        /// The language asked for isn't one this phone can write out.
+        case language(String)
         func words(for b: Block) -> String {
             switch self {
-            case .denied: return "\(b.title) needs permission to recognise speech. Allow Speech Recognition for Tenzy in Settings, then run this again."
-            case .unavailable: return "\(b.title) isn't available on this phone right now. Speech can't be turned into text on the phone in its language."
+            case .damaged: return L("That recording can't be played. It may be damaged, or not have finished downloading.")
+            case .denied: return LF("%@ needs permission to recognise speech. Allow Speech Recognition for Tenzy in Settings, then run this again.", L(b.title))
+            case .unavailable: return LF("%@ isn't available on this phone right now. Speech can't be turned into text on the phone in its language.", L(b.title))
+            case .language(let name): return LF("%1$@ can't do %2$@ on this phone by itself, and Tenzy never sends a recording away. Pick another spoken language.", L(b.title), name)
             // On-device dictation erroring out (model still downloading, or Dictation turned off) looks just
             // like "no words" to the user — so say what's really wrong and how to fix it, and don't blame
             // their recording.
-            case .recognizerFailed: return "\(b.title) couldn't run on-device dictation — your recording is fine. Turn on Dictation in Settings › General › Keyboard, let the language finish downloading, then run this again."
-            case .nothing: return "\(b.title) didn't find any speech in that recording. If it has talking in it, make sure Dictation is on in Settings › General › Keyboard and try again."
+            case .recognizerFailed: return LF("%@ couldn't run on-device dictation — your recording is fine. Turn on Dictation in Settings › General › Keyboard, let the language finish downloading, then run this again.", L(b.title))
+            case .nothing: return LF("%@ didn't find any speech in that recording. If it has talking in it, make sure Dictation is on in Settings › General › Keyboard and try again.", L(b.title))
             }
         }
     }
@@ -592,20 +721,27 @@ enum Transcriber {
         #endif
     }
 
+    /// Whether there is a recording in the file at all. Asked before anything else: 22 Dec, a damaged or empty file was
+    /// handed to the recogniser, which never answered, so the tool worked for ever.
+    static func opens(_ url: URL) async -> Bool {
+        guard ((try? url.resourceValues(forKeys: [.fileSizeKey]))?.fileSize ?? 0) > 0 else { return false }
+        if oggOpusExts.contains(url.pathExtension.lowercased()) || needsTranscode(url.pathExtension) { return true }     // judged once it's decoded
+        let a = AVURLAsset(url: url)
+        guard let tracks = try? await a.loadTracks(withMediaType: .audio), !tracks.isEmpty, let d = try? await a.load(.duration) else { return false }
+        return d.seconds > 0.05 || !d.seconds.isFinite
+    }
+
     static func readableAudioURL(for url: URL) async -> URL {
         // WhatsApp/Telegram voice notes (Ogg-Opus) are decoded to .m4a up front; the result then flows through
         // the normal readable path. If the decode fails we fall through to the old behaviour rather than crash.
         if oggOpusExts.contains(url.pathExtension.lowercased()), let decoded = oggOpusToM4A(url) { return decoded }
-        guard needsTranscode(url.pathExtension) else { return url }
+        guard needsTranscode(url.pathExtension) || (!SoundFile.steps(url) && (try? AVAudioFile(forReading: url)) != nil) else { return url }
         let asset = AVURLAsset(url: url)
         guard let export = AVAssetExportSession(asset: asset, presetName: AVAssetExportPresetAppleM4A) else { return url }
         let out = FileManager.default.temporaryDirectory.appendingPathComponent("tenzy-stt-\(UUID().uuidString).m4a")
         export.outputURL = out
         export.outputFileType = .m4a
-        await withCheckedContinuation { (cont: CheckedContinuation<Void, Never>) in
-            export.exportAsynchronously { cont.resume() }
-        }
-        return export.status == .completed ? out : url
+        return await ExportGuard.run(export) ? out : url
     }
 
     /// Number of windows a recording of `frames` at `sampleRate` is split into. It always covers the
@@ -656,7 +792,7 @@ enum Transcriber {
     static func waitFor(seconds: Double) -> Double { min(60, max(8, seconds * 1.5 + 8)) }
 
     private static func probe(_ recognizer: SFSpeechRecognizer, url: URL) async -> (text: String, sure: Double) {
-        guard let file = try? AVAudioFile(forReading: url) else { return ("", 0) }
+        guard let file = SoundFile.open(url) else { return ("", 0) }
         let fmt = file.processingFormat
         let req = SFSpeechAudioBufferRecognitionRequest()
         req.requiresOnDeviceRecognition = true; req.shouldReportPartialResults = false
@@ -681,18 +817,23 @@ enum Transcriber {
         // A recogniser that never answers just loses the comparison — it doesn't hold the job up. With no speech in it,
         // a stretch can get no answer at all, so the wait matches the audio's length instead of a flat minute.
         DispatchQueue.global().asyncAfter(deadline: .now() + waitFor(seconds: Double(read) / fmt.sampleRate)) { box.task?.cancel(); once.finish(("", 0)) }
-        let r = await withCheckedContinuation { once.wait($0) }
+        let r = await once.value(ifStopped: ("", 0))
+        box.task?.cancel()
         return (r.0, r.1)
     }
 
     static func listen(to url: URL, locale: Locale = .current, detect: Bool = false) async -> Result<Heard, Problem> {
+        guard await opens(url), await AudioStream.plays(url) else { return .failure(.damaged) }
         var cantDo: [String] = []
         var also: SFSpeechRecognizer? = nil
         let asked = Once<SFSpeechRecognizerAuthorizationStatus>()
         Permission.speech { asked.finish($0) }
-        let status = await withCheckedContinuation { asked.wait($0) }
+        // The phone's own question is on the screen for as long as a person needs. It can't be shown while Tenzy works in the background: then it ends here with the reason.
+        let status = await Deadline.run(120 * Deadline.scale) { await withCheckedContinuation { asked.wait($0) } }  // waits: a person
         guard status == .authorized else { return .failure(.denied) }
         var locale = locale
+        // A language chosen by name is that language or nothing: never someone's Vietnamese forced through English.
+        if !detect, locale != .current, !(await SpokenLanguages.canWrite(locale)) { return .failure(.language(SpokenLanguages.name(locale))) }
         if detect {
             // Which language is it? Try the first stretch in each of the person's languages and keep the one the
             // phone is surest about, instead of forcing Hindi or Spanish speech through English ("Mama mama mama").
@@ -749,7 +890,7 @@ enum Transcriber {
         // memos are already .m4a and pass straight through.
         let readURL = await readableAudioURL(for: url)
         defer { if readURL != url { try? FileManager.default.removeItem(at: readURL) } }
-        guard let file = try? AVAudioFile(forReading: readURL) else { return .failure(.nothing) }
+        guard let file = SoundFile.open(readURL) else { return .failure(.nothing) }
         let fmt = file.processingFormat
         let total = file.length
         guard total > 0, fmt.sampleRate > 0 else { return .failure(.nothing) }
@@ -763,6 +904,7 @@ enum Transcriber {
         var parts: [String] = []
         var allWords: [(text: String, start: Double, end: Double)] = []   // timed words, for captions
         let recogError = Flag()
+        var silent = 0
         let listeners = [recognizer] + (also.map { [$0] } ?? [])
         while file.framePosition < total {
             if Task.isCancelled { break }
@@ -798,10 +940,13 @@ enum Transcriber {
             }
             for req in reqs { req.endAudio() }
             // A recogniser that never answers for a stretch just gives that stretch up; the job carries on.
-            let wait = waitFor(seconds: Double(read) / fmt.sampleRate)
+            let wait = (silent >= 3 ? 8 : waitFor(seconds: Double(read) / fmt.sampleRate)) * Deadline.scale
             for (box, once) in zip(boxes, waits) { DispatchQueue.global().asyncAfter(deadline: .now() + wait) { box.task?.cancel(); once.finish(("", 0, [])) } }
             var heard: [Said] = []
-            for once in waits { heard.append(await withCheckedContinuation { once.wait($0) }) }
+            for once in waits { heard.append(await once.value(ifStopped: ("", 0, []))) }
+            // A recogniser that has stopped answering altogether: each stretch is still tried, but not waited half a minute for.
+            silent = heard.allSatisfy { $0.text.isEmpty } ? silent + 1 : 0
+            if Task.isCancelled { boxes.forEach { $0.task?.cancel() }; break }
             if let best = heard.filter({ !$0.text.isEmpty }).max(by: { $0.sure < $1.sure }) {
                 parts.append(best.text); allWords += best.words
             }
@@ -884,7 +1029,7 @@ final class CaptionArt: @unchecked Sendable {
         // the person to allow a language download) it gets two minutes.
         DispatchQueue.main.asyncAfter(deadline: .now() + 12) { if !started.isFinished { result.finish(nil) } }
         DispatchQueue.main.asyncAfter(deadline: .now() + 120) { result.finish(nil) }
-        let out = await withCheckedContinuation { result.wait($0) }
+        let out = await withCheckedContinuation { result.wait($0) }  // waits: 12 seconds, or two minutes while a language downloads (set above)
         host.willMove(toParent: nil); host.view.removeFromSuperview(); host.removeFromParent()
         return out
     }

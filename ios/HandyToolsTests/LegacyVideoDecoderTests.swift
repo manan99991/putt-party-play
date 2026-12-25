@@ -90,4 +90,37 @@ final class LegacyVideoDecoderTests: XCTestCase {
         XCTAssertTrue(got, "viewing produced no picture")
         XCTAssertFalse(FileManager.default.fileExists(atPath: cached.path), "viewing wrote an MP4 — convert must be save-only")
     }
+
+    /// 21 Dec: the bar under a .vob. A jump lands on the moment asked for, forwards and back, picture and sound together.
+    func testAJumpLandsWhereItWasAsked() throws {
+        let dec = try LegacyVideoDecoder(url: vob)
+        XCTAssertGreaterThan(dec.duration, 1)
+        for part in [0.6, 0.2, 0.0] {
+            let want = dec.duration * part
+            dec.seek(to: want)
+            var v: Double?, a: Double?
+            for _ in 0..<4000 where v == nil || a == nil {
+                switch dec.next() {
+                case .video(let s): if v == nil { v = CMSampleBufferGetPresentationTimeStamp(s).seconds }
+                case .audio(let s): if a == nil { a = CMSampleBufferGetPresentationTimeStamp(s).seconds }
+                case .end: break
+                }
+            }
+            XCTAssertEqual(try XCTUnwrap(v, "no picture after a jump to \(want)"), want, accuracy: 0.25)
+            XCTAssertEqual(try XCTUnwrap(a, "no sound after a jump to \(want)"), want, accuracy: 0.25)
+        }
+    }
+
+    /// Pause, jump and play answer while the video is running, not after it ends.
+    @MainActor func testPauseAndJumpAnswerWhileItPlays() async throws {
+        let p = LegacyPlayer(url: vob); p.start()
+        func wait(_ s: LegacyPlayer.State) async { for _ in 0..<40 where p.state != s { try? await Task.sleep(nanoseconds: 50_000_000) } }
+        await wait(.playing); XCTAssertEqual(p.state, .playing)
+        p.toggle(); await wait(.paused); XCTAssertEqual(p.state, .paused)
+        let here = p.position; try await Task.sleep(nanoseconds: 400_000_000)
+        XCTAssertEqual(p.position, here, accuracy: 0.05, "it kept playing while paused")
+        p.seek(to: p.duration * 0.5); try await Task.sleep(nanoseconds: 500_000_000)
+        XCTAssertEqual(p.position, p.duration * 0.5, accuracy: 0.2); XCTAssertEqual(p.state, .paused, "a jump shouldn't start it")
+        p.toggle(); await wait(.playing); XCTAssertEqual(p.state, .playing); p.stop()
+    }
 }

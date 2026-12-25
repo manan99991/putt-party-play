@@ -24,23 +24,20 @@ enum SmartCollage {
     }
 
     /// The day's photos of people, read for the picking rules (labels, faces, words, how sharp).
-    static func found(in window: DateInterval) async -> [(SmartRuns.Found, PHAsset)] {
+    static func found(in window: DateInterval, progress: ((Double, String) -> Void)? = nil) async -> [(SmartRuns.Found, PHAsset)] {
         let assets = WindowPhotos.fetch(.image, in: window).filter { !$0.mediaSubtypes.contains(.photoScreenshot) }
-        var cache = PhotoFinder.loadCache()
+        let newest = Array(assets.suffix(400)), cache = await PhotoFinder.readAll(newest, progress: progress), patience = PhotoFinder.Patience()
         var out: [(SmartRuns.Found, PHAsset)] = []
-        for a in assets.suffix(400) {
-            let seen: PhotoFinder.Seen?
-            if let s = cache[a.localIdentifier], s.modified == (a.modificationDate?.timeIntervalSince1970 ?? 0) { seen = s }
-            else { seen = await PhotoFinder.read(a); if let seen { cache[a.localIdentifier] = seen } }
-            guard let seen, seen.faces > 0 else { continue }
+        for a in newest {
+            if Task.isCancelled { break }
+            guard let seen = cache[a.localIdentifier], seen.faces > 0 else { continue }
             var sharp = 1.0
-            if let small = await PhotoFinder.image(a, side: 480) {
+            if let small = await PhotoFinder.image(a, side: 480, patience: patience) {
                 sharp = min(1, SmartPosts.sharpness(Stitcher.grayscale(small, width: 240)) / 300)
             }
             out.append((SmartRuns.Found(id: a.localIdentifier, created: a.creationDate ?? window.end, isScreenshot: seen.screenshot,
                                         seen: SmartRuns.PhotoSeen(labels: seen.labels, text: seen.text, faces: seen.faces, sharpness: sharp)), a))
         }
-        PhotoFinder.saveCache(cache)
         return out
     }
 
@@ -48,7 +45,7 @@ enum SmartCollage {
     static func faceFocus(_ img: UIImage) -> CGPoint? {
         guard let cg = img.normalizedUp().cgImage else { return nil }
         let req = VNDetectFaceRectanglesRequest()
-        try? VNImageRequestHandler(cgImage: cg, orientation: .up).perform([req])
+        try? VNImageRequestHandler(cgImage: cg, orientation: .up).look([req])
         let faces = req.results ?? []
         guard !faces.isEmpty else { return nil }
         let u = faces.map(\.boundingBox).reduce(faces[0].boundingBox) { $0.union($1) }
@@ -56,9 +53,10 @@ enum SmartCollage {
     }
 
     /// The collage for one day. nil when there aren't at least three good photos of people.
-    static func make(in window: DateInterval, layout: CollageLayout? = nil, progress: ((Double, String) -> Void)? = nil) async -> Result? {
-        progress?(0.05, L("Looking at today's photos…"))
-        let all = await found(in: window)
+    static func make(in window: DateInterval, layout: CollageLayout? = nil, skip: Set<String> = [], progress: ((Double, String) -> Void)? = nil) async -> Result? {
+        progress?(0.05, L("Looking at your new photos…"))
+        // A photo already in a collage is never used again (25 Dec, Manan: only what's new since the last run).
+        let all = await found(in: window) { f, w in progress?(0.05 + 0.25 * f, w) }.filter { !skip.contains($0.0.id) }, patience = PhotoFinder.Patience()
         let picks = SmartRuns.collagePicks(all.map(\.0), limit: 10)
         guard picks.count >= 3 else { return nil }
         // The lead photo: most faces, then sharpest.
@@ -70,7 +68,7 @@ enum SmartCollage {
         var images: [UIImage] = [], focus: [CGPoint?] = []
         for (i, f) in order.enumerated() {
             progress?(0.3 + 0.6 * Double(i) / Double(order.count), L("Arranging the photos…"))
-            guard let a = all.first(where: { $0.0.id == f.id })?.1, let img = await PhotoFinder.image(a, side: 1400) else { continue }
+            guard let a = all.first(where: { $0.0.id == f.id })?.1, let img = await PhotoFinder.image(a, side: 1400, patience: patience) else { continue }
             images.append(img); focus.append(faceFocus(img))
         }
         guard images.count >= 3 else { return nil }

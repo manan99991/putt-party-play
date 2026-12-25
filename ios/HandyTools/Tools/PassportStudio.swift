@@ -234,15 +234,15 @@ struct PassportStudio: View {
             }
             .modifier(Prominent(on: !m.retake)).disabled(saved == true)
             .accessibilityIdentifier("passport-save")
-            if saved == false { Text(L("Tenzy needs permission to add to Photos. You can allow it in Settings › Tenzy › Photos.")).font(HandyFont.micro).foregroundStyle(HandyColor.danger) }
+            if saved == false { SayText("Tenzy needs permission to add to Photos. You can allow it in Settings › Tenzy › Photos.").font(HandyFont.micro).foregroundStyle(HandyColor.danger) }
             if let d = PassportPhoto.file(m) {
-                ShareLink(item: JPEGFile(data: d), preview: SharePreview(L(m.spec.name))) {
+                ShareButton(item: JPEGFile(data: d)) {
                     Label("\(L(m.spec.printable ? "Share the file" : "Share the file to upload")) · \(Int(m.spec.px.width))×\(Int(m.spec.px.height)) · \(SizeTarget.format(d.count))", systemImage: "square.and.arrow.up").frame(maxWidth: .infinity)
                 }.secondaryButton()
             }
             if m.spec.printable {
                 if let sheet {
-                    ShareLink(item: JPEGFile(data: sheet.data), preview: SharePreview(L("Print sheet"))) {
+                    ShareButton(item: JPEGFile(data: sheet.data)) {
                         Label("\(L("Save the print sheet")) · \(sheet.copies) \(L(sheet.copies == 1 ? "copy" : "copies"))", systemImage: "printer").frame(maxWidth: .infinity)
                     }.secondaryButton()
                     Text(L("Order it as a 4×6 in (10×15 cm) print at any photo counter or photo app, at 100% size, then cut along the lines."))

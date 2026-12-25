@@ -1,0 +1,40 @@
+name: Wow A mini compile
+# Group A's compile on the Mac mini: no tests, no simulator, no signing, nothing uploaded. Its own folder, deleted afterwards; stops under 12 GB free.
+on:
+  push:
+    branches: [tenzy-wow-a]
+    paths: ['.github/wow-a-mini/**']
+permissions: { contents: write }
+concurrency: { group: ios-wow-a-mini, cancel-in-progress: false }
+jobs:
+  compile:
+    runs-on: [self-hosted, tenzy-mac]
+    timeout-minutes: 30
+    steps:
+      - name: Room
+        run: |
+          F=$(df -g / | tail -1 | awk '{print $4}'); echo "ROOM $F GB free before"; [ "$F" -ge 12 ] || { echo "under 12 GB free: not started"; exit 1; }
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1, path: wow-a }
+      - name: Compile
+        timeout-minutes: 26
+        working-directory: wow-a/ios
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          export DEVELOPER_DIR="$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer"
+          bash "$GITHUB_WORKSPACE/wow-a/.github/tools/xcodegen.sh" generate
+          nice xcodebuild build-for-testing -project HandyTools.xcodeproj -scheme HandyTools -destination 'generic/platform=iOS Simulator' -derivedDataPath DD \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO ARCHS=arm64 COMPILER_INDEX_STORE_ENABLE=NO CLANG_ENABLE_CODE_COVERAGE=NO GCC_GENERATE_DEBUGGING_SYMBOLS=NO -enableCodeCoverage NO -skipPackagePluginValidation -skipMacroValidation -IDEBuildingContinueBuildingAfterErrors=YES > build.log 2>&1 &
+          B=$!
+          while kill -0 $B 2>/dev/null; do
+            F=$(df -g / | tail -1 | awk '{print $4}'); if [ "$F" -lt 12 ]; then echo "ROOM only $F GB free: stopped"; kill $B; echo "STOPPED: under 12 GB free" > stopped.txt; break; fi; sleep 10
+          done
+          wait $B || true
+          python3 ../.github/tools/compile-errors.py build.log > errors.txt || true
+          grep -q "TEST BUILD SUCCEEDED" build.log && echo "BUILD OK" >> errors.txt || echo "BUILD FAILED" >> errors.txt
+          cat stopped.txt >> errors.txt 2>/dev/null || true; cat errors.txt
+          (cd .. && bash .github/publish-log.sh ios-wow-a-build ios/errors.txt) || true
+          grep -q "BUILD OK" errors.txt
+      - name: Leave nothing behind
+        if: always()
+        run: rm -rf "$GITHUB_WORKSPACE/wow-a"; df -g / | tail -1 | awk '{print "ROOM " $4 " GB free after"}'

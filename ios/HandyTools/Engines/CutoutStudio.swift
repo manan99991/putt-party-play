@@ -24,7 +24,7 @@ enum CutoutStudio {
         guard let cg = image.normalizedUp().cgImage else { return [] }
         let handler = VNImageRequestHandler(cgImage: cg)
         let req = VNGenerateForegroundInstanceMaskRequest()
-        guard (try? handler.perform([req])) != nil, let res = req.results?.first, res.allInstances.count > 1 else { return [] }
+        guard (try? handler.look([req])) != nil, let res = req.results?.first, res.allInstances.count > 1 else { return [] }
         var out: [(UIImage, CGFloat)] = []
         for i in res.allInstances {
             guard let m = try? res.generateScaledMaskForImage(forInstances: IndexSet(integer: i), from: handler),

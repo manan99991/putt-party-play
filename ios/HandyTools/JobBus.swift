@@ -50,6 +50,8 @@ import UIKit
         s.working = false; s.progress = 1
         s.outputs = outputs; s.kind = kind; s.note = note; s.error = error
         s.stamp += 1
+        // Kept on the phone the moment it's made, page open or not: still in My stuff › Results after Tenzy is closed.
+        if key.hasPrefix("video"), error == nil, !outputs.isEmpty { KeepFiles.record(outputs.map(KeepItem.file), tool: "Video") }
         states[key] = s
     }
 

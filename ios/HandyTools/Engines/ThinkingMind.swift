@@ -60,7 +60,7 @@ enum ThinkingMind {
     /// so the screen falls back instead of dead-ending.
     static func think(_ tool: Tool, input: String, options: [String: String] = [:]) async throws -> String {
         try await AIEngine.run(instructions: instructions(for: tool, options: options),
-                               prompt: prompt(for: tool, input: input, options: options))
+                               prompt: prompt(for: tool, input: input, options: options), cloud: true)
     }
 
     // MARK: - option wording (pure)

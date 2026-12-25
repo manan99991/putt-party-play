@@ -17,6 +17,8 @@ struct SmartPhotoPicker: View {
     @State private var picked: [String] = []
     @State private var allItems: [PhotosPickerItem] = []
     @State private var loading = false
+    @State private var share = 0.0
+    @State private var fetching: Task<Void, Never>?
     /// Where each photo sits on screen, so a swipe across them picks every one it passes over.
     @State private var frames: [String: CGRect] = [:]
     @State private var swipeAdds: Bool?
@@ -108,7 +110,7 @@ struct SmartPhotoPicker: View {
                 Text(L(kind.title)).font(HandyFont.bodyStrong)
                 // What it's looking for, in plain words, then how to pick.
                 Text(L(kind.lookingFor)).font(HandyFont.caption).foregroundStyle(HandyColor.textPrimary).fixedSize(horizontal: false, vertical: true)
-                Text(maxCount > 1 ? L("Tap photos, or swipe a finger across them to pick several at once.")
+                Text(maxCount > 1 ? L("Tap photos, or swipe a finger across them to pick several at once.") + " " + String(format: L("You can pick up to %d at a time."), maxCount)
                      : L("Tap one to use it. Not here? All photos is at the bottom."))
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
             }
@@ -193,6 +195,7 @@ struct SmartPhotoPicker: View {
         return Button {
             if maxCount == 1 { use([a.localIdentifier]); return }
             if on { picked.removeAll { $0 == a.localIdentifier } } else if picked.count < maxCount { picked.append(a.localIdentifier) }
+            else { CopyToast.shared.notice(String(format: L("You can pick up to %d at a time."), maxCount), icon: "info.circle") }
         } label: {
             PhotoThumb(asset: a, loaded: Launch.uitest ? { sz in thumbSizes[a.localIdentifier] = sz } : nil)
                 .overlay(alignment: .topTrailing) {
@@ -212,7 +215,10 @@ struct SmartPhotoPicker: View {
 
     private var bottomBar: some View {
         VStack(spacing: HandySpacing.s8) {
-            if maxCount > 1, !picked.isEmpty {
+            if loading, fetching != nil {
+                ToolProgressBar(value: share, label: "Getting your photos…").accessibilityIdentifier("finder-fetching")
+                StopJob { fetching?.cancel(); fetching = nil; loading = false }
+            } else if maxCount > 1, !picked.isEmpty {
                 Button { use(picked) } label: {
                     Text("\(L("Use")) \(picked.count) \(L(picked.count == 1 ? "photo" : "photos"))").frame(maxWidth: .infinity)
                 }.primaryButton().accessibilityIdentifier("finder-use").accessibilityValue(Launch.uitest ? swipeTrace : "")
@@ -236,21 +242,37 @@ struct SmartPhotoPicker: View {
     }
 
     private func use(_ ids: [String]) {
-        loading = true
-        Task {
+        guard fetching == nil else { return }
+        loading = true; share = 0
+        fetching = Task {
+            defer { fetching = nil }
             let assets = PHAsset.fetchAssets(withLocalIdentifiers: ids, options: nil)
             var byID: [String: PHAsset] = [:]
             assets.enumerateObjects { a, _, _ in byID[a.localIdentifier] = a }
             if doneFiles != nil {
                 var files: [(Data, String)] = []
-                for id in ids { if let a = byID[id], let f = await PhotoFinder.original(a) { files.append(f) } }
+                for (n, id) in ids.enumerated() {
+                    if files.isEmpty, n >= 2 { break }      // iCloud stayed silent twice: it won't come for the rest either
+                    if let a = byID[id], let f = await PhotoFinder.original(a, progress: { p in Task { @MainActor in share = (Double(n) + p) / Double(ids.count) } }) { files.append(f) }
+                    share = Double(n + 1) / Double(ids.count)
+                }
+                if Task.isCancelled { return }
+                if files.count < ids.count { CopyToast.shared.notice(L(PhotosPickerItem.photoFailed), icon: "exclamationmark.icloud") }
+                guard !files.isEmpty else { loading = false; return }      // still here, with the photos ticked: tap again to retry
                 finishFiles(files)
             } else {
                 var out: [UIImage] = []
                 // A menu board's small print needs every pixel the camera took (23 Nov: a 5-screen board read at
                 // 2,600 px lost most of its dishes); everything else is plenty at 2,600.
                 let side: CGFloat = kind == .menu ? 6000 : 2600
-                for id in ids { if let a = byID[id], let im = await PhotoFinder.image(a, side: side) { out.append(im) } }
+                let patience = PhotoFinder.Patience()
+                for (n, id) in ids.enumerated() {
+                    if let a = byID[id], let im = await PhotoFinder.image(a, side: side, patience: patience) { out.append(im) }
+                    share = Double(n + 1) / Double(ids.count)
+                }
+                if Task.isCancelled { return }
+                if out.count < ids.count { CopyToast.shared.notice(L(PhotosPickerItem.photoFailed), icon: "exclamationmark.icloud") }
+                guard !out.isEmpty else { loading = false; return }
                 finish(out)
             }
         }
@@ -266,7 +288,7 @@ struct SmartPhotoPicker: View {
             finder.stop(); dismiss()
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { doneFiles(files) }
         } else {
-            finish(files.compactMap { UIImage(data: $0.0) })
+            finish(files.compactMap { BigPhoto.open($0.0) })
         }
     }
 

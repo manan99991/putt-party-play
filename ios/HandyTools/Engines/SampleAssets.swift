@@ -211,7 +211,8 @@ enum SampleAssets {
               (try? ca.insertTimeRange(CMTimeRange(start: .zero, duration: CMTimeMinimum(vd, ad)), of: at, at: .zero)) != nil,
               let s = AVAssetExportSession(asset: comp, presetName: AVAssetExportPresetHighestQuality) else { return nil }
         let out = tmp.appendingPathComponent("sample-\(UUID().uuidString.prefix(6)).mov")
-        do { try await s.export(to: out, as: .mov) } catch { return nil }
+        s.outputURL = out; s.outputFileType = .mov
+        guard await ExportGuard.run(s) else { return nil }
         try? FileManager.default.removeItem(at: wav)
         try? FileManager.default.removeItem(at: video)   // only the input with sound is left, so testers check the right file
         return FileManager.default.fileExists(atPath: out.path) ? out : nil

@@ -166,13 +166,13 @@ enum VideoFX {
         Vibe(id: "noir", name: "Noir", emoji: "🖤", recipe: Recipe(look: "noir", light: "vignette", motion: "zoom", texture: "grain")),
         Vibe(id: "epic", name: "Epic", emoji: "⚡️", recipe: Recipe(look: "vivid", light: "flare", motion: "pulse", texture: "bars")),
         Vibe(id: "night", name: "Night sky", emoji: "🌙", recipe: Recipe(look: "moon", light: "glow", motion: "drift", sparkle: "stars")),
-        Vibe(id: "billboard", name: "On a billboard", emoji: "📺", recipe: Recipe(light: "glow", stage: "billboard")),
+        Vibe(id: "billboard", name: "On a billboard", emoji: "🗽", recipe: Recipe(stage: "billboard")),
         Vibe(id: "original", name: "Original", emoji: "⚪️", recipe: Recipe()),
     ]
 
     /// The vibe a recipe matches (looks, light, motion, texture and sparkle the same), if any.
     static func vibe(of r: Recipe) -> Vibe? {
-        vibes.first { v in v.recipe.look == r.look && v.recipe.light == r.light && v.recipe.motion == r.motion && v.recipe.texture == r.texture && v.recipe.sparkle == r.sparkle }
+        vibes.first { v in v.recipe.look == r.look && v.recipe.light == r.light && v.recipe.motion == r.motion && v.recipe.texture == r.texture && v.recipe.sparkle == r.sparkle && (v.recipe.stage ?? "none") == (r.stage ?? "none") }
     }
 
     // MARK: - Looks: a colour cube per look, mixed with the original by how much
@@ -344,7 +344,7 @@ enum VideoFX {
         guard reader.startReading() else { return steady(dur) }
         let per = Int(rate * hop)
         var loud: [Double] = [], acc = 0.0, n = 0
-        while let buf = out.copyNextSampleBuffer(), let block = CMSampleBufferGetDataBuffer(buf) {
+        while let buf = out.next(of: asset), let block = CMSampleBufferGetDataBuffer(buf) {
             var len = 0; var ptr: UnsafeMutablePointer<Int8>?
             guard CMBlockBufferGetDataPointer(block, atOffset: 0, lengthAtOffsetOut: nil, totalLengthOut: &len, dataPointerOut: &ptr) == noErr, let ptr else { continue }
             ptr.withMemoryRebound(to: Int16.self, capacity: len / 2) { s in
@@ -424,7 +424,7 @@ enum VideoFX {
         let req = VNGeneratePersonSegmentationRequest()
         req.qualityLevel = fast ? .fast : .balanced
         req.outputPixelFormat = kCVPixelFormatType_OneComponent8
-        try? VNImageRequestHandler(ciImage: img, options: [:]).perform([req])
+        try? VNImageRequestHandler(ciImage: img, options: [:]).look([req])
         guard let pb = req.results?.first?.pixelBuffer else { return nil }
         let m = CIImage(cvPixelBuffer: pb)
         guard m.extent.width > 0, m.extent.height > 0 else { return nil }
@@ -498,7 +498,7 @@ enum VideoFX {
 
     static func faces(in img: CIImage) -> [Face] {
         let req = VNDetectFaceLandmarksRequest()
-        try? VNImageRequestHandler(ciImage: img, options: [:]).perform([req])
+        try? VNImageRequestHandler(ciImage: img, options: [:]).look([req])
         let W = img.extent.width, H = img.extent.height
         return (req.results ?? []).filter { $0.confidence > 0.5 }.map { f in
             let b = VNImageRectForNormalizedRect(f.boundingBox, Int(W), Int(H))
@@ -762,7 +762,7 @@ enum VideoFX {
             }
         }()
         let kit = Kit(recipe)
-        return try? await AVMutableVideoComposition.videoComposition(with: asset) { request in
+        let made = try? await AVMutableVideoComposition.videoComposition(with: asset) { request in
             let render = request.renderSize
             var src = request.sourceImage
             if abs(src.extent.width - render.width) > 2 || abs(src.extent.height - render.height) > 2, orient != .up { src = src.oriented(orient) }
@@ -770,6 +770,7 @@ enum VideoFX {
             let out = frame(src, t: request.compositionTime.seconds, duration: duration, size: render, kit: kit, beats: beats, caption: caption)
             request.finish(with: out, context: nil)
         }
+        return made?.inStandardColor()
     }
 
     /// Saves the video with the recipe on it — picture and sound — with live progress. nil if the phone couldn't make it.
@@ -797,7 +798,8 @@ enum VideoFX {
         s.metadata = []
         s.timeRange = CMTimeRange(start: .zero, duration: CMTimeMinimum(length, CMTime(seconds: seconds, preferredTimescale: 600)))
         let out = VideoEngine.tempURL("mp4")
-        do { try await s.export(to: out, as: .mp4) } catch { NSLog("VIDEOFX| previewClip export failed: %@", String(describing: error)); return nil }
+        s.outputURL = out; s.outputFileType = .mp4
+        guard await ExportGuard.run(s) else { NSLog("VIDEOFX| previewClip export failed: %@", String(describing: s.error)); return nil }
         return FileManager.default.fileExists(atPath: out.path) ? out : nil
     }
 

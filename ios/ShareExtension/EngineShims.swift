@@ -5,6 +5,9 @@ import AVFoundation
 // and one image helper that live in app-only files, so they get small stand-ins here. Video tools are never offered
 // in the share sheet, so the video stand-in is never reached.
 
+/// Never reached here either: no videos.
+enum HiddenPart { static let words = ""; static func mayStay(_ u: URL) -> Bool { false } }
+
 enum VideoEngine {
     static func tempURL(_ ext: String) -> URL {
         FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString).appendingPathExtension(ext)
@@ -14,6 +17,7 @@ enum VideoEngine {
     static func thumbnail(_ url: URL, at seconds: Double = 0.5, maxDim: CGFloat = 640) async -> UIImage? { nil }
     static func bestFrame(_ url: URL, maxDim: CGFloat = 1920) async -> UIImage? { nil }
     static func mute(_ src: URL) async -> URL? { nil }
+    static func withoutHidden(_ src: URL, progress: ((Double) -> Void)? = nil) async -> URL? { src }
     static func extractAudio(_ src: URL) async -> URL? { nil }
     static func run(_ session: AVAssetExportSession, seconds: Double) async -> Bool { false }
 }
@@ -33,7 +37,7 @@ extension UIImage {
 enum AIEngine {
     static var isAvailable: Bool { false }
     // Same parameters as the app's AIEngine.run, so shared engines that pass `cloud: false` compile here too.
-    static func run(instructions: String, prompt: String, timeout: TimeInterval = 60, permissive: Bool = false, cloud: Bool = true) async throws -> String { "" }
+    static func run(instructions: String, prompt: String, timeout: TimeInterval = 60, permissive: Bool = false, cloud: Bool = false) async throws -> String { "" }
 }
 
 enum Reader {
@@ -44,6 +48,8 @@ enum Reader {
 // The newer steps that need the speech engine, a voice, the translator, the writing model or the video encoder run in
 // the app only. Here they report themselves as not available, so the share sheet never offers a tool that uses one.
 enum ChainMedia {
+    static func spokenTasks(_ t: String) async -> [String]? { nil }
+    static func scamOpinion(_ text: String) async -> (verdict: ScamAnalyzer.Verdict, words: String)? { nil }
     static let appOnly: Set<Block> = [.speechText, .readAloud, .translate, .rewrite, .videoTrim, .videoGif, .videoRotate, .videoVertical, .videoCaptions, .videoSpeed, .videoLoop, .voiceChange, .videoCelebrate]
     static func unavailable(_ b: Block) -> String? { appOnly.contains(b) ? "Open Tenzy to run this tool." : nil }
     static func apply(_ step: ChainStep, to input: ChainPayload, dryRun: Bool) async -> ChainExtras.Outcome? { nil }

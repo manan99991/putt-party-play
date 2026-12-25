@@ -135,7 +135,10 @@ enum LegacyVideo {
         var audioStartSeconds: Double?
         var failed: Failure?
 
-        func wait(_ input: AVAssetWriterInput) { while !input.isReadyForMoreMediaData && writer.status == .writing { usleep(2_000) } }
+        func wait(_ input: AVAssetWriterInput) {
+            var n = 0      // an encoder that takes nothing for a minute has stopped: ended, so the caller hears it failed
+            while !input.isReadyForMoreMediaData && writer.status == .writing { usleep(2_000); n += 1; if n > 30_000 { writer.cancelWriting(); return } }
+        }
 
         func writeVideo(_ frm: UnsafeMutablePointer<AVFrame>) {
             var pts = frm.pointee.best_effort_timestamp
@@ -268,7 +271,7 @@ enum LegacyVideo {
         guard lastVideoTime >= 0 else { writer.cancelWriting(); throw Failure.decoder }
         let done = DispatchSemaphore(value: 0)
         writer.finishWriting { done.signal() }
-        done.wait()
+        if done.wait(timeout: .now() + 120) == .timedOut { writer.cancelWriting() }
         guard writer.status == .completed else { try? FileManager.default.removeItem(at: dst); throw Failure.writer }
         progress(1)
     }

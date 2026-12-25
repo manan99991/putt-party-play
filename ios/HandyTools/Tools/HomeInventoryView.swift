@@ -11,6 +11,7 @@ struct HomeInventoryView: View {
     @State private var busy = false
     @State private var editing: HomeInventory.Item?
     @State private var pdfURL: URL?
+    @State private var exportFailed = false
 
     private var t: (rooms: [(room: String, count: Int, value: Double)], total: Double) { HomeInventory.totals(items) }
 
@@ -38,7 +39,7 @@ struct HomeInventoryView: View {
             HStack(spacing: HandySpacing.s8) {
                 Button { showCamera = true } label: { Label(L("Photograph"), systemImage: "camera.fill").frame(maxWidth: .infinity) }
                     .primaryButton().accessibilityIdentifier("inventory-camera")
-                PhotosPicker(selection: $picks, maxSelectionCount: 30, matching: .images) { Label(L("From Photos"), systemImage: "photo.on.rectangle").frame(maxWidth: .infinity) }.secondaryButton()
+                PhotosPicker(selection: $picks, maxSelectionCount: 100, matching: .images) { Label(L("From Photos"), systemImage: "photo.on.rectangle").frame(maxWidth: .infinity) }.secondaryButton()
             }
             if busy { HStack(spacing: 8) { BusySpinner(); Text(L("Naming what's in your photos…")).font(HandyFont.caption) } }
             let here = items.filter { $0.room == room }
@@ -48,7 +49,7 @@ struct HomeInventoryView: View {
                 ForEach(here) { i in
                     Button { editing = i } label: {
                         HStack(spacing: 10) {
-                            Group { if let img = HomeInventory.image(i.photo) { Image(uiImage: img).resizable().scaledToFill() } else { Color.gray.opacity(0.2) } }
+                            Group { if let img = HomeInventory.thumb(i.photo) { Image(uiImage: img).resizable().scaledToFill() } else { Color.gray.opacity(0.2) } }
                                 .frame(width: 52, height: 52).clipShape(RoundedRectangle(cornerRadius: 8)).contentShape(RoundedRectangle(cornerRadius: 8))
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(i.name).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
@@ -62,9 +63,14 @@ struct HomeInventoryView: View {
             }
             if !items.isEmpty {
                 Button { export() } label: { Label(L("Make the insurance PDF"), systemImage: "doc.richtext").frame(maxWidth: .infinity) }.secondaryButton()
+                if exporting { ToolProgressBar(label: "Making the insurance PDF…") }
+                ShareButton(item: XLSXFile(rows: HomeInventory.rows(items), sheetName: "Inventory", fileName: "Home inventory")) {
+                    Label(L("Share as a spreadsheet"), systemImage: "tablecells").frame(maxWidth: .infinity)
+                }.secondaryButton().accessibilityIdentifier("inventory-sheet")
+                if exportFailed { Text(L("The PDF couldn't be saved. The phone may be full.")).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
                 if let pdfURL, let d = try? Data(contentsOf: pdfURL) {
                     PDFPreview(data: d).frame(height: 360).clipShape(RoundedRectangle(cornerRadius: HandyRadius.input))
-                    ShareLink(item: pdfURL) { Label(L("Share or save the PDF"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.primaryButton()
+                    ShareButton(item: pdfURL) { Label(L("Share or save the PDF"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.primaryButton()
                 }
             }
             Text(L("Kept on your phone in Tenzy, not in your camera roll. Export a copy now and then and keep it somewhere safe, like iCloud Drive."))
@@ -73,14 +79,15 @@ struct HomeInventoryView: View {
         .sheet(isPresented: $showCamera) { CameraShot { img in showCamera = false; if let img { add([img]) } }.ignoresSafeArea() }
         .sheet(item: $editing) { i in ItemEditor(item: i) { saved in
             if let saved { if let k = items.firstIndex(where: { $0.id == saved.id }) { items[k] = saved } }
-            else { items.removeAll { $0.id == i.id } }
+            else { AppBin.keep(.belonging, title: i.name, item: i, files: [HomeInventory.folder.appendingPathComponent(i.photo)]); items.removeAll { $0.id == i.id } }
             HomeInventory.save(items); pdfURL = nil; editing = nil
         } }
+        .onReceive(NotificationCenter.default.publisher(for: .appBinRestored)) { n in if n.object as? String == AppBin.Kind.belonging.rawValue { items = HomeInventory.load() } }
         .onChange(of: picks) { _, sel in
             guard !sel.isEmpty else { return }
             Task {
                 var imgs: [UIImage] = []
-                for p in sel { if let d = await p.loadData(), let img = UIImage(data: d) { imgs.append(img) } }
+                for p in sel { if let d = await p.loadData(), let img = BigPhoto.open(d, limit: BigPhoto.many) { imgs.append(img) } }
                 picks = []
                 add(imgs)
             }
@@ -93,16 +100,25 @@ struct HomeInventoryView: View {
         Task {
             for img in imgs {
                 let guess = await Identifier.identify(img).guesses.first?.label ?? L("Something")
-                if let file = HomeInventory.store(img) { items.append(HomeInventory.Item(room: r, name: guess.capitalized, value: nil, photo: file)) }
+                if let file = HomeInventory.store(img) { items.append(HomeInventory.Item(room: r, name: guess.capitalized, value: nil, photo: file)); HomeInventory.save(items) }   // kept one by one: closing the app halfway loses nothing
             }
-            HomeInventory.save(items); pdfURL = nil; busy = false
+            pdfURL = nil; busy = false
         }
     }
 
+    @State private var exporting = false
+
     private func export() {
+        guard !exporting else { return }
+        exporting = true; let list = items
+        Task {
+            let made = await offMain { HomeInventory.pdf(list) }
+            exporting = false; keep(made)
+        }
+    }
+    private func keep(_ made: Data) {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("Home inventory " + Date().formatted(.iso8601.year().month().day()) + ".pdf")
-        try? HomeInventory.pdf(items).write(to: url)
-        pdfURL = url
+        do { try made.write(to: url); pdfURL = url; exportFailed = false } catch { pdfURL = nil; exportFailed = true }
     }
 }
 
@@ -113,6 +129,8 @@ private struct ItemEditor: View {
     let done: (HomeInventory.Item?) -> Void
     init(item: HomeInventory.Item, done: @escaping (HomeInventory.Item?) -> Void) { _item = State(initialValue: item); original = item; self.done = done }
     @State private var valueText = ""
+    @StateObject private var leaving = LeaveGuard()
+    private var changed: Bool { item != original || valueText != (original.value.map { String(format: "%.2f", $0) } ?? "") }
 
     var body: some View {
         NavigationStack {
@@ -126,13 +144,14 @@ private struct ItemEditor: View {
             }
             .navigationTitle(L("Item")).navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button(L("Cancel")) { done(original) } }
+                ToolbarItem(placement: .cancellationAction) { Button(L("Cancel")) { leaving.leave { done(original) } } }
                 ToolbarItem(placement: .confirmationAction) { Button(L("Save")) {
-                    item.value = Double(valueText.filter { $0.isNumber || $0 == "." || $0 == "," }.replacingOccurrences(of: ",", with: "."))
+                    item.value = Amount.parse(valueText)
                     done(item)
                 } }
             }
             .onAppear { valueText = item.value.map { String(format: "%.2f", $0) } ?? "" }
         }
+        .asksBeforeLeaving(changed, with: leaving) { done(original) }
     }
 }

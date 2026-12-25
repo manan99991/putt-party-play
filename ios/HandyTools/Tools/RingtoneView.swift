@@ -4,9 +4,9 @@ import UniformTypeIdentifiers
 import PhotosUI
 
 /// Ringtone maker: pick an audio file (or a video — its audio is used), choose up to a 30-second slice,
-/// and export a `.m4r` ringtone. You preview the exact slice before you Save or Share. iOS gives apps
-/// no way to set a ringtone directly, so the tool is honest about the one manual step: save the `.m4r`
-/// to Files and install it through GarageBand (or Finder on a Mac). On device, nothing uploaded.
+/// and export a ringtone. You preview the exact slice before you Save or Share. iOS gives apps
+/// no way to set a ringtone directly, so the tool says how: save it to Files, then Share → Use as Ringtone
+/// (iOS 26; it takes M4A and MP3 up to 30 seconds). On device, nothing uploaded.
 struct RingtoneView: View {
     @State private var sourceURL: URL?
     @State private var fileName = "Clip"
@@ -30,7 +30,7 @@ struct RingtoneView: View {
 
     var body: some View {
         ToolPage(title: "Ringtone",
-                 subtitle: "Trim a clip to a 30-second ringtone (.m4r) — on your phone.",
+                 subtitle: "Trim a clip to a 30-second ringtone, on your phone.",
                  working: working) {
             VStack(spacing: HandySpacing.s16) {
                 if sourceURL == nil {
@@ -42,6 +42,7 @@ struct RingtoneView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
+        .asksBeforeLeaving(sourceURL != nil, change: start)
         .toolFiles(isPresented: $showFiles, accepts: [.audio, .movie, .mpeg4Movie]) { load($0) }
         .onChange(of: videoPick) { _, item in
             guard let item else { return }
@@ -55,7 +56,6 @@ struct RingtoneView: View {
             }
         }
         .onDisappear { stopPreview() }
-        .finishes(working, tool: "Ringtone")
         .handoff("ringtone") { p in if let u = ToolHandoff.fileURL(p) { load(u) } }
     }
 
@@ -70,7 +70,7 @@ struct RingtoneView: View {
                 Label(L("Choose a song or audio file"), systemImage: "folder").frame(maxWidth: .infinity)
             }.primaryButton()
             PickAnyFileButton(accepts: [.audio, .movie, .mpeg4Movie]) { load($0) }
-            PhotosPicker(selection: $videoPick, matching: .videos) {
+            LinePhotosPicker(selection: $videoPick, matching: .videos) {
                 Label(L("Use the sound from a video"), systemImage: "video").frame(maxWidth: .infinity)
             }.secondaryButton()
             Text(L("Songs from Apple Music can't be used (they're protected) — use a file you own, a voice memo or a video."))
@@ -147,10 +147,10 @@ struct RingtoneView: View {
 
     private var trimControls: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s12) {
-            Picker(L("Kind"), selection: $textTone) {
+            Segments(L("Kind"), selection: $textTone) {
                 Text(L("Ringtone · up to 30 s")).tag(false)
                 Text(L("Text tone · up to 10 s")).tag(true)
-            }.pickerStyle(.segmented)
+            }
             .onChange(of: textTone) { _, _ in length = min(length, maxLen); if autoPicked { pickBest() }; clearResult() }
             if !levels.isEmpty {
                 waveform
@@ -176,7 +176,7 @@ struct RingtoneView: View {
                 HStack {
                     Text(L("Length")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                     Spacer()
-                    Text("\(clock(length)) / \(clock(cap)) max").font(HandyFont.caption).foregroundStyle(HandyColor.textPrimary).monospacedDigit()
+                    Text(L("\(clock(length)) / \(clock(cap)) max")).font(HandyFont.caption).foregroundStyle(HandyColor.textPrimary).monospacedDigit()
                 }
                 Slider(value: $length, in: 0.5...max(1.0, maxLen))
                     .tint(HandyColor.accent)
@@ -211,7 +211,7 @@ struct RingtoneView: View {
                 ForEach(Array(installSteps.enumerated()), id: \.offset) { i, t in
                     Text("\(i + 1). \(L(t))").font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
                 }
-                Text(L("iPhone doesn't let any app set a tone directly — this is Apple's own way, and it takes under a minute."))
+                Text(L("Only the Files app can set a ringtone on iPhone. It takes about ten seconds."))
                     .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
             }
             Button(L("Make another")) { clearResult() }.textButton().font(HandyFont.caption)
@@ -223,10 +223,9 @@ struct RingtoneView: View {
 
     private var installSteps: [String] {[
         "Tap Save or share, then Save to Files.",
-        "Open GarageBand (free from Apple), tap Browse, and open the file you saved.",
-        "Press and hold the song, tap Share, then Ringtone, then Export.",
-        textTone ? "Tap Use sound as… → Standard Text Tone." : "Tap Use sound as… → Standard Ringtone.",
-    ]}
+        "In the Files app, press and hold the file and tap Share.",
+        "Tap Use as Ringtone. Settings opens with it chosen.",
+    ] + (textTone ? ["For texts, open Settings › Sounds & Haptics › Text Tone and pick it there."] : [])}
 
     private func pickBest() {
         guard !levels.isEmpty else { return }
@@ -266,13 +265,14 @@ struct RingtoneView: View {
         Task {
             let d = (try? await AVURLAsset(url: local).load(.duration))?.seconds ?? 0
             await MainActor.run {
+                guard sourceURL == local else { return }
                 total = max(0, d)
                 if total > 0 { length = min(AudioConvert.maxRingtoneSeconds, total) }
-                if total <= 0 { errorText = "That file has no audio Tenzy can read." }
+                if total <= 0 { errorText = "That file has no sound Tenzy can read. Try another file, or a video with sound." }
             }
             // The waveform, and the best part picked for you — you can move it.
             if let lv = await RingtoneSmart.levels(local) {
-                await MainActor.run { levels = lv; if total > 0 { pickBest() } }
+                await MainActor.run { if sourceURL == local { levels = lv; if total > 0 { pickBest() } } }
             }
         }
     }
@@ -296,8 +296,7 @@ struct RingtoneView: View {
                 working = false
                 switch outcome {
                 case .success(let tmp):
-                    let named = FileManager.default.temporaryDirectory.appendingPathComponent("\(name).m4r")
-                    try? FileManager.default.removeItem(at: named)
+                    let named = ResultFile.spot("\(name).m4a")
                     let final = (try? FileManager.default.moveItem(at: tmp, to: named)) != nil ? named : tmp
                     resultURL = final
                     HandyHaptics.success()

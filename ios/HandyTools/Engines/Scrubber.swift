@@ -41,29 +41,50 @@ enum Scrubber {
     /// card/account/ID number) that should be hidden by default — as opposed to ordinary prose.
     struct TextHit { let rect: CGRect; let personal: Bool }
 
+    /// What couldn't be looked for: the phone's finder gave no answer, three ways. Never the same as "nothing there".
+    enum Missed: Hashable { case faces, text }
+    static let notChecked = "Tenzy couldn't check this photo for faces and numbers just now, so nothing was hidden and nothing was saved. Try again, or hide them by hand in Privacy Scrubber."
+    /// Tests only: a finder that gives no answer.
+    nonisolated(unsafe) static var silent: ((VNRequest) -> Bool)?
+    private static func ask(_ h: VNImageRequestHandler, _ r: VNRequest) -> Bool { silent?(r) == true ? false : h.surely(r) }
+
+    /// A line's box, wide enough to hide all of its first and last letters: the reader draws it through them, and the edge of a "4" was left
+    /// showing beside the black. Half a line's height to each side, a sixth above and below.
+    static func overTheEdges(_ b: CGRect, of size: CGSize) -> CGRect {
+        guard size.width > 0, size.height > 0 else { return b }
+        let h = b.height * size.height
+        return b.insetBy(dx: -h * 0.5 / size.width, dy: -b.height * 0.17).intersection(CGRect(x: 0, y: 0, width: 1, height: 1))
+    }
+
     /// Faces and text regions as normalized UIKit rects (origin top-left, 0…1). Text hits are
     /// classified so the view can switch personal ones (plates, numbers) ON automatically.
-    static func detect(_ image: UIImage) -> (faces: [CGRect], text: [TextHit]) {
-        guard let cg = image.normalizedUp().cgImage else { return ([], []) }
+    static func detect(_ image: UIImage) -> (faces: [CGRect], text: [TextHit], missed: Set<Missed>) {
+        guard let cg = image.normalizedUp().cgImage else { return ([], [], [.faces, .text]) }
+        var missed = Set<Missed>()
         // Accurate (not fast) + no language correction: we need the real characters to tell a plate /
         // number from prose, and autocorrect would mangle plates like "7XYZ123".
         let tr = VNRecognizeTextRequest(); tr.recognitionLevel = .accurate; tr.usesLanguageCorrection = false
-        try? VNImageRequestHandler(cgImage: cg, orientation: .up).perform([tr])
-        let text: [TextHit] = (tr.results as? [VNRecognizedTextObservation] ?? []).map {
-            TextHit(rect: flip($0.boundingBox), personal: looksPersonal($0.topCandidates(1).first?.string ?? ""))
-        }
-        return (faces(in: image), text)
+        if !ask(VNImageRequestHandler(cgImage: cg, orientation: .up), tr) { missed.insert(.text) }
+        let read = (tr.results as? [VNRecognizedTextObservation] ?? []).map { (text: $0.topCandidates(1).first?.string ?? "", box: flip($0.boundingBox)) }
+        let whole = SplitNumbers.parts(read)
+        let text: [TextHit] = read.enumerated().map { i, r in TextHit(rect: overTheEdges(r.box, of: image.size), personal: looksPersonal(r.text) || whole.contains(i)) }
+        let f = lookForFaces(in: image); if !f.looked { missed.insert(.faces) }
+        return (f.rects, text, missed)
     }
 
     /// Every face we can find, as padded normalized top-left rects — INCLUDING a head box over any person
     /// the face detector missed (a turned, tilted or partly-hidden face). The plain face detector misses
     /// those, which is exactly how a privacy scrub left people showing; the body detector catches the
     /// person and we cover their head. It over-covers rather than under-covers, on purpose.
-    static func faces(in image: UIImage) -> [CGRect] {
-        guard let cg = image.normalizedUp().cgImage else { return [] }
+    static func faces(in image: UIImage) -> [CGRect] { lookForFaces(in: image).rects }
+    /// `looked` is false when the face finder gave no answer somewhere: a face may be showing that isn't in `rects`.
+    static func lookForFaces(in image: UIImage) -> (rects: [CGRect], looked: Bool) {
+        guard let cg = image.normalizedUp().cgImage else { return ([], false) }
         let hr = VNDetectHumanRectanglesRequest(); hr.upperBodyOnly = true
-        try? VNImageRequestHandler(cgImage: cg, orientation: .up).perform([hr])
-        var rects = thoroughFaces(cg).map { $0.insetBy(dx: -$0.width * 0.12, dy: -$0.height * 0.14) }
+        // Asked until it has really looked: Vision can refuse for a moment, and "no faces" then would leave one showing.
+        if !ask(VNImageRequestHandler(cgImage: cg, orientation: .up), hr) { print("DIAG| the body finder gave no answer") }   // a second net under the face finder
+        let (seen, looked) = everyFace(cg)
+        var rects = seen.map { $0.insetBy(dx: -$0.width * 0.12, dy: -$0.height * 0.14) }
         // Safety net: a face the detector missed is still a person the body detector found — cover the
         // head region (the top of the upper body) so nobody is left showing.
         for h in (hr.results ?? []) {
@@ -73,16 +94,18 @@ enum Scrubber {
             if !rects.contains(where: { $0.intersects(head) }) { rects.append(head) }
         }
         let unit = CGRect(x: 0, y: 0, width: 1, height: 1)
-        return rects.map { $0.intersection(unit) }.filter { !$0.isNull && $0.width > 0.001 && $0.height > 0.001 }
+        return (rects.map { $0.intersection(unit) }.filter { !$0.isNull && $0.width > 0.001 && $0.height > 0.001 }, looked)
     }
 
     /// Faces found three ways and merged (normalized, top-left origin, un-padded): the whole picture; four
     /// overlapping quarter tiles, so small faces at the back of a group photo are seen at a usable size;
     /// and a mirrored pass, which catches profiles the detector misses one way round.
-    static func thoroughFaces(_ cg: CGImage) -> [CGRect] {
+    static func thoroughFaces(_ cg: CGImage) -> [CGRect] { everyFace(cg).rects }
+    static func everyFace(_ cg: CGImage) -> (rects: [CGRect], looked: Bool) {
+        var looked = true
         func detect(_ img: CGImage, orientation: CGImagePropertyOrientation = .up) -> [CGRect] {
             let r = VNDetectFaceRectanglesRequest(); r.revision = VNDetectFaceRectanglesRequestRevision3
-            try? VNImageRequestHandler(cgImage: img, orientation: orientation).perform([r])
+            if !ask(VNImageRequestHandler(cgImage: img, orientation: orientation), r) { looked = false }
             return (r.results ?? []).filter { $0.confidence > 0.5 }.map { flip($0.boundingBox) }
         }
         var found = detect(cg)
@@ -102,7 +125,7 @@ enum Scrubber {
                 }
             }
         }
-        return mergeFaces(found)
+        return (mergeFaces(found), looked)
     }
 
     /// One box per face: overlapping detections (the same face seen by two passes) keep the larger box.
@@ -172,8 +195,11 @@ enum Scrubber {
                 case .pixelate:
                     if let sub = base.cgImage?.cropping(to: px) {
                         let region = UIImage(cgImage: sub)
-                        let cols = 12, rows = max(1, Int((CGFloat(12) * px.height / px.width).rounded()))
-                        let small = UIGraphicsImageRenderer(size: CGSize(width: cols, height: rows)).image { _ in
+                        // Eight blocks across the longer side, counted in real dots. 23 Dec: this small picture was made at the screen's
+                        // scale, so on an iPhone 12 blocks were 36 and a face could still be known.
+                        let k = 8 / max(px.width, px.height), cols = max(1, Int((px.width * k).rounded())), rows = max(1, Int((px.height * k).rounded()))
+                        let dots = UIGraphicsImageRendererFormat(); dots.scale = 1; dots.opaque = true
+                        let small = UIGraphicsImageRenderer(size: CGSize(width: cols, height: rows), format: dots).image { _ in
                             region.draw(in: CGRect(x: 0, y: 0, width: cols, height: rows))
                         }
                         ctx.cgContext.interpolationQuality = .none
@@ -193,21 +219,23 @@ enum Scrubber {
 
     /// Face + personal-text rectangles (normalized, top-left origin) for one frame — the video path,
     /// where everything personal is blacked out automatically (no manual boxes).
-    static func detectRects(_ ci: CIImage) -> [CGRect] {
+    /// nil: the face finder or the text reader gave no answer for this frame, so nobody can say what is on it.
+    static func detectRects(_ ci: CIImage) -> [CGRect]? {
         let handler = VNImageRequestHandler(ciImage: ci, orientation: .up)
         let fr = VNDetectFaceRectanglesRequest(); fr.revision = VNDetectFaceRectanglesRequestRevision3
         let hr = VNDetectHumanRectanglesRequest(); hr.upperBodyOnly = true
         let tr = VNRecognizeTextRequest(); tr.recognitionLevel = .fast; tr.usesLanguageCorrection = false
-        for r in [fr, hr, tr] as [VNRequest] { try? handler.perform([r]) }   // each on its own: one failing model must not blank the rest
+        guard ask(handler, fr), ask(handler, tr) else { return nil }
+        _ = ask(handler, hr)
         var rects = (fr.results ?? []).map { flip($0.boundingBox).insetBy(dx: -$0.boundingBox.width * 0.12, dy: -$0.boundingBox.height * 0.14) }
         for h in (hr.results ?? []) {   // same body-detection safety net as the photo path
             let body = flip(h.boundingBox)
             let head = CGRect(x: body.minX, y: body.minY, width: body.width, height: body.height * 0.46)
             if !rects.contains(where: { $0.intersects(head) }) { rects.append(head) }
         }
-        rects += (tr.results as? [VNRecognizedTextObservation] ?? []).compactMap {
-            looksPersonal($0.topCandidates(1).first?.string ?? "") ? flip($0.boundingBox) : nil
-        }
+        let read = (tr.results as? [VNRecognizedTextObservation] ?? []).map { (text: $0.topCandidates(1).first?.string ?? "", box: flip($0.boundingBox)) }
+        let whole = SplitNumbers.parts(read)
+        rects += read.enumerated().compactMap { i, r in looksPersonal(r.text) || whole.contains(i) ? overTheEdges(r.box, of: ci.extent.size) : nil }
         return rects
     }
 
@@ -215,28 +243,73 @@ enum Scrubber {
     /// with no metadata. Detection is throttled (a few times a second, reused in between) so it stays
     /// feasible on a phone; blocks are padded to cover motion between detections. Returns nil if the
     /// device can't process the video (caller surfaces an error — quota is never spent on nil).
-    static func scrubVideo(_ url: URL, progress: ((Double) -> Void)? = nil) async -> URL? {
+    static func scrubVideo(_ url: URL, progress: ((Double) -> Void)? = nil) async -> URL? { await cleaned(url, progress: progress)?.url }
+    /// The clean video or nil: not made, or not every moment could be looked at.
+    static func cleaned(_ url: URL, progress: ((Double) -> Void)? = nil) async -> (url: URL, found: Bool)? {
+        if case .clean(let u, let f) = await clean(url, progress: progress) { return (u, f) }; return nil
+    }
+    enum Cleaning { case clean(URL, found: Bool), unchecked, failed }
+
+    /// The clean video, and whether anything personal was found to cover.
+    /// 22 Dec: it looked and covered in one go, so a number that was missed at one look (the first one, in the test) stood
+    /// readable until the next. Now the whole clip is looked at first, and what is seen at any moment is covered a little
+    /// before and after it too: one missed look can't show anything.
+    static func clean(_ url: URL, progress: ((Double) -> Void)? = nil) async -> Cleaning {
         let asset = AVURLAsset(url: url)
-        guard (try? await asset.loadTracks(withMediaType: .video))?.isEmpty == false else { return nil }
-        let redactor = VideoRedactor()
+        guard (try? await asset.loadTracks(withMediaType: .video))?.isEmpty == false,
+              let seconds = try? await asset.load(.duration).seconds, seconds > 0 else { return .failed }
+        guard let seen = await looks(asset, seconds: seconds, progress: { progress?($0 * 0.6) }) else { return .failed }
+        guard !seen.missed else { return .unchecked }       // said before anything is made: a face may be showing at that moment
+        let live = VideoRedactor()
         let comp = AVMutableVideoComposition(asset: asset) { request in
-            let src = request.sourceImage
+            let src = request.sourceImage, t = request.compositionTime.seconds
             let ext = src.extent
             var out = src
-            for r in redactor.rects(for: src, at: request.compositionTime.seconds) {
-                let rc = CGRect(x: r.minX * ext.width, y: (1 - r.maxY) * ext.height, width: r.width * ext.width, height: r.height * ext.height)
+            // A stretch that couldn't be looked at ahead is looked at now, frame by frame.
+            for r in seen.rects(around: t) ?? live.rects(for: src, at: t) {
+                let rc = CGRect(x: ext.minX + r.minX * ext.width, y: ext.minY + (1 - r.maxY) * ext.height, width: r.width * ext.width, height: r.height * ext.height)
                     .insetBy(dx: -ext.width * 0.012, dy: -ext.height * 0.012).intersection(ext)
                 if !rc.isNull, !rc.isEmpty { out = CIImage(color: .black).cropped(to: rc).composited(over: out) }
             }
             request.finish(with: out, context: nil)
         }
-        guard let session = AVAssetExportSession(asset: asset, presetName: AVAssetExportPresetHighestQuality) else { return nil }
+        comp.inStandardColor()
+        guard !Task.isCancelled, let session = AVAssetExportSession(asset: asset, presetName: AVAssetExportPresetHighestQuality) else { return .failed }
         let outURL = VideoEngine.tempURL("mp4")
         session.outputURL = outURL; session.outputFileType = .mp4; session.videoComposition = comp; session.metadata = []
-        let poll = Task { while !Task.isCancelled { progress?(Double(session.progress)); try? await Task.sleep(nanoseconds: 300_000_000) } }
-        await session.export()
-        poll.cancel()
-        return session.status == .completed ? outURL : nil
+        guard await ExportGuard.run(session, progress: { p in progress?(0.6 + 0.4 * p) }), !Task.isCancelled else { try? FileManager.default.removeItem(at: outURL); return .failed }
+        guard !live.missed else { try? FileManager.default.removeItem(at: outURL); return .unchecked }
+        return .clean(outURL, found: seen.looks.contains { !$0.rects.isEmpty } || live.found)
+    }
+
+    /// What was personal, and where, at each moment that was looked at.
+    struct Seen: Sendable {
+        var looks: [(t: Double, rects: [CGRect])]
+        var missed = false          // a moment the finders gave no answer for
+        /// Everything seen from a third of a second before to a third of a second after. nil: nobody looked around then.
+        func rects(around t: Double) -> [CGRect]? {
+            let near = looks.filter { abs($0.t - t) <= 0.34 }
+            return near.isEmpty ? nil : near.flatMap(\.rects)
+        }
+    }
+    static let every = 0.12
+
+    private static func looks(_ asset: AVAsset, seconds: Double, progress: (Double) -> Void) async -> Seen? {
+        let gen = AVAssetImageGenerator(asset: asset)
+        gen.appliesPreferredTrackTransform = true
+        gen.maximumSize = CGSize(width: 1920, height: 1920)
+        gen.requestedTimeToleranceBefore = .zero; gen.requestedTimeToleranceAfter = CMTime(seconds: 0.04, preferredTimescale: 600)
+        let times = stride(from: 0, to: seconds, by: every).map { CMTime(seconds: $0, preferredTimescale: 600) }
+        var seen = Seen(looks: []), n = 0
+        for await r in gen.images(for: times) {
+            if Task.isCancelled { gen.cancelAllCGImageGeneration(); return nil }
+            if case .success(let want, let image, let real) = r {
+                guard let found = autoreleasepool(invoking: { detectRects(CIImage(cgImage: image)) }) else { seen.missed = true; gen.cancelAllCGImageGeneration(); return seen }
+                seen.looks.append((min(want.seconds, real.seconds), found))
+            }
+            n += 1; progress(Double(n) / Double(times.count))
+        }
+        return seen
     }
 
     /// Small static map with a pin — the "oh, it knows where I live" moment that makes people strip it.
@@ -261,14 +334,42 @@ enum Scrubber {
 /// Throttled per-frame redaction rects for video — detect a few times a second, reuse in between so a
 /// whole clip doesn't run Vision on every single frame.
 private final class VideoRedactor {
-    private var lastRects: [CGRect] = []
+    private var lastRects: [CGRect] = [], before: [CGRect] = []
     private var lastT = -1.0
-    private let interval = 0.3
+    private(set) var found = false
+    private(set) var missed = false
+    /// 22 Dec: looked every 0.3 s and covered only where the face was then, so someone walking stepped out of the box. Looks
+    /// more often now, and keeps the place it was a moment before covered as well: covering too much is the right mistake here.
+    private let interval = 0.12
     func rects(for ci: CIImage, at t: Double) -> [CGRect] {
         if lastT < 0 || abs(t - lastT) >= interval {
-            lastRects = Scrubber.detectRects(ci)
+            before = abs(t - lastT) < 1 ? lastRects : []
+            if let now = Scrubber.detectRects(ci) { lastRects = now } else { missed = true }
+            if !lastRects.isEmpty { found = true }
             lastT = t
         }
-        return lastRects
+        return lastRects + before
+    }
+}
+
+// Kept in this file because the share sheet compiles it too.
+/// The one place that says what colours Tenzy's videos are written in: standard video colour (BT.709), which every phone,
+/// TV and chat app shows the same way. Without the label a player has to guess; and an effect on an iPhone's HDR clip was
+/// saved as if it were ordinary colour, which looks grey and washed out.
+enum VideoColor {
+    static let standard: [String: Any] = [
+        AVVideoColorPrimariesKey: AVVideoColorPrimaries_ITU_R_709_2,
+        AVVideoTransferFunctionKey: AVVideoTransferFunction_ITU_R_709_2,
+        AVVideoYCbCrMatrixKey: AVVideoYCbCrMatrix_ITU_R_709_2,
+    ]
+}
+
+extension AVMutableVideoComposition {
+    /// Work and write in standard colour: iOS then tone-maps an HDR clip properly before an effect touches it.
+    @discardableResult func inStandardColor() -> Self {
+        colorPrimaries = AVVideoColorPrimaries_ITU_R_709_2
+        colorTransferFunction = AVVideoTransferFunction_ITU_R_709_2
+        colorYCbCrMatrix = AVVideoYCbCrMatrix_ITU_R_709_2
+        return self
     }
 }

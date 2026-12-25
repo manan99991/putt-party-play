@@ -12,10 +12,21 @@ import FoundationModels
 /// that isn't in the text is thrown away, so it can never invent an amount — the worst thing an expense tool could do.
 enum ReceiptAI {
     /// Rules first (instant, every phone), then the model's reading laid over it where it's grounded.
-    static func read(_ text: String, timeout: TimeInterval = 20) async -> DataGrab.Receipt {
+    static func read(_ text: String, timeout: TimeInterval = 8) async -> DataGrab.Receipt {
+        var r = await reading(text, timeout: timeout)
+        // A form's own words ("Shop Name") are not a shop.
+        if ExpenseCheck.isPlaceholder(r.merchant) { r.merchant = "" }
+        return r
+    }
+    /// What the rules alone read: at once, on any phone.
+    static func plain(_ text: String) -> DataGrab.Receipt {
+        var r = DataGrab.receipt(text); if ExpenseCheck.isPlaceholder(r.merchant) { r.merchant = "" }; return r
+    }
+    private static func reading(_ text: String, timeout: TimeInterval) async -> DataGrab.Receipt {
         let rules = DataGrab.receipt(text)
+        // The model may only pick what is printed: with the numbers written one way and no currency sign taken for a digit.
         #if canImport(FoundationModels)
-        if #available(iOS 26, *), AIEngine.isAvailable, let ai = await model(text, timeout: timeout) {
+        if #available(iOS 26, *), AIEngine.isAvailable || Deadline.hanging.contains(.intelligence), let ai = await model(text, timeout: timeout) {
             return merge(rules: rules, ai: ai, text: text)
         }
         #endif
@@ -47,10 +58,11 @@ enum ReceiptAI {
     /// The model wins where it's grounded and the rules disagree or found nothing; the rules keep what the model missed.
     static func merge(rules: DataGrab.Receipt, ai: Reading, text: String) -> DataGrab.Receipt {
         var r = rules
-        let printed = printedAmounts(text)
-        if isPrinted(ai.total, in: printed), let t = ai.total, t > 0 {
+        let printed = printedAmounts(ReceiptWords.prepared(text))
+        if DataGrab.agrees(rules) { /* the lines bear the rules' total out: the model doesn't change it */ }
+        else if isPrinted(ai.total, in: printed), let t = ai.total, t > 0 {
             // Keep the rules' total only when the model's is the cash handed over (rules total + change also printed).
-            r.total = t
+            r.total = t; r.added = false
         }
         if r.subtotal == nil, isPrinted(ai.subtotal, in: printed) { r.subtotal = ai.subtotal }
         if r.tax == nil, isPrinted(ai.tax, in: printed) { r.tax = ai.tax }
@@ -60,7 +72,7 @@ enum ReceiptAI {
         if !shop.isEmpty, text.lowercased().replacingOccurrences(of: " ", with: "").contains(shop.lowercased().replacingOccurrences(of: " ", with: "").prefix(12)) {
             r.merchant = shop
         }
-        if r.date == nil, !ai.date.isEmpty { r.date = DataGrab.printedDates(in: ai.date).first ?? DataGrab.calendarDates(in: ai.date).first }
+        if r.date == nil, !ai.date.isEmpty { r.date = DataGrab.printedDates(in: ai.date, dayFirst: DataGrab.numericDateOrder(in: text) ?? ReceiptWords.dayFirst(text)).first ?? DataGrab.calendarDates(in: ai.date).first }
         // Items: the model's list when its prices are all printed and it found more lines than the rules did.
         let grounded = ai.items.filter { isPrinted($0.1, in: printed) && !$0.0.trimmingCharacters(in: .whitespaces).isEmpty }
         if grounded.count == ai.items.count, grounded.count > r.items.count {
@@ -91,23 +103,30 @@ enum ReceiptAI {
     static func model(_ text: String, timeout: TimeInterval) async -> Reading? {
         let trimmed = String(text.prefix(5000))
         guard !trimmed.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
-        return await withTaskGroup(of: Reading?.self) { group in
-            group.addTask {
-                let instructions = """
-                You read shop receipts from a phone camera. The text may be out of order: labels and their amounts are \
-                often on separate lines. Work out which printed number is which. The total is what the customer paid in \
-                the end (after tax and any rounding); cash given and change are not the total. Copy numbers exactly as \
-                printed. Leave a field empty rather than guess.
-                """
-                guard let out = await AIEngine.generate(AIReceipt.self, instructions: instructions, prompt: "Receipt text:\n" + trimmed, cloud: false) else { return nil }
-                return Reading(merchant: out.merchant, date: out.date, total: out.total, subtotal: out.subtotal, tax: out.tax, tip: out.tip,
-                               items: out.items.map { ($0.name, $0.amount) })
-            }
-            group.addTask { try? await Task.sleep(nanoseconds: UInt64(timeout * 1_000_000_000)); return nil }
-            let first = await group.next() ?? nil
-            group.cancelAll()
-            return first
-        }
+        // 23 Dec: raced in a task group before, which waits for the loser too: a model that never answered held the receipt for good.
+        // Once it hasn't answered, the next receipts don't each wait for it again: the rules read them, and it's asked again in two minutes.
+        guard Rest.shared.awake else { return nil }
+        let from = Date()
+        let answer = await Deadline.wait(for: .intelligence, timeout) { () -> Reading? in
+            let instructions = """
+            You read shop receipts from a phone camera. The text may be out of order: labels and their amounts are \
+            often on separate lines. Work out which printed number is which. The total is what the customer paid in \
+            the end (after tax and any rounding); cash given and change are not the total. Copy numbers exactly as \
+            printed. Leave a field empty rather than guess.
+            """
+            guard let out = await AIEngine.generate(AIReceipt.self, instructions: instructions, prompt: "Receipt text:\n" + trimmed, cloud: false) else { return nil }
+            return Reading(merchant: out.merchant, date: out.date, total: out.total, subtotal: out.subtotal, tax: out.tax, tip: out.tip,
+                           items: out.items.map { ($0.name, $0.amount) })
+        } ?? nil
+        if answer == nil, !Task.isCancelled, Date().timeIntervalSince(from) > timeout - 0.2 { Rest.shared.begin() }
+        return answer
     }
     #endif
+
+    private final class Rest: @unchecked Sendable {
+        static let shared = Rest()
+        private let lock = NSLock(); private var until = Date.distantPast
+        var awake: Bool { lock.lock(); defer { lock.unlock() }; return Date() >= until }
+        func begin() { lock.lock(); until = Date().addingTimeInterval(120); lock.unlock() }
+    }
 }

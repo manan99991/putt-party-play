@@ -2,6 +2,31 @@ import Foundation
 import Speech
 import AVFoundation
 
+/// The words of a stretch of listening: what is finished, what is still changing, and what comes in after Stop. Pure.
+struct HeardWords: Equatable {
+    var committed: [String] = [], live = ""
+    /// Where the words that were still changing at Stop were put, until the final ones take their place.
+    private(set) var held: Int?
+    mutating func commit() {
+        let t = live.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !t.isEmpty, committed.last != t { committed.append(t) }
+        live = ""
+    }
+    mutating func stop() { let n = committed.count; commit(); held = committed.count > n ? n : nil }
+    private var late: [String] = []
+    /// A finished stretch. After Stop they are gathered, and take the place of what was held once all are in.
+    mutating func finished(_ text: String) {
+        let t = text.trimmingCharacters(in: .whitespacesAndNewlines); live = ""
+        guard !t.isEmpty else { return }
+        if held != nil { late.append(t) } else if committed.last != t { committed.append(t) }
+    }
+    /// Nothing more is coming. A reader that says less at the end than it had shown doesn't take words away.
+    mutating func closed() {
+        if let h = held, committed.indices.contains(h), !late.isEmpty, late.map(\.count).reduce(0, +) * 2 >= committed[h].count { committed.replaceSubrange(h...h, with: late) }
+        held = nil; late = []
+    }
+}
+
 /// Continuous on-device speech-to-text that runs for as long as you like. Every mic in Tenzy uses it (the Home ask box,
 /// Voice → Notes, Think it through, Translate, Live Captions, the run screen).
 ///
@@ -24,9 +49,28 @@ import AVFoundation
         return s.trimmingCharacters(in: .whitespaces)
     }
 
-    @Published var live = ""              // current segment, updating as you speak
-    @Published var committed: [String] = []   // finished segments
+    @Published private var said = HeardWords() { didSet { times.saw(said, at: max(0, clock - 0.8), exact: exactStart); exactStart = nil } }
+    var live: String { get { said.live } set { said.live = newValue } }                     // current segment, updating as you speak
+    var committed: [String] { get { said.committed } set { said.committed = newValue } }    // finished segments
+    /// When each finished stretch began, counted over all stretches of this recording.
+    private var times = SpokenTimes()
+    private var exactStart: Double?
+    private var before: TimeInterval = 0
+    private var clock: Double { RecordingClock.seconds(since: startedAt, before: recorded, now: Date()) }
+    var lines: [NoteLine] { times.lines(committed) + (live.isEmpty ? [] : [NoteLine(at: clock, text: live)]) }
+    /// Set by a page that keeps the sound with the words. The file (in SoundKeeper.folder) grows as it's spoken.
+    var keepsSound = false
+    private(set) var soundName: String?
+    nonisolated(unsafe) private var keeper: SoundKeeper?     // written by the realtime audio tap
+
+    /// Stopped, and the recogniser still owes the last words: some give everything they heard only once the sound has ended.
+    @Published private(set) var closing = false
+    private var closeTimer: Task<Void, Never>?
+    static let lateWords = 3.0
     @Published var running = false
+    /// When this stretch of listening began, and how long the stretches before it ran, for the clock on screen.
+    @Published private(set) var startedAt: Date?
+    @Published private(set) var recorded: TimeInterval = 0
     @Published var errorText: String?
     @Published var onDevice = true
     // Changing the language ENDS the current session and returns to idle (Start), rather than
@@ -101,13 +145,11 @@ import AVFoundation
     }
 
     private func begin() {
+        endClosing()
         let session = AVAudioSession.sharedInstance()
-        // Does another app already hold audio (a call, a recorder, music)? Captured before we activate
-        // so we can give an honest message if the mic never frees up.
-        let otherAudioBusy = session.isOtherAudioPlaying
         // Coexist with other audio instead of fighting for the session (.mixWithOthers), and don't duck it.
-        try? session.setCategory(.playAndRecord, mode: .measurement, options: [.defaultToSpeaker, .allowBluetooth, .mixWithOthers])
-        try? session.setActive(true, options: .notifyOthersOnDeactivation)
+        guard MicCheck.open(mode: .measurement, options: [.defaultToSpeaker, .allowBluetooth, .mixWithOthers]) else { errorText = MicCheck.text(.busy); return }
+        ear.hush = MicCheck.Hush()
         Task { @MainActor [weak self] in
             guard let self, !self.running else { return }
             // The input reports 0 Hz for a moment after activation (and while a call owns the mic): wait briefly.
@@ -120,9 +162,7 @@ import AVFoundation
                 tries += 1
             }
             guard format.sampleRate > 0 else {
-                self.errorText = MicCheck.onCall ? MicCheck.text(.onCall) : otherAudioBusy
-                    ? "Another app is using the microphone — likely a call. Live Captions listens through the mic, so it can't hear the other side of a call on a headset; put the call on speaker, then tap Start."
-                    : "The microphone didn't start. Close anything else that might be using it (a call or recorder), then tap Start again."
+                self.errorText = MicCheck.text(MicCheck.diagnose())
                 return
             }
             // The best engine first; the older recogniser only where it can't run.
@@ -132,11 +172,32 @@ import AVFoundation
                 guard let r = self.recognizer, r.isAvailable else {
                     self.errorText = "Speech recognition isn't available for this language right now."; return
                 }
+                // Tenzy never sends what's said away: a language this phone can't do by itself is refused, plainly.
                 self.onDevice = r.supportsOnDeviceRecognition
+                guard r.supportsOnDeviceRecognition else {
+                    self.errorText = "This phone can't write out \(SpokenLanguages.name(self.locale)) by itself, and Tenzy never sends a recording away. Pick another language."
+                    try? session.setActive(false, options: .notifyOthersOnDeactivation); return
+                }
             }
+            if self.keepsSound {
+                let base = self.soundName ?? UUID().uuidString + ".aac"
+                let to = self.soundName == nil ? base : "next-" + base
+                self.keeper = SoundKeeper(SoundKeeper.url(to), format: format)
+                if self.keeper != nil { self.soundName = base }
+            }
+            self.before = self.recorded
+            if self.keepsSound {
+                let base = self.soundName ?? UUID().uuidString + ".aac"
+                self.keeper = SoundKeeper(SoundKeeper.url(self.soundName == nil ? base : "next-" + base), format: format)
+                if self.keeper != nil { self.soundName = base }
+            }
+            self.before = self.recorded
             if !self.tapInstalled {
                 input.installSendableTap(bufferSize: 2048, format: format) { [weak self] buffer, _ in
                     guard let self else { return }
+                    let top = MicCheck.loudest(buffer)
+                    Task { @MainActor in self.level(top) }
+                    self.keeper?.write(buffer)
                     if let feed = self.feed, let c = self.converter, let t = self.target {
                         if let out = SpeechStream.convert(buffer, with: c, to: t) { feed.yield(AnalyzerInput(buffer: out)) }
                     } else {
@@ -148,15 +209,15 @@ import AVFoundation
             self.engine.prepare()
             do { try self.engine.start() } catch {
                 self.errorText = MicCheck.text(MicCheck.diagnose())
-                self.endTranscriber()
+                self.endTranscriber(); self.endSound()
                 return
             }
-            self.running = true
+            self.running = true; self.startedAt = Date()
             // A call coming in takes the microphone: stop cleanly and keep what was heard.
             self.watch = MicCheck.watchInterruptions { [weak self] in
                 guard let self, self.running else { return }
                 self.stop()
-                self.errorText = "A call came in, so listening stopped. Everything heard before it is kept."
+                self.errorText = L(MicCheck.cut)
             }
             if self.bgStop == nil {
                 self.bgStop = NotificationCenter.default.addObserver(forName: MicCheck.stopAll, object: nil, queue: .main) { [weak self] _ in
@@ -165,6 +226,14 @@ import AVFoundation
             }
             if !longForm { self.newSegment() }
         }
+    }
+
+    private final class Ear { var hush = MicCheck.Hush() }
+    private let ear = Ear()
+    /// Nothing at all coming in is said while it lasts, instead of an empty page.
+    func level(_ dB: Float, at now: Date = Date()) {
+        let words = MicCheck.text(.silent)
+        if ear.hush.hears(dB, at: now) { errorText = words } else if dB > MicCheck.Hush.floor, errorText == words { errorText = nil }
     }
 
     /// Apple's long-form live transcriber: every word kept through pauses, the words updating as you speak. false when
@@ -194,25 +263,33 @@ import AVFoundation
                     let final = r.isFinal
                     await MainActor.run {
                         guard let self, self.generation == gen else { return }
-                        if final {
-                            let s = text.trimmingCharacters(in: .whitespacesAndNewlines)
-                            if !s.isEmpty { self.committed.append(s) }
-                            self.live = ""
-                        } else {
-                            self.live = text   // the words so far, replaced as the transcriber firms them up
-                        }
+                        // The words so far are replaced as the transcriber firms them up.
+                        if final { self.exactStart = self.before + max(0, r.range.start.seconds); self.said.finished(text) } else if !self.closing { self.live = text }
                     }
                 }
             } catch {}
+            await MainActor.run { guard let self, self.generation == gen, self.closing else { return }; self.endClosing() }
         }
         return true
     }
 
+    private func endSound() {
+        guard let k = keeper else { return }
+        keeper = nil; k.close()
+        if let base = soundName { SoundKeeper.add(k.url, to: SoundKeeper.url(base)) }
+    }
     private func endTranscriber() {
         feed?.finish(); feed = nil; converter = nil; target = nil
         if let a = analyzer { Task { try? await a.finalizeAndFinishThroughEndOfInput() } }
         analyzer = nil
-        reader?.cancel(); reader = nil
+    }
+    /// No more late words: whatever is still open is closed, and a stop after it finds nothing to wait for.
+    private func endClosing() {
+        closeTimer?.cancel(); closeTimer = nil
+        guard closing else { return }
+        generation += 1; segment += 1
+        reader?.cancel(); reader = nil; task?.cancel(); task = nil; request = nil
+        said.closed(); closing = false
     }
 
     /// The app's own words and the names of things people ask it to do, given to the transcriber as likely words.
@@ -255,6 +332,7 @@ import AVFoundation
                 // A reply from a request that has since been replaced (its cancel arrives as an error) is ignored —
                 // it used to cancel the new request in turn, and the whole stretch after it was lost.
                 guard let self, mine == self.segment else { return }
+                if self.closing { if let text, final { self.said.finished(text) }; if final || failed { self.endClosing() }; return }
                 if let text, !text.isEmpty { self.live = text }
                 // A segment ends on a natural pause (final) or an error: keep what we have and roll a fresh one.
                 if final || failed { self.commitLive(); if self.running { self.newSegment() } }
@@ -265,32 +343,44 @@ import AVFoundation
             try? await Task.sleep(for: .seconds(50))
             guard let self, !Task.isCancelled, self.running, mine == self.segment else { return }
             self.request?.endAudio()   // the task delivers a final result, then a fresh segment starts
-            try? await Task.sleep(for: .milliseconds(400))
-            guard !Task.isCancelled, mine == self.segment else { return }
+            // Nothing written so far means this one hands over its words at the end: that is waited for, or 50 seconds of talk are lost.
+            for _ in 0..<(self.live.isEmpty ? 30 : 4) {
+                try? await Task.sleep(for: .milliseconds(100))
+                guard !Task.isCancelled, mine == self.segment else { return }
+            }
             if self.running { self.commitLive(); self.newSegment() }
         }
     }
 
-    private func commitLive() {
-        let t = live.trimmingCharacters(in: .whitespacesAndNewlines)
-        if !t.isEmpty, committed.last != t { committed.append(t) }
-        live = ""
-    }
+    private func commitLive() { said.commit() }
 
     func stop(keepText: Bool = true) {
         if let watch { NotificationCenter.default.removeObserver(watch) }; watch = nil
         if let bgStop { NotificationCenter.default.removeObserver(bgStop) }; bgStop = nil
         rollTimer?.cancel(); rollTimer = nil
-        generation += 1; segment += 1   // nothing arriving after Stop changes what's kept
+        let was = running, owed = was && keepText && (reader != nil || task != nil)
+        if !owed, !closing { generation += 1; segment += 1; reader?.cancel(); reader = nil; task?.cancel(); task = nil }
         endTranscriber()
-        request?.endAudio(); task?.cancel(); task = nil; request = nil
+        request?.endAudio(); request = nil
         if engine.isRunning { engine.stop() }
         if tapInstalled { engine.inputNode.removeTap(onBus: 0); tapInstalled = false }
+        endSound()
         running = false
-        commitLive()
+        recorded = RecordingClock.seconds(since: startedAt, before: recorded, now: Date()); startedAt = nil
+        if owed {
+            // What was on screen is kept at once, and gives way to the recogniser's own last words when they come.
+            said.stop(); closing = true
+            closeTimer = Task { [weak self] in try? await Task.sleep(for: .seconds(Self.lateWords)); if !Task.isCancelled { self?.endClosing() } }
+        } else if !closing { commitLive() }
         if !keepText { committed = [] }
         try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
     }
 
-    func clear() { committed = []; live = "" }
+    /// Stops, and comes back when the last words are in (a few seconds at most): for a page that takes the words right after Stop.
+    func finish() async { stop(); while closing { try? await Task.sleep(for: .milliseconds(60)) } }
+
+    /// Stops for good, the words as they are: they have just been used.
+    func stopNow() { stop(); endClosing() }
+
+    func clear() { endClosing(); committed = []; live = ""; recorded = 0; times = SpokenTimes(); soundName = nil; if running { startedAt = Date() } }
 }

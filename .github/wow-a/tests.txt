@@ -1,0 +1,15 @@
+# the full Group A suite on the release branch's code
+HandyToolsTests/WowPhotoTests
+HandyToolsTests/WowVideoTests
+HandyToolsTests/WowFilesTests
+HandyToolsTests/WowDailyTests
+HandyToolsTests/WowShowTests
+HandyToolsTests/ShrinkKeepsTests
+HandyToolsTests/BeatReelTests HandyToolsTests/SynthTests
+HandyToolsTests/TrailerTests
+HandyToolsTests/SeeSayShootOutputTests
+HandyToolsTests/SpeedTests
+HandyToolsTests/StudioTests HandyToolsTests/StickerMotionTests
+HandyToolsTests/CleanerPlanTests HandyToolsTests/CleanerDuplicatesTests HandyToolsTests/SpaceRecoverTests
+HandyToolsTests/SmartRunsTests HandyToolsTests/SocialPostTests HandyToolsTests/AppBinTests
+HandyToolsTests/NightListenTests HandyToolsTests/ToolGuideTests

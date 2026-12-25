@@ -18,7 +18,7 @@ enum ImageStudio {
         guard let cg = image.normalizedUp().cgImage else { return nil }
         let handler = VNImageRequestHandler(cgImage: cg)
         let req = VNGenerateForegroundInstanceMaskRequest()
-        if (try? handler.perform([req])) != nil, let res = req.results?.first, !res.allInstances.isEmpty {
+        if (try? handler.look([req])) != nil, let res = req.results?.first, !res.allInstances.isEmpty {
             if let mask = try? res.generateScaledMaskForImage(forInstances: res.allInstances, from: handler) {
                 var m = CIImage(cvPixelBuffer: mask)
                 if tidy, let t = peopleOnly(cg, instanceMask: m) { m = t }
@@ -42,7 +42,7 @@ enum ImageStudio {
     static func peopleOnly(_ cg: CGImage, instanceMask inst: CIImage) -> CIImage? {
         let preq = VNGeneratePersonSegmentationRequest()
         preq.qualityLevel = .balanced
-        guard (try? VNImageRequestHandler(cgImage: cg).perform([preq])) != nil,
+        guard (try? VNImageRequestHandler(cgImage: cg).look([preq])) != nil,
               let pb = preq.results?.first?.pixelBuffer else { return nil }
         let target = inst.extent
         guard target.width > 0, target.height > 0 else { return nil }
@@ -115,7 +115,7 @@ enum ImageStudio {
     private static func saliencyCutout(_ cg: CGImage) -> UIImage? {
         let handler = VNImageRequestHandler(cgImage: cg)
         let req = VNGenerateAttentionBasedSaliencyImageRequest()
-        guard (try? handler.perform([req])) != nil,
+        guard (try? handler.look([req])) != nil,
               let obs = req.results?.first as? VNSaliencyImageObservation else { return nil }
         let full = CIImage(cgImage: cg)
         let heat = CIImage(cvPixelBuffer: obs.pixelBuffer)
@@ -214,6 +214,11 @@ enum ImageStudio {
     /// A square profile picture: the face centred, the head about 55% of the height with room above it, 1080 px
     /// (what Instagram, LinkedIn, WhatsApp and Slack all crop to a circle). Background kept, softly blurred, or
     /// swapped for a plain colour. Nil when there's no face.
+    /// The head fills the photo, so there's no room to leave around it.
+    static func takenTooClose(_ image: UIImage) -> Bool {
+        guard let cg = image.normalizedUp().cgImage, let f = PassportPhoto.analyze(cg) else { return false }
+        return (f.chin.y - f.crown.y) / CGFloat(min(cg.width, cg.height)) > 0.68
+    }
     static func profile(_ image: UIImage, background: ProfileBackground = .keep, color: UIColor = UIColor(red: 0.86, green: 0.9, blue: 0.96, alpha: 1)) -> UIImage? {
         let up = image.normalizedUp()
         guard let cg = up.cgImage else { return nil }
@@ -325,7 +330,7 @@ enum ImageStudio {
     /// ~4096 px). All Core Image, on-device; heavy for large photos, so callers run it off the main thread.
     /// 10 Dec, Manan's iPhone: a dim dish on a white cloth came back "7% darker" — Apple's auto-tone exposes for the
     /// bright cloth. A fix never leaves a dim photo darker than it was; it lifts it toward a healthy middle.
-    static func enhance(_ image: UIImage, upscale: Bool, look: Look = .natural) -> UIImage? {
+    static func enhance(_ image: UIImage, upscale: Bool, look: Look = .natural, amount: Double = 1) -> UIImage? {
         guard let cg0 = image.normalizedUp().cgImage else { return nil }
         let ctx = CIContext()
         let source = CIImage(cgImage: cg0)
@@ -358,6 +363,8 @@ enum ImageStudio {
             if let m = CIFilter(name: "CIPhotoEffectTonal", parameters: [kCIInputImageKey: ci]), let out = m.outputImage { ci = out }
             if let c = CIFilter(name: "CIColorControls", parameters: [kCIInputImageKey: ci, kCIInputContrastKey: 1.12]), let out = c.outputImage { ci = out }
         }
+        // "How much": part of the way from the photo as it was to the finished one.
+        if amount < 0.99 { ci = ci.cropped(to: source.extent).applyingFilter("CIDissolveTransition", parameters: [kCIInputImageKey: source, kCIInputTargetImageKey: ci.cropped(to: source.extent), kCIInputTimeKey: max(0, amount)]) }
         // Filters such as the soft unsharp mask reach past the edges; the picture is cut back to its own frame.
         var frame = source.extent
         if upscale {

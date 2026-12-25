@@ -8,18 +8,19 @@ import UniformTypeIdentifiers
 /// Share, and it lands straight in the share sheet. Everything runs on the phone; nothing is uploaded.
 /// Honest about its reach: this is DSP tidy-up, not a studio denoiser.
 struct AudioCleanView: View {
-    @State private var sourceURL: URL?
-    @State private var fileName = "Audio"
-    @State private var total: Double = 0
-    @State private var highPass = true
-    @State private var reduceNoise = true
-    @State private var normalize = true
-    @State private var strength: Double = 0.6
-    @State private var format: AudioConvert.Format = .m4a
-    @State private var progress: Double = 0
-    @State private var working = false
-    @State private var resultURL: URL?
-    @State private var errorText: String?
+    @Kept("AudioCleanView.sourceURL") private var sourceURL: URL?
+    @Kept("AudioCleanView.fileName") private var fileName = "Audio"
+    @Kept("AudioCleanView.total") private var total: Double = 0
+    @Kept("AudioCleanView.highPass") private var highPass = true
+    @Kept("AudioCleanView.reduceNoise") private var reduceNoise = true
+    @Kept("AudioCleanView.normalize") private var normalize = true
+    @Kept("AudioCleanView.strength") private var strength: Double = 0.6
+    @Kept("AudioCleanView.format") private var format: AudioConvert.Format = .m4a
+    @Kept("AudioCleanView.progress") private var progress: Double = 0
+    @Kept("AudioCleanView.working") private var working = false
+    @Kept("AudioCleanView.runTask") private var runTask: Task<Void, Never>?
+    @Kept("AudioCleanView.resultURL") private var resultURL: URL?
+    @Kept("AudioCleanView.errorText") private var errorText: String?
     @State private var showFiles = false
 
     /// Only M4A and WAV here — "send it anywhere" and "uncompressed" — without a wall of containers.
@@ -39,9 +40,9 @@ struct AudioCleanView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
+        .keepsWork("AudioCleanView", page: "audioclean", title: "Audio Cleanup", has: sourceURL != nil)
         .toolFiles(isPresented: $showFiles, accepts: [.audio, .movie, .mpeg4Movie]) { load($0) }
         .handoff("audioclean") { p in if let u = ToolHandoff.fileURL(p) { load(u) } }
-        .finishes(working, tool: "Audio Cleanup")
     }
 
     // MARK: - Pick
@@ -51,7 +52,7 @@ struct AudioCleanView: View {
             Image(systemName: "wand.and.stars").font(.nunito(size: 44)).foregroundStyle(HandyColor.accent)
             Text(L("Pick a recording or clip and Tenzy will cut the background noise, drop the rumble and hum, and bring the volume up to an even level."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
-            Text(L("Best on a voice memo or a too-quiet clip. On-device tidy-up, not a studio denoiser."))
+            Text(L("Best for steady noise: a fan, traffic, hiss. It can't take out other people talking or a dog."))
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             Button { showFiles = true } label: {
                 Label(L("Choose audio or video"), systemImage: "folder").frame(maxWidth: .infinity)
@@ -103,6 +104,7 @@ struct AudioCleanView: View {
 
             if working {
                 ToolProgressBar(value: progress, label: "Cleaning up your audio…")
+                StopJob { stop() }
             }
 
             Button(L("Choose a different file")) { reset() }.textButton().font(HandyFont.caption)
@@ -114,7 +116,7 @@ struct AudioCleanView: View {
             Toggle(isOn: $reduceNoise) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(L("Reduce background noise")).font(HandyFont.body).foregroundStyle(HandyColor.textPrimary)
-                    Text(L("Pushes down steady hiss between words.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
+                    Text(L("Takes a steady hiss or hum out from under the voice too.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
                 }
             }
             .tint(HandyColor.accent)
@@ -164,10 +166,9 @@ struct AudioCleanView: View {
     private var formatPicker: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
             Text(L("Save as")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
-            Picker("", selection: $format) {
+            Segments("", selection: $format) {
                 ForEach(outputFormats) { Text($0.title).tag($0) }
             }
-            .pickerStyle(.segmented)
             .accessibilityIdentifier("audioclean-format")
             .onChange(of: format) { _, _ in clearResult() }
             Text(L(format.detail)).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
@@ -196,6 +197,9 @@ struct AudioCleanView: View {
 
     // MARK: - Actions
 
+    /// Stop: the page is free at once, what was picked stays, and whatever the stopped job still hands back is ignored.
+    private func stop() { runTask?.cancel(); runTask = nil; working = false; progress = 0; errorText = nil; HandyHaptics.light() }
+
     private func load(_ url: URL) {
         let access = url.startAccessingSecurityScopedResource()
         defer { if access { url.stopAccessingSecurityScopedResource() } }
@@ -211,8 +215,9 @@ struct AudioCleanView: View {
         Task {
             let d = (try? await AVURLAsset(url: local).load(.duration))?.seconds ?? 0
             await MainActor.run {
+                guard sourceURL == local else { return }
                 total = max(0, d)
-                if total <= 0 { errorText = "That file has no audio Tenzy can read." }
+                if total <= 0 { errorText = "That file has no sound Tenzy can read. Try another file, or a video with sound." }
             }
         }
     }
@@ -233,16 +238,16 @@ struct AudioCleanView: View {
         let opts = AudioClean.Options(highPass: highPass, reduceNoise: reduceNoise,
                                       normalize: normalize, strength: strength)
         let target = format, name = safeName(fileName)
-        Task {
+        runTask = Task {
             let outcome = await AudioClean.clean(src, options: opts, format: target) { p in
                 Task { @MainActor in progress = p }
             }
             await MainActor.run {
+                if Task.isCancelled { return }      // stopped: this result is nobody's
                 working = false
                 switch outcome {
                 case .success(let tmp):
-                    let named = FileManager.default.temporaryDirectory.appendingPathComponent("\(name)-cleaned.\(target.ext)")
-                    try? FileManager.default.removeItem(at: named)
+                    let named = ResultFile.spot("\(name)-cleaned.\(target.ext)")
                     let final = (try? FileManager.default.moveItem(at: tmp, to: named)) != nil ? named : tmp
                     resultURL = final
                     HandyHaptics.success()

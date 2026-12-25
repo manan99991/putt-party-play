@@ -14,8 +14,20 @@ struct MileageView: View {
     @State private var justAdded: UUID?
     @State private var showExport = false
     @State private var seeded = false
+    @State private var finding = false
+    @State private var routeNote: String?
+    @State private var waiting = 0
 
-    private var year: Int { Calendar.current.component(.year, from: Date()) }
+    @State private var year = Calendar.current.component(.year, from: Date())
+    @State private var editing: Mileage.Trip?
+    @AppStorage("mileage.km") private var km = Mileage.Rule.usual()
+    @AppStorage("mileage.rate") private var own = ""
+    @AppStorage(InvoiceStore.currencyKey) private var currency = Invoice.localCurrency
+    private var rule: Mileage.Rule { .init(km: km, own: Amount.parse(own).flatMap { $0 > 0 ? $0 : nil }, currency: currency) }
+    private var thisYear: Int { Calendar.current.component(.year, from: Date()) }
+    /// A day in the year being looked at.
+    private var inYear: Date { year == thisYear ? Date() : Calendar.current.date(from: DateComponents(year: year, month: 12, day: 31, hour: 12)) ?? Date() }
+    private func estimate(_ v: Double) -> String { rule.own == nil ? Invoice.money(v, currency: "USD", locale: Locale(identifier: "en_US")) : Invoice.money(v, currency: currency) }
 
     var body: some View {
         ToolPage(title: "Business Miles", subtitle: "Log a drive in seconds. See your miles and a rough deduction, and send the year to your accountant.") {
@@ -26,30 +38,32 @@ struct MileageView: View {
                 "Send the year as a spreadsheet (Numbers or Excel) to your accountant.",
             ])
             summary
+            if waiting > 0 { noticed }
             form
             if !log.trips.isEmpty { list }
-            Text(L("Stays on your phone. Nothing is uploaded.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
+            Text(L("Your log stays on your phone. Places are looked up with Apple Maps, only when you ask.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
         }
         .sheet(isPresented: $showExport) { NavigationStack { exportSheet } }
-        .onAppear(perform: seedForTests)
+        .onAppear { seedForTests(); waiting = SmartRunStore.shared.drives.count }
     }
 
     // MARK: Summary
 
     private var summary: some View {
-        let month = Mileage.totals(log.trips, in: .month, of: Date())
-        let yr = Mileage.totals(log.trips, in: .year, of: Date())
+        let month = Mileage.totals(log.trips, in: .month, of: Date(), rule: rule)
+        let yr = Mileage.totals(log.trips, in: .year, of: inYear, rule: rule), years = Mileage.years(log.trips)
         let r = Mileage.rate(.business, year: year)
         return VStack(alignment: .leading, spacing: HandySpacing.s8) {
+            if years.count > 1 { HandyFlow(spacing: 6) { ForEach(years.prefix(6), id: \.self) { y in HChip(text: String(y), selected: year == y) { year = y }.accessibilityIdentifier("mileage-year-\(y)") } } }
             HStack(spacing: 0) {
-                stat(month.total, L("miles this month"))
+                stat(month.total, L(km ? "km this month" : "miles this month"))
                 Rectangle().fill(HandyColor.border).frame(width: 1, height: 34)
-                stat(yr.total, String(format: L("miles in %d"), year))
+                stat(yr.total, String(format: L(km ? "km in %d" : "miles in %d"), year))
             }
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(L("Rough deduction this year")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
-                    Text(Invoice.money(yr.estimate, currency: "USD", locale: Locale(identifier: "en_US")))
+                    Text(year == thisYear ? L("Rough deduction this year") : String(format: L("Rough deduction for %d"), year)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                    Text(km && rule.own == nil ? "—" : estimate(yr.estimate))
                         .font(.nunito(size: 24, weight: .bold)).monospacedDigit().foregroundStyle(HandyColor.textPrimary)
                         .accessibilityIdentifier("mileage-estimate")
                 }
@@ -59,12 +73,22 @@ struct MileageView: View {
                         .compactButton().accessibilityIdentifier("mileage-export")
                 }
             }
+            HStack(spacing: HandySpacing.s8) {
+                Segments(L("Units"), selection: $km) { Text(L("miles")).tag(false); Text("km").tag(true) }.frame(width: 130)
+                TextField(L(km ? "Your rate per km" : "Your own rate (optional)"), text: $own).keyboardType(.decimalPad).bizField().accessibilityIdentifier("mileage-rate")
+            }
+            if rule.own != nil {
+                Text(String(format: L("At your own rate: %1$@ for each %2$@. An estimate, not tax advice."), estimate(rule.own ?? 0), rule.unit)).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+            } else if km {
+                Text(L("Type the rate your tax office or employer allows for a kilometre to see an estimate.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+            } else {
             Text(String(format: L("At the IRS standard rate for %d: %@ a business mile. An estimate, not tax advice — your accountant decides what you can claim."),
                         r.year, String(format: "$%.3f", r.rate)))
                 .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
             if Mileage.changedMidYear(r.year) {
                 Text(L("The rate went up on 1 July; drives before then count at the earlier rate."))
                     .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+            }
             }
         }
         .cardStyle()
@@ -79,18 +103,35 @@ struct MileageView: View {
         .accessibilityElement(children: .combine)
     }
 
+    // MARK: Drives the phone noticed
+
+    /// Drives Find my car already saw (when it's on): sorted in a tap each instead of typed.
+    private var noticed: some View {
+        NavigationLink { SmartDrivesReview() } label: {
+            HStack(spacing: HandySpacing.s8) {
+                Image(systemName: "car.fill").foregroundStyle(HandyColor.accent).frame(width: 26)
+                Text(waiting == 1 ? L("1 drive noticed this week. Was it for work?") : String(format: L("%d drives noticed this week. Which were for work?"), waiting))
+                    .font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary).multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 4)
+                Image(systemName: "chevron.right").foregroundStyle(HandyColor.textSecondary)
+            }
+            .cardStyle()
+        }
+        .buttonStyle(.plain).accessibilityIdentifier("mileage-noticed")
+    }
+
     // MARK: Add a drive
 
     private var form: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
-            Text(L("Add a drive")).font(HandyFont.cardTitle).foregroundStyle(HandyColor.textPrimary)
+            Text(L(editing == nil ? "Add a drive" : "Change this drive")).font(HandyFont.cardTitle).foregroundStyle(HandyColor.textPrimary)
             let usual = Mileage.usual(log.trips)
             if !usual.isEmpty {
                 Text(L("Your usual trips — tap to fill in")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
                 HandyFlow(spacing: 6) {
                     ForEach(usual) { t in
-                        HChip(text: "\(t.to.isEmpty ? t.why : t.to) · \(String(format: "%g", t.miles)) mi", selected: false) {
-                            from = t.from; to = t.to; why = t.why; miles = String(format: "%g", t.miles); roundTrip = t.roundTrip; purpose = t.purpose
+                        HChip(text: "\(t.to.isEmpty ? t.why : t.to) · \(String(format: "%g", Mileage.round1(t.distance(km: km) / (t.roundTrip ? 2 : 1)))) \(rule.unit)", selected: false) {
+                            from = t.from; to = t.to; why = t.why; miles = typed(t); roundTrip = t.roundTrip; purpose = t.purpose
                         }
                     }
                 }
@@ -100,9 +141,22 @@ struct MileageView: View {
                 Image(systemName: "arrow.right").foregroundStyle(HandyColor.textSecondary).accessibilityHidden(true)
                 TextField(L("To"), text: $to).bizField().frame(maxWidth: .infinity).accessibilityIdentifier("mileage-to")
             }
+            if filled(from), filled(to) {
+                Button(action: findMiles) {
+                    HStack(spacing: 6) {
+                        if finding { ProgressView() } else { Image(systemName: "point.topleft.down.to.point.bottomright.curvepath") }
+                        Text(L(finding ? "Looking up the road…" : km ? "Work out the kilometres" : "Work out the miles"))
+                    }.frame(maxWidth: .infinity)
+                }
+                .secondaryButton().disabled(finding).accessibilityIdentifier("mileage-find")
+            }
+            if let routeNote {
+                Text(routeNote).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("mileage-route-note")
+            }
             TextField(L("Why — e.g. client visit, supplies run"), text: $why).bizField().accessibilityIdentifier("mileage-why")
             HStack(spacing: HandySpacing.s8) {
-                TextField(L("Miles"), text: $miles).keyboardType(.decimalPad).bizField().frame(width: 100).accessibilityIdentifier("mileage-miles")
+                TextField(L(km ? "Kilometres" : "Miles"), text: $miles).keyboardType(.decimalPad).bizField().frame(width: 100).accessibilityIdentifier("mileage-miles")
                 Toggle(L("Round trip"), isOn: $roundTrip).tint(HandyColor.accent).font(HandyFont.caption).accessibilityIdentifier("mileage-round")
             }
             // Purpose chips wrap, and the date has its own row, so nothing ever pushes the page wider than the screen.
@@ -111,9 +165,10 @@ struct MileageView: View {
             }
             DatePicker(L("When"), selection: $date, in: ...Date(), displayedComponents: .date)
                 .font(HandyFont.caption).tint(HandyColor.accent)
-            Button(action: add) { Label(L("Add drive"), systemImage: "plus.circle.fill").frame(maxWidth: .infinity) }
+            Button(action: add) { Label(L(editing == nil ? "Add drive" : "Save"), systemImage: editing == nil ? "plus.circle.fill" : "checkmark").frame(maxWidth: .infinity) }
                 .primaryButton().disabled(number(miles) <= 0).accessibilityIdentifier("mileage-add")
-            if number(miles) <= 0 {
+            if editing != nil { Button(L("Cancel")) { clear() }.textButton() }
+            if number(miles) <= 0, !km {
                 Text(L("Type how many miles the drive was.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
             }
         }
@@ -136,18 +191,19 @@ struct MileageView: View {
                             .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).lineLimit(1)
                     }
                     Spacer(minLength: 4)
-                    Text(String(format: "%.1f mi", t.counted)).font(HandyFont.bodyStrong).monospacedDigit().foregroundStyle(HandyColor.textPrimary)
+                    Text(String(format: "%.1f \(rule.unit)", t.distance(km: km))).font(HandyFont.bodyStrong).monospacedDigit().foregroundStyle(HandyColor.textPrimary)
                 }
                 .padding(.vertical, 4)
                 .background(justAdded == t.id ? HandyColor.accentSoft : .clear, in: RoundedRectangle(cornerRadius: 8))
-                .contextMenu { Button(role: .destructive) { log.remove(t.id) } label: { Label(L("Delete"), systemImage: "trash") } }
+                .contentShape(Rectangle()).onTapGesture { change(t) }
+                .contextMenu { Button { change(t) } label: { Label(L("Change"), systemImage: "pencil") }; Button(role: .destructive) { log.remove(t.id) } label: { Label(L("Delete"), systemImage: "trash") } }
                 .accessibilityElement(children: .combine)
                 .accessibilityAction(named: L("Delete")) { log.remove(t.id) }
             }
             if log.trips.count > 30 {
                 Text(String(format: L("And %d more in the spreadsheet."), log.trips.count - 30)).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
             }
-            Text(L("Touch and hold a drive to delete it.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
+            Text(L("Tap a drive to change it; touch and hold to delete.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
         }
         .cardStyle()
     }
@@ -156,25 +212,24 @@ struct MileageView: View {
 
     private var exportSheet: some View {
         let rows = log.trips.filter { Calendar.current.component(.year, from: $0.date) == year }.sorted { $0.date < $1.date }
-        let t = Mileage.totals(log.trips, in: .year, of: Date())
+        let t = Mileage.totals(log.trips, in: .year, of: inYear, rule: rule)
         return ScrollView {
             VStack(alignment: .leading, spacing: HandySpacing.s12) {
-                Text(String(format: L("%d drives · %@ miles · about %@"), t.trips, String(format: "%.1f", t.total),
-                            Invoice.money(t.estimate, currency: "USD", locale: Locale(identifier: "en_US"))))
+                Text(String(format: L(km ? "%d drives · %@ km · about %@" : "%d drives · %@ miles · about %@"), t.trips, String(format: "%.1f", t.total), estimate(t.estimate)))
                     .font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
                 // The spreadsheet as it will open: the first rows, before it's sent.
                 VStack(spacing: 0) {
-                    previewRow(["Date", "To", "Why", "Miles"], head: true)
+                    previewRow(["Date", "To", "Why", km ? "km" : "Miles"], head: true)
                     ForEach(rows.prefix(8)) { r in
-                        previewRow([r.date.formatted(.dateTime.month(.twoDigits).day(.twoDigits)), r.to, r.why, String(format: "%.1f", r.counted)])
+                        previewRow([r.date.formatted(.dateTime.month(.twoDigits).day(.twoDigits)), r.to, r.why, String(format: "%.1f", r.distance(km: km))])
                     }
                     if rows.count > 8 { previewRow(["…", "", "", ""]) }
                     previewRow(["Total", "", "", String(format: "%.1f", t.total)], head: true)
                 }
                 .overlay(RoundedRectangle(cornerRadius: 8).stroke(HandyColor.border, lineWidth: 1))
                 .accessibilityIdentifier("mileage-preview")
-                if let u = log.file(year: year) {
-                    ShareLink(item: u, preview: SharePreview(Mileage.fileName(year: year))) {
+                if let u = log.file(year: year, rule: rule) {
+                    ShareButton(item: u) {
                         Label(L("Send spreadsheet"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity)
                     }.primaryButton().accessibilityIdentifier("mileage-send")
                 }
@@ -202,20 +257,41 @@ struct MileageView: View {
     // MARK: Logic
 
     private func number(_ s: String) -> Double {
-        let t = s.filter { "0123456789.,".contains($0) }
-        if t.contains(".") { return Double(t.replacingOccurrences(of: ",", with: "")) ?? 0 }
-        return Double(t.replacingOccurrences(of: ",", with: ".")) ?? 0
+        Amount.parse(s) ?? 0
+    }
+
+    private func filled(_ s: String) -> Bool { s.trimmingCharacters(in: .whitespaces).count > 1 }
+
+    private func findMiles() {
+        let a = from, b = to
+        finding = true; routeNote = nil
+        Task {
+            let r = await MileageRoute.find(from: a, to: b)
+            finding = false
+            guard a == from, b == to else { return }   // changed meanwhile: the answer is for another drive
+            if let r {
+                miles = Amount.typed(km ? Mileage.round1(r.miles * Mileage.perMile) : r.miles)
+                routeNote = String(format: L("One way, %@ to %@. Not right? Add the town."), r.from, r.to)
+                HandyHaptics.success()
+            } else { routeNote = L("Couldn't find a road between those two. Add the town, or type the miles.") }
+        }
     }
 
     private func add() {
         let m = number(miles)
         guard m > 0 else { return }
-        let t = Mileage.Trip(date: date, from: from.trimmingCharacters(in: .whitespaces), to: to.trimmingCharacters(in: .whitespaces),
-                             why: why.trimmingCharacters(in: .whitespaces), miles: m, roundTrip: roundTrip, purpose: purpose)
-        withAnimation { log.add(t); justAdded = t.id }
-        HandyHaptics.success()
-        from = ""; to = ""; why = ""; miles = ""; roundTrip = false; date = Date()
+        var t = editing ?? Mileage.Trip(date: date, from: "", to: "", why: "", miles: 0)
+        t.date = date; t.from = from.trimmingCharacters(in: .whitespaces); t.to = to.trimmingCharacters(in: .whitespaces); t.why = why.trimmingCharacters(in: .whitespaces)
+        t.miles = km ? m / Mileage.perMile : m; t.km = km ? m : nil; t.roundTrip = roundTrip; t.purpose = purpose
+        withAnimation { if editing != nil { log.update(t) } else { log.add(t) }; justAdded = t.id }
+        HandyHaptics.success(); clear()
     }
+    private func clear() { editing = nil; from = ""; to = ""; why = ""; miles = ""; roundTrip = false; date = Date(); routeNote = nil }
+    private func change(_ t: Mileage.Trip) {
+        editing = t; from = t.from; to = t.to; why = t.why; miles = typed(t); roundTrip = t.roundTrip; purpose = t.purpose; date = t.date; routeNote = nil; HandyHaptics.light()
+    }
+    /// One way, in the unit on screen.
+    private func typed(_ t: Mileage.Trip) -> String { Amount.typed(km ? t.km ?? Mileage.round1(t.miles * Mileage.perMile) : t.km == nil ? t.miles : Mileage.round1(t.miles)) }
 
     /// UI tests and screenshots (`-sample`): a filled-in drive from a made-up business.
     private func seedForTests() {

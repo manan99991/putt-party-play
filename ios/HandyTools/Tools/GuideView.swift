@@ -16,13 +16,17 @@ struct GuideView: View {
     /// The lists below are worked out once per Guide, not on every redraw (5 Dec: GuideView.body was caught busy on
     /// main in PromiseTests; it re-sorted every flow and tool each time anything on the page changed).
     @StateObject private var memo = GuideMemo()
+    /// Several photos: which are receipts, and what each says. Started as the page opens, so the first row can say how many there are.
+    @StateObject private var receipts = ManyReceipts()
+    private var isPhotos: Bool { isPhoto && given.count > 1 }
 
-    enum Stop: Hashable { case goal(String), tool(String), chain(String), voices, open, converted(String) }
+    enum Stop: Hashable { case goal(String), tool(String), chain(String), voices, open, converted(String), receipts, sheets }
 
     /// Several different files handed over at once (a share, a drop): one page for all of them.
-    private var isMany: Bool { given.files.count > 1 && given.count == 1 }
+    private var isMany: Bool { given.files.count > 1 && given.count == 1 && !given.alike }
     /// The file page for one of several, opened on its own.
     @State private var each: Given?
+    @State private var fileThumbs: [URL: UIImage] = [:]
 
     private var kind: ChainKind { given.payload.kind == .photoFile ? .image : given.payload.kind }
     private var isPhoto: Bool { kind == .image }
@@ -48,7 +52,8 @@ struct GuideView: View {
     private var goals: [(goal: String, options: [Guide.Option])] { memo.goals ?? memo.keep(goals: workOutGoals()) }
     private func workOutGoals() -> [(goal: String, options: [Guide.Option])] {
         let all = Guide.sort(kind: kind, count: given.count, tools: tools, chains: chains, voices: kind == .audio)
-        guard all.count > 6 else { return all }
+        // Several photos: every job stands on the page, none behind "Something else".
+        guard all.count > 6, given.count == 1 else { return all }
         let keep = Array(all.prefix(5))
         let rest = all.dropFirst(5).flatMap(\.options)
         return keep + [(goal: "more", options: Array(rest))]
@@ -86,15 +91,21 @@ struct GuideView: View {
 
     var body: some View {
         NavigationStack(path: $path) {
-            Group { if kind == .video { videoStart } else { start } }
+            Group { if given.fault != nil { broken } else if kind == .video { videoStart } else { start } }
                 .navigationDestination(for: Stop.self) { stop in destination(stop) }
                 .navigationDestination(for: String.self) { id in ToolDestination(id: id) }
         }
-        .interactiveDismissDisabled(!path.isEmpty)
+        .asksBeforeLeaving(receipts.unsaved, change: receipts.entries.count, with: leaving)
+        .interactiveDismissDisabled(!path.isEmpty || receipts.unsaved)
         .task {
             Diagnostics.shared.crumb("Guide: \(given.label)")
             guard !Self.skip.contains("task") else { return }
+            if kind == .audio, let u = given.source ?? given.files.first, !(await AudioStream.plays(u)) { mute = AudioStream.whyNot(u) }
             guard isPhoto else { return }
+            if isPhotos {
+                receipts.start(given.all)
+                if SharedFileInbox.takeWantsReceipts() { path = [.receipts] }       // "Read 4 receipts" was tapped in the Share sheet
+            }
             // The photo is decoded and shrunk off main; only the small copies come back.
             let payload = given.payload, more = given.more
             let all = await Task.detached(priority: .userInitiated) { (ToolHandoff.image(payload).map { [$0] } ?? []) + more }.value
@@ -103,28 +114,37 @@ struct GuideView: View {
             let file: Data? = { if case .file(let d, _) = given.payload { return d } else { return nil } }()
             let c = await Guide.clues(first, count: given.count, file: file)
             clues = c
+            // One photo with two receipts on it: offered as two, like two photos would be.
+            if !isPhotos, DataGrab.unreadableReceipt(c.text) { receipts.start([given.payload], single: true) }       // it can't be read: its page keeps the photo and takes what's typed
+            else if !isPhotos, c.text.lowercased().components(separatedBy: "total").count > 2, DataGrab.looksLikeReceipt(c.text) { receipts.start([given.payload], single: true) }
             if let s = suggested { previews.make([s], kind: kind) }
         }
     }
 
     // MARK: step 1 — what would you like to do?
 
+    @StateObject private var leaving = LeaveGuard()
     /// The first five jobs show; the rest sit behind "More options" so the page stays one clean screen.
     @State private var showAllGoals = false
+    /// A recording this phone can't play: why, and what to do.
+    @State private var mute: String?
     private static let firstRows = 5
 
     private var start: some View {
         // Tenzy's guess goes to the top of the list, so the likely job is the first row.
         let ordered = goals.sorted { a, b in a.goal == guess?.goal && b.goal != guess?.goal }
-        let shown = showAllGoals || Self.skip.contains("allgoals") ? ordered : Array(ordered.prefix(Self.firstRows))
+        let shown = showAllGoals || isPhotos || Self.skip.contains("allgoals") ? ordered : Array(ordered.prefix(Self.firstRows))
         return ScrollView {
             VStack(alignment: .leading, spacing: HandySpacing.s16) {
                 if !Self.skip.contains("header") { fileCard }
+                leftOutLine
+                if let mute { Label(L(mute), systemImage: "exclamationmark.triangle.fill").font(HandyFont.body).foregroundStyle(HandyColor.amber).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("file-mute") }
                 Text(L("What would you like to do?")).font(HandyFont.title).padding(.top, 4)
+                if isPhotos || receipts.count > 1 || receipts.entries.contains(where: { $0.block == DataGrab.typeIt }), !Self.skip.contains("receipts") { receiptsRow }     // the job that fits what was brought stands first, above Open
                 openRow
                 if isMany { manyRows }
                 else if Self.skip.contains("suggest") { EmptyView() }
-                else if let s = suggested, let g = guess { suggestion(s, why: g.why, goal: g.goal) }
+                else if let s = suggested, let g = guess, !receipts.reading, receipts.count == 0 || g.goal != "together" { suggestion(s, why: g.why, goal: g.goal) }
                 else if isPhoto && clues == nil { ToolProgressBar(label: "Looking at your photo…", showsTime: false) }
                 if !Self.skip.contains("grid"), !isMany {
                     VStack(spacing: HandySpacing.s12) {
@@ -146,7 +166,29 @@ struct GuideView: View {
         }
         .background(Ground())
         .navigationTitle(L("File options")).navigationBarTitleDisplayMode(.inline)
+        .toolbar { ToolbarItem(placement: .cancellationAction) { Button(L("Close")) { leaving.leave { dismiss() } } } }
+    }
+
+    /// A file nothing can open: what's wrong with it and what to do, and no tools, since every one of them would fail.
+    private var broken: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: HandySpacing.s16) {
+                HeldFileCard(thumb: nil, symbol: "exclamationmark.triangle.fill", tint: Color(hex: 0xF59E0B), title: given.leftOut.count > 1 ? "\(given.leftOut.count) " + L("files") : given.name ?? L("A file"), meta: given.leftOut.count > 1 ? given.leftOut.joined(separator: ", ") : fileMeta, extra: 0, onOpen: nil)
+                Label(L(given.leftOut.count > 1 ? "These files are damaged, empty or only partly downloaded, so nothing can open them. Ask for them to be sent again, or pick other copies."
+                        : given.fault == .empty ? "This file is empty: there is nothing in it. Ask for it to be sent again, or pick another copy."
+                        : "This file is damaged or only partly downloaded, so nothing can open it. Ask for it to be sent again, or pick another copy."), systemImage: "exclamationmark.triangle.fill")
+                    .font(HandyFont.body).foregroundStyle(HandyColor.amber).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier(given.fault == .empty ? "file-empty" : "file-damaged")
+            }.padding(HandySpacing.gutter)
+        }
+        .background(Ground())
+        .navigationTitle(L("File options")).navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .cancellationAction) { Button(L("Close")) { dismiss() } } }
+    }
+    @ViewBuilder private var leftOutLine: some View {
+        if !given.leftOut.isEmpty {
+            Label("\(L("Damaged or empty, so left out:")) \(given.leftOut.joined(separator: ", "))", systemImage: "exclamationmark.triangle.fill")
+                .font(HandyFont.caption).foregroundStyle(HandyColor.amber).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("files-left-out")
+        }
     }
 
     // MARK: step 1 for a video — the same clean list, every job in plain words
@@ -167,6 +209,7 @@ struct GuideView: View {
         return ScrollView {
             VStack(alignment: .leading, spacing: HandySpacing.s16) {
                 videoCard
+                leftOutLine
                 Text(L("What would you like to do?")).font(HandyFont.title).padding(.top, 4)
                 openRow
                 VStack(spacing: HandySpacing.s12) {
@@ -188,7 +231,7 @@ struct GuideView: View {
         }
         .background(Ground())
         .navigationTitle(L("Your video")).navigationBarTitleDisplayMode(.inline)
-        .toolbar { ToolbarItem(placement: .cancellationAction) { Button(L("Close")) { dismiss() } } }
+        .toolbar { ToolbarItem(placement: .cancellationAction) { Button(L("Close")) { leaving.leave { dismiss() } } } }
         .task {
             guard let u = videoURL, !given.needsConvert else { return }
             facts = await VideoFacts.read(u)
@@ -222,7 +265,7 @@ struct GuideView: View {
         let canOpen = !isPhoto && given.payload.kind != .text
         return HeldFileCard(thumb: isPhoto ? previews.thumbs.first : nil, symbol: look.0, tint: look.1,
                             title: given.name ?? (isPhoto ? clues.flatMap { Guide.caption($0) }.map { L($0) } : nil) ?? L(given.label), meta: fileMeta,
-                            extra: isMany ? given.files.count - 1 : given.count - 1,
+                            extra: given.files.count > 1 ? given.files.count - 1 : given.count - 1,
                             onOpen: canOpen ? { path.append(.open) } : nil)
         .accessibilityIdentifier(canOpen ? "guide-just-open" : "guide-file")
     }
@@ -248,9 +291,11 @@ struct GuideView: View {
         case .tool(let id): ToolDestination(id: id)
         case .chain(let id):
             if let c = chains.first(where: { $0.id == id }) {
-                if given.count > 1, isPhoto { ChainRunView(chain: c, initialMany: given.all) } else { ChainRunView(chain: c, initial: given.payload) }
+                if given.count > 1, isPhoto { ChainRunView(chain: c, initialMany: given.all) } else { ChainRunView(chain: c, initial: given.payload, initialRest: given.rest) }
             }
         case .voices: VoicePickerView(payload: given.payload)
+        case .receipts: ManyReceiptsView(model: receipts) { path.append(.sheets) }
+        case .sheets: SheetsView()
         case .open: OpenedFileView(urls: FileLanding.openURLs(given))
         case .converted(let id):
             // An old video: the tool works on the MP4 copy, made first (progress and time left), then the tool opens.
@@ -281,6 +326,7 @@ struct GuideView: View {
         case .tool(let id):
             if id == "video", path.last == .goal("cut") { VideoView.startMode = 1 }
             ToolHandoff.shared.put(given.payload, for: id, others: given.more)
+            ToolHandoff.shared.putRest(given.rest, for: id)
             path.append(.tool(id))
         case .chain(let c): path.append(.chain(c.id))
         case .voices: path.append(.voices)
@@ -312,6 +358,25 @@ struct GuideView: View {
         .accessibilityIdentifier("file-open")
     }
 
+    /// "Read 4 receipts", first on the page the moment one is seen; until then it says it's looking.
+    @ViewBuilder private var receiptsRow: some View {
+        if receipts.count > 0 {
+            let n = receipts.count, some = n < given.count && !receipts.reading
+            Button { Diagnostics.shared.crumb("Guide: receipts"); path.append(.receipts) } label: {
+                ActionRow(icon: "receipt", tint: Color(hex: 0x10B981), preview: receipts.entries.first.flatMap { receipts.thumbs[$0.id] },
+                          title: n == 1 ? L("Read 1 receipt") : String(format: L("Read %d receipts"), n),
+                          line: L("Into your expenses or Excel"),
+                          best: receipts.reading ? L("Still looking…") : some ? String(format: L("%1$d of %2$d photos are receipts"), n, given.count) : L("These are receipts"))
+            }.buttonStyle(.plain).accessibilityIdentifier("receipts-read")
+        } else if receipts.reading {
+            ToolProgressBar(value: receipts.progress, label: L("Looking for receipts…"), showsTime: false).accessibilityIdentifier("receipts-looking")
+        } else if receipts.unread > 0 {
+            Button { receipts.tryAgain() } label: {
+                ActionRow(icon: "arrow.clockwise", tint: HandyColor.amber, title: L("Try reading them again"), line: receipts.unread == 1 ? L("1 photo couldn't be read just now.") : String(format: L("%d photos couldn't be read just now."), receipts.unread))
+            }.buttonStyle(.plain).accessibilityIdentifier("receipts-again")
+        }
+    }
+
     /// Several different files: what fits them all (send them all, zip them), then each one with its own page.
     @ViewBuilder private var manyRows: some View {
         VStack(spacing: HandySpacing.s12) {
@@ -326,6 +391,14 @@ struct GuideView: View {
                     ActionRow(icon: "doc.zipper", tint: Color(hex: 0x64748B), title: L("Zip them together"), line: L("One small file to send"))
                 }.buttonStyle(.plain).accessibilityIdentifier("file-zip-all")
             }
+            // Two or more of one kind among them: that kind's full page, holding all of them.
+            ForEach(ManyFiles.groups(given.files), id: \.kind) { group in
+                Button {
+                    Task { each = await Task.detached(priority: .userInitiated) { FileLanding.given(for: group.files) }.value }
+                } label: {
+                    ActionRow(icon: group.kind.icon, tint: HandyColor.accent, preview: group.files.first.flatMap { fileThumbs[$0] }, title: String(format: L(group.words), group.files.count), line: L("Everything Tenzy can do with them together"))
+                }.buttonStyle(.plain).accessibilityIdentifier("file-group-\(group.kind.rawValue)")
+            }
             Text(L("Each file")).font(HandyFont.bodyStrong).frame(maxWidth: .infinity, alignment: .leading).padding(.top, 4)
             ForEach(Array(given.files.enumerated()), id: \.offset) { i, u in
                 Button {
@@ -334,9 +407,13 @@ struct GuideView: View {
                         each = g
                     }
                 } label: {
-                    ActionRow(icon: FileKind.of(ext: u.pathExtension).icon, tint: Color(hex: 0x6366F1), title: u.lastPathComponent, line: L("Open it and everything for it"))
+                    ActionRow(icon: FileKind.of(ext: u.pathExtension).icon, tint: Color(hex: 0x6366F1), preview: fileThumbs[u], title: u.lastPathComponent, line: L("Open it and everything for it"))
                 }.buttonStyle(.plain).accessibilityIdentifier("file-each-\(i)")
             }
+        }
+        .task {
+            // A small picture of each, so they're known by sight and not by name.
+            for u in given.files where fileThumbs[u] == nil { if let t = await ManyFiles.thumb(u) { fileThumbs[u] = t } }
         }
         .sheet(item: $each) { g in GuideView(given: g, mine: mine) }
     }
@@ -525,9 +602,12 @@ struct OptionRow: View {
             }
             .frame(width: side, height: side)
             VStack(alignment: .leading, spacing: 3) {
-                Text(Guide.title(option, count: count, kind: kind)).font(big ? HandyFont.cardTitle : HandyFont.bodyStrong)
-                    .foregroundStyle(HandyColor.textPrimary).multilineTextAlignment(.leading)
-                    .fixedSize(horizontal: false, vertical: true)
+                HStack(alignment: .firstTextBaseline, spacing: 6) {
+                    Text(Guide.title(option, count: count, kind: kind)).font(big ? HandyFont.cardTitle : HandyFont.bodyStrong)
+                        .foregroundStyle(HandyColor.textPrimary).multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                    if case .tool(let id) = option, ProMark.shows(id) { ProMark() }
+                }
                 Text(L(Guide.gets(option, kind: kind))).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                     .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
                 if let snippet, !snippet.isEmpty {
@@ -551,6 +631,7 @@ struct OptionRow: View {
 
     private var accessibilityText: String {
         var parts = [Guide.title(option, count: count, kind: kind), L(Guide.gets(option, kind: kind))]
+        if case .tool(let id) = option, ProMark.shows(id) { parts.append("Pro") }
         if let snippet, !snippet.isEmpty { parts.append(snippet) }
         return parts.joined(separator: ". ")
     }

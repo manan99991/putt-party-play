@@ -34,7 +34,7 @@ struct ExploreView: View {
                 // Intro
                 VStack(alignment: .leading, spacing: HandySpacing.s4) {
                     Text(L("Explore")).font(HandyFont.display)
-                    Text(L("Every tool Tenzy has — tap any to open it. It all runs on your phone."))
+                    Text(L("Every tool Tenzy has. Tap any to open it."))
                         .font(.nunito(size: 14)).foregroundStyle(HandyColor.textSecondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }

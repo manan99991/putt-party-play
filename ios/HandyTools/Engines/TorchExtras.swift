@@ -1,8 +1,12 @@
 import Foundation
+import CoreLocation
 
 /// The parts of Flashlight+ that aren't the LED itself: Morse speeds, the emergency siren sound,
 /// and the pattern a shortcut (Action button, Back Tap, Siri) asks for. Pure and unit-tested.
 enum TorchExtras {
+    /// What goes to a helper: the numbers first (a rescuer can type them in), then a link that opens in Maps.
+    static func helpMessage(_ c: CLLocationCoordinate2D) -> String { "\(L("I need help. I'm here:"))\n\(GeoFormat.decimal(c))\n\(GeoFormat.mapsLink(c))" }
+
     /// Morse speeds as the length of one dot. Slow is easy to read by eye from far away.
     static let morseSpeeds: [(label: String, unitMs: Int)] = [("Slow", 280), ("Normal", 180), ("Fast", 110)]
 
@@ -10,17 +14,7 @@ enum TorchExtras {
     @MainActor static func morseSeconds(_ text: String, unitMs: Int) -> Double {
         let code = Torch.encodeMorse(text)
         guard !code.isEmpty else { return 0 }
-        var units = 0
-        for ch in code {
-            switch ch {
-            case ".": units += 2
-            case "-": units += 4
-            case " ": units += 2
-            case "/": units += 4
-            default: break
-            }
-        }
-        units += 7
+        let units = Torch.signal(code).reduce(0) { $0 + $1.units }
         return Double(units * unitMs) / 1000
     }
 

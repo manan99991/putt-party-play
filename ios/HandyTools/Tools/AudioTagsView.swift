@@ -7,6 +7,7 @@ import UniformTypeIdentifiers
 /// official cover; a voice note or meeting is named from what's said, with a cover drawn from its own waveform.
 /// You see the finished cover and name first, change anything with a tap, hear it, then save or share.
 struct AudioTagsView: View {
+    @Environment(\.startAgain) private var startAgain
     @State private var sourceURL: URL?
     @State private var fileName = "Audio"
     @State private var guess: AudioNamer.Guess?
@@ -20,13 +21,15 @@ struct AudioTagsView: View {
     @State private var errorText: String?
     @State private var showFiles = false
     @State private var job: Task<Void, Never>?
+    @State private var many: [URL] = []
 
     var body: some View {
         ToolPage(title: "Name My Audio",
                  subtitle: "Tenzy listens, then names it and gives it a cover.",
                  working: working || (sourceURL != nil && guess == nil && errorText == nil)) {
             VStack(spacing: HandySpacing.s16) {
-                if sourceURL == nil { pickCard }
+                if !many.isEmpty { AudioNameMany(files: many) { many = []; reset(); showFiles = true }.id(many) }
+                else if sourceURL == nil { pickCard }
                 else if let e = errorText, guess == nil { problem(e) }
                 else if guess == nil { listening }
                 else { found }
@@ -34,17 +37,17 @@ struct AudioTagsView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
-        .toolFiles(isPresented: $showFiles, accepts: [.audio]) { load($0) }
-        .handoff("audiotags") { p in if let u = ToolHandoff.fileURL(p) { load(u) } }
+        .asksBeforeLeaving(editing || many.count > 1)
+        .toolFilesMany(isPresented: $showFiles, accepts: [.audio]) { open($0) }
+        .handoffAll("audiotags") { got in open(got.compactMap { ToolHandoff.fileURL($0) }) }
         .onChange(of: artPick) { _, item in
             guard let item else { return }
             Task {
-                let data = try? await item.loadTransferable(type: Data.self)
+                let data = await item.loadData()
                 let jpeg = data.flatMap { UIImage(data: $0) }.flatMap { AudioTags.coverJPEG(from: $0) }
                 await MainActor.run { if let jpeg { tags.artwork = jpeg; resultURL = nil } }
             }
         }
-        .finishes(working, tool: "Name My Audio")
     }
 
     // MARK: Pick
@@ -162,7 +165,7 @@ struct AudioTagsView: View {
                 Button(L(editing ? "Done changing" : "Change something")) { withAnimation { editing.toggle() } }
                     .textButton().font(HandyFont.caption)
                 Spacer()
-                Button(L("Pick another file")) { reset() }.textButton().font(HandyFont.caption)
+                Button(L("Pick another file")) { reset(); startAgain?() }.textButton().font(HandyFont.caption)
             }
         }
     }
@@ -241,15 +244,17 @@ struct AudioTagsView: View {
 
     // MARK: Actions
 
+    /// One file opens on its own page; several are named together.
+    private func open(_ urls: [URL]) {
+        if urls.count > 1 { reset(); many = urls } else if let u = urls.first { many = []; load(u) }
+    }
+
     private func load(_ url: URL) {
-        let access = url.startAccessingSecurityScopedResource()
-        defer { if access { url.stopAccessingSecurityScopedResource() } }
-        let local = FileManager.default.temporaryDirectory
-            .appendingPathComponent("atag-\(UUID().uuidString.prefix(6)).\(url.pathExtension.isEmpty ? "m4a" : url.pathExtension)")
         job?.cancel()
-        fileName = url.deletingPathExtension().lastPathComponent
+        fileName = AudioIntake.cleanName(url.deletingPathExtension().lastPathComponent)
         guess = nil; tags = AudioTags.Tags(); resultURL = nil; editing = false; step = ""
-        guard (try? FileManager.default.copyItem(at: url, to: local)) != nil else {
+        // The way in every audio tool shares: a WhatsApp or Telegram voice note is opened too.
+        guard let local = AudioIntake.local(url)?.url else {
             sourceURL = url
             errorText = "Tenzy couldn't open that file. If it came from another app, save it to Files first and pick it from there."
             return
@@ -282,18 +287,12 @@ struct AudioTagsView: View {
         working = true; errorText = nil
         let t = tags
         Task {
-            // Videos and formats that can't carry a name are turned into M4A first (AudioTags handles the rest).
-            var input = src
-            if AudioTags.route(for: src) == .convert,
-               case .success(let m4a) = await AudioEdit.edit(src, options: AudioEdit.Options(), format: .m4a) { input = m4a }
-            let outcome = await AudioTags.write(input, tags: t)
+            let outcome = await AudioNamer.save(src, tags: t)
             await MainActor.run {
                 working = false
                 switch outcome {
-                case .success(let tmp):
-                    let named = FileManager.default.temporaryDirectory.appendingPathComponent("\(AudioNamer.fileName(t)).\(tmp.pathExtension)")
-                    try? FileManager.default.removeItem(at: named)
-                    resultURL = (try? FileManager.default.moveItem(at: tmp, to: named)) != nil ? named : tmp
+                case .success(let made):
+                    resultURL = made
                     HandyHaptics.success()
                 case .failure(let f):
                     errorText = f.message

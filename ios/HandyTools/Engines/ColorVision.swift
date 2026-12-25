@@ -14,7 +14,18 @@ enum ColorVision {
         var short: String { L(["Red-weak", "Green-weak", "Blue-weak"][rawValue]) }
     }
 
-    // Viénot/Brettel-style dichromat simulation in linear RGB (rows = output R,G,B).
+    // How each kind of eye really sees, in linear light: Machado, Oliveira & Fernandes (2009) for red- and green-weak eyes at full
+    // strength, Viénot, Brettel & Mollon (1999) for blue-weak. 22 Dec: these were rough numbers that left red and green clearly
+    // apart, so "See it as they do" showed too little and the type check used pairs a colour-blind person CAN tell apart.
+    private static func seen(_ d: Deficiency) -> simd_float3x3 {
+        switch d {
+        case .protan: return rows([0.152286, 1.052583, -0.204868], [0.114503, 0.786281, 0.099216], [-0.003882, -0.048116, 1.051998])
+        case .deutan: return rows([0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413], [-0.011820, 0.042940, 0.968881])
+        case .tritan: return rows([1.0, 0.14461, -0.14461], [0.0, 0.85924, 0.14076], [0.0, 0.85924, 0.14076])
+        }
+    }
+    // What the correction treats as lost. Kept apart from `seen` on purpose: over 9,000 colour pairs, moving THIS much into the
+    // channels the eye has separates the pairs it mixes up best (red-weak 10 → 33, green-weak 10 → 35, blue-weak 11 → 19).
     private static func sim(_ d: Deficiency) -> simd_float3x3 {
         switch d {
         case .protan: return rows([0.567, 0.433, 0.0], [0.558, 0.442, 0.0], [0.0, 0.242, 0.758])
@@ -37,12 +48,12 @@ enum ColorVision {
     /// How a person with `d` (at `severity` 0…1) sees colour.
     static func simulationMatrix(_ d: Deficiency, severity: Float) -> simd_float3x3 {
         let s = max(0, min(1, severity))
-        return matrix_identity_float3x3 * (1 - s) + sim(d) * s
+        return matrix_identity_float3x3 * (1 - s) + seen(d) * s
     }
 
     /// Correction = I + strength · shift · (I − simulation). Identity when strength is 0.
     static func correctionMatrix(_ d: Deficiency, severity: Float, strength: Float) -> simd_float3x3 {
-        let S = simulationMatrix(d, severity: severity)
+        let s = max(0, min(1, severity)), S = matrix_identity_float3x3 * (1 - s) + sim(d) * s
         let k = max(0, min(1.5, strength))
         return matrix_identity_float3x3 + (shift(d) * (matrix_identity_float3x3 - S)) * k
     }

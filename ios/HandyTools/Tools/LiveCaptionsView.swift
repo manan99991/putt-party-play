@@ -6,6 +6,8 @@ import SwiftUI
 struct LiveCaptionsView: View {
     @StateObject private var speech = SpeechStream()
     @StateObject private var speaker = Speaker()
+    @ObservedObject private var notes = VoiceNoteStore.shared
+    @State private var keptID: UUID?
     @AppStorage("captions.size") private var fontSize = 28.0
     @State private var reply = ""
     @State private var showLanguages = false
@@ -58,15 +60,16 @@ struct LiveCaptionsView: View {
 
             HStack(spacing: HandySpacing.s8) {
                 Button { Copier.copy(speech.transcript) } label: { Label(L("Copy"), systemImage: "doc.on.doc") }.compactButton().disabled(speech.transcript.isEmpty)
-                ShareLink(item: speech.transcript) { Label(L("Save transcript"), systemImage: "square.and.arrow.up") }.compactButton().disabled(speech.transcript.isEmpty)
+                ShareButton(item: speech.transcript) { Label(L("Save transcript"), systemImage: "square.and.arrow.up") }.compactButton().disabled(speech.transcript.isEmpty)
                 Button(role: .destructive) { speech.clear() } label: { Label(L("Clear"), systemImage: "trash") }.compactButton().disabled(speech.transcript.isEmpty)
                 Spacer()
             }
             if let e = speech.errorText { LimitNote(e) }
-            Text(L(speech.onDevice ? "Recognised on your phone — nothing is uploaded. Works offline." : "This language isn't available on-device on this phone, so Apple's servers handle the audio."))
+            Text(L(speech.onDevice ? "Recognised on your phone — nothing is uploaded. Works offline." : "This phone can't write out that language by itself. Pick another one."))
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         }
-        .onDisappear { speech.stop(); speaker.stop() }
+        .keepsWords(speech, in: notes, id: $keptID, title: L("Live Captions") + ", " + Date().formatted(date: .abbreviated, time: .shortened))
+        .onDisappear { speaker.stop() }
         .sheet(isPresented: $showLanguages) { LanguagePicker(selected: $speech.locale) }
     }
 
@@ -81,19 +84,39 @@ struct LanguagePicker: View {
     @Binding var selected: Locale
     @Environment(\.dismiss) private var dismiss
     @State private var query = ""
+    @State private var choices: [SpokenLanguages.Choice]?
     var body: some View {
         NavigationStack {
             List {
-                ForEach(SpeechStream.supportedLocales.filter { query.isEmpty || (name($0)).localizedCaseInsensitiveContains(query) }, id: \.identifier) { l in
-                    Button { selected = l; dismiss() } label: {
-                        HStack { Text(name(l)); Spacer(); if l.identifier == selected.identifier { Image(systemName: "checkmark").foregroundStyle(HandyColor.accent) } }
-                    }.foregroundStyle(HandyColor.textPrimary)
-                }
+                if let choices {
+                    if choices.isEmpty { Text(L("This phone can't write out speech by itself, and Tenzy never sends a recording away.")).foregroundStyle(HandyColor.textSecondary) }
+                    ForEach(choices.filter { query.isEmpty || $0.name.localizedCaseInsensitiveContains(query) }) { c in
+                        Button { selected = Locale(identifier: c.id); dismiss() } label: {
+                            HStack { Text(c.name); Spacer(); if c.id == SpokenLanguages.plain(selected.identifier) { Image(systemName: "checkmark").foregroundStyle(HandyColor.accent) } }
+                        }.foregroundStyle(HandyColor.textPrimary)
+                    }
+                } else { BusySpinner() }
             }
+            .task { choices = await SpokenLanguages.all() }
             .searchable(text: $query)
             .navigationTitle(L("Language")).navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Done")) { dismiss() } } }
         }
     }
-    private func name(_ l: Locale) -> String { Locale.current.localizedString(forIdentifier: l.identifier) ?? l.identifier }
+}
+
+/// The spoken language for a recording: "Work it out" (tries the person's own languages), or any the phone can write out.
+struct SpokenLanguageMenu: View {
+    @Binding var id: String
+    @State private var choices: [SpokenLanguages.Choice] = []
+    var body: some View {
+        Picker(L("Spoken language"), selection: $id) {
+            Text(L("Work it out for me")).tag("auto")
+            ForEach(choices) { Text($0.name).tag($0.id) }
+            // A tool saved with a language this phone doesn't have still shows its choice.
+            if id != "auto", !choices.contains(where: { $0.id == id }) { Text(SpokenLanguages.name(Locale(identifier: id))).tag(id) }
+        }
+        .pickerStyle(.menu).font(HandyFont.caption).accessibilityIdentifier("spoken-language")
+        .task { choices = await SpokenLanguages.all() }
+    }
 }

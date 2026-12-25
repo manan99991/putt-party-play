@@ -77,34 +77,31 @@ enum AIEngine {
     /// `permissive`: for judging what someone received (a scam text that names an adult site, a threatening email) —
     /// Apple's permissive mode lets the model read sensitive input instead of stopping with "safety guardrails were
     /// triggered". Text answers only; the model still won't write harmful content.
-    /// `cloud: false` keeps the job on the phone: anything read from a person's own papers, receipts, photos or IDs,
-    /// and quick jobs that don't need the bigger model (they'd only use up the daily cloud allowance).
-    static func run(instructions: String, prompt: String, timeout: TimeInterval = 60, permissive: Bool = false, cloud: Bool = true) async throws -> String {
+    /// The words stay on the phone unless the caller says `cloud: true` (24 Dec: it was the other way round, so words read off a menu photo, or
+    /// off a scan inside a built tool, could go to Apple's servers). Only words someone typed or pasted and meeting notes ask for it: never
+    /// anything read from papers, receipts, photos or IDs. CloudTests holds the list.
+    static func run(instructions: String, prompt: String, timeout: TimeInterval = 60, permissive: Bool = false, cloud: Bool = false) async throws -> String {
         let trimmed = prompt.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { throw AIError.empty }
         #if canImport(FoundationModels)
         if #available(iOS 26, *), isAvailable {
-            return try await withThrowingTaskGroup(of: String.self) { group in
-                group.addTask {
-                    if permissive {
-                        let session = LanguageModelSession(model: SystemLanguageModel(guardrails: .permissiveContentTransformations), instructions: instructions)
-                        return try await session.respond(to: trimmed).content
-                    }
-                    // Cloud first (when switched on), then the phone's own model if the cloud one fails.
-                    var lastError: Error = AIError.unavailable
-                    for session in bestSessions(instructions: instructions, cloud: cloud) {
-                        do { return try await session.respond(to: trimmed).content } catch { lastError = error }
-                    }
-                    throw lastError
+            // 23 Dec: a race inside a task group waits for its loser too, so a model that never answered held the tool all the same.
+            guard Deadline.Pause.shared.open(.intelligence) else { throw AIError.timeout }
+            let r = await Deadline.wait(for: .intelligence, timeout) { () -> Result<String, Error> in
+                if permissive {
+                    let session = LanguageModelSession(model: SystemLanguageModel(guardrails: .permissiveContentTransformations), instructions: instructions)
+                    do { return .success(try await session.respond(to: trimmed).content) } catch { return .failure(error) }
                 }
-                group.addTask {
-                    try await Task.sleep(nanoseconds: UInt64(timeout * 1_000_000_000))
-                    throw AIError.timeout
+                // Cloud first (when switched on), then the phone's own model if the cloud one fails.
+                var lastError: Error = AIError.unavailable
+                for session in bestSessions(instructions: instructions, cloud: cloud) {
+                    do { return .success(try await session.respond(to: trimmed).content) } catch { lastError = error }
                 }
-                defer { group.cancelAll() }
-                guard let result = try await group.next() else { throw AIError.timeout }
-                return result
+                return .failure(lastError)
             }
+            if !Task.isCancelled { Deadline.Pause.shared.note(.intelligence, answered: r != nil) }
+            guard let r else { throw AIError.timeout }
+            return try r.get()
         }
         #endif
         throw AIError.unavailable
@@ -116,29 +113,51 @@ enum AIEngine {
     /// and this person's daily allowance isn't used up; the phone's own model always follows as the fallback.
     /// Used by the Think box, Describe it and the general text tools. Receipts, scans and IDs stay on the phone.
     @available(iOS 26.0, *)
-    static func bestSessions(instructions: String, cloud: Bool = true) -> [LanguageModelSession] {
-        var out: [LanguageModelSession] = []
+    static func bestSessions(instructions: String, cloud: Bool = false) -> [LanguageModelSession] {
+        (cloud ? [cloudSession(instructions: instructions)].compactMap { $0 } : []) + [LanguageModelSession(instructions: instructions)]
+    }
+
+    /// The only door to Apple's Private Cloud Compute. nil when this build hasn't got it, the phone is older than iOS 27, the person turned it off in
+    /// Settings, Apple isn't ready, or today's allowance is used up: then the phone's own model answers. Never in the simulator or
+    /// a test build: asked without Apple's permission in the signature, it stops the app.
+    @available(iOS 26.0, *)
+    static func cloudSession(instructions: String) -> LanguageModelSession? {
         #if TENZY_PCC
-        if cloud, userAllowsCloud, #available(iOS 27.0, *) {
-            let cloud = PrivateCloudComputeLanguageModel()
-            if case .available = cloud.availability, !cloud.quotaUsage.isLimitReached {
-                out.append(LanguageModelSession(model: cloud, instructions: instructions))
-            }
-        }
+        #if targetEnvironment(simulator) || DEBUG
+        let here = false
+        #else
+        let here = true
         #endif
-        out.append(LanguageModelSession(instructions: instructions))
-        return out
+        guard here, userAllowsCloud, #available(iOS 27.0, *) else { return nil }
+        let cloud = PrivateCloudComputeLanguageModel()
+        guard case .available = cloud.availability, !cloud.quotaUsage.isLimitReached else { return nil }
+        return LanguageModelSession(model: cloud, instructions: instructions)
+        #else
+        return nil
+        #endif
     }
 
     /// A structured answer from the best model: the cloud one first (when switched on), then the phone's own.
     /// nil when neither could answer; callers keep their built-in fallback.
     @available(iOS 26.0, *)
     static func generate<T: Generable>(_ type: T.Type, instructions: String, prompt: String,
-                                       options: GenerationOptions = GenerationOptions(), cloud: Bool = true) async -> T? {
-        for session in bestSessions(instructions: instructions, cloud: cloud) {
-            if let r = try? await session.respond(to: prompt, generating: type, options: options) { return r.content }
+                                       options: GenerationOptions = GenerationOptions(), cloud: Bool = false, seconds: Double = 60) async -> T? {
+        await ask(seconds) {
+            for session in bestSessions(instructions: instructions, cloud: cloud) {
+                if let r = try? await session.respond(to: prompt, generating: type, options: options) { return r.content }
+            }
+            return nil
         }
-        return nil
+    }
+
+    /// Any question to the model, with a limit that holds. After two that weren't answered it isn't asked for half a minute, so a job
+    /// of twenty questions doesn't wait twenty times. The caller always has its built-in way.
+    static func ask<T>(_ seconds: Double, _ work: @escaping () async -> T?) async -> T? {
+        guard Deadline.Pause.shared.open(.intelligence) else { return nil }
+        nonisolated(unsafe) let go = work
+        let r = await Deadline.wait(for: .intelligence, seconds) { Carried(v: await go()) }
+        if !Task.isCancelled { Deadline.Pause.shared.note(.intelligence, answered: r != nil) }
+        return r?.v ?? nil
     }
     #endif
 
@@ -148,26 +167,15 @@ enum AIEngine {
     static func recognizeText(_ image: UIImage, fast: Bool = false) async -> String {
         guard let cg = image.normalizedUp().cgImage else { return "" }
         nonisolated(unsafe) let cgSafe = cg
-        return await withCheckedContinuation { cont in
-            nonisolated(unsafe) let handler = VNImageRequestHandler(cgImage: cgSafe, orientation: .up)
-            DispatchQueue.global(qos: .userInitiated).async {
-                // Vision calls the completion handler synchronously inside perform(), on this thread.
-                // If perform() throws, it is NOT called — so resume once from here as a fallback,
-                // guarded so a successful run never double-resumes (which would crash).
-                var resumed = false
-                let req = VNRecognizeTextRequest { request, _ in
-                    let lines = (request.results as? [VNRecognizedTextObservation])?
-                        .compactMap { $0.topCandidates(1).first?.string } ?? []
-                    resumed = true
-                    cont.resume(returning: lines.joined(separator: "\n"))
-                }
-                req.recognitionLevel = fast ? .fast : .accurate
-                req.usesLanguageCorrection = !fast
-                // Any language the phone can read — a Chinese menu or a Japanese sign, not just English.
-                req.automaticallyDetectsLanguage = true
-                do { try handler.perform([req]) } catch { }
-                if !resumed { cont.resume(returning: "") }
-            }
+        return await OffPool.run {
+            let req = VNRecognizeTextRequest()
+            req.recognitionLevel = fast ? .fast : .accurate
+            req.usesLanguageCorrection = !fast
+            // Any language the phone can read — a Chinese menu or a Japanese sign, not just English.
+            req.automaticallyDetectsLanguage = true
+            // A long wait for a full page is still an answer; none at all is not.
+            try? VNImageRequestHandler(cgImage: cgSafe, orientation: .up).look([req], seconds: 20)
+            return (req.results ?? []).compactMap { $0.topCandidates(1).first?.string }.joined(separator: "\n")
         }
     }
 
@@ -175,21 +183,10 @@ enum AIEngine {
     static func classify(_ image: UIImage, top: Int = 5) async -> [String] {
         guard let cg = image.normalizedUp().cgImage else { return [] }
         nonisolated(unsafe) let cgSafe = cg
-        return await withCheckedContinuation { cont in
-            nonisolated(unsafe) let handler = VNImageRequestHandler(cgImage: cgSafe, orientation: .up)
-            DispatchQueue.global(qos: .userInitiated).async {
-                var resumed = false
-                let req = VNClassifyImageRequest { request, _ in
-                    let labels = (request.results as? [VNClassificationObservation])?
-                        .filter { $0.confidence > 0.1 }
-                        .prefix(top)
-                        .map { $0.identifier.replacingOccurrences(of: "_", with: " ") } ?? []
-                    resumed = true
-                    cont.resume(returning: Array(labels))
-                }
-                do { try handler.perform([req]) } catch { }
-                if !resumed { cont.resume(returning: []) }
-            }
+        return await OffPool.run {
+            let req = VNClassifyImageRequest()
+            try? VNImageRequestHandler(cgImage: cgSafe, orientation: .up).look([req])
+            return Array((req.results ?? []).filter { $0.confidence > 0.1 }.prefix(top).map { $0.identifier.replacingOccurrences(of: "_", with: " ") })
         }
     }
 }

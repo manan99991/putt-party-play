@@ -8,26 +8,31 @@ import UIKit
 struct FitItView: View {
     @EnvironmentObject var store: StoreManager
 
-    private enum Source { case image(UIImage), video(URL), pdf(Data) }
-    private enum Output { case data(Data, ext: String), file(URL) }
+    private enum Source: @unchecked Sendable { case image(UIImage), video(URL), pdf(Data) }
+    private enum Output: KeptResult {
+        case data(Data, ext: String), file(URL)
+        var keep: [KeepItem] { switch self { case .data(let d, let e): return [.data(d, name: e == "pdf" ? "Fitted PDF" : "Fitted photo", ext: e)]; case .file(let u): return [.file(u)] } }
+    }
 
     @State private var pickedItem: PhotosPickerItem?
     @State private var showFiles = false
-    @State private var source: Source?
-    @State private var sourceName = ""
-    @State private var sourceBytes = 0
+    @Kept("FitItView.source") private var source: Source?
+    @Kept("FitItView.sourceName") private var sourceName = ""
+    @Kept("FitItView.sourceBytes") private var sourceBytes = 0
     /// The Photos item the source came from, so the small copy can replace it ("Save and delete the big original").
-    @State private var originalID: String?
-    @State private var targetBytes = 2_000_000
-    @State private var customValue = ""
-    @State private var customUnitMB = true
-    @State private var output: Output?
-    @State private var outputBytes = 0
-    @State private var working = false
-    @State private var progressValue = 0.0   // 0…1 for video fits; 0 means quick/unmeasured → animated bar
-    @State private var errorText: String?
-    @State private var fitNote: String?   // "smallest we could do" when a video can't reach the target
-    @State private var fitInfo: String?   // "Full size kept · 4032 × 3024 · 88% quality"
+    @Kept("FitItView.originalID") private var originalID: String?
+    @Kept("FitItView.targetBytes") private var targetBytes = 2_000_000
+    @Kept("FitItView.customValue") private var customValue = ""
+    @Kept("FitItView.customUnitMB") private var customUnitMB = true
+    @Kept("FitItView.output") private var output: Output?
+    @Kept("FitItView.outputBytes") private var outputBytes = 0
+    @Kept("FitItView.working") private var working = false
+    @Kept("FitItView.runTask") private var runTask: Task<Void, Never>?
+    @Kept("FitItView.progressValue") private var progressValue = 0.0   // 0…1 for video fits; 0 means quick/unmeasured → animated bar
+    @Kept("FitItView.errorText") private var errorText: String?
+    @Kept("FitItView.keepsText") private var keepsText = false
+    @Kept("FitItView.fitNote") private var fitNote: String?   // "smallest we could do" when a video can't reach the target
+    @Kept("FitItView.fitInfo") private var fitInfo: String?   // "Full size kept · 4032 × 3024 · 88% quality"
 
     private var overQuota: Bool { !Usage.hasRoom("fitit", limit: Limits.freeFitPerDay) }
 
@@ -54,12 +59,12 @@ struct FitItView: View {
                         source = .image(img); sourceName = "Photo"; sourceBytes = img.jpegData(compressionQuality: 0.95)?.count ?? 0
                     }) { Label(L("Take a photo"), systemImage: "camera").frame(maxWidth: .infinity) }
                     .secondaryButton().accessibilityIdentifier("tool-camera")
-                    PhotosPicker(selection: $pickedItem, matching: .any(of: [.images, .videos]), photoLibrary: .shared()) {
+                    LinePhotosPicker(selection: $pickedItem, matching: .any(of: [.images, .videos])) {
                         Label(L("From Photos"), systemImage: "photo.on.rectangle.angled").frame(maxWidth: .infinity)
                     }.secondaryButton()
                 }
-                Button { showFiles = true } label: { Label(L("Choose a PDF"), systemImage: "doc.fill").frame(maxWidth: .infinity) }.secondaryButton()
-                PickAnyFileButton(accepts: [.pdf]) { loadPDF($0) }
+                Button { showFiles = true } label: { Label(L("From Files"), systemImage: "folder").frame(maxWidth: .infinity) }.secondaryButton()
+                PickAnyFileButton(accepts: Self.kinds) { loadFile($0) }
                 Text(L("Typical limits: email 25 MB, most portals 2 MB, government photo uploads 50–200 KB."))
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
             } else {
@@ -72,30 +77,31 @@ struct FitItView: View {
                 Button { run() } label: {
                     Text(working ? (progressValue > 0 ? "Fitting… \(Int(progressValue * 100))%" : "Fitting…") : "Fit under \(SizeTarget.format(targetBytes))").frame(maxWidth: .infinity)
                 }.primaryButton().disabled(working || overQuota || targetBytes <= 0)
-                if working { ToolProgressBar(value: progressValue > 0 ? progressValue : nil, label: "Working…") }
+                if working { ToolProgressBar(value: progressValue > 0 ? progressValue : nil, label: "Working…"); StopJob { stop() } }
 
                 HStack {
-                    PhotosPicker(selection: $pickedItem, matching: .any(of: [.images, .videos]), photoLibrary: .shared()) { Label(L("Different photo/video"), systemImage: "photo") }.textButton()
-                    Button { showFiles = true } label: { Label(L("Different PDF"), systemImage: "doc") }.textButton()
+                    LinePhotosPicker(selection: $pickedItem, matching: .any(of: [.images, .videos])) { Label(L("Different photo/video"), systemImage: "photo") }.textButton()
+                    Button { showFiles = true } label: { Label(L("From Files"), systemImage: "folder") }.textButton()
                     Spacer()
                 }
             }
 
-            if let errorText { Text(L(errorText)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let errorText { SayText(errorText).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
 
             if output != nil { resultCard }
             if source == nil { AlsoInThisTool(hub: "fitit") }
         }
+        .keepsWork("FitItView", page: "fitit", title: "Fit Under a Limit", has: source != nil)
         .onChange(of: pickedItem) { _, item in loadPhotoItem(item) }
         .handoff("fitit") { p in
             reset(); originalID = nil
-            if case .file(let d, let e) = p, ChainPayload.isPhoto(e), let img = UIImage(data: d) { source = .image(img); sourceName = "Photo"; sourceBytes = d.count }
+            if case .file(let d, let e) = p, ChainPayload.isPhoto(e), let img = BigPhoto.open(d) { source = .image(img); sourceName = "Photo"; sourceBytes = d.count }
             else if case .file(let d, let e) = p, e.lowercased() == "pdf" { source = .pdf(d); sourceName = "PDF"; sourceBytes = d.count }
             else if case .video(let u) = p { source = .video(u); sourceName = "Video"; sourceBytes = SizeTarget.fileSize(u) ?? 0 }
             else if let img = ToolHandoff.image(p) { source = .image(img); sourceName = "Photo"; sourceBytes = img.jpegData(compressionQuality: 0.95)?.count ?? 0 }
         }
         .onAppear { if Launch.sample, source == nil { let img = SampleAssets.photo(); source = .image(img); sourceName = "Sample photo"; sourceBytes = img.jpegData(compressionQuality: 0.95)?.count ?? 0; targetBytes = 200_000 } }
-        .toolFiles(isPresented: $showFiles, accepts: [.pdf]) { loadPDF($0) }
+        .toolFiles(isPresented: $showFiles, accepts: Self.kinds) { loadFile($0) }
     }
 
     // MARK: pieces
@@ -105,7 +111,7 @@ struct FitItView: View {
             Image(systemName: sourceIcon).font(.nunito(size: 22)).foregroundStyle(HandyColor.accent).frame(width: 36)
             VStack(alignment: .leading, spacing: 2) {
                 Text(sourceName).font(HandyFont.bodyStrong).lineLimit(1)
-                Text("Now \(SizeTarget.format(sourceBytes))").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                Text(L("Now \(SizeTarget.format(sourceBytes))")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
             }
             Spacer()
         }
@@ -150,8 +156,7 @@ struct FitItView: View {
                     .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
                     .overlay(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous).stroke(HandyColor.border, lineWidth: 1))
                     .onChange(of: customValue) { _, _ in applyCustom() }
-                Picker(L("Unit"), selection: $customUnitMB) { Text(L("MB")).tag(true); Text(L("KB")).tag(false) }
-                    .pickerStyle(.segmented).frame(width: 120)
+                Segments(L("Unit"), selection: $customUnitMB) { Text(L("MB")).tag(true); Text(L("KB")).tag(false) }.frame(width: 120)
                     .onChange(of: customUnitMB) { _, _ in applyCustom() }
             }
         }
@@ -163,7 +168,7 @@ struct FitItView: View {
                 Image(systemName: fitNote == nil ? "checkmark.circle.fill" : "exclamationmark.circle.fill").foregroundStyle(fitNote == nil ? HandyColor.success : HandyColor.accent).font(.nunito(size: 22))
                 VStack(alignment: .leading, spacing: 2) {
                     Text(fitNote == nil ? "Fits — \(SizeTarget.format(outputBytes))" : "Smallest — \(SizeTarget.format(outputBytes))").font(HandyFont.bodyStrong)
-                    Text("Down from \(SizeTarget.format(sourceBytes)) · \(savingsText)").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                    Text(L("Down from \(SizeTarget.format(sourceBytes)) · \(savingsText)")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                     if let fitNote { Text(fitNote).font(HandyFont.caption).foregroundStyle(HandyColor.accent) }
                     if let fitInfo { Text(fitInfo).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
                 }
@@ -171,7 +176,7 @@ struct FitItView: View {
             }
             if let previewKind { ResultPreview(kind: previewKind) }   // show the fitted result, don't just describe it
             if case .pdf = source {
-                Text(L("Pages are flattened to reach the size, so text won't be selectable in the copy."))
+                Text(L(keepsText ? "The words can still be selected and searched." : "To reach this size the pages became pictures, so the words can't be selected in the copy."))
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
             }
             shareButton
@@ -224,18 +229,32 @@ struct FitItView: View {
                         if targetBytes < 1_000_000 { targetBytes = 2_000_000 }   // a photo-size target can't fit a video
                     }
                 }
-            } else if let d = await item.loadData(), let img = UIImage(data: d) {
+            } else if let d = await item.loadData(), let img = BigPhoto.open(d) {
                 await MainActor.run { source = .image(img); sourceName = "Photo"; sourceBytes = d.count }
             }
         }
     }
 
-    private func loadPDF(_ url: URL) {
+    private static let kinds: [UTType] = [.pdf, .image, .movie]
+    /// A PDF, photo or video from Files, read off the main thread.
+    private func loadFile(_ url: URL) {
         reset(); originalID = nil
-        let ok = url.startAccessingSecurityScopedResource()
-        defer { if ok { url.stopAccessingSecurityScopedResource() } }
-        guard let d = try? Data(contentsOf: url) else { errorText = "Couldn't read that PDF."; return }
-        source = .pdf(d); sourceName = url.lastPathComponent; sourceBytes = d.count
+        let name = url.lastPathComponent
+        Task {
+            let got = await offMain { () -> (source: Source?, bytes: Int, problem: String?) in
+                let ok = url.startAccessingSecurityScopedResource()
+                defer { if ok { url.stopAccessingSecurityScopedResource() } }
+                let type = UTType(filenameExtension: url.pathExtension)
+                if type?.conforms(to: .movie) == true { return (.video(url), SizeTarget.fileSize(url) ?? 0, nil) }
+                let d = try? Data(contentsOf: url)
+                if type?.conforms(to: .image) == true, let d, let img = BigPhoto.open(d) { return (.image(img), d.count, nil) }
+                guard let d, PageImages(d) != nil else { return (nil, 0, PDFOpen.problem(d)) }
+                return (.pdf(d), d.count, nil)
+            }
+            source = got.source; sourceBytes = got.bytes; errorText = got.problem
+            if source != nil { sourceName = name }
+            if case .video = source, targetBytes < 1_000_000 { targetBytes = 2_000_000 }
+        }
     }
 
     private func applyCustom() {
@@ -247,26 +266,33 @@ struct FitItView: View {
 
     // MARK: run
 
+    /// Stop: the page is free at once and what was picked stays; the stopped job's result is nobody's.
+    private func stop() { runTask?.cancel(); runTask = nil; working = false; progressValue = 0; HandyHaptics.light() }
+
     private func run() {
         guard let source else { return }
         guard Usage.hasRoom("fitit", limit: Limits.freeFitPerDay) else { return }   // gate only — charge on success
         working = true; progressValue = 0; errorText = nil; fitNote = nil; fitInfo = nil; output = nil
         let target = targetBytes
-        Task { @MainActor in
-            defer { working = false }
+        runTask = Task { @MainActor in
+            defer { if !Task.isCancelled { working = false } }
             switch source {
             case .image(let img):
                 let box = UncheckedImage(img)
-                guard let f = await Task.detached(priority: .userInitiated, operation: { SizeTarget.imageFit(box.image, targetBytes: target) }).value else { errorText = "Couldn't get this photo under \(SizeTarget.format(target)) without ruining it. Try a slightly larger limit."; return }
+                guard let f = await offMain({ SizeTarget.imageFit(box.image, targetBytes: target) }) else { if Task.isCancelled { return };  errorText = "Couldn't get this photo under \(SizeTarget.format(target)) without ruining it. Try a slightly larger limit."; return }
+                if Task.isCancelled { return }
                 output = .data(f.data, ext: "jpg"); outputBytes = f.data.count
                 let full = Int(img.size.width * img.scale) == f.width || Int(img.size.height * img.scale) == f.height
                 fitInfo = "\(full ? L("Full size kept") : L("Resized to fit")) · \(f.width) × \(f.height) · \(Int(f.quality * 100))% \(L("quality"))"
             case .pdf(let data):
-                guard let d = await SizeTarget.pdf(data, targetBytes: target) else { errorText = "Couldn't get this PDF under \(SizeTarget.format(target)). Try a larger limit or fewer pages."; return }
+                guard let d = await SizeTarget.pdf(data, targetBytes: target) else { if Task.isCancelled { return };  errorText = "Couldn't get this PDF under \(SizeTarget.format(target)). Try a larger limit or fewer pages."; return }
+                if Task.isCancelled { return }
+                keepsText = await offMain { PDFSearchable.hasText(d) }
                 output = .data(d, ext: "pdf"); outputBytes = d.count
             case .video(let url):
                 // Best-effort: always hand back the smallest we can make, and say so if it's still over.
-                guard let r = await SizeTarget.videoBestEffort(url: url, targetBytes: target, progress: { f in Task { @MainActor in progressValue = f } }) else { errorText = "Couldn't process this video — it may be DRM-protected or damaged."; return }
+                guard let r = await SizeTarget.videoBestEffort(url: url, targetBytes: target, progress: { f in Task { @MainActor in progressValue = f } }) else { if Task.isCancelled { return };  errorText = "Couldn't process this video — it may be DRM-protected or damaged."; return }
+                if Task.isCancelled { return }
                 output = .file(r.url); outputBytes = SizeTarget.fileSize(r.url) ?? 0
                 if !r.fits { fitNote = "Smallest without wrecking it. To get under \(SizeTarget.format(target)), trim it shorter first." }
             }

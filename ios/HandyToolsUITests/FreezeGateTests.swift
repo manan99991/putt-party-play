@@ -29,10 +29,17 @@ final class FreezeGateTests: XCTestCase {
         let readout = app.descendants(matching: .any).matching(identifier: "freeze.maxms").firstMatch
         XCTAssertTrue(readout.waitForExistence(timeout: 5), "\(route): no freeze readout — FreezeWatch not wired", file: file, line: line)
         let ms = Int(readout.label) ?? -1
-        print("FREEZE| \(route) maxStallMs=\(ms)")
+        let trail = readout.value as? String ?? "", load = Self.load
+        print("FREEZE| \(route) maxStallMs=\(ms) (\(trail)); \(load)")
         XCTAssertGreaterThanOrEqual(ms, 0, "\(route): freeze readout unreadable (got '\(readout.label)')", file: file, line: line)
-        XCTAssertLessThan(ms, barMs, "\(route): the main thread was blocked \(ms) ms (bar \(barMs) ms) — a freeze", file: file, line: line)
+        XCTAssertLessThan(ms, barMs, "\(route): the main thread was blocked \(ms) ms (bar \(barMs) ms) — a freeze; stalls: \(trail); \(load)", file: file, line: line)
         app.terminate()
+    }
+
+    /// How busy the Mac was, so a slow app and a busy Mac can be told apart.
+    private static var load: String {
+        var l = [Double](repeating: 0, count: 3); getloadavg(&l, 3)
+        return String(format: "Mac load %.1f, %.1f, %.1f", l[0], l[1], l[2])
     }
 
     func testHomeNeverFreezes() { drive("home") }
@@ -67,9 +74,10 @@ final class FreezeGateTests: XCTestCase {
         let readout = app.descendants(matching: .any).matching(identifier: "freeze.maxms").firstMatch
         XCTAssertTrue(readout.waitForExistence(timeout: 5), "startup: no freeze readout — FreezeWatch not wired")
         let ms = Int(readout.label) ?? -1
-        print("FREEZE| coldlaunch maxStallMs=\(ms)")
+        let trail = readout.value as? String ?? "", load = Self.load
+        print("FREEZE| coldlaunch maxStallMs=\(ms) (\(trail)); \(load)")
         XCTAssertGreaterThanOrEqual(ms, 0, "startup: freeze readout unreadable (got '\(readout.label)')")
-        XCTAssertLessThan(ms, barMs, "startup: the main thread was blocked \(ms) ms (bar \(barMs) ms) during launch — a startup freeze")
+        XCTAssertLessThan(ms, barMs, "startup: the main thread was blocked \(ms) ms (bar \(barMs) ms) during launch — a startup freeze; stalls: \(trail); \(load)")
         app.terminate()
     }
 }

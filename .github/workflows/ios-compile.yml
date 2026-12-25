@@ -1,0 +1,27 @@
+name: iOS compile only
+# Does it compile? Ten minutes on a GitHub Mac, beside a test run that is still going (a push that touches ios/ would cancel it).
+# Runs only when .github/compile-only changes on the upgrades branch.
+on:
+  push:
+    branches: [tenzy-upgrades-21dec]
+    paths: ['.github/compile-only/**']
+  workflow_dispatch:      # so it can be asked for without a push
+permissions: { contents: read }
+concurrency: { group: ios-compile-only, cancel-in-progress: true }
+jobs:
+  compile:
+    runs-on: xcode-27
+    timeout-minutes: 60
+    defaults: { run: { working-directory: ios } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - run: echo "DEVELOPER_DIR=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer" >> "$GITHUB_ENV"
+      - run: xcodebuild -downloadComponent MetalToolchain || true
+      - run: bash "$GITHUB_WORKSPACE/.github/tools/xcodegen.sh" generate && xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj -scheme HandyTools
+      - run: |
+          set -o pipefail
+          xcodebuild build-for-testing -project HandyTools.xcodeproj -scheme HandyTools -destination 'generic/platform=iOS Simulator' -derivedDataPath DD \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO -skipPackagePluginValidation -skipMacroValidation -IDEBuildingContinueBuildingAfterErrors=YES > build.log 2>&1 || true
+          python3 ../.github/tools/compile-errors.py build.log || true
+          grep -q "TEST BUILD SUCCEEDED" build.log

@@ -50,6 +50,11 @@ enum PageFlatten {
             guard let r = lightPanel(cg), let c = cg.cropping(to: r) else { return nil }
             return UIImage(cgImage: c)
         }
+        return cut(cg, to: q)
+    }
+
+    /// The page inside these four corners, made square, in its own colours.
+    static func cut(_ cg: CGImage, to q: Quad) -> UIImage? {
         let w = CGFloat(cg.width), h = CGFloat(cg.height)
         let f = CIFilter.perspectiveCorrection()
         f.inputImage = CIImage(cgImage: cg)
@@ -58,6 +63,15 @@ enum PageFlatten {
         guard let out = f.outputImage, out.extent.width > 200, out.extent.height > 200,
               let c = ctx.createCGImage(out, from: out.extent.integral) else { return nil }
         return UIImage(cgImage: c)
+    }
+
+    /// A photo of a page as a scan page: cut to its edges when they're found, with the whole photo and the edges kept so
+    /// they can be moved. 23 Dec: Scan said "auto-crop and flatten" but did it only with its own camera, never for photos.
+    static func page(_ image: UIImage) -> DocEngine.Page {
+        let up = image.normalizedUp()
+        guard let cg = up.cgImage, !edgesAreBlankPaper(cg), let q = corners(cg), let flat = cut(cg, to: q) else { return DocEngine.Page(source: up) }
+        var p = DocEngine.Page(source: flat); p.photo = up; p.edges = q
+        return p
     }
 
     /// A page photo (scanned or taken) with the fingers and hands that held it painted out. Use on every image
@@ -218,19 +232,32 @@ enum PageFlatten {
             .integral.intersection(CGRect(x: 0, y: 0, width: W, height: H))
     }
 
-    struct Quad { let topLeft, topRight, bottomLeft, bottomRight: CGPoint }
+    struct Quad: Codable, Equatable {
+        var topLeft, topRight, bottomLeft, bottomRight: CGPoint
+        static let whole = Quad(topLeft: CGPoint(x: 0, y: 1), topRight: CGPoint(x: 1, y: 1), bottomLeft: .zero, bottomRight: CGPoint(x: 1, y: 0))
+        /// Four corners that make a shape without crossing sides: anything else can't be made into a page.
+        var fits: Bool {
+            let p = [topLeft, topRight, bottomRight, bottomLeft]
+            let turns = (0..<4).map { i -> CGFloat in let a = p[i], b = p[(i + 1) % 4], c = p[(i + 2) % 4]; return (b.x - a.x) * (c.y - b.y) - (b.y - a.y) * (c.x - b.x) }
+            return turns.allSatisfy { $0 < -0.002 }
+        }
+    }
 
     /// The page's corners, normalised, when a page clearly fills a good part of the photo but not all of it.
     static func corners(_ cg: CGImage) -> Quad? {
+        if let q = wrongOutline { return accept(q.topLeft, q.topRight, q.bottomLeft, q.bottomRight).flatMap { onThePage($0, cg) && keepsTheWriting($0, cg) ? $0 : nil } }
         let req = VNDetectDocumentSegmentationRequest()
-        try? VNImageRequestHandler(cgImage: cg, orientation: .up).perform([req])
-        if let d = req.results?.first, d.confidence > 0.6, let q = accept(d.topLeft, d.topRight, d.bottomLeft, d.bottomRight), onThePage(q, cg) { return q }
+        try? VNImageRequestHandler(cgImage: cg, orientation: .up).look([req])
+        if let d = req.results?.first, d.confidence > 0.6, let q = accept(d.topLeft, d.topRight, d.bottomLeft, d.bottomRight), onThePage(q, cg), keepsTheWriting(q, cg) { return q }
         let rect = VNDetectRectanglesRequest()
         rect.minimumAspectRatio = 0.3; rect.maximumAspectRatio = 1; rect.minimumSize = 0.4; rect.quadratureTolerance = 25; rect.maximumObservations = 1
-        try? VNImageRequestHandler(cgImage: cg, orientation: .up).perform([rect])
-        if let r = rect.results?.first, r.confidence > 0.7, let q = accept(r.topLeft, r.topRight, r.bottomLeft, r.bottomRight), onThePage(q, cg) { return q }
+        try? VNImageRequestHandler(cgImage: cg, orientation: .up).look([rect])
+        if let r = rect.results?.first, r.confidence > 0.7, let q = accept(r.topLeft, r.topRight, r.bottomLeft, r.bottomRight), onThePage(q, cg), keepsTheWriting(q, cg) { return q }
         return nil
     }
+
+    /// Tests only: what the page finder says, right or wrong. Every cut (Scan, reading, the ID copy) goes through `corners`, so it is checked there.
+    nonisolated(unsafe) static var wrongOutline: Quad?
 
     /// The outline really hugs the page: just inside its corners it is about as light as the middle of the page. A loose
     /// outline that takes in the desk around the page would keep the desk in the result, so it's refused.
@@ -252,6 +279,48 @@ enum PageFlatten {
         let paper = middle.prefix(max(1, middle.count / 3)).reduce(0, +) / Double(max(1, middle.count / 3))
         let insideCorners = corners.map { lum(toward($0, 0.06)) }
         return insideCorners.filter { $0 >= paper * 0.6 }.count >= 3   // a thumb over one corner is fine
+    }
+
+    /// The outline isn't a strip of a larger page, nor one of two pages. 23 Dec: on a plain photo of a receipt the page finder sometimes
+    /// outlined only the last quarter, so one line of the whole receipt was read, scanned or watermarked and the rest was cut away.
+    /// Refused when more than a third as much writing on the same paper lies outside it as inside.
+    static func keepsTheWriting(_ q: Quad, _ cg: CGImage) -> Bool {
+        let w = 400, h = max(8, Int(400 * CGFloat(cg.height) / CGFloat(max(1, cg.width))))
+        guard h < 4000, let px = rgba(cg, w, h) else { return true }
+        let p = [q.topLeft, q.topRight, q.bottomRight, q.bottomLeft].map { CGPoint(x: $0.x * CGFloat(w), y: (1 - $0.y) * CGFloat(h)) }
+        func inside(_ x: CGFloat, _ y: CGFloat) -> Bool {
+            var plus = false, minus = false
+            for i in 0..<4 {
+                let a = p[i], b = p[(i + 1) % 4], c = (b.x - a.x) * (y - a.y) - (b.y - a.y) * (x - a.x)
+                if c > 0 { plus = true } else if c < 0 { minus = true }
+            }
+            return !(plus && minus)
+        }
+        // The picture in small squares; a square is written paper when it's mostly the paper's shade with some ink on it.
+        let side = 10
+        var squares: [(kept: Bool, shades: [Int])] = [], shades = [Int](repeating: 0, count: 256)
+        for y0 in stride(from: 0, to: h - side + 1, by: side) { for x0 in stride(from: 0, to: w - side + 1, by: side) {
+            let kept = inside(CGFloat(x0) + 5, CGFloat(y0) + 5)
+            var one: [Int] = []; one.reserveCapacity(side * side)
+            for y in y0..<(y0 + side) { for x in x0..<(x0 + side) {
+                let i = (y * w + x) * 4, l = (Int(px[i]) * 299 + Int(px[i + 1]) * 587 + Int(px[i + 2]) * 114) / 1000
+                one.append(l); if kept { shades[l] += 1 }
+            } }
+            squares.append((kept, one))
+        } }
+        // The paper is the most common shade of the part that would be kept.
+        let paper = shades.indices.max { shades[$0] < shades[$1] } ?? 255
+        var kept = 0, left = 0
+        for s in squares where s.shades.filter({ abs($0 - paper) <= 14 }).count >= 40 && s.shades.filter({ abs($0 - paper) > 30 }).count >= 3 {
+            if s.kept { kept += 1 } else { left += 1 }
+        }
+        guard left < 8 || left * 3 <= kept else { return false }
+        // Another paper beside this one (a second receipt, more business cards) can be another shade: lines of writing are counted too.
+        let r = VNDetectTextRectanglesRequest()
+        guard VNImageRequestHandler(cgImage: cg, orientation: .up).surely(r) else { return true }
+        var on = 0, off = 0
+        for t in r.results ?? [] { let b = t.boundingBox; if inside(b.midX * CGFloat(w), (1 - b.midY) * CGFloat(h)) { on += 1 } else { off += 1 } }
+        return off < 4 || off * 3 <= on
     }
 
     /// A real page: covers 25–97 % of the photo (all of it means it's already a clean page or a full-frame scan).

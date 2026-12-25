@@ -131,7 +131,7 @@ enum ThinkBrain {
         let t = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         if has(t, #"(how does (this|it|that) (sound|come across|read|land)|what does (this|she|he|it|that|they) (mean|really mean)|is (this|it|that) (rude|ok|okay|passive|mean|too much|harsh)|(is|are) (he|she|they|my \w+) (mad|upset|angry|annoyed|annoyed with me)|read between the lines|what'?s the tone|judge (this|the tone))"#)
             || has(t, #"\b(he|she|they|my (boss|manager|partner|wife|husband|friend|mum|mom|dad|landlord|client)) (said|wrote|texted|replied|messaged|sent)\b.{0,20}[:\"“]"#) { return .judge }
-        if has(t, #"^(please\s+)?(re-?word|rewrite|rephrase|reply to|respond to|make (this|it) (sound|more|less|shorter|nicer|polite)|fix (this|my) (message|email|text)|write (a|an|me a) (message|email|text|note|reply))"#)
+        if has(t, #"^(please\s+)?(help me\s+)?(re-?word|rewrite|rephrase|reply to|respond to|make (this|it) (sound|more|less|shorter|nicer|polite)|fix (this|my) (message|email|text)|(write|draft) (a|an|me a|me an|my) (message|email|text|note|reply|apology|thank ?you|complaint|resignation|condolence))"#)
             || has(t, #"^(hi|hey|hello|dear)\b.{25,}"#) { return .message }
         if isPlaces(t) { return .places }
         if has(t, #"^how long (will|does|would|should|do|might)|\bhow long (it|this|that) (will|would)? ?take|\bestimate (how long|the time)|\bhow much time\b"#) { return .estimate }
@@ -351,7 +351,10 @@ enum ThinkBrain {
                             "If you're in immediate danger, call your local emergency number."])],
                           support: support(region: region))
         }
+        if let a = ThinkExact.answer(text, now: now) { return a }
+        if let plan = starterPlan(text) { return plan }
         let k = kind(of: text)
+        if let a = ThinkExact.ready(text, kind: k) { return a }
         switch k {
         case .worry:
             let found = themesIn(text)
@@ -452,6 +455,41 @@ enum ThinkBrain {
         }
     }
 
+    /// "Plan a 3 day trip to Boston with two kids", "plan a birthday party" on a phone without Apple Intelligence: a real plan to start from,
+    /// with nothing made up about the place. (23 Dec: it answered that it needs Apple Intelligence, and nothing more.)
+    static func starterPlan(_ text: String) -> Answer? {
+        guard has(text, #"^\s*(please\s+)?((can|could) you\s+)?(help me\s+)?(to\s+)?(plan|organi[sz]e|arrange)\b"#), !has(text, #"\bplan my (day|morning|evening|week)\b"#) else { return nil }
+        let kids = has(text, #"\b(kids?|child(ren)?|son|daughter|toddler|baby|family)\b"#)
+        if has(text, #"\b(trip|vacation|holiday|getaway|weekend (in|at|away)|road ?trip|visit)\b"#) {
+            let n = ["one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7]
+            var days = 3
+            if let r = text.range(of: #"(?i)\b(\d{1,2}|one|two|three|four|five|six|seven)[ -]?(day|night)s?\b"#, options: .regularExpression), let w = text[r].split(whereSeparator: { " -".contains($0) }).first {
+                days = Int(w.filter(\.isNumber)) ?? n[w.lowercased()] ?? 3
+            } else if has(text, #"\bweekend\b"#) { days = 2 }
+            days = min(max(days, 1), 7)
+            var out: [Section] = [Section(title: L("Book first"), bullets: [L("How you get there, and a place to stay near what you most want to see."), L("The one or two things that sell out. Do these before anything else.")])]
+            for d in 1...days {
+                let lines = d == 1 ? [L("Arrive, drop your bags and walk around the area you're staying in."), L("An early, easy dinner close by.")]
+                    : d == days ? [L("One last thing you'd be sorry to miss, in the morning."), L("Pack, eat, and leave an hour spare for the way home.")]
+                    : [L("The big thing of the day in the morning, when it's quiet."), L("Lunch near it, then something slower in the same part of town.")]
+                out.append(Section(title: String(format: L("Day %d"), d), bullets: lines + (kids && d != days ? [L("A park or a rest after lunch: one big thing a day is plenty with children.")] : [])))
+            }
+            return Answer(kind: .idea, understood: String(text.prefix(120)), headline: L("A plan to start from"), sections: out,
+                          steps: [Step(text: L("Fix the dates and how much you want to spend"), minutes: 10), Step(text: L("Each person names one thing they most want to do"), minutes: 10), Step(text: L("Book the place to stay and the way there"), minutes: 45)],
+                          recommendation: L("Book the way there and the bed first. Everything else can still change."), followUps: [L("What should we pack?"), L("What if it rains?")])
+        }
+        if has(text, #"\b(party|birthday|shower|anniversary|reunion|celebration|get-?together|barbecue|bbq|dinner for)\b"#) {
+            return Answer(kind: .idea, understood: String(text.prefix(120)), headline: L("A plan to start from"), sections: [
+                Section(title: L("Decide first"), bullets: [L("The date, the hours and how many people."), L("Where: home, a park or a place you book."), L("How much you want to spend.")]),
+                Section(title: L("Two to three weeks before"), bullets: [L("Send the invitations and ask about food that people can't eat."), L("Book the place, and anyone you're hiring.")]),
+                Section(title: L("The week before"), bullets: [L("Count who's coming. Order the cake and the food."), kids ? L("Two or three short games, and one spare.") : L("Make a playlist and plan where people will sit.")]),
+                Section(title: L("On the day"), bullets: [L("Set up two hours early. Put someone else in charge of photos."), L("Food in the first hour, cake near the end.")])],
+                          steps: [Step(text: L("Pick the date and write the guest list"), minutes: 15), Step(text: L("Choose the place and check it's free"), minutes: 20), Step(text: L("Send the invitations"), minutes: 15)],
+                          recommendation: L("Settle the date and the place today. The rest follows from those."), followUps: [L("What should the invitation say?"), L("How much food do I need?")])
+        }
+        return nil
+    }
+
     /// A sensible, general answer for "what should I do about…" when there's no model (or it refused): what usually
     /// helps, in order, never their sentence pasted into a template. Bullying gets its own steps.
     static func helpAnswer(_ text: String) -> Answer {
@@ -510,7 +548,9 @@ enum ThinkBrain {
     /// The choices in a decision, read from how it's asked: "A or B", "A vs B", or "should I X" (X, or stay as you are).
     /// Built-in answers start them empty so the person weighs their own reasons; the model fills them in.
     static func decisionOptions(_ raw: String) -> [Option] {
-        let t = raw.trimmingCharacters(in: CharacterSet(charactersIn: "?.! ").union(.whitespacesAndNewlines))
+        // The choice is in one sentence; what comes after it ("My lease ends in March.") is about the choice, not part of it.
+        let asked = raw.components(separatedBy: CharacterSet(charactersIn: "?!\n")).flatMap { $0.components(separatedBy: ". ") }.first { $0.range(of: #"(?i)\b(or|vs\.?|versus|should i)\b"#, options: .regularExpression) != nil } ?? raw
+        let t = asked.trimmingCharacters(in: CharacterSet(charactersIn: "?.! ").union(.whitespacesAndNewlines))
         let body = t.replacingOccurrences(of: #"(?i)^(should i|do i|which is better[:,]?|help me decide[:,]?|i can'?t decide (between|whether to)?)\s*"#, with: "", options: .regularExpression)
         for sep in [#"\s+vs\.?\s+"#, #"\s+versus\s+"#, #"\s+or\s+"#] {
             let parts = splitting(body, by: sep).map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
@@ -680,24 +720,22 @@ enum ThinkBrain {
         var detail: Detail = .balanced
 
         var last: Answer? { turns.last?.answer }
-        func reset() { turns = []; session = nil; saved = UUID() }
+        /// Something in this talk was read off a picture: all of it stays on the phone, like every photo.
+        var phoneOnly = false { didSet { if phoneOnly, engine == .cloud { session = nil } } }
+        private var cloudAllowed: Bool { !phoneOnly && AIEngine.userAllowsCloud }
+        func reset() { turns = []; session = nil; saved = UUID(); phoneOnly = false }
         /// Pick up an earlier conversation from history: the answers come back as they were, and a follow-up is
         /// asked on a fresh session told what was said before.
-        func restore(_ s: ThinkHistory.Saved) { turns = s.turns; session = nil; saved = s.id }
+        func restore(_ s: ThinkHistory.Saved) { turns = s.turns; session = nil; saved = s.id; phoneOnly = true }        // it isn't kept whether a picture was in it
         private func keep() { ThinkHistory.save(id: saved, turns: turns) }
 
         /// One step broken into smaller ones (the "too big to start" fix), in the same conversation so it knows
         /// what the step is part of. Built-in breakdown when there's no model.
         func breakDown(_ step: Step) async -> [Step] {
             #if canImport(FoundationModels)
-            if #available(iOS 26.0, *), let session = self.session as? LanguageModelSession {
+            if #available(iOS 26.0, *), engine != .cloud || cloudAllowed, let session = self.session as? LanguageModelSession {
                 let prompt = "Break this step into smaller steps they can start right now. \(detail.prompt) Step: \(step.text)"
-                if let r = try? await withThrowingTaskGroup(of: AIBreakdown?.self, body: { g in
-                    g.addTask { try await session.respond(to: prompt, generating: AIBreakdown.self).content }
-                    g.addTask { try await Task.sleep(nanoseconds: 60_000_000_000); return nil }
-                    defer { g.cancelAll() }
-                    return try await g.next() ?? nil
-                }), !r.steps.isEmpty {
+                if let r = await AIEngine.ask(60, { try? await session.respond(to: prompt, generating: AIBreakdown.self).content }), !r.steps.isEmpty {
                     return r.steps.map { Step(text: $0.text, minutes: $0.minutes > 0 ? $0.minutes : nil) }
                 }
             }
@@ -710,6 +748,8 @@ enum ThinkBrain {
             guard !t.isEmpty else { return }
             defer { keep() }
             if ThinkBrain.needsSupport(t) { turns.append(Turn(asked: t, answer: ThinkBrain.builtIn(t))); return }
+            // One right answer: worked out, never guessed.
+            if let a = ThinkExact.answer(t) { turns.append(Turn(asked: t, answer: a)); return }
             whyNoModel = nil; Self.lastFailure = nil
             let all = (turns.map(\.asked) + [t]).joined(separator: ", ")
             if let a = await askModel(t) { turns.append(Turn(asked: t, answer: ThinkBrain.checked(a, asked: all))); return }
@@ -727,9 +767,11 @@ enum ThinkBrain {
             if #available(iOS 26.0, *) {
                 let session: LanguageModelSession
                 var fresh = false
+                // Turned off in Settings partway through a talk: the next question stays on the phone.
+                if engine == .cloud, !cloudAllowed { self.session = nil }
                 if let s = self.session as? LanguageModelSession { session = s }
                 else {
-                    guard let made = Self.makeSession() else { return nil }
+                    guard let made = Self.makeSession(cloud: cloudAllowed) else { return nil }
                     session = made.0; engine = made.1; self.session = made.0; fresh = true
                 }
                 let earlier = turns.map { "- \($0.asked)" }.joined(separator: "\n")
@@ -737,12 +779,7 @@ enum ThinkBrain {
                     : (fresh ? "Earlier they said:\n\(earlier)\n\nTheir follow-up:\n\(text)" : "Their follow-up:\n\(text)")
                 let prompt = (override ?? base) + "\n\n" + detail.prompt
                 do {
-                    let r = try await withThrowingTaskGroup(of: AIAnswer?.self) { g in
-                        g.addTask { try await session.respond(to: prompt, generating: AIAnswer.self).content }
-                        g.addTask { try await Task.sleep(nanoseconds: 90_000_000_000); return nil }
-                        defer { g.cancelAll() }
-                        return try await g.next() ?? nil
-                    }
+                    let r = try await AIEngine.ask(90) { () -> Result<AIAnswer, Error>? in do { return .success(try await session.respond(to: prompt, generating: AIAnswer.self).content) } catch { return .failure(error) } }?.get()
                     guard let r else { Diagnostics.shared.crumb("Think: model timed out"); Self.lastFailure = "took too long"; return nil }
                     var a = ThinkBrain.answer(from: r, engine: engine, asked: text)
                     if ThinkBrain.isPlaces(text) { a.kind = .places; a.places = ThinkBrain.placeQueries(text); a.options = [] }
@@ -785,7 +822,7 @@ enum ThinkBrain {
             if d.contains("devicenoteligible") { return "this iPhone can't run Apple's AI" }
             if d.contains("ratelimit") || d.contains("concurrent") { return "it was busy — try again in a moment" }
             if d.contains("unsupportedlanguage") || d.contains("locale") { return "it doesn't support this language yet" }
-            return "it gave an error (\(String(d.prefix(60))))"
+            return "something went wrong on its side"
         }
 
         #if canImport(FoundationModels)
@@ -795,12 +832,7 @@ enum ThinkBrain {
             let session = LanguageModelSession { ThinkBrain.liteInstructions }
             let prompt = (earlier.isEmpty ? "" : "Earlier they said:\n" + earlier.map { "- \($0)" }.joined(separator: "\n") + "\n\n") + "What they wrote:\n\(text)"
             do {
-                let r = try await withThrowingTaskGroup(of: AILite?.self) { g in
-                    g.addTask { try await session.respond(to: prompt, generating: AILite.self).content }
-                    g.addTask { try await Task.sleep(nanoseconds: 90_000_000_000); return nil }
-                    defer { g.cancelAll() }
-                    return try await g.next() ?? nil
-                }
+                let r = try await AIEngine.ask(90) { () -> Result<AILite, Error>? in do { return .success(try await session.respond(to: prompt, generating: AILite.self).content) } catch { return .failure(error) } }?.get()
                 guard let r else { return nil }
                 let k: Kind = ThinkBrain.isPlaces(text) ? .places : (Kind(rawValue: r.kind.lowercased().trimmingCharacters(in: .whitespaces)) ?? ThinkBrain.kind(of: text))
                 var a = Answer(kind: k, understood: r.understood, headline: r.headline,
@@ -821,15 +853,8 @@ enum ThinkBrain {
             return LanguageModelSession { ThinkBrain.instructions }
         }
         @available(iOS 26.0, *)
-        private static func makeSession() -> (LanguageModelSession, Engine)? {
-            #if TENZY_PCC
-            if #available(iOS 27.0, *) {
-                let cloud = PrivateCloudComputeLanguageModel()
-                if case .available = cloud.availability, !cloud.quotaUsage.isLimitReached {
-                    return (LanguageModelSession(model: cloud, instructions: ThinkBrain.instructions), .cloud)
-                }
-            }
-            #endif
+        private static func makeSession(cloud: Bool) -> (LanguageModelSession, Engine)? {
+            if cloud, let cloud = AIEngine.cloudSession(instructions: ThinkBrain.instructions) { return (cloud, .cloud) }
             return phoneSession().map { ($0, .phone) }
         }
         #endif
@@ -869,7 +894,7 @@ enum ThinkHistory {
         return dir.appendingPathComponent("think-history.json")
     }
     static func load(from u: URL = url) -> [Saved] {
-        (try? JSONDecoder().decode([Saved].self, from: Data(contentsOf: u))) ?? []
+        (try? SafeList.decode([Saved].self, from: Data(contentsOf: u))) ?? []
     }
     static func save(id: UUID, turns: [ThinkBrain.Turn], to u: URL = url, now: Date = Date()) {
         guard !turns.isEmpty else { return }

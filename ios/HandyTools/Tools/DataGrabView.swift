@@ -5,6 +5,7 @@ import PhotosUI
 /// becomes a calendar event; a printed table becomes a CSV. On-device OCR + rules, with an optional
 /// on-device AI pass to tidy the result. No typing.
 struct DataGrabView: View {
+    @Environment(\.startAgain) private var startAgain
     @State private var photo: UIImage?
     @State private var text = ""
     @State private var kind: DataGrab.Kind = .text
@@ -18,6 +19,9 @@ struct DataGrabView: View {
     @State private var aiText = ""
     @State private var aiBusy = false
     @State private var tableHeader = true
+    /// Two receipts, or several business cards, in one photo: each is its own, one tap apart.
+    @State private var papers: [PaperPart] = []
+    @State private var paper = 0
 
     var body: some View {
         ToolPage(title: "Data Grabber", subtitle: "Receipt → rows, business card → contact, flyer → calendar event, printed table → CSV.", working: busy) {
@@ -37,7 +41,8 @@ struct DataGrabView: View {
                 HandyFlow(spacing: HandySpacing.s8) {
                     ForEach([DataGrab.Kind.receipt, .card, .event, .table], id: \.rawValue) { k in HChip(text: k.rawValue, selected: kind == k) { kind = k; run(detect: false) } }
                 }
-                if kind != autoKind && autoKind != .text { Text("Detected as \(autoKind.rawValue.lowercased()) — you switched to \(kind.rawValue.lowercased()).").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+                if kind != autoKind && autoKind != .text { Text(L("Detected as \(autoKind.rawValue.lowercased()) — you switched to \(kind.rawValue.lowercased()).")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+                PaperChips(papers: papers, kind: kind, at: $paper).onChange(of: paper) { _, i in if papers.indices.contains(i) { photo = papers[i].picture; text = papers[i].text; run(detect: false) } }
                 switch kind {
                 case .receipt: receiptView
                 case .card: cardView
@@ -53,14 +58,19 @@ struct DataGrabView: View {
                     }
                 }
                 DisclosureGroup("Text that was read") { Text(text).font(HandyFont.caption).textSelection(.enabled).foregroundStyle(HandyColor.textSecondary) }.font(HandyFont.caption)
-                HStack { SmartPhotoButton(kind: findKind, picked: { if let i = $0.first { usePhoto(i) } }) { Label(L("Different photo"), systemImage: "photo") }.textButton(); Button { text = ""; aiText = "" } label: { Label(L("Start over"), systemImage: "arrow.counterclockwise") }.textButton(); Spacer() }
+                HStack { SmartPhotoButton(kind: findKind, picked: { if let i = $0.first { usePhoto(i) } }) { Label(L("Different photo"), systemImage: "photo") }.textButton(); Button { text = ""; aiText = ""; papers = []; photo = nil; errorText = nil; startAgain?() } label: { Label(L("Start over"), systemImage: "arrow.counterclockwise") }.textButton(); Spacer() }
             }
-            if let errorText { Text(L(errorText)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let errorText { SayText(errorText).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+        }
+        .asksBeforeLeaving(photo != nil || !text.isEmpty, change: text)
+        .onAppear {
+            // UI tests: a photo of theirs, as if picked.
+            if Launch.uitest, !Launch.startedOver, text.isEmpty, let i = Launch.args.firstIndex(of: "-grabphoto"), Launch.args.indices.contains(i + 1), let img = UIImage(contentsOfFile: Launch.args[i + 1]) { usePhoto(img) }
         }
         .onAppear { if Launch.sample, text.isEmpty { Task { let s = await AIEngine.recognizeText(SampleAssets.receipt()); await MainActor.run { if !s.isEmpty { text = s; run() } } } } }
         .onChange(of: photoItem) { _, item in
             guard let item else { return }
-            Task { if let d = await item.loadData(), let img = UIImage(data: d) { await MainActor.run { usePhoto(img) } } }
+            Task { if let d = await item.loadData(), let img = BigPhoto.open(d) { await MainActor.run { usePhoto(img) } } }
         }
     }
 
@@ -76,12 +86,17 @@ struct DataGrabView: View {
                 // Row by row, so prices stay with their items and a card's two columns stay apart.
                 let box = UncheckedImage(img)
                 let s = await Task.detached(priority: .userInitiated) { () -> String in
-                    let ocr = DocEngine.recognize(box.image.normalizedUp())
-                    let t = ChainRunner.rows(ocr).trimmingCharacters(in: .whitespacesAndNewlines)
+                    let (page, ocr) = ChainText.readPage(box.image.normalizedUp())       // a screenshot's clock and battery are left out
+                    let t = ChainText.documentText(ocr, on: page)
                     DataGrab.rememberHeights(t, Dictionary(ocr.map { ($0.text, $0.box.height) }, uniquingKeysWith: max))
                     return t
                 }.value
-                await MainActor.run { busy = false; if s.isEmpty { errorText = "No text found in that image." } else { text = s; run() } }
+                let each = await OffPool.run { PaperPart.several(in: box.image) }
+                await MainActor.run {
+                    busy = false; paper = 0; papers = each
+                    if let first = each.first { photo = first.picture; text = first.text; run() }
+                    else if s.isEmpty { errorText = "No text found in that image." } else { text = s; run() }
+                }
             }
     }
 
@@ -115,7 +130,7 @@ struct DataGrabView: View {
             field("Phone", Binding(get: { card.phones.joined(separator: ", ") }, set: { card.phones = $0.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty } }))
             field("Email", Binding(get: { card.emails.joined(separator: ", ") }, set: { card.emails = $0.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty } }))
             field("Website", $card.website); field("Address", $card.address)
-            ShareLink(item: VCardFile(data: Data(DataGrab.vcard(card).utf8)), preview: SharePreview(card.name.isEmpty ? "Contact" : card.name)) { Label(L("Add to Contacts"), systemImage: "person.crop.circle.badge.plus").frame(maxWidth: .infinity) }.primaryButton()
+            ShareButton(item: VCardFile(data: Data(DataGrab.vcard(card).utf8))) { Label(L("Add to Contacts"), systemImage: "person.crop.circle.badge.plus").frame(maxWidth: .infinity) }.primaryButton()
             Text(L("Opens the share sheet — pick Contacts to save, or send the card on.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         }.cardStyle(padding: HandySpacing.s12)
     }
@@ -141,7 +156,11 @@ struct DataGrabView: View {
             } else {
                 Text("\(rows.count) \(L("rows")) × \(rows.first?.count ?? 0) \(L("columns"))" + (parsed.ragged > 0 ? " · \(parsed.ragged) \(L("short rows filled with blanks"))" : ""))
                     .font(HandyFont.caption).foregroundStyle(parsed.ragged > 0 ? HandyColor.amber : HandyColor.textSecondary)
-                let check = DataGrab.tableCheck(rows, header: tableHeader)
+                let check = DataGrab.tableCheck(rows, header: tableHeader), missed = TableGrid.missed(rows)
+                if !missed.isEmpty {
+                    Label(missed.count == 1 ? L("1 cell couldn't be read: it's empty and marked in orange, also in the Excel file.") : String(format: L("%d cells couldn't be read: they're empty and marked in orange, also in the Excel file."), missed.count), systemImage: "questionmark.square.dashed")
+                        .font(HandyFont.caption).foregroundStyle(HandyColor.amber).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("table-missed")
+                }
                 if !check.totals.isEmpty {
                     ForEach(check.totals, id: \.column) { t in
                         let ok = abs(t.printed - t.added) < 0.011
@@ -163,12 +182,12 @@ struct DataGrabView: View {
                         ForEach(rows.indices, id: \.self) { r in
                             GridRow {
                                 ForEach(rows[r].indices, id: \.self) { c in
-                                    Text(rows[r][c].isEmpty ? " " : rows[r][c])
+                                    Text(missed.contains([r, c]) ? "?" : rows[r][c].isEmpty ? " " : rows[r][c])
                                         .font(.nunito(size: 13, weight: tableHeader && r == 0 ? .semibold : .regular))
                                         .lineLimit(1)
                                         .frame(minWidth: 60, alignment: XLSXWriter.number(rows[r][c]) != nil ? .trailing : .leading)
                                         .padding(.horizontal, 8).padding(.vertical, 6)
-                                        .background(check.suspect.contains([r, c]) ? HandyColor.amber.opacity(0.35)
+                                        .background(check.suspect.contains([r, c]) || missed.contains([r, c]) ? HandyColor.amber.opacity(0.35)
                                                     : (tableHeader && r == 0 ? HandyColor.accent.opacity(0.12) : (r % 2 == 0 ? HandyColor.surface : Color.clear)))
                                         .overlay(Rectangle().stroke(HandyColor.border.opacity(0.6), lineWidth: 0.5))
                                 }
@@ -178,13 +197,12 @@ struct DataGrabView: View {
                 }
                 .frame(maxHeight: 260)
                 Toggle(L("First row is the header"), isOn: $tableHeader).font(HandyFont.caption).tint(HandyColor.accent)
-                ShareLink(item: XLSXFile(rows: rows, sheetName: "Table", header: tableHeader),
-                          preview: SharePreview("Table.xlsx")) {
+                ShareButton(item: XLSXFile(rows: rows, sheetName: "Table", header: tableHeader, fileName: "Table", marked: missed)) {
                     Label(L("Save as Excel (.xlsx)"), systemImage: "tablecells.badge.ellipsis").frame(maxWidth: .infinity)
                 }.primaryButton()
                 HandyFlow(spacing: HandySpacing.s8) {
-                    ShareLink(item: CSVFile(data: Data(csv.utf8)), preview: SharePreview("Table.csv")) { Label(L("Save CSV"), systemImage: "tablecells") }.compactButton()
-                    Button { Copier.copy(csv.replacingOccurrences(of: ",", with: "\t")) } label: { Label(L("Copy for a spreadsheet"), systemImage: "doc.on.doc") }.compactButton()
+                    ShareButton(item: CSVFile(data: Data(csv.utf8))) { Label(L("Save CSV"), systemImage: "tablecells") }.compactButton()
+                    Button { Copier.copy(DataGrab.tableTSV(text)) } label: { Label(L("Copy for a spreadsheet"), systemImage: "doc.on.doc") }.compactButton()
                 }
                 Text(L("Excel keeps numbers as numbers, so they add up and sort. Opens in Excel, Numbers and Google Sheets."))
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)

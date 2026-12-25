@@ -321,7 +321,7 @@ final class ToolFlowTests: XCTestCase {
         // Either the permission gate (no photo access granted in this suite) or, if access is
         // already granted, the category picker — both must render without crashing.
         let gate = button(containing: "Allow photo access")
-        let categories = app.segmentedControls.firstMatch
+        let categories = app.buttons["Screenshots"].firstMatch   // the category row (Segments), no longer a system segmented control
         XCTAssertTrue(gate.waitForExistence(timeout: 12) || categories.waitForExistence(timeout: 12),
                       "Cleaner should show the access gate or the category picker")
         alive("cleaner")

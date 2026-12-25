@@ -18,7 +18,6 @@ struct DayDiaryView: View {
     /// Today is finished (a message saved, or "That's all"): one calm card, never the Good/Bad question again
     /// (Manan, 13 Dec: "after the message is saved it should have saved everything… no point in asking me again").
     @State private var finished: DayDiary.Mood?
-    @State private var started: Date?
     @State private var saving = false
     @State private var thanks: String?
     @State private var showReview = false
@@ -31,24 +30,22 @@ struct DayDiaryView: View {
     }()
     @State private var errorText: String?
     @State private var notifOff = false
-    @State private var tick = Date()
-    private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
     var body: some View {
-        ToolPage(title: "Mood Diary", subtitle: "How did today go? One tap saves it — then say why if you like. Private, locked, only on your phone.", working: saving) {
+        ToolPage(title: "Mood Diary", subtitle: "How did today go? One tap saves it — then say or write why if you like. Private, locked, only on your phone.", working: saving) {
             VStack(spacing: HandySpacing.s16) {
                 Text(DayDiary.diaryDay().formatted(date: .complete, time: .omitted)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 if let r = recordingMood { recordingCard(r) } else if let m = finished { finishedCard(m) } else if let m = askWhy { followUp(m) } else { moodButton }
                 if finished != nil {
-                    EmptyView()
+                    DiaryMoreCard(day: $today)
                 } else if let t = thanks {
                     Label { Text(L(t)).font(HandyFont.body) } icon: { Image(systemName: "checkmark.circle.fill").foregroundStyle(Color.green) }
                         .cardStyle(padding: HandySpacing.s12).transition(.opacity)
                 } else if let d = today {
-                    Text("\(L("Today so far:")) \(d.mood == .good ? L("a good day") : L("a hard day"))\(d.notes.isEmpty ? "" : " · \(d.notes.count) \(L("voice note(s)"))")")
+                    Text("\(L("Today so far:")) \(d.mood == .good ? L("a good day") : L("a hard day"))\(d.notes.allSatisfy { $0.audio == nil } ? "" : " · \(d.notes.filter { $0.audio != nil }.count) \(L("voice note(s)"))")")
                         .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 }
-                if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+                if let e = errorText { SayText(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
 
                 Button { showReview = true } label: {
                     Label(L("Review my days"), systemImage: "calendar").frame(maxWidth: .infinity)
@@ -65,7 +62,9 @@ struct DayDiaryView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
+        .onDisappear { if rec.running, let m = recordingMood { stopAndSave(m) } }      // Back while recording: what was said is in the diary
         .onAppear {
+            rec.keeps = false
             today = DiaryStore.shared.day(DayDiary.key(DayDiary.diaryDay()))
             // Already answered today (e.g. from the notification): show it as done, don't ask Good or Bad again.
             if finished == nil, recordingMood == nil, !recordNow, let d = today { finished = d.mood }
@@ -76,9 +75,8 @@ struct DayDiaryView: View {
             // A call came in mid-recording: keep what was said before it, and say so.
             guard cut, let m = recordingMood else { return }
             stopAndSave(m)
-            errorText = "A call came in, so the recording stopped. What you said before it is saved."
+            errorText = MicCheck.cut
         }
-        .onReceive(timer) { tick = $0 }
         .sheet(isPresented: $showReview) { DiaryReviewGate { DiaryCalendarView() } }
         .sheet(isPresented: $showMonth) { MonthlyReviewView() }
     }
@@ -138,7 +136,7 @@ struct DayDiaryView: View {
     /// The day is done: what was saved, and the one optional thing left — another message.
     private func finishedCard(_ mood: DayDiary.Mood) -> some View {
         let good = mood == .good
-        let notes = today?.notes.count ?? 0
+        let notes = today?.notes.filter { $0.audio != nil }.count ?? 0
         return VStack(spacing: HandySpacing.s12) {
             Circle().fill(good ? Color(hex: 0x2FBF71) : Color(hex: 0xFF5A5F)).frame(width: 84, height: 84)
                 .overlay(Image(systemName: "checkmark").font(.nunito(size: 34, weight: .bold)).foregroundStyle(.white))
@@ -159,13 +157,13 @@ struct DayDiaryView: View {
     }
 
     private func recordingCard(_ mood: DayDiary.Mood) -> some View {
-        let secs = Int(tick.timeIntervalSince(started ?? tick))
-        return VStack(spacing: HandySpacing.s12) {
+        VStack(spacing: HandySpacing.s12) {
             Circle().fill(mood == .good ? Color(hex: 0x2FBF71) : Color(hex: 0xFF5A5F)).frame(width: 120, height: 120)
                 .overlay(Image(systemName: "mic.fill").font(.nunito(size: 40)).foregroundStyle(.white))
                 .overlay(Circle().stroke((mood == .good ? Color.green : Color.red).opacity(0.35), lineWidth: 10).scaleEffect(1.15))
             Text(mood == .good ? L("Recording — what made it good?") : L("Recording — what made it hard?")).font(HandyFont.bodyStrong)
-            Text(String(format: "%d:%02d", secs / 60, secs % 60)).font(.system(size: 28, weight: .semibold, design: .rounded)).monospacedDigit()
+            RecordingClock(since: rec.startedAt).font(.system(size: 28, weight: .semibold, design: .rounded)).monospacedDigit()
+            if rec.silent { MicSilence() }
             Button { stopAndSave(mood) } label: { Label(L("Stop and save"), systemImage: "stop.circle.fill").frame(maxWidth: .infinity) }.primaryButton()
             // The day is already saved; cancelling just drops the recording.
             Button(L("Cancel")) { _ = rec.stop(); recordingMood = nil; done(mood) }.textButton()
@@ -218,7 +216,7 @@ struct DayDiaryView: View {
 
     private func startRecording(_ mood: DayDiary.Mood) {
         errorText = nil; thanks = nil
-        recordingMood = mood; started = Date()
+        recordingMood = mood; rec.tag = "diary-" + mood.rawValue
         rec.start { p in
             recordingMood = nil
             errorText = MicCheck.text(p, denied: "Tenzy needs the microphone to record — allow it in Settings, or just tap Good or Bad.", meanwhile: "just tap Good or Bad for now")
@@ -226,19 +224,21 @@ struct DayDiaryView: View {
     }
 
     private func stopAndSave(_ mood: DayDiary.Mood) {
+        let secs = RecordingClock.seconds(since: rec.startedAt, before: 0, now: Date())
         guard let file = rec.stop() else { recordingMood = nil; done(mood); return }
-        let secs = Date().timeIntervalSince(started ?? Date())
         recordingMood = nil; saving = true
-        Task {
-            // Write it out in words too (on the phone), so the diary can be read as well as heard.
-            let words = await Self.words(file)
-            let stored = DiaryStore.shared.storeAudio(file)
-            let note = DayDiary.Note(at: Date(), mood: mood, audio: stored, seconds: secs, transcript: words)
-            await MainActor.run {
-                saving = false
-                guard let d = DiaryStore.shared.log(mood, note: note) else { errorText = "Couldn't save — try again."; return }
-                today = d; done(mood)
+        Task { @MainActor in
+            // Kept first, written out in words after: closing the app during a long one used to lose the recording.
+            defer { saving = false }
+            let note = DayDiary.Note(at: Date(), mood: mood, audio: DiaryStore.shared.storeAudio(file, keepOriginal: true), seconds: secs)
+            guard note.audio != nil, let d = DiaryStore.shared.log(mood, note: note) else {
+                errorText = "The recording couldn't be saved. The phone may be full."; return
             }
+            today = d
+            // In words too (on the phone), so the diary can be read as well as heard.
+            if let words = await Self.words(file), let more = DiaryStore.shared.addWords(words, to: note.id, in: d.key) { today = more }
+            try? FileManager.default.removeItem(at: file)
+            done(mood)
         }
     }
 
@@ -297,7 +297,7 @@ struct DiaryReviewGate<Destination: View>: View {
             SecureField(L("PIN"), text: $pin).keyboardType(.numberPad).textContentType(.oneTimeCode)
                 .multilineTextAlignment(.center).font(.nunito(size: 28, weight: .semibold)).textFieldStyle(.handy).frame(maxWidth: 220)
                 .onChange(of: pin) { _, v in if v.count >= 4, store.check(pin: v) { open() } }
-            if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let e = errorText { SayText(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
             Button(L("Unlock")) { store.check(pin: pin) ? open() : (errorText = "That's not it — try again.") }.primaryButton().disabled(pin.count < 4)
             if store.useFaceID { Button { faceID() } label: { Label(L("Use Face ID"), systemImage: "faceid") }.textButton() }
             Button(L("Forgot your PIN?")) { recovering = true; errorText = nil }.textButton().font(HandyFont.caption)
@@ -317,7 +317,7 @@ struct DiaryReviewGate<Destination: View>: View {
                 TextField(L("Your answer"), text: $answer).autocorrectionDisabled()
                 Text(L("If you forget the PIN, this answer lets you set a new one. Pick something you'll always remember and others don't know. Capitals don't matter.")).font(HandyFont.micro)
             } header: { Text(L("If you forget it")) }
-            if let e = errorText { Text(L(e)).foregroundStyle(HandyColor.danger) }
+            if let e = errorText { SayText(e).foregroundStyle(HandyColor.danger) }
             Button(L("Lock my diary")) { create() }.disabled(pin.isEmpty || answer.trimmingCharacters(in: .whitespaces).count < 2)
         }
     }
@@ -328,7 +328,7 @@ struct DiaryReviewGate<Destination: View>: View {
                 Text(L(store.question ?? "")).font(HandyFont.bodyStrong)
                 TextField(L("Your answer"), text: $answer).autocorrectionDisabled()
             } header: { Text(L("Answer your recovery question")) }
-            if let e = errorText { Text(L(e)).foregroundStyle(HandyColor.danger) }
+            if let e = errorText { SayText(e).foregroundStyle(HandyColor.danger) }
             Button(L("Check")) {
                 if store.check(answer: answer) { resetting = true; recovering = false; pin = ""; pin2 = ""; errorText = nil }
                 else { errorText = "That answer doesn't match. Capitals and spaces don't matter — try again." }
@@ -343,7 +343,7 @@ struct DiaryReviewGate<Destination: View>: View {
                 SecureField(L("New PIN (4–8 numbers)"), text: $pin).keyboardType(.numberPad)
                 SecureField(L("Type it again"), text: $pin2).keyboardType(.numberPad)
             } header: { Text(L("Set a new PIN")) }
-            if let e = errorText { Text(L(e)).foregroundStyle(HandyColor.danger) }
+            if let e = errorText { SayText(e).foregroundStyle(HandyColor.danger) }
             Button(L("Save new PIN")) {
                 if let p = DayDiary.pinProblem(pin) { errorText = p; return }
                 guard pin == pin2 else { errorText = "The two PINs don't match."; return }
@@ -379,6 +379,8 @@ struct DiaryCalendarView: View {
     @State private var picked: DayDiary.Day?
     @State private var showMonthReview = false
     @State private var insight: DayDiary.Insight?
+    @State private var together: [DayDiary.Together] = []
+    @State private var whole = ""
     private let cal = Calendar.current
     private let store = DiaryStore.shared
 
@@ -426,6 +428,15 @@ struct DiaryCalendarView: View {
                     }
                 }.font(HandyFont.caption)
 
+                if !together.isEmpty {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(L("What went with your good days")).font(HandyFont.bodyStrong)
+                        ForEach(together.prefix(4), id: \.what) { t in Text(LF("%1$@: %2$d%% good days, %3$d%% without it", L(t.what), t.good, t.usual)).font(HandyFont.body).fixedSize(horizontal: false, vertical: true) }
+                        Text(L("Only what went together in your diary. It doesn't say why, and it isn't medical advice.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
+                    }.frame(maxWidth: .infinity, alignment: .leading).cardStyle(padding: HandySpacing.s12)
+                }
+                if !whole.isEmpty { ShareButton(item: whole) { Label(L("Take my diary out as text"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton().accessibilityIdentifier("diary-export") }
+
                 // Already unlocked here, so the month's review opens straight away — no second PIN.
                 Button { showMonthReview = true } label: {
                     Label(L("This month's review"), systemImage: "sparkles.rectangle.stack").frame(maxWidth: .infinity)
@@ -439,7 +450,7 @@ struct DiaryCalendarView: View {
         }
         .onAppear(perform: load)
         // The look-back insight decrypts every logged day, so it's computed off the main thread (never freeze).
-        .task { if insight == nil { let all = await Task.detached { DiaryStore.shared.allDays() }.value; insight = DayDiary.insight(all) } }
+        .task { if insight == nil { let all = await Task.detached { DiaryStore.shared.allDays() }.value; insight = DayDiary.insight(all); together = DayDiary.together(all); whole = all.isEmpty ? "" : DayDiary.text(all) } }
         .sheet(item: Binding(get: { picked.map { DayBox(day: $0) } }, set: { picked = $0?.day })) { DiaryDayView(day: $0.day) }
     }
 
@@ -474,9 +485,10 @@ struct DiaryDayView: View {
         NavigationStack {
             List {
                 Section {
-                    Label(day.mood == .good ? L("A good day") : L("A hard day"), systemImage: "circle.fill")
+                    Label(L(DayDiary.words(day)), systemImage: "circle.fill")
                         .foregroundStyle(day.mood == .good ? Color(hex: 0x2FBF71) : Color(hex: 0xFF5A5F)).font(HandyFont.bodyStrong)
                 }
+                if let w = day.did, !w.isEmpty { Text(w.map { L($0) }.joined(separator: " · ")).font(HandyFont.body) }
                 if day.notes.isEmpty {
                     Text(L("You logged the day with one tap — no voice note.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 }

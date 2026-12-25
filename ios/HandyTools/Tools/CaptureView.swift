@@ -54,14 +54,14 @@ struct CaptureView: View {
                             }.compactButton().disabled(liveCounts.text == 0)
                         }
                         Spacer()
-                        PhotosPicker(selection: $photoItem, matching: .images) { Image(systemName: "photo").frame(width: 36, height: 36) }.compactButton()
+                        LinePhotosPicker(selection: $photoItem, matching: .images) { Image(systemName: "photo").frame(width: 36, height: 36) }.compactButton()
                     }
                     .padding(HandySpacing.s12)
                 }
                 Text(L(paused ? "Paused on what you grabbed." : "Tap any highlighted line to grab just that. Pinch to zoom."))
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
             } else {
-                PhotosPicker(selection: $photoItem, matching: .images) {
+                LinePhotosPicker(selection: $photoItem, matching: .images) {
                     Label(L("Choose a photo with text or a code"), systemImage: "photo.on.rectangle.angled").frame(maxWidth: .infinity)
                 }.secondaryButton()
                 Text(L("The live camera reader needs a real iPhone (and camera access). Photos work everywhere."))
@@ -69,7 +69,7 @@ struct CaptureView: View {
             }
 
             if busy { HStack { BusySpinner(); Text(L("Reading…")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) } }
-            if let errorText { Text(L(errorText)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let errorText { SayText(errorText).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
             if let grab { result(grab) }
         }
         .onChange(of: photoItem) { _, item in readPhoto(item) }
@@ -96,7 +96,7 @@ struct CaptureView: View {
                     Button { translating = true } label: { Label(L("Translate"), systemImage: "character.bubble").frame(maxWidth: .infinity) }.secondaryButton()
                 }
                 HStack(spacing: HandySpacing.s8) {
-                    ShareLink(item: g.text) { Label(L("Share"), systemImage: "square.and.arrow.up") }.compactButton()
+                    ShareButton(item: g.text) { Label(L("Share"), systemImage: "square.and.arrow.up") }.compactButton()
                     if AIEngine.isAvailable {
                         Button { ask(g.text) } label: { HStack { if aiBusy { BusySpinner() }; Label(L("What does this mean?"), systemImage: "sparkles") } }.compactButton().disabled(aiBusy)
                     }
@@ -125,7 +125,7 @@ struct CaptureView: View {
         guard let item else { return }
         busy = true; errorText = nil
         Task {
-            guard let d = await item.loadData(), let img = UIImage(data: d) else { await MainActor.run { busy = false; errorText = "Couldn't load that photo." }; return }
+            guard let d = await item.loadData(), let img = BigPhoto.open(d) else { await MainActor.run { busy = false; errorText = "Couldn't load that photo." }; return }
             if let code = Self.barcode(in: img) { await MainActor.run { busy = false; show(text: code, code: code) }; return }
             let text = await AIEngine.recognizeText(img)
             await MainActor.run {
@@ -161,7 +161,7 @@ struct CaptureView: View {
         for revision in [VNDetectBarcodesRequest.currentRevision, VNDetectBarcodesRequestRevision1] {
             let req = VNDetectBarcodesRequest()
             req.revision = revision
-            try? VNImageRequestHandler(cgImage: cg, orientation: .up).perform([req])
+            try? VNImageRequestHandler(cgImage: cg, orientation: .up).look([req])
             if let v = req.results?.compactMap(\.payloadStringValue).first { return v }
         }
         return nil
@@ -257,7 +257,7 @@ struct Detected: Identifiable {
     static func scan(_ text: String) -> [Detected] {
         guard let det = try? NSDataDetector(types: NSTextCheckingResult.CheckingType.phoneNumber.rawValue | NSTextCheckingResult.CheckingType.link.rawValue | NSTextCheckingResult.CheckingType.address.rawValue | NSTextCheckingResult.CheckingType.date.rawValue) else { return [] }
         var out: [Detected] = []
-        for m in det.matches(in: text, range: NSRange(text.startIndex..., in: text)).prefix(12) {
+        for m in det.matches(in: text, range: NSRange(text.startIndex..., in: text)) {
             switch m.resultType {
             case .phoneNumber:
                 if let n = m.phoneNumber, let u = URL(string: "tel:" + n.filter { "+0123456789".contains($0) }) { out.append(Detected(label: "Call \(n)", icon: "phone", url: u)) }

@@ -57,15 +57,18 @@ enum VaultExpiry {
         }
     }
 
+    /// What it is stays in the Vault: the alert never names it.
+    static func message(months: Int, expires: Date) -> (title: String, body: String) {
+        (L(months == 6 ? "A document expires in 6 months" : "A document expires next month"), LF("Something in your Vault runs out on %@. Open Vault to see what — and renew it in time.", expires.saidLongDay))
+    }
+
     static func schedule(id: UUID, expires: Date?) {
         let c = UNUserNotificationCenter.current()
         c.removePendingNotificationRequests(withIdentifiers: ["vault-exp-\(id)-6", "vault-exp-\(id)-1"])
         guard let expires else { return }
-        let f = DateFormatter(); f.dateStyle = .long
         for r in reminders(for: expires) {
             let n = UNMutableNotificationContent()
-            n.title = r.months == 6 ? "A document expires in 6 months" : "A document expires next month"
-            n.body = "Something in your Vault runs out on \(f.string(from: expires)). Open Vault to see what — and renew it in time."
+            let m = message(months: r.months, expires: expires); n.title = m.title; n.body = m.body
             n.sound = .default; n.userInfo = ["open": "vault"]
             c.add(UNNotificationRequest(identifier: "vault-exp-\(id)-\(r.months)", content: n,
                                         trigger: UNCalendarNotificationTrigger(dateMatching: Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: r.at), repeats: false)))

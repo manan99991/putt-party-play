@@ -24,7 +24,7 @@ enum ClipStore {
 
     static func all() -> [Clip] {
         guard let data = AppGroup.defaults.data(forKey: key),
-              let clips = try? JSONDecoder().decode([Clip].self, from: data) else { return [] }
+              let clips = try? SafeList.decode([Clip].self, from: data) else { return [] }
         return clips.sorted { ($0.pinned ? 1 : 0, $0.createdAt) > ($1.pinned ? 1 : 0, $1.createdAt) }
     }
 
@@ -89,7 +89,7 @@ struct Snippet: Codable, Identifiable, Equatable {
 enum SnippetStore {
     private static let key = "snippets"
     static func all() -> [Snippet] {
-        guard let data = AppGroup.defaults.data(forKey: key), let s = try? JSONDecoder().decode([Snippet].self, from: data) else { return [] }
+        guard let data = AppGroup.defaults.data(forKey: key), let s = try? SafeList.decode([Snippet].self, from: data) else { return [] }
         return s
     }
     static func add(title: String, text: String) {

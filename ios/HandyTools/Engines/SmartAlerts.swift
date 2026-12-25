@@ -84,7 +84,7 @@ enum SmartAlerts {
     }
 
     static func number(_ v: Double, _ k: Kind) -> String {
-        k.counts ? String(Int(v)) : (v < 10 ? String(format: "%.1f", v) : String(Int(v.rounded())))
+        k.counts ? String(Int(v)) : (v < 10 ? String(format: "%.1f", locale: Localizer.shared.locale, v) : String(Int(v.rounded())))
     }
 
     /// The exact words of the alert, with the person's own numbers.
@@ -92,17 +92,17 @@ enum SmartAlerts {
         switch k {
         case .screenshots:
             let keep = Int(limit)
-            return ("You have \(Int(value)) screenshots",
-                    "That's past your \(keep). Want to review them and keep only your newest \(keep)? Tap to see them — nothing is deleted until you say so.")
+            return (LF("You have %d screenshots", Int(value)),
+                    LF("That's past your %1$d. Want to review them and keep only your newest %1$d? Tap to see them — nothing is deleted until you say so.", keep))
         case .lowSpace:
-            return ("Only \(number(value, k)) GB free on your phone",
-                    "Below your \(number(limit, k)) GB. Tap to see the biggest videos, duplicates and old screenshots you could clear.")
+            return (LF("Only %@ GB free on your phone", number(value, k)),
+                    LF("Below your %@ GB. Tap to see the biggest videos, duplicates and old screenshots you could clear.", number(limit, k)))
         case .bigVideos:
-            return ("Videos are taking about \(number(value, k)) GB",
-                    "More than your \(number(limit, k)) GB. Tap to see the biggest ones first and free up space.")
+            return (LF("Videos are taking about %@ GB", number(value, k)),
+                    LF("More than your %@ GB. Tap to see the biggest ones first and free up space.", number(limit, k)))
         case .gigVideos:
-            return ("You have \(Int(value)) videos over 1 GB",
-                    "That's past your \(Int(limit)). Tap to shrink them without losing quality — you choose which to keep.")
+            return (LF("You have %d videos over 1 GB", Int(value)),
+                    LF("That's past your %d. Tap to shrink them without losing quality — you choose which to keep.", Int(limit)))
         }
     }
 
@@ -160,7 +160,7 @@ enum SmartAlerts {
     static func post(_ k: Kind, value: Double, limit: Double, test: Bool = false) {
         let m = message(k, value: value, limit: limit)
         let c = UNMutableNotificationContent()
-        c.title = (test ? "Test · " : "") + m.title
+        c.title = (test ? AlertWords.test : "") + m.title
         c.body = m.body
         c.sound = .default
         c.userInfo = ["open": k.opens]
@@ -171,13 +171,13 @@ enum SmartAlerts {
     static func registerBackground() {
         BGTaskScheduler.shared.register(forTaskWithIdentifier: taskID, using: nil) { task in
             scheduleBackground()
-            let work = Task { await checkAll(); await DailyBrief.refresh(); await PageWatcher.checkAll(); task.setTaskCompleted(success: true) }
+            let work = Task { await MainActor.run { MedStore.shared.wake() }; await checkAll(); await DailyBrief.refresh(); await PageWatcher.checkAll(); task.setTaskCompleted(success: true) }
             task.expirationHandler = { work.cancel() }
         }
     }
 
     static func scheduleBackground() {
-        guard AlertStore.load().contains(where: \.on) || DailyBrief.on || PageWatcher.any else { return }
+        guard AlertStore.load().contains(where: \.on) || DailyBrief.on || PageWatcher.any || MedStore.any else { return }
         let r = BGAppRefreshTaskRequest(identifier: taskID)
         r.earliestBeginDate = Date().addingTimeInterval(3 * 3600)
         try? BGTaskScheduler.shared.submit(r)
@@ -191,7 +191,7 @@ enum SmartAlerts {
 enum AlertStore {
     private static let key = "smartalerts.rules"
     static func load() -> [SmartAlerts.Rule] {
-        guard let d = UserDefaults.standard.data(forKey: key), let r = try? JSONDecoder().decode([SmartAlerts.Rule].self, from: d) else { return [] }
+        guard let d = UserDefaults.standard.data(forKey: key), let r = try? SafeList.decode([SmartAlerts.Rule].self, from: d) else { return [] }
         return r
     }
     static func save(_ r: [SmartAlerts.Rule]) {

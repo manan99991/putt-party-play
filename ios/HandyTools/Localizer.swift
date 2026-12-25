@@ -8,9 +8,13 @@ import SwiftUI
 /// — a string with no entry, a language we don't ship, a malformed file — falls back to the English text,
 /// so the UI is never blank or broken. Usage: `Text(L("Add to Reminders"))`, `Text(L(tool.name))`.
 func L(_ english: String) -> String { Localizer.shared.translate(english) }
+/// Words with names and numbers in them, in the language picked in Tenzy: "Time for %@".
+func LF(_ english: String, _ values: CVarArg...) -> String { String(format: L(english), arguments: values) }
 
 final class Localizer {
     static let shared = Localizer()
+    /// The app books its alerts again in the new language (they keep the words they were booked with). Set at launch; the Share sheet has none.
+    nonisolated(unsafe) static var changed: (@MainActor () -> Void)?
 
     /// Where the person's own choice is kept ("" or missing = follow the phone).
     static let key = "tenzy.language"
@@ -34,9 +38,16 @@ final class Localizer {
         return String(pref.split(whereSeparator: { $0 == "-" || $0 == "_" }).first ?? "en").lowercased()
     }
 
+    /// The Share sheet runs outside the app: it reads the choice from the shared settings and the words from the app around it.
+    private static let inShareSheet = Bundle.main.bundlePath.hasSuffix(".appex")
+    private static var words: URL? {
+        if !inShareSheet { return Bundle.main.url(forResource: "translations", withExtension: "json") }
+        let app = Bundle.main.bundleURL.deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("translations.json")
+        return FileManager.default.isReadableFile(atPath: app.path) ? app : nil
+    }
     /// The person's choice in Settings ("" = the phone's language).
     static var chosen: String {
-        let c = UserDefaults.standard.string(forKey: key) ?? ""
+        let c = (inShareSheet ? UserDefaults(suiteName: "group.com.tenzy.toolkit") : .standard)?.string(forKey: key) ?? ""
         return choices.contains { $0.code == c } ? c : ""
     }
 
@@ -44,18 +55,31 @@ final class Localizer {
     var language: String { lock.lock(); defer { lock.unlock() }; return current }
     private var current: String
     private let lock = NSLock()
-    private let table: [String: [String: String]]
+    /// Read only when the app isn't in English: 4 MB of text to go through on the way to the first screen (22 Dec).
+    private var table: (lang: String, words: [String: String])?
 
     private init() {
         let c = Self.chosen
         current = c.isEmpty ? Self.phoneLanguage : c
-        if let url = Bundle.main.url(forResource: "translations", withExtension: "json"),
-           let data = try? Data(contentsOf: url),
-           let obj = (try? JSONSerialization.jsonObject(with: data)) as? [String: [String: String]] {
-            table = obj
-        } else {
-            table = [:]
-        }
+    }
+    /// One language's words. The file holds all eight (5 MB, a fifth of a second to go through on the way to the first screen), so the
+    /// one in use is kept on its own after the first time, and that takes a few milliseconds.
+    static func read(_ lang: String) -> [String: String] {
+        guard let url = words else { return [:] }
+        let size = (try? url.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0
+        let build = "\(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") ?? "0")-\(size)"
+        let kept = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first?.appendingPathComponent("words-\(lang).plist")
+        if let kept, let d = try? Data(contentsOf: kept, options: .mappedIfSafe), let p = (try? PropertyListSerialization.propertyList(from: d, format: nil)) as? [String: Any],
+           p["build"] as? String == build, let w = p["words"] as? [String: String], !w.isEmpty { return w }
+        guard let data = try? Data(contentsOf: url), let all = (try? JSONSerialization.jsonObject(with: data)) as? [String: [String: String]] else { return [:] }
+        let w = all.compactMapValues { $0[lang].flatMap { $0.isEmpty ? nil : $0 } }
+        if let kept { DispatchQueue.global(qos: .utility).async { try? PropertyListSerialization.data(fromPropertyList: ["build": build, "words": w] as [String: Any], format: .binary, options: 0).write(to: kept, options: .atomic) } }
+        return w
+    }
+    /// The words of the language in use; read once, and again after a change. Call with the lock held.
+    private func words(_ lang: String) -> [String: String] {
+        if let t = table, t.lang == lang { return t.words }
+        let w = Self.read(lang); table = (lang, w); return w
     }
 
     /// Switch language now ("" = follow the phone). The app's root redraws itself from the saved choice.
@@ -64,6 +88,7 @@ final class Localizer {
         if !Self.overridden { UserDefaults.standard.set(Self.phoneLanguage, forKey: Self.phoneKey) }
         lock.lock(); current = c.isEmpty ? Self.phoneLanguage : c; lock.unlock()
         UserDefaults.standard.set(c, forKey: Self.key)
+        UserDefaults(suiteName: "group.com.tenzy.toolkit")?.set(c, forKey: Self.key)
         // iPhone's own buttons and prompts (Paste, permission dialogs) follow this from the next launch.
         if c.isEmpty { UserDefaults.standard.removeObject(forKey: "AppleLanguages") }
         else { UserDefaults.standard.set([c == "zh" ? "zh-Hans" : c], forKey: "AppleLanguages") }
@@ -84,12 +109,62 @@ final class Localizer {
         return c.isEmpty ? L("Phone language") : (choices.first { $0.code == c }?.name ?? "English")
     }
 
+    /// True when `shown`, already in the app's language, is one of the app's own sentences that `rule` picks out in English.
+    func isTranslation(_ shown: String, where rule: (String) -> Bool) -> Bool {
+        lock.lock(); defer { lock.unlock() }
+        guard current != "en" else { return rule(shown) }
+        let table = words(current)
+        if picked?.language != current {
+            var all = Set<String>()
+            for (english, said) in table where english.contains("ettings") && rule(english) { all.insert(said) }
+            picked = (current, all)
+        }
+        return picked?.sentences.contains(shown) == true
+    }
+    /// Only one rule uses it today (SayText.aboutPermission), so one kept set is enough.
+    private var picked: (language: String, sentences: Set<String>)?
+
     func translate(_ english: String) -> String {
-        let lang = language
-        guard lang != "en" else { return english }
+        lock.lock()
+        let lang = current
+        guard lang != "en" else { lock.unlock(); return english }
+        let table = words(lang)
+        lock.unlock()
         // An empty entry counts as missing, so a gap in the file shows English, never a blank label.
-        guard let t = table[english]?[lang], !t.isEmpty else { return english }
+        guard let t = table[english] else { return Self.filled(english, lang, table) ?? english }
         return t
+    }
+
+    // MARK: sentences with a name or a number in them
+
+    /// "Added 3 photos." is kept as "Added %@ photos.": the sentence is found by its shape, and what stood in it goes into the translation. 24 Dec:
+    /// some two hundred lines put a value straight into the English and stayed English in every language.
+    private struct Shape { let re: NSRegularExpression; let to: String; let holes: Int }
+    private static let shapeLock = NSLock()
+    nonisolated(unsafe) private static var shapes: (lang: String, all: [Shape])?
+    nonisolated(unsafe) private static var known: [String: String?] = [:]
+    static func filled(_ s: String, _ lang: String, _ table: [String: String]) -> String? {
+        guard s.count > 4, s.count < 600, s.contains(" ") || s.contains("%") else { return nil }
+        shapeLock.lock(); defer { shapeLock.unlock() }
+        if shapes?.lang != lang {
+            known = [:]
+            // The longest first: "Delete %@ empty contacts?" before "Delete %@".
+            let keys = table.keys.filter { $0.contains("%@") && $0.replacingOccurrences(of: "%@", with: "").filter(\.isLetter).count >= 4 }.sorted { $0.count > $1.count }
+            shapes = (lang, keys.compactMap { k in
+                let p = "^" + k.components(separatedBy: "%@").map(NSRegularExpression.escapedPattern(for:)).joined(separator: "(.+?)") + "$"
+                return (try? NSRegularExpression(pattern: p, options: .dotMatchesLineSeparators)).map { Shape(re: $0, to: table[k]!, holes: k.components(separatedBy: "%@").count - 1) }
+            })
+        }
+        if let k = known[s] { return k }
+        var found: String?
+        for x in shapes!.all {
+            guard let m = x.re.firstMatch(in: s, range: NSRange(s.startIndex..., in: s)), x.to.components(separatedBy: "%@").count - 1 == x.holes else { continue }
+            var out = "", parts = x.to.components(separatedBy: "%@"); out = parts.removeFirst()
+            for (i, p) in parts.enumerated() { let v = Range(m.range(at: i + 1), in: s).map { String(s[$0]) } ?? ""; out += (table[v] ?? v) + p }
+            found = out; break
+        }
+        if known.count > 600 { known = [:] }
+        known[s] = .some(found); return found
     }
 }
 
@@ -103,6 +178,7 @@ struct LanguageMenu<Label: View>: View {
             ForEach(Localizer.choices, id: \.code) { c in
                 Button {
                     Localizer.shared.use(c.code)
+                    Localizer.changed?()
                     picked()
                 } label: {
                     if Localizer.chosen == c.code { SwiftUI.Label(c.code.isEmpty ? L(c.name) : c.name, systemImage: "checkmark") }

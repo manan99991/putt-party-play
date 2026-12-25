@@ -6,20 +6,23 @@ import UniformTypeIdentifiers
 /// dropdowns) as simple rows to fill. The filled file is reopened and previewed before Save or Share,
 /// and stays a working form. A PDF with no fields is pointed to Sign → "Add text" instead of a dead end.
 struct PDFFormView: View {
-    @State private var sourceData: Data?
-    @State private var fileName = "Form"
-    @State private var fields: [PDFForm.Field] = []
-    @State private var values: [String: String] = [:]
-    @State private var preview: UIImage?
-    @State private var resultURL: URL?
-    @State private var resultPreview: UIImage?
-    @State private var filledCount = 0
-    @State private var working = false
-    @State private var errorText: String?
+    @Kept("PDFFormView.sourceData") private var sourceData: Data?
+    @Kept("PDFFormView.fileName") private var fileName = "Form"
+    @Kept("PDFFormView.fields") private var fields: [PDFForm.Field] = []
+    @Kept("PDFFormView.values") private var values: [String: String] = [:]
+    @Kept("PDFFormView.preview") private var preview: UIImage?
+    @Kept("PDFFormView.resultURL") private var resultURL: URL?
+    @Kept("PDFFormView.resultPreview") private var resultPreview: UIImage?
+    @Kept("PDFFormView.filledCount") private var filledCount = 0
+    @Kept("PDFFormView.working") private var working = false
+    /// The printed blanks of a form that has no fields, found by reading its pages.
+    @Kept("PDFFormView.blanks") private var blanks: [PDFForm.Blank] = []
+    @Kept("PDFFormView.looking") private var looking = false
+    @Kept("PDFFormView.errorText") private var errorText: String?
     @State private var showFiles = false
     @State private var me = MyDetails.load()
     @State private var editingMe = false
-    @State private var autoNote: String?
+    @Kept("PDFFormView.autoNote") private var autoNote: String?
 
     var body: some View {
         ToolPage(title: "Fill a Form",
@@ -34,6 +37,7 @@ struct PDFFormView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
+        .keepsWork("PDFFormView", page: "pdfform", title: "Fill a Form", has: sourceData != nil)
         .toolFiles(isPresented: $showFiles, accepts: [.pdf]) { load($0) }
         .handoff("pdfform") { p in if let u = ToolHandoff.fileURL(p) { load(u) } }
     }
@@ -47,7 +51,7 @@ struct PDFFormView: View {
                 Label(L("Choose a PDF"), systemImage: "folder").frame(maxWidth: .infinity)
             }.primaryButton()
             PickAnyFileButton(accepts: [.pdf]) { load($0) }
-            if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let e = errorText { SayText(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
         }
         .cardStyle(padding: HandySpacing.s16)
     }
@@ -55,6 +59,7 @@ struct PDFFormView: View {
     private var noFields: some View {
         VStack(spacing: HandySpacing.s12) {
             if let img = preview { pageImage(img, maxHeight: 280) }
+            if looking { ToolProgressBar(label: "Looking for the blanks to fill…") } else {
             Label(L("This PDF has no fillable boxes — it's a flat form."), systemImage: "info.circle")
                 .font(HandyFont.bodyStrong).frame(maxWidth: .infinity, alignment: .leading)
             Text(L("You can still fill it: open Sign and use “Add text” to type anywhere on the page, then add your signature."))
@@ -63,6 +68,7 @@ struct PDFFormView: View {
             NavigationLink { SignPDFView() } label: {
                 Label(L("Type on it with Sign"), systemImage: "character.cursor.ibeam").frame(maxWidth: .infinity)
             }.primaryButton()
+            }
             Button(L("Choose a different PDF")) { reset() }.textButton().font(HandyFont.caption)
         }
     }
@@ -108,6 +114,10 @@ struct PDFFormView: View {
             if let img = preview { pageImage(img, maxHeight: 220) }
             Text("\(fields.count) \(fields.count == 1 ? L("field") : L("fields"))")
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+            if !blanks.isEmpty {
+                Text(L("This form has no real boxes, so Tenzy read its lines. Check that each answer sits on the right one."))
+                    .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+            }
             myDetailsCard
             ForEach(fields) { f in row(f) }
             if let e = errorText {
@@ -168,7 +178,7 @@ struct PDFFormView: View {
                 .font(HandyFont.caption).foregroundStyle(HandyColor.success)
                 .frame(maxWidth: .infinity, alignment: .leading)
             if let img = resultPreview { pageImage(img, maxHeight: 380) }
-            Text(L("It's still a working form — you or anyone can change the answers later."))
+            Text(L(blanks.isEmpty ? "It's still a working form — you or anyone can change the answers later." : "The answers are typed onto the page. Check each one is on its line, then sign it with Sign if it needs that."))
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 .frame(maxWidth: .infinity, alignment: .leading)
             KeepShare(url, tool: "Fill a form")
@@ -186,24 +196,33 @@ struct PDFFormView: View {
         sourceData = data
         fileName = url.deletingPathExtension().lastPathComponent
         fields = PDFForm.fields(data)
-        values = [:]
+        values = [:]; blanks = []
+        if fields.isEmpty {
+            looking = true
+            Task {
+                let found = await offMain { PDFForm.blanks(data) }
+                guard sourceData == data else { return }
+                looking = false; blanks = found
+                fields = found.enumerated().map { i, b in PDFForm.Field(id: "blank-\(i)", page: b.page, name: b.label, kind: .text, value: "", options: [], multiline: false) }
+            }
+        }
         preview = doc.page(at: 0)?.thumbnail(of: CGSize(width: 900, height: 1200), for: .mediaBox)
         resultURL = nil; resultPreview = nil; errorText = nil
     }
 
     private func reset() {
-        sourceData = nil; fields = []; values = [:]; preview = nil; resultURL = nil; resultPreview = nil; errorText = nil
+        sourceData = nil; blanks = []; looking = false; fields = []; values = [:]; preview = nil; resultURL = nil; resultPreview = nil; errorText = nil
     }
 
     private func run() {
         guard let data = sourceData else { return }
         working = true; errorText = nil
-        let vals = values
+        let vals = values, flat = blanks, typed = fields.map { values[$0.id] ?? "" }
         let base = fileName.components(separatedBy: CharacterSet(charactersIn: "/\\:")).joined(separator: "-")
         let firstPage = fields.first { vals[$0.id] != nil }?.page ?? 0
         Task { @MainActor in
             let out: URL? = await Task.detached(priority: .userInitiated) {
-                guard let d = PDFForm.fill(data, values: vals) else { return nil }
+                guard let d = flat.isEmpty ? PDFForm.fill(data, values: vals) : PDFForm.type(data, blanks: flat, answers: typed) else { return nil }
                 let url = FileManager.default.temporaryDirectory
                     .appendingPathComponent("\(base.isEmpty ? "Form" : String(base.prefix(50))) (filled).pdf")
                 try? FileManager.default.removeItem(at: url)
@@ -216,7 +235,7 @@ struct PDFFormView: View {
                 errorText = "Couldn't save the form — try again."; return
             }
             let reread = PDFForm.fields(back)
-            filledCount = reread.filter { !$0.value.isEmpty }.count
+            filledCount = flat.isEmpty ? reread.filter { !$0.value.isEmpty }.count : typed.filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty }.count
             resultPreview = doc.page(at: min(firstPage, doc.pageCount - 1))?
                 .thumbnail(of: CGSize(width: 900, height: 1200), for: .mediaBox)
             resultURL = url

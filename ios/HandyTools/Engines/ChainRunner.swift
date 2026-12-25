@@ -1,6 +1,7 @@
 import UIKit
 import PDFKit
 import ImageIO
+import AVFoundation
 
 /// The same photo with its hidden data (location, camera details, XMP) taken out, copied without re-encoding so
 /// the pixels, quality and size stay as they were. The orientation is kept, so the photo isn't turned on its side.
@@ -367,7 +368,7 @@ extension Chain {
     /// itself the moment it opens instead of showing a bare title and three file buttons.
     var about: String {
         if let blurb { return blurb }
-        let parts = steps.map { $0.block.does }
+        let parts = steps.map { s in s.block.does + (s.each == true ? (s.takes == .pdf ? " on every page" : " line by line") : "") + (s.only.map { " (" + $0.label + ")" } ?? "") }
         guard let first = parts.first else { return "" }
         let body: String
         if parts.count == 1 { body = first }
@@ -416,6 +417,61 @@ extension Chain {
 struct ChainStep: Codable, Equatable {
     var block: Block
     var settings: [String: String] = [:]
+    /// Only run this step when this holds. nil (every tool saved before 22 Dec): always.
+    var only: StepRule? = nil
+    /// Do it on every page of a PDF, or every line of a text, instead of once on the whole.
+    var each: Bool? = nil
+
+    /// A photo step whose result is a photo can be done to each page of a PDF; a text step to each line.
+    static func canRepeat(_ b: Block) -> Bool {
+        (b.takes == .image && [.image, .photoFile].contains(b.gives)) || (b.takes == .text && b.gives == .text)
+    }
+    private var onPages: Bool { each == true && block.takes == .image && Self.canRepeat(block) }
+    /// What this step needs to be given.
+    var takes: ChainKind { onPages ? .pdf : block.takes }
+    /// What comes out when it's given `k`; nil when it can't work with that.
+    func gives(from k: ChainKind) -> ChainKind? {
+        if onPages, k == .pdf { return .pdf }
+        return k.feeds(block.takes) ? block.gives : nil
+    }
+}
+
+/// "Only if…" on a step: what is looked at just before the step runs. Plain data, so a shared tool can hold it.
+struct StepRule: Codable, Equatable {
+    enum Test: String, Codable, CaseIterable { case says, overMB, overPages, overWords, overSeconds, tall }
+    var test: Test
+    var value: String = ""
+    /// The other way round: unless it says, only if under, only if wide.
+    var not: Bool? = nil
+
+    /// The questions that make sense for a kind of thing.
+    static func tests(for k: ChainKind) -> [Test] {
+        switch k {
+        case .text: return [.says, .overWords]
+        case .image, .photoFile: return [.overMB, .tall, .says]
+        case .pdf: return [.overPages, .overMB, .says]
+        case .video, .audio: return [.overMB, .overSeconds]
+        case .file: return [.overMB]
+        }
+    }
+    var number: Double { Double(value.replacingOccurrences(of: ",", with: ".")) ?? Self.start(test) }
+    static func start(_ t: Test) -> Double { switch t { case .overMB: return 2; case .overPages: return 1; case .overWords: return 100; case .overSeconds: return 60; default: return 0 } }
+    /// A rule that can't be judged (no word given) is as good as none.
+    var isBlank: Bool { test == .says && value.trimmingCharacters(in: .whitespaces).isEmpty }
+
+    /// "only if it's over 2 MB"
+    var label: String {
+        let n = String(format: "%g", number), no = not == true
+        func say(_ k: String) -> String { String(format: L(k), n) }
+        switch test {
+        case .says: return String(format: L(no ? "unless it says “%@”" : "only if it says “%@”"), value)
+        case .overMB: return say(no ? "only if it's under %@ MB" : "only if it's over %@ MB")
+        case .overPages: return say(no ? "only if it has %@ pages or fewer" : "only if it has more than %@ pages")
+        case .overWords: return say(no ? "only if it's under %@ words" : "only if it's over %@ words")
+        case .overSeconds: return say(no ? "only if it's shorter than %@ seconds" : "only if it's longer than %@ seconds")
+        case .tall: return L(no ? "only if it's wide" : "only if it's tall")
+        }
+    }
 }
 
 /// Where a tool's result goes when it finishes. Optional on a chain, so tools saved before this existed still load
@@ -543,14 +599,31 @@ struct Chain: Codable, Equatable, Identifiable {
 
     /// nil when valid, otherwise a plain-words reason. Shared by the builder UI, imports and describe-it.
     func problem(starting with: ChainKind) -> String? {
-        if steps.isEmpty { return "Add at least one step." }
-        var kind = with
+        if steps.isEmpty { return L("Add at least one step.") }
+        // Everything the step above might hand over: a step with "only if" may be left out, and then what it was given goes on.
+        var kinds: [ChainKind] = [with], maybe: Int?
         for (i, s) in steps.enumerated() {
-            if !kind.feeds(s.block.takes) { return "Step \(i + 1), \(s.block.title), needs \(s.block.takes.label) but gets \(kind.label)." }
-            kind = s.block.gives
+            var out: [ChainKind] = s.only == nil ? [] : kinds
+            for k in kinds {
+                guard let next = s.gives(from: k) else {
+                    if let m = maybe, k != kinds.last { return LF("Step %1$d only runs sometimes. When it doesn't, step %2$d, %3$@, gets %4$@ but needs %5$@.", m + 1, i + 1, L(s.block.title), L(k.label), L(s.takes.label)) }
+                    return LF("Step %1$d, %2$@, needs %3$@ but gets %4$@.", i + 1, L(s.block.title), L(s.block.takes.label), L(k.label))
+                }
+                if !out.contains(next) { out.append(next) }
+            }
+            if s.only != nil { maybe = i }
+            kinds = out
         }
         return nil
     }
+
+    /// What this tool starts from.
+    var startsWith: ChainKind? { steps.first?.takes }
+}
+
+extension ChainStep {
+    /// What hiding covers: "faces", "numbers" (faces and personal numbers, as always until it's said otherwise), "words" (all writing) or "all".
+    var covers: String { ["faces", "numbers", "words", "all"].first { $0 == settings["what"] } ?? "numbers" }
 }
 
 enum ChainRunner {
@@ -563,18 +636,25 @@ enum ChainRunner {
     /// The size of the file the person started with, while a flow runs — so "shrink" never hands back a photo bigger
     /// than the one they gave it, even after a step before it (hide faces) had to re-save the picture.
     @TaskLocal static var startBytes: Int?
+    /// What "Hide faces and numbers" covered in the step that is running (every page of a PDF together).
+    final class Hidden: @unchecked Sendable {
+        private let lock = NSLock(); private var looked = 0, covered = 0
+        func add(_ n: Int) { lock.lock(); looked += 1; covered += n; lock.unlock() }
+        private var notReady = false
+        /// A passport photo that isn't ready to hand in, however the tool goes on with it.
+        func unready() { lock.lock(); notReady = true; lock.unlock() }
+        var isUnready: Bool { lock.lock(); defer { lock.unlock() }; return notReady }
+        var nothing: Bool { lock.lock(); defer { lock.unlock() }; return looked > 0 && covered == 0 }
+    }
+    @TaskLocal static var hidden: Hidden?
     private static func bytes(_ p: ChainPayload) -> Int? { if case .file(let d, _) = p { return d.count }; return nil }
 
+    /// Every way of running a tool (the app, the Share sheet, Siri, a batch) walks its steps here, so they can't differ:
+    /// until 21 Dec the Share sheet and Siri gave up on a "find…" step that found nothing, where the app went on.
     static func run(_ chain: Chain, input: ChainPayload, dryRun: Bool = false) async -> Result<ChainPayload, Failure> {
-        if let p = chain.problem(starting: input.kind) { return .failure(.invalid(p)) }
-        var value = input
-        for step in chain.steps {
-            switch await $startBytes.withValue(bytes(input)) { await apply(step, to: value, dryRun: dryRun) } {
-            case .success(let next): value = next
-            case .failure(let f): return .failure(f)
-            }
-        }
-        return .success(value)
+        let r = await runReport(chain, input: input, dryRun: dryRun)
+        if r.completed, let out = r.result { return .success(out) }
+        return .failure(r.stopper ?? .invalid("Stopped."))
     }
 
     /// Best-effort outcome for the UI: even when a step can't finish, hand back the furthest the flow
@@ -587,91 +667,251 @@ enum ChainRunner {
     }
 
     static func runKeepingBest(_ chain: Chain, input: ChainPayload) async -> Outcome {
-        if let p = chain.problem(starting: input.kind) { return .failed(.invalid(p)) }
-        var value = input
-        var best: ChainPayload? = nil   // the furthest useful result past the raw input
-        var lastIn: ChainPayload? = nil
-        for (i, step) in chain.steps.enumerated() {
-            let isLast = i == chain.steps.count - 1
-            if isLast { lastIn = value }
-            switch await $startBytes.withValue(bytes(input)) { await apply(step, to: value) } {
-            case .success(let next): value = next; best = next
-            case .failure(.nothingFound) where !isLast && step.block.takes == step.block.gives:
-                // An optional same-type "find/extract" step (find links, find tasks, tidy… text→text) had
-                // nothing to pull out of what the step above handed it. That's not a reason to dead-end the
-                // whole flow — pass the input straight through so every remaining step still runs. Only
-                // applies when the step returns the same type it took, so the next step still gets valid
-                // input; a step that changes type (read a QR → text) can't be skipped this way. The final
-                // step, or any real processing failure, still stops a flow.
-                continue
-            case .failure(let f):
-                return best.map { .partial($0, f) } ?? .failed(f)
-            }
-        }
-        return .done(value)
+        await runTelling(chain, input: input).0
+    }
+
+    /// Where a run stopped, with everything the finished steps made, so it can go on from there.
+    struct Checkpoint {
+        let next: Int                  // the step to run next
+        let value: ChainPayload        // what that step is given
+        let best: ChainPayload?
+        let lines: [RunReport.Line]
+        let startBytes: Int?
     }
 
     /// A per-step record of a run, so the UI can show the person exactly what went through: which steps
     /// ran, which were skipped because there was nothing to find, and which couldn't finish and why.
     struct RunReport {
-        enum Mark: Equatable { case ran, skipped, stopped(Failure) }
+        /// `notNeeded`: its "only if" didn't hold this time.
+        /// `ranEmpty`: a hiding step that found nothing to hide. The copy is clean, but nobody may think something was covered.
+        enum Mark: Equatable { case ran, ranEmpty, ranUnready, skipped, notNeeded(StepRule), stopped(Failure) }
         struct Line: Identifiable { let id = UUID(); let block: Block; let mark: Mark }
         var lines: [Line]
         var result: ChainPayload?      // the furthest useful payload (the final one if it completed)
         var completed: Bool            // reached the end (some steps may have been skipped)
         var stopper: Failure?          // the failure that stopped it, if it didn't complete
         var finalInput: ChainPayload? = nil   // what the last step was given (e.g. the text a scam check judged)
+        /// Set when it stopped (a step failed, or the person tapped Stop) after at least one step was done.
+        var checkpoint: Checkpoint? = nil
+        /// Said with the result, wherever it is shown.
+        var caution: String? {
+            if case .video(let u)? = result, HiddenPart.mayStay(u) { return L(HiddenPart.words) }
+            return lines.contains { $0.mark == .ranEmpty } ? L("No faces or personal text were found, so nothing was covered. Check it before you share it.") : lines.contains { $0.mark == .ranUnready } ? L("This passport photo isn't ready to hand in yet. Open Passport photo to see what to change.") : nil
+        }
+    }
+    /// `runKeepingBest`, with what has to be said about the result.
+    static func runTelling(_ chain: Chain, input: ChainPayload) async -> (Outcome, caution: String?) {
+        let r = await runReport(chain, input: input)
+        if r.completed, let out = r.result { return (.done(out), r.caution) }
+        let why = r.stopper ?? .invalid("Stopped.")
+        return (r.result.map { .partial($0, why) } ?? .failed(why), r.caution)
     }
 
-    /// Runs the flow and records every step's outcome. Same best-effort rules as runKeepingBest — an
-    /// optional same-type find step that finds nothing is marked skipped, not failed — but it hands the
-    /// UI the whole step-by-step story so the person always knows what happened end to end.
-    static func runReport(_ chain: Chain, input: ChainPayload) async -> RunReport {
+    /// Runs the flow and records every step's outcome. An optional same-type "find/extract" step (find links, find tasks,
+    /// tidy… text→text) that finds nothing is skipped and the next steps still run; a step that changes type can't be
+    /// skipped, and the last step or a real failure stops the flow. `from`: go on where an earlier run stopped, without
+    /// doing the finished steps again. Stops between steps when the task is cancelled.
+    static func runReport(_ chain: Chain, input: ChainPayload, from: Checkpoint? = nil, dryRun: Bool = false) async -> RunReport {
         if let p = chain.problem(starting: input.kind) {
             return RunReport(lines: [], result: nil, completed: false, stopper: .invalid(p))
         }
-        var value = input
-        var best: ChainPayload? = nil
-        var lines: [RunReport.Line] = []
+        // A checkpoint from a tool that has since been changed is no use: start again.
+        let start = from.flatMap { c in c.next < chain.steps.count && c.value.kind.feeds(chain.steps[c.next].block.takes) ? c : nil }
+        var value = start?.value ?? input, best = start?.best, lines = start?.lines ?? []
+        let size = start.map(\.startBytes) ?? bytes(input)
         var lastIn: ChainPayload? = nil
-        for (i, step) in chain.steps.enumerated() {
-            let isLast = i == chain.steps.count - 1
+        func point(_ i: Int) -> Checkpoint? { i > 0 ? Checkpoint(next: i, value: value, best: best, lines: lines, startBytes: size) : nil }
+        for i in (start?.next ?? 0)..<chain.steps.count {
+            let step = chain.steps[i], isLast = i == chain.steps.count - 1
+            if Task.isCancelled { return RunReport(lines: lines, result: best, completed: false, stopper: nil, checkpoint: point(i)) }
             if isLast { lastIn = value }
-            switch await $startBytes.withValue(bytes(input)) { await apply(step, to: value) } {
+            let given = value
+            if let rule = step.only, !rule.isBlank, await !$startBytes.withValue(i == 0 ? size : nil, operation: { await holds(rule, given) }) {
+                lines.append(.init(block: step.block, mark: .notNeeded(rule)))
+                continue
+            }
+            let covered = Hidden()
+            var outcome = await $hidden.withValue(covered) { await $startBytes.withValue(size) { await perform(step, on: given, dryRun: dryRun) } }
+            // A second way, when the first couldn't: the same step on the same thing in its plainest form.
+            if case .failure(.failed) = outcome, !Task.isCancelled, let plain = await plainForm(of: given) {
+                let again = await $hidden.withValue(covered) { await $startBytes.withValue(size) { await perform(step, on: plain, dryRun: dryRun) } }
+                if case .success = again { outcome = again }
+            }
+            switch outcome {
             case .success(let next):
                 value = next; best = next
-                lines.append(.init(block: step.block, mark: .ran))
-            case .failure(.nothingFound) where !isLast && step.block.takes == step.block.gives:
+                lines.append(.init(block: step.block, mark: step.block == .hideSensitive && covered.nothing ? .ranEmpty : covered.isUnready ? .ranUnready : .ran))
+            case .failure(.nothingFound) where !isLast && (step.block.takes == step.block.gives || step.each == true):
                 lines.append(.init(block: step.block, mark: .skipped))
             case .failure(let f):
+                // Stopped by the person in the middle of a step: that step is done again from its start.
+                if Task.isCancelled { return RunReport(lines: lines, result: best, completed: false, stopper: nil, checkpoint: point(i)) }
+                let at = point(i)
                 lines.append(.init(block: step.block, mark: .stopped(f)))
-                return RunReport(lines: lines, result: best, completed: false, stopper: f)
+                return RunReport(lines: lines, result: best, completed: false, stopper: f, checkpoint: at)
             }
         }
         return RunReport(lines: lines, result: best ?? value, completed: true, stopper: nil, finalInput: lastIn)
     }
 
+    /// A step as the tool has it: once, or on every page or line.
+    static func perform(_ step: ChainStep, on input: ChainPayload, dryRun: Bool = false) async -> Result<ChainPayload, Failure> {
+        guard step.each == true, ChainStep.canRepeat(step.block) else { return await apply(step, to: input, dryRun: dryRun) }
+        let b = step.block
+        switch input {
+        case .text(let t):
+            var out: [String] = [], did = 0, last: Failure = .nothingFound(b)
+            for line in t.components(separatedBy: .newlines) {
+                if Task.isCancelled { return .failure(.failed(b)) }
+                guard line.contains(where: { $0.isLetter || $0.isNumber }), did < 400 else { out.append(line); continue }
+                // A line the step has nothing to do on stays as it is.
+                switch await apply(step, to: .text(line), dryRun: dryRun) {
+                case .success(.text(let made)): out.append(made); did += 1
+                case .success: return .failure(.failed(b))
+                case .failure(let f): out.append(line); last = f
+                }
+            }
+            return did == 0 ? .failure(last) : .success(.text(out.joined(separator: "\n")))
+        case .file(let d, let ext) where ext.lowercased() == "pdf":
+            guard let doc = PDFDocument(data: d), !doc.isLocked, doc.pageCount > 0 else { return .failure(.failed(b)) }
+            let made = PDFDocument()
+            var did = 0
+            for i in 0..<doc.pageCount {
+                if Task.isCancelled { return .failure(.failed(b)) }
+                guard let page = doc.page(at: i) else { return .failure(.failed(b)) }
+                let shown = DocEngine.renderPage(page, maxWidth: 1700)
+                switch await apply(step, to: .image(shown), dryRun: dryRun) {
+                case .success(let r):
+                    let img: UIImage?
+                    switch r { case .image(let x): img = x; case .file(let x, _): img = BigPhoto.open(x); default: img = nil }
+                    // Words stay searchable where the page had them; they're read from the changed page, so what was hidden stays hidden.
+                    let words = page.string?.contains(where: \.isLetter) == true
+                    let ok = autoreleasepool { () -> Bool in
+                        guard let img else { return false }
+                        var opts = DocEngine.PDFOptions(); opts.searchable = words; opts.maxWidth = 1700
+                        // A watermark hides nothing and moves nothing: the page's own words go under it, letter for letter.
+                        let own = b == .watermark && abs(img.size.width / max(1, img.size.height) - shown.size.width / max(1, shown.size.height)) < 0.01 ? SizeTarget.lines(page) : []
+                        guard let one = DocEngine.pdf(images: [img], ocr: [words ? (own.isEmpty ? DocEngine.recognize(img) : own) : nil], options: opts),
+                              let p = PDFDocument(data: one)?.page(at: 0), let copy = p.copy() as? PDFPage else { return false }
+                        made.insert(copy, at: made.pageCount); return true
+                    }
+                    guard ok else { return .failure(.failed(b)) }
+                    did += 1
+                case .failure(.nothingFound):           // a page with nothing to change is kept exactly as it is
+                    guard let copy = page.copy() as? PDFPage else { return .failure(.failed(b)) }
+                    made.insert(copy, at: made.pageCount)
+                case .failure(let f): return .failure(f)
+                }
+            }
+            guard did > 0 else { return .failure(.nothingFound(b)) }
+            return made.dataRepresentation().map { .success(.file($0, ext: "pdf")) } ?? .failure(.failed(b))
+        default: return await apply(step, to: input, dryRun: dryRun)
+        }
+    }
+
+    /// Whether a step's "only if" is true of what it's about to be given.
+    static func holds(_ r: StepRule, _ p: ChainPayload) async -> Bool {
+        func size() -> Double? {
+            switch p {
+            case .file(let d, _): return Double(d.count)
+            case .video(let u): return ((try? u.resourceValues(forKeys: [.fileSizeKey]))?.fileSize).map(Double.init)
+            case .image(let i): return (startBytes ?? i.jpegData(compressionQuality: 0.9)?.count).map(Double.init)
+            case .text(let t): return Double(t.utf8.count)
+            }
+        }
+        func picture() -> UIImage? {
+            switch p { case .image(let i): return i; case .file(let d, let e) where ChainPayload.isPhoto(e): return BigPhoto.open(d); default: return nil }
+        }
+        func words() -> String {
+            switch p {
+            case .text(let t): return t
+            case .file(let d, let e) where e.lowercased() == "pdf":
+                // Every page, scanned ones too: a word on page four of a scan didn't count (24 Dec).
+                return DocEngine.pdfText(d)
+            default: return picture().map { DocEngine.recognize($0).map(\.text).joined(separator: "\n") } ?? ""
+            }
+        }
+        let yes: Bool
+        switch r.test {
+        case .says:
+            // The whole word or phrase, however it's written: "tax" isn't in "taxi", "Café" is "cafe".
+            let want = NSRegularExpression.escapedPattern(for: r.value.trimmingCharacters(in: .whitespaces).folding(options: [.diacriticInsensitive, .caseInsensitive], locale: nil))
+            let inside = words().folding(options: [.diacriticInsensitive, .caseInsensitive], locale: nil)
+            yes = inside.range(of: "(?<![\\p{L}\\p{N}])" + want + "(?![\\p{L}\\p{N}])", options: .regularExpression) != nil
+                || (want.unicodeScalars.contains { $0.value > 0x2E7F } && inside.contains(r.value))      // Chinese and Japanese have no spaces
+        case .overMB: yes = (size() ?? 0) > r.number * 1_000_000
+        case .overPages:
+            if case .file(let d, let e) = p, e.lowercased() == "pdf" { yes = Double(PDFDocument(data: d)?.pageCount ?? 0) > r.number } else { yes = false }
+        case .overWords: yes = Double(words().split { $0.isWhitespace }.count) > r.number
+        case .overSeconds:
+            switch p {
+            case .video(let u): yes = ((try? await AVURLAsset(url: u).load(.duration))?.seconds ?? 0) > r.number
+            case .file(let d, let e):
+                let u = FileManager.default.temporaryDirectory.appendingPathComponent("rule-\(UUID().uuidString).\(e)")
+                defer { try? FileManager.default.removeItem(at: u) }
+                try? d.write(to: u)      // one that can't be written has no length, so the answer is no
+                let long = (try? await AVURLAsset(url: u).load(.duration))?.seconds ?? 0
+                yes = long > r.number
+            default: yes = false
+            }
+        case .tall: yes = picture().map { $0.size.height > $0.size.width } ?? false
+        }
+        return r.not == true ? !yes : yes
+    }
+
+    /// The same content without whatever is unusual about its file, for a step that failed on it: a photo redrawn as plain
+    /// upright sRGB of a sensible size, a video as ordinary H.264, a PDF written out again. nil: there is nothing plainer.
+    static func plainForm(of p: ChainPayload) async -> ChainPayload? {
+        func redraw(_ img: UIImage) -> ChainPayload? {
+            guard img.size.width > 0, img.size.height > 0 else { return nil }
+            let k = min(1, 3000 / max(img.size.width * img.scale, img.size.height * img.scale))
+            let size = CGSize(width: max(1, (img.size.width * img.scale * k).rounded()), height: max(1, (img.size.height * img.scale * k).rounded()))
+            let fmt = UIGraphicsImageRendererFormat(); fmt.scale = 1; fmt.preferredRange = .standard
+            return .image(UIGraphicsImageRenderer(size: size, format: fmt).image { _ in img.draw(in: CGRect(origin: .zero, size: size)) })
+        }
+        switch p {
+        case .image(let img): return redraw(img)
+        case .file(let d, let ext) where ChainPayload.isPhoto(ext): return BigPhoto.open(d).flatMap(redraw)
+        case .file(let d, let ext) where ext.lowercased() == "pdf":
+            guard let doc = PDFDocument(data: d), !doc.isLocked, let again = doc.dataRepresentation(), again != d else { return nil }
+            return .file(again, ext: ext)
+        case .video(let u): return await VideoEngine.transcodeH264(AVURLAsset(url: u)).map { .video($0) }
+        default: return nil
+        }
+    }
+
     static func apply(_ step: ChainStep, to rawInput: ChainPayload, dryRun: Bool = false) async -> Result<ChainPayload, Failure> {
         let b = step.block
         // A step this phone can't do says so plainly instead of failing halfway.
-        if let why = b.unavailable { return .failure(.invalid("\(b.title) isn't available on this phone. \(why)")) }
+        if let why = b.unavailable { return .failure(.invalid(LF("%@ isn't available on this phone.", L(b.title)) + " " + L(why))) }
         var input = rawInput
         // A photo that was saved as bytes by an earlier step (shrink, convert...) is opened again for the next one.
         if b.takes == .image, case .file(let d, let ext) = rawInput, ChainPayload.isPhoto(ext) {
-            guard let img = UIImage(data: d) else { return .failure(.failed(b)) }
+            guard let img = BigPhoto.open(d) else { return .failure(.failed(b)) }
             input = .image(img)
         }
         switch (b, input) {
         case (.readText, .image(let img)):
             // Read the document, not the screen around it: a receipt in a screenshot is cut out of the browser or
             // app first, and the phone's status bar ("9:32", battery) is never read as part of it.
-            let ocr = ChainText.readDocument(img)
-            let text = ChainText.documentText(ocr)
+            let (page, ocr) = ChainText.readPage(img)
+            var text = ChainText.documentText(ocr, on: page)
+            // Two receipts, or several business cards, in one photo: each read on its own, so nobody's number lands on somebody else.
+            for kind in [PaperSplit.Of.receipt, .card] {
+                let each = PaperSplit.several(in: img, page: page, ocr: ocr, of: kind)
+                if each.count > 1 { text = each.map { ChainText.documentText(DocEngine.recognize($0)) }.filter { !$0.isEmpty }.joined(separator: PaperSplit.gap); break }
+            }
             // Remember how big each piece was printed, so a poster's biggest words can become its title.
             DataGrab.rememberHeights(text, Dictionary(ocr.map { ($0.text, $0.box.height) }, uniquingKeysWith: max))
             return text.isEmpty ? .failure(.nothingFound(b)) : .success(.text(text))
 
         case (.pullReceipt, .text(let t)):
+            let papers = PaperSplit.texts(t)
+            if papers.count > 1 {
+                var out: [String] = []
+                for p in papers { let r = await ReceiptAI.read(p); if r.total != nil || !r.items.isEmpty { out.append(DataGrab.receiptCSV(r)) } }
+                return out.isEmpty ? .failure(.nothingFound(b)) : .success(.text(out.joined(separator: "\n\n")))
+            }
             let r = await ReceiptAI.read(t)
             guard r.total != nil || !r.items.isEmpty else { return .failure(.nothingFound(b)) }
             let csv = DataGrab.receiptCSV(r)
@@ -721,6 +961,8 @@ enum ChainRunner {
             return .success(.file(data, ext: fmt.rawValue.lowercased()))
 
         case (.businessCard, .text(let t)):
+            let papers = PaperSplit.texts(t).map(DataGrab.card).filter { !$0.phones.isEmpty || !$0.emails.isEmpty }
+            if papers.count > 1 { return .success(.file(Data(papers.map(DataGrab.vcard).joined(separator: "\n").utf8), ext: "vcf")) }
             let c = DataGrab.card(t)
             // A contact with only a name can't be saved or sent by most apps (WhatsApp, Messages), so it needs a way to reach the person.
             guard !c.phones.isEmpty || !c.emails.isEmpty, let d = DataGrab.vcard(c).data(using: .utf8) else { return .failure(.nothingFound(b)) }
@@ -728,11 +970,13 @@ enum ChainRunner {
 
         case (.calendarEvent, .text(let t)):
             let e = DataGrab.event(t, heights: DataGrab.heights(for: t))
+            if e.start == nil, e.unsure { return .failure(.invalid("It isn't clear which day is meant. Write the date itself, like “12 December”, and try again.")) }
             guard e.start != nil, let d = DataGrab.ics(e).data(using: .utf8) else { return .failure(.nothingFound(b)) }
             return .success(.file(d, ext: "ics"))
 
         case (.actionItems, .text(let t)):
-            let items = TextTools.actionItems(t)
+            var items = TextTools.actionItems(t)
+            if !dryRun, let said = await ChainMedia.spokenTasks(t) { items = said }
             guard !items.isEmpty else { return .failure(.nothingFound(b)) }
             // Smart task list: any task that means "go somewhere" gets a one-tap Maps directions link, and
             // obvious first/last tasks are ordered. Tasks with no place are listed plainly, so it never
@@ -754,7 +998,10 @@ enum ChainRunner {
 
         case (.scamCheck, .text(let t)):
             guard !t.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return .failure(.nothingFound(b)) }
-            return .success(.text(ChainText.scamReport(ScamAnalyzer.analyze(t))))
+            let r = ScamAnalyzer.analyze(String(t.prefix(100_000)))
+            var second: (verdict: ScamAnalyzer.Verdict, words: String)?
+            if !dryRun { second = await ChainMedia.scamOpinion(t) }
+            return .success(.text(ChainText.scamReport(r, second: second)))
 
         case (.cleanLinks, .text(let t)):
             guard let out = ChainText.cleanLinks(in: t) else { return .failure(.nothingFound(b)) }
@@ -767,7 +1014,7 @@ enum ChainRunner {
         case (.makeQr, .text(let t)):
             let msg = t.trimmingCharacters(in: .whitespacesAndNewlines)
             guard !msg.isEmpty else { return .failure(.nothingFound(b)) }
-            guard let img = ChainText.qr(msg, correction: ChainText.qrCorrection(step.settings["sturdiness"]), style: step.settings["style"]) else { return .failure(.failed(b)) }   // too long for one code
+            guard let img = ChainText.qr(msg, correction: ChainText.qrCorrection(step.settings["sturdiness"]), style: step.settings["style"]) else { return .failure(.invalid("That's too long for one QR code. Shorten it to about 1,000 letters, or make a page with the text and link to it.")) }
             return .success(.image(img))
 
         case (.describe, .image(let img)):
@@ -795,14 +1042,23 @@ enum ChainRunner {
             if let code = o.barcode { lines.append("Barcode: \(code)" + (o.symbology.map { " (\($0))" } ?? "")) }
             return lines.isEmpty ? .failure(.nothingFound(b)) : .success(.text(lines.joined(separator: "\n")))
 
-        case (.photoPdf, .image(let img)):
+        case (.photoPdf, .image(let given)):
+            // 4,200 dots a side is a full page at 350 to the inch, more than a scanner gives. A bigger photo adds nothing to the
+            // page but waiting: a 50-megapixel one took over a minute and a half (22 Dec).
+            let img = max(given.size.width, given.size.height) * given.scale > 4_200 ? given.resized(maxDimension: 4_200) : given
             var opts = DocEngine.PDFOptions()
             switch step.settings["pagesize"] { case "a4": opts.pageSize = .a4; case "letter": opts.pageSize = .letter; default: break }
             if step.settings["searchable"] == "false" { opts.searchable = false }
             // A photo of a page becomes the page: corners found and flattened, paper whitened, ink darkened —
             // like a scanner, not a snapshot of a desk. "Keep as photographed" turns it off.
-            let page = step.settings["flatten"] == "false" ? img : PageFlatten.scan(img).image
-            guard let d = DocEngine.pdf(images: [page], ocr: [opts.searchable ? DocEngine.recognize(page) : nil], options: opts) else { return .failure(.failed(b)) }
+            var page = step.settings["flatten"] == "false" ? img : PageFlatten.scan(img).image
+            var lines = opts.searchable ? DocEngine.recognize(page) : nil
+            // Cleaning up must never cost the words: when the cleaned page has none and the photo does, the photo is the page.
+            if step.settings["flatten"] != "false", lines?.isEmpty == true {
+                let own = DocEngine.recognize(img)
+                if own.count > 1 { page = img.normalizedUp(); lines = own }
+            }
+            guard let d = DocEngine.pdf(images: [page], ocr: [lines], options: opts) else { return .failure(.failed(b)) }
             return .success(.file(d, ext: "pdf"))
 
         case (.chatLink, .text(let t)):
@@ -823,13 +1079,28 @@ enum ChainRunner {
             return .success(.image(img))
 
         case (.expenseRow, .text(let t)):
+            let papers = PaperSplit.texts(t).filter(DataGrab.looksLikeReceipt)
+            if papers.count > 1 {
+                var rows: [String] = []
+                for p in papers {
+                    var r = await ReceiptAI.read(p); guard let paid = r.total else { continue }
+                    if r.doubt || r.added || (!DataGrab.agrees(r) && !r.lines.isEmpty), let why = DataGrab.check(r) { return .failure(.invalid("\(L("Check this total.")) \(L(why)) \(L("Nothing was added yet. Open the photo with Read receipts to put it right and add it."))")) }
+                    if ExpenseCheck.taxImpossible(r.tax, total: paid) { r.tax = nil }
+                    let two = DataGrab.expenseRow(r).components(separatedBy: "\n"); rows += rows.isEmpty ? two : Array(two.dropFirst())
+                }
+                if !rows.isEmpty { return .success(.text(rows.joined(separator: "\n"))) }
+            }
             let r = await ReceiptAI.read(t)
             // Only a receipt becomes an expense: a total AND what a receipt looks like (several amounts, a total or
             // tax or payment line). A whiteboard, an app screen or a parcel note is never written into the sheet.
             guard r.total != nil, DataGrab.looksLikeReceipt(t) else {
                 return .failure(.invalid("That doesn't look like a receipt, so nothing was added to your sheet. Use a photo or screenshot of the receipt itself."))
             }
-            let row = DataGrab.expenseRow(r)
+            // A total that its own lines don't bear out never goes into the sheet unseen.
+            if r.doubt || r.added || (!DataGrab.agrees(r) && !r.lines.isEmpty), let why = DataGrab.check(r) { return .failure(.invalid("\(L("Check this total.")) \(L(why)) \(L("Nothing was added yet. Open the photo with Read receipts to put it right and add it."))")) }
+            // A tax that can't be right isn't written; the result page says so and shows both numbers to check.
+            var safe = r; if ExpenseCheck.taxImpossible(r.tax, total: r.total ?? 0) { safe.tax = nil }
+            let row = DataGrab.expenseRow(safe)
             DataGrab.remember(row, r)
             return .success(.text(row))
 
@@ -837,7 +1108,7 @@ enum ChainRunner {
             // Re-encoded to fit the limit. The new file carries no location or camera details from the original.
             let mb = ChainText.videoLimit(step.settings["mb"])
             await MainActor.run { RunProgress.shared.begin() }
-            let out = await SizeTarget.videoBestEffort(url: url, targetBytes: mb * 1_000_000) { f in Task { @MainActor in RunProgress.shared.set(f) } }
+            let out = await SizeTarget.videoBestEffort(url: url, targetBytes: ChainText.bytes(mb)) { f in Task { @MainActor in RunProgress.shared.set(f) } }
             await MainActor.run { RunProgress.shared.end() }
             guard let out else { return .failure(.failed(b)) }
             return .success(.video(out.url))
@@ -860,7 +1131,7 @@ enum ChainRunner {
             guard r.total != nil || !r.items.isEmpty || r.date != nil else { return .failure(.nothingFound(b)) }
             let days = ChainText.returnDays(step.settings["days"])
             let due = ChainText.returnDeadline(purchased: r.date, days: days)
-            guard due > Date() else { return .failure(.invalid("The \(days)-day return window for this receipt has already ended.")) }
+            guard due > Date() else { return .failure(.invalid(LF("The %d-day return window for this receipt has already ended.", days))) }
             let e = DataGrab.Event(title: ChainText.returnTitle(r.merchant), start: due, end: due.addingTimeInterval(1800), location: "")
             guard let d = DataGrab.ics(e).data(using: .utf8) else { return .failure(.failed(b)) }
             return .success(.file(d, ext: "ics"))
@@ -916,7 +1187,7 @@ enum ChainRunner {
             // An ID copy (4 Dec upgrade): the card is found in the photo, cut out and straightened first, so a picture
             // of an ID lying on a table becomes a clean flat copy. No card found: the photo is marked as it is.
             let base = step.settings["flatten"] == "yes" ? (PageFlatten.cropToPage(img) ?? img) : img
-            return .success(.image(ChainImage.watermark(base, text: ChainImage.watermarkLine(words, on: Date()))))
+            return .success(.image(ChainImage.watermark(base, text: step.settings["date"] == "no" && !words.isEmpty ? words : ChainImage.watermarkLine(words, on: Date()))))
 
         case (.resizePhoto, .image(let img)):
             guard let px = ChainImage.pixels(step.settings["size"] ?? "") else { return .failure(.invalid("Exact pixel size needs a size like 600x600.")) }
@@ -926,8 +1197,12 @@ enum ChainRunner {
 
         case (.hideSensitive, .image(let img)):
             let hits = Scrubber.detect(img)
-            let rects = hits.faces + hits.text.filter(\.personal).map(\.rect)
-            // Nothing to hide is still a good result: hand back a clean copy rather than an error.
+            guard hits.missed.isEmpty else { return .failure(.invalid(Scrubber.notChecked)) }
+            // "faces", "words" (all writing), "all" or, as always until it's said otherwise, faces and personal numbers.
+            let what = step.covers
+            let rects = (what == "words" ? [] : hits.faces) + (what == "faces" ? [] : hits.text.filter { what != "numbers" || $0.personal }.map(\.rect))
+            // Nothing to hide is still a good result: hand back a clean copy rather than an error, and say so with it.
+            hidden?.add(rects.count)
             let style: Scrubber.RedactStyle = step.settings["style"] == "pixelate" ? .pixelate : step.settings["style"] == "emoji" ? .emoji : .block
             guard let d = Scrubber.render(img, rects: rects, style: style) else { return .failure(.failed(b)) }
             return .success(.file(d, ext: "jpg"))
@@ -935,6 +1210,7 @@ enum ChainRunner {
         case (.passportPhoto, .image(let img)):
             // The same engine as Studio and the passport screen: measured to the country's rules, fixed, graded.
             guard let made = PassportPhoto.make(img, spec: PassportPhoto.spec(step.settings["country"])), let d = PassportPhoto.file(made) else { return .failure(.nothingFound(b)) }
+            if made.verdict != "Ready to use" { hidden?.unready() }
             return .success(.file(d, ext: "jpg"))
 
         default:
@@ -949,14 +1225,7 @@ extension ChainRunner {
     /// "13.72" as separate pieces when a receipt leaves a wide gap between them, and the field parser needs
     /// the label and its amount on one line.
     static func rows(_ lines: [DocEngine.OCRLine]) -> String {
-        let sorted = lines.sorted { $0.box.midY < $1.box.midY }
-        var groups: [[DocEngine.OCRLine]] = []
-        for l in sorted {
-            if var last = groups.last, let ref = last.first, abs(l.box.midY - ref.box.midY) < max(ref.box.height, l.box.height) * 0.6 {
-                last.append(l); groups[groups.count - 1] = last
-            } else { groups.append([l]) }
-        }
-        return groups.map { $0.sorted { $0.box.minX < $1.box.minX }.map(\.text).joined(separator: "  ") }.joined(separator: "\n")
+        TableGrid.bands(lines).map { $0.map(\.text).joined(separator: "  ") }.joined(separator: "\n")
     }
 }
 
@@ -1153,20 +1422,37 @@ enum ChainTemplates {
 extension Chain {
     static let prefix = "tenzy-tool:"
     var shareText: String {
-        // A shared tool never carries the owner's recipients (someone's email or phone number).
-        var copy = self
-        copy.finish?.to = ""
-        copy.schedule = nil        // nor their reminder times
-        for i in copy.steps.indices { copy.steps[i].settings["password"] = nil }   // nor a PDF password
+        let copy = withoutOwnWords
         return (try? JSONEncoder().encode(copy)).flatMap { String(data: $0, encoding: .utf8) }.map { Chain.prefix + $0 } ?? ""
     }
+    /// Boxes in a step where people type words of their own.
+    static let ownWordKeys = ["password", "for", "mark", "text", "list", "top", "bottom"]
+    /// The tool with nothing of its owner's in it: no recipients, reminders, alerts, password or typed words. 22 Dec: "Who is
+    /// this copy for?", watermark words, captions and the file name went along with a shared tool, often somebody's name.
+    var withoutOwnWords: Chain {
+        var c = self
+        c.finish?.to = ""; c.schedule = nil; c.watch = nil
+        if let f = c.fileName, f != "Signed form {date}", f.replacingOccurrences(of: #"\{[a-z]+\}"#, with: "", options: .regularExpression).contains(where: \.isLetter) { c.fileName = nil }
+        for i in c.steps.indices {
+            for k in Self.ownWordKeys { if let v = c.steps[i].settings[k], !["", "For verification only", RunningList.defaultName].contains(v) { c.steps[i].settings[k] = nil } }
+        }
+        return c
+    }
+
     static func imported(from text: String) -> Chain? {
         let t = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard t.hasPrefix(prefix), let d = String(t.dropFirst(prefix.count)).data(using: .utf8),
               var c = try? JSONDecoder().decode(Chain.self, from: d), c.steps.count <= 12,
-              let first = c.steps.first, c.problem(starting: first.block.takes) == nil else { return nil }
+              let first = c.steps.first, c.problem(starting: first.takes) == nil,
+              // A link can be written by anyone: nothing in it may be longer than what the app's own boxes hold.
+              c.steps.allSatisfy({ $0.settings.count <= 24 && ($0.only?.value.count ?? 0) <= 60 && $0.settings.allSatisfy { $0.key.count <= 24 && $0.value.count <= 200 } }) else { return nil }
+        // Nor does a tool made by hand arrive with recipients, reminders or words already filled in.
+        c = c.withoutOwnWords
         c.id = UUID().uuidString
-        c.schedule = nil           // a pasted tool never arrives with reminders already switched on
+        c.name = String(c.name.components(separatedBy: .newlines).joined(separator: " ").prefix(60)).trimmingCharacters(in: .whitespaces)
+        if c.name.isEmpty { c.name = first.block.title }
+        // What it does is told from its real steps, never from a sentence that came with it (only Tenzy's own are kept).
+        if let b = c.blurb, !ChainTemplates.all.contains(where: { $0.blurb == b }) { c.blurb = nil }
         return c
     }
 }
@@ -1202,7 +1488,7 @@ enum ChainStore {
         let g = AppGroup.defaults
         // One-time move from the app's own defaults (where tools were kept before the share sheet could run them).
         if g.data(forKey: key) == nil, let old = UserDefaults.standard.data(forKey: key) { g.set(old, forKey: key) }
-        guard let d = g.data(forKey: key), let c = try? JSONDecoder().decode([Chain].self, from: d) else { return [] }
+        guard let d = g.data(forKey: key), let c = try? SafeList.decode([Chain].self, from: d) else { return [] }
         return c
     }
     static func save(_ chains: [Chain]) {
@@ -1240,12 +1526,14 @@ enum ChainStore {
 enum ChainText {
     /// The phone's own status bar in a screenshot — the clock, signal, battery — at the very top of the picture.
     /// The words of the document in a photo or screenshot — cut to the page first when one sits inside it.
-    static func readDocument(_ img: UIImage) -> [DocEngine.OCRLine] {
+    static func readDocument(_ img: UIImage) -> [DocEngine.OCRLine] { readPage(img).ocr }
+    /// The picture that was read (cut to its page when there is one) with its lines, placed on that picture.
+    static func readPage(_ img: UIImage) -> (page: UIImage, ocr: [DocEngine.OCRLine]) {
         let page = PageFlatten.cropToPage(img)
         // Only a phone screenshot has a status bar. On a photo of a page the top line is often a table's header —
         // "Role", "Team" — and dropping short words up there lost it (27 Nov).
         let screenShaped = page == nil && looksLikeScreenshot(img)
-        return DocEngine.recognize(page ?? img).filter { !screenShaped || !isStatusBar($0) }
+        return (page ?? img, DocEngine.recognize(page ?? img).filter { !screenShaped || !isStatusBar($0) })
     }
 
     /// A full-screen phone or iPad capture. iPhones are tall (about 2.17:1, which a camera never makes); iPads are 4:3
@@ -1264,18 +1552,30 @@ enum ChainText {
     /// The document's words as lines a parser can use: every reader of receipts, cards and forms goes through this
     /// one function, so "TOTAL" and its "12.37" across a wide gap are always one line (25 Nov: the receipts autorun
     /// joined lines differently from the receipt tool and read the subtotal as the total).
-    static func documentText(_ ocr: [DocEngine.OCRLine]) -> String {
-        ChainRunner.rows(ocr).trimmingCharacters(in: .whitespacesAndNewlines)
+    /// `page`: the picture the lines were read from, so a table's cell that was missed can be looked at again.
+    static func documentText(_ ocr: [DocEngine.OCRLine], on page: UIImage? = nil) -> String {
+        let t = ChainRunner.rows(ocr).trimmingCharacters(in: .whitespacesAndNewlines)
+        // A table keeps every value under its own column, also when one before it wasn't read.
+        return DataGrab.detect(t) == .table ? TableGrid.text(ocr, on: page)?.trimmingCharacters(in: .newlines) ?? t : t
     }
-    static func documentText(_ img: UIImage) -> String { documentText(readDocument(img)) }
+    static func documentText(_ img: UIImage) -> String {
+        let (page, ocr) = readPage(img)
+        // A table photographed at an angle is turned straight and read again: its columns run into each other otherwise, a few degrees are enough.
+        if DataGrab.detect(ChainRunner.rows(ocr)) == .table, let level = DocEngine.levelled(page, ocr) { let again = DocEngine.recognize(level); if again.count * 10 >= ocr.count * 9 { return documentText(again, on: level) } }
+        return documentText(ocr, on: page)
+    }
 
     static func isStatusBar(_ l: DocEngine.OCRLine) -> Bool {
         guard l.box.minY < 0.045 else { return false }
         let t = l.text.trimmingCharacters(in: .whitespaces)
         return t.range(of: #"^\d{1,2}:\d{2}"#, options: .regularExpression) != nil || t.count <= 4
     }
-    static func scamReport(_ r: ScamAnalyzer.Report) -> String {
-        var out = [r.verdict.rawValue + "."]
+    /// `second`: the phone's own model on the same message. The worse of the two is what it says, as in Message Shield.
+    static func scamReport(_ r: ScamAnalyzer.Report, second: (verdict: ScamAnalyzer.Verdict, words: String)? = nil) -> String {
+        func bad(_ v: ScamAnalyzer.Verdict) -> Int { v == .likelyScam ? 2 : v == .suspicious ? 1 : 0 }
+        let verdict = second.map { bad($0.verdict) > bad(r.verdict) ? $0.verdict : r.verdict } ?? r.verdict
+        var out = [verdict.rawValue + "."]
+        if let s = second, !s.words.isEmpty { out.append("• " + s.words) }
         out += r.findings.sorted { $0.weight > $1.weight }.prefix(4).map { "• \($0.title)" }
         for l in r.links where !l.issues.isEmpty { out.append("• Link \(l.host): \(l.issues.joined(separator: "; "))") }
         if let first = ScamAnalyzer.advice(for: r).first { out.append(""); out.append(first) }
@@ -1337,8 +1637,25 @@ enum ChainText {
     // MARK: video size limits
 
     /// Size limits a video tool can pick, in megabytes: chat apps, email, and upload forms.
-    static let videoLimits = [10, 16, 25, 50, 100]
-    static func videoLimit(_ setting: String?) -> Int { min(2000, max(1, Int(Double(setting ?? "") ?? 25))) }
+    static let videoLimits: [Double] = [10, 16, 25, 50, 100]
+    /// 24 Dec: was whole megabytes, so "under 500 KB" made a video of up to 1 MB and "1.5 MB" was cut to 1.
+    static func videoLimit(_ setting: String?) -> Double { limit(setting, or: 25, 2000) }
+    private static func limit(_ s: String?, or usual: Double, _ most: Double) -> Double { let v = Double(s ?? "") ?? usual; return v > 0 ? min(most, max(0.01, v)) : 1 }
+    /// Every size written in a sentence, in megabytes (1 MB = 1,000 KB), and whether it's the limit asked for ("under", "to", "below") rather than
+    /// the size the thing has now. 24 Dec: only whole megabytes were read for a PDF or a video, so "under 200 KB" became 5 MB, and "1.5 MB" 5 MB.
+    static func sizes(in s: String) -> [(mb: Double, limit: Bool)] {
+        guard let re = try? NSRegularExpression(pattern: #"(?:\b(under|below|less than|smaller than|within|to|at most|no more than|max(?:imum)?(?: of)?|up to|max\.?|menos de|bajo|moins de|sous|unter|weniger als|höchstens|meno di|sotto|menos que|até|abaixo de)\s+)?(?<![\d.,])(\d+(?:[.,]\d+)?)\s*-?(gb|go|mb|mo|megs?|megabytes?|kb|ko|kilobytes?|एमबी|केबी)(?![a-z])\s*(以下|以内|未満|より小さく|से कम|के नीचे|or less|or under|max)?"#, options: .caseInsensitive) else { return [] }
+        return re.matches(in: s, range: NSRange(s.startIndex..., in: s)).compactMap { m in
+            func g(_ i: Int) -> String? { Range(m.range(at: i), in: s).map { String(s[$0]).lowercased() } }
+            guard var n = g(2), let u = g(3) else { return nil }
+            // "1,500 KB" is fifteen hundred; "1,5 MB" is one and a half.
+            if let c = n.firstIndex(of: ","), n.distance(from: c, to: n.endIndex) == 4 { n.remove(at: c) }
+            guard let v = Double(n.replacingOccurrences(of: ",", with: ".")), v > 0 else { return nil }
+            return (v * (u.hasPrefix("g") ? 1000 : u.hasPrefix("k") || u == "केबी" ? 0.001 : 1), g(1) != nil || g(4) != nil)
+        }
+    }
+    /// A limit in bytes, counted as upload sites and the phone count them: 1 MB is 1,000,000, 1 KB is 1,000.
+    static func bytes(_ mb: Double) -> Int { Int((mb * 1_000_000).rounded(.down)) }
 
     // MARK: trimming a video
 
@@ -1346,7 +1663,7 @@ enum ChainText {
     static let trimLengths = [15, 30, 60, 90]
     /// The part of a video to keep, in seconds. `side` is "first" or "last"; a video shorter than the length is kept whole.
     static func trimWindow(side: String?, secs: String?, duration: Double) -> (start: Double, end: Double) {
-        let want = Double(min(600, max(1, Int(secs ?? "") ?? 30)))
+        let want = Double(max(1, Int(secs ?? "") ?? 30))
         let d = max(0, duration)
         if d <= want { return (0, d) }
         return side == "last" ? (d - want, d) : (0, want)
@@ -1357,8 +1674,8 @@ enum ChainText {
     // MARK: pages of a PDF
 
     /// Size limits a PDF tool can pick, in megabytes.
-    static let pdfLimits = [1, 2, 5, 10, 20]
-    static func pdfLimit(_ setting: String?) -> Int { min(200, max(1, Int(Double(setting ?? "") ?? 5))) }
+    static let pdfLimits: [Double] = [0.2, 0.5, 1, 2, 5, 10, 20]
+    static func pdfLimit(_ setting: String?) -> Double { limit(setting, or: 5, 200) }
     /// "1-3, 5" as page positions counted from zero, in the order written, without repeats, only pages that exist.
     /// Empty or unreadable means every page.
     static func pageList(_ setting: String, count: Int) -> [Int] {
@@ -1384,6 +1701,11 @@ enum ChainText {
         ("pl", "Polish"), ("id", "Indonesian"), ("vi", "Vietnamese"), ("th", "Thai"), ("uk", "Ukrainian"),
     ]
     static func languageName(_ code: String?) -> String { languages.first { $0.code == code }?.name ?? "English" }
+    /// The language's name in the language the app is in: "Español", "西班牙语". From the phone, so none is missing.
+    static func ownLanguageName(_ code: String) -> String {
+        let n = Locale(identifier: Localizer.shared.language).localizedString(forIdentifier: code) ?? languageName(code)
+        return n.prefix(1).uppercased() + n.dropFirst()
+    }
     static func languageCode(_ setting: String?) -> String { languages.contains { $0.code == setting } ? (setting ?? "en") : "en" }
 
     // MARK: rewriting
@@ -1470,16 +1792,61 @@ enum ChainText {
     static func autoName(_ chain: Chain) -> String {
         let blocks = chain.steps.map(\.block)
         if blocks.isEmpty { return "My tool" }
-        if let t = ChainTemplates.all.first(where: { $0.steps.map(\.block) == blocks }) { return t.name }
+        // 22 Dec: the starter's name was taken whatever the choices in it, so a robot voice was called "…like a chipmunk" and a
+        // PDF going into Spanish "Translate a PDF into English".
+        if let t = ChainTemplates.all.first(where: { fits($0, chain) }) { return t.name }
         return sentence(chain)
+    }
+    /// The starter does the same steps with the same choices (one left unset counts as the same) and ends the same way.
+    private static func fits(_ t: Chain, _ c: Chain) -> Bool {
+        guard t.steps.map(\.block) == c.steps.map(\.block), !c.steps.contains(where: { $0.only != nil || $0.each == true }) else { return false }
+        if let end = t.finish?.kind, end != .share, end != c.finish?.kind { return false }
+        // A GIF or a collage isn't the small step it's made of ("Make a photo safe to share" was a GIF's name).
+        func all(_ x: Chain) -> [Bool] { [x.collage, x.gif, x.versus, x.flipbook, x.onePage].map { $0 == true } }
+        guard all(t) == all(c), zip(t.steps, c.steps).allSatisfy({ $0.block != .hideSensitive || $0.covers == $1.covers }) else { return false }
+        return sameChoices(t, c)
+    }
+    private static func sameChoices(_ t: Chain, _ c: Chain) -> Bool {
+        zip(t.steps, c.steps).allSatisfy { a, b in
+            ["voice", "to", "mb", "style", "speed", "sentences", "format", "size", "country", "days", "platform", "pages"].allSatisfy { k in
+                if k == "pages" { return (a.settings[k] ?? "") == (b.settings[k] ?? "") }      // "only the first page" isn't "Join PDFs into one"
+                if k == "to", a.block == .translate { return languageCode(a.settings[k]) == languageCode(b.settings[k]) }   // left unset, it's English
+                guard let x = a.settings[k], let y = b.settings[k], !x.isEmpty, !y.isEmpty else { return true }
+                return x == y || (Double(x) != nil && Double(x) == Double(y))
+            }
+        }
+    }
+
+    /// A name that was true once and isn't now: a starter's own name after its choices were changed ("Translate a PDF into English"
+    /// set to Spanish), or any name with "into <language>" that no step translates into. 22 Dec: the starter's name is copied
+    /// into the tool, so it looked typed and was kept.
+    static func outdated(_ name: String, _ c: Chain) -> Bool {
+        let n = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        if let t = ChainTemplates.all.first(where: { $0.name.caseInsensitiveCompare(n) == .orderedSame }),
+           t.steps.map(\.block) == c.steps.map(\.block), !sameChoices(t, c) { return true }
+        // "…under 8 MB" on a tool that now aims at 200 KB: two tools for two sizes would carry one name.
+        let limits = c.steps.filter { [.pdfShrink, .shrinkImage, .videoShrink].contains($0.block) }.compactMap { Double($0.settings["mb"] ?? "") }, named = sizes(in: n).map { $0.mb }
+        if !limits.isEmpty, !named.isEmpty, !named.contains(where: { a in limits.contains { abs($0 - a) < 0.0001 } }) { return true }
+        let into = Set(c.steps.filter { $0.block == .translate }.map { languageCode($0.settings["to"]) })
+        guard !into.isEmpty else { return false }
+        let said = languages.filter { n.range(of: "\\b(?:into|in|to) \(NSRegularExpression.escapedPattern(for: $0.name))\\b", options: [.regularExpression, .caseInsensitive]) != nil }
+        // The same in the app's other languages, where the name says "Traducir (Español)".
+        let own = languages.filter { l in [l.name, L(l.name), ownLanguageName(l.code)].contains { n.localizedCaseInsensitiveContains("(\($0)") } }
+        if !own.isEmpty { return !own.contains { into.contains($0.code) } }
+        return !said.isEmpty && !said.contains { into.contains($0.code) }
     }
 
     /// A tool's name as a plain sentence from its steps: "Strip location, convert format and make a PDF —
     /// then email it". Sizes are named ("Shrink the PDF under 5 MB").
     static func sentence(_ chain: Chain) -> String {
+        if L("Tidy text") != "Tidy text" { return ownSentence(chain) }
         let parts: [String] = chain.steps.enumerated().map { i, st in
             var t = st.block.title
-            if let mb = st.settings["mb"], !mb.isEmpty, [.pdfShrink, .shrinkImage, .videoShrink].contains(st.block) { t += " under \(mb) MB" }
+            if let mb = st.settings["mb"], !mb.isEmpty, [.pdfShrink, .shrinkImage, .videoShrink].contains(st.block) { t += " under \(Double(mb).map(ChainImage.limitLabel) ?? mb + " MB")" }
+            if st.block == .translate, let l = languages.first(where: { $0.code == languageCode(st.settings["to"]) }) { t += " into \(l.name)" }
+            if st.block == .voiceChange, let v = voices.first(where: { $0.id == st.settings["voice"] }) { t += " to \(v.name.lowercased())" }
+            if st.each == true { t += st.takes == .pdf ? " on every page" : " line by line" }
+            if let r = st.only, !r.isBlank { t += " " + r.label.replacingOccurrences(of: "only if", with: "if") }
             return i == 0 ? t : t.prefix(1).lowercased() + t.dropFirst()
         }
         guard let last = parts.last else { return "My tool" }
@@ -1493,25 +1860,48 @@ enum ChainText {
         return body
     }
 
+    /// The same in the app's other languages, as steps with arrows: joining them with "and" would need each language's grammar.
+    private static func ownSentence(_ chain: Chain) -> String {
+        var parts: [String] = chain.steps.map { st in
+            var t = L(st.block.title), more: [String] = []
+            if let mb = st.settings["mb"], !mb.isEmpty, [.pdfShrink, .shrinkImage, .videoShrink].contains(st.block) { more.append(Double(mb).map(ChainImage.limitLabel) ?? mb + " MB") }
+            if st.block == .translate, let l = languages.first(where: { $0.code == languageCode(st.settings["to"]) }) { more.append(ownLanguageName(l.code)) }
+            if st.block == .voiceChange, let v = voices.first(where: { $0.id == st.settings["voice"] }) { more.append(L(v.name)) }
+            if st.each == true { more.append(L(st.takes == .pdf ? "every page" : "line by line")) }
+            if let r = st.only, !r.isBlank { more.append(r.label) }
+            if !more.isEmpty { t += " (" + more.joined(separator: ", ") + ")" }
+            return t
+        }
+        guard !parts.isEmpty else { return L("My tool") }
+        if parts.count > 4 { parts = [parts[0], "+\(parts.count - 1)"] }
+        switch chain.finish?.kind {
+        case .mail?: parts.append(L("Email it"))
+        case .message?: parts.append(L("Text it"))
+        default: break
+        }
+        return parts.joined(separator: " → ")
+    }
+
     /// The name shown in lists: a name the person typed, unless it's empty, "My tool", or the raw request
     /// Describe it was given ("I want an image to convert to pdf…") — then the plain sentence instead.
     static func displayName(_ chain: Chain) -> String {
         let n = chain.name.trimmingCharacters(in: .whitespacesAndNewlines)
         let l = n.lowercased()
         let rawAsk = ["i want", "i need", "i'd like", "can you", "could you", "please", "make me", "help me", "want to"].contains { l.hasPrefix($0) } || n.count > 42
-        return n.isEmpty || n == "My tool" || rawAsk ? autoName(chain) : n
+        return n.isEmpty || n == "My tool" || rawAsk || outdated(n, chain) ? autoName(chain) : n
     }
     /// The name "Describe it" gives a tool: the request itself when it is short enough to read as a name, otherwise `autoName`.
     static func toolName(ask: String, chain: Chain) -> String {
         let t = ask.trimmingCharacters(in: .whitespacesAndNewlines).replacingOccurrences(of: "\n", with: " ")
         let candidate = Chain(id: "", name: t.prefix(1).uppercased() + t.dropFirst(), steps: chain.steps, finish: chain.finish)
-        guard !t.isEmpty, t.count <= 28 else { return autoName(chain) }
+        // One word is no name, and it may be misspelt ("Colage"): the tool is called what it does.
+        guard !t.isEmpty, t.count <= 28, t.contains(" ") || t.unicodeScalars.contains(where: { $0.value > 0x2E7F }) else { return autoName(chain) }
         return displayName(candidate)
     }
     /// What a tool is saved as: the name typed, or `autoName` when it was left empty or as "My tool".
     static func savedName(_ chain: Chain) -> String {
         let n = chain.name.trimmingCharacters(in: .whitespacesAndNewlines)
-        return n.isEmpty || n == "My tool" ? autoName(chain) : n
+        return n.isEmpty || n == "My tool" || outdated(n, chain) ? autoName(chain) : n
     }
 
     // MARK: collage
@@ -1521,6 +1911,8 @@ enum ChainText {
     static let collageLooks: [(id: String, name: String)] = [("grid", "Grid"), ("hero", "Big first photo"), ("mosaic", "Magazine"),
                                                             ("strip", "Photo strip"), ("black", "Grid on black")]
 
+    /// What "Hide faces and numbers" covers, as chosen on the step.
+    static let hideWhat: [(id: String, name: String)] = [("all", "Faces and all writing"), ("numbers", "Faces and numbers"), ("faces", "Only faces"), ("words", "Only the writing")]
     /// How "Hide faces and numbers" can cover them, switched on its result. Every one removes the pixels underneath.
     static let hideStyles: [(id: String, name: String)] = [("block", "Black bars"), ("pixelate", "Pixelate"), ("emoji", "Emoji")]
     /// Backdrops a cut-out product can sit on, switched on its result. The first is the default.
@@ -1548,6 +1940,9 @@ enum ChainText {
         default: return (6, 10, 1, 480)
         }
     }
+
+    /// How much of the video becomes the GIF: what was asked for in words, up to 20 seconds, or what goes with the look.
+    static func videoGifSecs(_ v: [String: String]) -> Double { v["secs"].flatMap(Double.init).map { min(20, max(1, $0)) } ?? videoGifLook(v["look"]).secs }
 
     /// The looks a GIF of your photos can be switched between on its result. The first is the default.
     static let gifLooks: [(id: String, name: String)] = [("normal", "Normal"), ("slow", "Slow"), ("fast", "Fast"),
@@ -1987,30 +2382,66 @@ enum ChainImage {
         }
     }
 
-    /// Repeats the line diagonally across the whole picture, see-through, so it can't be cropped away.
+    /// Repeats the line diagonally across the whole picture, so it can't be cropped away, without hiding anything on it. It tints the paper and
+    /// leaves ink as dark as it was (on a dark picture it lightens instead), and it goes faint behind the printing, the way a banknote's
+    /// mark does: strong between the lines, a hint across them. (23 Dec: at one strength everywhere "31.12" couldn't be read under it.)
     static func watermark(_ img: UIImage, text: String) -> UIImage {
         let size = CGSize(width: img.size.width * img.scale, height: img.size.height * img.scale)
         let fmt = UIGraphicsImageRendererFormat.default(); fmt.scale = 1; fmt.opaque = true
+        let up = img.normalizedUp().cgImage
+        // How light the picture is, in small squares, so each word suits what it lies on.
+        let grid = 24, light = up.flatMap { GrayPixels.read($0, w: grid, h: grid) } ?? [UInt8](repeating: 255, count: grid * grid)
+        let fontSize = max(14, min(size.width, size.height) / 20)
+        let quiet = up.flatMap { printing(on: $0, size: size, cell: fontSize / 4) }
         return UIGraphicsImageRenderer(size: size, format: fmt).image { ctx in
             img.draw(in: CGRect(origin: .zero, size: size))
-            let fontSize = max(14, min(size.width, size.height) / 20)
-            let line = NSAttributedString(string: text, attributes: [
-                .font: UIFont.boldSystemFont(ofSize: fontSize),
-                .foregroundColor: UIColor.white.withAlphaComponent(0.45),
-                .strokeColor: UIColor.black.withAlphaComponent(0.45), .strokeWidth: -2.0,
-            ])
-            let ts = line.size()
-            let cg = ctx.cgContext
+            func line(_ c: UIColor) -> NSAttributedString { NSAttributedString(string: text, attributes: [.font: UIFont.systemFont(ofSize: fontSize, weight: .medium), .foregroundColor: c]) }
+            let onLight = line(UIColor(red: 0.62, green: 0.70, blue: 0.86, alpha: 1)), onDark = line(UIColor(red: 0.24, green: 0.29, blue: 0.40, alpha: 1))
+            let ts = onLight.size(), cg = ctx.cgContext, turn = -CGFloat.pi / 6
+            if let quiet { cg.clip(to: CGRect(origin: .zero, size: size), mask: quiet) }
             cg.translateBy(x: size.width / 2, y: size.height / 2)
-            cg.rotate(by: -.pi / 6)
+            cg.rotate(by: turn)
             let reach = hypot(size.width, size.height) / 2
             var y = -reach, row = 0
             while y < reach {
                 var x = -reach - (row % 2 == 0 ? 0 : ts.width / 2)
-                while x < reach { line.draw(at: CGPoint(x: x, y: y)); x += ts.width + fontSize * 2 }
-                y += ts.height * 3; row += 1
+                while x < reach {
+                    // The middle of this word, back on the picture.
+                    let mx = x + ts.width / 2, my = y + ts.height / 2
+                    let px = mx * cos(turn) - my * sin(turn) + size.width / 2, py = mx * sin(turn) + my * cos(turn) + size.height / 2
+                    let gx = min(grid - 1, max(0, Int(px / size.width * CGFloat(grid)))), gy = min(grid - 1, max(0, Int(py / size.height * CGFloat(grid))))
+                    let dark = light[gy * grid + gx] < 110
+                    cg.setBlendMode(dark ? .screen : .multiply)
+                    (dark ? onDark : onLight).draw(at: CGPoint(x: x, y: y))
+                    x += ts.width + fontSize * 2
+                }
+                y += ts.height * 2.4; row += 1
             }
+            cg.setBlendMode(.normal)
         }
+    }
+
+    /// Where there is printing, as a soft mask for the mark: 1 on bare paper, low on the words and just round them. A picture that is busy
+    /// nearly everywhere (a photo, a patterned card) gets an even, lighter mark.
+    private static func printing(on cg: CGImage, size: CGSize, cell: CGFloat) -> CGImage? {
+        let w = max(8, min(160, Int(size.width / cell))), h = max(8, min(240, Int(size.height / cell))), k = 4
+        guard let px = GrayPixels.read(cg, w: w * k, h: h * k) else { return nil }
+        var ink = [Bool](repeating: false, count: w * h)
+        for y in 0..<h { for x in 0..<w {
+            var lo = 255, hi = 0
+            for j in 0..<k { for i in 0..<k { let v = Int(px[(y * k + j) * w * k + x * k + i]); lo = min(lo, v); hi = max(hi, v) } }
+            ink[y * w + x] = hi - lo > 45
+        } }
+        let busy = Double(ink.filter { $0 }.count) / Double(ink.count)
+        var out = [UInt8](repeating: 255, count: w * h)
+        for y in 0..<h { for x in 0..<w {
+            var near = false
+            for j in -1...1 where !near { for i in -3...3 where !near { let a = x + i, b = y + j; if a >= 0, a < w, b >= 0, b < h, ink[b * w + a] { near = true } } }
+            // Bottom row first: UIKit's pictures are drawn upside down compared with a mask.
+            out[(h - 1 - y) * w + x] = busy > 0.45 ? 140 : near ? 36 : 255
+        } }
+        guard let d = CGDataProvider(data: Data(out) as CFData) else { return nil }
+        return CGImage(width: w, height: h, bitsPerComponent: 8, bitsPerPixel: 8, bytesPerRow: w, space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.none.rawValue), provider: d, decode: nil, shouldInterpolate: true, intent: .defaultIntent)
     }
 }
 
@@ -2026,7 +2457,7 @@ enum ChainCombine {
             switch r {
             case .file(let d, let ext) where ext.lowercased() == "pdf": pdfs.append(d)
             case .file(let d, let ext) where ChainPayload.isPhoto(ext):
-                guard let i = UIImage(data: d) else { return nil }
+                guard let i = BigPhoto.open(d) else { return nil }
                 images.append(i)
             case .image(let i): images.append(i)
             default: return nil
@@ -2088,7 +2519,7 @@ extension ChainCombine {
             switch r {
             case .image(let i): images.append(i)
             case .file(let d, let ext) where ChainPayload.isPhoto(ext):
-                guard let i = UIImage(data: d) else { return nil }
+                guard let i = BigPhoto.open(d) else { return nil }
                 images.append(i)
             default: return nil
             }
@@ -2109,7 +2540,7 @@ extension ChainCombine {
             switch r {
             case .image(let i): images.append(i)
             case .file(let d, let ext) where ChainPayload.isPhoto(ext):
-                guard let i = UIImage(data: d) else { return nil }
+                guard let i = BigPhoto.open(d) else { return nil }
                 images.append(i)
             default: return nil
             }
@@ -2205,7 +2636,7 @@ enum RunningList {
 
     /// The old sheet plus the new rows. If the new rows start with the sheet's own header line, that line is not
     /// repeated. Blank lines are dropped. Pure, so it is unit-tested.
-    static func merged(existing: String, incoming: String) -> String {
+    static func merged(existing: String, incoming: String, today: Date = Date()) -> String {
         func rows(_ s: String) -> [String] {
             s.components(separatedBy: .newlines).map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
         }
@@ -2228,9 +2659,21 @@ enum RunningList {
         let width = fields(header).count
         var seen = Set<String>()
         var out = [header]
-        for line in (old + new).dropFirst() where line != header {
-            let f = fields(line)
+        // An expense sheet also refuses a receipt it already has under another name, a blank date, and a form's own words.
+        let money = isExpenseHeader(header), names = fields(header)
+        var have: [ExpenseCheck.Row] = []
+        for (i, was) in (old + new).enumerated().dropFirst() where was != header {
+            var line = was, f = fields(line)
             guard width <= 1 || f.count == width else { continue }
+            if money {
+                if i >= old.count || old.isEmpty {
+                    // Compared as it was read: a date we filled in ourselves mustn't make it look like another day's receipt.
+                    let row = ExpenseCheck.row(f, header: names)
+                    if have.contains(where: { ExpenseCheck.same($0, row) }) { continue }
+                    have.append(row)
+                    f = ExpenseCheck.tidied(f, header: names, today: today); line = f.map(cell).joined(separator: ",")
+                } else { have.append(ExpenseCheck.row(f, header: names)) }
+            }
             let key = f.map { $0.lowercased().filter { $0.isLetter || $0.isNumber || $0 == "." } }.joined(separator: "|")
             guard !key.replacingOccurrences(of: "|", with: "").isEmpty, seen.insert(key).inserted else { continue }
             out.append(line)
@@ -2266,9 +2709,12 @@ enum RunningList {
         return out
     }
 
+    /// Asked of iPhone once and kept: the answer never changes, and asking can take seconds (14 s on the build Mac, 22 Dec, with
+    /// Home waiting for it). Views read the sheets with `load()`, off the main thread.
+    private static let base = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: AppGroup.id)
+        ?? FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+    static func load() async -> [Sheet] { await Task.detached(priority: .userInitiated) { all() }.value }
     private static var folder: URL {
-        let base = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: AppGroup.id)
-            ?? FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
         let dir = base.appendingPathComponent("Lists", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         return dir
@@ -2277,8 +2723,36 @@ enum RunningList {
         (try? String(contentsOf: folder.appendingPathComponent(fileName), encoding: .utf8)) ?? ""
     }
     @discardableResult static func write(_ fileName: String, _ text: String) -> Bool {
-        (try? text.write(to: folder.appendingPathComponent(fileName), atomically: true, encoding: .utf8)) != nil
+        // A sheet that is there but can't be read right now reads as empty, and writing then would replace every row it holds.
+        let u = folder.appendingPathComponent(fileName)
+        if FileManager.default.fileExists(atPath: u.path), (try? String(contentsOf: u, encoding: .utf8)) == nil { return false }
+        return (try? text.write(to: folder.appendingPathComponent(fileName), atomically: true, encoding: .utf8)) != nil
     }
+    // The sheet as it was before rows were taken out, for a month: "Undo" still works tomorrow.
+    private static func beforeURL(_ fileName: String) -> URL {
+        let d = base.appendingPathComponent("ListsBefore", isDirectory: true); try? FileManager.default.createDirectory(at: d, withIntermediateDirectories: true); return d.appendingPathComponent(fileName)
+    }
+    static func canPutBack(_ fileName: String, now: Date = Date()) -> Bool {
+        guard let when = (try? beforeURL(fileName).resourceValues(forKeys: [.contentModificationDateKey]))?.contentModificationDate else { return false }
+        return now.timeIntervalSince(when) < 30 * 86_400
+    }
+    /// Takes out rows that repeat a receipt already in the sheet. Returns how many went.
+    @discardableResult static func removeRepeats(_ fileName: String) -> Int {
+        let was = read(fileName), twice = ExpenseCheck.repeats(in: was)
+        guard !twice.isEmpty, (try? was.write(to: beforeURL(fileName), atomically: true, encoding: .utf8)) != nil, write(fileName, ExpenseCheck.without(twice, in: was)) else { return 0 }
+        return twice.count
+    }
+    /// Puts them back. Rows added since stay.
+    @discardableResult static func putBack(_ fileName: String) -> Bool {
+        guard let was = try? String(contentsOf: beforeURL(fileName), encoding: .utf8) else { return false }
+        let old = was.components(separatedBy: .newlines).filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
+        let added = read(fileName).components(separatedBy: .newlines).filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty && !old.contains($0) }
+        guard write(fileName, (old + added).joined(separator: "\n")) else { return false }
+        try? FileManager.default.removeItem(at: beforeURL(fileName)); return true
+    }
+    /// The sheet as rows of cells, for a real spreadsheet file.
+    static func table(_ fileName: String) -> [[String]] { read(fileName).components(separatedBy: .newlines).filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty }.map(fields) }
+
     static func delete(_ fileName: String) { try? FileManager.default.removeItem(at: folder.appendingPathComponent(fileName)) }
 
     /// One saved sheet, as the Sheets screen lists it.
@@ -2286,6 +2760,9 @@ enum RunningList {
         let file: String
         let rows: Int
         let changed: Date
+        /// Rows that repeat a receipt already in it, and whether some taken out can be put back.
+        var repeats = 0
+        var canPutBack = false
         var id: String { file }
         /// The name without ".csv".
         var name: String { (file as NSString).deletingPathExtension }
@@ -2302,8 +2779,9 @@ enum RunningList {
     static func all() -> [Sheet] {
         let files = (try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: [.contentModificationDateKey])) ?? []
         return files.filter { $0.pathExtension.lowercased() == "csv" }.map { u in
-            Sheet(file: u.lastPathComponent, rows: rowCount((try? String(contentsOf: u, encoding: .utf8)) ?? ""),
-                  changed: (try? u.resourceValues(forKeys: [.contentModificationDateKey]))?.contentModificationDate ?? .distantPast)
+            let text = (try? String(contentsOf: u, encoding: .utf8)) ?? ""
+            return Sheet(file: u.lastPathComponent, rows: rowCount(text), changed: (try? u.resourceValues(forKeys: [.contentModificationDateKey]))?.contentModificationDate ?? .distantPast,
+                         repeats: ExpenseCheck.repeats(in: text).count, canPutBack: canPutBack(u.lastPathComponent))
         }.sorted { $0.changed > $1.changed }
     }
 
@@ -2331,7 +2809,7 @@ enum ToolLink {
     static let live = true
     static let page = "https://manan99991.github.io/tenzy/t.html"
 
-    /// The link for a tool. It never carries recipients, reminder times or a PDF password (see `Chain.shareText`).
+    /// The link for a tool. It carries the steps only (see `Chain.withoutOwnWords`).
     static func link(for chain: Chain) -> String? {
         let text = chain.shareText
         guard text.hasPrefix(Chain.prefix), let d = String(text.dropFirst(Chain.prefix.count)).data(using: .utf8) else { return nil }

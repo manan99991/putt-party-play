@@ -9,14 +9,18 @@ enum ChainMotion {
     // MARK: - Frames → MP4
 
     /// Encode a list of frames into an MP4 at `fps`. `size` must have even width/height (H.264 needs it).
-    static func framesToMP4(_ frames: [CGImage], fps: Double, size: CGSize) async -> URL? {
+    static func framesToMP4(_ frames: [CGImage], fps: Double, size: CGSize) async -> URL? { await framesToMP4(frames, fps: fps, size: size) { $0 } }
+
+    /// The same, each frame opened only when it's written (`picture`), so a long one never sits in memory.
+    static func framesToMP4<F>(_ frames: [F], fps: Double, size: CGSize, picture: (F) -> CGImage?) async -> URL? {
         guard !frames.isEmpty, size.width >= 2, size.height >= 2 else { return nil }
         let url = VideoEngine.tempURL("mp4")
         guard let writer = try? AVAssetWriter(outputURL: url, fileType: .mp4) else { return nil }
         let settings: [String: Any] = [
             AVVideoCodecKey: AVVideoCodecType.h264,
             AVVideoWidthKey: Int(size.width),
-            AVVideoHeightKey: Int(size.height)
+            AVVideoHeightKey: Int(size.height),
+            AVVideoColorPropertiesKey: VideoColor.standard
         ]
         let input = AVAssetWriterInput(mediaType: .video, outputSettings: settings)
         input.expectsMediaDataInRealTime = false
@@ -32,14 +36,18 @@ enum ChainMotion {
         writer.startSession(atSourceTime: .zero)
         let ts = Int32(max(1, fps.rounded()))
         for (i, frame) in frames.enumerated() {
-            while !input.isReadyForMoreMediaData { try? await Task.sleep(nanoseconds: 5_000_000) }
-            guard let buffer = pixelBuffer(from: frame, size: size, pool: adaptor.pixelBufferPool) else { continue }
+            var waited = 0
+            while !input.isReadyForMoreMediaData, !Task.isCancelled {
+                try? await Task.sleep(nanoseconds: 5_000_000); waited += 1
+                if waited > 6_000 || writer.status == .failed { writer.cancelWriting(); return nil }
+            }
+            if Task.isCancelled { writer.cancelWriting(); return nil }
+            guard let cg = picture(frame), let buffer = pixelBuffer(from: cg, size: size, pool: adaptor.pixelBufferPool) else { continue }
             adaptor.append(buffer, withPresentationTime: CMTime(value: Int64(i), timescale: ts))
         }
         input.markAsFinished()
-        await withCheckedContinuation { (cont: CheckedContinuation<Void, Never>) in
-            writer.finishWriting { cont.resume() }
-        }
+        nonisolated(unsafe) let w = writer
+        _ = await Deadline.wait(for: .export, 60) { await withCheckedContinuation { (cont: CheckedContinuation<Void, Never>) in w.finishWriting { cont.resume() } } }
         return writer.status == .completed ? url : nil
     }
 

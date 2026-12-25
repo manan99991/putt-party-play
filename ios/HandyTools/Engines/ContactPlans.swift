@@ -13,8 +13,8 @@ enum ContactPlans {
 
     static func registerCategory() -> UNNotificationCategory {
         UNNotificationCategory(identifier: category, actions: [
-            UNNotificationAction(identifier: callAction, title: "Call", options: [.foreground]),
-            UNNotificationAction(identifier: goAction, title: "Directions", options: [.foreground]),
+            UNNotificationAction(identifier: callAction, title: L("Call"), options: [.foreground]),
+            UNNotificationAction(identifier: goAction, title: L("Directions"), options: [.foreground]),
         ], intentIdentifiers: [], options: [])
     }
 
@@ -31,13 +31,14 @@ enum ContactPlans {
     /// The drive time from here to the address, in minutes, or nil when it can't be worked out right now.
     static func driveMinutes(to address: String, from here: CLLocation?) async -> Int? {
         guard let here, !address.isEmpty,
-              let place = try? await CLGeocoder().geocodeAddressString(address.replacingOccurrences(of: "\n", with: ", ")).first,
+              let place = await Deadline.wait(for: .network, 10, { try? await CLGeocoder().geocodeAddressString(address.replacingOccurrences(of: "\n", with: ", ")).first }) ?? nil,
               let dest = place.location else { return nil }
         let req = MKDirections.Request()
         req.source = MKMapItem(placemark: MKPlacemark(coordinate: here.coordinate))
         req.destination = MKMapItem(placemark: MKPlacemark(coordinate: dest.coordinate))
         req.transportType = .automobile
-        guard let eta = try? await MKDirections(request: req).calculateETA() else { return nil }
+        nonisolated(unsafe) let trip = req
+        guard let eta = await Deadline.wait(for: .network, 10, { try? await MKDirections(request: trip).calculateETA() }) ?? nil else { return nil }
         return max(1, Int((eta.expectedTravelTime / 60).rounded()))
     }
 
@@ -73,7 +74,7 @@ enum ContactPlans {
                              leaving: Bool, at: Date?, id: String) {
         let m = ContactBook.planMessage(p, kind: kind, start: start, travelMinutes: travel, note: note, leaving: leaving)
         let c = UNMutableNotificationContent()
-        c.title = (at == nil || id.hasPrefix("plan-test") ? "Test · " : "") + m.title
+        c.title = (at == nil || id.hasPrefix("plan-test") ? AlertWords.test : "") + m.title
         c.body = m.body; c.sound = .default
         c.categoryIdentifier = category
         var info: [String: String] = ["open": "contacts", "contact": p.id]

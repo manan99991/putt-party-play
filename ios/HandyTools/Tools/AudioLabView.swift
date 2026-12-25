@@ -12,7 +12,7 @@ struct AudioLabView: View {
     @StateObject private var tone = ToneGenerator()
     @State private var preset = 0
     @State private var a4: Double = 440
-    private let presets: [(String, [Int])] = [("Chromatic", []), ("Guitar", [40, 45, 50, 55, 59, 64]), ("Bass", [28, 33, 38, 43]), ("Ukulele", [67, 60, 64, 69]), ("Violin", [55, 62, 69, 76])]
+    private let presets = TuneGuide.tunings
     @State private var ejecting = false
     // guided tuning: one string at a time
     @State private var guideIdx = 0
@@ -53,7 +53,7 @@ struct AudioLabView: View {
     private var tunerPanel: some View {
         VStack(spacing: HandySpacing.s12) {
             HandyFlow(spacing: HandySpacing.s8) {
-                ForEach(0..<presets.count, id: \.self) { i in HChip(text: presets[i].0, selected: preset == i) { preset = i; guideIdx = 0; tuned = []; holdSince = nil } }
+                ForEach(0..<presets.count, id: \.self) { i in HChip(text: L(presets[i].0), selected: preset == i) { preset = i; guideIdx = 0; tuned = []; holdSince = nil } }
             }
             let inTune = abs(tuner.cents) < 5 && tuner.clarity > 0.85
             ZStack {

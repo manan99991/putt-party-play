@@ -1,5 +1,22 @@
 import Foundation
 
+/// A finished file under the name a person should see, in a folder of its own. 21 Dec: results went to one shared folder
+/// by name, so two recordings called the same gave the same result twice (the second replaced the first), and making a
+/// new one replaced the file a person was just sending.
+enum ResultFile {
+    static func place(_ temp: URL, as name: String) -> URL {
+        let u = spot(name)
+        return (try? FileManager.default.moveItem(at: temp, to: u)) != nil ? u : temp
+    }
+    /// Where to write a new file with this name. Never the same place twice.
+    static func spot(_ name: String) -> URL {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("out-\(UUID().uuidString.prefix(8))", isDirectory: true)
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        let clean = name.components(separatedBy: CharacterSet(charactersIn: "/\\:")).joined(separator: "-").trimmingCharacters(in: .whitespacesAndNewlines)
+        return dir.appendingPathComponent(clean.isEmpty ? "Tenzy" : clean)
+    }
+}
+
 /// One way in for every audio tool: the picked file is copied somewhere we can keep reading it, WhatsApp /
 /// Telegram voice notes (Ogg-Opus — even when saved with no or a wrong file ending) are decoded so the phone can
 /// play and edit them, and the name is shown the way a person wrote it ("DON%25E2%2580%2599T" → "DON’T").

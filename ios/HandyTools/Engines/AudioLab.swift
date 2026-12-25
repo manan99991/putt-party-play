@@ -18,8 +18,9 @@ enum Pitch {
     static func frequency(midi: Int, a4: Double = 440) -> Double { a4 * pow(2, Double(midi - 69) / 12) }
 
     /// Fundamental frequency of a mono buffer via normalized autocorrelation (McLeod-style peak pick).
+    /// From 29 Hz: a bass guitar's low E is 41 Hz, dropped to D 37, and a five-string's B 31 (it began at 50, and a bass wasn't heard at all).
     /// Returns nil when the signal is too quiet or too noisy to trust (clarity < 0.85).
-    static func detect(_ x: [Float], sampleRate: Double, minHz: Double = 50, maxHz: Double = 1500) -> (hz: Double, clarity: Double)? {
+    static func detect(_ x: [Float], sampleRate: Double, minHz: Double = 29, maxHz: Double = 1500) -> (hz: Double, clarity: Double)? {
         let n = x.count
         guard n >= 1024 else { return nil }
         var rms: Float = 0
@@ -184,10 +185,8 @@ enum Pitch {
         }
     }
     private func begin() {
-        let session = AVAudioSession.sharedInstance()
-        if MicCheck.onCall { MicCheck.announce(.onCall); return }
-        try? session.setCategory(.playAndRecord, options: [.defaultToSpeaker, .mixWithOthers])
-        try? session.setActive(true)
+        guard MicCheck.open(options: [.defaultToSpeaker, .mixWithOthers]) else { MicCheck.announce(.busy); return }
+        hush = MicCheck.Hush()
         let input = engine.inputNode
         let fmt = input.outputFormat(forBus: 0)
         guard fmt.sampleRate > 0 else { MicCheck.announce(MicCheck.diagnose()); return }
@@ -195,11 +194,12 @@ enum Pitch {
         input.installSendableTap(bufferSize: 4096, format: fmt) { [weak self] buf, _ in
             guard let ch = buf.floatChannelData?[0] else { return }
             let samples = Array(UnsafeBufferPointer(start: ch, count: Int(buf.frameLength)))
-            let r = Pitch.detect(samples, sampleRate: rate)
-            Task { @MainActor in self?.publish(r) }
+            let r = Pitch.detect(samples, sampleRate: rate), top = MicCheck.loudest(buf)
+            Task { @MainActor in guard let self else { return }; if self.hush.hears(top) { MicCheck.announce(.silent) }; self.publish(r) }
         }
-        try? engine.start()
+        do { try engine.start() } catch { input.removeTap(onBus: 0); MicCheck.announce(MicCheck.diagnose()) }
     }
+    private var hush = MicCheck.Hush()
     private func publish(_ r: (hz: Double, clarity: Double)?) {
         guard let r else { clarity = max(0, clarity - 0.2); return }
         smooth = smooth == 0 ? r.hz : (abs(r.hz - smooth) / smooth > 0.06 ? r.hz : smooth * 0.6 + r.hz * 0.4)

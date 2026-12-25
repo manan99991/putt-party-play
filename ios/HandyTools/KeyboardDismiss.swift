@@ -54,6 +54,10 @@ final class KeyboardDismiss: NSObject, UIGestureRecognizerDelegate {
     nonisolated func gestureRecognizer(_ g: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {
         MainActor.assumeIsolated {
             guard KeyboardDismiss.shared.keyboardUp else { return false }
+            // Nor in an alert: it slides down as the keyboard goes, out from under the finger, and its button never felt the tap. (23 Dec: "Open"
+            // on the PDF password question did nothing the first time.) An alert puts its own keyboard away when it's answered.
+            var r: UIResponder? = touch.view
+            while let cur = r { if cur is UIAlertController { return false }; r = cur.next }
             var v = touch.view
             while let cur = v {
                 if cur is UITextField || cur is UITextView || cur is UISearchBar { return false }

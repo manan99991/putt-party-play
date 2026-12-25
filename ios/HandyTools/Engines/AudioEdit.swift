@@ -25,6 +25,7 @@ enum AudioEdit {
         var minSilence: Double = 0.5           // only gaps at least this long are cut
         var keepPause: Double = 0              // seconds of each cut gap left in, so speech still breathes
         var normalize: Bool = false            // bring the voice to a steady, clear level
+        var cutOut: Bool = false               // take the chosen part OUT and join what's on either side of it
     }
 
     enum Failure: Error {
@@ -98,13 +99,13 @@ enum AudioEdit {
 
         /// Gain that brings the spoken / played parts of `from…to` to a clear, steady level (-20 dBFS RMS),
         /// between -6 dB and +15 dB. 1 means "already right".
-        func boost(from: Double, to: Double) -> Float {
+        func boost(from: Double, to: Double, lowest: Double = -6) -> Float {
             let thr = Float(pow(10, quietDB / 20))
             var sum = 0.0, n = 0
             for w in idx(from)..<max(idx(from), idx(to)) where env[w] >= thr { sum += Double(env[w] * env[w]); n += 1 }
             guard n > 0 else { return 1 }
             let level = 10 * log10(sum / Double(n))
-            var g = min(15, max(-6, -20 - level))
+            var g = min(15, max(lowest, -20 - level))
             if abs(g) < 1 { g = 0 }
             return Float(pow(10, g / 20))
         }
@@ -272,14 +273,18 @@ enum AudioEdit {
         let from = max(0, min(duration, o.start))
         let to = (o.end <= 0 || o.end > duration) ? duration : max(from, o.end)
         guard to > from else { return [] }
-        guard o.removeSilence, let a = analysis else { return [from..<to] }
-        var kept: [Range<Double>] = [], pos = from
-        for p in a.pauses(from: from, to: to, minSilence: o.minSilence, keep: o.keepPause,
-                          thresholdDB: o.silenceThresholdDB) {
-            if p.lowerBound > pos { kept.append(pos..<p.lowerBound) }
-            pos = max(pos, p.upperBound)
+        let parts = (o.cutOut ? [0..<from, to..<duration] : [from..<to]).filter { !$0.isEmpty }
+        guard o.removeSilence, let a = analysis else { return parts }
+        var kept: [Range<Double>] = []
+        for part in parts {
+            var pos = part.lowerBound
+            for p in a.pauses(from: part.lowerBound, to: part.upperBound, minSilence: o.minSilence, keep: o.keepPause,
+                              thresholdDB: o.silenceThresholdDB) {
+                if p.lowerBound > pos { kept.append(pos..<p.lowerBound) }
+                pos = max(pos, p.upperBound)
+            }
+            if pos < part.upperBound { kept.append(pos..<part.upperBound) }
         }
-        if pos < to { kept.append(pos..<to) }
         return kept
     }
 

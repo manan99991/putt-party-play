@@ -53,20 +53,8 @@ enum MemoryEngine {
     /// Load one asset once, then read its text and recognise what it shows. Also caches a compact
     /// thumbnail so the source can be shown later without photo permission. Returns nil only when the
     /// image itself couldn't be loaded (so the caller retries later).
-    private static func readAsset(_ asset: PHAsset) async -> Read? {
-        let mgr = PHImageManager.default()
-        let opt = PHImageRequestOptions()
-        opt.deliveryMode = .highQualityFormat
-        opt.isNetworkAccessAllowed = true
-        opt.resizeMode = .fast
-        let image: UIImage? = await withCheckedContinuation { cont in
-            var resumed = false
-            mgr.requestImage(for: asset, targetSize: CGSize(width: 1400, height: 1400), contentMode: .aspectFit, options: opt) { im, info in
-                if let degraded = info?[PHImageResultIsDegradedKey] as? Bool, degraded { return }
-                if !resumed { resumed = true; cont.resume(returning: im) }
-            }
-        }
-        guard let image else { return nil }
+    private static func readAsset(_ asset: PHAsset, cloud: Bool = true) async -> Read? {
+        guard let image = await Deadline.run(25, { await PhotoFetch.picture(asset, size: CGSize(width: 1400, height: 1400), cloud: cloud) }) ?? nil else { return nil }
         persistThumb(image, id: asset.localIdentifier)
         let text = await AIEngine.recognizeText(image) ?? ""
         let (labels, colors) = analyze(image)
@@ -79,7 +67,7 @@ enum MemoryEngine {
         var labels: [String] = []
         let req = VNClassifyImageRequest()
         let handler = VNImageRequestHandler(cgImage: cg, options: [:])
-        try? handler.perform([req])
+        try? handler.look([req])
         if let obs = req.results {
             labels = obs.filter { $0.confidence > 0.20 }.prefix(16)
                 .map { $0.identifier.lowercased().replacingOccurrences(of: "_", with: " ") }
@@ -227,7 +215,7 @@ enum MemoryEngine {
         // Read ONLY the new/changed photos. Progress is over this delta (e.g. "12"), never the whole
         // library, so the slow first build is the only slow pass — later opens just pick up what's new.
         let total = todo.count
-        var done = 0, sinceSave = 0
+        var done = 0, sinceSave = 0, silent = 0     // iCloud asked in vain this many times running: after three, only what's on the phone is read this time
         for a in todo {
             // Stop cleanly when told to (leaving, background time up) — what's read so far is saved below.
             if Task.isCancelled { break }
@@ -237,7 +225,9 @@ enum MemoryEngine {
             let mod = a.modificationDate ?? a.creationDate ?? .distantPast
             let shot = a.mediaSubtypes.contains(.photoScreenshot)
             let vid = a.mediaType == .video
-            if let r = await readAsset(a) {
+            let read = await readAsset(a, cloud: silent < 3)
+            silent = read == nil ? silent + 1 : silent >= 3 ? silent : 0
+            if let r = read {
                 cache[a.localIdentifier] = Entry(id: a.localIdentifier, date: a.creationDate ?? .distantPast, text: r.text,
                                                  modified: mod, readOK: true, labels: r.labels, colors: r.colors, isScreenshot: shot, isVideo: vid)
                 sinceSave += 1
@@ -328,6 +318,16 @@ enum MemoryEngine {
         return scored.sorted { $0.1 > $1.1 }.prefix(top).map { $0.0 }
     }
 
+    /// A search with a time in it ("beach last summer", "Rechnung März 2024"): only that time is looked through; a time alone gives
+    /// everything from it, newest first.
+    static func find(_ query: String, in entries: [Entry], top: Int = 200, now: Date = Date()) -> [Match] {
+        let (when, rest) = WhenWords.read(query, now: now)
+        guard let when else { return search(query, in: entries, top: top) }
+        let there = entries.filter { $0.date >= when.start && $0.date < when.end }
+        if tokens(rest).isEmpty { return there.sorted { $0.date > $1.date }.prefix(top).map { Match(entry: $0, reason: dateString($0.date)) } }
+        return search(rest, in: there, top: top)
+    }
+
     static func wordIn(_ text: String, _ w: String) -> Bool {
         text.range(of: "(?<![\\p{L}\\p{N}])" + NSRegularExpression.escapedPattern(for: w) + "(?![\\p{L}\\p{N}])", options: .regularExpression) != nil
     }
@@ -404,29 +404,13 @@ enum MemoryEngine {
     static func thumbnail(id: String, size: CGFloat = 120) async -> UIImage? {
         if let cached = cachedThumbnail(id: id) { return cached }
         guard let asset = PHAsset.fetchAssets(withLocalIdentifiers: [id], options: nil).firstObject else { return nil }
-        let mgr = PHImageManager.default()
-        let opt = PHImageRequestOptions(); opt.deliveryMode = .highQualityFormat; opt.isNetworkAccessAllowed = true
-        return await withCheckedContinuation { cont in
-            var resumed = false
-            mgr.requestImage(for: asset, targetSize: CGSize(width: size, height: size), contentMode: .aspectFill, options: opt) { im, info in
-                if let degraded = info?[PHImageResultIsDegradedKey] as? Bool, degraded { return }
-                if !resumed { resumed = true; cont.resume(returning: im) }
-            }
-        }
+        return await PhotoFetch.picture(asset, size: CGSize(width: size, height: size), fill: true)
     }
 
     /// The full-resolution source photo, for the viewer. Falls back to the cached thumbnail.
     static func fullImage(id: String) async -> UIImage? {
         guard let asset = PHAsset.fetchAssets(withLocalIdentifiers: [id], options: nil).firstObject else { return cachedThumbnail(id: id) }
-        let mgr = PHImageManager.default()
-        let opt = PHImageRequestOptions(); opt.deliveryMode = .highQualityFormat; opt.isNetworkAccessAllowed = true
-        let img: UIImage? = await withCheckedContinuation { cont in
-            var resumed = false
-            mgr.requestImage(for: asset, targetSize: PHImageManagerMaximumSize, contentMode: .aspectFit, options: opt) { im, info in
-                if let degraded = info?[PHImageResultIsDegradedKey] as? Bool, degraded { return }
-                if !resumed { resumed = true; cont.resume(returning: im) }
-            }
-        }
+        let img = await PhotoFetch.picture(asset, size: PHImageManagerMaximumSize)
         return img ?? cachedThumbnail(id: id)
     }
 }

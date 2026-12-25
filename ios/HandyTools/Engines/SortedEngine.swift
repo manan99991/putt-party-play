@@ -19,9 +19,17 @@ enum SortedEngine {
 
     static func dates(in text: String) -> [Date] {
         guard let det = try? NSDataDetector(types: NSTextCheckingResult.CheckingType.date.rawValue) else { return [] }
-        var out: [Date] = []
+        var out: [Date] = [], times: [Date] = []
         det.enumerateMatches(in: text, range: NSRange(text.startIndex..., in: text)) { m, _, _ in
-            if let d = m?.date { out.append(d) }
+            guard let m, let d = m.date, let r = Range(m.range, in: text) else { return }
+            // "Time: 2:30 PM" on a line of its own is a time, not today: it belongs to the day found beside it.
+            if String(text[r]).range(of: #"^\s*(at\s+)?\d{1,2}([:.]\d{2})?\s*([ap]\.?m\.?)?\s*$"#, options: [.regularExpression, .caseInsensitive]) != nil { times.append(d) } else { out.append(d) }
+        }
+        guard !out.isEmpty else { return times }
+        if let t = times.first, times.count == 1 {
+            let cal = Calendar.current, h = cal.dateComponents([.hour, .minute], from: t)
+            // Only a day without a time of its own (they come back as noon) takes it.
+            out = out.map { cal.component(.hour, from: $0) == 12 && cal.component(.minute, from: $0) == 0 ? cal.date(bySettingHour: h.hour ?? 12, minute: h.minute ?? 0, second: 0, of: $0) ?? $0 : $0 }
         }
         return out
     }
@@ -34,16 +42,12 @@ enum SortedEngine {
     }
 
     static func amount(in text: String) -> String? {
-        let pattern = #"[$£€]\s?\d[\d,]*(?:\.\d{2})?"#
-        guard let re = try? NSRegularExpression(pattern: pattern) else { return nil }
-        let matches = re.matches(in: text, range: NSRange(text.startIndex..., in: text))
-            .compactMap { Range($0.range, in: text).map { String(text[$0]) } }
         // Prefer the largest-looking amount (usually the total).
-        return matches.max { numeric($0) < numeric($1) }
+        BillMoney.all(in: text).max { numeric($0) < numeric($1) }
     }
 
     private static func numeric(_ s: String) -> Double {
-        Double(s.filter { $0.isNumber || $0 == "." }) ?? 0
+        BillMoney.split(s)?.value ?? 0
     }
 
     static func guessKind(_ text: String) -> String {
@@ -67,8 +71,9 @@ enum SortedEngine {
         // not just any date or the biggest number on the page.
         let smart = ScanSmart.read(text)
         let due = smart.due ?? keyDate(in: text)
-        let sym = ["$", "£", "€", "₹"].first { text.contains($0) } ?? ""
-        let amt = smart.amount.map { sym + String(format: "%.2f", $0) } ?? amount(in: text)
+        // As it's printed, sign and all ("1.234,56 €"), when the line that says what to pay has it.
+        let printed = BillMoney.all(in: text)
+        let amt = smart.amount.map { v in printed.first { abs((BillMoney.split($0)?.value ?? -1) - v) < 0.006 } ?? (printed.first.flatMap(BillMoney.split)?.sign ?? "") + String(format: "%.2f", v) } ?? amount(in: text)
         var summary = "Pulled the key details from the scan."
         if due != nil && amt != nil { summary = "Looks like something to pay by the date below — check the amount and deadline." }
         else if due != nil { summary = "There's a date on this — added below so you can calendar it." }

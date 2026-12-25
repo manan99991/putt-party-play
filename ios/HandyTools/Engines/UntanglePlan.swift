@@ -70,7 +70,7 @@ enum UntanglePlan {
         var end: Date { start.addingTimeInterval(TimeInterval(totalMinutes * 60)) }
     }
 
-    struct Situation: Equatable {
+    struct Situation: Equatable, Codable {
         var unwell = false
         var lowEnergy = false
         var stuckInBed = false
@@ -78,7 +78,7 @@ enum UntanglePlan {
         var energy: Energy { lowEnergy || unwell ? .low : .normal }
     }
 
-    struct Plan: Equatable {
+    struct Plan: Equatable, Codable {
         var steps: [Step]
         var situation: Situation
         var detail: Detail
@@ -98,20 +98,38 @@ enum UntanglePlan {
 
     // MARK: - Reading the dump
 
-    private static let unwellWords = ["not feeling well", "not well", "sick", "unwell", "ill", "fever", "cold", "flu", "headache",
+    private static let unwellWords = ["not feeling well", "not well", "sick", "unwell", "ill", "fever", "a cold", "have cold", "caught cold", "flu", "headache",
                                       "migraine", "cough", "sore throat", "nausea", "throwing up", "stomach", "pain", "hurts", "under the weather"]
     private static let lowWords = ["tired", "exhausted", "no energy", "drained", "lazy", "can't be bothered", "unmotivated",
                                    "overwhelmed", "low", "burnt out", "burned out", "sleepy", "don't feel like"]
     private static let bedWords = ["get out of bed", "can't get up", "cant get up", "in bed", "stay in bed", "still in bed", "get up"]
     private static let rushWords = ["asap", "hurry", "rush", "only have", "short on time", "quick", "in an hour", "before work"]
 
+    /// Is the person themselves unwell? Only then does the plan slow down and say so. 22 Dec: "buy cold drinks", "book a flu shot",
+    /// "my mom is sick" and "not sick any more" all counted as being ill.
+    static func isUnwell(_ text: String) -> Bool {
+        let plain = text.lowercased().replacingOccurrences(of: "\u{2019}", with: "'")
+        return plain.components(separatedBy: CharacterSet(charactersIn: "\n.,;!?")).flatMap { $0.components(separatedBy: " and ") }.contains { part in
+            var c = part
+            for p in [#"\bflu (?:shot|jab|vaccine|vaccination)s?\b"#, #"\bsick (?:of|leave|note|days?|pay)\b"#, #"\bpain (?:au|aux)\b"#, #"\ba cold (?=[a-z])(?!and\b|but\b|so\b|since\b|today\b|again\b|that\b|which\b|for\b|from\b|because\b|coming\b)"#,
+                      #"\b(?:not|no longer|never|isn't|aren't|without|no) (?:feeling |really |a |any )?(?:sick|ill|unwell|fever|headache|pain|flu)\b"#,
+                      #"^\s*ill (?=[a-z])"#] {   // "ill go to the shop" is "I'll" typed fast
+                c = c.replacingOccurrences(of: p, with: " ", options: .regularExpression)
+            }
+            guard has(c, unwellWords) else { return false }
+            let me = has(c, ["i", "i'm", "im", "i've", "ive", "me", "myself"])
+            return me || !has(c, ["mom", "mum", "mother", "dad", "father", "son", "daughter", "kid", "kids", "child", "children", "baby", "wife", "husband", "partner", "brother", "sister", "grandma", "grandpa",
+                                  "friend", "neighbor", "neighbour", "boss", "colleague", "dog", "cat", "he", "she", "they", "he's", "she's", "they're", "his", "her", "their"])
+        }
+    }
+
     /// Words that are a state, not a task — they shape the plan but don't become a step.
     static func isStateLine(_ s: String) -> Bool {
-        let states = unwellWords + lowWords + bedWords + ["feeling", "i feel", "feel awful", "feel terrible", "feel rough", "feel bad", "feel like crap", "mood", "awful", "terrible"]
+        let states = lowWords + bedWords + ["feeling", "i feel", "feel awful", "feel terrible", "feel rough", "feel bad", "feel like crap", "mood", "awful", "terrible"]
         let taskVerbs = ["buy", "get", "pick up", "call", "book", "clean", "finish", "send", "pay", "shower", "cook", "go to", "take", "make", "do"]
         let l = s.lowercased()
         if has(l, bedWords) && l.split(separator: " ").count <= 7 { return true }   // "can't get out of bed" is a state
-        return has(l, states) && !has(l, taskVerbs) && l.split(separator: " ").count <= 9
+        return (has(l, states) || isUnwell(l)) && !has(l, taskVerbs) && l.split(separator: " ").count <= 9
     }
 
     /// Whole-word / whole-phrase match, so "low" doesn't fire on "follow" and "ill" not on "pillow".
@@ -124,7 +142,7 @@ enum UntanglePlan {
 
     static func situation(of text: String) -> Situation {
         var s = Situation()
-        s.unwell = has(text, unwellWords)
+        s.unwell = isUnwell(text)
         s.lowEnergy = has(text, lowWords)
         s.stuckInBed = has(text, bedWords)
         s.shortOnTime = has(text, rushWords)
@@ -181,9 +199,10 @@ enum UntanglePlan {
         var steps: [Step] = lines.map { line in
             let k = kind(of: line)
             var s = Step(title: tidy(line), kind: k, minutes: minutes(for: k, detail: detail, energy: energy),
-                         why: "", feel: feel(for: k), substeps: substeps(for: k), items: items(in: line))
+                         why: "", feel: feel(for: k), substeps: substeps(for: k, unwell: sit.unwell), items: items(in: line))
             if k.needsTrip { s.tripMinutes = tripMinutes * 2 }
             s.fixedAt = clock(in: line, after: start)
+            if let m = length(in: line) { s.minutes = m }
             return s
         }
         // Not well → care comes first, and medicine becomes part of any trip out.
@@ -334,6 +353,29 @@ enum UntanglePlan {
         let from = min(now, plan.steps[i].start)
         retime(&plan, from: from)
     }
+    /// "45 min", "for an hour", "1h 30m", "2 hours" written in a line: how long it takes. A time of day isn't a length. Pure.
+    static func length(in line: String) -> Int? {
+        let l = line.lowercased(); func has(_ p: String) -> Bool { l.range(of: p, options: .regularExpression) != nil }
+        if has(#"\b(in|within|every) (an?|\d+) ?(h|hr|hour|m|min|minute)s?\b"#) { return nil }
+        if has(#"\bhalf an hour\b"#) { return 30 }; if has(#"\b(an|one) hour and a half\b"#) { return 90 }; if has(#"\b(for )?an hour\b"#) { return 60 }
+        guard let r = l.range(of: #"\b(\d+(?:[.,]5)?)\s?(?:h|hrs?|hours?)(?:\s?(?:and )?(\d{1,2})\s?(?:m|min|mins|minutes)?)?\b|\b(\d{1,3})\s?(?:m|min|mins|minutes)\b"#, options: .regularExpression) else { return nil }
+        let part = String(l[r]), nums = part.replacingOccurrences(of: ",", with: ".").split { !$0.isNumber && $0 != "." }.compactMap { Double($0) }
+        guard let a = nums.first else { return nil }
+        let m = part.range(of: #"\d\s?h"#, options: .regularExpression) != nil ? Int(a * 60 + (nums.count > 1 ? nums[1] : 0)) : Int(a)
+        return (1...720).contains(m) ? m : nil
+    }
+    /// How long a step takes, set by hand; what comes after moves along.
+    static func setLength(_ plan: inout Plan, _ id: UUID, _ minutes: Int) {
+        guard let i = plan.steps.firstIndex(where: { $0.id == id }) else { return }
+        plan.steps[i].minutes = min(720, max(5, minutes))
+        retime(&plan, from: plan.remaining.map(\.start).min() ?? plan.startAt)
+    }
+    /// Minutes with nothing planned before a step that has its own time.
+    static func free(before s: Step, in p: Plan) -> Int? {
+        guard let i = p.steps.firstIndex(where: { $0.id == s.id }), i > 0, p.steps[i].status != .skipped, let was = p.steps[..<i].last(where: { $0.status != .skipped && $0.status != .done }) else { return nil }
+        let m = Int(s.start.timeIntervalSince(was.end) / 60); return m >= 10 ? m : nil
+    }
+
     static func move(_ plan: inout Plan, from: IndexSet, to: Int, now: Date = Date()) {
         var s = plan.steps
         let moving = from.sorted().map { s[$0] }
@@ -379,11 +421,11 @@ enum UntanglePlan {
         }
     }
 
-    static func substeps(for k: Kind) -> [String] {
+    static func substeps(for k: Kind, unwell: Bool) -> [String] {
         switch k {
-        case .hygiene: return ["Warm water, not hot, if you're unwell", "Clean, comfy clothes after", "Drink a glass of water"]
-        case .groceries: return ["Check the fridge and write the list first", "Go to the nearest store — the map below shows them", "Easy foods if you're unwell: soup, fruit, crackers, tea"]
-        case .pharmacy: return ["Ask the pharmacist what suits your symptoms", "Check what you already have at home first"]
+        case .hygiene: return (unwell ? ["Warm water, not hot, if you're unwell"] : []) + ["Clean, comfy clothes after", "Drink a glass of water"]
+        case .groceries: return ["Check the fridge and write the list first", "Go to the nearest store — the map below shows them"] + (unwell ? ["Easy foods if you're unwell: soup, fruit, crackers, tea"] : [])
+        case .pharmacy: return [unwell ? "Ask the pharmacist what suits your symptoms" : "Ask the pharmacist anything you're unsure about", "Check what you already have at home first"]
         case .work: return ["Pick the ONE thing that matters most today", "Phone face-down, start a focus timer", "Stop at a natural break and note where you left off"]
         case .chores: return ["Set a timer — stop when it rings", "Start with the spot you see most"]
         case .food: return ["Keep it simple", "Water with it"]
@@ -433,5 +475,24 @@ enum UntanglePlan {
             for it in s.items { lines.append("     • \(it)") }
         }
         return lines.joined(separator: "\n")
+    }
+}
+
+extension UntanglePlan {
+    /// The plan as it stands, kept until its day is over: closing Tenzy no longer loses it.
+    private static var kept: URL { FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("plan-my-day.json") }
+    private struct Kept: Codable { var plan: Plan; var words: String }
+    static func keep(_ p: Plan?, words: String, at url: URL? = nil) {
+        guard let p else { try? FileManager.default.removeItem(at: url ?? kept); return }
+        try? FileManager.default.createDirectory(at: (url ?? kept).deletingLastPathComponent(), withIntermediateDirectories: true)
+        try? JSONEncoder().encode(Kept(plan: p, words: words)).write(to: url ?? kept, options: .atomic)
+    }
+    static func last(_ now: Date = Date(), at url: URL? = nil) -> (plan: Plan, words: String)? {
+        guard let d = try? Data(contentsOf: url ?? kept), let k = try? JSONDecoder().decode(Kept.self, from: d), k.plan.finishAt > now.addingTimeInterval(-3 * 3600), !k.plan.remaining.isEmpty else { return nil }
+        return (k.plan, k.words)
+    }
+    /// What goes into the calendar: every step still to do, at its time. Rests stay out.
+    static func events(_ p: Plan) -> [(title: String, start: Date, end: Date, notes: String)] {
+        p.remaining.filter { !$0.isRest }.map { ($0.title, $0.start, $0.end, $0.items.map { "• " + $0 }.joined(separator: "\n")) }
     }
 }

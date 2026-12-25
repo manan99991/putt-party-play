@@ -4,6 +4,7 @@ import UIKit
 import UniformTypeIdentifiers
 import AVFoundation
 import AppIntents
+import UserNotifications
 
 /// 14 Dec (Manan, after a .vob picked from Home's File tile said "Tenzy couldn't open that file"): "No matter what the
 /// entry point to the app is, we should handle it by offering to open the file first, then all the options they might be
@@ -16,7 +17,24 @@ import AppIntents
 enum FileLanding {
     /// Copies a picked or opened file into Tenzy's own folder (it may only be readable for a moment), name kept.
     /// A file already inside Tenzy (iOS's Inbox copy, a staged copy) is used where it is.
+    /// One whose name says nothing about it (".img", ".bin", no ending) gets the ending of what it really is (FileSniff).
     nonisolated static func stage(_ url: URL) -> URL? {
+        guard let u = brought(url) else { return nil }
+        let was = u.pathExtension.lowercased()
+        guard FileSniff.vague.contains(was) || FileKind.of(ext: was) == .other && UTType(filenameExtension: was)?.isDeclared != true, let real = FileSniff.ext(of: u) else { return u }
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("landed-\(UUID().uuidString.prefix(8))", isDirectory: true)
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        let stem = FileSniff.vague.contains(was) ? u.deletingPathExtension().lastPathComponent : u.lastPathComponent
+        let named = dir.appendingPathComponent((stem.isEmpty ? "File" : stem) + "." + real)
+        return (try? FileManager.default.copyItem(at: u, to: named)) != nil ? named : u
+    }
+    /// A picture as every photo tool takes it: the file itself when it's a JPEG, PNG or HEIC (hidden details kept), anything else opened.
+    /// What it is comes from the file, not its name.
+    nonisolated static func photo(_ u: URL) -> (small: UIImage, item: ChainPayload)? {
+        guard let real = FileSniff.pictureExt(u), let d = try? Data(contentsOf: u), let small = UIImage.downsampled(d, maxDimension: 2048) else { return nil }
+        return (small, ChainPayload.isPhoto(real) ? .file(d, ext: real) : .image(BigPhoto.open(d) ?? small))
+    }
+    nonisolated private static func brought(_ url: URL) -> URL? {
         let fm = FileManager.default
         let home = URL(fileURLWithPath: NSHomeDirectory()).standardizedFileURL.path
         if url.standardizedFileURL.path.hasPrefix(home), fm.isReadableFile(atPath: url.path) { return url }
@@ -32,18 +50,29 @@ enum FileLanding {
 
     /// The file page for these files. One file: its own page. Several: one page that lists them all.
     nonisolated static func given(for urls: [URL]) -> Given {
-        let staged = urls.compactMap { stage($0) }
+        let all = urls.compactMap { stage($0) }, bad = all.count > 1 ? all.filter { FileHealth.fault($0) != nil } : []
+        // Broken ones among several are named and left out; when all of them are, the page says that.
+        guard bad.isEmpty || bad.count == all.count else { var g = page(for: all.filter { !bad.contains($0) }); g.leftOut = bad.map(\.lastPathComponent); return g }
+        if !bad.isEmpty { var g = other(bad[0]); g.fault = .damaged; g.leftOut = bad.map(\.lastPathComponent); return g }
+        return page(for: all, asked: urls)
+    }
+    nonisolated private static func page(for staged: [URL], asked urls: [URL] = []) -> Given {
         if staged.count > 1 {
             // Several photos and nothing else: the photo page that already handles many (collage, one PDF, GIF…).
-            if staged.allSatisfy({ FileKind.of(ext: $0.pathExtension) == .image && ChainPayload.isPhoto($0.pathExtension) }),
-               let first = try? Data(contentsOf: staged[0]) {
-                let rest = staged.dropFirst().compactMap { u -> (UIImage, ChainPayload)? in
-                    guard let d = try? Data(contentsOf: u), let small = UIImage.downsampled(d, maxDimension: 2048) else { return nil }
-                    return (small, .file(d, ext: u.pathExtension.lowercased()))
-                }
-                var g = Given(payload: .file(first, ext: staged[0].pathExtension.lowercased()), label: "\(staged.count) photos",
-                              more: rest.map(\.0), moreFiles: rest.map(\.1))
+            // 23 Dec: any kind of picture counts (WebP, GIF, TIFF, BMP, AVIF…). One WebP among four receipts used to turn the whole page
+            // into a bare list of files.
+            if staged.allSatisfy({ FileSniff.pictureExt($0) != nil }), case let photos = staged.compactMap({ u in autoreleasepool { photo(u) } }), photos.count == staged.count {
+                let rest = photos.dropFirst()
+                var g = Given(payload: photos[0].item, label: "\(staged.count) photos", more: rest.map { $0.small }, moreFiles: rest.map { $0.item })
                 g.files = staged
+                return g
+            }
+            // Several of one kind (videos, PDFs, recordings) that open as they are: that kind's own page, every tool on it.
+            let each = staged.map { given(for: $0) }
+            if let first = each.first, [.video, .pdf, .audio].contains(first.payload.kind), each.allSatisfy({ $0.payload.kind == first.payload.kind && !$0.needsConvert }) {
+                var g = first
+                g.files = staged
+                g.name = "\(staged.count) " + L(first.payload.kind == .video ? "videos" : first.payload.kind == .pdf ? "PDFs" : "recordings")
                 return g
             }
             var g = Given(payload: .file(Data(), ext: ""), label: "Several files")
@@ -63,6 +92,11 @@ enum FileLanding {
 
     /// One file → its page: a video, a PDF, a recording, a photo, a document's words, a link — or any other file.
     nonisolated static func given(for url: URL) -> Given {
+        var g = opened(url)
+        if let f = FileHealth.fault(url) { g = other(url); g.fault = f }
+        return g
+    }
+    nonisolated private static func opened(_ url: URL) -> Given {
         let name = url.lastPathComponent
         let ext = url.pathExtension.lowercased()
         // Old video (VOB, MPEG-2, WMV, Flash, Real, camcorder): a video page. Open converts it to an MP4 and plays it;
@@ -176,8 +210,9 @@ enum FileLanding {
                 ?? types.first(where: { $0.conforms(to: .fileURL) }) else { return nil }
         let dir = FileManager.default.temporaryDirectory.appendingPathComponent("given-\(UUID().uuidString.prefix(8))", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        return await withCheckedContinuation { (cont: CheckedContinuation<URL?, Never>) in
-            _ = p.loadFileRepresentation(forTypeIdentifier: type.identifier) { url, _ in
+        // As long as it needs while it's coming in; half a minute without a sign and it's given up on (the page then says so).
+        return await Deadline.moving(for: .icloud, still: 30) { beat in await withCheckedContinuation { (cont: CheckedContinuation<URL?, Never>) in
+            let coming = p.loadFileRepresentation(forTypeIdentifier: type.identifier) { url, _ in
                 if let url {
                     let name = p.suggestedName.map { n in (n as NSString).pathExtension.isEmpty && !url.pathExtension.isEmpty ? "\(n).\(url.pathExtension)" : n } ?? url.lastPathComponent
                     let dst = dir.appendingPathComponent(name)
@@ -190,7 +225,9 @@ enum FileLanding {
                     if let data, (try? data.write(to: dst)) != nil { cont.resume(returning: dst) } else { cont.resume(returning: nil) }
                 }
             }
-        }
+            nonisolated(unsafe) let watched = coming
+            Task.detached { while !Task.isCancelled, !watched.isFinished { beat.at(watched.fractionCompleted); try? await Task.sleep(for: .milliseconds(500)) } }
+        } } ?? nil
     }
 
     // MARK: - UI tests
@@ -203,6 +240,7 @@ enum FileLanding {
         let via = Launch.args.firstIndex(of: "-via").flatMap { Launch.args.indices.contains($0 + 1) ? Launch.args[$0 + 1] : nil } ?? "openin"
         Task { @MainActor in
             try? await Task.sleep(nanoseconds: 2_000_000_000)
+            if Launch.args.contains("-asknotify") { UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in }; try? await Task.sleep(nanoseconds: 1_000_000_000) }
             switch via {
             case "share":
                 // What the share extension does (puts the files in the app group), then what Tenzy does when it comes forward.

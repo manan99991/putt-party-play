@@ -6,8 +6,8 @@ import CoreTransferable
 /// numbers as numbers (they sum and sort), a bold header row, frozen header, and columns sized to their
 /// content. An .xlsx is a ZIP of a few XML parts, so this is ZipWriter plus the smallest valid set of parts.
 enum XLSXWriter {
-    /// `rows[0]` is the header when `header` is true.
-    static func workbook(rows: [[String]], sheetName: String = "Sheet1", header: Bool = true) -> Data? {
+    /// `rows[0]` is the header when `header` is true. `marked`: cells ([row, column]) shown in orange, empty ones too: they couldn't be read.
+    static func workbook(rows: [[String]], sheetName: String = "Sheet1", header: Bool = true, marked: [[Int]] = []) -> Data? {
         guard !rows.isEmpty else { return nil }
         let width = rows.map(\.count).max() ?? 0
         guard width > 0 else { return nil }
@@ -19,19 +19,19 @@ enum XLSXWriter {
         for r in rows { for (c, v) in r.enumerated() { widths[c] = min(60, max(widths[c], v.count + 2)) } }
         let cols = widths.enumerated().map { "<col min=\"\($0.offset + 1)\" max=\"\($0.offset + 1)\" width=\"\($0.element)\" customWidth=\"1\"/>" }.joined()
 
-        var sheetRows = ""
+        let marks = Set(marked); var sheetRows = ""
         for (ri, r) in rows.enumerated() {
             let rowNum = ri + 1
             var cells = ""
             for c in 0..<width {
                 let v = c < r.count ? r[c] : ""
-                guard !v.isEmpty else { continue }
-                let ref = column(c) + String(rowNum)
+                let ref = column(c) + String(rowNum), mark = marks.contains([ri, c])
+                guard !v.isEmpty else { if mark { cells += "<c r=\"\(ref)\" s=\"2\"/>" }; continue }
                 let bold = header && ri == 0
                 if !bold, let n = number(v) {
-                    cells += "<c r=\"\(ref)\"><v>\(n)</v></c>"
+                    cells += "<c r=\"\(ref)\"\(mark ? " s=\"2\"" : "")><v>\(n)</v></c>"
                 } else {
-                    cells += "<c r=\"\(ref)\" t=\"inlineStr\"\(bold ? " s=\"1\"" : "")><is><t xml:space=\"preserve\">\(escape(v))</t></is></c>"
+                    cells += "<c r=\"\(ref)\" t=\"inlineStr\"\(bold ? " s=\"1\"" : mark ? " s=\"2\"" : "")><is><t xml:space=\"preserve\">\(escape(v))</t></is></c>"
                 }
             }
             sheetRows += "<row r=\"\(rowNum)\">\(cells)</row>"
@@ -70,10 +70,10 @@ enum XLSXWriter {
             .init(name: "xl/styles.xml", data: Data((xmlHead + """
             <styleSheet xmlns="\(mainNS)">\
             <fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts>\
-            <fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills>\
+            <fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFFD9A0"/><bgColor indexed="64"/></patternFill></fill></fills>\
             <borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>\
             <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>\
-            <cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs>\
+            <cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="0" fontId="0" fillId="2" borderId="0" xfId="0" applyFill="1"/></cellXfs>\
             <cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>\
             </styleSheet>
             """).utf8)),
@@ -122,11 +122,15 @@ struct XLSXFile: Transferable {
     private let rows: [[String]]
     private let sheetName: String
     private let header: Bool
+    private var marked: [[Int]] = []
+    /// What the file is called when it's sent.
+    private(set) var fileName = "Spreadsheet"
     init(data: Data) { made = data; rows = []; sheetName = "Sheet1"; header = true }
-    init(rows: [[String]], sheetName: String = "Sheet1", header: Bool = true) {
-        made = nil; self.rows = rows; self.sheetName = sheetName; self.header = header
+    init(rows: [[String]], sheetName: String = "Sheet1", header: Bool = true, fileName: String? = nil, marked: [[Int]] = []) {
+        if let fileName, !fileName.isEmpty { self.fileName = fileName }
+        self.marked = marked; made = nil; self.rows = rows; self.sheetName = sheetName; self.header = header
     }
-    var data: Data { made ?? XLSXWriter.workbook(rows: rows, sheetName: sheetName, header: header) ?? Data() }
+    var data: Data { made ?? XLSXWriter.workbook(rows: rows, sheetName: sheetName, header: header, marked: marked) ?? Data() }
     static var transferRepresentation: some TransferRepresentation {
         DataRepresentation(exportedContentType: UTType("org.openxmlformats.spreadsheetml.sheet") ?? .data) { $0.data }
     }

@@ -1,0 +1,13 @@
+HandyToolsTests/PaperSplitTests
+HandyToolsTests/SilentFinderTests
+HandyToolsUITests/KeptWorkUITests
+HandyToolsTests/ManyReceiptsTests
+HandyToolsTests/PageCutTests
+HandyToolsTests/ScrubberStyleTests
+HandyToolsTests/NoTrackingTests
+HandyToolsUITests/PurchaseScreenTests
+HandyToolsTests/AndroidFindsTests
+HandyToolsTests/TuneGuideTests
+HandyToolsTests/ToolOutputGapTests
+HandyToolsTests/RedactProofTests
+HandyToolsTests/SameFaultTests

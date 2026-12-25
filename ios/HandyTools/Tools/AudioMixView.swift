@@ -11,10 +11,20 @@ struct AudioMixView: View {
 
     @State private var mode: Mode = .join
     @State private var clips: [Clip] = []
-    @State private var gap: Double = 0
+    @State private var gap: Double = 0            // seconds of silence; -1 = each clip fades into the next
+    @State private var even = true
     @State private var rate: Double = 1.5
+    /// The speed that was asked for in words, for the page about to open.
+    static var wanted: Double?
+    /// 0.33 for "slow my recording down 3 times"; nil when the words are about joining.
+    static func speed(in ask: String) -> Double? {
+        let s = PlanKeep.clean(ask)
+        if let r = PlanKeep.rate(s) { return min(Respeed.soundMost, max(Respeed.least, r)) }
+        return Rx.of(#"\bslow"#).hit(s) ? 0.5 : Rx.of(#"\bspeed\w* (?:\w+ ){0,3}up\b|\bfaster\b"#).hit(s) ? 2 : nil
+    }
     @State private var progress: Double = 0
     @State private var working = false
+    @State private var runTask: Task<Void, Never>?
     @State private var resultURL: URL?
     @State private var resultSeconds: Double = 0
     /// Speed results, one per clip, in the same order — every clip you picked is kept.
@@ -31,14 +41,14 @@ struct AudioMixView: View {
     /// Videos in → choose a video out (default) or just the sound.
     @ViewBuilder private var outputChoice: some View {
         if allVideos {
-            Picker("", selection: $keepPicture) {
+            Segments("", selection: $keepPicture) {
                 Label(L("Video"), systemImage: "film").tag(true)
                 Label(L("Sound only"), systemImage: "waveform").tag(false)
-            }.pickerStyle(.segmented).accessibilityIdentifier("mix-output")
+            }.accessibilityIdentifier("mix-output")
         }
     }
 
-    private let gaps: [Double] = [0, 0.5, 1, 2]
+    private let gaps: [Double] = [0, 0.5, 1, 2, -1]
 
     var body: some View {
         ToolPage(title: "Join & Speed",
@@ -48,23 +58,25 @@ struct AudioMixView: View {
                 if let url = resultURL { result(url) }
                 else if !speedResults.isEmpty { speedResultList }
                 else {
-                    Picker("", selection: $mode) {
+                    Segments("", selection: $mode) {
                         Text(L("Join clips")).tag(Mode.join)
                         Text(L("Change speed")).tag(Mode.speed)
-                    }.pickerStyle(.segmented)
+                    }
                     if mode == .join { joinEditor } else { speedEditor }
-                    if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
-                    if working { ToolProgressBar(value: progress, label: mode == .join ? "Joining…" : "Changing speed…") }
+                    if let e = errorText { SayText(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+                    if working { ToolProgressBar(value: progress, label: mode == .join ? "Joining…" : "Changing speed…") ; StopJob { stop() } }
                 }
             }
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
+        .asksBeforeLeaving(clips.count > 1, change: clips.count)
         .toolFilesMany(isPresented: $showFiles, accepts: [.audio, .movie]) { urls in add(urls) }
         // The clips you picked stay picked on both sides — switching to Change speed never drops any.
         .onChange(of: mode) { _, _ in errorText = nil }
-        .finishes(working, tool: "Join & Speed")
-        .handoff("audiomix") { p in if let u = ToolHandoff.fileURL(p) { add([u]) } }
+        // "Slow this recording down 3 times" opens here with that speed picked.
+        .onAppear { if let r = Self.wanted { Self.wanted = nil; mode = .speed; rate = r } }
+        .handoffAll("audiomix") { ps in add(ps.compactMap { ToolHandoff.fileURL($0) }) }
     }
 
     // MARK: - Join
@@ -104,12 +116,19 @@ struct AudioMixView: View {
                 outputChoice
                 if !makeVideo {
                     Text(L("Pause between clips")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
-                    Picker("", selection: $gap) {
-                        ForEach(gaps, id: \.self) { g in Text(g == 0 ? L("None") : "\(g.formatted()) s").tag(g) }
-                    }.pickerStyle(.segmented)
+                    Segments("", selection: $gap) {
+                        ForEach(gaps, id: \.self) { g in Text(g == 0 ? L("None") : g < 0 ? L("Blend") : "\(g.formatted()) s").tag(g) }
+                    }
+                    if gap < 0 { Text(L("Each clip fades into the next over two seconds.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary) }
+                    Toggle(isOn: $even) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(L("Same loudness")).font(HandyFont.body)
+                            Text(L("A quiet clip is brought up to the others.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
+                        }
+                    }.tint(HandyColor.accent).accessibilityIdentifier("audiomix-even")
                 }
-                let total = clips.reduce(0) { $0 + $1.seconds } + (makeVideo ? 0 : gap * Double(clips.count - 1))
-                Text("\(L("Total")) \(AudioCompressView.duration(total))").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                let total = clips.reduce(0) { $0 + $1.seconds } + (makeVideo ? 0 : (gap < 0 ? -2 : gap) * Double(clips.count - 1))
+                Text("\(L("Total")) \(AudioCompressView.duration(max(0, total)))").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 Button { runJoin() } label: {
                     Label(L("Join into one"), systemImage: "link").frame(maxWidth: .infinity)
                 }.primaryButton().disabled(working)
@@ -146,16 +165,9 @@ struct AudioMixView: View {
                     Button { showFiles = true } label: { Label(L("Add from Files"), systemImage: "folder").frame(maxWidth: .infinity) }.secondaryButton()
                     FromVideosButton(title: "Add videos", multiple: true) { add($0) }
                 }
-                HStack(spacing: HandySpacing.s8) {
-                    ForEach(AudioMix.speeds, id: \.self) { s in
-                        Button("\(s.formatted())×") { rate = s }
-                            .font(HandyFont.caption).buttonStyle(.bordered)
-                            .tint(rate == s ? HandyColor.accent : HandyColor.textSecondary)
-                    }
-                }
                 let total = clips.reduce(0) { $0 + $1.seconds }
-                Text("\(rate > 1 ? L("Faster") : L("Slower")) — \(clips.count == 1 ? L("new length") : L("all together")) \(AudioCompressView.duration(total / rate)). \(L("Voices keep their natural pitch."))")
-                    .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                SpeedRows(rate: $rate, seconds: total, most: makeVideo ? Respeed.most : Respeed.soundMost, video: makeVideo)
+                Text(L("Voices keep their natural pitch.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 outputChoice
                 if clips.count > 1 {
                     Toggle(L("Also join them into one file"), isOn: $alsoJoin).font(HandyFont.body).tint(HandyColor.accent)
@@ -170,7 +182,7 @@ struct AudioMixView: View {
     /// Every sped-up clip, each playable and shareable, plus Save all — the same number of files you picked.
     private var speedResultList: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
-            Label("\(speedResults.count) \(L(speedResults.count == 1 ? "file" : "files")) \(L("at")) \(rate.formatted())×", systemImage: "checkmark.circle.fill")
+            Label("\(speedResults.count) \(L(speedResults.count == 1 ? "file" : "files")) \(L("at")) \(SpeedRows.words(rate))", systemImage: "checkmark.circle.fill")
                 .font(HandyFont.caption).foregroundStyle(HandyColor.success)
             ForEach(speedResults, id: \.url) { r in
                 VStack(alignment: .leading, spacing: 6) {
@@ -178,13 +190,13 @@ struct AudioMixView: View {
                         Text(r.name).font(HandyFont.bodyStrong).lineLimit(1)
                         Spacer()
                         Text(AudioCompressView.duration(r.seconds)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
-                        ShareLink(item: r.url) { Image(systemName: "square.and.arrow.up") }.accessibilityLabel(L("Share"))
+                        ShareButton(item: r.url) { Image(systemName: "square.and.arrow.up") }.shareTarget().accessibilityLabel(L("Share"))
                     }
                     if r.url.pathExtension.lowercased() == "mp4" { VideoFinishCard(url: r.url) } else { AudioPlayBar(url: r.url) }
                 }
                 .cardStyle(padding: HandySpacing.s12)
             }
-            ShareLink(items: speedResults.map(\.url)) {
+            ShareButton(items: speedResults.map(\.url)) {
                 Label(speedResults.count == 1 ? L("Save or share") : "\(L("Save or share all")) (\(speedResults.count))", systemImage: "square.and.arrow.up").frame(maxWidth: .infinity)
             }.primaryButton()
             Button(L("Back to editing")) { speedResults = []; progress = 0 }.textButton().font(HandyFont.caption)
@@ -228,6 +240,9 @@ struct AudioMixView: View {
 
     // MARK: - Actions
 
+    /// Stop: the page is free at once, what was picked stays, and whatever the stopped job still hands back is ignored.
+    private func stop() { runTask?.cancel(); runTask = nil; working = false; progress = 0; errorText = nil; HandyHaptics.light() }
+
     private func add(_ urls: [URL]) {
         errorText = nil
         var added: [Clip] = []
@@ -262,8 +277,8 @@ struct AudioMixView: View {
         if let bad = clips.first(where: { $0.unreadable || !$0.hasSound }) {
             errorText = "“\(bad.name)” has no sound Tenzy can read — remove it to join the others."; return
         }
-        let urls = clips.map(\.url), g = gap
-        start { p in await AudioMix.merge(urls, gap: g, progress: p) }
+        let urls = clips.map(\.url), g = gap, e = even
+        start { p in await AudioMix.merge(urls, gap: max(0, g), blend: g < 0 ? 2 : 0, even: e, progress: p) }
     }
 
     private func runSpeed() {
@@ -271,26 +286,27 @@ struct AudioMixView: View {
         let items = clips.filter { !$0.unreadable }, r = rate, join = alsoJoin && clips.count > 1
         guard !items.isEmpty else { errorText = "None of these files has sound Tenzy can read."; return }
         working = true; errorText = nil; progress = 0
-        Task {
+        runTask = Task {
             var out: [(name: String, url: URL, seconds: Double)] = []
             var failed = 0
             for (i, c) in items.enumerated() {
+                if Task.isCancelled { return }
                 let outcome = await AudioMix.speed(c.url, rate: r) { p in
                     Task { @MainActor in progress = (Double(i) + p) / Double(items.count + (join ? 1 : 0)) }
                 }
                 guard case .success(let tmp) = outcome else { failed += 1; continue }
-                let name = "\(c.name) (\(r.formatted())x)".components(separatedBy: CharacterSet(charactersIn: "/\\:")).joined(separator: "-")
-                let named = FileManager.default.temporaryDirectory.appendingPathComponent("\(String(name.prefix(60))).m4a")
-                try? FileManager.default.removeItem(at: named)
+                let name = "\(c.name) (\(SpeedRows.words(r)))".components(separatedBy: CharacterSet(charactersIn: "/\\:")).joined(separator: "-")
+                let named = ResultFile.spot("\(String(name.prefix(60))).m4a")
                 let u = (try? FileManager.default.moveItem(at: tmp, to: named)) != nil ? named : tmp
                 let d = (try? await AVURLAsset(url: u).load(.duration))?.seconds ?? 0
                 out.append((name, u, d))
             }
-            if join, out.count > 1, case .success(let j) = await AudioMix.merge(out.map(\.url), gap: 0, progress: { p in Task { @MainActor in progress = (Double(items.count) + p) / Double(items.count + 1) } }) {
+            if join, out.count > 1, case .success(let j) = await AudioMix.merge(out.map(\.url), gap: 0, even: false, progress: { p in Task { @MainActor in progress = (Double(items.count) + p) / Double(items.count + 1) } }) {
                 let d = (try? await AVURLAsset(url: j).load(.duration))?.seconds ?? 0
-                out.append(("All joined (\(r.formatted())x)", j, d))
+                out.append(("All joined (\(SpeedRows.words(r)))", j, d))
             }
             await MainActor.run {
+                if Task.isCancelled { return }      // stopped: this result is nobody's
                 working = false
                 speedResults = out
                 if failed > 0 { errorText = "\(failed) of \(items.count) couldn't be changed — the others are ready." }
@@ -301,19 +317,19 @@ struct AudioMixView: View {
 
     private func start(_ job: @escaping (@escaping (Double) -> Void) async -> Result<URL, AudioMix.Failure>) {
         working = true; errorText = nil; progress = 0
-        let base = mode == .join ? "Joined" : "\(clips.first?.name ?? "Audio") (\(rate.formatted())x)"
+        let base = mode == .join ? "Joined" : "\(clips.first?.name ?? "Audio") (\(SpeedRows.words(rate)))"
         let name = base.components(separatedBy: CharacterSet(charactersIn: "/\\:")).joined(separator: "-")
-        Task {
+        runTask = Task {
             let outcome = await job { p in Task { @MainActor in progress = p } }
             var secs = 0.0
             if case .success(let u) = outcome { secs = (try? await AVURLAsset(url: u).load(.duration))?.seconds ?? 0 }
             await MainActor.run {
+                if Task.isCancelled { return }      // stopped: this result is nobody's
                 working = false
                 switch outcome {
                 case .success(let tmp):
                     resultIsVideo = false
-                    let named = FileManager.default.temporaryDirectory.appendingPathComponent("\(String(name.prefix(60))).m4a")
-                    try? FileManager.default.removeItem(at: named)
+                    let named = ResultFile.spot("\(String(name.prefix(60))).m4a")
                     resultURL = (try? FileManager.default.moveItem(at: tmp, to: named)) != nil ? named : tmp
                     resultSeconds = secs
                     HandyHaptics.success()
@@ -328,13 +344,13 @@ struct AudioMixView: View {
 
     private func startVideo(_ urls: [URL], rate: Double, name: String) {
         working = true; errorText = nil; progress = 0
-        Task {
+        runTask = Task {
             let out = await VideoJoin.join(urls, rate: rate) { p in Task { @MainActor in progress = p } }
             await MainActor.run {
+                if Task.isCancelled { return }      // stopped: this result is nobody's
                 working = false
                 if let out {
-                    let named = FileManager.default.temporaryDirectory.appendingPathComponent("\(String(name.prefix(60))).mp4")
-                    try? FileManager.default.removeItem(at: named)
+                    let named = ResultFile.spot("\(String(name.prefix(60))).mp4")
                     resultURL = (try? FileManager.default.moveItem(at: out, to: named)) != nil ? named : out
                     resultIsVideo = true
                     HandyHaptics.success()
@@ -347,22 +363,24 @@ struct AudioMixView: View {
 
     private func runVideoSpeed() {
         let items = clips, r = rate, join = alsoJoin && clips.count > 1
-        if items.count == 1 { startVideo([items[0].url], rate: r, name: "\(items[0].name) (\(r.formatted())x)"); return }
+        if items.count == 1 { startVideo([items[0].url], rate: r, name: "\(items[0].name) (\(SpeedRows.words(r)))"); return }
         working = true; errorText = nil; progress = 0
-        Task {
+        runTask = Task {
             var out: [(name: String, url: URL, seconds: Double)] = []
             var failed = 0
             let steps = Double(items.count + (join ? 1 : 0))
             for (i, c) in items.enumerated() {
+                if Task.isCancelled { return }
                 guard let u = await VideoJoin.join([c.url], rate: r, progress: { p in Task { @MainActor in progress = (Double(i) + p) / steps } }) else { failed += 1; continue }
                 let d = (try? await AVURLAsset(url: u).load(.duration))?.seconds ?? 0
-                out.append(("\(c.name) (\(r.formatted())x)", u, d))
+                out.append(("\(c.name) (\(SpeedRows.words(r)))", u, d))
             }
             if join, let j = await VideoJoin.join(items.map(\.url), rate: r, progress: { p in Task { @MainActor in progress = (Double(items.count) + p) / steps } }) {
                 let d = (try? await AVURLAsset(url: j).load(.duration))?.seconds ?? 0
-                out.append(("All joined (\(r.formatted())x)", j, d))
+                out.append(("All joined (\(SpeedRows.words(r)))", j, d))
             }
             await MainActor.run {
+                if Task.isCancelled { return }      // stopped: this result is nobody's
                 working = false; speedResults = out
                 if failed > 0 { errorText = "\(failed) of \(items.count) couldn't be changed — the others are ready." }
                 if !out.isEmpty { HandyHaptics.success() }

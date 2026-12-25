@@ -1,0 +1,1 @@
+HandyToolsTests/HiddenPartTests HandyToolsTests/MicCheckTests HandyToolsTests/MedicineAlertTests HandyToolsTests/AutorunAlertTapTests HandyToolsTests/HorizonSignTests HandyToolsTests/SafetyGateTests HandyToolsTests/SweepNoteTests

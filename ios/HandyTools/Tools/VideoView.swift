@@ -18,13 +18,14 @@ struct VideoView: View {
 
     @State private var pickedItem: PhotosPickerItem?
     @State private var gifPhotoItems: [PhotosPickerItem] = []
-    @State private var source: URL?
-    @State private var sourceBytes = 0
+    @Kept("VideoView.source") private var source: URL?
+    @Kept("VideoView.sourceBytes") private var sourceBytes = 0
     /// The Photos item the video came from, so a shrunk copy can replace it ("Save and delete the big original").
-    @State private var originalID: String?
-    @State private var duration: Double = 0
-    @State private var thumb: UIImage?
-    @State private var mode: Mode = .shrink
+    @Kept("VideoView.originalID") private var originalID: String?
+    @Kept("VideoView.loadTurn") private var loadTurn = 0          // the newest video picked; an older one still loading is dropped
+    @Kept("VideoView.duration") private var duration: Double = 0
+    @Kept("VideoView.thumb") private var thumb: UIImage?
+    @Kept("VideoView.mode") private var mode: Mode = .shrink
     /// The mode to open on, set by whoever hands the next video over (1 = Trim). Read once.
     @MainActor static var startMode: Int?
     @ObservedObject private var bus = JobBus.shared
@@ -32,43 +33,43 @@ struct VideoView: View {
     private var job: JobBus.State { bus.state(jobKey) }
     private var working: Bool { job.working }
     private var progressValue: Double { job.progress }
-    @State private var errorText: String?
-    @State private var loadNote: String?     // "Getting the video ready — 40%" while a picked video comes in
-    @State private var resultNote: String?   // honest "smallest we could do" line when a shrink can't hit the target
-    @State private var result: Output?
+    @Kept("VideoView.errorText") private var errorText: String?
+    @Kept("VideoView.loadNote") private var loadNote: String?     // "Getting the video ready — 40%" while a picked video comes in
+    @Kept("VideoView.resultNote") private var resultNote: String?   // honest "smallest we could do" line when a shrink can't hit the target
+    @Kept("VideoView.result") private var result: Output?
     @State private var player: AVPlayer?
 
     // shrink
-    @State private var targetBytes = 25_000_000
-    @State private var customValue = ""
-    @State private var customUnitMB = true
+    @Kept("VideoView.targetBytes") private var targetBytes = 25_000_000
+    @Kept("VideoView.customValue") private var customValue = ""
+    @Kept("VideoView.customUnitMB") private var customUnitMB = true
     /// The limits people actually hit with video: email, WhatsApp, Discord, most portals.
     private let videoPresets: [(label: String, bytes: Int)] = [("100 MB", 100_000_000), ("25 MB", 25_000_000), ("16 MB", 16_000_000), ("10 MB", 10_000_000), ("8 MB", 8_000_000), ("5 MB", 5_000_000), ("2 MB", 2_000_000)]
     // trim
-    @State private var trimStart: Double = 0
-    @State private var trimEnd: Double = 0
-    @State private var bestLength: Double?
-    @State private var findingBest = false
-    @State private var startThumb: UIImage?
-    @State private var endThumb: UIImage?
-    @State private var strip: [UIImage] = []
+    @Kept("VideoView.trimStart") private var trimStart: Double = 0
+    @Kept("VideoView.trimEnd") private var trimEnd: Double = 0
+    @Kept("VideoView.bestLength") private var bestLength: Double?
+    @Kept("VideoView.findingBest") private var findingBest = false
+    @Kept("VideoView.startThumb") private var startThumb: UIImage?
+    @Kept("VideoView.endThumb") private var endThumb: UIImage?
+    @Kept("VideoView.strip") private var strip: [UIImage] = []
     @State private var keptPreview: AVPlayer?
     // gif
-    @State private var gifFrom: Double = 0
-    @State private var gifLength: Double = 3
-    @State private var gifFPS: Double = 10
-    @State private var gifSpeed: Double = 1
-    @State private var gifWidthIdx = 1
+    @Kept("VideoView.gifFrom") private var gifFrom: Double = 0
+    @Kept("VideoView.gifLength") private var gifLength: Double = 3
+    @Kept("VideoView.gifFPS") private var gifFPS: Double = 10
+    @Kept("VideoView.gifSpeed") private var gifSpeed: Double = 1
+    @Kept("VideoView.gifWidthIdx") private var gifWidthIdx = 1
     private let gifWidths: [(String, CGFloat)] = [("Small 320", 320), ("Medium 480", 480), ("Large 640", 640)]
-    @State private var gifPhotoDelay: Double = 0.5
-    @State private var gifPhotos: [Data] = []
-    @State private var socialFormat: VideoFormat.Spec = VideoFormat.presets[0]
-    @State private var socialFit = false
-    @State private var socialPlace = "tiktok"
-    @State private var sendPlace: SendOn.Place?
+    @Kept("VideoView.gifPhotoDelay") private var gifPhotoDelay: Double = 0.5
+    @Kept("VideoView.gifPhotos") private var gifPhotos: [Data] = []
+    @Kept("VideoView.socialFormat") private var socialFormat: VideoFormat.Spec = VideoFormat.presets[0]
+    @Kept("VideoView.socialFit") private var socialFit = false
+    @Kept("VideoView.socialPlace") private var socialPlace = "tiktok"
+    @Kept("VideoView.sendPlace") private var sendPlace: SendOn.Place?
     @State private var posting = false
-    @State private var sendParts: [URL] = []
-    @State private var sendSaved: Int?
+    @Kept("VideoView.sendParts") private var sendParts: [URL] = []
+    @Kept("VideoView.sendSaved") private var sendSaved: Int?
 
     private var overQuota: Bool { !Usage.hasRoom("video", limit: Limits.freeVideoPerDay) }
 
@@ -84,7 +85,7 @@ struct VideoView: View {
                     CameraButton(video: true, took: { t in if case .video(let u) = t { open(u) } }) {
                         Label(L("Record"), systemImage: "video").frame(maxWidth: .infinity)
                     }.secondaryButton().accessibilityIdentifier("tool-record")
-                    PhotosPicker(selection: $pickedItem, matching: .videos, photoLibrary: .shared()) {
+                    LinePhotosPicker(selection: $pickedItem, matching: .videos) {
                         Label(L("Choose a video"), systemImage: "film").frame(maxWidth: .infinity)
                     }.secondaryButton()
                 }
@@ -93,6 +94,7 @@ struct VideoView: View {
                 PhotosPicker(selection: $gifPhotoItems, maxSelectionCount: 30, matching: .images) {
                     Label(L("Choose photos for a GIF"), systemImage: "photo.stack").frame(maxWidth: .infinity)
                 }.secondaryButton()
+                PickUpTo(30)
                 if !gifPhotos.isEmpty { photoGIFControls }
             }
 
@@ -122,20 +124,21 @@ struct VideoView: View {
                 }
 
                 // While a job runs, a new pick waits — the result shown is always for the video on screen.
-                PhotosPicker(selection: $pickedItem, matching: .videos, photoLibrary: .shared()) { Label(L(working ? "Working — pick another when it's done" : "Choose a different video"), systemImage: "film") }.textButton().disabled(working)
+                LinePhotosPicker(selection: $pickedItem, matching: .videos) { Label(L(working ? "Working — pick another when it's done" : "Choose a different video"), systemImage: "film") }.textButton().disabled(working)
             }
 
             if let loadNote { ToolProgressBar(label: loadNote, showsTime: false) }
-            if let errorText { Text(L(errorText)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let errorText { SayText(errorText).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
             if let result { resultCard(result) }
         }
+        .keepsWork("VideoView", page: "video", title: "Video", has: source != nil || !gifPhotos.isEmpty)
         .onChange(of: pickedItem) { _, item in loadVideo(item) }
         .onAppear { if Launch.sample, source == nil { Task { if let url = await SampleAssets.movie() { let d = await VideoEngine.duration(url); let t = await VideoEngine.thumbnail(url, at: 0.5); await MainActor.run { source = url; sourceBytes = SizeTarget.fileSize(url) ?? 0; duration = d; thumb = t; trimStart = 0; trimEnd = d; gifLength = min(3, max(0.5, d)); targetBytes = 2_000_000; refreshTrimThumbs(); refreshStrip() } } } } }
         .onChange(of: gifPhotoItems) { _, items in loadGIFPhotos(items) }
         .onChange(of: trimStart) { _, v in refreshTrimThumbs(); keptPreview?.pause(); if trimEnd < v + 0.5 { trimEnd = min(duration, v + 0.5) } }
         .onChange(of: trimEnd) { _, v in refreshTrimThumbs(); if trimStart > v - 0.5 { trimStart = max(0, v - 0.5) } }
         .onChange(of: job.stamp) { _, _ in syncJob() }
-        .onAppear { syncJob() }
+        .onAppear { syncJob(); if player == nil, let r = result, r.kind == .video { player = AVPlayer(url: r.url) } }
         .onDisappear { player?.pause(); keptPreview?.pause() }
         // A video shared in, or picked from "Start with what you have → Video", opens straight here.
         .handoff("video") { p in
@@ -195,7 +198,8 @@ struct VideoView: View {
                         Text("\(sendParts.count > 1 ? "\(L("Part")) \(i + 1): " : "")\(SizeTarget.format(SizeTarget.fileSize(u) ?? 0))\(sourceBytes > 0 ? " · \(L("was")) \(SizeTarget.format(sourceBytes))" : "")")
                             .font(HandyFont.caption.weight(.semibold))
                     }
-                    ShareLink(items: sendParts) { Label(L(sendParts.count > 1 ? "Send all parts" : "Send it"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }
+                    if sendParts.contains(where: { HiddenPart.mayStay($0) }) { Label(L(HiddenPart.words), systemImage: "exclamationmark.triangle").font(HandyFont.caption.weight(.semibold)).foregroundStyle(HandyColor.danger).fixedSize(horizontal: false, vertical: true) }
+                    ShareButton(items: sendParts) { Label(L(sendParts.count > 1 ? "Send all parts" : "Send it"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }
                         .primaryButton()
                     Button {
                         Task { var n = 0; for u in sendParts { if await PhotoSaver.saveVideo(u) { n += 1 } }; sendSaved = n }
@@ -243,7 +247,7 @@ struct VideoView: View {
                     .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
                     .overlay(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous).stroke(HandyColor.border, lineWidth: 1))
                     .onChange(of: customValue) { _, _ in applyCustom() }
-                Picker(L("Unit"), selection: $customUnitMB) { Text(L("MB")).tag(true); Text(L("KB")).tag(false) }.pickerStyle(.segmented).frame(width: 120)
+                Segments(L("Unit"), selection: $customUnitMB) { Text(L("MB")).tag(true); Text(L("KB")).tag(false) }.frame(width: 120)
                     .onChange(of: customUnitMB) { _, _ in applyCustom() }
             }
             if duration > 0 {
@@ -308,9 +312,9 @@ struct VideoView: View {
 
     private var gifControls: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
-            HStack { Text("From \(Self.clock(gifFrom))").font(HandyFont.caption).monospacedDigit().frame(width: 90, alignment: .leading); Slider(value: $gifFrom, in: 0...max(0.5, duration - 0.5)).tint(HandyColor.accent) }
-            HStack { Text("Length \(String(format: "%.1fs", gifLength))").font(HandyFont.caption).monospacedDigit().frame(width: 90, alignment: .leading); Slider(value: $gifLength, in: 0.5...max(0.6, min(10, duration))).tint(HandyColor.accent) }
-            HStack { Text("Speed \(String(format: "%.1f×", gifSpeed))").font(HandyFont.caption).monospacedDigit().frame(width: 90, alignment: .leading); Slider(value: $gifSpeed, in: 0.5...3, step: 0.5).tint(HandyColor.accent) }
+            HStack { Text(L("From \(Self.clock(gifFrom))")).font(HandyFont.caption).monospacedDigit().frame(width: 90, alignment: .leading); Slider(value: $gifFrom, in: 0...max(0.5, duration - 0.5)).tint(HandyColor.accent) }
+            HStack { Text(L("Length \(String(format: "%.1fs", gifLength))")).font(HandyFont.caption).monospacedDigit().frame(width: 90, alignment: .leading); Slider(value: $gifLength, in: 0.5...max(0.6, min(10, duration))).tint(HandyColor.accent) }
+            HStack { Text(L("Speed \(String(format: "%.1f×", gifSpeed))")).font(HandyFont.caption).monospacedDigit().frame(width: 90, alignment: .leading); Slider(value: $gifSpeed, in: 0.5...3, step: 0.5).tint(HandyColor.accent) }
             HandyFlow(spacing: HandySpacing.s8) {
                 ForEach(0..<gifWidths.count, id: \.self) { i in HChip(text: gifWidths[i].0, selected: gifWidthIdx == i) { gifWidthIdx = i } }
             }
@@ -323,8 +327,8 @@ struct VideoView: View {
 
     private var photoGIFControls: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
-            Text("\(gifPhotos.count) photos → one looping GIF").font(HandyFont.bodyStrong)
-            HStack { Text("Each frame \(String(format: "%.1fs", gifPhotoDelay))").font(HandyFont.caption).monospacedDigit().frame(width: 110, alignment: .leading); Slider(value: $gifPhotoDelay, in: 0.1...2, step: 0.1).tint(HandyColor.accent) }
+            Text(L("\(gifPhotos.count) photos → one looping GIF")).font(HandyFont.bodyStrong)
+            HStack { Text(L("Each frame \(String(format: "%.1fs", gifPhotoDelay))")).font(HandyFont.caption).monospacedDigit().frame(width: 110, alignment: .leading); Slider(value: $gifPhotoDelay, in: 0.1...2, step: 0.1).tint(HandyColor.accent) }
             HandyFlow(spacing: HandySpacing.s8) {
                 ForEach(0..<gifWidths.count, id: \.self) { i in HChip(text: gifWidths[i].0, selected: gifWidthIdx == i) { gifWidthIdx = i } }
             }
@@ -344,10 +348,10 @@ struct VideoView: View {
                 .onChange(of: socialPlace) { _, id in
                     if let p = SocialPost.platform(id) { socialFormat = VideoFormat.spec(for: p) }
                 }
-            Picker("", selection: $socialFit) {
+            Segments("", selection: $socialFit) {
                 Text(L("Fill the frame")).tag(false)
                 Text(L("Show whole video")).tag(true)
-            }.pickerStyle(.segmented)
+            }
             note(socialFit
                  ? "Keeps the whole picture, over a soft blurred copy of itself instead of black bars. \(Int(socialFormat.size.width))×\(Int(socialFormat.size.height)), sound kept."
                  : "Crops to the centre so it fills the screen with no bars. \(Int(socialFormat.size.width))×\(Int(socialFormat.size.height)), sound kept.")
@@ -407,7 +411,7 @@ struct VideoView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(resultTitle(r)).font(HandyFont.bodyStrong)
                     if sourceBytes > 0, r.kind == .video, r.bytes < sourceBytes {
-                        Text("Down from \(SizeTarget.format(sourceBytes)) · \(Int((1 - Double(r.bytes) / Double(sourceBytes)) * 100))% smaller").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                        Text(L("Down from \(SizeTarget.format(sourceBytes)) · \(Int((1 - Double(r.bytes) / Double(sourceBytes)) * 100))% smaller")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                     }
                     if let resultNote { Text(resultNote).font(HandyFont.caption).foregroundStyle(HandyColor.accent) }
                 }
@@ -438,16 +442,22 @@ struct VideoView: View {
 
     private func loadVideo(_ item: PhotosPickerItem?) {
         guard let item else { return }
-        originalID = item.itemIdentifier
+        // The library's own copy is only named once THIS video is the one on screen: "Replace the original" must never
+        // point at a different video (22 Dec: picking a second one while the first was still coming mixed them up).
+        let id = item.itemIdentifier
+        loadTurn += 1; let turn = loadTurn
+        let was = (source, originalID)
+        source = nil; originalID = nil
         bus.clear(jobKey); result = nil; errorText = nil; resultNote = nil; player?.pause(); player = nil
         Task {
-            guard let movie = await MovieImport.load(item, progress: { f in loadNote = "Getting the video ready — \(Int(f * 100))%" }) else {
-                await MainActor.run { loadNote = nil; errorText = "That video didn't load. If it's a large iCloud video, open it once in Photos to download it, then pick it again." }; return
+            guard let movie = await MovieImport.load(item, progress: { f in if turn == loadTurn { loadNote = "Getting the video ready — \(Int(f * 100))%" } }) else {
+                await MainActor.run { guard turn == loadTurn else { return }; loadNote = nil; (source, originalID) = was; errorText = "That video didn't load. If it's a large iCloud video, open it once in Photos to download it, then pick it again." }; return
             }
-            await MainActor.run { loadNote = nil }
             let d = await VideoEngine.duration(movie.url)
             let t = await VideoEngine.thumbnail(movie.url, at: min(0.5, d / 2))
             await MainActor.run {
+                guard turn == loadTurn else { return }
+                loadNote = nil; originalID = id
                 source = movie.url; sourceBytes = SizeTarget.fileSize(movie.url) ?? 0; duration = d; thumb = t
                 trimStart = 0; trimEnd = d; gifFrom = 0; gifLength = min(3, max(0.5, d))
                 if targetBytes >= sourceBytes { targetBytes = videoPresets.first(where: { $0.bytes < sourceBytes })?.bytes ?? max(1_000_000, sourceBytes / 2) }
@@ -458,6 +468,7 @@ struct VideoView: View {
 
     /// Load a video from a file (hand-off), the same way a picked one loads.
     private func open(_ url: URL) {
+        loadTurn += 1; loadNote = nil
         bus.clear(jobKey); result = nil; errorText = nil; resultNote = nil; player?.pause(); player = nil
         Task {
             let d = await VideoEngine.duration(url)
@@ -527,8 +538,7 @@ struct VideoView: View {
     }
 
     private func applyCustom() {
-        let cleaned = customValue.replacingOccurrences(of: ",", with: ".")
-        guard let v = Double(cleaned), v > 0 else { return }
+        guard let v = Amount.parse(customValue), v > 0 else { return }
         targetBytes = Int(v * (customUnitMB ? 1_000_000 : 1_000))
         errorText = nil
     }
@@ -555,7 +565,7 @@ struct VideoView: View {
             let out: URL? = await VideoEngine.backgrounded("tenzy.video") { () async -> URL? in
                 switch m {
                 case .shrink: return nil
-                case .trim: return await VideoEngine.trim(src, start: s, end: e)
+                case .trim: return await VideoEngine.trim(src, start: s, end: e, progress: report)
                 case .convert: return await VideoEngine.toMP4(src, progress: report)
                 case .mute: return await VideoEngine.mute(src)
                 case .audio: return await VideoEngine.extractAudio(src)

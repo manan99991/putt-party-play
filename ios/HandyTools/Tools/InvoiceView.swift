@@ -1,6 +1,7 @@
 import SwiftUI
 import UIKit
 import PDFKit
+import PhotosUI
 
 /// Invoices & Quotes (Business tab). One screen: what's still unpaid at the top, then the form — your details (typed
 /// once, remembered), who it's for, the lines, tax, notes — with the totals worked out as you type. Make PDF saves it
@@ -10,7 +11,7 @@ struct InvoiceView: View {
     @ObservedObject private var prices = PriceListStore.shared
     @EnvironmentObject private var pro: StoreManager
 
-    private struct Draft: Identifiable, Equatable { var id = UUID(); var what = ""; var qty = "1"; var price = "" }
+    private struct Draft: Identifiable, Equatable, Codable { var id = UUID(); var what = ""; var qty = "1"; var price = "" }
     private enum DueIn: Int, CaseIterable {
         case now = 0, week = 7, twoWeeks = 14, month = 30
         var label: String {
@@ -36,6 +37,14 @@ struct InvoiceView: View {
     @State private var readyURL: URL?
     @State private var readyPage: UIImage?
     @State private var seeded = false
+    @State private var discount = ""
+    @State private var showAll = false
+    @State private var logo: UIImage?
+    @State private var logoPick: PhotosPickerItem?
+    /// What was being written, kept if the page is left before Make PDF.
+    @AppStorage("invoice.draft") private var kept = Data()
+    private struct Kept: Codable, Equatable { var quote = false; var to = ""; var lines: [Draft] = []; var notes = ""; var discount = "" }
+    private var now: Kept { Kept(quote: kind == .quote, to: to, lines: lines, notes: notes, discount: discount) }
 
     private var premium: Bool { pro.isPremium || Launch.uitest || Launch.screenshots || AppEnv.isTestBuild }
     private var left: Int? { Invoice.left(made: book.madeThisMonth, premium: premium) }
@@ -50,8 +59,25 @@ struct InvoiceView: View {
             ])
             if !book.unpaid.isEmpty { unpaidList }
             if let ready, let readyURL { readyCard(ready, readyURL) } else { form }
+            if !book.earlier.isEmpty { earlierList }
         }
-        .onAppear(perform: seedForTests)
+        .asksBeforeLeaving(!to.trimmingCharacters(in: .whitespaces).isEmpty && ready == nil, change: to)
+        .onAppear {
+            seedForTests()
+            if !seeded, lines.count == 1, lines[0].what.isEmpty, to.isEmpty, let k = try? JSONDecoder().decode(Kept.self, from: kept), !k.lines.isEmpty {
+                kind = k.quote ? .quote : .invoice; to = k.to; lines = k.lines; notes = k.notes; discount = k.discount
+            }
+        }
+        .task { logo = await offMain { InvoiceStore.logo() } }
+        .onChange(of: now) { _, n in if !seeded { kept = (try? JSONEncoder().encode(n)) ?? Data() } }
+        .onChange(of: logoPick) { _, item in
+            guard let item else { return }
+            Task {
+                guard let d = await item.loadData(), let img = BigPhoto.open(d, limit: BigPhoto.many) else { return }
+                let small = await offMain { () -> UIImage in InvoiceStore.setLogo(img); return img.resized(maxDimension: 300) }
+                logo = small; logoPick = nil
+            }
+        }
     }
 
     // MARK: Unpaid
@@ -86,6 +112,43 @@ struct InvoiceView: View {
         .cardStyle()
     }
 
+    // MARK: Quotes and paid invoices
+
+    private var earlierList: some View {
+        let all = book.earlier, shown = showAll ? all : Array(all.prefix(4))
+        return VStack(alignment: .leading, spacing: HandySpacing.s8) {
+            Text(L("Quotes and paid invoices")).font(HandyFont.cardTitle).foregroundStyle(HandyColor.textPrimary)
+            ForEach(shown) { d in
+                HStack(spacing: HandySpacing.s8) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(d.who.isEmpty ? d.number : d.who).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary).lineLimit(1)
+                        Text("\(d.number) · \(d.date.formatted(.dateTime.month(.abbreviated).day())) · \(L(d.kind == .quote ? "Quote" : "Paid"))").font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).lineLimit(1)
+                    }
+                    Spacer(minLength: 4)
+                    Text(Invoice.money(d.total, currency: d.currency)).font(HandyFont.caption).foregroundStyle(HandyColor.textPrimary).lineLimit(1).minimumScaleFactor(0.8)
+                    Menu {
+                        Button { show(d) } label: { Label(L("Send again"), systemImage: "square.and.arrow.up") }
+                        if d.kind == .quote { Button { fill(Invoice.accepted(d, after: book.docs)) } label: { Label(L("Turn into an invoice"), systemImage: "doc.badge.arrow.up") } }
+                        else { Button { withAnimation { book.setPaid(d.id, false) } } label: { Label(L("Not paid yet"), systemImage: "arrow.uturn.backward") } }
+                        Button { fill(d) } label: { Label(L("Make another like it"), systemImage: "doc.on.doc") }
+                        Button(role: .destructive) { book.remove(d.id) } label: { Label(L("Delete"), systemImage: "trash") }
+                    } label: { Image(systemName: "ellipsis.circle").font(.nunito(size: 20)).frame(width: 44, height: 44) }
+                        .accessibilityLabel("\(L("More")) \(d.number)").accessibilityIdentifier("invoice-more-\(d.number)")
+                }
+                .contentShape(Rectangle()).onTapGesture { show(d) }
+            }
+            if all.count > 4 { Button(L(showAll ? "Show fewer" : "Show all")) { withAnimation { showAll.toggle() } }.textButton().font(HandyFont.caption) }
+        }
+        .cardStyle()
+    }
+
+    /// The form filled in from an earlier one, to check and make.
+    private func fill(_ d: Invoice.Doc) {
+        kind = d.kind; to = d.to; notes = d.notes; currency = d.currency; tax = d.taxPercent > 0 ? Amount.typed(d.taxPercent) : ""; discount = (d.discount ?? 0) > 0 ? Amount.typed(d.discount ?? 0) : ""
+        lines = d.lines.map { Draft(what: $0.what, qty: Amount.typed($0.qty), price: Amount.typed($0.price)) }
+        withAnimation { ready = nil; readyURL = nil }; HandyHaptics.light()
+    }
+
     private func dueLine(_ d: Invoice.Doc) -> String {
         guard let due = d.due else { return d.number }
         let when = due.formatted(.dateTime.month(.abbreviated).day())
@@ -104,6 +167,17 @@ struct InvoiceView: View {
             }
 
             field(L("From — your name or business, phone, email"), text: $from, lines: 3, id: "invoice-from")
+            HStack(spacing: HandySpacing.s8) {
+                if let logo { Image(uiImage: logo).resizable().scaledToFit().frame(maxWidth: 90, maxHeight: 40).accessibilityLabel(L("Your logo")) }
+                PhotosPicker(selection: $logoPick, matching: .images) { Label(L(logo == nil ? "Add your logo" : "Change logo"), systemImage: "photo.badge.plus") }.compactButton().accessibilityIdentifier("invoice-logo")
+                if logo != nil { Button(L("Remove")) { logo = nil; Task { await offMain { InvoiceStore.setLogo(nil) } } }.textButton().font(HandyFont.caption) }
+                Spacer(minLength: 0)
+            }
+            let before = Invoice.customers(book.docs)
+            if !before.isEmpty {
+                Menu { ForEach(before, id: \.self) { c in Button(c.components(separatedBy: "\n").first ?? c) { to = c } } } label: { Label(L("Someone you've billed before"), systemImage: "person.crop.circle.badge.clock").font(HandyFont.caption).frame(minHeight: 44) }
+                    .accessibilityIdentifier("invoice-customers")
+            }
             field(kind == .quote ? L("For — customer name and address") : L("Bill to — customer name and address"), text: $to, lines: 3, id: "invoice-to")
 
             Text(L("What for")).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary).padding(.top, 4)
@@ -144,7 +218,8 @@ struct InvoiceView: View {
             }
 
             HStack(spacing: HandySpacing.s8) {
-                TextField(L("Tax %"), text: $tax).keyboardType(.decimalPad).invoiceField().frame(width: 90)
+                TextField(L("Tax %"), text: $tax).keyboardType(.decimalPad).invoiceField().frame(width: 74)
+                TextField(L("% off"), text: $discount).keyboardType(.decimalPad).invoiceField().frame(width: 74).accessibilityIdentifier("invoice-discount")
                 Menu {
                     ForEach(Array(Set(Invoice.currencies + [Invoice.localCurrency])).sorted(), id: \.self) { c in
                         Button(c) { currency = c }
@@ -201,6 +276,7 @@ struct InvoiceView: View {
         let d = doc()
         return VStack(spacing: 4) {
             row(L("Subtotal"), Invoice.money(d.subtotal, currency: currency))
+            if d.off > 0 { row(L("Discount") + " (\(Invoice.qty(d.discount ?? 0))%)", "−" + Invoice.money(d.off, currency: currency)) }
             if d.taxPercent > 0 { row(L("Tax") + " (\(Invoice.qty(d.taxPercent))%)", Invoice.money(d.tax, currency: currency)) }
             row(L("Total"), Invoice.money(d.total, currency: currency), strong: true)
         }
@@ -241,7 +317,7 @@ struct InvoiceView: View {
                     .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(HandyColor.border, lineWidth: 1))
                     .accessibilityLabel(L("Preview")).accessibilityIdentifier("invoice-preview")
             }
-            ShareLink(item: url, subject: Text(Invoice.fileName(d)), preview: SharePreview(Invoice.fileName(d))) {
+            ShareButton(item: url) {
                 Label(L("Send"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity)
             }
             .primaryButton().accessibilityIdentifier("invoice-send")
@@ -259,15 +335,13 @@ struct InvoiceView: View {
     // MARK: Logic
 
     private func number(_ s: String) -> Double {
-        let t = s.filter { "0123456789.,".contains($0) }
-        if t.contains(".") { return Double(t.replacingOccurrences(of: ",", with: "")) ?? 0 }
-        return Double(t.replacingOccurrences(of: ",", with: ".")) ?? 0
+        Amount.parse(s) ?? 0
     }
     private func amount(_ l: Draft) -> Double { Invoice.round2(number(l.qty) * number(l.price)) }
 
     /// A price-list item fills the first empty line, or a new one.
     private func addFromList(_ i: PriceList.Item) {
-        let d = Draft(what: i.label, qty: "1", price: String(format: "%g", i.price))
+        let d = Draft(what: i.label, qty: "1", price: Amount.typed(i.price))
         if let k = lines.firstIndex(where: { $0.what.trimmingCharacters(in: .whitespaces).isEmpty && $0.price.isEmpty }) { lines[k] = d }
         else { lines.append(d) }
     }
@@ -280,7 +354,7 @@ struct InvoiceView: View {
                            from: from.trimmingCharacters(in: .whitespacesAndNewlines), to: to.trimmingCharacters(in: .whitespacesAndNewlines),
                            lines: lines.filter { !$0.what.trimmingCharacters(in: .whitespaces).isEmpty }
                                 .map { Invoice.Line(what: $0.what.trimmingCharacters(in: .whitespacesAndNewlines), qty: number($0.qty), price: number($0.price)) },
-                           taxPercent: number(tax), notes: notes, currency: currency)
+                           taxPercent: number(tax), notes: notes, currency: currency, discount: number(discount) > 0 ? min(100, number(discount)) : nil)
     }
 
     private var canMake: Bool {
@@ -299,12 +373,12 @@ struct InvoiceView: View {
                 return (url, Self.firstPage(url))
             }.value
             making = false
-            guard let (url, page) = made else { return }
+            guard let (url, page) = made else { CopyToast.shared.notice(L("The PDF couldn't be made. Free some space on your phone and try again."), icon: "exclamationmark.triangle.fill"); return }
             book.add(d)
             HandyHaptics.success()
             readyPage = page
             withAnimation { ready = d; readyURL = url }
-            to = ""; lines = [Draft()]; notes = ""
+            to = ""; lines = [Draft()]; notes = ""; discount = ""; kept = Data()
         }
     }
 

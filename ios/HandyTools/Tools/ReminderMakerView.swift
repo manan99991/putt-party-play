@@ -28,7 +28,7 @@ enum OwnReminders {
     static let limit = 16
 
     static func load() -> [OwnReminder] {
-        (UserDefaults.standard.data(forKey: key)).flatMap { try? JSONDecoder().decode([OwnReminder].self, from: $0) } ?? []
+        (UserDefaults.standard.data(forKey: key)).flatMap { try? SafeList.decode([OwnReminder].self, from: $0) } ?? []
     }
     static func save(_ all: [OwnReminder]) {
         if let d = try? JSONEncoder().encode(all) { UserDefaults.standard.set(d, forKey: key) }
@@ -157,9 +157,9 @@ struct ReminderMakerView: View {
                 }
                 VStack(alignment: .leading, spacing: HandySpacing.s8) {
                     Text(L("When")).font(HandyFont.bodyStrong)
-                    Picker(L("How often"), selection: $how) {
+                    Segments(L("How often"), selection: $how) {
                         Text(L("Once")).tag(0); Text(L("Every day")).tag(1); Text(L("Some days")).tag(2)
-                    }.pickerStyle(.segmented).accessibilityIdentifier("reminder-how")
+                    }.accessibilityIdentifier("reminder-how")
                     DatePicker(L("Time"), selection: $time, displayedComponents: .hourAndMinute).font(HandyFont.body)
                     if how == 2 {
                         HStack(spacing: 6) { ForEach(week, id: \.self) { d in dayChip(d) } }
@@ -252,7 +252,7 @@ struct ReminderMakerView: View {
             }
             Spacer(minLength: 0)
             Button {
-                saved.removeAll { $0.id == r.id }; OwnReminders.save(saved)
+                AppBin.keep(.reminder, title: r.text, item: r); saved.removeAll { $0.id == r.id }; OwnReminders.save(saved)
             } label: { Image(systemName: "trash").frame(width: 44, height: 44) }
                 .foregroundStyle(HandyColor.danger).accessibilityLabel("\(L("Delete")) \(r.text)")
         }

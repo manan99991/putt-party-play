@@ -267,14 +267,28 @@ enum SceneSense {
     /// choice (a dutch angle) to keep. Pure.
     static func shouldStraighten(degrees: Double) -> Bool { (0.4...8).contains(abs(degrees)) }
 
-    /// The crooked horizon, in degrees (+ = turn clockwise to fix), from Vision; nil when there's no clear one.
+    /// The crooked horizon, in degrees (Vision's own sign; `level` turns it back), from Vision; nil when there's no clear one.
     static func horizon(_ img: CIImage) -> Double? {
         let k = 768 / max(img.extent.width, img.extent.height)
         let small = img.transformed(by: CGAffineTransform(scaleX: min(1, k), y: min(1, k)))
         let req = VNDetectHorizonRequest()
-        try? VNImageRequestHandler(ciImage: small, options: [:]).perform([req])
+        try? VNImageRequestHandler(ciImage: small, options: [:]).look([req])
         guard let h = req.results?.first else { return nil }
         return Double(h.angle) * 180 / .pi
+    }
+
+    /// Turns the picture so a horizon Vision read as `degrees` comes out level (filled to the edges). One place for the
+    /// sign, shared by photos and video frames.
+    static func level(_ img: CIImage, degrees deg: Double) -> CIImage {
+        let e = img.extent
+        let s = coverScale(degrees: deg, size: e.size)
+        let c = CGPoint(x: e.midX, y: e.midY)
+        return img.clampedToExtent().transformed(by: CGAffineTransform(translationX: -c.x, y: -c.y)
+            // Vision's angle is the horizon's own lean, counter-clockwise positive in Core Image's space, so the turn that
+            // levels it is the SAME sign (25 Dec: with -deg a 5° lean came out at 10°, measured on 5° each way).
+            .concatenating(CGAffineTransform(rotationAngle: CGFloat(deg * .pi / 180)))
+            .concatenating(CGAffineTransform(scaleX: s, y: s))
+            .concatenating(CGAffineTransform(translationX: c.x, y: c.y))).cropped(to: e)
     }
 
     /// What a pro would do to this shot, on the phone, in one go: straighten a slightly crooked horizon, Apple's own
@@ -284,14 +298,7 @@ enum SceneSense {
         let e = img.extent
         var out = img
         // 1. Straighten a slightly crooked horizon (a big tilt is a choice, so it's left).
-        if let deg = horizon(img), shouldStraighten(degrees: deg) {
-            let s = coverScale(degrees: deg, size: e.size)
-            let c = CGPoint(x: e.midX, y: e.midY)
-            out = out.clampedToExtent().transformed(by: CGAffineTransform(translationX: -c.x, y: -c.y)
-                .concatenating(CGAffineTransform(rotationAngle: CGFloat(-deg * .pi / 180)))
-                .concatenating(CGAffineTransform(scaleX: s, y: s))
-                .concatenating(CGAffineTransform(translationX: c.x, y: c.y))).cropped(to: e)
-        }
+        if let deg = horizon(img), shouldStraighten(degrees: deg) { out = level(img, degrees: deg) }
         // 2. The brain: read the shot and make the measured, scene-aware fix (white balance, black/white point,
         // shadow/highlight tone curve, local contrast, vibrance, denoise, sharpen). This is the real work that makes
         // the Pro finish visibly beat the stock shot — far more than Apple's auto-adjust on an already-finished frame.
@@ -397,7 +404,7 @@ enum SceneSense {
             let classify = VNClassifyImageRequest()
             let faces = VNDetectFaceRectanglesRequest()
             let text = VNDetectTextRectanglesRequest()
-            do { let one = VNImageRequestHandler(cgImage: tCG, options: [:]); for r in [classify, faces, text] as [VNRequest] { try? one.perform([r]) } }   // each on its own: one failing model must not blank the rest
+            do { let one = VNImageRequestHandler(cgImage: tCG, options: [:]); for r in [classify, faces, text] as [VNRequest] { try? one.look([r]) } }   // each on its own: one failing model must not blank the rest
             let lines = text.results?.count ?? 0
             var labels: [String: Float] = [:]
             for o in (classify.results ?? []).prefix(40) where o.confidence > 0.15 { labels[o.identifier.lowercased()] = o.confidence }

@@ -32,7 +32,7 @@ Di' cosa ti serve («leggimi questa lettera in inglese», «riduci una foto, tog
 E TUTTO IL RESTO
 Una fotocamera che registra con impostazioni di scena, un modificatore di voce, sticker (fissi o animati) e collage, una torcia con SOS, un metro in realtà aumentata che calcola vernice e pavimento di una stanza, Traduci, rumore bianco, Visione colori, un cruscotto GPS e una cassaforte con Face ID.
 
-Sugli iPhone compatibili, gli aiutanti per pensare e scrivere usano il modello integrato nel telefono e, con iOS 27, Private Cloud Compute di Apple per le domande più difficili: Apple non conserva nulla e puoi disattivarlo in Impostazioni. Ricevute, scansioni e foto non lasciano mai il telefono. In nove lingue.
+Sugli iPhone compatibili, gli aiutanti per pensare e scrivere usano il modello integrato nel telefono o, con iOS 27, Private Cloud Compute di Apple: Apple non conserva nulla e puoi disattivarlo in Impostazioni. Ricevute, scansioni e foto vengono lette solo sul telefono. In nove lingue.
 
 Tenzy ti ricorda; non dà consigli medici. Chiedi sempre al tuo medico o al farmacista per i tuoi farmaci.
 

@@ -109,7 +109,7 @@ struct QuietCard: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(L("Working quietly for you")).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
                     .lineLimit(1).minimumScaleFactor(0.8)
-                Text(L(running > 0 ? "Receipts, drives, backups — done each day" : "Set once — Tenzy does it every day"))
+                Text(L(running > 0 ? "Receipts, photos, backups — done each day" : "Set once — Tenzy does it every day"))
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).lineLimit(1).minimumScaleFactor(0.8)
             }
             Spacer(minLength: 0)
@@ -327,7 +327,7 @@ struct TodayForYou: View {
                         changed()
                     } else { NotificationCenter.default.post(name: .openTool, object: "medreminder", userInfo: ["from": "builder"]) }
                 }
-            }
+            }.fixedSize(horizontal: false, vertical: true)
         }
     }
 
@@ -347,8 +347,8 @@ struct TodayForYou: View {
                 Text(button).font(.nunito(size: 13, weight: .semibold)).foregroundStyle(HandyColor.onAccent).lineLimit(1).minimumScaleFactor(0.8)
                     .padding(.horizontal, 14).frame(minHeight: 32).background(HandyColor.accent, in: Capsule())
             }
-            .padding(10)
-            .frame(maxWidth: .infinity, minHeight: 104 * k, maxHeight: 104 * k, alignment: .topLeading)
+            .padding(10 * min(1, k))
+            .frame(maxWidth: .infinity, minHeight: 104 * k, maxHeight: .infinity, alignment: .topLeading)      // never shorter than what's in it: the button hung out of a tight card
             .background {
                 RoundedRectangle(cornerRadius: 18, style: .continuous).fill(HandyColor.surface)
                     .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous)

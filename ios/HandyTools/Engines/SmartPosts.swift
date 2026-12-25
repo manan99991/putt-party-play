@@ -54,12 +54,17 @@ enum SmartPosts {
         let all = await Task.detached(priority: .userInitiated) { SmartVideos.found(in: window) }.value
         let picks = SmartRuns.postPicks(all.map(\.0), limit: 8)
         var scored: [((SmartRuns.Found, PHAsset), Double)] = []
-        for f in picks {
-            guard let pair = all.first(where: { $0.0.id == f.id }), let av = await SmartVideos.avAsset(pair.1) else { continue }
+        // The ones on the phone first; the ones only in iCloud are fetched just for the places still free, and iCloud may stay silent once.
+        var clips: [((SmartRuns.Found, PHAsset), AVAsset)] = [], away: [(SmartRuns.Found, PHAsset)] = []
+        for f in picks { if Task.isCancelled { break }; if let pair = all.first(where: { $0.0.id == f.id }) { if let v = await PhotoFetch.video(pair.1, cloud: false) { clips.append((pair, v)) } else { away.append(pair) } } }
+        for pair in away where clips.count < limit && !Task.isCancelled { guard let v = await SmartVideos.avAsset(pair.1) else { break }; clips.append((pair, v)) }
+        for (pair, av) in clips {
+            let f = pair.0
             let g = AVAssetImageGenerator(asset: av)
             g.appliesPreferredTrackTransform = true
             g.maximumSize = CGSize(width: 480, height: 480)
-            guard let cg = try? await g.image(at: CMTime(seconds: f.seconds / 2, preferredTimescale: 600)).image else { continue }
+            nonisolated(unsafe) let gen = g; let middle = CMTime(seconds: f.seconds / 2, preferredTimescale: 600)
+            guard let cg = await Deadline.wait(for: .photos, 8, { try? await gen.image(at: middle).image }) ?? nil else { continue }
             let score = await Task.detached(priority: .userInitiated) { SmartPosts.sharpness(Stitcher.grayscale(UIImage(cgImage: cg), width: 240)) }.value
             scored.append((pair, score))
         }

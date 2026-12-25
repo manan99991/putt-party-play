@@ -6,6 +6,9 @@ import Foundation
 /// nothing usable, use the built-in picker, which only chooses full sentences about the subject.
 enum SummaryEngine {
     static func summarize(_ text: String, sentences count: Int) async -> [String] {
+        // 22 Dec: a book's worth of text took a minute, and with Apple Intelligence it would have been read in 200 rounds. Each
+        // stretch is boiled down to its main sentences first, so every part of it still counts and the wait stays short.
+        let text = text.utf8.count > 120_000 ? MeetingDigest.chunks(text, words: 4_000).map { TextTools.summarize($0, sentences: 5).joined(separator: " ") }.joined(separator: "\n") : text
         let cleaned = MeetingDigest.clean(text)
         let base = cleaned.split { $0.isWhitespace }.count >= 12 ? cleaned : text
         if AIEngine.isAvailable, base.split(whereSeparator: { $0.isWhitespace }).count >= 60,

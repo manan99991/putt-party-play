@@ -105,3 +105,27 @@ struct ParkingLockView: View {
         .widgetURL(URL(string: "tenzy://tool/gpsdash"))
     }
 }
+
+/// A long job: its name, how far along it is and the time left. A tap just opens Tenzy, with no link of
+/// its own: the page doing the job is still open there, and going to another page could lose the job.
+struct JobLiveActivity: Widget {
+    var body: some WidgetConfiguration {
+        ActivityConfiguration(for: JobAttributes.self) { ctx in
+            JobLockView(title: ctx.attributes.title, paused: ctx.attributes.paused, state: ctx.state, stale: ctx.isStale)
+                .activityBackgroundTint(Color.black.opacity(0.75))
+                .activitySystemActionForegroundColor(.white)
+        } dynamicIsland: { ctx in
+            DynamicIsland {
+                DynamicIslandExpandedRegion(.bottom) {
+                    JobLockView(title: ctx.attributes.title, paused: ctx.attributes.paused, state: ctx.state, stale: ctx.isStale)
+                }
+            } compactLeading: {
+                Image(systemName: ctx.isStale ? "pause.circle.fill" : "gearshape.2.fill").foregroundStyle(.cyan)
+            } compactTrailing: {
+                if let f = ctx.state.fraction { Text("\(Int(f * 100))%").monospacedDigit() }
+            } minimal: {
+                Image(systemName: ctx.isStale ? "pause.circle.fill" : "gearshape.2.fill").foregroundStyle(.cyan)
+            }
+        }
+    }
+}

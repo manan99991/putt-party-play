@@ -1,4 +1,5 @@
 import SwiftUI
+import AVFoundation
 import PhotosUI
 import Photos
 import UniformTypeIdentifiers
@@ -68,9 +69,25 @@ struct StickerMakerView: View {
     @State private var motionThumbs: [String: UIImage] = [:]
     @State private var motionTask: Task<Void, Never>?
     @State private var gifShare: Data?
+    /// From a video: the subject cut out of every frame. "As filmed" plays them; the drawn moves work on the first one.
+    @State private var clip: [UIImage] = []
+    @State private var clipURL: URL?
+    @State private var clipLength = 0.0
+    @State private var clipStart = 0.0
+    @State private var asFilmed = false
+    @State private var videoPick: PhotosPickerItem?
+    @State private var clipTask: Task<Void, Never>?
+    /// Each sticker its own words.
+    @State private var ownWords = false
+    @State private var each: [Int: String] = [:]
+    private var delay: Double { asFilmed ? VideoSticker.delay : StickerMotion.delay }
+    private func styled(_ i: Int) -> StickerStudio.Style { var x = style; if ownWords { x.caption = each[i] ?? "" }; return x }
+    private var words: Binding<String> {
+        Binding(get: { ownWords ? each[current] ?? "" : style.caption }, set: { let v = String($0.prefix(24)); if ownWords { each[current] = v } else { style.caption = v } })
+    }
 
     var body: some View {
-        ToolPage(title: "Sticker Maker", subtitle: "Turn photos into designed stickers for Messages, WhatsApp and more.", working: cutting || working) {
+        ToolPage(title: "Sticker Maker", subtitle: "Turn photos into designed stickers for Messages, WhatsApp and more.", working: cutting || working, holds: !subjects.isEmpty) {
             VStack(alignment: .leading, spacing: HandySpacing.s12) {
                 if subjects.isEmpty { pickCard } else { studio }
             }
@@ -82,8 +99,13 @@ struct StickerMakerView: View {
         .onChange(of: current) { _, _ in rerender(thumbsToo: true); resetActions() }
         .onChange(of: preview) { _, _ in rerenderMotion(thumbsToo: true) }
         .onChange(of: motion) { _, _ in rerenderMotion(); resetActions() }
+        .onChange(of: each) { _, _ in rerender(); resetActions() }
+        .onChange(of: ownWords) { _, on in if on { for i in subjects.indices where each[i] == nil { each[i] = style.caption } }; rerender(); resetActions() }
+        .onChange(of: asFilmed) { _, _ in rerenderMotion(); resetActions() }
+        .onChange(of: videoPick) { _, item in if let item { loadVideo(item) } }
+        .onDisappear { clipTask?.cancel() }
         .onChange(of: animated) { _, on in resetActions(); if on { rerenderMotion(thumbsToo: true) } }
-        .handoffPhotos("sticker") { imgs in cut(Array(imgs.prefix(12))) }
+        .handoffPhotos("sticker") { imgs in cut(imgs) }
     }
 
     // MARK: - Pick
@@ -100,9 +122,14 @@ struct StickerMakerView: View {
             CameraButton(took: { if case .photo(let img) = $0 { cut([img]) } }) {
                 Label(L("Take a photo"), systemImage: "camera").frame(maxWidth: .infinity)
             }.secondaryButton().accessibilityIdentifier("tool-camera")
-            if cutting { ToolProgressBar(value: cutProgress, label: "Cutting out your stickers…") }
-            if let n = note { Text(L(n)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
-            if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            PhotosPicker(selection: $videoPick, matching: .videos, photoLibrary: .shared()) { Label(L("From a video"), systemImage: "video").frame(maxWidth: .infinity) }
+                .secondaryButton().accessibilityIdentifier("sticker-video")
+            if cutting {
+                ToolProgressBar(value: cutProgress, label: "Cutting out your stickers…")
+                if clipURL != nil { Button(L("Stop")) { clipTask?.cancel(); cutting = false }.compactButton() }
+            }
+            if let n = note { SayText(n).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+            if let e = errorText { SayText(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
         }
         .cardStyle(padding: HandySpacing.s16)
         .frame(maxWidth: .infinity)
@@ -122,13 +149,20 @@ struct StickerMakerView: View {
             }
             .frame(maxWidth: .infinity).frame(height: 320)
 
-            Picker(L("Kind"), selection: $animated) {
+            Segments(L("Kind"), selection: $animated) {
                 Label(L("Still"), systemImage: "photo").tag(false)
                 Label(L("Animated"), systemImage: "sparkles.rectangle.stack").tag(true)
-            }
-            .pickerStyle(.segmented).accessibilityIdentifier("sticker-kind")
+            }.accessibilityIdentifier("sticker-kind")
 
             if animated { motionPicker }
+            if !clip.isEmpty, clipLength > VideoSticker.seconds + 0.2 {
+                HStack {
+                    Text(L("The moment")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                    Slider(value: $clipStart, in: 0...max(0.1, clipLength - VideoSticker.seconds)) { editing in if !editing { cutClip() } }.tint(HandyColor.accent).disabled(cutting).accessibilityLabel(L("The moment"))
+                    Text(SocialPost.clock(clipStart)).font(HandyFont.caption).monospacedDigit()
+                }
+                if cutting { ToolProgressBar(value: cutProgress, label: "Cutting out your stickers…") }
+            }
 
             if subjects.count > 1 {
                 HandyFlow(spacing: HandySpacing.s8) {
@@ -142,6 +176,7 @@ struct StickerMakerView: View {
                         }
                     }
                 Text(L("Your style applies to the whole pack.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
+                Toggle(L("Own words on each sticker"), isOn: $ownWords).font(HandyFont.caption).tint(HandyColor.accent).accessibilityIdentifier("sticker-own-words")
             }
 
             Text(L("Style")).font(HandyFont.bodyStrong)
@@ -162,13 +197,13 @@ struct StickerMakerView: View {
                     }
                 }
 
-            TextField(L("Add words (optional) — e.g. LOL, Yay, Miss you"), text: Binding(get: { style.caption }, set: { style.caption = String($0.prefix(24)) }))
+            TextField(L("Add words (optional) — e.g. LOL, Yay, Miss you"), text: words)
                 .textFieldStyle(.handy)
             if !wordIdeas.isEmpty {
                 HandyFlow(spacing: HandySpacing.s8) {
                     ForEach(wordIdeas, id: \.self) { w in
                         let said = L(w)
-                        HChip(text: said, selected: style.caption == said) { style.caption = style.caption == said ? "" : said }
+                        HChip(text: said, selected: words.wrappedValue == said) { words.wrappedValue = words.wrappedValue == said ? "" : said }
                     }
                 }
             }
@@ -186,9 +221,19 @@ struct StickerMakerView: View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
             Text(L("Move")).font(HandyFont.bodyStrong)
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: HandySpacing.s8), count: 3), spacing: HandySpacing.s8) {
+                if !clip.isEmpty {
+                    Button { asFilmed = true } label: {
+                        VStack(spacing: 4) {
+                            Image(uiImage: clip[0]).resizable().scaledToFit().padding(6).frame(maxWidth: .infinity).frame(height: 92).background(Checkerboard())
+                                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                                .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(asFilmed ? HandyColor.accent : HandyColor.border, lineWidth: asFilmed ? 3 : 1))
+                            Label(L("As filmed"), systemImage: "video").font(HandyFont.caption.weight(asFilmed ? .bold : .regular)).foregroundStyle(asFilmed ? HandyColor.accent : HandyColor.textPrimary).lineLimit(1).minimumScaleFactor(0.8)
+                        }
+                    }.buttonStyle(.plain).accessibilityIdentifier("motion-filmed").accessibilityAddTraits(asFilmed ? .isSelected : [])
+                }
                 ForEach(StickerMotion.allCases) { m in
-                    let on = m == motion
-                    Button { motion = m } label: {
+                    let on = m == motion && !asFilmed
+                    Button { asFilmed = false; motion = m } label: {
                         VStack(spacing: 4) {
                             ZStack {
                                 Checkerboard()
@@ -277,7 +322,7 @@ struct StickerMakerView: View {
             if working { ToolProgressBar(label: "Making your animated stickers…", showsTime: false) }
             HStack(spacing: HandySpacing.s8) {
                 if let g = gifShare, let m = moving {
-                    ShareLink(item: GIFFile(data: g), preview: SharePreview("Sticker", image: Image(uiImage: m.images?.first ?? m))) { Label(L("Share"), systemImage: "square.and.arrow.up") }.compactButton()
+                    ShareButton(item: GIFFile(data: g)) { Label(L("Share"), systemImage: "square.and.arrow.up") }.compactButton()
                 }
                 Spacer()
             }
@@ -288,8 +333,8 @@ struct StickerMakerView: View {
                 step(3, "Saved to Photos, it's in the Animated album, ready to send any time.")
             }
             .cardStyle(padding: HandySpacing.s12)
-            if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
-            if let n = note { Text(L(n)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+            if let e = errorText { SayText(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let n = note { SayText(n).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
             SmartPhotoButton(kind: .photo, max: 12, picked: { imgs in cut(Array(imgs.prefix(12))) }) { Label(L("Make more"), systemImage: "photo") }
                 .textButton().font(HandyFont.caption).frame(maxWidth: .infinity)
         }
@@ -317,17 +362,17 @@ struct StickerMakerView: View {
 
             HStack(spacing: HandySpacing.s8) {
                 if let s = sheetURL {
-                    ShareLink(item: s) { Label(L("Print sticker sheet"), systemImage: "printer") }.compactButton()
+                    ShareButton(item: s) { Label(L("Print sticker sheet"), systemImage: "printer") }.compactButton()
                 } else {
                     Button { makeSheet() } label: { Label(L("Sticker sheet to print"), systemImage: "printer") }.compactButton().disabled(working)
                 }
                 if let p = preview, let d = previewPNG {
-                    ShareLink(item: PNGFile(data: d, name: "Sticker"), preview: SharePreview("Sticker", image: Image(uiImage: p))) { Label(L("Share"), systemImage: "square.and.arrow.up") }.compactButton()
+                    ShareButton(item: PNGFile(data: d, name: "Sticker")) { Label(L("Share"), systemImage: "square.and.arrow.up") }.compactButton()
                 }
                 Spacer()
             }
-            if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
-            if let n = note { Text(L(n)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+            if let e = errorText { SayText(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let n = note { SayText(n).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
             SmartPhotoButton(kind: .photo, max: 12, picked: { imgs in cut(Array(imgs.prefix(12))) }) { Label(L("Make more"), systemImage: "photo") }
                 .textButton().font(HandyFont.caption).frame(maxWidth: .infinity)
         }
@@ -335,7 +380,7 @@ struct StickerMakerView: View {
 
     private func step(_ n: Int, _ text: String) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: HandySpacing.s8) {
-            Text("\(n)").font(HandyFont.caption.weight(.bold)).foregroundStyle(.white)
+            Text("\(n)").font(HandyFont.caption.weight(.bold)).foregroundStyle(HandyColor.onAccent)
                 .frame(width: 22, height: 22).background(HandyColor.accent, in: Circle())
             Text(L(text)).font(HandyFont.caption).foregroundStyle(HandyColor.textPrimary).fixedSize(horizontal: false, vertical: true)
         }
@@ -352,18 +397,18 @@ struct StickerMakerView: View {
     private func rerenderMotion(thumbsToo: Bool = false) {
         guard animated, let still = preview else { return }
         motionTask?.cancel()
-        let m = motion
+        let m = motion, film = asFilmed ? clip : [], st = styled(current), gap = delay
         if thumbsToo { motionThumbs = [:] }
         motionTask = Task {
-            let frames = await Task.detached(priority: .userInitiated) { StickerMotion.frames(still, motion: m) }.value
+            let frames = await Task.detached(priority: .userInitiated) { film.isEmpty ? StickerMotion.frames(still, motion: m) : VideoSticker.frames(film, style: st) }.value
             if Task.isCancelled { return }
-            let loop = Double(frames.count) * StickerMotion.delay
+            let loop = Double(frames.count) * gap
             await MainActor.run {
                 movingFrames = frames
                 moving = UIImage.animatedImage(with: frames, duration: loop)
                 gifShare = nil
             }
-            let gif = await Task.detached(priority: .utility) { StickerMotion.gif(frames) }.value
+            let gif = await Task.detached(priority: .utility) { StickerMotion.gif(frames, delay: gap) }.value
             if Task.isCancelled { return }
             await MainActor.run { gifShare = gif }
         }
@@ -382,10 +427,10 @@ struct StickerMakerView: View {
 
     /// Both kinds go on the clipboard: an animated PNG (Messages plays it, soft edge kept) and a GIF for every other app.
     private func copyMoving() {
-        let frames = movingFrames
+        let frames = movingFrames, gap = delay
         guard !frames.isEmpty else { return }
         Task {
-            let made = await Task.detached(priority: .userInitiated) { (StickerMotion.apng(frames), StickerMotion.gif(frames)) }.value
+            let made = await Task.detached(priority: .userInitiated) { (StickerMotion.apng(frames, delay: gap), StickerMotion.gif(frames, delay: gap)) }.value
             await MainActor.run {
                 var item: [String: Any] = [:]
                 if let a = made.0 { item[UTType.png.identifier] = a }
@@ -400,10 +445,10 @@ struct StickerMakerView: View {
     /// Every sticker in the pack, moving the same way, saved to Photos as GIFs (Photos plays GIFs in its Animated album).
     private func saveAllMoving() {
         working = true; errorText = nil
-        let m = motion
+        let m = motion, film = asFilmed ? movingFrames : [], gap = delay
         Task {
-            let pack = await renderPack()
-            let gifs = await Task.detached(priority: .userInitiated) { pack.compactMap { StickerMotion.gif(StickerMotion.frames($0, motion: m)) } }.value
+            let pack = film.isEmpty ? await renderPack() : []
+            let gifs = await Task.detached(priority: .userInitiated) { film.isEmpty ? pack.compactMap { StickerMotion.gif(StickerMotion.frames($0, motion: m)) } : [StickerMotion.gif(film, delay: gap)].compactMap { $0 } }.value
             var ok = false
             if !gifs.isEmpty { ok = await StickerMaker.saveToPhotos(gifs) }
             await MainActor.run {
@@ -419,7 +464,7 @@ struct StickerMakerView: View {
         Task {
             var raws: [UIImage] = []
             for item in items.prefix(12) {
-                if let d = await item.loadData(), let img = UIImage(data: d) { raws.append(img) }
+                if let d = await item.loadData(), let img = BigPhoto.open(d, limit: BigPhoto.many) { raws.append(img) }
             }
             await MainActor.run {
                 picks = []      // so picking the same photos again still works
@@ -428,9 +473,36 @@ struct StickerMakerView: View {
         }
     }
 
+    private func loadVideo(_ item: PhotosPickerItem) {
+        videoPick = nil; errorText = nil; note = nil
+        Task {
+            guard let m = await MovieImport.load(item, progress: { _ in }) else { errorText = "That video didn't load. If it's a large iCloud video, open it once in Photos to download it, then pick it again."; return }
+            clipURL = m.url
+            clipLength = (try? await AVURLAsset(url: m.url).load(.duration).seconds) ?? 0
+            clipStart = await VideoJoin.busiestMoment(m.url, length: VideoSticker.seconds)?.lowerBound ?? 0
+            cutClip()
+        }
+    }
+    /// The subject out of every frame of the chosen two seconds.
+    private func cutClip() {
+        guard let u = clipURL else { return }
+        clipTask?.cancel(); cutting = true; cutProgress = 0; errorText = nil; resetActions()
+        let at = clipStart
+        clipTask = Task {
+            let made = await offMain { await VideoSticker.cuts(u, from: at) { p in Task { @MainActor in cutProgress = p } } }
+            if Task.isCancelled { return }
+            cutting = false
+            guard let made else { errorText = "Couldn't find a person, pet or thing to cut out. Try a video where it stands clear of the background."; return }
+            clip = made; subjects = [made[0]]; current = 0; preview = nil; asFilmed = true; animated = true
+            wordIdeas = await StickerWords.ideas(for: made[0])
+            rerender(thumbsToo: true); HandyHaptics.success()
+        }
+    }
+
     /// Cut out every photo (with progress), keep the ones with a clear subject, say honestly if some had none.
     private func cut(_ raws: [UIImage]) {
         cutting = true; cutProgress = 0; errorText = nil; note = nil; resetActions()
+        clipTask?.cancel(); clip = []; clipURL = nil; asFilmed = false; each = [:]; ownWords = false
         Task {
             var found: [UIImage] = []
             for (i, r) in raws.enumerated() {
@@ -459,7 +531,7 @@ struct StickerMakerView: View {
     private func rerender(thumbsToo: Bool = false) {
         guard subjects.indices.contains(current) else { return }
         renderTask?.cancel()
-        let subj = subjects[current], s = style
+        let subj = subjects[current], s = styled(current)
         renderTask = Task {
             try? await Task.sleep(nanoseconds: 120_000_000)
             if Task.isCancelled { return }
@@ -493,8 +565,8 @@ struct StickerMakerView: View {
 
     /// Full-size (1024) render of every sticker in the pack.
     private func renderPack() async -> [UIImage] {
-        let subs = subjects, s = style
-        return await Task.detached(priority: .userInitiated) { subs.compactMap { StickerStudio.render($0, style: s, side: 1024) } }.value
+        let subs = subjects.enumerated().map { ($0.element, styled($0.offset)) }
+        return await Task.detached(priority: .userInitiated) { subs.compactMap { StickerStudio.render($0.0, style: $0.1, side: 1024) } }.value
     }
 
     private func saveAll() {
@@ -565,7 +637,7 @@ enum StickerWords {
             guard let cg = image.resized(maxDimension: 800).cgImage else { return ideas(labels: [], faces: 0) }
             let kinds = VNClassifyImageRequest(), faces = VNDetectFaceRectanglesRequest()
             let h = VNImageRequestHandler(cgImage: cg, orientation: .up)
-            for r in [kinds, faces] as [VNRequest] { try? h.perform([r]) }
+            for r in [kinds, faces] as [VNRequest] { try? h.look([r]) }
             let labels = (kinds.results ?? []).filter { $0.confidence > 0.2 }.prefix(10).map { $0.identifier.lowercased() }
             return ideas(labels: labels, faces: faces.results?.count ?? 0)
         }.value

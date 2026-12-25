@@ -33,28 +33,34 @@ struct WatchMemory: Codable, Equatable {
 }
 
 enum NumberReader {
-    /// "1,299.99" / "1.299,99" / "$45" / "€ 12,50" / "-3.2" → a number. Nil when there's no number at all.
+    /// "1,299.99" / "1.299,99" / "$45" / "€ 12,50" / "-3.2" / "₹1,29,999" / "1 299,99 €" → a number. Nil when there's none.
+    /// 22 Dec: "4,5" was 45, "€1.299" was 1.30, and digits of other scripts weren't read.
     static func number(_ raw: String) -> Double? {
-        var s = raw.filter { $0.isNumber || $0 == "." || $0 == "," || $0 == "-" }
+        var s = String(raw.compactMap { c -> Character? in
+            if let n = c.wholeNumberValue, n < 10 { return Character(String(n)) }
+            return ".,-".contains(c) ? c : nil
+        })
+        while let l = s.last, ".,-".contains(l) { s.removeLast() }
         guard s.contains(where: \.isNumber) else { return nil }
-        let lastDot = s.lastIndex(of: "."), lastComma = s.lastIndex(of: ",")
-        if let d = lastDot, let c = lastComma {
+        let dots = s.filter { $0 == "." }.count, commas = s.filter { $0 == "," }.count
+        func tail(_ mark: Character) -> Int { s.lastIndex(of: mark).map { s.distance(from: $0, to: s.endIndex) - 1 } ?? 0 }
+        if dots > 0, commas > 0 {
             // Whichever comes last is the decimal mark.
-            if c > d { s = s.replacingOccurrences(of: ".", with: "").replacingOccurrences(of: ",", with: ".") }
+            if s.lastIndex(of: ",")! > s.lastIndex(of: ".")! { s = s.replacingOccurrences(of: ".", with: "").replacingOccurrences(of: ",", with: ".") }
             else { s = s.replacingOccurrences(of: ",", with: "") }
-        } else if let c = lastComma {
-            // "12,50" is a decimal; "1,299" is thousands.
-            let after = s.distance(from: c, to: s.endIndex) - 1
-            s = after == 2 ? s.replacingOccurrences(of: ",", with: ".") : s.replacingOccurrences(of: ",", with: "")
-        } else if let d = lastDot, s.filter({ $0 == "." }).count > 1 || s.distance(from: d, to: s.endIndex) - 1 == 3 && s.count > 5 {
-            s = s.replacingOccurrences(of: ".", with: "")        // "1.299.000" thousands
+        } else if commas > 0 {
+            // "12,50" and "4,5" are decimals; "1,299" and "1,29,999" are thousands.
+            s = commas > 1 || tail(",") == 3 ? s.replacingOccurrences(of: ",", with: "") : s.replacingOccurrences(of: ",", with: ".")
+        } else if dots > 1 || (dots == 1 && tail(".") == 3 && (s.count > 5 || raw.contains("€"))) {
+            s = s.replacingOccurrences(of: ".", with: "")        // "1.299.000" thousands, and "€1.299": euro prices never have three decimals
         }
         return Double(s)
     }
 
     private static let pattern = try! NSRegularExpression(
-        // (?!\d) stops "$3499.99" being read as "$349" (the grouped form must end where the digits do).
-        pattern: #"(?:[$€£₹¥]\s?)?-?\d{1,3}(?:[,.]\d{3})*(?:[.,]\d{1,2})?(?!\d)(?:\s?[$€£₹¥])?|(?:[$€£₹¥]\s?)?-?\d+(?:[.,]\d+)?"#)
+        // (?!\d) stops "$3499.99" being read as "$349" (the grouped form must end where the digits do). Before it: Indian groups
+        // ("1,29,999"), and groups parted by a no-break space, an apostrophe, or a plain space when a € follows ("1 299,99 €").
+        pattern: #"(?:[$€£₹¥]\s?)?-?\d{1,2}(?:,\d{2})+,\d{3}(?:\.\d{1,2})?(?!\d)(?:\s?[$€£₹¥])?|(?:[$€£₹¥]\s?)?-?\d{1,3}(?:[\u00A0\u202F\u2009'’]\d{3})+(?:[.,]\d{1,2})?(?!\d)(?:\s?[$€£₹¥])?|(?<!\d)(?<!\d )\d{1,3}(?: \d{3})+(?:,\d{1,2})?\s?€|(?:[$€£₹¥]\s?)?-?\d{1,3}(?:[,.]\d{3})*(?:[.,]\d{1,2})?(?!\d)(?:\s?[$€£₹¥])?|(?:[$€£₹¥]\s?)?-?\d+(?:[.,]\d+)?"#)
 
     struct Found: Equatable { let value: Double; let money: Bool; let offset: Int }
 
@@ -95,7 +101,7 @@ enum NumberReader {
     }
 
     static func plain(_ v: Double) -> String {
-        v == v.rounded() ? String(Int(v)) : String(format: "%.2f", v)
+        v == v.rounded() && abs(v) < 1e15 ? String(Int(v)) : String(format: "%.2f", v)   // a 20-digit number on a page is no price, and Int can't hold it
     }
 
     /// Should the watch speak up for this reading? Once per crossing: it re-arms only after the number goes back.
@@ -118,9 +124,9 @@ enum NumberReader {
     static func message(_ w: NumberWatch, value: Double, previous: Double?, what: String) -> String {
         let v = plain(value)
         switch w.condition {
-        case .above: return "\(what) is \(v) — above your \(plain(w.value))."
-        case .below: return "\(what) is \(v) — below your \(plain(w.value))."
-        case .changes: return previous.map { "\(what) changed from \(plain($0)) to \(v)." } ?? "\(what) is \(v)."
+        case .above: return String(format: L("%1$@ is %2$@, above your %3$@."), what, v, plain(w.value))
+        case .below: return String(format: L("%1$@ is %2$@, below your %3$@."), what, v, plain(w.value))
+        case .changes: return previous.map { String(format: L("%1$@ changed from %2$@ to %3$@."), what, plain($0), v) } ?? "\(what): \(v)"
         }
     }
 }

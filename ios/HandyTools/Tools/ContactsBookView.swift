@@ -564,7 +564,7 @@ private struct GroupPickerView: View {
                     }
                 } header: { Text(L("Add to a group")) } footer: { Text(L("A group belongs to one account (iCloud, Gmail…). People saved in another account can't join it — that's iPhone's rule.")) }
             }
-            if let problem { Text(L(problem)).foregroundStyle(HandyColor.danger) }
+            if let problem { SayText(problem).foregroundStyle(HandyColor.danger) }
         }
         .navigationTitle("\(ids.count) \(L("selected"))").navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .cancellationAction) { Button(L("Cancel")) { dismiss() } } }
@@ -610,7 +610,7 @@ struct ContactDetailView: View {
                         let on = tags.contains(t)
                         Button { if on { tags.remove(t) } else { tags.insert(t) }; saveTags() } label: {
                             Label(L(t.title), systemImage: t.icon).font(HandyFont.caption).frame(maxWidth: .infinity).padding(.vertical, 8)
-                                .background(on ? (t == .emergency ? HandyColor.danger : HandyColor.accent) : HandyColor.surface, in: Capsule())
+                                .background(on ? (t == .emergency ? HandyColor.dangerFill : HandyColor.accent) : HandyColor.surface, in: Capsule())
                                 .foregroundStyle(on ? (t == .emergency ? Color.white : HandyColor.onAccent) : HandyColor.textPrimary)
                         }.buttonStyle(.plain).accessibilityAddTraits(on ? .isSelected : []).accessibilityIdentifier("tag-\(t.rawValue)")
                     }
@@ -736,7 +736,7 @@ private struct PlanContactView: View {
     var body: some View {
         Form {
             Section {
-                Picker(L("What"), selection: $kind) { ForEach(ContactBook.PlanKind.allCases) { Text(L($0.title)).tag($0) } }.pickerStyle(.segmented)
+                Segments(L("What"), selection: $kind) { ForEach(ContactBook.PlanKind.allCases) { Text(L($0.title)).tag($0) } }
                 DatePicker(L("When"), selection: $start, in: Date()...)
                 Picker(L("Remind me"), selection: $remindBefore) {
                     Text(L("At the time")).tag(0); Text(L("10 min before")).tag(10); Text(L("30 min before")).tag(30); Text(L("1 hour before")).tag(60); Text(L("1 day before")).tag(1440)

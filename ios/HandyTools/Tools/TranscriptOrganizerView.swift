@@ -49,7 +49,7 @@ struct TranscriptOrganizerView: View {
                 }
             }
             HStack(spacing: HandySpacing.s8) {
-                ShareLink(item: export) { Label(L("Share organized"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }
+                ShareButton(item: export) { Label(L("Share organized"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }
                     .secondaryButton()
                 Button { Copier.copy(export) } label: {
                     Image(systemName: "doc.on.doc").accessibilityLabel(L("Copy")).frame(width: 36, height: 36)

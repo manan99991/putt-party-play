@@ -12,6 +12,7 @@ private final class EarBox: @unchecked Sendable {
     var claps: PhoneFinder.Claps?
     var whistle: PhoneFinder.Whistle?
     var paused = false
+    var hush = MicCheck.Hush()
 }
 
 /// Find My Phone: while it's on, whistle and the phone rings loudly (even on silent), flashes its
@@ -120,20 +121,20 @@ final class FindPhone: ObservableObject {
     }
 
     private func restartEngine() {
-        let session = AVAudioSession.sharedInstance()
         // playAndRecord ignores the silent switch, so the siren is heard even on silent.
-        try? session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker, .mixWithOthers, .allowBluetoothA2DP])
-        try? session.setActive(true)
+        guard MicCheck.open(options: [.defaultToSpeaker, .mixWithOthers, .allowBluetoothA2DP]) else { deaf(.busy); return }
+        ear.hush = MicCheck.Hush()
         engine.inputNode.removeTap(onBus: 0)
         engine.stop()
         let format = engine.inputNode.outputFormat(forBus: 0)
-        guard format.sampleRate > 0, format.channelCount > 0 else { state = .off; return }
+        guard format.sampleRate > 0, format.channelCount > 0 else { deaf(MicCheck.diagnose()); return }
         ear.claps = claps ? PhoneFinder.Claps(sampleRate: format.sampleRate, sensitivity: sensitivity) : nil
         ear.whistle = whistle ? PhoneFinder.Whistle(sampleRate: format.sampleRate, sensitivity: sensitivity) : nil
         ear.paused = false
         let ear = self.ear
         engine.inputNode.installSendableTap(bufferSize: 4096, format: format) { buffer, _ in
             guard !ear.paused, let ch = buffer.floatChannelData?[0] else { return }
+            if ear.hush.hears(MicCheck.loudest(buffer)) { Task { @MainActor in FindPhone.shared.deaf(.silent) } }
             let x = Array(UnsafeBufferPointer(start: ch, count: Int(buffer.frameLength)))
             let byClap = ear.claps?.feed(x) ?? false
             let byWhistle = ear.whistle?.feed(x) ?? false
@@ -143,7 +144,17 @@ final class FindPhone: ObservableObject {
             }
         }
         engine.prepare()
-        do { try engine.start() } catch { state = .off }
+        do { try engine.start() } catch { deaf(MicCheck.diagnose()) }
+    }
+    /// It can't hear: off, and said, also by a notice when Tenzy isn't on screen. Never "listening" with a dead microphone.
+    private func deaf(_ p: MicCheck.Problem) {
+        let was = state == .listening
+        // Dead silence can pass (a call that ends): it goes on listening, and says that it hears nothing now.
+        if p != .silent { stop() }
+        MicCheck.announce(p)
+        guard was, UIApplication.shared.applicationState != .active else { return }
+        let c = UNMutableNotificationContent(); c.title = L(p == .silent ? "Find My Phone can't hear right now" : "Find My Phone stopped listening"); c.body = MicCheck.text(p); c.sound = .default; c.userInfo = ["open": "findphone"]
+        UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "findphone-deaf", content: c, trigger: nil))
     }
 
     private func heard(_ how: String) {
@@ -320,10 +331,10 @@ struct FindPhoneView: View {
 
     private var settingsCard: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s12) {
-            Toggle(isOn: $find.whistle) { Label(L("Whistle to ring it"), systemImage: "music.note").font(HandyFont.bodyStrong) }
+            Toggle(isOn: $find.whistle) { Label { Text(L("Whistle to ring it")) } icon: { Image(systemName: "music.note").frame(width: 24) }.font(HandyFont.bodyStrong) }
             Divider()
-            Toggle(isOn: $find.guardPickup) { Label(L("Alarm if someone picks it up"), systemImage: "hand.raised.fill").font(HandyFont.bodyStrong) }
-            Toggle(isOn: $find.guardUnplug) { Label(L("Alarm if someone unplugs it"), systemImage: "powerplug.fill").font(HandyFont.bodyStrong) }
+            Toggle(isOn: $find.guardPickup) { Label { Text(L("Alarm if someone picks it up")) } icon: { Image(systemName: "hand.raised.fill").frame(width: 24) }.font(HandyFont.bodyStrong) }
+            Toggle(isOn: $find.guardUnplug) { Label { Text(L("Alarm if someone unplugs it")) } icon: { Image(systemName: "powerplug.fill").frame(width: 24) }.font(HandyFont.bodyStrong) }
             if find.guardPickup || find.guardUnplug {
                 Text(L("For a café, a library or charging at the airport. Only your Face ID or passcode stops the alarm."))
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
@@ -404,7 +415,7 @@ struct LostScreenSheet: View {
                         .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous)).shadow(radius: 6)
                     Button { save() } label: { Label(L(saved ? "Saved to Photos" : "Save to Photos"), systemImage: saved ? "checkmark" : "square.and.arrow.down").frame(maxWidth: .infinity) }
                         .primaryButton().disabled(phone.filter(\.isNumber).count < 6 || saved)
-                    if failed { Text(L("Tenzy couldn't save to Photos. Allow it in Settings › Tenzy › Photos.")).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+                    if failed { SayText("Tenzy couldn't save to Photos. Allow it in Settings › Tenzy › Photos.").font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
                     if saved {
                         VStack(alignment: .leading, spacing: 6) {
                             Text(L("Now set it as your Lock Screen:")).font(HandyFont.bodyStrong)
@@ -418,7 +429,7 @@ struct LostScreenSheet: View {
             }
             .navigationTitle(L("If found, call…")).navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button(L("Close")) { dismiss() } } }
-            .onChange(of: pick) { _, it in Task { if let d = await it?.loadData() { photo = UIImage(data: d) }; saved = false } }
+            .onChange(of: pick) { _, it in Task { if let d = await it?.loadData() { photo = BigPhoto.open(d) }; saved = false } }
             .onChange(of: phone) { _, _ in saved = false }
             .onChange(of: note) { _, _ in saved = false }
         }

@@ -23,6 +23,7 @@ struct ScanView: View {
     @State private var photoItems: [PhotosPickerItem] = []
     @StateObject private var previews = PreviewStore()
     @State private var working = false
+    @State private var runTask: Task<Void, Never>?
     @State private var errorText: String?
 
     // sign & fill
@@ -52,6 +53,10 @@ struct ScanView: View {
     @State private var reminded: Bool?
     @State private var watermarkID = true
     @State private var idWords = ""
+    @State private var waiting: (pages: Int, saved: Date)?
+    @State private var removed: (page: DocEngine.Page, at: Int)?
+    @State private var edging: DocEngine.Page?
+    @State private var saver: Task<Void, Never>?
 
     private let limits: [(String, Int)] = [("No limit", 0), ("Under 10 MB", 10_000_000), ("Under 5 MB", 5_000_000), ("Under 2 MB", 2_000_000), ("Under 1 MB", 1_000_000), ("Under 500 KB", 500_000)]
     private var overQuota: Bool { !Usage.hasRoom("scan", limit: Limits.freeScanPerDay) }
@@ -78,11 +83,11 @@ struct ScanView: View {
                 case .export: exportControls
                 }
             }
-            if let errorText { Text(L(errorText)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let errorText { SayText(errorText).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
             if pages.isEmpty { AlsoInThisTool(hub: "scan") }
         }
         .onAppear { if Launch.sample, pages.isEmpty { append([SampleAssets.document(), SampleAssets.receipt()]) } }
-        .handoffPhotos("scan") { imgs in append(imgs.map { $0.resized(maxDimension: 2400) }) }   // a page just photographed from Home
+        .handoffPhotos("scan") { addPhotos($0) }   // a page just photographed from Home
         .fullScreenCover(isPresented: $showScanner) {
             DocCameraSheet { images in showScanner = false; append(images) }.ignoresSafeArea()
         }
@@ -92,6 +97,12 @@ struct ScanView: View {
         .onChange(of: photoItems) { _, items in loadPhotos(items) }
         .onChange(of: selected) { old, new in commitInk(to: old); loadInk(from: new); selectedStamp = nil; ocrText = "" }
         .onChange(of: mode) { old, _ in if old == .sign { commitInk(to: selected); inking = false } }
+        .task { if pages.isEmpty, !Launch.sample { waiting = await offMain { ScanDraft.waiting() } } }
+        .onChange(of: draftKey) { _, _ in keepDraft(after: 1) }
+        .onDisappear { commitInk(to: selected, onlyIf: inking); keepDraft(after: 0) }
+        .fullScreenCover(item: $edging) { p in
+            PageEdges(photo: p.photo ?? p.source, edges: p.edges ?? .whole) { q in edging = nil; if let q { recut(p, to: q) } }
+        }
         .sheet(isPresented: $showSignaturePad) { SignaturePadSheet { img in savedSignature = img } }
     }
 
@@ -99,9 +110,21 @@ struct ScanView: View {
 
     private var emptyState: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s12) {
+            if let waiting {
+                Button { working = true; Task { let was = await offMain { ScanDraft.load() }; working = false; self.waiting = nil; if !was.isEmpty { pages = was; selected = 0; loadInk(from: 0) } } } label: {
+                    HStack(spacing: HandySpacing.s12) {
+                        Image(systemName: "arrow.uturn.forward.circle.fill").font(.nunito(size: 24)).foregroundStyle(HandyColor.accent)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(L("Go on with your last scan")).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
+                            Text("\(waiting.pages) \(L(waiting.pages == 1 ? "page" : "pages")) · \(waiting.saved.formatted(date: .abbreviated, time: .shortened))").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                        }
+                        Spacer(minLength: 0)
+                    }.cardStyle(padding: HandySpacing.s12)
+                }.buttonStyle(.plain).accessibilityIdentifier("scan-resume")
+            }
             Button { showScanner = true } label: { Label(L("Scan with the camera"), systemImage: "doc.viewfinder").frame(maxWidth: .infinity) }
                 .primaryButton().disabled(!VNDocumentCameraViewController.isSupported)
-            SmartPhotoButton(kind: .document, max: 40, picked: { imgs in let got = imgs.map { $0.resized(maxDimension: 2400) }; append(got); for i in max(0, pages.count - got.count)..<pages.count { pages[i].filter = .color } }) {
+            SmartPhotoButton(kind: .document, max: 40, picked: { addPhotos($0) }) {
                 Label(L("Choose photos of pages"), systemImage: "photo.on.rectangle.angled").frame(maxWidth: .infinity)
             }.secondaryButton()
             Button { showPDFImporter = true } label: { Label(L("Open a PDF (or several, to merge)"), systemImage: "doc.fill").frame(maxWidth: .infinity) }.secondaryButton()
@@ -136,7 +159,7 @@ struct ScanView: View {
                         }
                     }.buttonStyle(.plain)
                 }
-                SmartPhotoButton(kind: .document, max: 40, picked: { imgs in let got = imgs.map { $0.resized(maxDimension: 2400) }; append(got); for i in max(0, pages.count - got.count)..<pages.count { pages[i].filter = .color } }) {
+                SmartPhotoButton(kind: .document, max: 40, picked: { addPhotos($0) }) {
                     VStack { Image(systemName: "photo").font(.nunito(size: 18)); Text(L("Photos")).font(HandyFont.micro) }
                         .foregroundStyle(HandyColor.accent).frame(width: 56, height: 74)
                         .background(HandyColor.accentSoft, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
@@ -202,14 +225,19 @@ struct ScanView: View {
                     HChip(text: f.title, selected: page?.filter == f) { update(selected) { $0.filter = f; $0.ocr = nil } }
                 }
             }
-            HStack(spacing: HandySpacing.s8) {
+            HandyFlow(spacing: HandySpacing.s8) {
                 Button { rotate() } label: { Label(L("Rotate"), systemImage: "rotate.right") }.compactButton()
+                Button { commitInk(to: selected, onlyIf: inking); edging = page } label: { Label(L("Edges"), systemImage: "crop") }.compactButton().accessibilityIdentifier("scan-edges")
                 Button { move(-1) } label: { Image(systemName: "arrow.left") }.compactButton().disabled(selected == 0).accessibilityLabel(L("Move page left"))
                 Button { move(1) } label: { Image(systemName: "arrow.right") }.compactButton().disabled(selected >= pages.count - 1).accessibilityLabel(L("Move page right"))
                 Button(role: .destructive) { remove() } label: { Image(systemName: "trash") }.compactButton().accessibilityLabel(L("Delete page"))
             }
+            if let removed {
+                Button { let i = min(removed.at, pages.count); pages.insert(removed.page, at: i); selected = i; self.removed = nil } label: { Label(L("Put the page back"), systemImage: "arrow.uturn.backward") }
+                    .textButton().accessibilityIdentifier("scan-undelete")
+            }
             Button { applyFilterToAll() } label: { Label(L("Apply this look to every page"), systemImage: "square.on.square") }.textButton()
-            Text("Page \(selected + 1) of \(pages.count). Enhance fixes shadows and uneven lighting; Black & white makes the smallest, crispest forms.")
+            Text(L("Page \(selected + 1) of \(pages.count). Enhance fixes shadows and uneven lighting; Black & white makes the smallest, crispest forms."))
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         }
     }
@@ -268,7 +296,7 @@ struct ScanView: View {
                     .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
                 HStack(spacing: HandySpacing.s8) {
                     Button { Copier.copy(ocrText) } label: { Label(L("Copy"), systemImage: "doc.on.doc").frame(maxWidth: .infinity) }.primaryButton()
-                    ShareLink(item: ocrText) { Label(L("Share text"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
+                    ShareButton(item: ocrText) { Label(L("Share text"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
                 }
                 Button { runOCR(all: true) } label: { Label(L("Read every page"), systemImage: "doc.text.magnifyingglass") }.textButton()
             }
@@ -308,7 +336,7 @@ struct ScanView: View {
             Button { export() } label: {
                 HStack { if working { BusySpinner().tint(.white) }; Text(working ? "Building PDF…" : exportLabel) }.frame(maxWidth: .infinity)
             }.primaryButton().disabled(working || overQuota)
-            if working { ToolProgressBar(label: "Building your PDF…") }
+            if working { ToolProgressBar(label: "Building your PDF…"); StopJob { stop() } }
 
             if !outputs.isEmpty {
                 VStack(alignment: .leading, spacing: HandySpacing.s8) {
@@ -353,31 +381,71 @@ struct ScanView: View {
         f(&pages[selected].stamps[i])
     }
 
-    private func append(_ images: [UIImage]) {
-        guard !images.isEmpty else { return }
+    private func append(_ images: [UIImage]) { append(pages: images.map { DocEngine.Page(source: $0.normalizedUp()) }) }
+    private func append(pages new: [DocEngine.Page]) {
+        guard !new.isEmpty else { return }
         let wasEmpty = pages.isEmpty
-        pages.append(contentsOf: images.map { DocEngine.Page(source: $0.normalizedUp()) })
-        if wasEmpty { selected = 0 } else { selected = pages.count - images.count }
+        waiting = nil
+        pages.append(contentsOf: new)
+        if wasEmpty { selected = 0 } else { selected = pages.count - new.count }
         outputs = []; errorText = nil
         HandyHaptics.light()
+    }
+
+    /// Photos of pages: each is cut to its page when the edges can be seen; a photo with no page in it stays as it is.
+    private func addPhotos(_ imgs: [UIImage]) {
+        guard !imgs.isEmpty else { return }
+        working = true
+        Task {
+            let got = await offMain { imgs.map { img in autoreleasepool { () -> DocEngine.Page in
+                var p = PageFlatten.page(img.resized(maxDimension: 2400)); p.filter = p.edges == nil ? .color : .enhance
+                // Held packed, not as open pictures: forty pages with their whole photos would not fit in memory.
+                func pack(_ i: UIImage) -> UIImage { i.jpegData(compressionQuality: 0.92).flatMap { UIImage(data: $0) } ?? i }
+                p.source = pack(p.source); p.photo = p.photo.map(pack); return p
+            } } }
+            working = false; append(pages: got)
+        }
+    }
+    /// The corners were moved: the page is cut again from the whole photo; how it's turned, signed and coloured stays.
+    private func recut(_ p: DocEngine.Page, to q: PageFlatten.Quad) {
+        guard let cg = (p.photo ?? p.source).normalizedUp().cgImage else { return }
+        Task {
+            guard let flat = await offMain({ q == .whole ? UIImage(cgImage: cg) : PageFlatten.cut(cg, to: q) }), let i = pages.firstIndex(where: { $0.id == p.id }) else { return }
+            var new = DocEngine.Page(source: flat); new.photo = UIImage(cgImage: cg); new.edges = q
+            new.rotation = pages[i].rotation; new.filter = pages[i].filter; new.stamps = pages[i].stamps; new.ink = pages[i].ink; new.inkCanvas = pages[i].inkCanvas
+            pages[i] = new; outputs = []; HandyHaptics.light()
+        }
+    }
+
+    /// Everything a kept scan remembers, as one value: a change means it's saved again.
+    private var draftKey: [String] { pages.map { p in "\(p.id)|\(p.rotation)|\(p.filter.rawValue)|\(p.ink.strokes.count)|\(p.stamps.map { "\($0.id)\($0.center)\($0.width)" })" } }
+    private func keepDraft(after wait: Double) {
+        guard !pages.isEmpty, !Launch.sample else { return }; saver?.cancel()
+        let now = pages
+        saver = Task.detached(priority: .utility) {
+            if wait > 0 { try? await Task.sleep(for: .seconds(wait)) }
+            if !Task.isCancelled { ScanDraft.save(now) }
+        }
     }
 
     private func loadPhotos(_ items: [PhotosPickerItem]) {
         guard !items.isEmpty else { return }
         Task {
             var imgs: [UIImage] = []
-            for it in items { if let d = await it.loadData(), let img = UIImage(data: d) { imgs.append(img.resized(maxDimension: 2400)) } }
+            for it in items { if let d = await it.loadData(), let img = BigPhoto.open(d) { imgs.append(img.resized(maxDimension: 2400)) } }
             let got = imgs
-            await MainActor.run {
-                append(got)
-                // photos are usually not paper — start them on the original look
-                for i in max(0, pages.count - got.count)..<pages.count { pages[i].filter = .color }
-                photoItems = []
-            }
+            await MainActor.run { addPhotos(got); photoItems = [] }
         }
     }
 
+    /// Scan keeps each page as a picture to clean and sign, so a very long PDF is turned away with the tool that fits it.
+    static let mostPages = 60
     private func importPDFs(_ urls: [URL]) {
+        let n = urls.reduce(0) { sum, u in
+            let access = u.startAccessingSecurityScopedResource(); defer { if access { u.stopAccessingSecurityScopedResource() } }
+            return sum + (PDFDocument(url: u)?.pageCount ?? 0)
+        }
+        guard n <= Self.mostPages else { errorText = "That's a long PDF. Scan takes up to 60 pages at a time. Make Searchable and Organize Pages take any length."; return }
         working = true
         Task.detached(priority: .userInitiated) {
             var imgs: [UIImage] = []
@@ -410,8 +478,10 @@ struct ScanView: View {
     }
     private func remove() {
         guard pages.indices.contains(selected) else { return }
-        pages.remove(at: selected); selected = min(selected, max(0, pages.count - 1)); outputs = []
+        commitInk(to: selected, onlyIf: inking)
+        removed = (pages.remove(at: selected), selected); selected = min(selected, max(0, pages.count - 1)); outputs = []
         if !pages.isEmpty { loadInk(from: selected) }
+        else if let last = removed?.page { waiting = (1, Date()); saver = Task.detached(priority: .utility) { ScanDraft.save([last]) } }   // the way back when no page is left
     }
     private func applyFilterToAll() {
         guard let f = page?.filter else { return }
@@ -420,6 +490,7 @@ struct ScanView: View {
     }
 
     // ink lives in the canvas while editing; commit it to the page model when we leave the page
+    private func commitInk(to index: Int, onlyIf yes: Bool) { if yes { commitInk(to: index) } }
     private func commitInk(to index: Int) {
         guard pages.indices.contains(index) else { return }
         pages[index].ink = canvas.drawing
@@ -517,14 +588,16 @@ struct ScanView: View {
             var urls: [URL] = []
             for (i, p) in snapshot.enumerated() {
                 guard let d = DocEngine.render(p).jpegData(compressionQuality: 0.9) else { continue }
-                let url = FileManager.default.temporaryDirectory.appendingPathComponent("Scan-page\(i + 1).jpg")
-                try? FileManager.default.removeItem(at: url)
+                let url = ResultFile.spot("Scan-page\(i + 1).jpg")
                 if (try? d.write(to: url)) != nil { urls.append(url) }
             }
             let out = urls
             await MainActor.run { jpgOutputs = out; if !out.isEmpty { HandyHaptics.success() } }
         }
     }
+
+    /// Stop: the page is free at once and what was picked stays; the stopped job's result is nobody's.
+    private func stop() { runTask?.cancel(); runTask = nil; working = false; HandyHaptics.light() }
 
     private func export() {
         guard !pages.isEmpty, Usage.hasRoom("scan", limit: Limits.freeScanPerDay) else { return }
@@ -533,20 +606,20 @@ struct ScanView: View {
         let snapshot = pages, opts = DocEngine.PDFOptions(searchable: searchable, pageSize: pageSize)
         let limit = limitIdx.map { limits[$0].1 } ?? 0, split = splitting, spec = splitSpec
         let base = smart?.name ?? "Scan \(Date().formatted(.dateTime.day().month(.abbreviated).year()))", mark = smart?.kind == .id && watermarkID, markLine = IDCopyCheck.line(idWords)
-        Task.detached(priority: .userInitiated) {
+        runTask = Task.detached(priority: .userInitiated) {
             let data: Data? = limit > 0 ? DocEngine.pdfUnder(snapshot, targetBytes: limit, base: opts) : DocEngine.pdf(snapshot, options: opts)
             var files: [URL] = []
             if let data {
                 let marked = mark ? (PDFOverlay.watermark(data, text: markLine) ?? data) : data
                 let parts = split ? DocEngine.split(marked, ranges: spec) : [marked]
                 for (i, d) in parts.enumerated() {
-                    let url = FileManager.default.temporaryDirectory.appendingPathComponent(split ? "\(base) part \(i + 1).pdf" : "\(base).pdf")
-                    try? FileManager.default.removeItem(at: url)
+                    let url = ResultFile.spot(split ? "\(base) part \(i + 1).pdf" : "\(base).pdf")
                     if (try? d.write(to: url)) != nil { files.append(url) }
                 }
             }
             let out = files, total = files.reduce(0) { $0 + (SizeTarget.fileSize($1) ?? 0) }
             await MainActor.run {
+                if Task.isCancelled { return }
                 working = false
                 if out.isEmpty { errorText = limit > 0 ? "Couldn't get it under that size. Try Black & white, fewer pages, or a larger limit." : "Couldn't build the PDF." }
                 else { _ = Usage.use("scan", limit: Limits.freeScanPerDay); outputs = out; outputBytes = total; HandyHaptics.success(); Interstitials.shared.showIfReady() }
@@ -658,10 +731,10 @@ struct SignaturePadSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: HandySpacing.s12) {
-                    Picker("", selection: $typing) {
+                    Segments("", selection: $typing) {
                         Text(L("Draw")).tag(false)
                         Text(L("Type my name")).tag(true)
-                    }.pickerStyle(.segmented)
+                    }
                     Text(L(typing ? "Type your name and pick a handwriting." : "Sign in the box with your finger. It's saved on this phone only."))
                         .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                     pad
@@ -700,7 +773,7 @@ struct SignaturePadSheet: View {
                                 .accessibilityIdentifier("signature-looks-good")
                         }
                     }
-                    if let problem { Text(L(problem)).font(HandyFont.caption).foregroundStyle(HandyColor.amber) }
+                    if let problem { SayText(problem).font(HandyFont.caption).foregroundStyle(HandyColor.amber) }
                     Button { save() } label: { Text(L(inked ? "Save signature" : "Sign in the box first")).frame(maxWidth: .infinity) }
                         .primaryButton().disabled(!inked).padding(.top, HandySpacing.s4)
                 }

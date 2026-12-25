@@ -77,8 +77,7 @@ struct ReceiptResult: View {
                 }
             }
             HStack(spacing: HandySpacing.s8) {
-                ShareLink(item: XLSXFile(rows: DataGrab.receiptRows(r), sheetName: r.merchant.isEmpty ? "Receipt" : String(r.merchant.prefix(30))),
-                          preview: SharePreview("\(r.merchant.isEmpty ? "Receipt" : r.merchant).xlsx")) {
+                ShareButton(item: XLSXFile(rows: DataGrab.receiptRows(r), sheetName: r.merchant.isEmpty ? "Receipt" : String(r.merchant.prefix(30)), fileName: r.merchant.isEmpty ? L("Receipt") : r.merchant)) {
                     Label(L("Open in Numbers or Excel"), systemImage: "tablecells").frame(maxWidth: .infinity)
                 }.compactButton()
                 CopyButton(text: DataGrab.receiptCSV(r), title: "Copy")
@@ -99,19 +98,13 @@ struct ReceiptResult: View {
     private var card: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
             HStack(alignment: .top, spacing: HandySpacing.s12) {
-                Image(systemName: "receipt").font(.nunito(size: 20, weight: .semibold)).foregroundStyle(.white)
+                Image(systemName: "receipt").font(.nunito(size: 20, weight: .semibold)).foregroundStyle(HandyColor.onAccent)
                     .frame(width: 40, height: 40).background(HandyColor.accent, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                 VStack(alignment: .leading, spacing: 2) {
                     TextField(L("Shop"), text: $r.merchant).font(HandyFont.cardTitle).accessibilityIdentifier("receipt-shop")
                         .padding(.horizontal, 4).background(unsure("shop") ? HandyColor.amber.opacity(0.18) : .clear, in: RoundedRectangle(cornerRadius: 6))
                     if !meta.isEmpty { Text(meta).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
-                    if r.date == nil || dateTouched {
-                        // No date on the receipt: pick it (today until changed), marked until looked at.
-                        DatePicker(L("Date"), selection: Binding(get: { r.date ?? Date() }, set: { r.date = $0; dateTouched = true }), displayedComponents: .date)
-                            .font(HandyFont.caption).padding(.horizontal, 4)
-                            .background(dateTouched ? .clear : HandyColor.amber.opacity(0.18), in: RoundedRectangle(cornerRadius: 6))
-                            .accessibilityIdentifier("receipt-date")
-                    }
+                    DateAsk(date: r.date) { r.date = $0; dateTouched = true }       // none on the receipt: empty until it's picked
                 }
             }
             if !r.lines.isEmpty {
@@ -139,7 +132,7 @@ struct ReceiptResult: View {
                 TextField("0.00", text: $totalText).keyboardType(.decimalPad).multilineTextAlignment(.trailing)
                     .font(HandyFont.cardTitle).monospacedDigit().frame(maxWidth: 120)
                     .padding(.horizontal, 4).background(unsure("total") ? HandyColor.amber.opacity(0.18) : .clear, in: RoundedRectangle(cornerRadius: 6))
-                    .onChange(of: totalText) { _, v in r.total = Double(v.replacingOccurrences(of: ",", with: ".")) }
+                    .onChange(of: totalText) { _, v in r.total = Amount.parse(v) }
                     .accessibilityIdentifier("receipt-total")
             }
             Text(L("Tap the shop or the total to fix them before you file it.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)

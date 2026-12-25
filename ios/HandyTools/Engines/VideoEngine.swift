@@ -38,7 +38,7 @@ enum VideoEngine {
         let gen = AVAssetImageGenerator(asset: AVURLAsset(url: url))
         gen.appliesPreferredTrackTransform = true
         gen.maximumSize = CGSize(width: maxDim, height: maxDim)
-        guard let cg = try? gen.copyCGImage(at: CMTime(seconds: seconds, preferredTimescale: 600), actualTime: nil) else { return nil }
+        guard let cg = gen.grab(seconds) else { return nil }
         return UIImage(cgImage: cg)
     }
 
@@ -61,7 +61,7 @@ enum VideoEngine {
         var bestTime = dur * 0.5
         for i in 0..<n {
             let t = n == 1 ? dur * 0.5 : lo + (hi - lo) * Double(i) / Double(n - 1)
-            guard let cg = try? gen.copyCGImage(at: CMTime(seconds: t, preferredTimescale: 600), actualTime: nil) else { continue }
+            guard let cg = gen.grab(t) else { continue }
             let s = sharpnessScore(cg)
             if s > bestScore { bestScore = s; bestTime = t }
         }
@@ -100,7 +100,8 @@ enum VideoEngine {
     /// Every path is time-bounded, so a wedged codec fails cleanly instead of freezing the UI.
     static func toMP4(_ src: URL, progress: ((Double) -> Void)? = nil) async -> URL? {
         let asset = AVURLAsset(url: src)
-        if await isH264(asset), let fast = await export(asset, preset: AVAssetExportPresetPassthrough, type: .mp4, ext: "mp4") {
+        // A clip that still holds a cut-off part is made again below, never copied.
+        if await isH264(asset), await !HiddenPart.inFile(src), let fast = await export(asset, preset: AVAssetExportPresetPassthrough, type: .mp4, ext: "mp4") {
             progress?(1); return fast
         }
         return await transcodeH264(asset, progress: progress)
@@ -174,8 +175,9 @@ enum VideoEngine {
         guard reader.startReading(), writer.startWriting() else { return nil }
         writer.startSession(atSourceTime: .zero)
 
-        let finished: Bool = await withTaskGroup(of: Bool.self) { group in
-            group.addTask {
+        // No time limit: a long or 4K video takes its time, with progress showing. It ends on Stop, or when not one frame has been written
+        // for a minute.
+        let finished = await Deadline.moving(for: .export) { beat -> Bool in
                 await withCheckedContinuation { (cont: CheckedContinuation<Void, Never>) in
                     let dg = DispatchGroup()
                     dg.enter()
@@ -190,6 +192,7 @@ enum VideoEngine {
                             guard let s = vOut.copyNextSampleBuffer(), vIn.append(s) else {
                                 vIn.markAsFinished(); dg.leave(); break
                             }
+                            beat.mark()
                             // Report real progress from how far through the timeline this frame sits, so
                             // the UI can show a moving percentage instead of an endless spinner. (Capped
                             // just under 1 — the final 1.0 is reported once writing actually completes.)
@@ -214,34 +217,71 @@ enum VideoEngine {
                     dg.notify(queue: .global(qos: .userInitiated)) { writer.finishWriting { cont.resume() } }
                 }
                 return writer.status == .completed
-            }
-            // No time limit — a long or 4K video simply takes its time, with progress showing. It stops only
-            // when the person taps Stop (the task is cancelled).
-            group.addTask {
-                while !Task.isCancelled { try? await Task.sleep(nanoseconds: 300_000_000) }
-                // Only a job still running is stopped; a finished file is never touched.
-                if writer.status == .writing { reader.cancelReading(); writer.cancelWriting() }
-                return false
-            }
-            let first = await group.next() ?? false
-            group.cancelAll()
-            return first
-        }
+        } ?? false
+        if !finished, !Task.isCancelled { StuckFile.say(StuckFile.source(asset, part: 0)) } else if finished { StuckFile.clear() }
+        if !finished { reader.cancelReading(); if writer.status == .writing { writer.cancelWriting() } }
         if finished { progress?(1); return out }
         try? FileManager.default.removeItem(at: out)
         return nil
     }
 
-    /// Keep only [start, end].
-    static func trim(_ src: URL, start: Double, end: Double) async -> URL? {
-        let range = CMTimeRange(start: CMTime(seconds: start, preferredTimescale: 600), end: CMTime(seconds: end, preferredTimescale: 600))
-        if let fast = await export(src, preset: AVAssetExportPresetPassthrough, type: .mp4, ext: "mp4", range: range) { return fast }
-        return await export(src, preset: AVAssetExportPresetHighestQuality, type: .mp4, ext: "mp4", range: range)
+    /// Keep only [start, end]. Copied when the cut falls on a key picture; otherwise every picture is made again, so that nothing of what was cut off
+    /// stays in the file. `strict` (posts and pieces for others): nil rather than a copy that may still hold it, and no date or place in it.
+    static func trim(_ src: URL, start: Double, end: Double, strict: Bool = false, progress: ((Double) -> Void)? = nil) async -> URL? {
+        let range = CMTimeRange(start: CMTime(seconds: start, preferredTimescale: 600), end: CMTime(seconds: end, preferredTimescale: 600)), asset = AVURLAsset(url: src)
+        let said = strict ? [] : await day(asset)
+        // (Only tried where a copy can come out clean: on a ten-minute film a copy that is thrown away again is half a minute lost.)
+        if await HiddenPart.canCopy(asset, from: start), let fast = await export(asset, preset: AVAssetExportPresetPassthrough, type: .mp4, ext: "mp4", range: range, metadata: said) { return fast }
+        if Task.isCancelled { return nil }
+        let src = StuckFile.source(asset, part: 0)
+        if StuckFile.stuckLately(src) { return nil }      // it stood still once: named on the page, never tried twice more
+        if let made = await afresh(asset, range: range, metadata: said, progress: progress) { return made }
+        guard !strict, !Task.isCancelled, !StuckFile.stuckLately(src), let copy = await export(asset, preset: AVAssetExportPresetPassthrough, type: .mp4, ext: "mp4", range: range, metadata: said, anyway: true) else { return nil }
+        return copy
     }
+
+    /// The day it was filmed, and nothing else the camera wrote: a trimmed clip is often shared, and the place may not travel along. (24 Dec)
+    static func day(_ asset: AVAsset) async -> [AVMetadataItem] {
+        var said: String?
+        for i in (try? await asset.load(.metadata)) ?? [] where said == nil {
+            let k = (i.identifier?.rawValue ?? "").lowercased()
+            if i.commonKey == .commonKeyCreationDate || k.hasSuffix("creationdate") || k.hasSuffix("%a9day") { said = try? await i.load(.stringValue) }
+        }
+        if said == nil, let d = try? await asset.load(.creationDate) { if let t = try? await d.load(.stringValue) { said = t } else if let t = try? await d.load(.dateValue) { said = ISO8601DateFormatter().string(from: t) } }
+        guard let said, !said.isEmpty else { return [] }
+        // An MP4 has its own place for it: iPhone's own name for the day is left out of one without a word.
+        return [AVMetadataIdentifier.quickTimeMetadataCreationDate, .iTunesMetadataReleaseDate].map { k in let m = AVMutableMetadataItem(); m.identifier = k; m.value = said as NSString; m.dataType = kCMMetadataBaseDataType_UTF8 as String; return m }
+    }
+
+    /// Every picture made again, in the same kind of video as the original: its own size, its own pictures a second, HDR stays HDR. Nothing of what was cut off comes along.
+    private static func afresh(_ asset: AVURLAsset, range: CMTimeRange? = nil, metadata: [AVMetadataItem], progress: ((Double) -> Void)? = nil) async -> URL? {
+        #if DEBUG
+        if HiddenPart.cannot { return nil }
+        #endif
+        await MainActor.run { RunProgress.shared.begin() }
+        let out = await Respeed.again(asset, range: range, metadata: metadata) { f in progress?(f); Task { @MainActor in RunProgress.shared.set(min(0.99, f)) } }
+        await MainActor.run { RunProgress.shared.end() }
+        if let out { if await !HiddenPart.inFile(out) { return out }; try? FileManager.default.removeItem(at: out) }
+        if Task.isCancelled { return nil }
+        // "Highest quality" alone only copies an H.264 film, with what was cut off still in it: it's told to draw every picture. (24 Dec, seen on a test film)
+        guard let v = try? await asset.loadTracks(withMediaType: .video).first, let c = try? await AVMutableVideoComposition.videoComposition(withPropertiesOf: asset) else { return nil }
+        c.sourceTrackIDForFrameTiming = v.trackID; c.inStandardColor()
+        return await export(asset, preset: AVAssetExportPresetHighestQuality, type: .mp4, ext: "mp4", range: range, metadata: metadata, drawn: c)
+    }
+    /// The clip itself, or made again when something that was cut off is still in its file. nil when that can't be done.
+    static func withoutHidden(_ src: URL, progress: ((Double) -> Void)? = nil) async -> URL? {
+        guard await HiddenPart.inFile(src) else { return src }
+        let asset = AVURLAsset(url: src)
+        if let made = await afresh(asset, metadata: (try? await asset.load(.metadata)) ?? [], progress: progress) { return made }
+        if !Task.isCancelled { HiddenPart.mark(src) }          // whoever goes on with it as it is shows the words with it
+        return nil
+    }
+    /// For a job that copies: the clean clip, or the clip as it is, and then what it makes is marked as maybe still holding the cut-off part.
+    private static func cleaned(_ src: URL) async -> (url: URL, clean: Bool) { if let u = await withoutHidden(src) { return (u, true) }; return (src, false) }
 
     /// Video only — strip every audio track.
     static func mute(_ src: URL) async -> URL? {
-        let asset = AVURLAsset(url: src)
+        let (from, clean) = await cleaned(src), asset = AVURLAsset(url: from), said = await day(asset); if Task.isCancelled { return nil }
         guard let vTrack = try? await asset.loadTracks(withMediaType: .video).first else { return nil }
         let comp = AVMutableComposition()
         guard let cv = comp.addMutableTrack(withMediaType: .video, preferredTrackID: kCMPersistentTrackID_Invalid) else { return nil }
@@ -250,15 +290,15 @@ enum VideoEngine {
         cv.preferredTransform = (try? await vTrack.load(.preferredTransform)) ?? .identity
         // Dropping the sound needs no re-encoding: copy the picture as it is (seconds, not minutes), and only
         // re-encode if this phone can't pass the picture straight through.
-        if let fast = await export(comp, preset: AVAssetExportPresetPassthrough, type: .mp4, ext: "mp4") { return fast }
-        if let fast = await export(comp, preset: AVAssetExportPresetPassthrough, type: .mov, ext: "mov") { return fast }
-        return await export(comp, preset: AVAssetExportPresetHighestQuality, type: .mp4, ext: "mp4")
+        if let fast = await export(comp, preset: AVAssetExportPresetPassthrough, type: .mp4, ext: "mp4", metadata: said, anyway: !clean) { return fast }
+        if let fast = await export(comp, preset: AVAssetExportPresetPassthrough, type: .mov, ext: "mov", metadata: said, anyway: !clean) { return fast }
+        return await export(comp, preset: AVAssetExportPresetHighestQuality, type: .mp4, ext: "mp4", metadata: said, anyway: !clean)
     }
 
     /// The video with its sound swapped for `audio` (a changed voice, say): the picture is copied as it is, the new
     /// sound laid over it from the start, trimmed to the video's length.
     static func replaceAudio(video src: URL, with audio: URL) async -> URL? {
-        let v = AVURLAsset(url: src), a = AVURLAsset(url: audio)
+        let (from, clean) = await cleaned(src), v = AVURLAsset(url: from), a = AVURLAsset(url: audio)
         guard let vTrack = try? await v.loadTracks(withMediaType: .video).first,
               let aTrack = try? await a.loadTracks(withMediaType: .audio).first,
               let vDur = try? await v.load(.duration), let aDur = try? await a.load(.duration) else { return nil }
@@ -269,14 +309,14 @@ enum VideoEngine {
               (try? ca.insertTimeRange(CMTimeRange(start: .zero, duration: CMTimeMinimum(vDur, aDur)), of: aTrack, at: .zero)) != nil else { return nil }
         cv.preferredTransform = (try? await vTrack.load(.preferredTransform)) ?? .identity
         // The new sound is WAV/PCM, which an MP4 can't carry as-is, so the export re-encodes the sound only where needed.
-        if let fast = await export(comp, preset: AVAssetExportPresetHighestQuality, type: .mp4, ext: "mp4") { return fast }
-        return await export(comp, preset: AVAssetExportPresetHighestQuality, type: .mov, ext: "mov")
+        if let fast = await export(comp, preset: AVAssetExportPresetHighestQuality, type: .mp4, ext: "mp4", anyway: !clean) { return fast }
+        return await export(comp, preset: AVAssetExportPresetHighestQuality, type: .mov, ext: "mov", anyway: !clean)
     }
 
     /// A soundtrack (AAC) laid under a silent video — picture and sound both copied as they are, so it takes seconds
     /// and the picture loses nothing. Re-encodes only if this phone can't copy them straight across.
     static func layAudio(_ audio: URL, under src: URL) async -> URL? {
-        let v = AVURLAsset(url: src), a = AVURLAsset(url: audio)
+        let (from, clean) = await cleaned(src), v = AVURLAsset(url: from), a = AVURLAsset(url: audio)
         guard let vTrack = try? await v.loadTracks(withMediaType: .video).first,
               let aTrack = try? await a.loadTracks(withMediaType: .audio).first,
               let vDur = try? await v.load(.duration), let aDur = try? await a.load(.duration) else { return nil }
@@ -286,8 +326,8 @@ enum VideoEngine {
         guard (try? cv.insertTimeRange(CMTimeRange(start: .zero, duration: vDur), of: vTrack, at: .zero)) != nil,
               (try? ca.insertTimeRange(CMTimeRange(start: .zero, duration: CMTimeMinimum(vDur, aDur)), of: aTrack, at: .zero)) != nil else { return nil }
         cv.preferredTransform = (try? await vTrack.load(.preferredTransform)) ?? .identity
-        if let fast = await export(comp, preset: AVAssetExportPresetPassthrough, type: .mp4, ext: "mp4") { return fast }
-        return await export(comp, preset: AVAssetExportPresetHighestQuality, type: .mp4, ext: "mp4")
+        if let fast = await export(comp, preset: AVAssetExportPresetPassthrough, type: .mp4, ext: "mp4", anyway: !clean) { return fast }
+        return await export(comp, preset: AVAssetExportPresetHighestQuality, type: .mp4, ext: "mp4", anyway: !clean)
     }
 
     /// Audio only, as M4A (AAC). iOS has no built-in MP3 encoder; M4A plays everywhere.
@@ -301,22 +341,30 @@ enum VideoEngine {
     /// already fits the container; otherwise re-encodes at high quality. Metadata is dropped. Returns
     /// nil only if the device can't produce that container for this source (caller skips + reports it).
     static func convertContainer(_ src: URL, type: AVFileType, ext: String) async -> URL? {
-        let asset = AVURLAsset(url: src)
-        if let fast = await export(asset, preset: AVAssetExportPresetPassthrough, type: type, ext: ext) { return fast }
-        return await export(asset, preset: AVAssetExportPresetHighestQuality, type: type, ext: ext)
+        let (from, clean) = await cleaned(src), asset = AVURLAsset(url: from)
+        if let fast = await export(asset, preset: AVAssetExportPresetPassthrough, type: type, ext: ext, anyway: !clean) { return fast }
+        return await export(asset, preset: AVAssetExportPresetHighestQuality, type: type, ext: ext, anyway: !clean)
     }
 
-    private static func export(_ asset: AVAsset, preset: String, type: AVFileType, ext: String, range: CMTimeRange? = nil) async -> URL? {
+    private static func export(_ asset: AVAsset, preset: String, type: AVFileType, ext: String, range: CMTimeRange? = nil, metadata: [AVMetadataItem] = [], drawn: AVVideoComposition? = nil, anyway: Bool = false) async -> URL? {
         guard let session = AVAssetExportSession(asset: asset, presetName: preset) else { return nil }
         let out = tempURL(ext)
         session.outputURL = out
         session.outputFileType = type
         session.shouldOptimizeForNetworkUse = true
-        session.metadata = []
+        session.metadata = metadata
         if let range { session.timeRange = range }
+        if let drawn { session.videoComposition = drawn }
         let whole = (try? await asset.load(.duration))?.seconds ?? 0
         let seconds = range?.duration.seconds ?? whole
-        return await run(session, seconds: seconds) ? out : nil
+        guard await run(session, seconds: seconds) else { return nil }
+        // A copy that carries the cut-off part along isn't handed over: the next way makes the pictures afresh. Only when nothing else worked is it, and marked.
+        if type != .m4a, await HiddenPart.inFile(out) {
+            print("DIAG| \(preset) kept a cut-off part\(anyway ? ", said on the page" : ": made afresh")")
+            guard anyway else { try? FileManager.default.removeItem(at: out); return nil }
+            HiddenPart.mark(out)
+        }
+        return out
     }
 
     /// Runs an export with a live percentage on the run screen and a ceiling that grows with the clip
@@ -324,26 +372,9 @@ enum VideoEngine {
     /// cancelled so the tool says so instead of freezing.
     static func run(_ session: AVAssetExportSession, seconds: Double) async -> Bool {
         await MainActor.run { RunProgress.shared.begin() }
-        let completed = await withTaskGroup(of: Bool?.self) { group -> Bool in
-            group.addTask { await session.export(); return session.status == .completed }
-            group.addTask {
-                // No time limit: it runs as long as the video needs, showing progress, and stops only on Stop.
-                while !Task.isCancelled {
-                    await MainActor.run { RunProgress.shared.set(min(0.99, Double(session.progress))) }
-                    try? await Task.sleep(nanoseconds: 300_000_000)
-                }
-                if session.status == .exporting || session.status == .waiting { session.cancelExport() }
-                return false
-            }
-            var result = false
-            for await r in group { if let r { result = r; group.cancelAll(); break } }
-            return result
-        }
+        let completed = await ExportGuard.run(session) { p in Task { @MainActor in RunProgress.shared.set(min(0.99, p)) } }
         await MainActor.run { RunProgress.shared.end() }
         return completed
-    }
-    private static func export(_ src: URL, preset: String, type: AVFileType, ext: String, range: CMTimeRange? = nil) async -> URL? {
-        await export(AVURLAsset(url: src), preset: preset, type: type, ext: ext, range: range)
     }
 }
 
@@ -359,12 +390,15 @@ func tenzyGIFFromVideo(url: URL, start: Double, duration: Double, fps: Double, s
     gen.requestedTimeToleranceAfter = .zero
     gen.maximumSize = CGSize(width: maxDim, height: maxDim)
     let total = max(0.2, duration)
-    let count = min(Int(total * fps), 72)
-    guard count > 0 else { return nil }
+    // As many frames as fit in memory (240 at 480 px). 23 Dec: it stopped at 72 but still showed each for 1/12 s, so a
+    // 30-second video played five times too fast. What can't be kept is now spread out, at the video's real speed.
+    let most = min(240, max(24, Int(150_000_000 / (maxDim * maxDim * 2.4))))
+    let count = min(max(1, Int(total * fps)), most)
     var frames: [CGImage] = []
     for i in 0..<count {
+        if Task.isCancelled { return nil }
         let t = start + (Double(i) / Double(count)) * total
-        if let cg = try? gen.copyCGImage(at: CMTime(seconds: t, preferredTimescale: 600), actualTime: nil) { frames.append(cg) }
+        if let cg = gen.grab(t) { frames.append(cg) }
     }
     guard !frames.isEmpty else { return nil }
     if let order {
@@ -372,7 +406,7 @@ func tenzyGIFFromVideo(url: URL, start: Double, duration: Double, fps: Double, s
         frames = order(shot.count).compactMap { shot.indices.contains($0) ? shot[$0] : nil }
         guard !frames.isEmpty else { return nil }
     }
-    return tenzyWriteGIF(frames: frames, delay: (1.0 / fps) / speed)
+    return tenzyWriteGIF(frames: frames, delay: max(1.0 / fps, total / Double(count)) / speed)
 }
 
 /// Each photo becomes one frame.
@@ -403,18 +437,22 @@ struct MovieImport: Transferable {
 
     /// Loads a picked video with its real download/copy progress (0…1). Any size; stops only when cancelled.
     @MainActor static func load(_ item: PhotosPickerItem, progress: @escaping (Double) -> Void) async -> MovieImport? {
-        await withCheckedContinuation { (cont: CheckedContinuation<MovieImport?, Never>) in
+        await withCheckedContinuation { (cont: CheckedContinuation<MovieImport?, Never>) in  // waits: two minutes without a change, below
             var done = false
             let p = item.loadTransferable(type: MovieImport.self) { r in
                 Task { @MainActor in if !done { done = true; cont.resume(returning: try? r.get()) } }
             }
             Task { @MainActor in
                 // No time limit: a big iCloud video keeps arriving with the percentage showing. Stop cancels it.
-                var last = -1.0
+                var last = -1.0, still = 0.0
                 while !done {
                     if Task.isCancelled { done = true; p.cancel(); cont.resume(returning: nil); return }
                     let f = p.fractionCompleted
-                    if f != last { last = f; progress(f) }
+                    if f != last { last = f; progress(f); still = 0 } else { still += 0.3 }
+                    // Two minutes without a sign: iCloud isn't sending it.
+                    if still > (Deadline.hanging.contains(.icloud) ? 1 : 120) {
+                        done = true; p.cancel(); CopyToast.shared.notice(L(PhotosPickerItem.videoFailed), icon: "exclamationmark.icloud"); cont.resume(returning: nil); return
+                    }
                     try? await Task.sleep(nanoseconds: 300_000_000)
                 }
             }
@@ -424,6 +462,7 @@ struct MovieImport: Transferable {
         FileRepresentation(contentType: .movie) { SentTransferredFile($0.url) } importing: { received in
             let copy = VideoEngine.tempURL("mov")
             try? FileManager.default.removeItem(at: copy)
+            StuckFile.remember(copy, as: received.file.lastPathComponent)
             try FileManager.default.copyItem(at: received.file, to: copy)
             return MovieImport(url: copy)
         }

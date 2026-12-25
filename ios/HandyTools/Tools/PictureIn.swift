@@ -34,6 +34,7 @@ struct PictureIn: View {
                     Label(L(title), systemImage: "photo.stack").frame(maxWidth: .infinity)
                 }
                 .primaryButton().accessibilityIdentifier(id + "-pick")
+                PickUpTo(maxCount)
             }
             HStack(spacing: 10) {
                 if cameraToo {
@@ -53,7 +54,7 @@ struct PictureIn: View {
             picks = []
             Task {
                 var out: [UIImage] = []
-                for it in items { if let d = await it.loadData(), let img = UIImage(data: d) { out.append(img.normalizedUp()) } }
+                for it in items { if let d = await it.loadData(), let img = BigPhoto.open(d, limit: BigPhoto.many) { out.append(img.normalizedUp()) } }
                 if !out.isEmpty { got(out) }
             }
         }
@@ -93,7 +94,7 @@ struct PictureIn: View {
                     let scale = min(2.5, 1800 / max(box.width, 1))
                     out.append(page.thumbnail(of: CGSize(width: box.width * scale, height: box.height * scale), for: .mediaBox))
                 }
-            } else if let d = try? Data(contentsOf: url), let img = UIImage(data: d) {
+            } else if let d = try? Data(contentsOf: url), let img = BigPhoto.open(d) {
                 out.append(img.normalizedUp())
             }
             if out.count >= cap { break }

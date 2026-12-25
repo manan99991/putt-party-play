@@ -22,10 +22,13 @@ struct MenuView: View {
     @State private var picks: [String] = []
     @State private var picking = false
     @State private var sectionNames: [String: String] = [:]
+    /// How many of each dish.
+    @State private var order: [UUID: Int] = [:]
+    @State private var showCard = false
 
     private var diets: Set<MenuReader.Diet> { Set(dietsRaw.split(separator: ",").compactMap { MenuReader.Diet(rawValue: String($0)) }) }
     private var homeCurrency: String { Locale.current.currency?.identifier ?? "USD" }
-    private var rate: Double? { Double(rateText.replacingOccurrences(of: ",", with: ".")).flatMap { $0 > 0 ? $0 : nil } }
+    private var rate: Double? { Amount.parse(rateText).flatMap { $0 > 0 ? $0 : nil } }
 
     var body: some View {
         ToolPage(title: "Menu Assistant", subtitle: "Snap a menu — dishes, prices in your money, what's in each, what fits your diet.",
@@ -37,6 +40,7 @@ struct MenuView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
+        .asksBeforeLeaving(!items.isEmpty, change: picks)
         .onChange(of: pick) { _, item in load(item) }
         .handoffPhotos("menu") { imgs in if !imgs.isEmpty { read(pages: imgs) } }   // several pages of one menu are read as one
         .translationTask(translateConfig) { session in
@@ -100,7 +104,7 @@ struct MenuView: View {
             // A restaurant's PDF menu from its website (13 Dec).
             PictureIn(title: "Choose menu photos", id: "menu", maxCount: 6, pickToo: false, cameraToo: false) { if !$0.isEmpty { read(pages: $0) } }
             if reading { ToolProgressBar(label: "Reading every line of the menu — small print takes a few seconds…", showsTime: false) }
-            if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let e = errorText { SayText(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
         }
         .cardStyle(padding: HandySpacing.s16)
         .frame(maxWidth: .infinity)
@@ -136,8 +140,9 @@ struct MenuView: View {
                     ForEach(picks, id: \.self) { Text("• \($0)").font(HandyFont.body) }
                 }.cardStyle(padding: HandySpacing.s12)
             }
+            orderCard
             if !diets.isEmpty { Toggle(L("Only show what fits my diet"), isOn: $onlyFits).font(HandyFont.caption).tint(HandyColor.accent) }
-            if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let e = errorText { SayText(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
 
             Text("\(dishCount) \(L(dishCount == 1 ? "dish" : "dishes"))\(menuCurrency.map { " · \(L("prices in")) \($0)" } ?? "")")
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
@@ -162,6 +167,26 @@ struct MenuView: View {
         .onChange(of: rateText) { _, v in
             if let c = menuCurrency { UserDefaults.standard.set(v, forKey: "menu.rate.\(c).\(homeCurrency)") }
         }
+    }
+
+    /// What you picked, what it comes to, and the card for the waiter.
+    private var orderCard: some View {
+        let mine = items.filter { (order[$0.id] ?? 0) > 0 }, sum = mine.reduce(0.0) { $0 + ($1.price ?? 0) * Double(order[$1.id] ?? 0) }
+        return VStack(alignment: .leading, spacing: 6) {
+            if !mine.isEmpty {
+                Text(L("Your order")).font(HandyFont.bodyStrong)
+                ForEach(mine) { i in
+                    HStack { Text("\(order[i.id] ?? 0) × " + ((translated[i.id].map { $0.components(separatedBy: " — ").first ?? $0 }) ?? i.name)).font(HandyFont.body); Spacer(); if let p = i.price { Text((p * Double(order[i.id] ?? 0)).formatted(.number.precision(.fractionLength(0...2)))).font(HandyFont.body).monospacedDigit() } }
+                }
+                HStack { Text(L("Total")).font(HandyFont.bodyStrong); Spacer(); Text(menuCurrency.map { sum.formatted(.currency(code: $0)) } ?? sum.formatted(.number.precision(.fractionLength(0...2)))).font(HandyFont.bodyStrong).monospacedDigit() }
+                if let r = rate, menuCurrency != homeCurrency { Text((sum * r).formatted(.currency(code: homeCurrency))).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).frame(maxWidth: .infinity, alignment: .trailing) }
+                if mine.contains(where: { $0.price == nil }) { Text(L("Without the dishes that show no price.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary) }
+            }
+            if mine.isEmpty, diets.isEmpty { Text(L("Tap + on a dish to put it on a card for the waiter, in their language.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) } else {
+                Button { showCard = true } label: { Label(L("Card for the waiter"), systemImage: "person.wave.2").frame(maxWidth: .infinity) }.secondaryButton().accessibilityIdentifier("menu-waiter")
+            }
+        }.cardStyle(padding: HandySpacing.s12)
+        .sheet(isPresented: $showCard) { WaiterCardPage(order: mine.map { ($0.name, order[$0.id] ?? 1) }, diets: diets, names: items.map(\.name)) }
     }
 
     /// A section heading in the reader's language when the menu's was translated.
@@ -228,13 +253,22 @@ struct MenuView: View {
             }
         }
         .cardStyle(padding: HandySpacing.s12)
+        .overlay(alignment: .bottomTrailing) {
+            HStack(spacing: 2) {
+                if let n = order[item.id], n > 0 {
+                    Button { order[item.id] = n == 1 ? nil : n - 1 } label: { Image(systemName: "minus.circle.fill").frame(width: 40, height: 40).contentShape(Rectangle()) }.accessibilityLabel(L("One less"))
+                    Text("\(n)").font(HandyFont.bodyStrong).monospacedDigit()
+                }
+                Button { order[item.id, default: 0] += 1; HandyHaptics.light() } label: { Image(systemName: "plus.circle.fill").frame(width: 40, height: 40).contentShape(Rectangle()) }.accessibilityLabel(L("Add to my order")).accessibilityIdentifier("menu-add")
+            }.buttonStyle(.plain).foregroundStyle(HandyColor.accent).font(.system(size: 22)).padding(4)
+        }
     }
 
     private func load(_ item: PhotosPickerItem?) {
         guard let item else { return }
         reading = true; errorText = nil; items = []; translated = [:]; picks = []
         Task {
-            guard let d = await item.loadData(), let img = UIImage(data: d) else {
+            guard let d = await item.loadData(), let img = BigPhoto.open(d) else {
                 await MainActor.run { reading = false; errorText = "Couldn't open that photo." }; return
             }
             await MainActor.run { read(img) }
@@ -246,11 +280,11 @@ struct MenuView: View {
 
     /// Every page in order, read as one menu (11 Dec: three photos of one menu only read the first).
     private func read(pages: [UIImage]) {
-        reading = true; errorText = nil; items = []; translated = [:]; sectionNames = [:]; picks = []
+        reading = true; errorText = nil; items = []; translated = [:]; sectionNames = [:]; picks = []; order = [:]
         Task {
-            // A big menu gets a minute a page (two at most) to read; after that the person is told, never left waiting.
-            nonisolated(unsafe) let photos = Array(pages.prefix(6))
-            let read: [String]? = await Deadline.run(min(120, 60 * Double(photos.count))) { photos.flatMap { MenuReader.lines(from: MenuReader.read($0)) } }
+            // A big menu gets a minute a page to read; after that the person is told, never left waiting.
+            nonisolated(unsafe) let photos = Array(pages)
+            let read: [String]? = await Deadline.run(60 * Double(max(1, photos.count))) { photos.flatMap { MenuReader.lines(from: MenuReader.read($0)) } }
             guard let lines = read else {
                 await MainActor.run { reading = false; errorText = L("Reading this menu is taking too long. Try one page or column at a time, in good light.") }
                 return
@@ -308,7 +342,8 @@ struct MenuView: View {
             }
         }
         // Anything the batch missed gets its own short ask, so no dish is left untranslated.
-        for it in missing.filter({ got[$0.id] == nil }).prefix(40) {
+        for it in missing.filter({ got[$0.id] == nil }) {
+            guard await MainActor.run(body: { translating }) else { break }      // stopped after 2½ minutes, which is said
             if let one = try? await AIEngine.run(
                 instructions: "Translate this restaurant dish name into \(lang): short and plain, what the dish is and its main ingredients. Reply with the name only.",
                 prompt: it.name, timeout: 20) {
@@ -344,7 +379,9 @@ struct MenuView: View {
         guard !fitting.isEmpty else { picks = [L("Nothing on this menu clearly fits — ask the staff what they can adapt.")]; return }
         if AIEngine.isAvailable {
             picking = true
-            let list = fitting.prefix(40).map { "\(translated[$0.id].map { "\($0) / " } ?? "")\($0.name)\($0.detail.isEmpty ? "" : " (\($0.detail))") \($0.priceText)" }.joined(separator: "\n")
+            // As many dishes as the model can read at once; a longer menu says how many.
+            let read = Array(fitting.prefix(80))
+            let list = read.map { "\(translated[$0.id].map { "\($0) / " } ?? "")\($0.name)\($0.detail.isEmpty ? "" : " (\($0.detail))") \($0.priceText)" }.joined(separator: "\n")
             let dietText = diets.isEmpty ? "no restrictions" : diets.map(\.title).joined(separator: ", ")
             Task {
                 let out = try? await AIEngine.run(instructions: "You help a traveller choose from a restaurant menu. Reply with exactly 3 lines, each 'Dish — one short reason'. Name each dish by the words before the slash when there is one (the traveller's language). Only use dishes from the list. No preamble.",
@@ -355,6 +392,7 @@ struct MenuView: View {
                     // 11 Dec, Manan's iPhone: the picks came back as "外婆菜炒鸡蛋 — classic comfort." Each dish is named in the
                     // person's language, with the original after it to point at.
                     picks = lines.isEmpty ? fallbackPicks(fitting) : Array(lines.prefix(3)).map { named($0, in: fitting) }
+                    if !lines.isEmpty, read.count < fitting.count { errorText = String(format: L("Picked from the first %d of %d dishes."), read.count, fitting.count) }
                 }
             }
         } else {

@@ -53,7 +53,7 @@ struct AskDetailsSheet: View {
                         .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
                     field(L("Your name (so they know who's asking)"), $myName).accessibilityIdentifier("details-myname")
                     field(L("Their name (optional)"), $to)
-                    Picker("", selection: $work) { Text(L("Personal")).tag(false); Text(L("Work")).tag(true) }.pickerStyle(.segmented)
+                    Segments("", selection: $work) { Text(L("Personal")).tag(false); Text(L("Work")).tag(true) }
                     Text(L("Ask for")).font(HandyFont.bodyStrong)
                     HandyFlow {
                         ForEach(DetailsAsk.Field.allCases, id: \.self) { f in
@@ -70,7 +70,7 @@ struct AskDetailsSheet: View {
                         Text(L("Message preview")).font(HandyFont.bodyStrong)
                         Text(msg).font(HandyFont.caption).padding(10).frame(maxWidth: .infinity, alignment: .leading)
                             .background(RoundedRectangle(cornerRadius: HandyRadius.input).fill(HandyColor.accent.opacity(0.08)))
-                        ShareLink(item: msg) { Label(L("Send it"), systemImage: "paperplane.fill").frame(maxWidth: .infinity) }
+                        ShareButton(item: msg) { Label(L("Send it"), systemImage: "paperplane.fill").frame(maxWidth: .infinity) }
                             .primaryButton().disabled(fields.isEmpty)
                             .simultaneousGesture(TapGesture().onEnded {
                                 DetailsAsk.noteSent(.init(id: id, to: to.isEmpty ? L("Someone") : to, at: Date()))
@@ -108,7 +108,7 @@ struct ReceivedDetailsCard: View {
             if let saved {
                 Text(L("Saved to Contacts")).font(HandyFont.title).foregroundStyle(HandyColor.success)
                 ForEach(saved, id: \.self) { Text("• " + $0).font(HandyFont.body).fixedSize(horizontal: false, vertical: true) }
-                ShareLink(item: L("Got your details, thank you! 🙏")) { Label(L("Say thanks"), systemImage: "heart.fill").frame(maxWidth: .infinity) }.secondaryButton()
+                ShareButton(item: L("Got your details, thank you! 🙏")) { Label(L("Say thanks"), systemImage: "heart.fill").frame(maxWidth: .infinity) }.secondaryButton()
                 Button(L("Done")) { onDone() }.textButton().frame(maxWidth: .infinity)
             } else {
                 ForEach(DetailsAsk.summary(reply, birthdayReminder: false), id: \.self) { Text("• " + $0).font(HandyFont.body).fixedSize(horizontal: false, vertical: true) }
@@ -119,7 +119,7 @@ struct ReceivedDetailsCard: View {
                 if reply.birthdayComponents != nil { Toggle(L("Remind me the day before their birthday"), isOn: $remind).font(HandyFont.body) }
                 Button { save() } label: { Label(L(existing == nil ? "Save as a new contact" : "Save to their contact"), systemImage: "person.badge.plus").frame(maxWidth: .infinity) }
                     .primaryButton().accessibilityIdentifier("details-save")
-                if failed { Text(L("Tenzy needs access to Contacts to save this. Allow it in Settings › Tenzy › Contacts.")).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+                if failed { SayText("Tenzy needs access to Contacts to save this. Allow it in Settings › Tenzy › Contacts.").font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
                 Button(L("Not now")) { onDone() }.textButton().frame(maxWidth: .infinity)
             }
         }

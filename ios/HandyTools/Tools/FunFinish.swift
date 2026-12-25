@@ -99,7 +99,7 @@ struct FunFinishCard: View {
                     NotificationCenter.default.post(name: .openTool, object: full.id)
                 } label: { Label(L(full.label), systemImage: "arrow.up.forward.app").frame(maxWidth: .infinity) }.textButton()
             }
-            if let note { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+            if let note { SayText(note).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
         }
         .cardStyle(padding: HandySpacing.s12)
         .accessibilityElement(children: .contain)
@@ -131,7 +131,7 @@ struct FunFinishCard: View {
                 busy = nil
                 switch r {
                 case .success(.image(let img)): result = img; look = id
-                case .success(.file(let d, _)): if let img = UIImage(data: d) { result = img; look = id }   // a sticker comes back as a see-through PNG
+                case .success(.file(let d, _)): if let img = BigPhoto.open(d) { result = img; look = id }   // a sticker comes back as a see-through PNG
                 default: note = L("That look couldn't be made from this photo.")
                 }
             }
@@ -153,7 +153,7 @@ struct PhotoLandingRow: View {
                     CopyToast.shared.flash(L("Copied — paste it into any chat"))
                 } label: { Label(L("Copy"), systemImage: "doc.on.doc").frame(maxWidth: .infinity) }.secondaryButton()
             }
-            if let note { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+            if let note { SayText(note).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
         }
         .accessibilityIdentifier("photo-landing")
     }

@@ -38,11 +38,11 @@ struct ExpenseSheetCard: View {
 
             if !rows.isEmpty {
                 // The workbook is built when the Share sheet asks for it, not on every redraw.
-                ShareLink(item: XLSXFile(rows: rows, sheetName: "Expenses"), preview: SharePreview((file as NSString).deletingPathExtension + ".xlsx")) {
+                ShareButton(item: XLSXFile(rows: rows, sheetName: "Expenses", fileName: (file as NSString).deletingPathExtension)) {
                     Label(L("Open in Numbers or Excel"), systemImage: "tablecells.badge.ellipsis").frame(maxWidth: .infinity)
                 }.primaryButton()
             }
-            ShareLink(item: RunningList.url(file)) { Label(L("Share as CSV"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
+            ShareButton(item: RunningList.url(file)) { Label(L("Share as CSV"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
             if !removed, added > 0 {
                 Button { RunningList.removeLastRow(file); removed = true; load() } label: { Label(L("Take the last one back out"), systemImage: "arrow.uturn.backward") }.textButton()
             }

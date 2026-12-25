@@ -19,7 +19,9 @@ final class FreezeWatch: @unchecked Sendable {
 
     private let lock = NSLock()
     private var _maxStallMs = 0
+    private var _trail: [String] = []
     private var started = false
+    private let startedAt = Int(ProcessInfo.processInfo.systemUptime * 1000)
 
     /// The longest the main thread was ever busy this session, in milliseconds.
     var maxStallMs: Int { lock.lock(); defer { lock.unlock() }; return _maxStallMs }
@@ -27,7 +29,13 @@ final class FreezeWatch: @unchecked Sendable {
     /// Forget the worst so far (a test can call this between screens; not used today but kept for clarity).
     func reset() { lock.lock(); _maxStallMs = 0; lock.unlock() }
 
-    private func record(_ ms: Int) { lock.lock(); if ms > _maxStallMs { _maxStallMs = ms }; lock.unlock() }
+    /// Every stall of 150 ms or more and when it came, for a failed test to show.
+    var trail: String { lock.lock(); defer { lock.unlock() }; return _trail.joined(separator: ", ") }
+
+    private func record(_ ms: Int) {
+        let at = Int(ProcessInfo.processInfo.systemUptime * 1000) - startedAt
+        lock.lock(); if ms > _maxStallMs { _maxStallMs = ms }; if ms >= 150, _trail.count < 40 { _trail.append("\(ms) ms at \(at)") }; lock.unlock()
+    }
 
     func start() {
         lock.lock(); let already = started; started = true; lock.unlock()
@@ -40,9 +48,10 @@ final class FreezeWatch: @unchecked Sendable {
                 DispatchQueue.main.async {
                     let ms = Int((CFAbsoluteTimeGetCurrent() - dispatchedAt) * 1000)
                     self.record(ms)
+                    if ms >= 150 { print("FREEZE| main thread busy \(ms) ms, \(Int(ProcessInfo.processInfo.systemUptime * 1000) - self.startedAt) ms after the start"); fflush(stdout) }   // for the launch profile
                     sem.signal()
                 }
-                sem.wait()                              // wait until the main thread serviced it
+                sem.wait()                              // wait until the main thread serviced it (waits: the freeze watcher itself)
                 Thread.sleep(forTimeInterval: 0.03)     // ~30 samples/sec, so a stall is caught to ~33 ms
             }
         }
@@ -62,6 +71,10 @@ private final class FreezeReadoutUIView: UIView {
     required init?(coder: NSCoder) { fatalError("init(coder:) is not used") }
     override var accessibilityLabel: String? {
         get { String(FreezeWatch.shared.maxStallMs) }
+        set { }
+    }
+    override var accessibilityValue: String? {
+        get { FreezeWatch.shared.trail }
         set { }
     }
 }

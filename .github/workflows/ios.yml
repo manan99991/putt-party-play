@@ -25,7 +25,8 @@ jobs:
     if: "${{ !contains(github.event.head_commit.message, 'Ship-Store=YES') && !contains(github.event.head_commit.message, 'Ship-Stage=YES') }}"
     # 5 Dec: back on GitHub's Macs (parallel, ~1 h for everything, nothing for Manan to restart). The Mac mini ran parts
     # one at a time (~5 h) and stalled when its disk filled. Set the repo variable IOS_RUNNER=mac to use it again.
-    runs-on: ${{ vars.IOS_RUNNER == 'mac' && fromJSON('["self-hosted","tenzy-mac"]') || 'xcode-27' }}
+    # 25 Dec (1.2.71): GitHub's Macs took no jobs for a day; a Ship-Build commit builds and uploads from the Mac mini.
+    runs-on: ${{ (vars.IOS_RUNNER == 'mac' || contains(github.event.head_commit.message, 'Ship-Build=YES')) && fromJSON('["self-hosted","tenzy-mac"]') || 'xcode-27' }}
     defaults:
       run: { working-directory: ios }
     steps:
@@ -181,7 +182,7 @@ jobs:
   # (unit's 3 tests: 28 min of building, 0.04 s of testing), on 17 Macs per push. Build them once here; every test
   # job downloads the build and only runs tests.
   testbuild:
-    if: "${{ !contains(github.event.head_commit.message, 'Ship-Store=YES') && !contains(github.event.head_commit.message, 'Ship-Stage=YES') }}"
+    if: "${{ !contains(github.event.head_commit.message, 'Ship-Store=YES') && !contains(github.event.head_commit.message, 'Ship-Stage=YES') && !contains(github.event.head_commit.message, 'Ship-Anyway=YES') }}"
     # 5 Dec: back on GitHub's Macs (parallel, ~1 h for everything, nothing for Manan to restart). The Mac mini ran parts
     # one at a time (~5 h) and stalled when its disk filled. Set the repo variable IOS_RUNNER=mac to use it again.
     runs-on: ${{ vars.IOS_RUNNER == 'mac' && fromJSON('["self-hosted","tenzy-mac"]') || 'xcode-27' }}
@@ -608,7 +609,7 @@ jobs:
     # 2 Dec: Manan said yes to shipping once with the known simulator-hang failures. That only works when the commit also says
     # Ship-Anyway=YES; without it the tests still gate the upload exactly as before.
     if: "${{ !cancelled() && needs.build.result == 'success' && contains(github.event.head_commit.message, 'Ship-Build=YES') && (needs.tests.result == 'success' || contains(github.event.head_commit.message, 'Ship-Anyway=YES')) }}"
-    runs-on: xcode-27   # TestFlight upload (needs build + the 7 test groups green, unless Ship-Anyway=YES)
+    runs-on: ${{ contains(github.event.head_commit.message, 'Ship-Build=YES') && fromJSON('["self-hosted","tenzy-mac"]') || 'xcode-27' }}   # 25 Dec: the Mac mini (GitHub's Macs took no jobs)
     concurrency: { group: ios-release, cancel-in-progress: false }   # signing: one at a time (shared cert cache)
     defaults:
       run: { working-directory: ios }
@@ -620,8 +621,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: echo "DEVELOPER_DIR=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer" >> "$GITHUB_ENV"
-      - run: brew install xcodegen
+      - name: "xcodegen and fastlane (on the Mac mini nothing is installed on the Mac itself; fastlane goes in the job temp folder)"
+        run: |
+          if [ "$RUNNER_ENVIRONMENT" = "self-hosted" ]; then
+            echo "TENZY_MINI=1" >> "$GITHUB_ENV"
+            mkdir -p "$RUNNER_TEMP/bin"; printf '#!/bin/bash\nexec bash "%s/.github/tools/xcodegen.sh" "$@"\n' "$GITHUB_WORKSPACE" > "$RUNNER_TEMP/bin/xcodegen"; chmod +x "$RUNNER_TEMP/bin/xcodegen"
+            command -v fastlane >/dev/null || { export GEM_HOME="$RUNNER_TEMP/gems"; gem install fastlane --no-document -N >/dev/null 2>&1 || gem install fastlane --no-document; echo "GEM_HOME=$RUNNER_TEMP/gems" >> "$GITHUB_ENV"; echo "$RUNNER_TEMP/gems/bin" >> "$GITHUB_PATH"; }
+            echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+            security list-keychains -d user | tr -d '"' | xargs > "$RUNNER_TEMP/tz-oldkc.txt"; security default-keychain -d user | tr -d '" ' > "$RUNNER_TEMP/tz-olddefault.txt"
+          else
+            brew install xcodegen
+          fi
       - name: Metal Toolchain (Xcode 27 ships metal separately; the testflight archive compiles .metal shaders)
+        if: env.TENZY_MINI != '1'   # the mini already has it; nothing is installed on Manan's Mac
         run: xcodebuild -downloadComponent MetalToolchain || true
       - name: Inject team id + generate + stamp build number
         run: |
@@ -643,8 +655,8 @@ jobs:
           [ "$V" = "$BN" ] || { echo "BUILD NUMBER STAMP FAILED"; exit 1; }
       - name: Write ASC key + export fastlane auth env
         run: |
-          mkdir -p ~/.appstoreconnect/private_keys
-          KP="$HOME/.appstoreconnect/private_keys/AuthKey_$ASC_KEY_ID.p8"
+          KD="$HOME/.appstoreconnect/private_keys"; [ "$TENZY_MINI" = 1 ] && KD="$RUNNER_TEMP/asc"   # never in Manan's home folder
+          mkdir -p "$KD"; KP="$KD/AuthKey_$ASC_KEY_ID.p8"
           echo "$ASC_KEY_P8_B64" | base64 -d > "$KP"
           echo "ASC_KEY_PATH=$KP" >> $GITHUB_ENV
           # spaceship / produce pick these up for API-key auth
@@ -652,10 +664,10 @@ jobs:
           echo "APP_STORE_CONNECT_API_KEY_ISSUER_ID=$ASC_ISSUER_ID" >> $GITHUB_ENV
           echo "APP_STORE_CONNECT_API_KEY_KEY_FILEPATH=$KP" >> $GITHUB_ENV
           echo "FASTLANE_HIDE_CHANGELOG=1" >> $GITHUB_ENV
-          python3 - <<'PY' > asc_key.json
+          ASC_KEY_PATH_NOW="$KP" python3 - <<'PY' > asc_key.json
           import json, os
           kid = os.environ["ASC_KEY_ID"]
-          p8 = open(os.path.expanduser(f"~/.appstoreconnect/private_keys/AuthKey_{kid}.p8")).read()
+          p8 = open(os.environ["ASC_KEY_PATH_NOW"]).read()
           print(json.dumps({"key_id": kid, "issuer_id": os.environ["ASC_ISSUER_ID"], "key": p8, "in_house": False}))
           PY
       - name: Reconcile subscriptions + prices (idempotent)
@@ -685,6 +697,14 @@ jobs:
         run: |
           set -o pipefail
           fastlane beta 2>&1 | tee fastlane.log
+      - name: On the Mac mini, put the keychains back and remove the key (always)
+        if: always() && env.TENZY_MINI == '1'
+        run: |
+          [ -f "$RUNNER_TEMP/tz-oldkc.txt" ] && security list-keychains -d user -s $(cat "$RUNNER_TEMP/tz-oldkc.txt")
+          [ -s "$RUNNER_TEMP/tz-olddefault.txt" ] && security default-keychain -d user -s "$(cat "$RUNNER_TEMP/tz-olddefault.txt")"
+          security delete-keychain "$RUNNER_TEMP/tenzyci.keychain-db" 2>/dev/null || true
+          rm -rf "$RUNNER_TEMP/asc" "$GITHUB_WORKSPACE/ios/dist.p12" "$GITHUB_WORKSPACE/ios/asc_key.json" "$GITHUB_WORKSPACE/ios/build"
+          echo "keychains put back, temporary keychain and key removed"
       - name: Publish fastlane log (always)
         if: always()
         working-directory: .

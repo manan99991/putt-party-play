@@ -30,7 +30,7 @@ extension Guide {
         case .tool(let t):
             switch t {
             case "video": return "cut"
-            case "fitit": return "send"
+            case "fitit", "formatfix": return "send"
             case "post": return "post"
             case "celebrate", "videofx": return "stunning"
             case "funny": return "fun"

@@ -49,21 +49,24 @@ enum MeetingNotes {
     static func transcribe(_ url: URL,
                            locale: Locale = .current,
                            progress: @escaping (Double) -> Void) async -> Result<(text: String, words: [Timed]), Transcriber.Problem> {
+        guard await Transcriber.opens(url), await AudioStream.plays(url) else { return .failure(.damaged) }
         let asked = Once<SFSpeechRecognizerAuthorizationStatus>()
         Permission.speech { asked.finish($0) }
-        let status = await withCheckedContinuation { asked.wait($0) }
+        let status = await Deadline.run(120 * Deadline.scale) { await withCheckedContinuation { asked.wait($0) } }  // waits: a person, but not for ever when the question can't be shown
         guard status == .authorized else { return .failure(.denied) }
+        if locale != .current, !(await SpokenLanguages.canWrite(locale)) { return .failure(.language(SpokenLanguages.name(locale))) }
         let readURL = await Transcriber.readableAudioURL(for: url)
         defer { if readURL != url { try? FileManager.default.removeItem(at: readURL) } }
         // The phone's best transcriber first — the whole recording, every word (BestSpeech).
         if let best = await BestSpeech.transcribe(readURL, locale: locale, progress: progress) {
             return .success((best.text, best.words.map { Timed(text: $0.text, start: $0.start, end: $0.end) }))
         }
+        if Task.isCancelled { return .failure(.nothing) }
         guard let recognizer = (SFSpeechRecognizer(locale: locale).flatMap { $0.supportsOnDeviceRecognition ? $0 : nil })
                 ?? SFSpeechRecognizer(locale: Locale.current) ?? SFSpeechRecognizer(),
               recognizer.isAvailable, recognizer.supportsOnDeviceRecognition else { return .failure(.unavailable) }
 
-        guard let file = try? AVAudioFile(forReading: readURL) else { return .failure(.nothing) }
+        guard let file = SoundFile.open(readURL) else { return .failure(.nothing) }
         let fmt = file.processingFormat
         let total = file.length
         guard total > 0, fmt.sampleRate > 0 else { return .failure(.nothing) }
@@ -72,7 +75,9 @@ enum MeetingNotes {
         var parts: [String] = []
         var timed: [Timed] = []
         let recogError = Transcriber.Flag()
+        var silent = 0      // stretches running with no answer: then each is waited for less, none is skipped
         while file.framePosition < total {
+            if Task.isCancelled { return .failure(.nothing) }
             // The window's start time in the whole recording — each window's recogniser timestamps are relative
             // to the window, so they're offset by this to land on the meeting's real timeline.
             let windowStart = Double(file.framePosition) / fmt.sampleRate
@@ -97,8 +102,10 @@ enum MeetingNotes {
             }
             req.endAudio()
             // A 40s window recognises well under a minute; cap so one stuck window can't stall the job.
-            DispatchQueue.global().asyncAfter(deadline: .now() + Transcriber.waitFor(seconds: Double(read) / fmt.sampleRate)) { box.task?.cancel(); once.finish(nil) }
-            let transcription = await withCheckedContinuation { once.wait($0) }
+            DispatchQueue.global().asyncAfter(deadline: .now() + (silent >= 3 ? 12 : Transcriber.waitFor(seconds: Double(read) / fmt.sampleRate)) * Deadline.scale) { box.task?.cancel(); once.finish(nil) }
+            let transcription = await once.value(ifStopped: nil)
+            if Task.isCancelled { box.task?.cancel(); return .failure(.nothing) }
+            silent = transcription == nil ? silent + 1 : 0
             if let transcription {
                 let line = transcription.formattedString.trimmingCharacters(in: .whitespacesAndNewlines)
                 if !line.isEmpty { parts.append(line) }

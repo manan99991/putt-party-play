@@ -17,10 +17,20 @@ final class LegacyPlayer: ObservableObject {
     private var videoRenderer: AVSampleBufferVideoRenderer { displayLayer.sampleBufferRenderer }
     private let audioRenderer = AVSampleBufferAudioRenderer()
     private let url: URL
-    // Every AV operation and the decode pump run on this one queue, so they never race; state is published on main.
-    private let queue = DispatchQueue(label: "tenzy.legacy.play")
-    private var running = false
-    private var sawVideo = false
+    /// The decode loop has this queue to itself for as long as the page is open. 21 Dec: Pause and Stop used to wait their turn
+    /// on this same queue, so they did nothing until the video was over; now they are messages the loop reads as it goes.
+    private let queue = DispatchQueue(label: "tenzy.legacy.play", qos: .userInitiated)
+    private let lock = NSLock()
+    private var running = false, wantsPlay = true, jump: Double?, stateNow: State = .loading
+
+    /// The file's length in seconds (0 until it's open, or when the file doesn't say).
+    @Published private(set) var duration = 0.0
+    /// Where playback is now.
+    var position: Double {
+        lock.lock(); let j = jump; lock.unlock()
+        let t = j ?? synchronizer.currentTime().seconds
+        return t.isFinite ? max(0, duration > 0 ? min(t, duration) : t) : 0
+    }
 
     init(url: URL) {
         self.url = url
@@ -29,84 +39,85 @@ final class LegacyPlayer: ObservableObject {
         synchronizer.addRenderer(audioRenderer)
     }
 
-    private func publish(_ s: State) { DispatchQueue.main.async { self.state = s } }
+    private func locked<T>(_ f: () -> T) -> T { lock.lock(); defer { lock.unlock() }; return f() }
+    private func set(_ s: State) { locked { stateNow = s }; DispatchQueue.main.async { self.state = s } }
 
     func start() {
-        queue.async { [weak self] in
-            guard let self, !self.running else { return }
-            self.running = true
-            self.open()
-        }
+        guard locked({ let go = !running; running = true; return go }) else { return }
+        queue.async { [weak self] in self?.play() }
     }
 
     func stop() {
-        queue.async { [weak self] in
-            guard let self else { return }
-            self.running = false
-            self.synchronizer.setRate(0, time: self.synchronizer.currentTime())
-            self.videoRenderer.flush()
-            self.audioRenderer.flush()
-        }
+        locked { running = false }
+        synchronizer.setRate(0, time: .invalid)
     }
 
     func toggle() {
-        queue.async { [weak self] in
-            guard let self else { return }
-            switch self.stateNow {
-            case .playing: self.synchronizer.setRate(0, time: self.synchronizer.currentTime()); self.stateNow = .paused; self.publish(.paused)
-            case .paused: self.synchronizer.setRate(1, time: self.synchronizer.currentTime()); self.stateNow = .playing; self.publish(.playing)
-            case .ended: self.restart()
-            default: break
-            }
+        switch locked({ stateNow }) {
+        case .playing: locked { wantsPlay = false }; synchronizer.setRate(0, time: .invalid); set(.paused)
+        case .paused: locked { wantsPlay = true }; synchronizer.setRate(1, time: .invalid); set(.playing)
+        case .ended: locked { wantsPlay = true }; seek(to: 0)
+        default: break
         }
     }
 
-    // The player's own copy of the state, read and written only on `queue` (so toggle/open don't race the published copy).
-    private var stateNow: State = .loading
+    /// Goes to a moment; the picture there shows even while paused. Several in a row (a finger on the bar) keep only the last.
+    func seek(to seconds: Double) { locked { jump = max(0, seconds) } }
 
-    private func restart() {
-        running = false
-        synchronizer.setRate(0, time: synchronizer.currentTime())
-        videoRenderer.flush(); audioRenderer.flush()
-        sawVideo = false
-        stateNow = .loading; publish(.loading)
-        running = true
-        open()
-    }
-
-    private func open() {
+    /// Pulls one sample at a time and hands it to the renderer it belongs to, never decoding ahead of what the renderers can
+    /// take (so memory stays small and the two stay in step). Stays on after the end, ready to jump back.
+    private func play() {
         let dec: LegacyVideoDecoder
-        do { dec = try LegacyVideoDecoder(url: url) } catch { stateNow = .failed; publish(.failed); return }
-        synchronizer.setRate(1, time: .zero)
-        stateNow = .playing; publish(.playing)
-        pumpLoop(dec)
-    }
-
-    /// Pulls one sample at a time and hands it to the renderer it belongs to, never decoding ahead of what the renderers
-    /// can take (so memory stays small and the two stay in step). Runs on the background queue, so a slow decode never
-    /// freezes the screen.
-    private func pumpLoop(_ dec: LegacyVideoDecoder) {
-        var pendingVideo: CMSampleBuffer?
-        var pendingAudio: CMSampleBuffer?
-        var ended = false
+        do { dec = try LegacyVideoDecoder(url: url) } catch { set(.failed); return }
+        let length = dec.duration
+        DispatchQueue.main.async { self.duration = length }
         let vr = videoRenderer
-        while running {
-            if let v = pendingVideo, vr.isReadyForMoreMediaData { vr.enqueue(v); pendingVideo = nil; sawVideo = true }
-            if let a = pendingAudio, audioRenderer.isReadyForMoreMediaData { audioRenderer.enqueue(a); pendingAudio = nil }
-            if pendingVideo != nil || pendingAudio != nil { usleep(4_000); continue }   // wait for the renderers to drain
-            if ended { break }
+        var video: CMSampleBuffer?, audio: CMSampleBuffer?, drained = false, saw = false, ended = false
+        synchronizer.setRate(1, time: .zero); set(.playing)
+        while locked({ running }) {
+            if let to = locked({ jump }) {
+                synchronizer.setRate(0, time: CMTime(seconds: to, preferredTimescale: 600))
+                vr.flush(); audioRenderer.flush()
+                video = nil; audio = nil; drained = false; ended = false
+                dec.seek(to: to)
+                let go = locked { () -> Bool in if jump == to { jump = nil }; return wantsPlay }
+                synchronizer.setRate(go ? 1 : 0, time: CMTime(seconds: to, preferredTimescale: 600))
+                set(go ? .playing : .paused)
+            }
+            if let v = video, vr.isReadyForMoreMediaData { vr.enqueue(v); video = nil; saw = true }
+            if let a = audio, audioRenderer.isReadyForMoreMediaData { audioRenderer.enqueue(a); audio = nil }
+            if video != nil || audio != nil { usleep(4_000); continue }      // wait for the renderers to drain
+            if drained {
+                if !saw { set(.failed); break }
+                // The tail plays out, then "ended": the loop waits here for a jump back.
+                if !ended, length <= 0 || synchronizer.currentTime().seconds >= length - 0.15 { ended = true; synchronizer.setRate(0, time: .invalid); set(.ended) }
+                usleep(25_000); continue
+            }
             switch dec.next() {
-            case .video(let s): pendingVideo = s
-            case .audio(let s): pendingAudio = s
-            case .end: ended = true
+            case .video(let s): video = s
+            case .audio(let s): audio = s
+            case .end: drained = true
             }
         }
-        guard ended, running else { return }
-        // Let the queued tail play out, then show "ended" so the person can replay.
-        queue.asyncAfter(deadline: .now() + 0.4) { [weak self] in
-            guard let self, self.running else { return }
-            if self.stateNow == .playing || self.stateNow == .paused {
-                self.stateNow = self.sawVideo ? .ended : .failed; self.publish(self.stateNow)
+        vr.flush(); audioRenderer.flush()
+    }
+}
+
+/// The bar under an old video: drag to any moment, with the time played and the length.
+struct LegacyScrubber: View {
+    @ObservedObject var player: LegacyPlayer
+    @State private var held: Double?
+    var body: some View {
+        if player.duration > 0 {
+            TimelineView(.periodic(from: .now, by: 0.25)) { _ in
+                let at = held ?? player.position
+                HStack(spacing: HandySpacing.s8) {
+                    Text(RecordingClock.text(at)).accessibilityIdentifier("legacy-at")
+                    Slider(value: Binding(get: { at }, set: { held = $0; player.seek(to: $0) }), in: 0...player.duration) { editing in if !editing { held = nil } }
+                        .tint(HandyColor.accent).accessibilityLabel(L("Position")).accessibilityIdentifier("legacy-scrubber")
+                    Text(RecordingClock.text(player.duration))
+                }
+                .font(HandyFont.caption.monospacedDigit()).foregroundStyle(HandyColor.textSecondary)
             }
         }
     }
@@ -167,6 +178,7 @@ struct LegacyVideoPlayerView<Fallback: View>: View {
                     .accessibilityAddTraits(.isButton)
                     .accessibilityLabel(player.state == .playing ? L("Pause") : L("Play"))
 
+                    LegacyScrubber(player: player)
                     Button { player.toggle() } label: {
                         Label(L(player.state == .playing ? "Pause" : player.state == .ended ? "Play again" : "Play"),
                               systemImage: player.state == .playing ? "pause.fill" : "play.fill").frame(maxWidth: .infinity)
@@ -198,7 +210,7 @@ struct LegacySaveButton: View {
 
     var body: some View {
         if let mp4 {
-            ShareLink(item: mp4) { Label(L("Save or share the MP4"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }
+            ShareButton(item: mp4) { Label(L("Save or share the MP4"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }
                 .primaryButton().accessibilityIdentifier("legacy-saveshare")
         } else if let progress {
             VStack(alignment: .leading, spacing: HandySpacing.s8) {

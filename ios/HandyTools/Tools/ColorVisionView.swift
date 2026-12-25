@@ -23,6 +23,9 @@ struct ColorVisionView: View {
     @State private var frozen = false
     @State private var photoItem: PhotosPickerItem?
     @State private var photo: CIImage?
+    @State private var photoCG: CGImage?
+    @State private var spot = CGPoint(x: 0.5, y: 0.5)
+    @State private var swatches: [PhotoColors.Swatch] = []
     @State private var colorName = ""
     @State private var colorHex = ""
     @State private var sampleTick = 0
@@ -58,28 +61,29 @@ struct ColorVisionView: View {
                 "Simulate shows family or a designer how you see the scene.",
             ])
             ZStack(alignment: .bottom) {
-                ProcessedFrameView(image: processed, holder: holder)
+                ProcessedFrameView(image: processed, holder: holder, fit: photo != nil)
                     .frame(height: 380)
                     .clipShape(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
-                if mode == .name {
+                if mode == .name, let cg = photoCG, photo != nil {
+                    GeometryReader { g in
+                        let fit = VideoFormat.fitRect(source: CGSize(width: cg.width, height: cg.height), target: g.size)
+                        Color.clear.contentShape(Rectangle()).gesture(DragGesture(minimumDistance: 0).onChanged { v in
+                            spot = CGPoint(x: max(0, min(1, (v.location.x - fit.minX) / fit.width)), y: max(0, min(1, (v.location.y - fit.minY) / fit.height))); sampleColor()
+                        }).accessibilityIdentifier("cv-tap")
+                        Circle().stroke(.white, lineWidth: 2).frame(width: 36, height: 36).shadow(radius: 2).position(x: fit.minX + spot.x * fit.width, y: fit.minY + spot.y * fit.height).allowsHitTesting(false)
+                    }
+                    namePill.frame(maxHeight: .infinity, alignment: .top).allowsHitTesting(false)
+                } else if mode == .name {
                     Circle().stroke(.white, lineWidth: 2).frame(width: 36, height: 36).shadow(radius: 2)
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                         .overlay(alignment: .top) {
-                            if !colorName.isEmpty {
-                                HStack(spacing: 8) {
-                                    Circle().fill(Color(hex: colorHex)).frame(width: 18, height: 18).overlay(Circle().stroke(.white.opacity(0.6)))
-                                    Text(colorName).font(HandyFont.bodyStrong)
-                                    Text(colorHex).font(HandyFont.caption).monospaced().foregroundStyle(HandyColor.textSecondary)
-                                }
-                                .padding(.horizontal, 12).padding(.vertical, 8)
-                                .background(.ultraThinMaterial, in: Capsule()).padding(HandySpacing.s12)
-                            }
+                            namePill
                         }
                 }
                 if source == nil {
                     VStack(spacing: 6) {
                         Image(systemName: "camera.fill").font(.nunito(size: 28))
-                        Text(L(cam.authorized ? "Starting camera… or pick a photo below" : "Camera access is off — allow it in Settings, or pick a photo")).font(HandyFont.caption).multilineTextAlignment(.center)
+                        SayText(cam.authorized ? "Starting camera… or pick a photo below" : "Camera access is off — allow it in Settings, or pick a photo").font(HandyFont.caption).multilineTextAlignment(.center)
                     }.foregroundStyle(.white.opacity(0.8)).padding().frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
                 HStack(spacing: HandySpacing.s8) {
@@ -101,7 +105,7 @@ struct ColorVisionView: View {
             switch mode {
             case .correct, .simulate: typeControls
             case .highlight: highlightControls
-            case .name: nameControls
+            case .name: nameControls; allColors
             }
 
             if let snapshot {
@@ -116,8 +120,9 @@ struct ColorVisionView: View {
         .onDisappear { cam.stop() }
         .onChange(of: photoItem) { _, item in
             Task {
-                if let d = await item?.loadData(), let ui = UIImage(data: d)?.normalizedUp().resized(maxDimension: 1600), let cg = ui.cgImage {
-                    await MainActor.run { photo = CIImage(cgImage: cg); cam.setPaused(true); snapshot = nil }
+                if let d = await item?.loadData(), let ui = BigPhoto.open(d)?.normalizedUp(), let cg = ui.cgImage {
+                    await MainActor.run { photo = CIImage(cgImage: cg); photoCG = cg; spot = CGPoint(x: 0.5, y: 0.5); cam.setPaused(true); snapshot = nil }
+                    let all = await Task.detached(priority: .userInitiated) { PhotoColors.main(cg) }.value; swatches = all
                 }
             }
         }
@@ -129,6 +134,34 @@ struct ColorVisionView: View {
                     else { checkNote = L(line) }
                 }
             }
+        }
+    }
+
+    @ViewBuilder private var namePill: some View {
+        if !colorName.isEmpty {
+            HStack(spacing: 8) {
+                Circle().fill(Color(hex: colorHex)).frame(width: 18, height: 18).overlay(Circle().stroke(.white.opacity(0.6)))
+                Text(colorName).font(HandyFont.bodyStrong)
+                Text(colorHex).font(HandyFont.caption).monospaced().foregroundStyle(HandyColor.textSecondary)
+            }
+            .padding(.horizontal, 12).padding(.vertical, 8)
+            .background(.ultraThinMaterial, in: Capsule()).padding(HandySpacing.s12)
+        }
+    }
+    /// Everything in the photo, by name, with how much of it there is.
+    @ViewBuilder private var allColors: some View {
+        if photo != nil, !swatches.isEmpty {
+            VStack(alignment: .leading, spacing: HandySpacing.s8) {
+                Text(L("Colours in this photo")).font(HandyFont.bodyStrong)
+                ForEach(swatches) { s in
+                    HStack(spacing: 10) {
+                        RoundedRectangle(cornerRadius: 6).fill(Color(hex: s.hex)).frame(width: 34, height: 26).overlay(RoundedRectangle(cornerRadius: 6).stroke(HandyColor.border))
+                        Text(L(s.name)).font(HandyFont.body); Text(s.hex).font(HandyFont.caption).monospaced().foregroundStyle(HandyColor.textSecondary)
+                        Spacer(minLength: 0); Text("\(max(1, Int((s.share * 100).rounded())))%").font(HandyFont.caption).monospacedDigit()
+                    }.accessibilityElement(children: .combine)
+                }
+                CopyButton(text: swatches.map { "\(L($0.name)) \($0.hex) \(Int(($0.share * 100).rounded()))%" }.joined(separator: "\n"))
+            }.cardStyle(padding: HandySpacing.s12).accessibilityIdentifier("cv-colors")
         }
     }
 
@@ -208,17 +241,30 @@ struct ColorVisionView: View {
                 }
                 Spacer()
             }
-            Text("Only \(highlight.title.lowercased()) things keep their colour — everything else goes grey. Ripe fruit, warning lights, chart lines, cables.").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+            Text(L("Only \(highlight.title.lowercased()) things keep their colour — everything else goes grey. Ripe fruit, warning lights, chart lines, cables.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         }
     }
 
     private func sampleColor() {
+        // On a photo the colour is where the finger was, read from the photo itself.
+        if photo != nil, let cg = photoCG {
+            guard let c = PhotoColors.at(spot.x, spot.y, in: cg) else { return }
+            let n = ColorVision.name(r: c.x, g: c.y, b: c.z); colorName = L(n.name); colorHex = n.hex; current = c; return
+        }
         guard let src = source, let c = ColorVision.averageColor(of: src, region: CGRect(x: 0.47, y: 0.47, width: 0.06, height: 0.06), context: ctx) else { return }
         let n = ColorVision.name(r: c.x, g: c.y, b: c.z)
-        colorName = n.name; colorHex = n.hex; current = c
+        colorName = L(n.name); colorHex = n.hex; current = c
     }
 
     private func save() {
+        // A photo is saved as big as it came; the camera view as it's seen.
+        if photo != nil, let p = processed {
+            Task {
+                let d = await Task.detached(priority: .userInitiated) { CIContext().createCGImage(p, from: p.extent, format: .RGBA8, colorSpace: CGColorSpace(name: CGColorSpace.sRGB)).flatMap { UIImage(cgImage: $0).jpegData(compressionQuality: 0.95) } }.value
+                if let d { snapshot = d; HandyHaptics.success() }
+            }
+            return
+        }
         guard let img = holder.view?.snapshot(), let d = img.jpegData(compressionQuality: 0.92) else { return }
         snapshot = d; HandyHaptics.success()
     }

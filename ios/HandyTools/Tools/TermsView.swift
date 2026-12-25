@@ -10,8 +10,12 @@ struct TermsView: View {
     @State private var picks: [PhotosPickerItem] = []
     @State private var busy = false
     @State private var stage = ""
+    /// The words as they were read off a picture or a PDF.
+    @State private var fromPaper = ""
     @State private var result: TermsExplainer.Explanation?
     @State private var note: String?
+    /// Everything that was read, the linked page too.
+    @State private var read = ""
     @FocusState private var typing: Bool
 
     var body: some View {
@@ -42,20 +46,23 @@ struct TermsView: View {
                 }
                 // A paper letter or a PDF of the terms works too (13 Dec: every reading tool takes the camera and Files).
                 PictureIn(title: "Screenshots", id: "terms", maxCount: 10, pickToo: false) { readImages($0) }.disabled(busy)
+                PickUpTo(10)
             }
             if busy { HStack(spacing: 8) { BusySpinner(); Text(L(stage)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) } }
-            if let note { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.danger).fixedSize(horizontal: false, vertical: true) }
+            if let note { SayText(note).font(HandyFont.caption).foregroundStyle(HandyColor.danger).fixedSize(horizontal: false, vertical: true) }
             if let r = result, !busy { cards(r) }
             Text(L("This explains the text in everyday words. It isn't legal advice. For questions about your rights, ask a lawyer or the company."))
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
         }
+        .asksBeforeLeaving(result != nil)
+        .onChange(of: text) { _, t in if t.isEmpty { fromPaper = "" } }
         .onChange(of: picks) { _, items in if !items.isEmpty { readShots(items) } }
         .handoff("terms") { p in
             if case .text(let t) = p {
                 if t.trimmingCharacters(in: .whitespacesAndNewlines).hasPrefix("http"), !t.contains(" ") { link = t } else { text = t }
                 explain()
             } else if let img = ToolHandoff.image(p) {
-                Task { busy = true; stage = "Reading the screenshot…"; text = await AIEngine.recognizeText(img); explain() }
+                Task { busy = true; stage = "Reading the screenshot…"; text = await AIEngine.recognizeText(img); fromPaper = text; explain() }
             }
         }
     }
@@ -97,13 +104,18 @@ struct TermsView: View {
                 }.padding(.top, 6)
             }.font(HandyFont.bodyStrong).cardStyle(padding: HandySpacing.s12)
         }
+        if !r.noticeOnly { AskTextCard(lines: TermsExplainer.sentences(read), hint: "Can I cancel at any time?"); TermsLetterCard(result: r, terms: read) }
         if r.noticeOnly {
             Text(L("Tip: in the email, tap the link to the terms, then Share › Tenzy. That page has what you're actually agreeing to."))
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
         }
-        ShareLink(item: summary(r)) { Label(L("Share this summary"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
+        ShareButton(item: summary(r)) { Label(L("Share this summary"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
         Text(L(r.byAI ? (AIEngine.cloudOn ? "Written by Apple Intelligence from the text you gave." : "Written by the AI on your phone from the text you gave.") : "Found by Tenzy's checks on your phone."))
             .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
+        if r.byAI, r.partly {
+            Text(L("This is a long one: the summary is written from its opening and the clauses Tenzy flagged. The checks read all of it."))
+                .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("terms-partly")
+        }
     }
 
     private func card(_ title: String, icon: String, color: Color, @ViewBuilder _ content: () -> some View) -> some View {
@@ -136,7 +148,7 @@ struct TermsView: View {
     private func readShots(_ items: [PhotosPickerItem]) {
         Task {
             var imgs: [UIImage] = []
-            for it in items { if let d = await it.loadData(), let img = UIImage(data: d) { imgs.append(img) } }
+            for it in items { if let d = await it.loadData(), let img = BigPhoto.open(d, limit: BigPhoto.many) { imgs.append(img) } }
             picks = []
             readImages(imgs)
         }
@@ -147,7 +159,7 @@ struct TermsView: View {
         Task {
             var all = ""
             for img in imgs { all += await AIEngine.recognizeText(img) + "\n" }
-            text = all.trimmingCharacters(in: .whitespacesAndNewlines)
+            text = all.trimmingCharacters(in: .whitespacesAndNewlines); fromPaper = text
             if text.isEmpty { busy = false; note = "No words found in those screenshots. Try a sharper one." } else { explain() }
         }
     }
@@ -166,12 +178,16 @@ struct TermsView: View {
                     if !words.isEmpty { body = given.isEmpty ? words : given + "\n\n" + words }
                 } else if given.isEmpty { busy = false; note = "Couldn't open that link. Check the connection, or open the page and share it to Tenzy."; return }
             }
+            guard !body.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+                busy = false; note = "That page has no words Tenzy can read. Copy the terms and paste them here."; return
+            }
             stage = "Reading it for you…"
             let who = TermsExplainer.company(in: body)
             let previous = who.flatMap { TermsExplainer.saved($0)?.text }
-            let r = await TermsExplainer.explain(body, previous: previous)
+            // Read off a photo, a scan or a PDF: it stays on the phone, like every paper.
+            let r = await TermsExplainer.explain(body, previous: previous, cloud: fromPaper.isEmpty)
             if let who { TermsExplainer.save(body, company: who) }
-            result = r
+            read = body; result = r
             busy = false
         }
     }

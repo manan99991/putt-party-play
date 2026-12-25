@@ -33,7 +33,7 @@ Say what you need ("read this letter out loud in English", "shrink a photo, remo
 AND EVERYTHING ELSE YOU REACH FOR
 A camera that films with scene settings, a voice changer, stickers (still or animated) and collages, a flashlight with SOS and strobe, an AR tape measure that works out the paint and flooring for a room, Translate, white noise, Color Vision, a GPS dashboard and a Face ID vault.
 
-On supported iPhones the thinking and writing helpers use the model built into your phone, and on iOS 27 Apple's Private Cloud Compute for harder questions: Apple keeps nothing, and you can turn it off in Settings. Receipts, scans and photos never leave your phone. Available in nine languages.
+On supported iPhones the thinking and writing helpers use the model built into your phone or, on iOS 27, Apple's Private Cloud Compute: Apple keeps nothing, and you can turn it off in Settings. Receipts, scans and photos are read only on your phone. Available in nine languages.
 
 Tenzy reminds you; it doesn't give medical advice. Always check with your doctor or pharmacist about your medicines.
 

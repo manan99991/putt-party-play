@@ -13,6 +13,7 @@ struct PostItView: View {
     @State private var source: URL?
     @State private var pick: PhotosPickerItem?
     @State private var loading: Double?
+    @State private var loadProblem: String?
     @AppStorage("post.platforms") private var chosenIDs = "tiktok"
     @AppStorage("post.captions") private var captions = true
     @State private var making = false
@@ -29,6 +30,7 @@ struct PostItView: View {
             }
             .padding(.horizontal, HandySpacing.gutter).padding(.vertical, HandySpacing.s12)
         }
+        .asksBeforeLeaving(source != nil)
         .onChange(of: pick) { _, item in if let item { load(item) } }
         .handoff("post") { p in if case .video(let u) = p { use(u) } }
         .task {
@@ -49,22 +51,23 @@ struct PostItView: View {
                     Text(L("What's said, written on screen")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 }
             }.tint(HandyColor.accent).accessibilityIdentifier("post-captions")
-            PhotosPicker(selection: $pick, matching: .videos) {
+            LinePhotosPicker(selection: $pick, matching: .videos) {
                 Label(L("Choose a video"), systemImage: "film").frame(maxWidth: .infinity)
             }.primaryButton().accessibilityIdentifier("post-pick")
             CameraButton(video: true, took: { t in if case .video(let u) = t { use(u) } }) {
                 Label(L("Record one now"), systemImage: "video").frame(maxWidth: .infinity)
             }.secondaryButton().accessibilityIdentifier("tool-record")
             if let f = loading { ToolProgressBar(value: f, label: "Getting it ready…") }
+            if let loadProblem { Text(L(loadProblem)).font(HandyFont.caption).foregroundStyle(HandyColor.danger).fixedSize(horizontal: false, vertical: true) }
         }
         .cardStyle(padding: HandySpacing.s16)
     }
 
     private func load(_ item: PhotosPickerItem) {
-        pick = nil; loading = 0
+        pick = nil; loading = 0; loadProblem = nil
         Task {
             let m = await MovieImport.load(item, progress: { f in Task { @MainActor in loading = f } })
-            await MainActor.run { loading = nil; if let m { use(m.url) } }
+            await MainActor.run { loading = nil; if let m { use(m.url) } else { loadProblem = "That video didn't load. If it's a large iCloud video, open it once in Photos to download it, then pick it again." } }
         }
     }
 
@@ -105,9 +108,19 @@ struct SocialReadyCard: View {
     @State private var frames: [UIImage] = []
     @State private var cover: Int? = nil
     @State private var covering = false
+    /// Changed after seeing it: the shape, the part, the numbers. Each makes it again.
+    @State private var wishes = SocialPost.Wishes()
+    @State private var facts: VideoFacts?
+    @State private var strip: [UIImage] = []
+    @State private var picking = false
+    @State private var from = 0.0
+    @State private var to = 0.0
+    @State private var part: ClosedRange<Double>?
+    @State private var said: URL?          // the video with its captions, written once
     @State private var installed: [String: Bool] = [:]
     @ObservedObject private var prog = RunProgress.shared
     @Environment(\.scenePhase) private var phase
+    @Environment(\.scrollUpTo) private var scrollUpTo
 
     private var current: SocialPost.Platform { platforms.first { $0.id == showing } ?? platforms[0] }
     private var currentParts: [URL] { versions.first { v in v.apps.contains { $0.id == current.id } }?.parts ?? [] }
@@ -122,6 +135,7 @@ struct SocialReadyCard: View {
                 } else {
                     Label("\(L("Getting it ready for")) \(names)", systemImage: "sparkles").font(HandyFont.bodyStrong)
                     ToolProgressBar(value: prog.fraction, label: step.isEmpty ? "Getting it ready…" : step)
+                    if let another { StopJob { another() } }   // leaving the card ends its work
                 }
             } else { ready }
         }
@@ -130,12 +144,15 @@ struct SocialReadyCard: View {
         .task { showing = platforms[0].id; checkInstalled(); await make() }
         .onChange(of: phase) { _, p in if p == .active { checkInstalled() } }
         .onDisappear { player?.pause() }
+        // "Ready" is what they waited for: it comes to the top, wherever the page was.
+        .onChange(of: versions.isEmpty) { _, none in if !none { scrollUpTo?("social-ready") } }
     }
 
     @ViewBuilder private var ready: some View {
         let parts = currentParts
+        Color.clear.frame(height: 1).id("social-ready").accessibilityHidden(true)
         Label("\(L("Ready for")) \(names)", systemImage: "checkmark.circle.fill")
-            .font(HandyFont.bodyStrong).foregroundStyle(HandyColor.success).fixedSize(horizontal: false, vertical: true)
+            .font(HandyFont.bodyStrong).foregroundStyle(HandyColor.success).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("post-is-ready")
         if platforms.count > 1 {
             // Which version is playing — every chosen app at once, no sideways scrolling.
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 96), spacing: 6)], spacing: 6) {
@@ -165,6 +182,7 @@ struct SocialReadyCard: View {
             Text("\(parts.count) \(L("parts, in order — post them one after another"))").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         }
         if let captionNote { Label(L(captionNote), systemImage: "captions.bubble").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true) }
+        if facts != nil { changes }
         if !frames.isEmpty { coverPicker }
         VStack(alignment: .leading, spacing: 6) {
             Text(L("Caption (copied for you)")).font(HandyFont.caption.weight(.semibold)).foregroundStyle(HandyColor.textSecondary)
@@ -195,6 +213,30 @@ struct SocialReadyCard: View {
         KeepShare(parts.map { KeepItem.file($0) }, lead: .share, tool: "Social Video")
         if let another { Button(L("Post it somewhere else")) { player?.pause(); another() }.textButton().frame(maxWidth: .infinity) }
     }
+
+    /// What can still be changed, only where it makes a difference.
+    @ViewBuilder private var changes: some View {
+        let f = facts!, plan = SocialPost.plan(current, seconds: part.map { $0.upperBound - $0.lowerBound } ?? f.seconds, bytes: f.bytes, size: f.size)
+        if plan.makeTall {
+            Segments(L("Shape"), selection: $wishes.fill) { Text(L("Whole picture")).tag(false); Text(L("Fill the frame")).tag(true) }
+                .accessibilityIdentifier("post-fill").onChange(of: wishes.fill) { _, _ in again() }
+        }
+        if (plan.parts?.count ?? 0) > 1 {
+            Toggle(L("Write 1/3, 2/3… on the parts"), isOn: $wishes.numbers).font(HandyFont.caption).tint(HandyColor.accent).accessibilityIdentifier("post-numbers").onChange(of: wishes.numbers) { _, _ in again() }
+        }
+        if f.seconds > 2 {
+            if picking {
+                PartPicker(url: source, frames: strip, length: f.seconds, maxSeconds: f.seconds, start: $from, end: $to) { picking = false; part = to - from < f.seconds - 0.1 ? from...to : nil; again() }
+            } else {
+                Button {
+                    from = part?.lowerBound ?? 0; to = part?.upperBound ?? f.seconds; picking = true; player?.pause()
+                    if strip.isEmpty { Task { strip = await VideoEngine.filmstrip(source) } }
+                } label: { Label(part.map { "\(VideoClock.text($0.lowerBound)) – \(VideoClock.text($0.upperBound))" } ?? L("Pick the part myself"), systemImage: "scissors") }
+                    .compactButton().accessibilityIdentifier("post-part")
+            }
+        }
+    }
+    private func again() { player?.pause(); player = nil; versions = []; cover = nil; frames = []; note = nil; Task { await make() } }
 
     /// The cover: the frame the video opens on, which most apps show before it plays. "Start" keeps it as filmed.
     private var coverPicker: some View {
@@ -253,14 +295,16 @@ struct SocialReadyCard: View {
         working = true; problem = nil; step = ""; captionNote = nil
         RunProgress.shared.begin()
         defer { RunProgress.shared.end(); working = false }
-        var src = source
-        if captions {
+        if facts == nil { facts = await VideoFacts.read(source) }
+        var src = said ?? source
+        if captions, said == nil {
             step = L("Writing what's said on screen…")
             switch await ChainMedia.captioned(source) {
-            case .success(let u): src = u
+            case .success(let u): src = u; said = u
             case .failure(let no): captionNote = no.why
             }
         }
+        if let part { guard let t = await VideoEngine.trim(src, start: part.lowerBound, end: part.upperBound) else { problem = "That couldn't be made from this video — try another."; return }; src = t }
         guard let f = await VideoFacts.read(src) else { problem = "That couldn't be made from this video — try another."; return }
         let groups = SocialPost.groups(platforms, seconds: f.seconds, bytes: f.bytes, size: f.size)
         var out: [Version] = []
@@ -268,7 +312,7 @@ struct SocialReadyCard: View {
             let label = "\(L("Making it for")) \(ListFormatter.localizedString(byJoining: g.map { L($0.name) }))"
             step = groups.count > 1 ? "\(label) · \(i + 1) / \(groups.count)" : label
             RunProgress.shared.set(Double(i) / Double(groups.count))
-            let parts = await SocialPost.prepare(src, for: g[0]) { s in Task { @MainActor in step = s } }
+            let parts = await SocialPost.prepare(src, for: g[0], wishes: wishes) { s in Task { @MainActor in step = s } }
             if parts.isEmpty { continue }   // one app failing never stops the others
             out.append(Version(apps: g, base: parts, parts: parts))
         }

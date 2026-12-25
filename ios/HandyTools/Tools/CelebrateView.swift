@@ -54,6 +54,7 @@ struct CelebrateView: View {
         }
     }
 
+    @Environment(\.startAgain) private var startAgain
     @State private var source: URL?
     @State private var aspect: CGFloat = 9.0 / 16.0
     @State private var pick: PhotosPickerItem?
@@ -119,6 +120,17 @@ struct CelebrateView: View {
     @State private var previewGen = 0
     /// The project's saved copy on disk (see CelebrateDraft), so leaving or closing the app loses nothing.
     @State private var restored = false
+    /// The whole video, so a part can be picked, and picked again, without losing the rest.
+    @State private var whole: URL?
+    @State private var wholeLength = 0.0
+    @State private var strip: [UIImage] = []
+    @State private var trimming = false
+    @State private var cutting = false
+    @State private var cutFrom = 0.0
+    @State private var cutTo = 0.0
+    @State private var comparing = false
+    @State private var looks = StudioLook.load()
+    @State private var lookGone: StudioLook?
 
     private let cols = [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)]
 
@@ -174,7 +186,6 @@ struct CelebrateView: View {
         .onDisappear { player.pause(); previewTask?.cancel(); thumbTask?.cancel(); flipTask?.cancel() }
         .handoff("celebrate") { p in adopt(p) }
         .onAppear { restoreDraft(); if Launch.sample, source == nil, !restored { sample() } }
-        .finishes(working, tool: "Video Studio")
     }
 
     // MARK: - Pick
@@ -190,7 +201,7 @@ struct CelebrateView: View {
             }
             Text(L("Pick a video or a photo. Give it a whole vibe in one tap — Cinematic, Golden hour, Party, Retro VHS — or build your own with looks, light, motion, sparkle and words. Any festival too."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
-            PhotosPicker(selection: $pick, matching: .any(of: [.videos, .images])) {
+            LinePhotosPicker(selection: $pick, matching: .any(of: [.videos, .images])) {
                 Label(L("Choose a video or photo"), systemImage: "photo.on.rectangle.angled").frame(maxWidth: .infinity)
             }.primaryButton().accessibilityIdentifier("celebrate-pick")
             // Or make it now (26 Nov): record the moment, or snap a photo, right here.
@@ -201,7 +212,7 @@ struct CelebrateView: View {
                     .secondaryButton().accessibilityIdentifier("tool-camera")
             }
             if let f = loading { ToolProgressBar(value: f, label: "Getting it ready…") }
-            if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let e = errorText { SayText(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
         }
         .cardStyle(padding: HandySpacing.s16)
         .frame(maxWidth: .infinity)
@@ -212,6 +223,8 @@ struct CelebrateView: View {
 
     private var editor: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s12) {
+            HStack(spacing: HandySpacing.s8) { if !trimming { trimCard }; keepLook; Spacer(minLength: 0) }
+            if trimming { trimCard }
             tabs
             Group {
                 switch tab {
@@ -232,7 +245,7 @@ struct CelebrateView: View {
             }
             .transition(.opacity)
 
-            if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let e = errorText { SayText(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
             Button { make() } label: {
                 Label(L("Make my video"), systemImage: "sparkles").frame(maxWidth: .infinity)
             }.primaryButton().disabled(working).accessibilityIdentifier("celebrate-make")
@@ -240,7 +253,7 @@ struct CelebrateView: View {
                 ToolProgressBar(value: prog.fraction ?? 0, label: "Putting the effects on every frame…")
                 Button(L("Stop")) { runTask?.cancel() }.textButton().frame(maxWidth: .infinity)
             }
-            Button(L("Choose another video or photo")) { reset() }.textButton().font(HandyFont.caption).frame(maxWidth: .infinity)
+            Button(L("Choose another video or photo")) { reset(); startAgain?() }.textButton().font(HandyFont.caption).frame(maxWidth: .infinity)
         }
     }
 
@@ -339,6 +352,7 @@ struct CelebrateView: View {
     /// Whole looks in one tap, each shown on the person's own video. The next festival is one of them.
     private var vibesRow: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
+            ownLooks
             HandyFlow(spacing: 10) {
                     ForEach(VideoFX.vibes) { v in
                         let on = VideoFX.vibe(of: recipe)?.id == v.id
@@ -515,7 +529,7 @@ struct CelebrateView: View {
     private func loadBackdrop(_ item: PhotosPickerItem) {
         backdropPick = nil
         Task {
-            guard let d = await item.loadData(), let img = UIImage(data: d)?.normalizedUp(),
+            guard let d = await item.loadData(), let img = BigPhoto.open(d)?.normalizedUp(),
                   let jpg = img.jpegData(compressionQuality: 0.9) else { await MainActor.run { errorText = "Couldn't open that photo — try another." }; return }
             let u = FileManager.default.temporaryDirectory.appendingPathComponent("studio-backdrop-\(UUID().uuidString.prefix(8)).jpg")
             guard (try? jpg.write(to: u)) != nil else { return }
@@ -668,6 +682,14 @@ struct CelebrateView: View {
                     }
                     .accessibilityElement(children: .combine)
                 }
+                if comparing, liveFails || !rolling, let p = poster { Image(decorative: p, scale: 1).resizable().scaledToFit().allowsHitTesting(false) }
+                if !VideoFX.applied(recipe, songName: songName).isEmpty {
+                    Text(L(comparing ? "As filmed" : "Hold to compare")).font(.nunito(size: 13, weight: .bold)).foregroundStyle(.white)
+                        .padding(.horizontal, 12).frame(minHeight: 40).background(.black.opacity(0.5), in: Capsule())
+                        .onLongPressGesture(minimumDuration: 60, maximumDistance: 80) {} onPressingChanged: { compare($0) }
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading).padding(8)
+                        .accessibilityAddTraits(.isButton).accessibilityAction { compare(!comparing) }.accessibilityIdentifier("celebrate-compare")
+                }
                 Button {
                     soundOn.toggle(); player.isMuted = !soundOn
                 } label: {
@@ -720,6 +742,72 @@ struct CelebrateView: View {
         .clipShape(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("celebrate-preview")
+    }
+
+    @State private var heldEffects: AVVideoComposition?
+    /// While held, the same moment as it was filmed.
+    private func compare(_ on: Bool) {
+        guard on != comparing else { return }
+        comparing = on
+        guard !liveFails, let item = player.currentItem else { return }
+        if on { heldEffects = item.videoComposition; item.videoComposition = nil } else if item.videoComposition == nil { item.videoComposition = heldEffects; heldEffects = nil }
+    }
+
+    /// Only part of the video: the strip from the Video tool, cut without losing quality, and the rest still there.
+    @ViewBuilder private var trimCard: some View {
+        if let w = whole, wholeLength > 1.5 {
+            if trimming {
+                VStack(alignment: .leading, spacing: HandySpacing.s8) {
+                    TrimStrip(frames: strip, duration: wholeLength, start: $cutFrom, end: $cutTo)
+                    HStack(spacing: HandySpacing.s8) {
+                        Button { cutFrom = 0; cutTo = wholeLength } label: { Text(L("Whole video")).frame(maxWidth: .infinity) }.secondaryButton()
+                        Button { cut(w) } label: { HStack { if cutting { BusySpinner() }; Text(L("Use this part")) }.frame(maxWidth: .infinity) }.primaryButton().disabled(cutting).accessibilityIdentifier("celebrate-trim-use")
+                    }
+                }.cardStyle(padding: HandySpacing.s12)
+            } else {
+                Button {
+                    trimming = true
+                    if strip.isEmpty { Task { strip = await VideoEngine.filmstrip(w) } }
+                } label: { Label(cutTo - cutFrom < wholeLength - 0.1 ? "\(VideoClock.text(cutFrom)) – \(VideoClock.text(cutTo))" : L("Trim"), systemImage: "scissors") }.compactButton().accessibilityIdentifier("celebrate-trim")
+            }
+        }
+    }
+    private func cut(_ w: URL) {
+        let a = cutFrom, b = cutTo; cutting = true
+        Task {
+            let out = b - a > wholeLength - 0.1 ? w : await VideoEngine.trim(w, start: a, end: b)
+            cutting = false
+            guard let out else { errorText = "Couldn't cut that part. Your video is unchanged."; return }
+            trimming = false; await use(out, part: true)
+        }
+    }
+
+    /// The person's own mixes, first among the vibes.
+    @ViewBuilder private var ownLooks: some View {
+        if !looks.isEmpty || lookGone != nil {
+            Text(L("Your looks")).font(HandyFont.bodyStrong)
+            HandyFlow(spacing: 10) {
+                ForEach(looks) { l in
+                    VStack(spacing: 2) {
+                        Button { var r = l.recipe; r.words = recipe.words; recipe = r; songName = nil; if r.motion == "pulse", beats.isEmpty { loadBeats() } } label: { card(key: "vibes-mine-\(l.id)", emoji: "⭐️", name: l.name, on: StudioLook.clean(recipe) == l.recipe) }
+                            .buttonStyle(.plain).accessibilityIdentifier("fx-own-look")
+                        Button { lookGone = l; looks.removeAll { $0.id == l.id }; StudioLook.save(looks) } label: { Text(L("Remove")).font(HandyFont.micro).frame(minHeight: 28) }.buttonStyle(.plain).foregroundStyle(HandyColor.textSecondary)
+                    }
+                }
+            }
+            if let g = lookGone { Button { looks.insert(g, at: 0); StudioLook.save(looks); lookGone = nil; scheduleThumbs() } label: { Label(L("Put it back"), systemImage: "arrow.uturn.backward") }.compactButton() }
+        }
+    }
+    private var keepLook: some View {
+        let mine = looks.contains { $0.recipe == StudioLook.clean(recipe) }, made = StudioLook.adding(recipe, name: "", to: looks) != nil
+        return Group {
+            if made, !mine, VideoFX.vibe(of: recipe) == nil {
+                Button {
+                    let name = VideoFX.applied(StudioLook.clean(recipe), songName: nil).prefix(2).map { L($0.name) }.joined(separator: " + ")
+                    if let l = StudioLook.adding(recipe, name: name, to: looks) { looks = l; StudioLook.save(l); lookGone = nil; tab = .vibes; HandyHaptics.success(); scheduleThumbs() }
+                } label: { Label(L("Keep this look"), systemImage: "star") }.compactButton().accessibilityIdentifier("celebrate-keep-look")
+            }
+        }
     }
 
     // MARK: - Result
@@ -792,7 +880,7 @@ struct CelebrateView: View {
                 await use(m.url)
                 return
             }
-            if let d = await item.loadData(), let img = UIImage(data: d) {
+            if let d = await item.loadData(), let img = BigPhoto.open(d) {
                 await MainActor.run { loading = 0.05 }
                 let v = await Celebrate.videoFromPhoto(img, progress: { f in Task { @MainActor in loading = 0.05 + 0.95 * f } })
                 await MainActor.run { loading = nil }
@@ -861,7 +949,7 @@ struct CelebrateView: View {
     }
 
     /// Take a video: learn its shape, grab a frame for the pictures, put the words where no face is, start the preview.
-    private func use(_ url: URL) async {
+    private func use(_ url: URL, part: Bool = false) async {
         let asset = AVURLAsset(url: url)
         var shape: CGFloat = 9.0 / 16.0
         if let tr = try? await asset.loadTracks(withMediaType: .video).first,
@@ -875,6 +963,11 @@ struct CelebrateView: View {
         let frame = try? await gen.image(at: CMTime(seconds: min(1, secs / 3), preferredTimescale: 600)).image
         // Off the main thread (5 Dec: finding the caption spot and copying the video froze the screen after a take).
         let (spot, kept) = await Task.detached(priority: .userInitiated) { (Celebrate.clearSpot(in: frame), CelebrateDraft.keep(url)) }.value
+        // The draft keeps one video and replaces it, so the whole one is set aside first.
+        if !part {
+            let aside = url.path.hasPrefix(CelebrateDraft.folder.path) ? await Task.detached { () -> URL in let u = VideoEngine.tempURL(url.pathExtension.isEmpty ? "mp4" : url.pathExtension); return (try? FileManager.default.copyItem(at: url, to: u)) != nil ? u : url }.value : url
+            whole = aside; wholeLength = secs; strip = []; trimming = false; cutFrom = 0; cutTo = secs
+        }
         await MainActor.run {
             source = kept.map { CelebrateDraft.folder.appendingPathComponent($0) } ?? url; aspect = shape; resultURL = nil; poster = frame; rolling = false; duration = max(1, secs); thumbs = [:]; beats = []
             caption.center = spot
@@ -920,6 +1013,7 @@ struct CelebrateView: View {
         func add(_ key: String, _ change: (inout VideoFX.Recipe) -> Void) { var r = base; change(&r); jobs.append((key, r)) }
         switch t {
         case .vibes:
+            for l in looks { add("vibes-mine-\(l.id)") { r in r = l.recipe; r.amount = base.amount } }
             for v in VideoFX.vibes { add("vibes-\(v.id)") { r in r = v.recipe; r.amount = base.amount } }
             if let f = Celebrate.comingUp().first { add("vibes-fest") { r in r.sparkle = "fest:" + f.id; if r.look == "none" { r.look = "golden" } } }
         case .look:
@@ -1089,8 +1183,7 @@ struct CelebrateView: View {
                 saveDraft(exporting: false)
                 if Task.isCancelled { errorText = "Stopped."; player.play(); return }
                 guard let out else { errorText = "Couldn't make the video — try again."; player.play(); return }
-                let named = FileManager.default.temporaryDirectory.appendingPathComponent("\(name.isEmpty ? "Tenzy" : String(name)) video.mp4")
-                try? FileManager.default.removeItem(at: named)
+                let named = ResultFile.spot("\(name.isEmpty ? "Tenzy" : String(name)) video.mp4")
                 resultURL = (try? FileManager.default.moveItem(at: out, to: named)) != nil ? named : out
                 HandyHaptics.success()
             }
@@ -1099,7 +1192,7 @@ struct CelebrateView: View {
 
     private func reset() {
         previewTask?.cancel(); runTask?.cancel(); thumbTask?.cancel(); player.pause(); player.replaceCurrentItem(with: nil)
-        source = nil; resultURL = nil; errorText = nil; caption.text = ""; poster = nil; thumbs = [:]; postTo = nil
+        source = nil; whole = nil; trimming = false; resultURL = nil; errorText = nil; caption.text = ""; poster = nil; thumbs = [:]; postTo = nil
         if let old = renderedClip { try? FileManager.default.removeItem(at: old) }
         renderedClip = nil; previewProgress = nil
         CelebrateDraft.clear()

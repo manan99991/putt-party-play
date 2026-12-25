@@ -1,0 +1,360 @@
+1	get this video under 8 MB for discord and mute it	videoMute,videoShrink;mb=8
+1	mute this video and get it under 8 MB for discord	videoMute,videoShrink;mb=8
+1	keep the sound but drop the picture from my clip	videoAudio
+1	turn the sound of my clip into an mp3 and text it to my sister	videoAudio!|message
+1	read this letter out loud to me in english, it's in german	readText,translate,readAloud
+1	write down what's in this voice memo and translate it to polish	speechText,translate;to=pl
+1	translate my voice memo to polish and give me a pdf	speechText,translate,textPdf
+1	sign this pdf, then email it to the landlord	stamp|mail! || @pdfsign!
+1	black out the account numbers on my bank statement and email it	hideSensitive|mail
+1	take the pictures out of this pdf	@pdfconvert
+1	turn my pdf pages into photos	@pdfconvert
+1	turn these photos back into a pdf and lock it	photoPdf,pdfLock
+1	make a pdf I can edit into a word file	pdfText!
+1	fix the crooked scan and make the words searchable	@docs
+1	print my photo	CANNOT
+1	crop my photo square and put a white border around it	resizePhoto!
+1	straighten my photo and brighten it	enhance!
+1	make my photo darker, not brighter	CANNOT
+1	rotate my video, it's sideways	videoRotate
+1	rotate every page of my pdf except the first	CANNOT || @pdfpages
+1	make a gif from the first 3 seconds of my video	videoTrim,videoGif;secs=3
+1	stop my gif from looping	CANNOT
+1	join my three voice memos and cut the silences	@audioedit
+1	cut out the silences and then join my voice memos	@audioedit!
+1	make my voice sound like a robot but keep the background music	voiceChange!
+1	delete my old photos	@cleanup
+1	back up my contacts	@contacts
+1	make a ringtone from this song starting at 0:45	@ringtone
+1	put my logo on every page of this contract	CANNOT
+1	hide the kids' faces and put the picture on instagram	hideSensitive || emojiFaces || @scrub
+1	don't hide the faces, only take out where it was taken	stripLocation
+1	convert my iphone photo so my windows pc can open it	convertImage;format=JPG
+1	turn this spreadsheet into a chart	CANNOT
+1	put this list in alphabetical order without duplicates	cleanText! || CANNOT || @textstudio
+1	make this message sound polite and send it on whatsapp	rewrite|message
+1	summarize this contract and tell me the end date	summarize!
+1	haz un pdf con estas fotos y mándalo por correo	photoPdf|mail
+1	Schneide die ersten 10 Sekunden vom Video weg und mach es kleiner	videoShrink!
+1	transforme cette note vocale en texte et envoie-la par message	speechText|message
+1	rimuovi lo sfondo dalla foto e salvala in png	cutout,convertImage;format=PNG
+2	save the photos inside this pdf as separate pictures	@pdfconvert
+2	make one long picture out of these screenshots	@stitch
+2	split my pdf into single pages	@docs
+2	take pages 3 to 7 out of my report and email just those	@pdfpages
+2	email me pages 3 to 7 of my report	@pdfpages
+2	make my recording louder and remove the hiss	@audioedit || @audioclean || CANNOT
+2	make my recording quieter	CANNOT || @audioedit
+2	turn my recipe photo into text I can copy	readText
+2	make a contact from this email signature	businessCard
+2	make a qr code for my wifi	wifiQr
+2	read this qr code and tell me if it's safe	readCode,scamCheck
+2	turn my chat screenshots into a pdf	photoPdf
+2	make a birthday card from my photo with the words happy birthday nana	@meme || CANNOT
+2	write happy birthday nana on my photo	meme || watermark || @meme
+2	take the writing off my photo	CANNOT
+2	make this photo a sticker, then shrink it	sticker!
+2	shrink this photo, then make it a sticker	sticker!
+2	don't shrink it, just turn the photo into a png	convertImage;format=PNG
+2	make my video slower and take out the sound	videoSpeed,videoMute;speed=slow
+2	take out the sound and make my video slower	videoSpeed,videoMute;speed=slow
+2	make a video from my photos with music	CANNOT || @trailer || @beatreel || @animate
+2	pull the text out of my video	speechText
+2	add up the totals on these receipts	readText!
+2	split this dinner receipt between four people	CANNOT || @split || readText,pullReceipt!
+2	tell me when this milk expires	CANNOT || @warranty
+2	make my cv fit on one page	CANNOT || @textstudio || summarize
+2	fill in this form and sign it	@pdfsign! || stamp! || CANNOT
+2	add my signature to this photo	stamp
+2	turn this word document into a pdf	textPdf!
+2	make this pdf black and white so it prints cheaper	CANNOT
+2	put page numbers on my pdf and shrink it	pdfShrink!
+2	compare these two contracts	CANNOT || @terms
+2	write a caption for my photo	CANNOT || @textstudio
+2	fix the spelling in this email and make it shorter	summarize/rewrite!
+2	translate this text to french and read it aloud	translate,readAloud;to=fr
+2	read it aloud in french, this english text	translate,readAloud;to=fr
+2	convierte este audio en texto y tradúcelo al inglés	speechText,translate
+2	mach aus diesen Fotos ein GIF	stripLocation+gif
+2	supprime le lieu de ma photo et mets-la en noir et blanc	stripLocation,artFilter
+2	junte estes pdfs e coloque uma senha	pdfPages,pdfLock
+3	remove my address from this pdf before I send it	CANNOT || @pdfredact
+3	take the metadata off my photos	stripLocation
+3	keep the location but hide the licence plate	hideSensitive
+3	hide everything except the total on this receipt	CANNOT
+3	make a copy of this pdf without the last page	@pdfpages
+3	put the two sides of my driving licence on one page	watermark
+3	crop the black bars off my video	CANNOT || @video
+3	stabilise my shaky video	CANNOT
+3	turn my live photo into a video	CANNOT || @video || @formatfix || @gifmaker
+3	turn my video into a flipbook	CANNOT
+3	save every second of my video as a photo	CANNOT
+3	make my video play backwards	videoLoop!
+3	reverse the order of the pages in my pdf	@pdfpages
+3	make the voices clearer in my recording and send it on whatsapp	@audioclean
+3	put subtitles on my video in spanish	videoCaptions!
+3	write down what is said in my video	speechText
+3	make my long recording into a short summary	speechText,summarize
+3	make a list of who has to do what from this meeting recording	speechText,actionItems
+3	turn this whiteboard photo into a to do list	readText,actionItems
+3	put this concert flyer in my calendar	readText,calendarEvent
+3	add this appointment letter to my calendar and remind me the day before	readText,calendarEvent!
+3	turn this business card into a contact and text them hi	readText,businessCard!
+3	shrink these videos and zip them	videoShrink! || @zipmaker!
+3	zip these videos then put a password on the zip	@zipmaker!
+3	unlock this zip	CANNOT
+3	make my photo look like a painting and print it on a mug	artFilter!
+3	make my photo 600 by 600 pixels and under 240 KB	resizePhoto,shrinkImage;mb=0.24;size=600x600
+3	make my photo under 240 KB and 600 by 600	resizePhoto,shrinkImage;mb=0.24;size=600x600
+3	is this email a scam	scamCheck
+3	clean the tracking bits off this link and make a qr code	cleanLinks,makeQr
+3	tell me what plant this is and how to water it	identify!
+3	how much did I spend at costco this month	@ask
+3	make this song slower without changing the pitch	@audiomix
+3	turn this english pdf into a spanish audio	pdfText,translate,readAloud
+3	saca el texto de esta foto y léelo en voz alta	readText,readAloud
+3	borra la ubicación y pon una marca de agua	stripLocation,watermark || watermark!
+3	Entferne den Hintergrund und speichere es unter 100 KB	cutout,shrinkImage;mb=0.1
+3	mets ces deux pdf ensemble et envoie-les par mail	pdfPages|mail
+3	riduci il video e togli l'audio	videoShrink,videoMute
+3	この写真を白黒にして小さくして	artFilter,shrinkImage
+4	get the audio out of this lecture video and write it out	videoAudio,speechText
+4	make my selfie look less tired	enhance! || CANNOT || @studio
+4	cut the first minute off this podcast episode	@audioedit
+4	turn my voice into a chipmunk and send it to my brother	voiceChange|message;voice=chipmunk
+4	put these four photos in a grid	stripLocation
+4	make my wedding video fit on instagram stories	postTo || videoVertical || @post
+4	this pdf is too big for the school website, make it 1 MB	pdfShrink;mb=1
+4	rotate this photo and save it as a pdf	photoPdf!
+4	translate this menu for me	readText,translate;to=en
+4	what does this sign say in english	readText,translate;to=en
+4	find the phone number in this screenshot	readText,pullDetails
+4	make this screenshot into an excel table	readText,makeTable
+4	swap the background of my photo for plain white	cutout! || CANNOT || @studio
+4	turn my dog photo into a whatsapp sticker	sticker
+4	shorten this text to one sentence	summarize;sentences=1
+4	make bullet points out of this article and email them to me	pageText,summarize|mail;format=bullets
+4	read this web page to me	pageText,readAloud
+4	save this recipe website as a pdf	pageText,textPdf
+4	delete the blank pages from my scan and email it	@pdfpages! || CANNOT
+4	put my scans in one pdf with the newest first	photoPdf!
+4	cover the phone number on my photo and make it smaller	hideSensitive,shrinkImage
+4	make a poster from my photo	CANNOT || @studio
+4	burn these files to a cd	CANNOT
+4	send this video to my mum but smaller	videoShrink
+4	add rain sounds to my video	CANNOT || @videofx
+4	replace the music in my video	CANNOT || @videofx
+4	write down the lyrics of this song	speechText || CANNOT
+4	turn this receipt into a row in my expense sheet	readText,expenseRow,addToList || expenseRow
+4	make a slideshow of my photos and shrink it under 16 MB	@animate
+4	crop this pdf	CANNOT
+4	open this heic file on my laptop	convertImage;format=JPG
+4	hide my kid's face in this video	@scrubber
+4	take a screenshot every hour	CANNOT
+4	get this photo ready for my passport	passportPhoto
+4	convierte este pdf en fotos	@pdfconvert
+4	corta los primeros cinco segundos del vídeo y quítale el sonido	videoMute!
+4	Übersetze diese Sprachnachricht ins Englische	speechText,translate;to=en
+4	Fasse dieses PDF zusammen und lies es vor	pdfText,summarize,readAloud
+4	enlève le fond et transforme-la en autocollant	sticker
+4	この動画をGIFにして	videoGif
+5	turn this photo of my notes into a pdf with real text	photoPdf
+5	make this pdf bigger so I can read it	CANNOT
+5	take the sound from one video and save it as my ringtone	videoAudio!
+5	make a gif of my cat video but only 2 seconds	videoTrim,videoGif;secs=2
+5	split my recording into two parts	CANNOT || @audioedit
+5	translate this voice message from my aunt	speechText,translate;to=en
+5	answer this email politely saying no	@textstudio
+5	make a list of the links in this email	pullDetails
+5	turn this list of names into a spreadsheet	makeTable
+5	sort my photos by size	CANNOT
+5	find blurry photos and delete them	@cleanup
+5	make my pictures all the same size	resizePhoto || CANNOT || @shrink
+5	put a date stamp on my photo	stamp
+5	sign the last page of this pdf	@pdfsign
+5	fill in my name on this form	@pdfform
+5	make this photo look old	artFilter
+5	cut out my face and put it on a meme	@meme! || cutout! || meme! || CANNOT || sticker!
+5	make the text in my photo sharper	enhance
+5	extract page 5 as a picture	@pdfconvert
+5	turn off the flash in my photo	CANNOT
+5	speed up my voice memo and make it louder	@audiomix! || CANNOT
+5	tell me the price per ounce of these two cereals	readText,priceCompare
+5	check this link before I open it	scamCheck
+5	save this voicemail as a file and send it by email	CANNOT
+5	make a collage of my trip and blur the faces	hideSensitive,stripLocation
+5	hide my bank details in this pdf	@pdfredact || CANNOT
+5	make this pdf into an audiobook	pdfText,readAloud
+5	shrink all my photos but keep the originals	shrinkImage
+5	quita el fondo de la foto y ponle un borde	cutout!
+5	resume este texto y mándalo por whatsapp	summarize|whatsapp
+5	une estos vídeos y añade subtítulos	videoCaptions! || CANNOT || @trailer!
+5	Mach das Foto kleiner aber nicht unscharf	shrinkImage
+5	Lies mir diesen Brief vor	readText,readAloud
+5	Setze ein Wasserzeichen auf das PDF	pdfLock || @pdfprotect
+5	découpe la vidéo aux 10 premières secondes	videoTrim;secs=10
+5	cache les visages sur la photo et enlève la date	hideSensitive!
+5	trascrivi questa registrazione e traducila in inglese	speechText,translate;to=en
+5	transforme esta foto em pdf e envie por email	photoPdf|mail
+5	इस फोटो का बैकग्राउंड हटाओ	cutout
+5	把这张照片转成pdf并加密	photoPdf,pdfLock
+6	take a photo of my receipt and tell me the total	readText,pullReceipt
+6	pull just the audio from my kid's concert video	videoAudio
+6	get rid of the audio in my kid's concert video	videoMute
+6	turn a pdf brochure into images I can post	@pdfconvert
+6	change my heic photos to jpg	convertImage;format=JPG
+6	make this video start at the 30 second mark	@video
+6	make a voice note out of this letter	readText,readAloud
+6	turn this voice note into a letter	speechText
+6	make the writing in this scan easy to copy	readText
+6	add my name to the bottom of my photo	watermark || CANNOT || @studio || @meme
+6	blur the background of my photo	@media
+6	blur the number plate on my car photo	hideSensitive
+6	reply to this message for me	rewrite || @textstudio
+6	make this message longer	@textstudio || CANNOT
+6	merge my resume and cover letter into one file	pdfPages
+6	pull page 2 out of my pdf and send it to my boss	pdfPages|mail;pages=2 || pdfPages;pages=2
+6	lock these photos so my kids can't see them	@vault
+6	send this big video by email	videoShrink|mail
+6	make my old scanned photo brighter and sharper	enhance
+6	write a thank you note	CANNOT || @textstudio
+6	what's in this ingredients list, translate it	readText,translate
+6	make a wifi code for my guests	wifiQr
+6	make a poster into a calendar reminder	readText,calendarEvent
+6	record a phone call	CANNOT
+6	crop my photo into a circle	CANNOT || @studio
+6	make a stop motion video from my pictures	CANNOT || @beatreel || @trailer || @animate || @gifmaker || stripLocation+gif
+6	turn down the wind noise in my recording	@audioclean || @audioedit || CANNOT
+6	find my cheapest option in this price list	priceCompare
+6	count the words in this essay	@texttools
+6	make every photo black and white and put them in one pdf	artFilter,photoPdf
+6	convierte mi nota de voz en una lista de tareas	speechText,actionItems
+6	gira el vídeo y quítale el audio	videoRotate,videoMute
+6	Mach aus dem Video nur eine Tondatei	videoAudio
+6	Sperre dieses PDF mit einem Passwort und schick es per Mail	pdfLock|mail
+6	traduis cette photo en anglais	readText,translate;to=fr || readText,translate;to=en
+6	réduis la photo et enlève la position	shrinkImage,stripLocation
+6	taglia il video ai primi 5 secondi	videoTrim;secs=5
+6	diminua o pdf e envie por whatsapp	pdfShrink|message
+6	この音声を文字にして	speechText
+6	把视频的声音去掉	videoMute
+7	strip the vocals and give me just the music	CANNOT || @audioclean || @audioedit
+7	cut the middle out of my video	CANNOT
+7	trim the silence at the end of my recording	@audioedit || CANNOT
+7	make my video louder	CANNOT || @video
+7	take a still from my video at the best moment	videoStill
+7	save this chat screenshot as text	readText
+7	make this handwritten recipe typed up	readText
+7	put my photo on one page with a caption under it as a pdf	photoPdf!
+7	make this 40 page contract short and tell me what matters	pdfText,summarize || summarize
+7	is there anything bad in this contract	@terms
+7	send my location to my wife	@gpsdash
+7	turn this price tag photo into euros	@pricecheck || CANNOT
+7	make my product photos ready for ebay	cutout
+7	darken the sky in my photo	CANNOT || @studio
+7	make this logo transparent	cutout
+7	turn a png into a jpg and email it	convertImage|mail;format=JPG
+7	remove the email addresses from this text	CANNOT
+7	fix the grammar but don't change my words	@textstudio
+7	make this text all capitals	@texttools
+7	make a pdf from this text message	textPdf
+7	read my pdf out loud in spanish	pdfText,translate,readAloud;to=es
+7	protect my pdf from printing	@pdfprotect
+7	check what's hidden in this photo before I post it	@scrub || CANNOT || describe! || stripLocation!
+7	make a loop of my dog jumping	@gifmaker || videoLoop || CANNOT
+7	join the front and back of my card into one picture	stripLocation
+7	put my videos one after another with the oldest first	CANNOT || @trailer || @beatreel
+7	turn this voice memo into an email	speechText|mail
+7	make my recording an mp3	CANNOT || @audioconvert
+7	quita el sonido y haz el vídeo más pequeño	videoMute,videoShrink
+7	lee este documento en voz alta	readText,readAloud || readAloud || pdfText,readAloud
+7	haz una lista de lo que hay que comprar de esta foto	readText,actionItems || @planner
+7	Mach aus dieser Sprachnachricht einen Text und schick ihn per WhatsApp	speechText|message
+7	Kürze den Text auf drei Sätze	summarize
+7	Mach das Bild schwarzweiß und entferne den Ort	artFilter,stripLocation
+7	mets un mot de passe sur ce pdf et envoie-le par mail	pdfLock|mail
+7	transforme cette vidéo en gif	videoGif
+7	unisci questi pdf e riducili	pdfPages,pdfShrink
+7	tira o fundo desta foto e faz uma figurinha	sticker || cutout,sticker
+7	この写真の文字を英語に翻訳して	readText,translate;to=en
+7	इस वीडियो को छोटा करो और आवाज़ हटाओ	videoShrink,videoMute
+8	shrink this photo so it's under 300 KB	shrinkImage;mb=0.3
+8	my video is sideways, fix it and take the sound out	videoRotate,videoMute
+8	give me the words from this photo in french	readText,translate;to=fr
+8	turn these receipts into a spreadsheet	readText,expenseRow || readText,makeTable
+8	black out my address on this photo and send it on whatsapp	hideSensitive|message
+8	keep only pages 2 and 3 of this pdf and lock it	pdfPages,pdfLock;pages=2-3 || pdfPages,pdfLock;pages=2, 3
+8	make my voice memo into bullet points	speechText,summarize;format=bullets
+8	make this photo look like a pencil sketch	artFilter;style=sketch
+8	put my shop name across this photo and shrink it	watermark,shrinkImage
+8	turn this pdf into plain text and translate it to german	pdfText,translate;to=de
+8	make a sticker out of my cat photo	sticker
+8	cut my video down to the first 20 seconds and make it a gif	videoTrim,videoGif;secs=20
+8	slow this video to half speed	videoSpeed;speed=slow
+8	take where and when out of my photo and turn it into a pdf	stripLocation,photoPdf
+8	save the sound of this video and write down what they say	videoAudio,speechText
+8	does this text from my bank look fake	scamCheck
+8	put my phone number into a qr code	contactQr || makeQr
+8	sum up this web page and email it to me	pageText,summarize|mail
+8	make this invoice pdf small enough to email	pdfShrink|mail || pdfShrink
+8	read this document to me	readText,readAloud || readAloud || pdfText,readAloud
+8	write the date on my photo	stamp
+8	make it brighter and black and white (it's a photo)	enhance,artFilter
+8	make a passport photo and put it under 240 KB	passportPhoto,shrinkImage;mb=0.24
+8	find the cheapest per ounce on this shelf photo	readText,priceCompare
+8	turn my meeting recording into a to do list and send it by message	speechText,actionItems|message
+8	teach my dog to sit	CANNOT
+8	book me a table for two	CANNOT
+8	remove the person behind me in this photo	CANNOT || @studio
+8	hazme un resumen de este audio	speechText,summarize
+8	traduce este pdf al francés	pdfText,translate;to=fr
+8	convierte esta foto a png y quítale la ubicación	convertImage,stripLocation;format=PNG
+8	Drehe das Video und mach es kleiner	videoRotate,videoShrink
+8	Lies den Text aus diesem Foto vor	readText,readAloud
+8	Mach aus dem Rezept-Foto eine Einkaufsliste	readText,actionItems
+8	mets cette vidéo en vitesse deux fois plus rapide	videoSpeed;speed=fast
+8	transforme ce texte en pdf et protège-le avec un mot de passe	textPdf,pdfLock
+8	crea un codice qr da questo link	makeQr
+8	corta o vídeo nos primeiros 15 segundos e tira o som	videoTrim,videoMute;secs=15
+8	PDFを要約して	pdfText,summarize
+8	इस फोटो से टेक्स्ट निकालो	readText
+9	make this picture small enough for a 1 MB upload and take out the location	stripLocation,shrinkImage;mb=1
+9	clean up my scan and make it a pdf	enhance,photoPdf || photoPdf
+9	take my voice note and make it a pdf	speechText,textPdf
+9	email me the text in this photo	readText|mail
+9	take the background off and save as png	cutout,convertImage;format=PNG
+9	watermark every photo with DRAFT and make one pdf	watermark,photoPdf
+9	get the first page of this pdf as its own pdf	pdfPages;pages=1
+9	mute my clip and speed it up	videoMute,videoSpeed;speed=fast
+9	make my boomerang from this video	videoLoop
+9	translate this text into japanese and make a pdf of it	translate,textPdf;to=ja
+9	hide the faces but leave the text alone	hideSensitive;what=faces
+9	hide the text but leave the faces alone	hideSensitive;what=words
+9	don't translate it, just read the text from the photo	readText
+9	open my pdf without the password from now on	@pdfprotect
+9	put a password on this pdf, don't shrink it	pdfLock
+9	join my clips into one video and add captions	videoCaptions! || CANNOT || @trailer!
+9	turn this list into a table and save it to my running list	makeTable! || addToList! || CANNOT
+9	rewrite this text so it sounds friendlier and text it	rewrite|message;style=friendly
+9	make a contact out of this email signature	businessCard
+9	get the links out of this pdf	pdfText,pullDetails
+9	make this photo exactly 1080 by 1080	resizePhoto;size=1080x1080
+9	put this event in my calendar from the poster	readText,calendarEvent
+9	make my photo a cartoon and send it by email	artFilter|mail;style=comic
+9	where does the qr code in this photo go, is it dodgy	readCode,scamCheck
+9	turn my photos into one moving gif	stripLocation+gif
+9	do my taxes	CANNOT
+9	make my photo into a 3d print	CANNOT
+9	change the voice in my recording to a robot	voiceChange;voice=robot
+9	quítale el sonido a este vídeo y conviértelo en gif	videoMute,videoGif || videoGif
+9	pasa este pdf a texto	pdfText
+9	haz la foto en blanco y negro y mándala por correo	artFilter|mail
+9	Nimm nur Seite 4 aus dem PDF	pdfPages;pages=4
+9	Übersetze den Text auf dem Foto ins Spanische	readText,translate;to=es
+9	Mach die Gesichter auf dem Foto unkenntlich	hideSensitive || emojiFaces
+9	fais un résumé de ce pdf en trois phrases	pdfText,summarize;sentences=3
+9	mets la photo en pdf et réduis-la	photoPdf,pdfShrink
+9	leggi ad alta voce questo testo in inglese	translate,readAloud;to=en
+9	converte este áudio em texto e faz um pdf	speechText,textPdf
+9	把这段录音转成文字并翻译成英文	speechText,translate;to=en
+9	この動画を短くして最初の5秒だけにして	videoTrim;secs=5

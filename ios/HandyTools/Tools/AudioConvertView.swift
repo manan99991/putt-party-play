@@ -8,27 +8,28 @@ import UniformTypeIdentifiers
 /// player before you ever Save or Share, and it lands straight in the share sheet. MP3 can be read but
 /// not written on an iPhone, so the tool says so and steers you to M4A instead of failing silently.
 struct AudioConvertView: View {
-    @State private var sourceURL: URL?
-    @State private var fileName = "Audio"
-    @State private var sourceIsMP3 = false
-    @State private var format: AudioConvert.Format = .m4a
-    @State private var progress: Double = 0
-    @State private var working = false
-    @State private var resultURL: URL?
-    @State private var errorText: String?
+    @Kept("AudioConvertView.sourceURL") private var sourceURL: URL?
+    @Kept("AudioConvertView.fileName") private var fileName = "Audio"
+    @Kept("AudioConvertView.sourceIsMP3") private var sourceIsMP3 = false
+    @Kept("AudioConvertView.format") private var format: AudioConvert.Format = .m4a
+    @Kept("AudioConvertView.progress") private var progress: Double = 0
+    @Kept("AudioConvertView.working") private var working = false
+    @Kept("AudioConvertView.runTask") private var runTask: Task<Void, Never>?
+    @Kept("AudioConvertView.resultURL") private var resultURL: URL?
+    @Kept("AudioConvertView.errorText") private var errorText: String?
     @State private var showFiles = false
-    @State private var purpose: String?
-    @State private var seconds: Double = 0
-    @State private var sourceBytes: Int = 0
-    @State private var resultBytes: Int = 0
+    @Kept("AudioConvertView.purpose") private var purpose: String?
+    @Kept("AudioConvertView.seconds") private var seconds: Double = 0
+    @Kept("AudioConvertView.sourceBytes") private var sourceBytes: Int = 0
+    @Kept("AudioConvertView.resultBytes") private var resultBytes: Int = 0
     /// The source is a video: its size isn't compared with the sound's (54 MB → 14 KB "100% smaller" said nothing).
-    @State private var sourceIsVideo = false
+    @Kept("AudioConvertView.sourceIsVideo") private var sourceIsVideo = false
     /// The result has no sound in it (11 Dec: a screen recording made with the sound off gave a 14 KB silent file).
-    @State private var silent = false
+    @Kept("AudioConvertView.silent") private var silent = false
     // Several files at once: converted one after another, then shared together.
-    @State private var batch: [URL] = []
-    @State private var batchDone: [URL] = []
-    @State private var batchFailed = 0
+    @Kept("AudioConvertView.batch") private var batch: [URL] = []
+    @Kept("AudioConvertView.batchDone") private var batchDone: [URL] = []
+    @Kept("AudioConvertView.batchFailed") private var batchFailed = 0
 
     var body: some View {
         ToolPage(title: "Audio Convert",
@@ -54,8 +55,8 @@ struct AudioConvertView: View {
         .toolFilesMany(isPresented: $showFiles, accepts: [.audio, .movie]) { urls in
             if urls.count == 1 { load(urls[0]) } else { loadBatch(urls) }
         }
+        .keepsWork("AudioConvertView", page: "audioconvert", title: "Audio Convert", has: sourceURL != nil || !batch.isEmpty)
         .onChange(of: format) { _, _ in clearResult() }
-        .finishes(working, tool: "Audio Convert")
         .handoff("audioconvert") { p in if let u = ToolHandoff.fileURL(p) { load(u) } }
     }
 
@@ -121,6 +122,7 @@ struct AudioConvertView: View {
 
             if working {
                 ToolProgressBar(value: progress, label: "Converting to \(format.ext.uppercased())…")
+                StopJob { stop() }
             }
 
             Button(L("Choose a different file")) { reset() }.textButton().font(HandyFont.caption)
@@ -161,15 +163,29 @@ struct AudioConvertView: View {
                 Button { runBatch() } label: { Label("\(L("Convert all to")) \(format.ext.uppercased())", systemImage: "arrow.right.circle").frame(maxWidth: .infinity) }
                     .primaryButton().disabled(working).accessibilityIdentifier("audio-convert-all")
             }
-            if working { ToolProgressBar(value: progress, label: "\(L("Converting")) \(min(batchDone.count + batchFailed + 1, batch.count)) / \(batch.count)…") }
+            if working { ToolProgressBar(value: progress, label: "\(L("Converting")) \(min(batchDone.count + batchFailed + 1, batch.count)) / \(batch.count)…") ; StopJob { stop() } }
             Button(L("Choose different files")) { batch = []; batchDone = []; batchFailed = 0 }.textButton().font(HandyFont.caption)
         }
         .cardStyle(padding: HandySpacing.s12)
     }
 
+    /// Stop: the page is free at once, what was picked stays, and whatever the stopped job still hands back is ignored.
+    private func stop() { runTask?.cancel(); runTask = nil; working = false; progress = 0; errorText = nil; HandyHaptics.light() }
+
     private func loadBatch(_ urls: [URL]) {
+        runTask?.cancel(); errorText = nil
+        runTask = Task {
+            // However many were picked, off the main thread: fifty was the most, and the rest were left out (24 Dec).
+            let out = await Task.detached(priority: .userInitiated) { Self.copies(urls) }.value
+            guard !Task.isCancelled else { return }
+            batch = out; batchDone = []; batchFailed = 0; sourceURL = nil; clearResult()
+            if out.count < urls.count { errorText = String(format: L("%d of %d files are here. The others couldn't be opened."), out.count, urls.count) }
+            if out.contains(where: { $0.pathExtension.lowercased() == "mp3" }) { format = .m4a }
+        }
+    }
+    nonisolated private static func copies(_ urls: [URL]) -> [URL] {
         var out: [URL] = []
-        for url in urls.prefix(50) {
+        for url in urls {
             let access = url.startAccessingSecurityScopedResource()
             defer { if access { url.stopAccessingSecurityScopedResource() } }
             let local = FileManager.default.temporaryDirectory.appendingPathComponent("batch-\(UUID().uuidString.prefix(6))", isDirectory: true)
@@ -183,8 +199,7 @@ struct AudioConvertView: View {
                 } else { out.append(dest) }
             }
         }
-        batch = out; batchDone = []; batchFailed = 0; sourceURL = nil; clearResult()
-        if out.contains(where: { $0.pathExtension.lowercased() == "mp3" }) { format = .m4a }
+        return out
     }
 
     private func runBatch() {
@@ -192,12 +207,14 @@ struct AudioConvertView: View {
         working = true; batchDone = []; batchFailed = 0; progress = 0
         let outDir = FileManager.default.temporaryDirectory.appendingPathComponent("converted-\(UUID().uuidString.prefix(6))", isDirectory: true)
         try? FileManager.default.createDirectory(at: outDir, withIntermediateDirectories: true)
-        Task {
+        runTask = Task {
             for (i, src) in list.enumerated() {
+                if Task.isCancelled { return }
                 let outcome = await AudioConvert.convert(src, to: target) { p in
                     Task { @MainActor in progress = (Double(i) + p) / Double(list.count) }
                 }
                 await MainActor.run {
+                    if Task.isCancelled { return }
                     switch outcome {
                     case .success(let tmp):
                         var named = outDir.appendingPathComponent("\(safeName(src.deletingPathExtension().lastPathComponent)).\(target.ext)")
@@ -208,17 +225,16 @@ struct AudioConvertView: View {
                     }
                 }
             }
-            await MainActor.run { working = false; progress = 1; if !batchDone.isEmpty { HandyHaptics.success() } }
+            await MainActor.run { if Task.isCancelled { return }; working = false; progress = 1; if !batchDone.isEmpty { HandyHaptics.success() } }
         }
     }
 
     private var formatPicker: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
             Text(L("Convert to")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
-            Picker("", selection: $format) {
+            Segments("", selection: $format) {
                 ForEach(AudioConvert.Format.allCases) { Text($0.title).tag($0) }
             }
-            .pickerStyle(.segmented)
             .accessibilityIdentifier("audio-format")
             Text(L(format.detail)).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
         }
@@ -267,7 +283,7 @@ struct AudioConvertView: View {
         fileName = took.name
         sourceBytes = ((try? FileManager.default.attributesOfItem(atPath: local.path)[.size]) as? NSNumber)?.intValue ?? 0
         seconds = 0
-        Task { if let d = try? await AVURLAsset(url: local).load(.duration) { seconds = d.seconds.isFinite ? d.seconds : 0 } }
+        Task { if let d = try? await AVURLAsset(url: local).load(.duration), sourceURL == local { seconds = d.seconds.isFinite ? d.seconds : 0 } }
         sourceIsMP3 = url.pathExtension.lowercased() == "mp3"
         sourceIsVideo = ["mov", "mp4", "m4v"].contains(local.pathExtension.lowercased()) || ["mov", "mp4", "m4v"].contains(url.pathExtension.lowercased())
         if sourceIsVideo, fileName.hasPrefix("Tenzy-") || fileName.hasPrefix("Shared") { fileName = L("Video sound") }
@@ -288,17 +304,17 @@ struct AudioConvertView: View {
         guard let src = sourceURL else { return }
         working = true; errorText = nil; progress = 0
         let target = format, name = safeName(fileName)
-        Task {
+        runTask = Task {
             let outcome = await AudioConvert.convert(src, to: target) { p in
                 Task { @MainActor in progress = p }
             }
             await MainActor.run {
+                if Task.isCancelled { return }      // stopped: this result is nobody's
                 working = false
                 switch outcome {
                 case .success(let tmp):
                     // Give the shared file a friendly name instead of the random temp one.
-                    let named = FileManager.default.temporaryDirectory.appendingPathComponent("\(name).\(target.ext)")
-                    try? FileManager.default.removeItem(at: named)
+                    let named = ResultFile.spot("\(name).\(target.ext)")
                     let final = (try? FileManager.default.moveItem(at: tmp, to: named)) != nil ? named : tmp
                     resultURL = final
                     resultBytes = ((try? FileManager.default.attributesOfItem(atPath: final.path)[.size]) as? NSNumber)?.intValue ?? 0

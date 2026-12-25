@@ -1,5 +1,6 @@
 import Foundation
 import UIKit
+import SwiftUI
 import BackgroundTasks
 import UserNotifications
 import Photos
@@ -8,11 +9,22 @@ import Photos
 /// itself — in the background when iPhone allows (overnight on the charger), or when Tenzy is opened, or on Test run.
 @MainActor final class SmartRunStore: ObservableObject {
     static let shared = SmartRunStore()
+    /// `.drives` is out since 24 Dec: without GPS during a drive its miles would be guessed. It comes back with ios/Parked.
     /// The autoruns built so far. An autorun is only offered once it truly works end to end.
-    static let built: [SmartRuns.Kind] = [.receipts, .paperPDFs, .drives, .overdueInvoices, .heavyVideos, .tidyPhotos, .readyToPost, .dayCollage, .weekFilm, .businessCards, .voiceNotes, .contactsBackup]
+    static let built: [SmartRuns.Kind] = [.receipts, .paperPDFs, .overdueInvoices, .heavyVideos, .tidyPhotos, .readyToPost, .dayCollage, .weekFilm, .businessCards, .voiceNotes, .contactsBackup]
 
     @Published private(set) var plans: [SmartRuns.Kind: SmartRuns.Plan] = [:]
     @Published private(set) var receipts: [SmartReceipts.Entry] = []      // found, waiting for a look
+    /// Added or skipped: never offered again.
+    private(set) var dealt = SmartReceipts.Dealt()
+    /// Photos iCloud didn't hand over in time: "Try them" asks again.
+    @Published private(set) var inCloud: [String] = []
+    /// On the phone, but its text reader didn't answer: said, with Try again.
+    @Published private(set) var unread: [String] = []
+    /// How each waiting receipt was first read, to know whether the person has touched it since.
+    private var early: [String: SmartReceipts.Entry] = [:]
+    private var job: Task<Void, Never>?
+    private var dealtURL: URL { folder.appendingPathComponent("receipts-dealt.json") }
     @Published private(set) var videos: [SmartVideos.Result] = []          // smaller copies made, waiting for a look
     @Published private(set) var posts: [SmartPosts.Result] = []            // clips made ready to post, waiting for a look
     @Published private(set) var collages: [SmartCollage.Result] = []       // the day's collages, waiting for a look
@@ -59,31 +71,33 @@ import Photos
     private var filmsURL: URL { folder.appendingPathComponent("films.json") }
     private var contactsURL: URL { folder.appendingPathComponent("contacts.json") }
     private var memosURL: URL { folder.appendingPathComponent("memos.json") }
-    private var tidyURL: URL { folder.appendingPathComponent("tidy.json") }
+    private var tidyURL: URL { folder.appendingPathComponent("tidy-v2.json") }
 
     init() {
         if let d = AppGroup.defaults.data(forKey: plansKey), let p = try? JSONDecoder().decode([String: SmartRuns.Plan].self, from: d) {
             plans = Dictionary(uniqueKeysWithValues: p.compactMap { k, v in SmartRuns.Kind(rawValue: k).map { ($0, v) } })
         }
-        if let d = try? Data(contentsOf: receiptsURL), let r = try? JSONDecoder().decode([SmartReceipts.Entry].self, from: d) { receipts = r }
-        if let d = try? Data(contentsOf: videosURL), let r = try? JSONDecoder().decode([SmartVideos.Result].self, from: d) {
+        if Launch.uitest, Launch.args.contains("-forgetreceipts") { try? FileManager.default.removeItem(at: dealtURL); try? FileManager.default.removeItem(at: receiptsURL) }
+        if let d = try? Data(contentsOf: dealtURL), let r = try? JSONDecoder().decode(SmartReceipts.Dealt.self, from: d) { dealt = r }
+        if let d = try? Data(contentsOf: receiptsURL), let r = try? SafeList.decode([SmartReceipts.Entry].self, from: d) { receipts = r }
+        if let d = try? Data(contentsOf: videosURL), let r = try? SafeList.decode([SmartVideos.Result].self, from: d) {
             videos = r.filter { FileManager.default.fileExists(atPath: SmartVideos.folder.appendingPathComponent($0.file).path) }
         }
-        if let d = try? Data(contentsOf: tidyURL), let r = try? JSONDecoder().decode([SmartTidy.Group].self, from: d) { tidy = r }
-        if let d = try? Data(contentsOf: cardsURL), let r = try? JSONDecoder().decode([SmartCards.Entry].self, from: d) { cards = r }
-        if let d = try? Data(contentsOf: filmsURL), let r = try? JSONDecoder().decode([SmartWeek.Result].self, from: d) { films = r }
+        if let d = try? Data(contentsOf: tidyURL), let r = try? SafeList.decode([SmartTidy.Group].self, from: d) { tidy = r }
+        if let d = try? Data(contentsOf: cardsURL), let r = try? SafeList.decode([SmartCards.Entry].self, from: d) { cards = r }
+        if let d = try? Data(contentsOf: filmsURL), let r = try? SafeList.decode([SmartWeek.Result].self, from: d) { films = r }
         if let d = try? Data(contentsOf: contactsURL), let r = try? JSONDecoder().decode(SmartContacts.Report.self, from: d) { contacts = r }
-        if let d = try? Data(contentsOf: memosURL), let r = try? JSONDecoder().decode([SmartVoice.Entry].self, from: d) { memos = r }
-        if let d = try? Data(contentsOf: papersURL), let r = try? JSONDecoder().decode([SmartPapers.Entry].self, from: d) {
+        if let d = try? Data(contentsOf: memosURL), let r = try? SafeList.decode([SmartVoice.Entry].self, from: d) { memos = r }
+        if let d = try? Data(contentsOf: papersURL), let r = try? SafeList.decode([SmartPapers.Entry].self, from: d) {
             // Saved or left out two weeks ago: forgotten, and Tenzy's own copy of the PDF goes.
             let old = Date().addingTimeInterval(-14 * 86_400)
             for e in r where e.saved && e.taken < old && !e.file.isEmpty { try? FileManager.default.removeItem(at: SmartPapers.folder.appendingPathComponent(e.file)) }
             papers = r.filter { !($0.saved && $0.taken < old) }
         }
-        if let d = try? Data(contentsOf: collagesURL), let r = try? JSONDecoder().decode([SmartCollage.Result].self, from: d) {
+        if let d = try? Data(contentsOf: collagesURL), let r = try? SafeList.decode([SmartCollage.Result].self, from: d) {
             collages = r.filter { FileManager.default.fileExists(atPath: SmartCollage.folder.appendingPathComponent($0.file).path) }
         }
-        if let d = try? Data(contentsOf: postsURL), let r = try? JSONDecoder().decode([SmartPosts.Result].self, from: d) {
+        if let d = try? Data(contentsOf: postsURL), let r = try? SafeList.decode([SmartPosts.Result].self, from: d) {
             posts = r.filter { FileManager.default.fileExists(atPath: SmartPosts.folder.appendingPathComponent($0.file).path) }
         }
     }
@@ -149,24 +163,59 @@ import Photos
     /// `days`: how far a weekly job looks back (a Test run of the week film with too little in seven days tries 30).
     func run(_ k: SmartRuns.Kind, test: Bool = false, days: Int = 7) async {
         guard working == nil else { return }
+        // Held, so Stop can end it.
+        turn += 1; let mine = turn
+        let t = Task { await work(k, test: test, days: days) }
+        job = t
+        await withTaskCancellationHandler { await t.value } onCancel: { t.cancel() }
+        if turn == mine { working = nil; started = nil; job = nil }
+    }
+    private var turn = 0
+    /// Ends the run that's going. What it already found stays.
+    func stop() { turn += 1; job?.cancel(); job = nil; working = nil; started = nil; HandyHaptics.light() }
+
+    /// The photos iCloud didn't hand over last time, asked for again.
+    func tryInCloud() async {
+        guard working == nil, !(inCloud + unread).isEmpty else { return }
+        let ids = inCloud + unread
+        turn += 1; let mine = turn
+        working = .receipts; started = Date(); progress = (0.01, inCloud.isEmpty ? L("Looking for photos…") : L("Asking iCloud…"))
+        let t = Task {
+            let r = await SmartReceipts.again(ids, found: adding(), progress: reporter())
+            r.entries.forEach(offer); if !Task.isCancelled { inCloud = r.inCloud; unread = r.unread }; saveReceipts()
+        }
+        job = t; await t.value
+        if turn == mine { working = nil; started = nil; job = nil }
+        await SmartRunAlerts.ready(.receipts, count: waitingCount(.receipts))
+    }
+    nonisolated private func adding() -> @Sendable (SmartReceipts.Entry) -> Void { { [weak self] e in Task { @MainActor in self?.offer(e) } } }
+    /// One receipt joins the ones waiting, unless it was dealt with before or is already there under another reading.
+    private func offer(_ e: SmartReceipts.Entry) {
+        guard !dealt.knows(e) else { return }
+        if let i = receipts.firstIndex(where: { $0.id == e.id }) {      // a better reading of one that's here, unless it's been corrected by hand
+            if receipts[i] == early[e.id], receipts[i] != e { receipts[i] = e; early[e.id] = e; saveReceipts() }
+            return
+        }
+        guard !receipts.contains(where: { SmartReceipts.same($0, e) }) else { return }
+        early[e.id] = e; receipts.append(e); saveReceipts()
+    }
+
+    private func work(_ k: SmartRuns.Kind, test: Bool, days: Int) async {
         working = k; started = Date(); progress = (0, "Starting…")
-        defer { working = nil; started = nil }
         let now = Date()
         let window = k.weekly ? DateInterval(start: Calendar.current.startOfDay(for: now.addingTimeInterval(-Double(max(1, days) - 1) * 86_400)), end: now)
                    : test ? DateInterval(start: now.addingTimeInterval(-24 * 3600), end: now) : SmartRuns.window(lastRun: lastRun(k), now: now)
         switch k {
         case .receipts:
-            let found = await SmartReceipts.gather(in: window, progress: reporter())
-            // Keep what's already waiting (the person may have edited it); add only new ones.
-            let have = Set(receipts.map(\.id))
-            receipts = SmartReceipts.deduped(receipts + found.filter { !have.contains($0.id) })
-            saveReceipts()
+            // Each one shows up as it's read; what's already waiting (perhaps edited) stays as it is.
+            let r = await SmartReceipts.gather(in: SmartRuns.receiptWindow(lastRun: lastRun(k), now: now), skip: Set(dealt.ids + receipts.map(\.id)), found: adding(), progress: reporter())
+            r.entries.forEach(offer); if !Task.isCancelled { inCloud = r.inCloud; unread = r.unread }; saveReceipts()
         case .drives, .overdueInvoices:
             progress = (1, "Done")   // drives and invoices are Tenzy's own records; the run only gathers them for a look
         case .heavyVideos:
             let have = Set(videos.map(\.id))
             SmartVideos.trail = []
-            let picks = await Task.detached(priority: .userInitiated) { SmartVideos.found(in: window) }.value.filter { !have.contains($0.0.id) }
+            let picks = await Task.detached(priority: .userInitiated) { SmartVideos.found(in: window, whole: true) }.value.filter { !have.contains($0.0.id) }
             let heavy = SmartRuns.heavy(picks.map(\.0)).compactMap { f in picks.first { $0.0.id == f.id } }
             SmartVideos.note("\(picks.count) videos in the window (\(picks.map { "\($0.0.bytes / 1_000_000) MB/\(Int($0.0.seconds)) s" }.joined(separator: ", "))), \(heavy.count) heavy")
             for (i, (f, a)) in heavy.enumerated() {
@@ -212,12 +261,14 @@ import Photos
             let found = await SmartPapers.gather(in: window, skip: made, progress: reporter())
             papers = found + papers; persistPapers()
         case .dayCollage:
-            if let r = await SmartCollage.make(in: window, progress: reporter()) {
+            let used = Set(collages.flatMap(\.ids)).union(AppGroup.defaults.stringArray(forKey: "smartcollage.used") ?? [])
+            if let r = await SmartCollage.make(in: window, skip: used, progress: reporter()) {
                 collages.removeAll { $0.id == r.id }; collages.insert(r, at: 0); saveCollages()
+                AppGroup.defaults.set(Array(used.union(r.ids)).suffix(5000), forKey: "smartcollage.used")
             }
             progress = (1, "Done")
         case .readyToPost:
-            progress = (0.02, "Picking today's best clips…")
+            progress = (0.02, "Picking the best new clips…")
             let have = Set(posts.map(\.id))
             let best = await SmartPosts.best(in: window).filter { !have.contains($0.0.id) }
             let look = plan(.readyToPost).look ?? "vivid"
@@ -233,15 +284,46 @@ import Photos
             progress = (1, "Done")
         default: break
         }
-        if !test { AppGroup.defaults.set(now.timeIntervalSince1970, forKey: lastKey(k)) }
+        // "Do it for me": finish the job, then say where it went. Only what this run made is touched.
+        if !test, !Task.isCancelled, plan(k).auto == true, k.canAuto { await finish(k) }
+        // Stopped halfway: the next run looks at the same stretch again. The mark moves only once the result is saved.
+        if !test, !Task.isCancelled { AppGroup.defaults.set(now.timeIntervalSince1970, forKey: lastKey(k)) }
         await SmartRunAlerts.ready(k, count: waitingCount(k))
     }
 
+    /// What "Do it for me" finished on its last run, said in the one alert ("11 expenses added to your sheet").
+    @Published private(set) var finished: [SmartRuns.Kind: Int] = [:]
+    func finish(_ k: SmartRuns.Kind) async {
+        switch k {
+        case .receipts:
+            let ready = receipts.filter(\.ready).count
+            if ready > 0 { let r = addReady(); finished[k] = r.added }
+        case .dayCollage:
+            var n = 0
+            for c in collages where !c.saved { if await saveCollage(c.id) { n += 1 } }
+            if n > 0 { finished[k] = n }
+        case .weekFilm:
+            var n = 0
+            for f in films where !f.saved { if await saveFilm(f.id) { n += 1 } }
+            if n > 0 { finished[k] = n }
+        case .readyToPost:
+            var n = 0
+            for p in posts where !p.saved { if await savePost(p.id) != nil { n += 1 } }
+            if n > 0 { finished[k] = n }
+        default: break
+        }
+    }
+    func takeFinished() -> [SmartRuns.Kind: Int] { let f = finished; finished = [:]; return f }
+
     /// Runs whichever autoruns are due — on opening Tenzy and from the background task.
     func runDue() async {
+        // One alert for everything that finished together, sent once at the end (not one per autorun).
+        SmartRunAlerts.batching = true
         for k in Self.built where SmartRuns.isDue(plan(k), lastRun: lastRun(k), now: Date()) {
             await run(k)
         }
+        SmartRunAlerts.batching = false
+        await SmartRunAlerts.tell()
     }
 
     // MARK: receipts waiting for a look
@@ -250,13 +332,25 @@ import Photos
         guard let i = receipts.firstIndex(where: { $0.id == e.id }) else { return }
         var e = e; e.recheck(); receipts[i] = e; saveReceipts()
     }
-    func drop(_ id: String) { receipts.removeAll { $0.id == id }; saveReceipts() }
+    /// Left out: it never comes back. Returns it, so a slip can be undone.
+    @discardableResult func drop(_ id: String) -> SmartReceipts.Entry? {
+        guard let e = receipts.first(where: { $0.id == id }) else { return nil }
+        dealt.add(e); receipts.removeAll { $0.id == id }; saveReceipts()
+        Task { await SmartRunAlerts.ready(.receipts, count: receipts.count) }
+        return e
+    }
+    func putBack(_ e: SmartReceipts.Entry) {
+        dealt.ids.removeAll { $0 == e.id }; dealt.looks.removeAll { $0.looks == e.looks }
+        if !receipts.contains(where: { $0.id == e.id }) { receipts.append(e) }; saveReceipts()
+        Task { await SmartRunAlerts.ready(.receipts, count: receipts.count) }
+    }
 
     /// Adds the ready ones to the expense sheet and keeps any that still need a fix.
     func addReady() -> (sheet: String, added: Int, already: Int) {
         let r = SmartReceipts.add(receipts)
         let kept = receipts.filter { $0.ready && $0.keep == true }
         if !kept.isEmpty { Task { _ = await SmartReceipts.file(kept) } }   // and into Warranty, with their photos
+        receipts.filter(\.ready).forEach { dealt.add($0) }
         receipts.removeAll(where: \.ready); saveReceipts()
         Task { await SmartRunAlerts.ready(.receipts, count: receipts.count) }
         return r
@@ -272,12 +366,21 @@ import Photos
         return n
     }
 
+    /// The ones whose smaller copy is in Photos at this moment: only their originals may go. A copy that never got there, or was deleted since, keeps its original.
+    func replaceable() -> [SmartVideos.Result] {
+        let done = videos.filter { $0.saved && $0.savedID != nil }; var there = Set<String>()
+        PHAsset.fetchAssets(withLocalIdentifiers: done.compactMap(\.savedID), options: nil).enumerateObjects { a, _, _ in there.insert(a.localIdentifier) }
+        return done.filter { there.contains($0.savedID ?? "") }
+    }
+    /// Tests only.
+    func seed(_ v: [SmartVideos.Result]) { videos = v }
+
     /// iPhone's own prompt to delete the originals of the saved copies; the list then clears.
     func deleteOriginals() async -> Bool {
-        let done = videos.filter(\.saved)
+        let done = replaceable()
         guard !done.isEmpty, await SmartVideos.deleteOriginals(done.map(\.id)) else { return false }
         for r in done { try? FileManager.default.removeItem(at: SmartVideos.folder.appendingPathComponent(r.file)) }
-        videos.removeAll(where: \.saved); saveVideos()
+        videos.removeAll { v in done.contains { $0.id == v.id } }; saveVideos()
         Task { await SmartRunAlerts.ready(.heavyVideos, count: videos.count) }
         return true
     }
@@ -331,7 +434,8 @@ import Photos
         let chosen = tidy.filter(\.selected)
         let ids = chosen.flatMap(\.ids)
         let assets = PHAsset.fetchAssets(withLocalIdentifiers: ids, options: nil)
-        var list: [PHAsset] = []; assets.enumerateObjects { a, _, _ in list.append(a) }
+        // Marked as a favourite since the run: it stays.
+        var list: [PHAsset] = []; assets.enumerateObjects { a, _, _ in if !a.isFavorite { list.append(a) } }
         guard !list.isEmpty, await PhotoCleaner.delete(list) else { return nil }
         let freed = chosen.reduce(0) { $0 + $1.bytes }
         tidy.removeAll(where: \.selected); persistTidy()
@@ -450,6 +554,7 @@ import Photos
     }
 
     private func saveReceipts() {
+        if let d = try? JSONEncoder().encode(dealt) { try? d.write(to: dealtURL, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication]) }
         if let d = try? JSONEncoder().encode(receipts) { try? d.write(to: receiptsURL, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication]) }
     }
 }
@@ -479,77 +584,139 @@ enum SmartRunWorker {
     }
 }
 
-/// The notifications: one at each chosen time, saying how many are ready when the work was done ahead of time — or,
-/// when it couldn't be yet, that a tap finds and reads them. Never a count that isn't true.
+/// 25 Dec (Manan's Lock Screen: six separate autorun alerts at 8 PM, most "Tap and Tenzy finds…", and taps that
+/// didn't open what he pressed): an autorun now alerts only once its result exists, all the autoruns that finished
+/// together in ONE alert ("2 videos can be smaller · 20 photos to tidy"), and a tap opens that result — or, for
+/// several, the list of them with one tap to each. Nothing is booked ahead, so autoruns take none of iPhone's 64
+/// places (those are kept for medicines, the diary, bedtime and the person's own reminders). If iPhone gives the
+/// background work no time, nothing is said; the results show when Tenzy opens.
 enum SmartRunAlerts {
+    static let digestID = "autoruns-digest"
+    @MainActor static var batching = false
     static func id(_ k: SmartRuns.Kind, _ n: Int) -> String { "smartrun.\(k.rawValue).\(n)" }
-
-    /// 7 Dec (CI run 47831666763, promise3, three tries out of three): the main thread sat 30 s+ inside this function,
-    /// in a reply it was waiting for from the system's notification service (`UNUserNotificationCenter`), so Ready to
-    /// Post's test run never finished. What the notifications say is worked out here; talking to the notification
-    /// service happens off the main thread, and nothing waits for it — a slow notification service can delay an alert,
-    /// never the app.
-    @MainActor static func schedule(_ k: SmartRuns.Kind, _ p: SmartRuns.Plan, waiting: Int) async {
-        let tidyBytes = k == .tidyPhotos ? SmartRunStore.shared.tidy.reduce(Int64(0)) { $0 + $1.bytes } : 0
-        Task.detached(priority: .utility) { await post(k, p, waiting: waiting, tidyBytes: tidyBytes) }
-    }
-
-    private static func post(_ k: SmartRuns.Kind, _ p: SmartRuns.Plan, waiting: Int, tidyBytes: Int64) async {
-        let c = UNUserNotificationCenter.current()
-        c.removePendingNotificationRequests(withIdentifiers: (0..<2).map { id(k, $0) })
-        guard p.on else { return }
-        // Drives and invoices are known as they happen: nothing waiting, no notification.
-        if (k == .drives || k == .overdueInvoices || k == .contactsBackup) && waiting == 0 { return }
-        for (n, t) in p.times.enumerated() {
-            let body = UNMutableNotificationContent()
-            body.title = L(k.title)
-            switch k {
-            case .tidyPhotos:
-                let bytes = tidyBytes
-                body.body = waiting > 0 ? "\(waiting) \(L("photos you won't miss could free")) \(PhotoCleaner.format(bytes)). \(L("Nothing goes until you say."))"
-                                        : L("Tap and Tenzy finds old screenshots, duplicates and extra burst frames you won't miss.")
-            case .overdueInvoices:
-                body.body = "\(waiting) \(L(waiting == 1 ? "invoice is overdue — a reminder is ready to send." : "invoices are overdue — reminders are ready to send."))"
-            case .businessCards:
-                body.body = waiting > 0 ? "\(waiting) \(L(waiting == 1 ? "business card read — save it to Contacts?" : "business cards read — save them to Contacts?"))"
-                                        : L("Tap and Tenzy reads today's business cards into contacts.")
-            case .voiceNotes:
-                body.body = waiting > 0 ? "\(waiting) \(L(waiting == 1 ? "voice memo written up — key points and to-dos inside." : "voice memos written up — key points and to-dos inside."))"
-                                        : L("Tap and Tenzy writes up today's voice memos — on your phone.")
-            case .contactsBackup:
-                body.body = "\(waiting) \(L(waiting == 1 ? "contact is gone since last week's backup — bring it back?" : "contacts are gone since last week's backup — bring them back?"))"
-            case .weekFilm:
-                body.body = waiting > 0 ? L("Your week's film is ready — have a look.") : L("Tap and Tenzy cuts the best moments of your week into one short film.")
-            case .paperPDFs:
-                body.body = waiting > 0 ? "\(waiting) \(L(waiting == 1 ? "document made into a searchable PDF — have a look." : "documents made into searchable PDFs — have a look."))"
-                                        : L("Tap and Tenzy turns today's photos of paper into clean, searchable PDFs.")
-            case .dayCollage:
-                body.body = waiting > 0 ? L("Today's collage is ready — have a look.") : L("Tap and Tenzy makes one collage of the best photos of your day.")
-            case .readyToPost:
-                body.body = waiting > 0 ? "\(waiting) \(L(waiting == 1 ? "clip is ready to post — watch it first." : "clips are ready to post — watch them first."))"
-                                        : L("Tap and Tenzy picks today's best clips and gets them ready to post.")
-            case .heavyVideos:
-                body.body = waiting > 0 ? "\(waiting) \(L(waiting == 1 ? "video can be made smaller — it looks the same." : "videos can be made smaller — they look the same."))"
-                                        : L("Tap and Tenzy finds today's heavy videos and makes them smaller without losing quality.")
-            case .drives:
-                body.body = waiting > 0 ? "\(waiting) \(L(waiting == 1 ? "drive to sort — was it for work?" : "drives to sort — which were for work?"))"
-                                        : L("Tap to see your drives and log the ones for work.")
-            default:
-                body.body = waiting > 0 ? "\(waiting) \(L(waiting == 1 ? "receipt is ready to check and add." : "receipts are ready to check and add."))"
-                                        : L("Tap and Tenzy finds today's receipts, reads them and gets them ready for your sheet.")
-            }
-            body.sound = .default
-            body.userInfo = ["open": "smartruns"]
-            var when = DateComponents(hour: t.hour, minute: t.minute)
-            when.weekday = p.weekday
-            let trig = UNCalendarNotificationTrigger(dateMatching: when, repeats: true)
-            try? await c.add(UNNotificationRequest(identifier: id(k, n), content: body, trigger: trig))
+    /// The page that shows what this autorun made.
+    static func page(_ k: SmartRuns.Kind) -> String {
+        switch k {
+        case .receipts: return "smartreceipts"
+        case .drives: return "smartdrives"
+        case .overdueInvoices: return "smartinvoices"
+        case .heavyVideos: return "smartvideos"
+        case .tidyPhotos: return "smarttidy"
+        case .readyToPost: return "smartposts"
+        case .dayCollage: return "smartcollage"
+        case .businessCards: return "smartcards"
+        case .paperPDFs: return "smartpapers"
+        case .weekFilm: return "smartweek"
+        case .contactsBackup: return "smartcontacts"
+        case .voiceNotes: return "smartmemos"
         }
     }
 
-    /// After a run: the next notification says what's waiting.
+    /// One short line for what an autorun made.
+    static func line(_ k: SmartRuns.Kind, _ n: Int) -> String {
+        func c(_ one: String, _ many: String) -> String { "\(n) \(L(n == 1 ? one : many))" }
+        switch k {
+        case .receipts: return c("receipt for your expense sheet", "receipts for your expense sheet")
+        case .drives: return c("drive to sort", "drives to sort")
+        case .overdueInvoices: return c("invoice overdue", "invoices overdue")
+        case .heavyVideos: return c("video can be smaller", "videos can be smaller")
+        case .tidyPhotos: return c("photo to tidy", "photos to tidy")
+        case .readyToPost: return c("clip ready to post", "clips ready to post")
+        case .dayCollage: return L("your collage is ready")
+        case .businessCards: return c("business card read", "business cards read")
+        case .paperPDFs: return c("document made into a PDF", "documents made into PDFs")
+        case .weekFilm: return L("your week's film is ready")
+        case .contactsBackup: return c("contact gone since the last backup", "contacts gone since the last backup")
+        case .voiceNotes: return c("voice memo written up", "voice memos written up")
+        }
+    }
+
+    /// Nothing is booked ahead any more: this only clears what older versions booked.
+    static func requests(_ k: SmartRuns.Kind, _ p: SmartRuns.Plan, waiting: Int, tidyBytes: Int64 = 0) -> [UNNotificationRequest] { [] }
+
+    @MainActor static func schedule(_ k: SmartRuns.Kind, _ p: SmartRuns.Plan, waiting: Int) async {
+        let ids = (0..<2).map { id(k, $0) }
+        Task.detached(priority: .utility) { UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: ids) }
+    }
+
+    /// The one alert for what's ready, or nil when nothing is. Pure, so it's tested.
+    /// What "Do it for me" finished, and where it is now.
+    static func doneLine(_ k: SmartRuns.Kind, _ n: Int) -> String {
+        func c(_ one: String, _ many: String) -> String { "\(n) \(L(n == 1 ? one : many))" }
+        switch k {
+        case .receipts: return c("expense added to your sheet", "expenses added to your sheet")
+        case .dayCollage: return L("your collage is saved in Photos")
+        case .weekFilm: return L("your week's film is saved in Photos")
+        case .readyToPost: return c("clip saved in Photos", "clips saved in Photos")
+        default: return line(k, n)
+        }
+    }
+
+    static func digest(_ ready: [(SmartRuns.Kind, Int)], done: [SmartRuns.Kind: Int] = [:]) -> UNMutableNotificationContent? {
+        let r = ready.filter { $0.1 > 0 }
+        let d = SmartRunStore.built.compactMap { k in done[k].flatMap { $0 > 0 ? (k, $0) : nil } }
+        guard !r.isEmpty || !d.isEmpty else { return nil }
+        let c = UNMutableNotificationContent()
+        c.title = r.count + d.count == 1 ? L((r.first ?? d.first!).0.title) : L("Today's sweep is done")
+        c.body = (d.map { doneLine($0.0, $0.1) } + r.map { line($0.0, $0.1) }).joined(separator: " · ")
+        c.sound = .default
+        c.threadIdentifier = "autoruns"
+        let all = d.map(\.0) + r.map(\.0)
+        c.userInfo = ["open": all.count == 1 ? page(all[0]) : "autorunresults"]
+        return c
+    }
+
+    /// After a run: says what's ready, in one alert — only when the person isn't in Tenzy.
     @MainActor static func ready(_ k: SmartRuns.Kind, count: Int) async {
         await schedule(k, SmartRunStore.shared.plan(k), waiting: count)
+        if !batching { await tell() }
+    }
+
+    @MainActor static func tell() async {
+        let store = SmartRunStore.shared
+        let ready = SmartRunStore.built.filter { store.plan($0).on }.map { ($0, store.waitingCount($0)) }
+        let away = UIApplication.shared.applicationState != .active
+        guard away else { return }
+        let done = store.takeFinished()
+        guard let c = digest(ready, done: done) else { return }
+        let fresh = ready.map { "\($0.0.rawValue)=\($0.1)" }.joined(separator: ",") + "|" + done.map { "\($0.key.rawValue)=\($0.value)" }.sorted().joined(separator: ",")
+        let d = UserDefaults.standard
+        guard d.string(forKey: "autoruns.told") != fresh else { return }   // the same results are never told twice
+        d.set(fresh, forKey: "autoruns.told")
+        let center = UNUserNotificationCenter.current()
+        center.removeDeliveredNotifications(withIdentifiers: [digestID])
+        try? await center.add(UNNotificationRequest(identifier: digestID, content: c, trigger: nil))
+    }
+}
+
+/// Several autoruns finished together: each result, one tap away.
+struct AutorunResultsView: View {
+    @ObservedObject private var store = SmartRunStore.shared
+    @Environment(\.dismiss) private var dismiss
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: HandySpacing.s12) {
+                HStack {
+                    Button { dismiss() } label: { Label(L("Back"), systemImage: "chevron.left").font(HandyFont.bodyStrong) }.accessibilityIdentifier("page-back")
+                    Spacer()
+                }
+                Text(L("Ready for you")).font(HandyFont.display).accessibilityAddTraits(.isHeader)
+                let ready = SmartRunStore.built.map { ($0, store.waitingCount($0)) }.filter { $0.1 > 0 }
+                if ready.isEmpty { Text(L("You've looked at everything your autoruns made.")).font(HandyFont.body).foregroundStyle(HandyColor.textSecondary) }
+                ForEach(ready, id: \.0) { k, n in
+                    NavigationLink(value: SmartRunAlerts.page(k)) {
+                        HStack {
+                            Image(systemName: k.icon).foregroundStyle(Color(hex: k.hex)).frame(width: 28)
+                            Text(SmartRunAlerts.line(k, n).prefix(1).capitalized + SmartRunAlerts.line(k, n).dropFirst()).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
+                            Spacer()
+                            Image(systemName: "chevron.right").foregroundStyle(HandyColor.textSecondary)
+                        }.padding(HandySpacing.s12).background(RoundedRectangle(cornerRadius: 14).fill(HandyColor.surface))
+                    }.accessibilityIdentifier("autorunresult-\(k.rawValue)")
+                }
+            }.padding(HandySpacing.s16)
+        }
+        .accessibilityIdentifier("autorunresults")
+        .toolbar(.hidden, for: .navigationBar)
     }
 }
 

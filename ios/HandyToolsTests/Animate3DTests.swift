@@ -27,7 +27,7 @@ final class Animate3DTests: XCTestCase {
 
     /// Where a person can see the renders: the Mac check publishes this folder (simulator only; elsewhere, nowhere).
     private var keep: URL? {
-        guard let home = ProcessInfo.processInfo.environment["SIMULATOR_HOST_HOME"] else { return nil }
+        guard let home = ProcessInfo.processInfo.environment["RENDERS_DIR"] else { return nil }
         let u = URL(fileURLWithPath: home).appendingPathComponent("tenzy-renders")
         try? FileManager.default.createDirectory(at: u, withIntermediateDirectories: true)
         return u

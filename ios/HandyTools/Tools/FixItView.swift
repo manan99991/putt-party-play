@@ -12,11 +12,12 @@ struct FixItView: View {
     @State private var open: FixIt.Answer?
     @State private var typedCode = ""
     @State private var brand = "Samsung"
+    @ObservedObject private var kept = FixKept.shared
 
     private let cols = [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)]
 
     var body: some View {
-        ToolPage(title: "Fix It", subtitle: "Snap the problem. See what it means and how to fix it.", working: busy) {
+        ToolPage(title: "Fix It", subtitle: "Snap the problem. See what it means and how to fix it.", working: busy, holds: image != nil) {
             HowTo("fixit", [
                 "Photograph the warning light, error code, router, stain or plant.",
                 "See what it means and how urgent it is.",
@@ -25,7 +26,7 @@ struct FixItView: View {
             HStack(spacing: HandySpacing.s8) {
                 Button { showCamera = true } label: { Label(L("Photograph"), systemImage: "camera.fill").frame(maxWidth: .infinity) }
                     .primaryButton().accessibilityIdentifier("fixit-camera")
-                PhotosPicker(selection: $pickerItem, matching: .images) { Label(L("From Photos"), systemImage: "photo.on.rectangle").frame(maxWidth: .infinity) }.secondaryButton()
+                LinePhotosPicker(selection: $pickerItem, matching: .images) { Label(L("From Photos"), systemImage: "photo.on.rectangle").frame(maxWidth: .infinity) }.secondaryButton()
             }
             if busy { HStack(spacing: HandySpacing.s8) { BusySpinner(); Text(L("Looking at the problem…")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) } }
             if let image {
@@ -42,7 +43,7 @@ struct FixItView: View {
                 }
             }
             if open == nil {
-                if let kind { list(kind) } else { tiles }
+                if let kind { list(kind) } else { tiles; before }
             } else {
                 Button(L("Something else")) { withAnimation { open = nil; read = nil; image = nil; kind = nil } }.textButton().frame(maxWidth: .infinity)
             }
@@ -57,7 +58,28 @@ struct FixItView: View {
                 if let img { run(img) } else { busy = false }
             }
         }
-        .handoffPhotos("fixit") { imgs in if let img = imgs.first { run(img) } }
+        .handoffEach("fixit") { run($0) }
+    }
+
+    /// Fixes begun or looked at before, to go on with.
+    @ViewBuilder private var before: some View {
+        if !kept.items.isEmpty {
+            VStack(alignment: .leading, spacing: 8) {
+                Text(L("Looked at before")).font(HandyFont.bodyStrong)
+                ForEach(kept.items.prefix(6)) { i in
+                    Button { kept.open(i.answer); withAnimation { open = i.answer } } label: {
+                        HStack(spacing: 10) {
+                            Image(systemName: i.fixed ? "checkmark.circle.fill" : "wrench.adjustable.fill").foregroundStyle(i.fixed ? HandyColor.success : HandyColor.accent).frame(width: 30)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(L(i.answer.title)).font(HandyFont.body).multilineTextAlignment(.leading)
+                                Text(i.fixed ? L("Fixed") : i.answer.steps.isEmpty ? i.at.formatted(date: .abbreviated, time: .omitted) : LF("%1$d of %2$d steps done", i.done.count, i.answer.steps.count)).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
+                            }
+                            Spacer(minLength: 0)
+                        }.padding(10).frame(maxWidth: .infinity, minHeight: 44).cardStyle(padding: 0)
+                    }.buttonStyle(.plain)
+                }
+            }
+        }
     }
 
     private var tiles: some View {
@@ -115,7 +137,7 @@ struct FixItView: View {
     }
 
     private func row(_ a: FixIt.Answer) -> some View {
-        Button { withAnimation { open = a } } label: {
+        Button { kept.open(a); withAnimation { open = a } } label: {
             HStack(spacing: 10) {
                 Image(systemName: UIImage(systemName: a.icon) != nil ? a.icon : "exclamationmark.triangle.fill")
                     .font(.nunito(size: 17, weight: .semibold)).foregroundStyle(Color(hex: a.urgency.hex)).frame(width: 30)
@@ -141,11 +163,21 @@ struct FixItView: View {
             if !a.steps.isEmpty {
                 Text(L("What to do")).font(HandyFont.bodyStrong)
                 ForEach(Array(a.steps.enumerated()), id: \.offset) { i, s in
-                    HStack(alignment: .top, spacing: 8) {
-                        Text("\(i + 1)").font(HandyFont.caption.weight(.bold)).foregroundStyle(.white)
-                            .frame(width: 22, height: 22).background(Circle().fill(HandyColor.accent))
-                        Text(L(s)).font(HandyFont.body).fixedSize(horizontal: false, vertical: true)
-                    }
+                    let done = kept.item(a)?.done.contains(i) ?? false
+                    Button { kept.tick(a, i); HandyHaptics.light() } label: {
+                        HStack(alignment: .top, spacing: 8) {
+                            Group { if done { Image(systemName: "checkmark") } else { Text("\(i + 1)") } }.font(HandyFont.caption.weight(.bold)).foregroundStyle(HandyColor.onAccent)
+                                .frame(width: 22, height: 22).background(Circle().fill(done ? HandyColor.success : HandyColor.accent))
+                            Text(L(s)).font(HandyFont.body).foregroundStyle(done ? HandyColor.textSecondary : HandyColor.textPrimary).multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+                            Spacer(minLength: 0)
+                        }.contentShape(Rectangle())
+                    }.buttonStyle(.plain).accessibilityValue(L(done ? "Done" : "To do")).accessibilityIdentifier("fixit-step-\(i)")
+                }
+            }
+            if !a.steps.isEmpty {
+                HStack(spacing: HandySpacing.s8) {
+                    Button { kept.fixed(a); HandyHaptics.success() } label: { Label(L(kept.item(a)?.fixed == true ? "Fixed" : "It's fixed"), systemImage: "checkmark.seal").frame(maxWidth: .infinity) }.primaryButton().disabled(kept.item(a)?.fixed == true)
+                    ShareButton(item: ([L(a.title), L(a.meaning)] + a.steps.enumerated().map { "\($0 + 1). \(L($1))" }).joined(separator: "\n")) { Label(L("Share"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
                 }
             }
             if a.guessed {
@@ -165,9 +197,10 @@ struct FixItView: View {
         let hint = kind
         Task {
             let r = await FixIt.read(img, hint: hint)
+            guard image === img else { return }
             read = r
             if r.kind != nil { kind = r.kind }
-            if r.picked.count == 1 { open = r.picked[0] }
+            if r.picked.count == 1 { kept.open(r.picked[0]); open = r.picked[0] }
             busy = false
         }
     }

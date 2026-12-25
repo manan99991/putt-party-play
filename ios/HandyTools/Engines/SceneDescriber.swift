@@ -20,7 +20,7 @@ enum SceneDescriber {
         let humans = VNDetectHumanRectanglesRequest(); humans.upperBodyOnly = true
         let animals = VNRecognizeAnimalsRequest()
         let text = VNRecognizeTextRequest(); text.recognitionLevel = .fast; text.usesLanguageCorrection = true
-        do { let one = VNImageRequestHandler(cgImage: cg, orientation: .up); for r in [classify, humans, animals, text] as [VNRequest] { try? one.perform([r]) } }   // each on its own: one failing model must not blank the rest
+        do { let one = VNImageRequestHandler(cgImage: cg, orientation: .up); for r in [classify, humans, animals, text] as [VNRequest] { try? one.look([r]) } }   // each on its own: one failing model must not blank the rest
         var p = Perception()
         p.labels = (classify.results ?? []).filter { $0.confidence > 0.25 }.prefix(8).map { ($0.identifier.replacingOccurrences(of: "_", with: " "), Double($0.confidence)) }
         p.people = humans.results?.count ?? 0

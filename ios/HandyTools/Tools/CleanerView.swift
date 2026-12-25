@@ -12,6 +12,7 @@ struct CleanerView: View {
 
     @State private var cat: Cat = .screenshots
     @State private var quickSort = false
+    @State private var shots = false
     @State private var authorized = PhotoCleaner.authorized
     @State private var items: [PhotoCleaner.Item] = []     // screenshots / large videos (cheap, on-demand)
     @State private var selected: Set<String> = []
@@ -20,11 +21,15 @@ struct CleanerView: View {
     @State private var cellFrames: [String: CGRect] = [:]
     @State private var localScanning = false
     @State private var sortBySize = true                   // largest first — what you want when freeing space
-    @State private var receivedOnly = false                // videos tab: only videos not recorded on this phone
+    @State private var videoKind = PhotoCleaner.VideoKind.large
     @State private var busy = false
     @State private var note: String?
     @State private var extraRows: [PhotoCleaner.PlanRow] = []     // bursts, old screenshots, videos sent to you
-    @State private var planOff: Set<String> = []
+    @State private var planOff: Set<String> = ["sent"]        // someone sent these to you: only you can say they can go
+    @State private var shotsLooking = false
+    @State private var shotsUnread = 0   // old screenshots not looked at yet: never in the plan
+    @State private var notChecked: Set<String> = []
+    @State private var planTask: Task<Void, Never>?
     @State private var freeBefore: Int64?
     @State private var cleanedBytes: Int64 = 0
     // "Keep only my newest N screenshots" — starts at the number the screenshot alert watches for.
@@ -70,10 +75,14 @@ struct CleanerView: View {
     private var all: [PhotoCleaner.Item] { cat == .duplicates ? groups.flatMap { $0 } : shownItems }
     /// What a delete removes: exactly what's ticked. Tenzy suggests the extra copies; ticking every copy of a picture
     /// deletes every copy (Manan, 26 Nov: "they can delete every copy if they decide to choose all the copies").
+    /// Copies that will stay although they're ticked, because every copy of that photo is.
+    private var staying: Int { cat == .duplicates ? groups.filter { g in g.allSatisfy { selected.contains($0.id) } }.count : 0 }
     private var selectedItems: [PhotoCleaner.Item] { all.filter { selected.contains($0.id) } }
     private var reclaim: Int64 { selectedItems.reduce(Int64(0)) { $0 + $1.bytes } }
     private var totalBytes: Int64 { all.reduce(Int64(0)) { $0 + $1.bytes } }
-    private var allSelected: Bool { !all.isEmpty && selected.count == all.count }
+    /// What "Select all" ticks: in Duplicates every copy but the one that stays.
+    private var tickable: [PhotoCleaner.Item] { cat == .duplicates ? groups.flatMap { $0.dropFirst() } : all.filter { !notChecked.contains($0.id) } }
+    private var allSelected: Bool { let can = tickable; return !can.isEmpty && can.allSatisfy { selected.contains($0.id) } }
 
     // MARK: body
 
@@ -94,7 +103,7 @@ struct CleanerView: View {
                 cleanupHero
                 Button { quickSort = true } label: {
                     HStack(spacing: 12) {
-                        Image(systemName: "hand.draw.fill").font(.nunito(size: 24, weight: .semibold)).foregroundStyle(.white)
+                        Image(systemName: "hand.draw.fill").font(.nunito(size: 24, weight: .semibold)).foregroundStyle(HandyColor.onAccent)
                             .frame(width: 44, height: 44).background(RoundedRectangle(cornerRadius: 12).fill(HandyColor.accent))
                         VStack(alignment: .leading, spacing: 2) {
                             Text(L("Quick Sort: swipe to tidy")).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
@@ -105,6 +114,19 @@ struct CleanerView: View {
                     }.cardStyle(padding: HandySpacing.s12)
                 }.buttonStyle(.plain).accessibilityIdentifier("cleaner-quicksort")
                 .fullScreenCover(isPresented: $quickSort) { QuickSortView() }
+                Button { shots = true } label: {
+                    HStack(spacing: 12) {
+                        Image(systemName: "square.on.square.dashed").font(.nunito(size: 24, weight: .semibold)).foregroundStyle(HandyColor.onAccent)
+                            .frame(width: 44, height: 44).background(RoundedRectangle(cornerRadius: 12).fill(HandyColor.accent))
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(L("Similar shots and blurry photos")).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
+                            Text(L("See them large, side by side. You choose.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).lineLimit(2)
+                        }
+                        Spacer(minLength: 0)
+                        Image(systemName: "chevron.right").font(.caption).foregroundStyle(HandyColor.textSecondary)
+                    }.cardStyle(padding: HandySpacing.s12)
+                }.buttonStyle(.plain).accessibilityIdentifier("cleaner-shots")
+                .fullScreenCover(isPresented: $shots) { NavigationStack { SimilarShotsView() } }
                 DisclosureGroup {
                     VStack(spacing: HandySpacing.s8) {
                         SmartAlertCard(kind: .screenshots)
@@ -113,17 +135,16 @@ struct CleanerView: View {
                     }.padding(.top, HandySpacing.s8)
                 } label: { Label(L("Notify me when it's time to clean up"), systemImage: "bell.badge").font(HandyFont.bodyStrong) }
                 .tint(HandyColor.accent)
-                Picker(L(""), selection: $cat) { ForEach(Cat.allCases, id: \.rawValue) { Text($0.title).tag($0) } }
-                    .pickerStyle(.segmented)
+                Segments(L(""), selection: $cat) { ForEach(Cat.allCases, id: \.rawValue) { Text($0.title).tag($0) } }
                     .onChange(of: cat) { _, _ in refreshForCat() }
 
                 if cat == .videos {
-                    Picker(L("Source"), selection: $receivedOnly) {
-                        Text(L("Large videos")).tag(false)
-                        Text(L("Received")).tag(true)
+                    Segments(L("Source"), selection: $videoKind) {
+                        Text(L("Large")).tag(PhotoCleaner.VideoKind.large)
+                        Text(L("Received")).tag(PhotoCleaner.VideoKind.received)
+                        Text(L("Screen recordings")).tag(PhotoCleaner.VideoKind.screen)
                     }
-                    .pickerStyle(.segmented)
-                    .onChange(of: receivedOnly) { _, _ in selected = []; scanLocal() }
+                    .onChange(of: videoKind) { _, _ in selected = []; scanLocal() }
                     Text(L("Received = saved, downloaded or forwarded to you — not recorded on this phone."))
                         .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
                 }
@@ -135,7 +156,7 @@ struct CleanerView: View {
                     if cat == .screenshots && shotView == .all && !items.isEmpty { keepNewestCard }
                     content
                 }
-                if let note { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.accent) }
+                if let note { SayText(note).font(HandyFont.caption).foregroundStyle(HandyColor.accent) }
             }
         }
         .onAppear {
@@ -147,7 +168,7 @@ struct CleanerView: View {
             if authorized { CleanerIndex.shared.prewarm(); refreshForCat(); loadPlan() }
         }
         .onChange(of: index.duplicates) { _, _ in if cat == .duplicates { preselectDuplicateExtras() } }
-        .onDisappear { peopleTask?.cancel() }
+        .onDisappear { peopleTask?.cancel(); planTask?.cancel() }
     }
 
     // MARK: hero — the safe win, done for you
@@ -167,16 +188,30 @@ struct CleanerView: View {
     private func loadPlan() {
         guard authorized else { return }
         freeBefore = PhotoCleaner.freeBytes()
-        Task.detached(priority: .utility) {
-            let b = PhotoCleaner.bursts()
-            let old = PhotoCleaner.oldScreenshots()
-            let sent = PhotoCleaner.videos(receivedOnly: true)
-            let rows = [
-                PhotoCleaner.PlanRow(id: "bursts", title: "Extra burst shots", why: b.isEmpty ? "" : "Keeping one of each burst — \(b.first!.why)", items: b.flatMap(\.extras)),
-                PhotoCleaner.PlanRow(id: "oldshots", title: "Screenshots older than a month", why: "Favourites left alone", items: old),
-                PhotoCleaner.PlanRow(id: "sent", title: "Videos sent to you", why: "Saved or forwarded — not recorded on this phone", items: sent),
-            ]
-            await MainActor.run { extraRows = rows }
+        planTask?.cancel()
+        planTask = Task(priority: .utility) {
+            let (b, old, sent) = await offMain { (PhotoCleaner.bursts(), PhotoCleaner.oldScreenshots(), PhotoCleaner.videos(receivedOnly: true)) }
+            let extras = b.flatMap(\.extras), open = await SmartTidy.opens(extras.map { SweepPhoto($0.asset) })
+            func rows(_ shots: [PhotoCleaner.Item]) -> [PhotoCleaner.PlanRow] { [
+                PhotoCleaner.PlanRow(id: "bursts", title: "Extra burst shots", why: b.isEmpty ? "" : "Keeping one of each burst — \(b.first!.why)", items: extras.filter { open.contains($0.id) }),
+                PhotoCleaner.PlanRow(id: "oldshots", title: "Screenshots older than a month", why: "People, receipts, tickets and favourites left alone", items: shots),
+                PhotoCleaner.PlanRow(id: "sent", title: "Videos sent to you", why: "Look at them first, then switch this on", items: sent),
+            ] }
+            extraRows = rows([])
+            // The same rule as the Tidy up autorun: looked at, one by one, before it may go. Two hundred at a time, so the total grows as you watch.
+            guard !old.isEmpty else { return }
+            shotsLooking = true; shotsUnread = old.count
+            var cache = await offMain { PhotoFinder.loadCache() }, clutter: [PhotoCleaner.Item] = [], unread = 0
+            for from in stride(from: 0, to: old.count, by: 200) {
+                let part = Array(old[from..<min(from + 200, old.count)])
+                var gentle = PhotoSweep.Limits(); gentle.atOnce = 2; gentle.cloudAll = 0
+                let r = await SmartTidy.sort(part.map { SweepPhoto($0.asset) }, cache: cache, limits: gentle)
+                cache = r.cache; let keep = cache; await offMain { PhotoFinder.saveCache(keep) }
+                if Task.isCancelled { return }
+                clutter += part.filter { r.clutter.contains($0.id) }; unread += r.unread.count
+                extraRows = rows(clutter); shotsUnread = unread + (old.count - from - part.count)
+            }
+            shotsLooking = false
         }
     }
 
@@ -203,6 +238,10 @@ struct CleanerView: View {
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                     }.tint(HandyColor.accent)
+                }
+                if shotsUnread > 0 {
+                    Text(shotsLooking ? String(format: L("Looking at %d older screenshots…"), shotsUnread) : String(format: L("%d screenshots not checked yet: still in iCloud. They stay."), shotsUnread))
+                        .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("cleaner-unread")
                 }
                 Button { cleanPlan() } label: {
                     HStack { if busy { BusySpinner().tint(.white) }
@@ -247,16 +286,15 @@ struct CleanerView: View {
 
     private var shotViewPicker: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Picker(L("Show"), selection: $shotView) {
+            Segments(L("Show"), selection: $shotView) {
                 Text("\(L("All")) \(shotCount(.all))").tag(ShotView.all)
                 Text("\(L("No people")) \(peopleChecking ? "…" : "\(shotCount(.noPeople))")").tag(ShotView.noPeople)
                 Text("\(L("People")) \(peopleChecking ? "…" : "\(shotCount(.withPeople))")").tag(ShotView.withPeople)
             }
-            .pickerStyle(.segmented)
             .onChange(of: shotView) { _, _ in autoSelect() }
             .accessibilityIdentifier("shot-view")
             if peopleChecking {
-                let done = items.filter { hasPeople[$0.id] != nil }.count
+                let done = items.filter { hasPeople[$0.id] != nil || notChecked.contains($0.id) }.count
                 HStack(spacing: 6) {
                     ProgressView(value: Double(done), total: Double(max(1, items.count)))
                     Text("\(L("Checking for people")) \(done)/\(items.count)").font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
@@ -264,6 +302,11 @@ struct CleanerView: View {
             } else if shotView != .all {
                 Text(L(shotView == .noPeople ? "Screenshots with no faces — all ticked, ready to delete." : "Screenshots with people in them — all ticked, ready to delete."))
                     .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
+            }
+            let left = items.filter { notChecked.contains($0.id) }.count
+            if left > 0 {
+                Label(String(format: L("%d screenshots not checked yet: still in iCloud. They stay."), left), systemImage: "icloud")
+                    .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
             }
         }
     }
@@ -274,7 +317,7 @@ struct CleanerView: View {
         guard cat == .screenshots else { return }
         let protect: (PhotoCleaner.Item) -> Bool = { keepFavourites && $0.asset.isFavorite }
         switch shotView {
-        case .all: selected = Set(PhotoCleaner.beyondNewest(items, keep: keepN, protect: protect).map(\.id))
+        case .all: selected = Set(PhotoCleaner.beyondNewest(items, keep: keepN, protect: protect).map(\.id)).subtracting(notChecked)
         case .noPeople, .withPeople: selected = Set(shownItems.filter { !protect($0) }.map(\.id))
         }
     }
@@ -287,7 +330,8 @@ struct CleanerView: View {
         peopleChecking = true
         peopleTask = Task {
             for a in assets { if let c = await PeopleScan.shared.cached(a.localIdentifier) { hasPeople[a.localIdentifier] = c } }
-            await PeopleScan.shared.scan(assets) { id, has in hasPeople[id] = has }
+            notChecked = []
+            await PeopleScan.shared.scan(assets, unread: { id in notChecked.insert(id); selected.remove(id) }) { id, has in hasPeople[id] = has }
             if Task.isCancelled { return }
             peopleChecking = false
             if shotView != .all { autoSelect() }
@@ -327,8 +371,8 @@ struct CleanerView: View {
                 Text("\(L("You have")) \(items.count) \(L("screenshots.")) \(older.count) \(L("older ones would go — about")) \(PhotoCleaner.format(bytes)).")
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
                 Button {
-                    selected = Set(older.map(\.id)); sortBySize = false
-                    note = "Selected \(older.count) older screenshot\(older.count == 1 ? "" : "s"). Scroll to check them, then tap Delete — iPhone asks you to confirm, and they stay in Recently Deleted for 30 days."
+                    selected = Set(older.map(\.id)).subtracting(notChecked); sortBySize = false
+                    note = "Selected \(selected.count) older screenshot\(selected.count == 1 ? "" : "s"). Scroll to check them, then tap Delete — iPhone asks you to confirm, and they stay in Recently Deleted for 30 days."
                 } label: {
                     Label("\(L("Select the")) \(older.count) \(L("older screenshots"))", systemImage: "checkmark.circle").frame(maxWidth: .infinity)
                 }.primaryButton().disabled(busy).accessibilityIdentifier("keep-newest-select")
@@ -381,18 +425,17 @@ struct CleanerView: View {
         if all.isEmpty {
             EmptyState(icon: "sparkles",
                        line: "Nothing to clean here",
-                       sub: cat == .duplicates ? checkedLine : cat == .videos ? (receivedOnly ? "No received or downloaded videos found." : "No large videos found.") : "No screenshots found.")
+                       sub: cat == .duplicates ? checkedLine : cat == .videos ? (videoKind == .received ? "No received or downloaded videos found." : videoKind == .screen ? "No screen recordings found." : "No large videos found.") : "No screenshots found.")
         } else {
             HStack {
-                Text("\(all.count) item\(all.count == 1 ? "" : "s") · about \(PhotoCleaner.format(totalBytes))")
+                Text(L("\(all.count) item\(all.count == 1 ? "" : "s") · about \(PhotoCleaner.format(totalBytes))"))
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 Spacer()
             }
-            Picker(L("Sort"), selection: $sortBySize) {
+            Segments(L("Sort"), selection: $sortBySize) {
                 Text(L("Largest first")).tag(true)
                 Text(L("Most recent")).tag(false)
             }
-            .pickerStyle(.segmented)
             ScrollViewReader { proxy in
             VStack(alignment: .leading, spacing: HandySpacing.s8) {
                 if cat == .duplicates {
@@ -422,7 +465,7 @@ struct CleanerView: View {
             HStack(spacing: HandySpacing.s16) {
                 Button(L(selecting ? "Done" : "Select")) { selecting.toggle() }.textButton()
                 Button(L(allSelected ? "Deselect all" : "Select all")) {
-                    selected = allSelected ? [] : Set(all.map { $0.id })
+                    selected = allSelected ? [] : Set(tickable.map(\.id))
                 }.textButton()
                 Spacer()
                 Text("\(selectedItems.count) \(L("selected"))").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
@@ -431,6 +474,7 @@ struct CleanerView: View {
                 Text(L("Drag across photos to select or deselect a whole run."))
                     .font(HandyFont.micro).foregroundStyle(HandyColor.accent).frame(maxWidth: .infinity, alignment: .leading)
             }
+            if staying > 0 { Text(L("One copy of each photo always stays.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).frame(maxWidth: .infinity, alignment: .leading).accessibilityIdentifier("cleaner-stays") }
             Button { deleteSelected() } label: {
                 HStack {
                     if busy { BusySpinner().tint(.white) }
@@ -500,9 +544,9 @@ struct CleanerView: View {
         localScanning = true; items = []
         let c = cat
         Task {
-            let recv = receivedOnly
+            let kind = videoKind
             let found = await Task.detached(priority: .userInitiated) { () -> [PhotoCleaner.Item] in
-                c == .videos ? PhotoCleaner.videos(receivedOnly: recv) : PhotoCleaner.screenshots()
+                c == .videos ? PhotoCleaner.videos(kind) : PhotoCleaner.screenshots()
             }.value
             await MainActor.run {
                 guard cat == c else { return }
@@ -534,7 +578,7 @@ struct CleanerView: View {
                 CleanerIndex.shared.remove(ids: ids)
                 selected = []
                 if cat == .screenshots { autoSelect() }      // every tab shows what is left, with the next batch ticked
-                note = "Done — removed from your library."; DeletedNote.show(.photos)
+                note = PhotoCleaner.spared > 0 ? "Done. One copy of each photo was kept." : "Done — removed from your library."; DeletedNote.show(.photos)
                 HandyHaptics.success()
             }
         }
@@ -591,6 +635,7 @@ private struct AssetThumb: View {
 
     private func load() {
         let o = PHImageRequestOptions(); o.deliveryMode = .opportunistic; o.resizeMode = .fast; o.isNetworkAccessAllowed = false
+        // waits: nothing does; the tile fills in when the picture comes
         PHImageManager.default().requestImage(for: asset, targetSize: CGSize(width: 300, height: 300), contentMode: .aspectFill, options: o) { im, info in
             if let im { img = im; unavailable = false }
             else if (info?[PHImageErrorKey] != nil) || (info?[PHImageCancelledKey] as? Bool == true) || (info?[PHImageResultIsInCloudKey] as? Bool == true) {

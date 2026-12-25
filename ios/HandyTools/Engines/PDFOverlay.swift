@@ -48,12 +48,15 @@ enum PDFOverlay {
         guard let consumer = CGDataConsumer(data: out as CFMutableData) else { return nil }
         var firstBox = CGRect(x: 0, y: 0, width: 612, height: 792)
         guard let ctx = CGContext(consumer: consumer, mediaBox: &firstBox, info.isEmpty ? nil : info as CFDictionary) else { return nil }
+        if let list = contents(of: doc) { CGPDFContextSetOutline(ctx, list as CFDictionary) }
         for i in 0..<doc.pageCount {
+            if Task.isCancelled { return nil }   // Stop was tapped
             guard let page = doc.page(at: i) else { continue }
             let size = displaySize(page)
             var box = CGRect(origin: .zero, size: size)
             let pageInfo = [kCGPDFContextMediaBox as String: NSData(bytes: &box, length: MemoryLayout<CGRect>.size)] as CFDictionary
             ctx.beginPDFPage(pageInfo)
+            carryLinks(page, index: i, of: doc, size: size, to: ctx)
             if flatten, let pic = flattened(page, index: i, size: size, decorate: decorate) {
                 ctx.draw(pic, in: box)
                 ctx.endPDFPage()
@@ -61,8 +64,16 @@ enum PDFOverlay {
             }
             // The original page, as vectors, turned upright into the displayed box.
             ctx.saveGState()
-            page.transform(ctx, for: .mediaBox)
-            page.draw(with: .mediaBox, to: ctx)
+            if page.rotation % 360 != 0 || page.bounds(for: .mediaBox).origin != .zero, let raw = page.pageRef {
+                // 22 Dec: PDFKit turned a page stored sideways twice here, so signing or marking a scan saved it blank or
+                // upside down. The page itself is asked how it lies, once.
+                ctx.concatenate(raw.getDrawingTransform(.mediaBox, rect: box, rotate: 0, preserveAspectRatio: true))
+                ctx.drawPDFPage(raw)
+                for a in page.annotations where a.shouldDisplay { a.draw(with: .mediaBox, in: ctx) }
+            } else {
+                page.transform(ctx, for: .mediaBox)
+                page.draw(with: .mediaBox, to: ctx)
+            }
             ctx.restoreGState()
             // Whatever goes on top, in UIKit (top-left) coordinates.
             ctx.saveGState()
@@ -76,6 +87,37 @@ enum PDFOverlay {
         }
         ctx.closePDF()
         return out.length > 0 ? out as Data : nil
+    }
+
+    /// 24 Dec: a PDF that was signed, marked or locked lost its links and its list of contents. They go on where they were.
+    /// `drop`: an address that must not go along (Redact).
+    static func carryLinks(_ page: PDFPage, index i: Int, of doc: PDFDocument, size: CGSize, to ctx: CGContext, drop: (String) -> Bool = { _ in false }) {
+        let turn = page.transform(for: .mediaBox)
+        ctx.addDestination("tenzy-page-\(i)" as CFString, at: CGPoint(x: 0, y: size.height))
+        for a in page.annotations where a.type == "Link" {
+            let spot = a.bounds.applying(turn)
+            if let u = a.url ?? (a.action as? PDFActionURL)?.url {
+                if !drop(u.absoluteString.removingPercentEncoding ?? u.absoluteString) { ctx.setURL(u as CFURL, for: spot) }
+            } else if let to = (a.destination ?? (a.action as? PDFActionGoTo)?.destination)?.page {
+                let n = doc.index(for: to)
+                if n != NSNotFound, n < doc.pageCount { ctx.setDestination("tenzy-page-\(n)" as CFString, for: spot) }
+            }
+        }
+    }
+
+    /// The list of contents ("bookmarks") as the new file wants it; nil when there is none.
+    static func contents(of doc: PDFDocument) -> [String: Any]? {
+        guard let root = doc.outlineRoot, root.numberOfChildren > 0 else { return nil }
+        func node(_ o: PDFOutline, _ depth: Int) -> [String: Any] {
+            var d: [String: Any] = [kCGPDFOutlineTitle as String: o.label ?? ""]
+            if let p = (o.destination ?? (o.action as? PDFActionGoTo)?.destination)?.page {
+                let n = doc.index(for: p); if n != NSNotFound { d[kCGPDFOutlineDestination as String] = n + 1 }
+            }
+            if depth < 6, o.numberOfChildren > 0 { d[kCGPDFOutlineChildren as String] = (0..<o.numberOfChildren).compactMap { o.child(at: $0) }.map { node($0, depth + 1) } }
+            return d
+        }
+        // The top of the list has no name of its own. Given one, even an empty one, iOS writes no list at all (24 Dec).
+        return [kCGPDFOutlineChildren as String: (0..<root.numberOfChildren).compactMap { root.child(at: $0) }.map { node($0, 1) }]
     }
 
     /// The page and what's drawn on it as one JPEG picture (about 200 dpi), embedded as-is in the PDF.
@@ -186,7 +228,7 @@ enum PDFSecure {
     }
 
     /// Apply a whole Protection in one pass. nil for an unreadable or locked file.
-    static func apply(_ data: Data, _ p: Protection, day: Date = Date()) -> Data? {
+    static func apply(_ data: Data, _ p: Protection, day: Date = Date(), progress: ((Double) -> Void)? = nil) -> Data? {
         guard let doc = PDFDocument(data: data), !doc.isLocked else { return nil }
         let n = doc.pageCount
         var info: [String: Any] = [kCGPDFContextCreator as String: "Tenzy"]
@@ -200,6 +242,7 @@ enum PDFSecure {
         }
         return PDFOverlay.rewrite(data, info: info, flatten: p.burnIn && p.hasWatermark) { i, size, _ in
             if p.hasWatermark { drawMark(p, page: i, of: n, size: size, day: day) }
+            progress?(Double(i + 1) / Double(max(1, n)))
         }
     }
 

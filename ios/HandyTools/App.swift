@@ -29,7 +29,8 @@ struct TenzyApp: App {
         MemoryIndex.registerBackground()      // the photo index finishes overnight while the phone charges
         SmartRunWorker.registerBackground()   // smart autoruns: today's receipts and the rest, done ahead of their time
         ScreenshotDemo.seed()                 // store screenshots only (-screenshots -demo)
-        MainActor.assumeIsolated { AutoPark.shared.resume() }   // automatic parking, when switched on (also when iPhone relaunches Tenzy for it)
+        // 22 Dec: making it asks the location service and waits for the answer, so only for people who use it.
+        if AutoPark.isOn { MainActor.assumeIsolated { AutoPark.shared.resume() } }   // automatic parking, when switched on (also when iPhone relaunches Tenzy for it)
         // 7 Dec: the first contacts permission check sets up the system's permission cache and can block for seconds
         // (the hang watch caught Home stuck there). Do that first check now, off the main thread, so later ones are quick.
         Task.detached(priority: .utility) { _ = CNContactStore.authorizationStatus(for: .contacts) }
@@ -51,6 +52,8 @@ struct TenzyApp: App {
                         .transition(.opacity)
                 }
             }
+            // The words are drawn at set sizes; symbols and system parts grew alone at the largest text and pushed them aside (23 Dec).
+            .dynamicTypeSize(...DynamicTypeSize.xLarge)
             // Nunito is the app's default typeface (Figma spec §2): any Text that doesn't set its own
             // font inherits Nunito body here, so native/unstyled text matches the designed screens.
             // Relative to .body so it still honours Dynamic Type.
@@ -75,11 +78,19 @@ struct TenzyApp: App {
             }
             .onChange(of: phase) { _, p in
                 // Files shared to Tenzy from the Share sheet wait in the app group: open them on their page now.
-                if p == .active, SharedFileInbox.hasWaiting { showOnboarding = false; FileLanding.checkSharedInbox() }
+                // Looked up off the main thread: finding the shared folder waits on the system (22 Dec, seen holding the launch).
+                if p == .active {
+                    Task {
+                        guard await Task.detached(priority: .userInitiated, operation: { SharedFileInbox.hasWaiting }).value else { return }
+                        showOnboarding = false; FileLanding.checkSharedInbox()
+                    }
+                }
                 // A button outside the app (Control Center, Lock Screen, a Shortcuts automation) asked for something.
                 if p == .active { OutsideActions.run() }
+                // The "Next up" widget gets what's coming up when Tenzy opens and as it's left, whatever was changed in between.
+                if p != .inactive, !Launch.uitest { Task(priority: .utility) { await NextUpFeed.refresh() } }
                 // Automatic parking: a drive that ended while Tenzy wasn't watching gets its spot now (29 Nov).
-                if p == .active { AutoPark.shared.resume(); AutoPark.shared.catchUp() }
+                if p == .active, AutoPark.isOn || Launch.args.contains("-autoparkfake") { AutoPark.shared.resume(); AutoPark.shared.catchUp() }
                 // A contact deleted in Tenzy that its account put back is deleted again (7 Dec), off the main thread.
                 if p == .active, !ContactDelete.pending.isEmpty {
                     Task.detached(priority: .utility) {
@@ -87,9 +98,10 @@ struct TenzyApp: App {
                         if !stubborn.isEmpty { await MainActor.run { NotificationCenter.default.post(name: .contactCameBack, object: ContactDelete.cameBackNote(stubborn)) } }
                     }
                 }
+                if p == .active, !Launch.uitest { Task { @MainActor in MedStore.shared.wake() } }
                 // Every time Tenzy comes to the front: check the "tell me when…" alerts, and book the next background check.
-                if p == .active, !Launch.uitest { Task { await SmartAlerts.checkAll(); await DailyBrief.refresh(); await PageWatcher.checkAll() }; SmartAlerts.scheduleBackground() }
-                if p == .active, !Launch.uitest { Task { @MainActor in await SmartRunStore.shared.runDue(); SmartRunWorker.scheduleBackground() } }
+                if p == .active, !Launch.uitest { Task { await Launch.settled(); await SmartAlerts.checkAll(); await DailyBrief.refresh(); await PageWatcher.checkAll() }; SmartAlerts.scheduleBackground() }
+                if p == .active, !Launch.uitest { Task { @MainActor in await Launch.settled(); await SmartRunStore.shared.runDue(); SmartRunWorker.scheduleBackground() } }
                 // The photo index (Search My Photos, the smart photo picker) builds quietly: a little after Tenzy
                 // opens, gently, and only the photos it hasn't read yet. Leaving the app saves where it got to.
                 if p == .active, !Launch.uitest, !Launch.sample {
@@ -111,8 +123,11 @@ struct TenzyApp: App {
                 if let r = Launch.route, r.hasPrefix("onboarding") { onboardingPage = Int(r.dropFirst("onboarding".count)).map { $0 - 1 } ?? 0; showOnboarding = true }
                 if crashReport == nil, !Launch.uitest { crashReport = Diagnostics.shared.takePendingCrash() }
                 RatingAsk.noteLaunch()
+                Task { await JobLive.clearLeftovers() }
+                Task { await Launch.settled(); await RecordingSafety.rescue() }      // a recording Tenzy was closed in the middle of
                 FileLanding.runTestHooks()   // UI tests only: a file handed in the way each door does
-                TenzyShortcuts.updateAppShortcutParameters()   // Siri learns every tool name, in the chosen language
+                if Launch.shownAt == nil { Launch.shownAt = Date() }
+                Task { await Launch.settled(); TenzyShortcuts.updateAppShortcutParameters() }   // Siri learns every tool name, in the chosen language
             }
             .onOpenURL { url in
                 // A file opened in Tenzy from the Share sheet / "Open in…" (Files, Downloads, Mail, Safari…):
@@ -143,10 +158,10 @@ struct TenzyApp: App {
                     NotificationCenter.default.post(name: .openTool, object: "contacts")
                     return
                 }
-                // tenzy://import?d=... from a shared tool link: save the tool, then open Build your own, where it shows as added.
+                // tenzy://import?d=... from a shared tool link: Build your own opens and shows its steps; it's added if they say so.
                 if url.scheme == "tenzy", url.host == "import" {
                     guard let tool = ToolLink.chain(from: url.absoluteString) else { return }
-                    ChainStore.save(ChainStore.load() + [tool])
+                    ToolInbox.shared.offered = tool
                     showOnboarding = false
                     NotificationCenter.default.post(name: .openTool, object: "builder")
                     return
@@ -241,7 +256,7 @@ struct Tool: Identifiable {
     Tool(id: "menu",       name: "Menu Assistant",   blurb: "Read any menu in your language", icon: "fork.knife",                            page: 6, asset: "tool_translate", keywords: ["menu","restaurant","dish","food","order","allergy","allergies","vegetarian","vegan","gluten","halal","what to eat","abroad","travel","eat out"]),
     Tool(id: "cards",      name: "Business Cards",   blurb: "Business cards into contacts", icon: "person.crop.rectangle.stack.fill",          page: 6, asset: "tool_datagrab", keywords: ["business card","card","cards","contact","contacts","scan card","vcard","networking","conference","linkedin","add contact","name card"]),
     Tool(id: "pdfannotate", name: "Annotate",        blurb: "Highlight and draw on a PDF", icon: "highlighter",                        page: 4, asset: "tool_scan", keywords: ["annotate","annotation","highlight","highlighter","marker","markup","mark up","draw","drawing","pen","freehand","note","notes","comment","pdf"]),
-    Tool(id: "pdfconvert", name: "Convert",          blurb: "Turn a PDF into photos or text",         icon: "doc.richtext.fill",                          page: 4, asset: "tool_scan", keywords: ["convert","pdf to image","pdf to text","extract text","pages","image","images","jpg","jpeg","png","picture","export","copy text"]),
+    Tool(id: "pdfconvert", name: "Convert",          blurb: "Turn a PDF into Word, photos or text",         icon: "doc.richtext.fill",                          page: 4, asset: "tool_scan", keywords: ["convert","pdf to image","pdf to text","extract text","pages","image","images","jpg","jpeg","png","picture","export","copy text"]),
     Tool(id: "pdfpages",   name: "Organize Pages",   blurb: "Reorder, rotate or remove pages",   icon: "doc.on.doc.fill",                     page: 4, asset: "tool_scan", keywords: ["organize pages","reorder","rearrange","move pages","page order","rotate pages","turn pages","upside down","sideways","delete pages","remove pages","extract pages","drop a page","keep pages"]),
     Tool(id: "pdfsign",    name: "Sign",             blurb: "Sign a PDF with your finger",  icon: "signature",                           page: 4, asset: "tool_scan", keywords: ["sign","signature","signing","e-sign","esign","sign a document","initial","initials","contract","agreement","lease"]),
     Tool(id: "pdfprotect", name: "Protect",          blurb: "Lock a PDF with a password",  icon: "lock.doc.fill",                       page: 4, asset: "tool_scan", keywords: ["password","protect","lock","unlock","remove password","encrypt","secure","watermark","confidential","draft","private"]),
@@ -474,7 +489,11 @@ struct ToolDestination: View {
         }
         // Carry the tool id down into the shared ToolPage scaffold so it can show the right page art.
         .environment(\.toolID, id)
+        .environment(\.startAgain, { Launch.startedOver = true; round += 1 })
+        .id(round)
     }
+    /// "Start over" builds the page anew: nothing typed, picked, chosen or made before can stay behind.
+    @State private var round = 0
 
     @ViewBuilder private var destination: some View {
         switch id {
@@ -590,26 +609,41 @@ enum AppEnv {
     /// beta testers and reviewers can open every tool without paying. A real App Store install has a
     /// production receipt, so the Pro gate stays on for paying users.
     static var isTestBuild: Bool {
+        if Launch.freeAccount { return false }
         #if DEBUG
-        return true
+        return isTest(receipt: nil, debug: true)
         #else
-        return Bundle.main.appStoreReceiptURL?.lastPathComponent == "sandboxReceipt"
+        return isTest(receipt: Bundle.main.appStoreReceiptURL?.lastPathComponent, debug: false)
         #endif
     }
+    static func isTest(receipt: String?, debug: Bool) -> Bool { debug || receipt == "sandboxReceipt" }
 }
 
 enum Launch {
+    /// When the first screen appeared. Work nobody is waiting for starts a moment after it (22 Dec: the morning summary and
+    /// the "For you" cards read the contacts while the first screen was being drawn, and both queued for the same system
+    /// lock: 2.5 s on the build Mac before Home could be touched).
+    @MainActor static var shownAt: Date?
+    @MainActor static func settled() async {
+        for _ in 0..<100 where shownAt == nil { try? await Task.sleep(for: .milliseconds(100)) }
+        let left = 1.2 - Date().timeIntervalSince(shownAt ?? .distantPast)
+        if left > 0 { try? await Task.sleep(for: .seconds(left)) }
+    }
     static var args: [String] { ProcessInfo.processInfo.arguments }
     static var route: String? { args.firstIndex(of: "-route").flatMap { args.indices.contains($0 + 1) ? args[$0 + 1] : nil } }
     static var screenshots: Bool { args.contains("-screenshots") }
     static var uitest: Bool { args.contains("-uitest") }
     static var live: Bool { args.contains("-live") }
+    /// UI tests only: the app as someone without Pro sees it.
+    static var freeAccount: Bool { uitest && args.contains("-freeaccount") }
     /// Whether camera / mic / audio should auto-start: normally yes; in the `-live` UI test that
     /// deliberately drives those paths yes; in the ordinary `-uitest` smoke run no.
     static var startHardware: Bool { !uitest || live }
     /// UI tests can't drive the system photo picker reliably, so with `-sample` each tool preloads
     /// a generated sample (photo, screenshots, receipt, movie) and the flow runs like a user's would.
-    static var sample: Bool { args.contains("-sample") }
+    static var sample: Bool { args.contains("-sample") && !startedOver }
+    /// "Start over" was tapped: a test's sample isn't put back, so what is left behind can be seen.
+    nonisolated(unsafe) static var startedOver = false
     /// UI test only: Translate's translator never answers, to prove the screen stops waiting and says so.
     static var stallTranslate: Bool { uitest && args.contains("-stalltranslate") }
 }
@@ -790,13 +824,16 @@ struct HomeView: View {
                 case "myreminders": ReminderMakerView().toolbarRole(.editor)   // Build a reminder (Build a tool, My stuff)
                 case "results": HistoryView().toolbarRole(.editor)   // a finished-job notification lands here
                 case "sheets": SheetsView().toolbarRole(.editor)   // My stuff › Sheets
+                case "askstuff": AskStuffView().toolbarRole(.editor)   // My stuff › Ask your stuff
                 case "recentlydeleted": RecentlyDeletedView().toolbarRole(.editor)   // My stuff › Recently deleted (30 days)
+                case "describecheck": if DescribeCheck.shown() { DescribeCheckView() } else { SettingsView() }      // TestFlight only
                 case "answercheck": AnswerCheckView()                // TestFlight: grade Think it through on the phone
                 case "smartruns": SmartRunsView()                     // My stuff › Set an autorun, and its notifications
                 case "smartreceipts": SmartReceiptsReview()           // the receipts an autorun found, waiting for a look
                 case "smartdrives": SmartDrivesReview()               // the drives an autorun found, waiting for a look
                 case "smartvideos": SmartVideosReview()               // smaller copies of heavy videos, waiting for a look
                 case "smartposts": SmartPostsReview()                 // today's best clips, ready to post
+                case "autorunresults": AutorunResultsView()          // several autoruns finished together: one tap to each
                 case "smartcollage": SmartCollageReview()             // the day's collage
                 case "smartcards": SmartCardsReview()                 // today's business cards, waiting for a look
                 case "smartpapers": SmartPapersReview()               // today's paper, made into searchable PDFs
@@ -850,7 +887,14 @@ struct HomeView: View {
             .onReceive(NotificationCenter.default.publisher(for: .openTool)) { n in
                 // Opened from inside the app (a helper, a list): go one step deeper so Back returns there.
                 // Opened from outside (a notification, a widget, a cold start): start fresh at that tool.
-                guard let id = n.object as? String else { return }
+                guard let named = n.object as? String else { return }
+                // A finished job's alert goes back to the page that did it, exactly as it was left: the result, or a sheet
+                // showing it, exists nowhere else yet.
+                let id = OpenFromAlert.page(named)
+                if let back = OpenFromAlert.back(to: named, in: path) {
+                    if back.count < path.count { OpenFromAlert.closeEverythingOnTop(); path = back }
+                    return
+                }
                 HomePicks.noteUse(id)   // Home's twelve learn what this person really opens
                 // Settings is a tab now: going there (after a language change, say) lands on the tab, not a copy of it.
                 if id == "settings" { path = []; tab = .settings; return }
@@ -976,7 +1020,7 @@ struct SearchResults: View {
             if results.isEmpty {
                 VStack(spacing: HandySpacing.s8) {
                     Image(systemName: "magnifyingglass").font(.nunito(size: 36)).foregroundStyle(HandyColor.textSecondary)
-                    Text("No tools match “\(query)”").font(HandyFont.body).foregroundStyle(HandyColor.textSecondary)
+                    Text(L("No tools match “\(query)”")).font(HandyFont.body).foregroundStyle(HandyColor.textSecondary)
                     Text(L("Try “photo”, “pdf”, “scan”, or “ai”.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 }.frame(maxWidth: .infinity).padding(.top, HandySpacing.s48)
             } else {
@@ -1035,7 +1079,7 @@ struct AllToolsView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: HandySpacing.s24) {
-                Text(L("Every tool in one place — tap any to open it. It all runs on your phone."))
+                Text(L("Every tool in one place. Tap any to open it."))
                     .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.horizontal, HandySpacing.gutter)
@@ -1222,7 +1266,7 @@ struct PaywallView: View {
 
             // Honest disclosure so Pro never over-promises the Apple-powered cartoon (and so the "no daily limits"
             // line can't read as covering Apple's cap). Does not steer anyone to an outside purchase.
-            Text(L("One note: the sharpest AI cartoon is drawn by Apple's own image model, which Apple limits to a few a day. That's Apple's limit, not Tenzy's, and Pro doesn't change it. When you reach it, the comic ink look keeps working, and Apple's comes back the next day."))
+            Text(L(CartoonMaker.proNote()))
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
                 .padding(.top, HandySpacing.s4)
 
@@ -1321,14 +1365,14 @@ struct CrashBanner: View {
                 Text(summary).font(HandyFont.micro).foregroundStyle(.white.opacity(0.9)).lineLimit(2)
             }
             Spacer(minLength: HandySpacing.s8)
-            ShareLink(item: Diagnostics.shared.reportFileURL()) {
-                Text(L("Send")).font(HandyFont.caption).foregroundStyle(HandyColor.danger)
+            ShareButton(item: Diagnostics.shared.reportFileURL()) {
+                Text(L("Send")).font(HandyFont.caption).foregroundStyle(HandyColor.dangerFill)
                     .padding(.horizontal, 12).padding(.vertical, 6).background(.white, in: Capsule())
-            }
+            }.shareTarget()
             Button(action: onDismiss) { Image(systemName: "xmark").foregroundStyle(.white.opacity(0.9)) }.buttonStyle(.plain)
         }
         .padding(HandySpacing.s12)
-        .background(HandyColor.danger, in: RoundedRectangle(cornerRadius: HandyRadius.card, style: .continuous))
+        .background(HandyColor.dangerFill, in: RoundedRectangle(cornerRadius: HandyRadius.card, style: .continuous))
         .padding(.horizontal, HandySpacing.gutter)
         .padding(.top, HandySpacing.s8)
         .shadow(color: .black.opacity(0.2), radius: 8, y: 2)
@@ -1347,9 +1391,12 @@ struct ToolPage<Content: View>: View {
     /// Optional strip pinned at the top, above the scrolling controls — a preview that must stay in sight while you choose
     /// (Video Studio: the picture scrolled away as soon as you reached the effects, 30 Nov).
     var pinned: AnyView? = nil
+    /// Something has been picked or made here, on a page that has no other way to say so: "Start over" shows at its end.
+    var holds: Bool = false
     @ViewBuilder let content: () -> Content
     @Environment(\.toolID) private var toolID
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.leaveGuard) private var leaveGuard
     /// The big title on the hero card has scrolled out of sight: only then does the top bar show the name, so the page
     /// never says it twice (13 Dec, on Manan's iPhone: "Find your subscriptions" next to the X and again on the card).
     @State private var heroGone = false
@@ -1360,7 +1407,7 @@ struct ToolPage<Content: View>: View {
             .navigationBarBackButtonHidden(Look.aurora)
             .toolbar {
                 if Look.aurora {
-                    ToolbarItem(placement: .topBarLeading) { PageCloseButton { dismiss() } }
+                    ToolbarItem(placement: .topBarLeading) { PageCloseButton { if let leaveGuard { leaveGuard.leave { dismiss() } } else { dismiss() } } }
                         .sharedBackgroundVisibility(.hidden)
                 }
             }
@@ -1377,6 +1424,7 @@ struct ToolPage<Content: View>: View {
                     .frame(maxWidth: .infinity)
                     .background(HandyColor.bg.opacity(0.94))
             }
+            ScrollViewReader { reader in
             ScrollView {
                 // Tighter than the app-wide s16: a tool's controls should land on one screen without
                 // scrolling, so the header + options stay compact (the ScrollView remains for the few
@@ -1389,8 +1437,12 @@ struct ToolPage<Content: View>: View {
                         if !toolID.isEmpty { ToolIconBadge(id: toolID, symbol: TOOLS.first { $0.id == toolID }?.icon ?? "wrench.and.screwdriver.fill", size: Look.aurora ? 64 : 52) }
                     }
                     .padding(.bottom, HandySpacing.s4)
+                    if let g = ToolGuide.all[toolID] { FirstLook(id: toolID, lines: g) }
+                    StuckNote(working: working)
                     content()
+                    StartOverRow(toolID: toolID, guardHere: leaveGuard, holds: holds)
                 }
+                .environment(\.scrollUpTo) { id in withAnimation(.easeInOut(duration: 0.3)) { reader.scrollTo(id, anchor: .top) } }
                 .padding(.horizontal, HandySpacing.gutter)
                 .padding(.vertical, HandySpacing.s8)
                 .padding(.bottom, HandySpacing.s24)
@@ -1399,6 +1451,7 @@ struct ToolPage<Content: View>: View {
             .onScrollGeometryChange(for: Bool.self) { $0.contentOffset.y + $0.contentInsets.top > 90 } action: { _, gone in
                 if gone != heroGone { withAnimation(.easeInOut(duration: 0.15)) { heroGone = gone } }
             }
+            }
             if let footer { footer }
             BannerAd()
                 .ignoresSafeArea(.keyboard, edges: .bottom)
@@ -1406,7 +1459,8 @@ struct ToolPage<Content: View>: View {
         .background { ToolPageArt(id: toolID) }
         .navigationBarTitleDisplayMode(.inline)
         .onAppear { Diagnostics.shared.currentTool = title }
-        .finishes(working, tool: title)
+        .finishes(working, tool: (toolID.isEmpty ? nil : HomeShelves.jobName(toolID)) ?? title, page: toolID)
+        .pickLine(busy: working)
         // Every tool, one rule: while it is working, the top of the page says so and shows how far along it is (a real
         // fraction when the tool reports one, a moving bar when it can't know), so a busy tool never looks frozen.
         .safeAreaInset(edge: .top, spacing: 0) {

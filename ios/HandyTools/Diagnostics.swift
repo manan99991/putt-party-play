@@ -45,7 +45,7 @@ final class Diagnostics: @unchecked Sendable {
         let t = Thread { [weak self] in
             while let self {
                 Thread.current.name = "Tenzy: \(self.toolHint) · \(self.crumbHint)"
-                self.crumbSignal.wait()
+                self.crumbSignal.wait()  // waits: its own thread, for the next line to write
             }
         }
         t.qualityOfService = .background
@@ -224,7 +224,7 @@ final class Diagnostics: @unchecked Sendable {
                 if sem.wait(timeout: .now() + threshold) == .timedOut {
                     let began = Date()
                     self?.log("⚠️ UI unresponsive ≥1.8s — tool: \(self?.currentTool ?? "?")")
-                    sem.wait()  // block until main recovers, so we log one marker per freeze
+                    sem.wait()  // block until main recovers, so we log one marker per freeze (waits: the freeze watcher itself)
                     self?.log("…UI recovered after \(Int(Date().timeIntervalSince(began) + 1.8))s")
                 }
                 Thread.sleep(forTimeInterval: 0.5)

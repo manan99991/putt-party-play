@@ -3,7 +3,8 @@ import SwiftUI
 /// The sheets your tools add to (for example "Expenses 2026-11"). See what is in each one, send it as a spreadsheet
 /// file, rename it, undo the last entry, or delete it. Sheets stay on this phone.
 struct SheetsView: View {
-    @State private var sheets: [RunningList.Sheet] = RunningList.all()
+    @State private var sheets: [RunningList.Sheet] = []
+    @State private var loaded = false
     @State private var open: RunningList.Sheet?
     @State private var renaming: RunningList.Sheet?
     @State private var newName = ""
@@ -18,8 +19,8 @@ struct SheetsView: View {
                 Text(L("Each sheet opens in Numbers, Excel or Google Sheets. They stay on this phone until you send one."))
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 periodPicker
-                if let note { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.accent) }
-                if sheets.isEmpty {
+                if let note { SayText(note).font(HandyFont.caption).foregroundStyle(HandyColor.accent) }
+                if sheets.isEmpty, loaded {
                     Text(L("No sheets yet. Run \"Receipt into this month's expense sheet\" and it appears here."))
                         .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).cardStyle()
                 }
@@ -35,6 +36,7 @@ struct SheetsView: View {
                 }
             }.padding(HandySpacing.gutter)
         }
+        .task { Self.seedForTests(); sheets = await RunningList.load(); loaded = true }
         .background(HandyColor.bg)
         .navigationTitle(L("My sheets")).navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Done")) { dismiss() } } }
@@ -50,7 +52,7 @@ struct SheetsView: View {
             Button(L("Cancel"), role: .cancel) { renaming = nil }
         } message: { Text(L("Tools that add to this sheet by its old name will start a new one.")) }
         .confirmationDialog(L("Delete this sheet?"), isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }), titleVisibility: .visible) {
-            Button("Delete \(deleting?.name ?? "sheet")", role: .destructive) {
+            Button(L("Delete \(deleting?.name ?? "sheet")"), role: .destructive) {
                 if let d = deleting { AppBin.keep(.sheet, title: d.name, item: SheetCopy(file: d.file, text: RunningList.read(d.file))); RunningList.delete(d.file); note = "Deleted \(d.name)."; if open?.file == d.file { open = nil }; reload() }
                 deleting = nil
             }
@@ -58,7 +60,14 @@ struct SheetsView: View {
         } message: { Text(L("It goes to Recently deleted for 30 days.")) }
     }
 
-    private func reload() { sheets = RunningList.all() }
+    /// UI tests (-seedsheet): the sheet from Manan's phone, 22 Dec.
+    static func seedForTests() {
+        guard Launch.uitest, Launch.args.contains("-seedsheet") else { return }
+        let f = RunningList.target(pattern: RunningList.defaultName)
+        if ExpenseCheck.repeats(in: RunningList.read(f)).isEmpty { RunningList.write(f, "Date,Merchant,Total,Tax,Currency,Payment,Category,Receipt #,From\n2026-12-20,Hotel,100.45,58.50,$,,Lodging,,Photo\n,Shop Name,100.45,58.50,$,,Other,,Photo\n,Hotel,100.45,58.50,$,,Lodging,,Screenshot") }
+    }
+
+    private func reload() { Task { sheets = await RunningList.load() } }
 
     /// Weekly, every two weeks, monthly (the default), quarterly or yearly: when a fresh sheet starts.
     private var periodPicker: some View {
@@ -84,7 +93,7 @@ struct SheetsView: View {
                         HStack(spacing: 6) {
                             Text(s.name).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
                             if current {
-                                Text(L("Now")).font(.nunito(size: 10, weight: .bold)).foregroundStyle(.white)
+                                Text(L("Now")).font(.nunito(size: 10, weight: .bold)).foregroundStyle(HandyColor.onAccent)
                                     .padding(.horizontal, 6).padding(.vertical, 2).background(HandyColor.accent, in: Capsule())
                                     .accessibilityIdentifier("sheet-now")
                             }
@@ -96,15 +105,32 @@ struct SheetsView: View {
                 }.frame(minHeight: 44).contentShape(Rectangle())
             }.buttonStyle(.plain).accessibilityIdentifier("sheet-\(s.name)")
             if open?.file == s.file { rows(s) }
-            HStack(spacing: HandySpacing.s12) {
-                ShareLink(item: RunningList.url(s.file)) { Label(L("Send"), systemImage: "square.and.arrow.up") }.font(HandyFont.caption)
-                Button { newName = s.name; renaming = s } label: { Label(L("Rename"), systemImage: "pencil") }.font(HandyFont.caption)
-                if s.rows > 0 {
-                    Button { if RunningList.removeLastRow(s.file) { note = "Removed the last entry from \(s.name)."; reload() } } label: { Label(L("Undo last"), systemImage: "arrow.uturn.backward") }.font(HandyFont.caption)
+            if s.repeats > 0 {
+                HStack(spacing: HandySpacing.s8) {
+                    Image(systemName: "doc.on.doc").foregroundStyle(HandyColor.amber).accessibilityHidden(true)
+                    Text(s.repeats == 1 ? L("1 row looks like a receipt that's already in this sheet.") : String(format: L("%d rows look like receipts that are already in this sheet."), s.repeats))
+                        .font(HandyFont.caption).fixedSize(horizontal: false, vertical: true)
+                    Spacer(minLength: 0)
+                    Button(L("Remove")) { Task { let n = await offMain { RunningList.removeRepeats(s.file) }; note = n > 0 ? L("Removed. The fullest row of each receipt stayed.") : nil; reload() } }
+                        .compactButton().accessibilityIdentifier("sheet-repeats-\(s.name)")
                 }
-                Spacer()
-                Button(role: .destructive) { deleting = s } label: { Label(L("Delete"), systemImage: "trash") }.font(HandyFont.caption)
-            }.frame(minHeight: 44)
+            } else if s.canPutBack {
+                Button { Task { if await offMain({ RunningList.putBack(s.file) }) { note = L("The rows are back.") }; reload() } } label: { Label(L("Put the removed rows back"), systemImage: "arrow.uturn.backward") }
+                    .textButton().font(HandyFont.caption).accessibilityIdentifier("sheet-putback-\(s.name)")
+            }
+            // A real spreadsheet, as the page promises; the plain CSV beside it for programs that ask for one.
+            HStack(spacing: HandySpacing.s8) {
+                ShareButton(item: SheetFile(file: s.file)) { Label(L("Send"), systemImage: "square.and.arrow.up") }.compactButton().accessibilityIdentifier("sheet-send-\(s.name)")
+                ShareButton(item: RunningList.url(s.file)) { Text("CSV") }.shareTarget().font(HandyFont.caption).accessibilityLabel(L("Send as CSV")).accessibilityIdentifier("sheet-csv-\(s.name)")
+                Spacer(minLength: 0)
+            }
+            HandyFlow(spacing: HandySpacing.s12) {
+                Button { newName = s.name; renaming = s } label: { Label(L("Rename"), systemImage: "pencil").frame(minHeight: 44).contentShape(Rectangle()) }.font(HandyFont.caption)
+                if s.rows > 0 {
+                    Button { if RunningList.removeLastRow(s.file) { note = "Removed the last entry from \(s.name)."; reload() } } label: { Label(L("Undo last"), systemImage: "arrow.uturn.backward").frame(minHeight: 44).contentShape(Rectangle()) }.font(HandyFont.caption)
+                }
+                Button(role: .destructive) { deleting = s } label: { Label(L("Delete"), systemImage: "trash").frame(minHeight: 44).contentShape(Rectangle()) }.font(HandyFont.caption)
+            }
         }
         .cardStyle(padding: HandySpacing.s12)
         .overlay(RoundedRectangle(cornerRadius: HandyRadius.card, style: .continuous).stroke(current ? HandyColor.accent : .clear, lineWidth: 1.5))
@@ -121,14 +147,18 @@ struct SheetsView: View {
         let total = Self.total(lines)
         return VStack(alignment: .leading, spacing: 4) {
             if let total { Text("\(L("Total")): \(total)").font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary) }
-            if lines.count > 31 { Text("Showing the last 30 of \(lines.count - 1) entries.").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
-            ScrollView(.horizontal, showsIndicators: false) {
-                VStack(alignment: .leading, spacing: 4) {
-                    ForEach(Array(shown.enumerated()), id: \.offset) { i, line in
-                        Text(line.replacingOccurrences(of: ",", with: "   ")).font(.system(.caption, design: .monospaced))
-                            .fontWeight(i == 0 ? .semibold : .regular).foregroundStyle(i == 0 ? HandyColor.textPrimary : HandyColor.textSecondary)
+            if lines.count > 31 { Text(L("Showing the last 30 of \(lines.count - 1) entries.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+            // Each entry as its own block, the column's name beside each value: a wide sheet no longer slides off the side.
+            let heads = RunningList.fields(shown.first ?? "")
+            ForEach(Array(shown.dropFirst().enumerated()), id: \.offset) { _, line in
+                let cells = RunningList.fields(line)
+                VStack(alignment: .leading, spacing: 1) {
+                    ForEach(Array(cells.enumerated()).filter { !$0.element.trimmingCharacters(in: .whitespaces).isEmpty }, id: \.offset) { k, v in
+                        (Text(k < heads.count && !heads[k].isEmpty ? "\(heads[k]): " : "").foregroundStyle(HandyColor.textSecondary) + Text(v).foregroundStyle(HandyColor.textPrimary))
+                            .font(HandyFont.caption).fixedSize(horizontal: false, vertical: true)
                     }
-                }
+                }.frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 4)
+                Divider()
             }
         }.padding(HandySpacing.s8).frame(maxWidth: .infinity, alignment: .leading).background(HandyColor.bg, in: RoundedRectangle(cornerRadius: 8))
     }
@@ -154,5 +184,15 @@ struct SheetsView: View {
         let days = calendar.dateComponents([.day], from: calendar.startOfDay(for: changed), to: calendar.startOfDay(for: now)).day ?? 0
         let when = days <= 0 ? "changed today" : days == 1 ? "changed yesterday" : "changed \(days) days ago"
         return count + " · " + when
+    }
+}
+
+/// A sheet as an Excel file, read and built when it's sent.
+struct SheetFile: ShareableFile {
+    let file: String
+    func shareFile() -> URL? {
+        let rows = RunningList.table(file); guard !rows.isEmpty else { return nil }
+        let name = (file as NSString).deletingPathExtension
+        return XLSXFile(rows: rows, sheetName: String(name.prefix(30)), fileName: name).shareFile()
     }
 }

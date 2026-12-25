@@ -1,0 +1,20 @@
+name: Planner lab
+# Scores "Describe it" on a Linux machine (no Mac used). Runs only when the lab folder changes on the upgrades branch.
+on:
+  push:
+    branches: [tenzy-upgrades-21dec]
+    paths: ['.github/planner-lab/**', '.github/workflows/planner-lab.yml']
+permissions: { contents: read }
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    container: swift:6.0
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "ios/HandyTools/Engines\nios/HandyToolsTests\n.github", fetch-depth: 1 }
+      - run: apt-get update -qq && apt-get install -y -qq python3 >/dev/null
+      - run: |
+          cp -r .github/planner-lab/overlay/. . 2>/dev/null || true
+          python3 .github/planner-lab/build.py /tmp/lab
+          cd /tmp/lab && swift build 2>&1 | grep -E "error|Compiling|Build" | head -60; .build/debug/lab; swift test 2>&1 | grep -vE "^\s*$|Test Case|Test Suite|started" | sed "s/^/LAB T /" | head -160 || true

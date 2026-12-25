@@ -28,6 +28,15 @@ while true; do
   # 4 Dec, fourth pass: UI tests launch the app with arguments ("-route smartruns -uitest"), so a pattern ending at
   # the app's name never matched it and every UI-test freeze went unseen. Match the app with or without arguments.
   pid=$(pgrep -f "HandyTools\.app/HandyTools( |$)" | head -1)
+  # 22 Dec: attaching to an app that is still starting makes iOS wait for this script on every library it loads
+  # (dyld blockOnSynchronousEvent), which added about a second to the launch and failed the freeze tests: in two runs the
+  # launches that went over 1.8 s were exactly the ones sampled while starting. (Later the same day all launches went over
+  # without it, on a Mac out of memory, so this was at most part of the cause.) What it saw in those seconds was thrown away
+  # below anyway ("cold start"), so it now waits until the app is up. A launch that hangs is still seen, 6 s in.
+  if [ -n "$pid" ]; then
+    age=$(ps -o etime= -p "$pid" 2>/dev/null | tr -d ' ')   # [[dd-]hh:]mm:ss
+    case "$age" in 00:0[0-5]) sleep 1; continue;; esac
+  fi
   if [ -n "$pid" ]; then
     # 1 s at 10 ms intervals: light enough not to slow the app it is watching.
     sample "$pid" 1 10 -mayDie -file /tmp/hs.txt >/dev/null 2>&1

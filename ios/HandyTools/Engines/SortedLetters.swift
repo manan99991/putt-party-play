@@ -51,6 +51,10 @@ enum SortedLetters {
         var alsoOnDay: Bool?          // a second reminder on the day itself (nil = yes)
         var done = false
         var added = Date()
+        var repeats: Repeats?         // comes back: the next one is put in the list when this one is ticked
+        var day: Int?                 // the day of the month it falls on (31 stays 31 after a short month)
+        var series: UUID?             // the same bill, month after month
+        var page: String?             // the letter itself, a PDF in `folder`
     }
 
     static let remindChoices: [(days: Int?, label: String)] = [(nil, "No reminder"), (0, "On the day"), (1, "Day before"), (3, "3 days before"), (7, "A week before")]
@@ -77,24 +81,22 @@ enum SortedLetters {
     }
 
     /// What's due, month by month: how many open letters and how much they add up to.
-    static func months(_ items: [Item], cal: Calendar = .current) -> [(month: Date, count: Int, total: Double)] {
-        var by: [Date: (Int, Double)] = [:]
+    static func months(_ items: [Item], cal: Calendar = .current) -> [(month: Date, count: Int, total: String)] {
+        var by: [Date: (Int, [String])] = [:]
         for i in items where !i.done {
             guard let d = i.due, let m = cal.date(from: cal.dateComponents([.year, .month], from: d)) else { continue }
-            let amt = Double((i.amount ?? "").filter { $0.isNumber || $0 == "." }) ?? 0
-            by[m, default: (0, 0)].0 += 1; by[m, default: (0, 0)].1 += amt
+            by[m, default: (0, [])].0 += 1; if let a = i.amount { by[m, default: (0, [])].1.append(a) }
         }
-        return by.keys.sorted().map { ($0, by[$0]!.0, by[$0]!.1) }
+        return by.keys.sorted().map { ($0, by[$0]!.0, BillMoney.total(by[$0]!.1)) }
     }
 
     static func message(_ i: Item, now: Date = Date(), cal: Calendar = .current) -> (title: String, body: String) {
-        let when: String
+        var title = LF("%@ — due soon", i.title)
         if let d = i.due {
             let days = cal.dateComponents([.day], from: cal.startOfDay(for: now), to: cal.startOfDay(for: d)).day ?? 0
-            when = days <= 0 ? "today" : days == 1 ? "tomorrow" : "in \(days) days"
-        } else { when = "soon" }
-        let title = "\(i.title) — due \(when)"
-        return (title, [i.amount.map { "Amount: \($0)." }, "Tap to see the letter in Tenzy."].compactMap { $0 }.joined(separator: " "))
+            title = days <= 0 ? LF("%@ — due today", i.title) : days == 1 ? LF("%@ — due tomorrow", i.title) : LF("%1$@ — due in %2$d days", i.title, days)
+        }
+        return (title, [i.amount.map { LF("Amount: %@.", $0) }, L("Tap to see the letter in Tenzy.")].compactMap { $0 }.joined(separator: " "))
     }
 
     // MARK: reminders
@@ -132,7 +134,7 @@ enum SortedLetters {
     static func testRun(_ i: Item) async {
         let m = message(i, now: remindAt(i) ?? Date())
         let c = UNMutableNotificationContent()
-        c.title = "Test · " + m.title; c.body = m.body; c.sound = .default
+        c.title = AlertWords.test + m.title; c.body = m.body; c.sound = .default
         c.userInfo = ["open": "sorted"]
         try? await UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "sorted-test-\(UUID().uuidString)", content: c,
                                                                                 trigger: UNTimeIntervalNotificationTrigger(timeInterval: 5, repeats: false)))
@@ -142,16 +144,18 @@ enum SortedLetters {
 /// The saved letters, kept privately in the app's own storage.
 @MainActor final class SortedStore: ObservableObject {
     @Published private(set) var items: [SortedLetters.Item] = []
+    private let file: ListFile
     nonisolated private static var url: URL {
         let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         return dir.appendingPathComponent("tenzy-sorted.json")
     }
-    init() { items = Self.readItems() }
+    init(file u: URL? = nil) { file = ListFile(u ?? Self.url); read(); if file.locked { file.whenUnlocked { [weak self] in self?.read() } } }
+    private func read() { if let d = file.read(), let was = try? SafeList.decode([SortedLetters.Item].self, from: d) { items = ListFile.joined(was, items) } }
     /// The saved letters, read and decoded wherever it's called. Home's For-you load calls it off main (5 Dec: reading
     /// it on main inside DailyBrief.gather stuttered Home in PromiseTests).
     nonisolated static func readItems() -> [SortedLetters.Item] {
-        guard let d = try? Data(contentsOf: url), let v = try? JSONDecoder().decode([SortedLetters.Item].self, from: d) else { return [] }
+        guard let d = try? Data(contentsOf: url), let v = try? SafeList.decode([SortedLetters.Item].self, from: d) else { return [] }
         return v
     }
     func save(_ i: SortedLetters.Item) {
@@ -159,13 +163,20 @@ enum SortedLetters {
         SortedLetters.schedule(i); persist()
     }
     func toggleDone(_ i: SortedLetters.Item) {
-        var x = i; x.done.toggle(); save(x)
+        var x = i; x.done.toggle()
+        if x.done, x.repeats != nil, x.series == nil { x.series = UUID() }
+        save(x)
+        if x.done, let next = SortedLetters.following(x, in: items) { save(next) }
+        // Ticked by mistake: the next one that was put in goes again, if nothing was done to it.
+        else if !x.done, let s = x.series, let next = items.first(where: { $0.series == s && $0.id != x.id && !$0.done && ($0.due ?? .distantPast) > (x.due ?? .distantFuture) }) { SortedLetters.cancel(next); items.removeAll { $0.id == next.id }; persist() }
     }
     func delete(_ i: SortedLetters.Item) {
-        AppBin.keep(.letter, title: i.title, item: i)
+        AppBin.keep(.letter, title: i.title, item: i, files: i.page.map { [SortedLetters.folder.appendingPathComponent($0)] } ?? [])
         SortedLetters.cancel(i); items.removeAll { $0.id == i.id }; persist()
     }
     private func persist() {
-        try? JSONEncoder().encode(items).write(to: Self.url, options: .completeFileProtection)
+        // Never over a list that can't be read right now (a locked phone): that looked empty, and the save made it so.
+        if file.locked { read() }
+        file.write(try? JSONEncoder().encode(items))
     }
 }

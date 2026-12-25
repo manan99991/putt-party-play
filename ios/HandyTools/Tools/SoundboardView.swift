@@ -21,6 +21,7 @@ struct SoundboardView: View {
     @State private var fileName = "Clip"
     @State private var loading = false       // reading / normalizing the picked file
     @State private var working = false       // rendering a voice
+    @State private var runTask: Task<Void, Never>?
     @State private var selected: String?
     @State private var resultURL: URL?
     @State private var errorText: String?
@@ -29,7 +30,7 @@ struct SoundboardView: View {
     var body: some View {
         ToolPage(title: "Soundboard",
                  subtitle: "Pick a clip, tap a voice — robot, alien, chipmunk and more, on your phone.",
-                 working: working || loading) {
+                 working: working || loading, holds: audioURL != nil) {
             VStack(spacing: HandySpacing.s16) {
                 if audioURL == nil && !loading {
                     pickCard
@@ -41,7 +42,6 @@ struct SoundboardView: View {
             .padding(.vertical, HandySpacing.s12)
         }
         .toolFiles(isPresented: $showFiles, accepts: [.audio, .movie, .mpeg4Movie]) { load($0) }
-        .finishes(working, tool: "Soundboard")
     }
 
     // MARK: - Pick
@@ -91,7 +91,7 @@ struct SoundboardView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
 
-            if working { ToolProgressBar(label: "Changing the voice…", showsTime: false) }
+            if working { ToolProgressBar(label: "Changing the voice…"); StopJob { runTask?.cancel(); working = false; selected = nil; HandyHaptics.light() } }
 
             if let url = resultURL, !working {
                 result(url)
@@ -189,19 +189,20 @@ struct SoundboardView: View {
         resultURL = nil
         errorText = nil
         working = true
-        Task {
-            let data = await Task.detached(priority: .userInitiated) { () -> Data? in
+        runTask = Task {
+            let made = await offMain { () -> (Data, String)? in
                 guard let ready = await ChainMedia.voiceSource(src) else { return nil }
-                return ChainMedia.soundboardVoice(ready, voice: id)
-            }.value
+                return Task.isCancelled ? nil : await ChainMedia.voiced(ready, voice: id)
+            }
             await MainActor.run {
+                if Task.isCancelled { return }
                 working = false
-                guard let data, data.count > 44 else {
+                guard let (data, ext) = made, data.count > 44 else {
                     errorText = "Couldn't change that recording. Try another clip."
                     return
                 }
                 let out = FileManager.default.temporaryDirectory
-                    .appendingPathComponent("\(safeName(fileName))-\(id).wav")
+                    .appendingPathComponent("\(safeName(fileName))-\(id).\(ext)")
                 try? FileManager.default.removeItem(at: out)
                 guard (try? data.write(to: out)) != nil else {
                     errorText = "Couldn't save the result."

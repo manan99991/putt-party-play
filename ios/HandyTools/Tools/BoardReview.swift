@@ -208,13 +208,12 @@ struct BoardReview: View {
                 Button { send(reminders: false) } label: { Label(L("Add events to Calendar"), systemImage: "calendar.badge.plus").frame(maxWidth: .infinity) }
                     .secondaryButton().disabled(busy)
             }
-            ShareLink(item: XLSXFile(rows: sheetRows, sheetName: "Board"),
-                      preview: SharePreview("Board.xlsx")) {
+            ShareButton(item: XLSXFile(rows: sheetRows, sheetName: "Board", fileName: "Board")) {
                 Label(L("Open as a spreadsheet"), systemImage: "tablecells").frame(maxWidth: .infinity)
             }.secondaryButton()
             if let status {
                 HStack {
-                    Text(L(status)).font(HandyFont.caption).foregroundStyle(bad ? HandyColor.amber : HandyColor.success).fixedSize(horizontal: false, vertical: true)
+                    SayText(status).font(HandyFont.caption).foregroundStyle(bad ? HandyColor.amber : HandyColor.success).fixedSize(horizontal: false, vertical: true)
                     if !bad { Button(L("Open Planner")) { showPlanner = true }.textButton() }
                 }
             }

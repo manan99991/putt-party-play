@@ -53,7 +53,7 @@ struct ThinkBoxView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
-        .onChange(of: speech.transcript) { _, t in if speech.running, !t.isEmpty { input = t } }
+        .onChange(of: speech.transcript) { _, t in if speech.running || speech.closing, !t.isEmpty { input = t } }
         .onChange(of: shot) { _, item in readShot(item) }
         .onDisappear { speech.stop() }
         .onAppear {
@@ -76,7 +76,7 @@ struct ThinkBoxView: View {
     private var inputCard: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
             TextEditor(text: $input).focused($focused)
-                .frame(minHeight: 140).padding(HandySpacing.s8).scrollContentBackground(.hidden)
+                .frame(minHeight: 140, maxHeight: 260).padding(HandySpacing.s8).scrollContentBackground(.hidden)
                 .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous).stroke(focused || speech.running ? HandyColor.accent : HandyColor.border, lineWidth: 1))
                 .overlay(alignment: .topLeading) {
@@ -98,7 +98,7 @@ struct ThinkBoxView: View {
                 }
             if speech.running { Text(L("Listening… say it the way you'd tell a friend.")).font(HandyFont.caption).foregroundStyle(HandyColor.accent) }
             if reading { ToolProgressBar(label: "Reading your screenshot…", showsTime: false) }
-            if let e = errorText ?? speech.errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let e = errorText ?? speech.errorText { SayText(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
             VStack(alignment: .leading, spacing: 4) {
                 Text(L("How much detail in the steps")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
                 HStack(spacing: HandySpacing.s8) {
@@ -187,7 +187,7 @@ struct ThinkBoxView: View {
                         .accessibilityIdentifier("think-message")
                     HStack {
                         Button { UIPasteboard.general.string = shown.text; HandyHaptics.success() } label: { Label(L("Copy"), systemImage: "doc.on.doc") }.compactButton()
-                        ShareLink(item: shown.text) { Label(L("Send"), systemImage: "paperplane") }.compactButton()
+                        ShareButton(item: shown.text) { Label(L("Send"), systemImage: "paperplane") }.compactButton()
                     }
                 }.frame(maxWidth: .infinity, alignment: .leading).cardStyle(padding: HandySpacing.s16)
             }
@@ -253,7 +253,7 @@ struct ThinkBoxView: View {
                     }
                     if latest {
                         Button { addSteps(a.steps) } label: { Label(L("Add these to Reminders"), systemImage: "checklist").frame(maxWidth: .infinity) }.secondaryButton()
-                        if let added { Text(L(added)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+                        if let added { SayText(added).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
                     }
                 }.frame(maxWidth: .infinity, alignment: .leading).cardStyle(padding: HandySpacing.s16)
             }
@@ -302,7 +302,7 @@ struct ThinkBoxView: View {
                 Text(L(a.engine.note)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
             }
             if latest {
-                ShareLink(item: Self.plain(a)) { Label(L("Share"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
+                ShareButton(item: Self.plain(a)) { Label(L("Share"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
             }
         }
     }
@@ -342,7 +342,7 @@ struct ThinkBoxView: View {
     private func ask(_ text: String) {
         let t = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !t.isEmpty, !thinking else { return }
-        speech.stop(); focused = false; errorText = nil; added = nil
+        speech.stopNow(); focused = false; errorText = nil; added = nil
         thinking = true
         Task { await talk.ask(t); thinking = false; tone = nil; HandyHaptics.success() }
     }
@@ -457,10 +457,10 @@ struct ThinkBoxView: View {
         reading = true; errorText = nil
         Task {
             var text = ""
-            if let d = await item.loadData(), let img = UIImage(data: d) { text = await AIEngine.recognizeText(img) }
+            if let d = await item.loadData(), let img = BigPhoto.open(d) { text = await AIEngine.recognizeText(img) }
             reading = false; shot = nil
             if text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { errorText = "Couldn't read any text in that picture — try a clearer screenshot." }
-            else { input = input.isEmpty ? text : input + "\n" + text }
+            else { talk.phoneOnly = true; input = input.isEmpty ? text : input + "\n" + text }
         }
     }
 

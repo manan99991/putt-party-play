@@ -3,7 +3,7 @@ import ImagePlayground
 
 /// Put Me In… (Manan, 4 Dec: emoji art was "useless" — "put a person in a plane, on a toilet, in jail, running from a
 /// bull, romantic, scary, standing in fire"). Pick a photo of someone and a situation; Apple's on-device image model draws
-/// that person as a cartoon in it — the same face, hair and outfit, a brand-new picture, nothing uploaded. Another
+/// that person as a cartoon in it — the same face, hair and outfit, a brand-new picture, drawn by Apple (on its servers since iOS 27). Another
 /// version, another look, or "Make it move" hands it to Video Studio for a moving clip.
 struct SceneSwapView: View {
     struct Situation: Identifiable, Hashable { let id: String; let emoji: String; let name: String; let prompt: String }
@@ -48,6 +48,9 @@ struct SceneSwapView: View {
     @State private var photo: UIImage?
     @State private var scene: Situation?
     @State private var look: CartoonMaker.Look = .cartoon
+    @State private var own = ""
+    @State private var ownProblem: String?
+    @State private var checking = false
     @State private var result: UIImage?
     @State private var resultURL: URL?
     @State private var working = false
@@ -57,14 +60,22 @@ struct SceneSwapView: View {
     @State private var errorText: String?
 
     var body: some View {
-        ToolPage(title: "Put Me In…", subtitle: "Put anyone in a funny scene — a plane, jail, a bull chase.", working: working) {
+        ToolPage(title: "Put Me In…", subtitle: "Put anyone in a funny scene — a plane, jail, a bull chase.", working: working, holds: photo != nil) {
             VStack(alignment: .leading, spacing: HandySpacing.s12) {
                 if let why = notReady {
                     Text(L(why))
                         .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).cardStyle(padding: HandySpacing.s12)
                 }
                 photoRow
+                if notReady == nil, let place = CartoonMaker.whereDrawn() { Text(L(place)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("drawn-where") }
                 if photo != nil {
+                    Text(L("Your own scene")).font(HandyFont.bodyStrong)
+                    HStack(spacing: HandySpacing.s8) {
+                        TextField(L("Riding a giant snail through Rome"), text: Binding(get: { own }, set: { own = String($0.prefix(SceneWords.most)); ownProblem = nil })).textFieldStyle(.handy)
+                            .submitLabel(.go).onSubmit { drawOwn() }.accessibilityIdentifier("scene-own")
+                        Button(L("Draw")) { drawOwn() }.compactButton().disabled(working || checking || own.trimmingCharacters(in: .whitespaces).isEmpty).accessibilityIdentifier("scene-own-draw")
+                    }
+                    if let ownProblem { SayText(ownProblem).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
                     ForEach(Self.groups) { g in
                         Text(L(g.title)).font(HandyFont.bodyStrong).padding(.top, 2)
                         HandyFlow(spacing: 8) {
@@ -85,7 +96,7 @@ struct SceneSwapView: View {
                     }.secondaryButton().disabled(working)
                 }
                 if working { ToolProgressBar(label: "Drawing your scene…", showsTime: true) }
-                if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+                if let e = errorText { SayText(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
                 if let r = result { resultCard(r) }
             }
             .padding(.horizontal, HandySpacing.gutter)
@@ -100,7 +111,7 @@ struct SceneSwapView: View {
                               onCompletion: { url in got(url) },
                               onCancellation: { working = false })
         .imagePlaygroundGenerationStyle(look == .illustration ? .illustration : .animation, in: [.animation, .illustration])
-        .handoffPhotos("scenes") { imgs in if let i = imgs.first { take(i) } }
+        .handoffEach("scenes") { take($0) }
     }
 
     private var photoRow: some View {
@@ -133,6 +144,19 @@ struct SceneSwapView: View {
         .cardStyle(padding: HandySpacing.s12)
     }
 
+    /// Their own words, looked at first so Apple's window doesn't open just to say no.
+    private func drawOwn() {
+        guard !checking else { return }
+        checking = true; ownProblem = nil
+        let said = own
+        Task { @MainActor in
+            let why = await SceneWords.problem(said); checking = false
+            guard said == own else { return }
+            if let why { ownProblem = why; return }
+            let t = SceneWords.clean(said); scene = Situation(id: "own", emoji: "✍️", name: t, prompt: t); draw()
+        }
+    }
+
     private func take(_ img: UIImage) {
         photo = img.resized(maxDimension: 1400).normalizedUp(); result = nil; resultURL = nil; errorText = nil
         if scene != nil { draw() }
@@ -151,11 +175,16 @@ struct SceneSwapView: View {
             errorText = "Couldn't draw that one — try another scene or a clearer photo of a face."; return
         }
         result = img
-        let name = scene?.name ?? "Scene"
-        let u = FileManager.default.temporaryDirectory.appendingPathComponent("Tenzy \(name).png")
-        try? FileManager.default.removeItem(at: u)
-        resultURL = (img.pngData().flatMap { try? $0.write(to: u) }) != nil ? u : nil   // Apple's file is temporary
+        resultURL = Self.keep(img, name: scene?.name ?? "Scene")   // Apple's file is temporary
         HandyHaptics.success()
+    }
+
+    /// The drawing as a named PNG that stays until it's saved or shared.
+    static func keep(_ img: UIImage, name: String) -> URL? {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("scene-\(UUID().uuidString)", isDirectory: true)
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        let u = dir.appendingPathComponent("Tenzy \(String(name.map { "/:\\".contains($0) ? " " : $0 }.prefix(40)).trimmingCharacters(in: .whitespaces)).png")
+        return (img.pngData().flatMap { try? $0.write(to: u) }) != nil ? u : nil
     }
 
     /// The picture to Video Studio, which turns it into a moving clip with music and motion.

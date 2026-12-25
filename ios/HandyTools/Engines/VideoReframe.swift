@@ -40,7 +40,7 @@ enum VideoReframe {
             }
             request.finish(with: out, context: nil)
         }
-        comp.renderSize = target
+        comp.renderSize = target; comp.inStandardColor()
         comp.frameDuration = CMTime(value: 1, timescale: CMTimeScale(max(1, min(60, Int(fps.rounded())))))
 
         guard let session = AVAssetExportSession(asset: asset, presetName: AVAssetExportPresetHighestQuality) else { return nil }
@@ -49,22 +49,7 @@ enum VideoReframe {
         session.outputFileType = .mp4
         session.videoComposition = comp
         session.shouldOptimizeForNetworkUse = true
-        let ok: Bool = await withTaskGroup(of: Bool?.self) { group -> Bool in
-            group.addTask { await session.export(); return session.status == .completed }
-            group.addTask {
-                while !Task.isCancelled {
-                    progress?(Double(session.progress))
-                    try? await Task.sleep(nanoseconds: 300_000_000)
-                }
-                return nil
-            }
-            var result = false
-            while let r = await group.next() {
-                if let r { result = r; break }
-            }
-            group.cancelAll()
-            return result
-        }
+        let ok = await ExportGuard.run(session, progress: progress)
         guard ok else { try? FileManager.default.removeItem(at: out); return nil }
         progress?(1)
         return out

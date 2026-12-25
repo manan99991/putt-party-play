@@ -27,21 +27,25 @@ enum DailyBrief {
 
     /// The brief in words: a title, a short body for the notification, and the full lines for the screen.
     static func compose(_ f: Facts, for day: Date, cal: Calendar = .current) -> (title: String, body: String, lines: [String]) {
+        // 22 Dec: in the person's language. The summary was English in all nine.
+        let loc = Localizer.shared.locale
         var lines: [String] = []
         if !f.doses.isEmpty {
-            let times = f.doses.sorted { $0.time < $1.time }.map { "\($0.name) \($0.time.formatted(date: .omitted, time: .shortened))" }
-            lines.append("💊 " + (f.doses.count == 1 ? "Medicine: " : "\(f.doses.count) doses: ") + times.prefix(4).joined(separator: ", ") + (times.count > 4 ? "…" : ""))
+            var at = Date.FormatStyle(date: .omitted, time: .shortened, locale: loc); at.timeZone = cal.timeZone
+            let times = f.doses.sorted { $0.time < $1.time }.map { "\($0.name) \($0.time.formatted(at))" }
+            lines.append("💊 " + (f.doses.count == 1 ? L("Medicine:") : String(format: L("%d doses:"), f.doses.count)) + " " + times.prefix(4).joined(separator: ", ") + (times.count > 4 ? "…" : ""))
         }
         for d in f.due.sorted(by: { $0.date < $1.date }).prefix(3) {
             let days = cal.dateComponents([.day], from: cal.startOfDay(for: day), to: cal.startOfDay(for: d.date)).day ?? 0
-            let when = days < 0 ? "overdue" : days == 0 ? "due today" : days == 1 ? "due tomorrow" : "due in \(days) days"
+            let when = days < 0 ? L("overdue") : days == 0 ? L("due today") : days == 1 ? L("due tomorrow") : String(format: L("due in %d days"), days)
             lines.append("📄 \(d.title)\(d.amount.map { " (\($0))" } ?? "") — \(when)")
         }
-        for b in f.birthdays.prefix(3) { lines.append("🎂 \(b.name)'s birthday \(b.today ? "is today" : "is tomorrow")") }
-        if let s = f.screenshots, let lim = f.screenshotLimit, s > lim { lines.append("🧹 \(s) screenshots — tidy up to your \(lim)") }
-        else if let g = f.freeGB, g < 5 { lines.append("🧹 Only \(g < 10 ? String(format: "%.1f", g) : String(Int(g))) GB free on your phone") }
-        let title = "Your day · " + day.formatted(.dateTime.weekday(.wide).day().month(.abbreviated))
-        let body = lines.isEmpty ? "Nothing pressing today. Tap for the weather and what to wear." : lines.prefix(4).joined(separator: "\n")
+        for b in f.birthdays.prefix(3) { lines.append("🎂 " + String(format: L(b.today ? "%@'s birthday is today" : "%@'s birthday is tomorrow"), b.name)) }
+        if let s = f.screenshots, let lim = f.screenshotLimit, s > lim { lines.append("🧹 " + String(format: L("%1$d screenshots — tidy up to your %2$d"), s, lim)) }
+        else if let g = f.freeGB, g < 5 { lines.append("🧹 " + String(format: L("Only %@ GB free on your phone"), g.formatted(.number.precision(.fractionLength(1)).locale(loc)))) }
+        var date = Date.FormatStyle(locale: loc).weekday(.wide).day().month(.abbreviated); date.timeZone = cal.timeZone
+        let title = L("Your day") + " · " + day.formatted(date)
+        let body = lines.isEmpty ? L("Nothing pressing today. Tap for the weather and what to wear.") : lines.prefix(4).joined(separator: "\n")
         return (title, body, lines)
     }
 
@@ -88,18 +92,46 @@ enum DailyBrief {
         return f
     }
 
-    /// Re-write tomorrow's (or today's) brief with fresh facts. Off → removed.
+    /// How many mornings are written ahead. 23 Dec: only the next one was, so if Tenzy wasn't opened that day (and iPhone
+    /// gave it no time in the background) the summary stopped coming after a single morning.
+    static let ahead = 5
+    static let ids = (0..<ahead).map { $0 == 0 ? id : "\(id)-\($0)" }
+
+    /// The next mornings, soonest first.
+    static func mornings(after now: Date = Date(), hour: Int, minute: Int, cal: Calendar = .current) -> [Date] {
+        let first = nextFire(after: now, hour: hour, minute: minute, cal: cal)
+        return (0..<ahead).compactMap { cal.date(byAdding: .day, value: $0, to: first).flatMap { cal.date(bySettingHour: hour, minute: minute, second: 0, of: $0) } }
+    }
+
+    /// What one of those mornings will say. What the phone looks like now (screenshots, free space) is only true for the next
+    /// one; the last one asks for a visit, because nothing is written after it.
+    static func morning(_ n: Int, facts: Facts, for day: Date, cal: Calendar = .current) -> (title: String, body: String) {
+        var f = facts
+        if n > 0 { f.screenshots = nil; f.screenshotLimit = nil; f.freeGB = nil }
+        let m = compose(f, for: day, cal: cal)
+        return (m.title, n == ahead - 1 ? m.body + "\n" + L("Open Tenzy to keep these coming.") : m.body)
+    }
+
+    /// Re-write the coming mornings with fresh facts. Off → removed.
     @MainActor static func refresh(now: Date = Date()) async {
         let center = UNUserNotificationCenter.current()
-        center.removePendingNotificationRequests(withIdentifiers: [id])
-        guard on, await NotifyPermission.state() == .allowed else { return }
-        let fire = nextFire(after: now, hour: hour, minute: minute)
-        let m = compose(await gather(for: fire), for: fire)
-        let c = UNMutableNotificationContent()
-        c.title = m.title; c.body = m.body; c.sound = .default
-        c.userInfo = ["open": "brief"]
-        let comps = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: fire)
-        try? await center.add(UNNotificationRequest(identifier: id, content: c, trigger: UNCalendarNotificationTrigger(dateMatching: comps, repeats: false)))
+        guard on, await NotifyPermission.state() == .allowed else { center.removePendingNotificationRequests(withIdentifiers: ids); return }
+        // iPhone holds 64 alerts for an app: medicines and bills come before mornings further ahead.
+        let others = await center.pendingNotificationRequests().filter { !ids.contains($0.identifier) }.count
+        let days = mornings(after: now, hour: hour, minute: minute).prefix(max(1, min(ahead, 60 - others)))
+        var made: [UNNotificationRequest] = []
+        for (n, fire) in days.enumerated() {
+            let m = morning(n, facts: await gather(for: fire), for: fire)
+            let c = UNMutableNotificationContent()
+            c.title = m.title; c.body = m.body; c.sound = .default
+            c.userInfo = ["open": "brief"]
+            let comps = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: fire)
+            made.append(UNNotificationRequest(identifier: ids[n], content: c, trigger: UNCalendarNotificationTrigger(dateMatching: comps, repeats: false)))
+        }
+        // Switched off while the facts were being gathered: nothing is booked.
+        center.removePendingNotificationRequests(withIdentifiers: ids)
+        guard on else { return }
+        for r in made { try? await center.add(r) }
     }
 
     /// Today's brief, right now — what tomorrow morning will look like.
@@ -107,7 +139,7 @@ enum DailyBrief {
         let now = Date()
         let m = compose(await gather(for: now), for: now)
         let c = UNMutableNotificationContent()
-        c.title = "Test · " + m.title; c.body = m.body; c.sound = .default
+        c.title = L("Test") + " · " + m.title; c.body = m.body; c.sound = .default
         c.userInfo = ["open": "brief"]
         try? await UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "brief-test-\(UUID().uuidString)", content: c, trigger: nil))
     }

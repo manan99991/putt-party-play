@@ -780,11 +780,10 @@ final class InputTests: XCTestCase {
         try data.write(to: url); defer { try? FileManager.default.removeItem(at: url) }
         let words = try XCTUnwrap(PDFInput.text(from: url))
         XCTAssertTrue(words.contains("Invoice 1042")); XCTAssertTrue(words.contains("Second page"))
-        let pages = PDFInput.pages(from: url)
-        XCTAssertEqual(pages.count, 2)
-        XCTAssertEqual(pages[0].size.width / pages[0].size.height, 612.0 / 792.0, accuracy: 0.01)
-        XCTAssertEqual(max(pages[0].size.width, pages[0].size.height), 2000, accuracy: 2)
-        XCTAssertEqual(PDFInput.pages(from: url, limit: 1).count, 1)
+        let pages = try XCTUnwrap(PDFInput.pages(from: url)), first = try XCTUnwrap(pages.image(0))
+        XCTAssertEqual(pages.count, 2); XCTAssertNotNil(pages.image(1))
+        XCTAssertEqual(first.size.width / first.size.height, 612.0 / 792.0, accuracy: 0.01)
+        XCTAssertEqual(max(first.size.width, first.size.height), 2000, accuracy: 2)
         XCTAssertNil(PDFInput.text(from: FileManager.default.temporaryDirectory.appendingPathComponent("missing-\(UUID().uuidString).pdf")))
     }
 }
@@ -1272,7 +1271,8 @@ final class SmartDescribeTests: XCTestCase {
         XCTAssertEqual(ChainPlanner.timing("on weekdays at 5 pm"), ChainSchedule(hour: 17, minute: 0, days: [2, 3, 4, 5, 6]))
         XCTAssertNil(ChainPlanner.timing("shrink a photo under 1 mb"), "no timing said, no reminder")
         XCTAssertEqual(ChainPlanner.guess("my photo")?.sure, false)
-        XCTAssertEqual(ChainPlanner.guess("collage")?.sure, false)
+        // 24 Dec: "collage" was the second example of a guess. It can only mean one thing and builds just that, so it's sure now; "photo" by itself isn't.
+        XCTAssertEqual(ChainPlanner.guess("collage")?.sure, true); XCTAssertEqual(ChainPlanner.guess("collage")?.chain.collage, true); XCTAssertEqual(ChainPlanner.guess("photo")?.sure, false)
         XCTAssertNotEqual(ChainPlanner.guess("collage")?.chain.id, "photo-collage", "a guessed starter is a copy with its own id")
     }
     func testTheEndingIsReadFromTheRequest() {

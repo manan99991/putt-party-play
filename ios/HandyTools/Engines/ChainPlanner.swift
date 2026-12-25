@@ -1,47 +1,144 @@
 import Foundation
-#if canImport(FoundationModels)
-import FoundationModels
-#endif
-
-/// "Describe it": turn a sentence into a chain of built-in blocks. The on-device language model proposes one where
-/// the phone has it; a deterministic keyword planner covers every other phone and backs the model up. Whatever comes
+/// "Describe it": turn a sentence into a chain of built-in blocks. The rules here read every sentence on every phone;
+/// `PlanModel` reads it too where the phone has a language model, and `PlanKeep` has the last word on both. Whatever comes
 /// back is only ever a list of existing block names with settings, and it is validated before anyone sees it, so
 /// a description can never run anything that isn't already in the app.
 enum ChainPlanner {
     /// `guessed`: the words didn't say enough to be sure, so this is the closest sensible tool rather than an exact match.
     struct Plan { let chain: Chain; let usedModel: Bool; var guessed = false; var cannotDo: [String] = [] }
-    /// What the model said it couldn't do on its last plan (shown with the request-it button).
-    @MainActor static var modelGaps: [String] = []
 
-    /// The rules go first: they are the same on every phone and understand misspelt and half-finished requests. Only
-    /// when they are unsure does the on-device model get a try, and if it has nothing either, the best guess is used.
+    static func sizes(in s: String) -> [(mb: Double, limit: Bool)] { ChainText.sizes(in: s) }
+    /// The size asked for: the one said to be the limit, otherwise the last one.
+    static func size(in s: String) -> Double? { let all = sizes(in: s); return (all.last { $0.limit } ?? all.last)?.mb }
+    static func text(_ mb: Double) -> String { String(format: "%g", mb) }
+
+    /// The rules' own plan for a sentence, without its page and without a model: `PlanModel.said` is what is shown.
     static func plan(_ ask: String) async -> Plan? {
-        let text = ask.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !text.isEmpty else { return nil }
-        let g = guess(text)
-        // 28 Nov (Manan): a rule matching one word ("contact") used to be trusted outright, and the rest of the request
-        // ("backed up", "every 120 days", "via email") was dropped without a word. A rule's tool is only taken as sure when
-        // it covers everything a custom tool could cover and starts from the right kind of thing; otherwise the model
-        // gets a try and the better fit wins, and what's still missing is said in the editor.
-        let rulesCoverAll = g.map { PlanCheck.missing(text, $0.chain).filter(\.supported).isEmpty } ?? false
-        if let g, g.sure, rulesCoverAll, !PlanCheck.startConflict(text, g.chain) { return Plan(chain: g.chain, usedModel: false) }
-        #if canImport(FoundationModels)
-        // The model's idea is only taken when it fits the request at least as well as the rules' guess —
-        // never a photo tool for a request that never mentioned a photo.
-        if #available(iOS 26.0, *), var c = await modelPlan(PlannerWords.tidy(text)),
-           !PlanCheck.startConflict(text, c), PlanCheck.score(text, c) >= (g.map { PlanCheck.score(text, $0.chain) } ?? Int.min) {
-            c.name = ChainText.toolName(ask: text, chain: c)
-            return Plan(chain: c, usedModel: true, cannotDo: await MainActor.run { modelGaps })
+        switch Describe.read(ask) {
+        case .plan(let p): return Plan(chain: p.chain, usedModel: false, guessed: !p.sure, cannotDo: p.not)
+        case .own(_, _, _, let p?): return Plan(chain: p.chain, usedModel: false, guessed: true, cannotDo: p.not)
+        case .ask, .own, .none: return nil
         }
-        #endif
-        // A tool that starts from the wrong kind of thing is never offered as a guess: the person is told what can't be done.
-        guard let g, !PlanCheck.startConflict(text, g.chain) else { return nil }
-        return Plan(chain: g.chain, usedModel: false, guessed: true)
     }
+
+    /// What "Describe it" answers: a tool to build (`chain`), what it can't do of what was asked (`cannot`), or the tool of Tenzy's own that does this
+    /// (`tool`). `elsewhere`: the tool that does the missing part. `unlocks`: a locked PDF's password is asked for when the tool runs.
+    struct Answer { var chain: Chain? = nil; var sure: Bool; var cannot: [String] = []; var tool: PlanCheck.BuiltIn? = nil; var elsewhere: PlanCheck.BuiltIn? = nil; var unlocks = false }
+    private static func quote(_ s: String) -> String { "\u{201C}" + s.prefix(80) + "\u{201D}" }
+
+    /// Every job the sentence names is in the tool, or said to be missing. A tool is only called what was asked when it does it. The same as Android's
+    /// ChainPlanner.answer (24 Dec): change them together.
+    static func answer(_ ask: String) -> Answer {
+        let ask = PlanKeep.digits(ask), whole = ask.trimmingCharacters(in: .whitespacesAndNewlines); if whole.isEmpty { return Answer(sure: false) }
+        let clean0 = PlannerWords.tidy(PlanReader.english(whole)), edge = CharacterSet(charactersIn: ",;. ")
+        // Which way round each job goes is settled first: "take the password off" must never reach a rule as "password".
+        let heard = PlanSaid.hear(clean0, raw: whole), turned = !heard.missing.isEmpty || heard.rest != clean0.trimmingCharacters(in: edge)
+        let text = turned ? heard.rest : whole, own = heard.route.flatMap(ToolRoutes.id).map { PlanCheck.tool($0) }
+        if !heard.missing.isEmpty {
+            let left = PlanReader.read(heard.rest).jobs.map(\.block)
+            // That is all that was asked, or all but the cutting out that the tool does by itself.
+            if left.isEmpty && !PlanSaid.asks(heard.rest) || ["videofx", "scenes", "media"].contains(heard.route) && left.allSatisfy({ $0 == .cutout }) {
+                return own.map { Answer(sure: true, tool: $0) } ?? Answer(sure: false, cannot: heard.missing)
+            }
+        }
+        if let tool = PlanCheck.builtIn(text) {
+            // One tool for one part, steps for the others ("make my recording louder and turn it into text"): the steps are built and the tool is named.
+            let (part, rest) = PlanSaid.apart(text, tool)
+            if !part.isEmpty, !rest.isEmpty { let a = answer(rest); if var c = a.chain { c.name = called(c); return Answer(chain: c, sure: a.sure, cannot: once(heard.missing + part.map(quote) + a.cannot), elsewhere: tool) } }
+            if heard.missing.isEmpty { let o = PlanSaid.second(text, tool); return Answer(sure: true, cannot: o.left, tool: tool, elsewhere: o.other) }
+            return own.map { Answer(sure: true, cannot: [quote(text)], tool: $0, elsewhere: tool) } ?? Answer(sure: false, cannot: heard.missing + ["the rest is a job for one tool: ask for it by itself"])
+        }
+        var plain = text, s = " " + PlannerWords.tidy(PlanReader.english(text)) + " ", extra = heard.missing
+        // Something no step does, beside something they do: the rest is built, and this is named.
+        if PlanComplete.hopeless(s) {
+            let rest = PlanComplete.without(s)
+            // "Add page numbers to a pdf" leaves "to a pdf", which isn't a request for one.
+            let bare = Rx.of(#"\b(?:add|put|insert|include|give|make|write|do|to|on|in|onto|of|from|for|a|an|the|my|this|these|all|and|please|pdfs?|photos?|pictures?|images?|videos?|files?|documents?|recordings?)\b"#).replace(rest, " ")
+            if !PlanSaid.asks(rest) || !bare.contains(where: \.isLetter) { return Answer(sure: false, cannot: extra + PlanComplete.beyond(s)) }
+            extra += PlanComplete.beyond(s).filter { !PlanComplete.beyond(rest).contains($0) }; plain = rest.trimmingCharacters(in: .whitespaces); s = rest
+        }
+        guard let g = guess(plain) else { return Answer(sure: false, cannot: extra + PlanComplete.beyond(s)) }
+        let sure = g.sure
+        if g.chain.steps.contains(where: { $0.only != nil || $0.each == true }) { return Answer(chain: g.chain, sure: sure, cannot: extra) }
+        // Pages, but not which: they're picked by eye on the page made for it. The step would keep them all.
+        if g.chain.combine != true, g.chain.steps.contains(where: { $0.block == .pdfPages && ($0.settings["pages"] ?? "").trimmingCharacters(in: .whitespaces).isEmpty }) { return Answer(sure: true, cannot: extra, tool: PlanCheck.tool("pdfpages")) }
+        let d = PlanComplete.finish(g.chain, ask: plain)
+        // The bar: every step asked for by a word, and the thing named is the thing it starts from.
+        guard let stood = PlanProof.settle(s, PlanKeep.starting(s, d.chain)) else { return Answer(sure: false, cannot: extra + (d.cannot.isEmpty ? [quote(whole)] : d.cannot)) }
+        let done = PlanProof.counted(s, PlanProof.covering(s, stood)), clean = s.trimmingCharacters(in: .whitespaces)
+        // Only a kind of thing was recognised ("a photo"), and the rest is beyond any step: nothing is built, and why is said.
+        if !sure, !PlanComplete.beyond(s).isEmpty { return Answer(sure: false, cannot: extra + d.cannot) }
+        // Every tool that starts from a PDF opens a locked one with its password first, so the password coming off needs no step.
+        let unlocks = heard.route == "pdfprotect" && done.startsWith == .pdf; if unlocks { extra.removeAll { $0 == "taking a password off a PDF" } }
+        let over = PlanSaid.leftOver(clean, done, raw: whole)
+        if over.count == 1, done.steps.count == 1, let b = done.steps.first?.block, b == .speechText || b == .videoShrink, over[0].count >= min(clean.count, 60) { return Answer(sure: false, cannot: [quote(whole)]) }
+        let said0 = extra + d.cannot
+        // The nearest tool to an order nobody understood is a wrong tool: what was asked is said back instead.
+        if !sure, PlanReader.read(clean).jobs.isEmpty, PlanSaid.orders(clean) || whole.unicodeScalars.contains(where: { $0.value > 0x24F && $0.properties.isAlphabetic }) { return Answer(sure: false, cannot: said0.isEmpty ? [quote(whole)] : said0) }
+        // One order, and the plan misses the word that carries it ("make the text in my photo sharper" isn't reading it).
+        if PlanSaid.single(clean), PlanProof.undone(clean, done) || PlanProof.missed(clean, done) { return Answer(sure: false, cannot: said0.isEmpty ? [quote(whole)] : said0) }
+        var out = done
+        // Several photos into one PDF is one file, however the plan was reached.
+        if done.steps.contains(where: { $0.block == .photoPdf }), Rx.of(#"\b(?:one|single|same|a single) pdf\b|\binto one\b"#).hit(clean) { out.combine = true }
+        let left = turned || plain != text ? PlanSaid.leftOver(clean, done) : over
+        var cannot = once(said0 + PlanProof.extras(clean, done) + PlanSaid.dropped(clean, done) + left)
+        if !sure, cannot.isEmpty { cannot = ["exactly what you described (this is the closest)"] }
+        out.name = called(out)
+        return Answer(chain: out, sure: sure, cannot: cannot, elsewhere: unlocks ? nil : own, unlocks: unlocks)
+    }
+    private static func once(_ a: [String]) -> [String] { var seen = Set<String>(); return a.filter { seen.insert($0).inserted } }
+    /// Always named for what it does: named with the person's own words, a wrong tool looked like the right one.
+    static func called(_ c: Chain) -> String { ChainText.autoName(c) }
 
     /// The tool for a sentence, and whether the sentence said enough to be sure of it.
     static func guess(_ ask: String) -> (chain: Chain, sure: Bool)? {
-        let clean = PlannerWords.tidy(ask)
+        let clean = PlannerWords.tidy(PlanReader.english(ask))
+        func named(_ c: Chain) -> Chain { var n = c; n.name = ChainText.toolName(ask: ask, chain: c); return n }
+        if let said = RuleReader.condition(clean), let g = guess(said.rest) {
+            // Only what the rest surely asks for counts: "email it" alone is guessed into a tool of its own.
+            let other = !PlanReader.read(said.without).jobs.isEmpty ? guess(said.without).flatMap { $0.sure ? $0.chain : nil } : nil
+            let sized = size(in: said.rest) != nil
+            if let c = RuleReader.put(said.rule, on: g.chain, except: other, sized: sized) { return (named(c), g.sure) }
+        }
+        if let r = clean.range(of: RuleReader.everyPage, options: .regularExpression) {
+            let photo = (clean[..<r.lowerBound] + " " + clean[r.upperBound...]).replacingOccurrences(of: #"\bpdfs?\b"#, with: "photo", options: .regularExpression)
+            if let g = plainGuess(photo.contains("photo") ? photo : photo + " photo"), g.chain.startsWith == .image, let c = RuleReader.onPages(g.chain) { return (named(c), g.sure) }
+        }
+        if let r = clean.range(of: RuleReader.everyLine, options: .regularExpression),
+           let g = plainGuess(clean[..<r.lowerBound] + " text " + clean[r.upperBound...]), let c = RuleReader.onLines(g.chain) { return (named(c), g.sure) }
+        return plainGuess(ask)
+    }
+
+    /// The tool for a sentence with no conditions in it.
+    private static func plainGuess(_ ask: String) -> (chain: Chain, sure: Bool)? {
+        let clean = PlannerWords.tidy(PlanReader.english(ask)), first = firstGuess(ask, clean)
+        // Every job the words name, not only the first one a rule knows. The first plan stays when it does them all.
+        let read = PlanReader.read(clean), outside = PlanReader.outside(clean)
+        guard let steps = PlanReader.steps(read) else { return outside ? nil : first }
+        if outside, !read.said { return nil }
+        let blocks = Set(steps.map(\.block))
+        // A voice, a celebration, a post or a meme named outright: the reader below knows only the everyday jobs.
+        // Getting ready to post is a step for videos: a photo is changed first, then shared from its own page.
+        let photoFirst = first?.chain.steps.map(\.block) == [.postTo] && steps[0].block.takes == .image && !Rx.of(#"\b(?:videos?|clips?|movies?)\b"#).hit(clean)
+        if !photoFirst, let first, first.sure, first.chain.steps.contains(where: { [.voiceChange, .videoCelebrate, .postTo, .meme, .emojiMosaic].contains($0.block) }) { return first }
+        if let first {
+            let has = Set(first.chain.steps.map(\.block))
+            // A starter that was only the nearest one may do more than was said ("read this letter out loud" isn't a translation).
+            let fits = first.sure && (!read.said || !has.contains(.translate) || blocks.contains(.translate)) || !read.said || has == blocks
+            if first.chain.startsWith == steps[0].block.takes || !read.said, blocks.isSubset(of: has), fits { return (first.chain, first.sure || has == blocks) }
+        }
+        guard var c = validated(Chain(id: UUID().uuidString, name: "", steps: Array(steps.prefix(8)))) else { return first }
+        let many = Rx.of(#"\b(?:photos|pictures|images|receipts|pages|screenshots|scans|these|all|one pdf|single pdf|several|estas|estos|essas|esses|ces|diese|diesen|queste|questi|mis|mes|meine|minhas)\b"#).hit(clean)
+        c.finish = PlanReader.ending(clean) ?? ending(clean)
+        c.schedule = timing(clean)
+        let joins = steps.contains { $0.block == .pdfPages && $0.settings["pages"] == "" } && Rx.of(#"\b(?:merg\w*|join\w*|combin\w*|together|into one|one pdf|single pdf)\b"#).hit(clean)
+        if steps.contains(where: { $0.block == .photoPdf || $0.block == .pdfPages }), joins || first?.chain.combine == true || many && steps.contains(where: { $0.block == .photoPdf }) { c.combine = true }
+        c.name = ChainText.toolName(ask: ask, chain: c)
+        return (c, true)
+    }
+
+    /// The rules' own answer: the first job they recognise.
+    private static func firstGuess(_ ask: String, _ clean: String) -> (chain: Chain, sure: Bool)? {
         if var c = sendAsIs(clean) {       // "email today's screenshots to myself": sent as they are, under its own name
             c.finish = ending(clean) ?? ChainFinish(kind: .mail, to: "")
             c.schedule = timing(clean)
@@ -78,9 +175,11 @@ enum ChainPlanner {
 
     /// "…and email it" / "…then text it": how the tool should end, when the sentence says. nil leaves it at Save or share.
     static func ending(_ clean: String) -> ChainFinish? {
+        if let f = PlanReader.ending(clean) { return f }
         let s = " " + clean + " "
         func has(_ words: [String]) -> Bool { words.contains { s.contains($0) } }
-        if has(["email"]), !has(["email address", "emails", "email and phone", "find the email"]) { return ChainFinish(kind: .mail, to: "") }
+        // 24 Dec: the word alone was enough, so "rewrite this email" ended in "Email it".
+        if PlanKeep.mails.hit(s) { return ChainFinish(kind: .mail, to: "") }
         // "…provide an email address and it will receive my file": an address to send TO, not one to find.
         if has(["email address"]), has(["receive", "send it", "sent to", "send to", "email it", "emailed", "hit send", "mail it"]),
            !has(["find the email", "pull out", "extract"]) { return ChainFinish(kind: .mail, to: "") }
@@ -152,7 +251,7 @@ enum ChainPlanner {
     static func validated(_ chain: Chain) -> Chain? {
         var c = chain
         c.steps = Array(c.steps.prefix(8))
-        guard let first = c.steps.first, c.problem(starting: first.block.takes) == nil else { return nil }
+        guard let first = c.steps.first, c.problem(starting: first.takes) == nil else { return nil }
         return c
     }
 
@@ -178,6 +277,13 @@ enum ChainPlanner {
     /// The tool a sentence asks for, whatever its spelling. nil when it names nothing Tenzy works with.
     static func keywordPlan(_ ask: String) -> Chain? { guess(ask)?.chain }
 
+    /// What it should become, not what it is ("turn a png into a jpg").
+    static func format(_ s: String) -> String {
+        let last = Rx.of(#"\b(?:in ?to|to|as|into|in) (?:an? )?(?:\w+ )?(png|jpe?g|heic)s?\b"#).all(s).last?[1]
+        if let last { return last == "png" ? "PNG" : last == "heic" ? "HEIC" : "JPG" }
+        // "Heic to jpg" names both; one named alone is what's wanted, unless it's what they have.
+        return s.contains("jpg") || s.contains("jpeg") ? "JPG" : s.contains("png") ? "PNG" : "JPG"
+    }
     /// The rules themselves, read from a sentence whose spelling has already been tidied.
     static func rules(_ ask: String) -> Chain? {
         let s = " " + ask.lowercased() + " "
@@ -185,9 +291,12 @@ enum ChainPlanner {
 
         // Just for fun. These requests name exactly what they want, so they are read before anything else.
         let film = has(["video", " clip", "movie", "footage", "live photo"])
+        func said(_ p: String) -> Bool { Rx.of(p).hit(s) }
+        func starter(_ id: String) -> Chain? { ChainTemplates.all.first { $0.id == id }.map { var c = $0; c.id = UUID().uuidString; return c } }
+        if said(#"\b(?:both|two|2) sides\b.{0,50}\b(?:one|same|single|a) (?:page|sheet)\b|\b(?:one|same|single) (?:page|sheet)\b.{0,50}\b(?:both|two) sides\b"#), let c = starter("id-both-sides") { return c }
         if has(["boomerang"]) { return build(ask, [ChainStep(block: .videoLoop, settings: ["style": "snap"])]) }
         // "Post on TikTok", "make it a reel", "upload to YouTube Shorts": made ready for that platform, then the app opens.
-        if let platform = postPlatform(s), !has([" photo", " pic", "picture", "image", "selfie", "screenshot"]),
+        if let platform = postPlatform(s), !has([" qr", " link", " code", "thumbnail", " still ", " photo", " pic", "picture", "image", "selfie", "screenshot"]),
            film || has(["post", "upload", "publish", "share", " put ", " for ", " on ", " to ", " make it", "ready"]) {
             return build(ask, [ChainStep(block: .postTo, settings: ["platform": platform])])
         }
@@ -200,6 +309,13 @@ enum ChainPlanner {
         if has(["slow mo", "slow-mo", "slowmo", "slow motion", "slow it down", "slow down", "half speed"]) { return build(ask, [ChainStep(block: .videoSpeed, settings: ["speed": "slow"])]) }
         if has(["speed up", "speed it up", "sped up", "timelapse", "time lapse", "time-lapse", "fast forward", "double speed", " 2x", " 4x"]) || (film && has(["faster"])) {
             return build(ask, [ChainStep(block: .videoSpeed, settings: ["speed": has([" 4x", "four times", "timelapse", "time lapse", "time-lapse"]) ? "faster" : "fast"])])
+        }
+        if said(#"\b(?:merg\w*|join\w*|combin\w*)\b.*\binto (?:one|a single|1) (?:file|document)\b"#), !has(["photo", "picture", "video", "clip", "recording", "voice", "song", "scan", "screenshot", "image"]), let c = starter("pdf-join") { return c }
+        if said(#"\bfront and back\b.{0,40}\b(?:one|a single|same) (?:picture|photo|image)\b"#) { var c = build(ask, [ChainStep(block: .stripLocation)]); c?.collage = true; return c }
+        if has(["photo", "picture", "image"]), said(#"\b(?:ebay|etsy|vinted|marketplace|craigslist|gumtree|to sell|for sale|online shop)\b"#), let c = starter("photo-sell") { return c }
+        if has(["collage"]) || said(#"\b(?:in|into|as) (?:a |one )?(?:\w+ )?grid\b|\bside by side\b(?!.*(?:before|after))"#) {
+            let faces = said(#"\b(?:blur|hide|cover)\b.{0,20}\bfaces?\b"#) ? [ChainStep(block: .hideSensitive, settings: ["what": "faces"])] : []
+            var c = build(ask, faces + [ChainStep(block: .stripLocation)]); c?.collage = true; return c
         }
         if has(["meme"]) { return build(ask, [ChainStep(block: .meme, settings: ["top": "", "bottom": ""])]) }
         if has(["sticker"]) { return build(ask, [ChainStep(block: .sticker)]) }
@@ -262,9 +378,9 @@ enum ChainPlanner {
             }
             if has(["vertical", "portrait", "9:16", " tall", "story", "stories", "reel", "tiktok"]) { v.append(ChainStep(block: .videoVertical)) }
             if has(["mute", "no sound", "without sound", "without its sound", "remove the sound", "remove sound", "silent"]) { v.append(ChainStep(block: .videoMute)) }
-            if v.isEmpty || has(["shrink", "smaller", "compress", "reduce", "under ", " mb", "email", "whatsapp", "send", "size"]) {
-                let mb = number(near: ["mb", "megabyte"], in: s, before: true) ?? (has(["whatsapp", "chat"]) ? 16 : 25)
-                v.append(ChainStep(block: .videoShrink, settings: ["mb": String(mb)]))
+            if v.isEmpty || has(["shrink", "smaller", "compress", "reduce", "under ", " mb", " kb", "email", "whatsapp", "send", "size"]) {
+                let mb = size(in: s) ?? (has(["whatsapp", "chat"]) ? 16 : 25)
+                v.append(ChainStep(block: .videoShrink, settings: ["mb": text(mb)]))
             }
             return build(ask, v)
         }
@@ -281,9 +397,9 @@ enum ChainPlanner {
             if has(["words", "text from", "text out", "copy the text", "read the pdf"]) { return build(ask, [ChainStep(block: .pdfText)]) }
             var p: [ChainStep] = []
             let join = has(["merge", "join", "combine", "into one"])
-            if join || has(["page ", "pages", "split", "extract"]) { p.append(ChainStep(block: .pdfPages, settings: ["pages": !join && has(["first page"]) ? "1" : ""])) }
-            if has(["shrink", "smaller", "compress", "reduce", "under ", " mb", "email"]) {
-                p.append(ChainStep(block: .pdfShrink, settings: ["mb": String(number(near: ["mb", "megabyte"], in: s, before: true) ?? 5)]))
+            if join || has(["page ", "pages", "split", "extract"]) { p.append(ChainStep(block: .pdfPages, settings: ["pages": join ? "" : has(["first page"]) ? "1" : PlanReader.pages(s)])) }
+            if has(["shrink", "smaller", "compress", "reduce", "under ", " mb", " kb", "email"]) {
+                p.append(ChainStep(block: .pdfShrink, settings: ["mb": text(size(in: s) ?? 5)]))
             }
             let marks = has(["watermark", "confidential", "draft"])
             if has(["password", "lock", "protect", "encrypt", "no print", "can't print", "cannot print", "no copy"]) || marks {
@@ -379,7 +495,7 @@ enum ChainPlanner {
         // Picture jobs, in the order that gives the best result.
         if has(["cut out", "cutout", "remove background", "remove the background", "background", "isolate"]) { steps.append(ChainStep(block: .cutout)) }
         if has(["enhance", "sharpen", "improve", "fix the photo", "better quality", "clearer", "brighten"]) { steps.append(ChainStep(block: .enhance)) }
-        if has(["blur", "hide", "redact", "private", "faces", "face ", "anonym", "censor", "personal", "sensitive", "confidential", "identity"]) { steps.append(ChainStep(block: .hideSensitive)) }
+        if has(["blur", "hide", "redact", "private", "anonym", "censor", "personal", "sensitive", "confidential", "identity"]) || said(#"\b(?:cover\w*|remov\w*|without|no|pixel\w*|mask\w*|block\w*|obscur\w*|protect\w*|black out) .{0,16}\bfaces?\b"#) { steps.append(ChainStep(block: .hideSensitive)) }
         if has(["passport", "id photo", "visa photo", "headshot size"]) { steps.append(ChainStep(block: .passportPhoto, settings: ["country": "us"])) }
         if has(["watermark"]) { steps.append(ChainStep(block: .watermark, settings: ["text": "For verification only"])) }
         // Posting a photo, or taking the personal details out of it, also means leaving behind where it was taken.
@@ -387,17 +503,11 @@ enum ChainPlanner {
         if posting || has(["location", "gps", "exif", "metadata", "safe to share", "safe-to-share", "strip", "personal", "sensitive", "confidential"]) { steps.append(ChainStep(block: .stripLocation)) }
         if has(["35x45", "35 x 45", "pixels", "pixel size", " px"]) { steps.append(ChainStep(block: .resizePhoto, settings: ["size": has(["35x45", "35 x 45"]) ? "413x531" : "600x600"])) }
         if has(["png", "heic", "jpg", "jpeg", "convert", "format"]) {
-            let f = s.contains("png") ? "PNG" : s.contains("heic") ? "HEIC" : "JPG"
+            let f = format(s)
             steps.append(ChainStep(block: .convertImage, settings: ["format": f]))
         }
         if posting || has(["shrink", "smaller", "compress", "reduce", "under ", " mb", " kb", "email", "upload", "size"]) {
-            // "under 50 kb" is common for upload forms; a kilobyte figure wins over the megabyte default.
-            if let kb = number(near: ["kb", "kilobyte"], in: s, before: true) {
-                steps.append(ChainStep(block: .shrinkImage, settings: ["mb": String(Double(kb) / 1000)]))
-            } else {
-                let mb = number(near: ["mb", "megabyte"], in: s, before: true) ?? 2
-                steps.append(ChainStep(block: .shrinkImage, settings: ["mb": String(mb)]))
-            }
+            steps.append(ChainStep(block: .shrinkImage, settings: ["mb": text(size(in: s) ?? 2)]))
         }
         // A PDF comes last: it takes whatever the photo has become.
         if has(["pdf"]) { steps.append(ChainStep(block: .photoPdf)) }
@@ -449,69 +559,6 @@ enum ChainPlanner {
         }
         return nil
     }
-
-    // MARK: on-device model
-
-    #if canImport(FoundationModels)
-    @available(iOS 26.0, *)
-    @Generable struct PlannedStep {
-        @Guide(description: "Exactly one block id from the list in the instructions") var block: String
-        @Guide(description: "Optional single setting value: megabytes for shrinkImage, sentence count for summarize, format for convertImage") var value: String?
-    }
-    @available(iOS 26.0, *)
-    @Generable struct PlannedChain {
-        @Guide(description: "A short name for the tool, under 30 characters") var name: String
-        @Guide(description: "The steps in order, at most 6", .count(1...6)) var steps: [PlannedStep]
-        @Guide(description: "How the result leaves the phone: share, mail, message, or none") var ending: String
-        @Guide(description: "Things the person asked for that no block can do, each in a few plain words; empty when everything is covered") var cannotDo: [String]
-    }
-
-    @available(iOS 26.0, *)
-    private static func modelPlan(_ ask: String) async -> Chain? {
-        guard case .available = SystemLanguageModel.default.availability else { return nil }
-        // 4 Dec (Manan: "a brain that knows what we can do"): every block with what it actually does, so the model maps the
-        // request to real capabilities, picks how it ends, and names honestly anything no block can do.
-        let list = Block.allCases.map { "\($0.rawValue): \($0.does) (takes \($0.takes.label), gives \($0.gives.label))" }.joined(separator: "\n")
-        let instructions = """
-        You design small tools for a phone app by chaining the app's built-in blocks. People describe what they want in \
-        everyday words, sometimes long, rambling or with speech-to-text mistakes: work out what they really mean. \
-        Use only these block ids; each step must accept what the previous step gives:
-        \(list)
-        Cover as much of the request as the blocks allow, in the fewest steps. Never invent a block id. If they want the \
-        result emailed or texted, set ending to mail or message. List in cannotDo anything they asked for that these \
-        blocks cannot do, in plain words.
-        """
-        // Cloud model first when switched on (better at long, rambling asks), then the phone's own model.
-        var planned: PlannedChain? = nil
-        for session in AIEngine.bestSessions(instructions: instructions) {
-            if let o = try? await session.respond(to: ask, generating: PlannedChain.self).content { planned = o; break }
-        }
-        guard let out = planned else { return nil }
-        var steps: [ChainStep] = []
-        for p in out.steps {
-            guard let b = Block(rawValue: p.block) else { return nil }
-            var st = ChainStep(block: b)
-            switch b {
-            case .shrinkImage: st.settings["mb"] = p.value.flatMap(Double.init).map { String($0) } ?? "2"
-            case .summarize: st.settings["sentences"] = p.value.flatMap(Int.init).map(String.init) ?? "3"
-            case .convertImage: st.settings["format"] = (p.value ?? "JPG").uppercased()
-            case .passportPhoto: st.settings["country"] = "us"
-            default: break
-            }
-            steps.append(st)
-        }
-        guard var c = validated(Chain(id: UUID().uuidString, name: String(out.name.prefix(34)), steps: steps)) else { return nil }
-        switch out.ending.lowercased() {
-        case "mail", "email": c.finish = ChainFinish(kind: .mail, to: "")
-        case "message", "text", "sms": c.finish = ChainFinish(kind: .message, to: "")
-        default: c.finish = ending(ask)
-        }
-        c.schedule = c.schedule ?? timing(ask)
-        let gaps = out.cannotDo.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
-        await MainActor.run { modelGaps = gaps }
-        return c
-    }
-    #endif
 }
 
 /// Makes sense of what was typed before the rules read it: fixes misspelt words it knows and expands short forms, so
@@ -537,7 +584,41 @@ enum PlannerWords {
     """).split(separator: " ").map(String.init))
 
     /// Ordinary words that sit one letter away from a word above and must never be "corrected" into it.
-    static let real: Set<String> = Set("carton cosmic spend fasten notion store phone strap plane plate price point their there where which about would could should these those other after before every later thing things something anything everything people person month today tomorrow title state place right light night great small large please thanks really always never maybe while without within between through because again being doing going having making taking getting using wants wanted needs needed friend friends family client clients office house school second flame world paper print".split(separator: " ").map(String.init))
+    static let real: Set<String> = Set("emails space carton cosmic spend fasten notion store phone strap plane plate price point their there where which about would could should these those other after before every later thing things something anything everything people person month today tomorrow title state place right light night great small large please thanks really always never maybe while without within between through because again being doing going having making taking getting using wants wanted needs needed friend friends family client clients office house school second flame world paper print write writes wrote written podcast novel story stories songs words works working walking talking looking looks either rather better letter bigger wrong round around found sounds hands under mouse horse plant plants lights early daily badly quite quiet white black green brown grandma wife husband brother sister mother father boss landlord teacher lunch dinner months hundred thousand twice third seven eight ebay amazon silence silences shorter longer bright brighter darker lighter larger louder quieter slower older younger thinner lecture picnic birthday wedding daughter doctor customer garden kitchen beach forest mountain river ocean music dance breakfast recipe grocery shopping market travel flight hotel ticket money dollar euros pound salary apartment window floor chair letters colour color colors colours yellow orange purple square circle corner middle center front behind below inside outside fourth fifth begin finish close opened paint printed border shape crown heart smile happy silly angry crazy pretty dirty broken fixed heavy least extra enough double triple whole entire parts piece pieces stick stuck laminate mirror shirt shirts cover covers".split(separator: " ").map(String.init)).union(others)
+    /// Real words that stand one slip from a word above and aren't it: "contract" is no contact, "films" are no files. From the commonest words of six
+    /// languages, the same list as Android's.
+    private static let others: [String] = """
+        acciones actin addio aktion alluded arabia auction auctioned auctions audit audited auditing audits backward backyard berichten blanc bland \
+        bleed bleeding bleeds blick blink blinked blinking block blocked blocking blocks brachten bread brewed brightest brightly brightness brighton \
+        captains captives cared caution cautioned cautious cheater cheaters chiese chinoise cinese cleaner cleaners cleanser cleansing cleared cleaver collagen \
+        collapse collapses colleague colleagues college colleges columbus column columnist combing comin companion companions comparaison compares compassion complessa complessi \
+        complesso comprise comprises concert concerted concerti concerto concerts conducts congress connects constant constantes constants contains contamos contatos contents \
+        contests contexts contract contracted contracting contracts contrast contrasted contrasting contrasts contrats convent converge converse convicts convient convierte couvert \
+        covert crean crear dante dealt decade decades decal decide decides delegate delegates delicate depleted descreve detail detalles ditch \
+        ditched ditches ditching dokument doucement drafting dragging draining dreaming drowning durch durchs enfance entrance entrances excess excesses expanse \
+        expel expensive expresses facet facets facts fades fakes fanny fares fases fastened fates fatter feces fester fieles fills \
+        films fines fires fives fixes flames flies formulated foster fostered fostering fosters fotos foyer foyers freud friendlies funky \
+        geist germain germanic germany gorman headphones heide hindu hindus imagines improper improv improvise improvised incite indonesia informaciones informatics \
+        informational informative informato informazione informazioni italia japonesa japoneses joint joints koran korea lanes latter leder ledge leisten leiter \
+        lester letzter letztere letzteres licks liebsten liens lignes likes linen listed lister litter littered lives locating locke lunes \
+        lutter marge massage massages menge mensagens mensajes merle meses monies movin nodes noites nomes noses nummer paces pacte \
+        paige paints pares parte parted partes pasaporte pases passaporte passaporto passed passeport passes passiert pasta pastures pattes peinture \
+        peintures persona personalised personalized personnel peste photons pints pinturas piste pistes plage plages planes planet planets plank planks \
+        planned planning plans platt plotting pointe pointing pointless pointy police polishing ponts portait porter portoghese portrays poser posing \
+        poter potter pourrait primate primates prints profesional profesionales profession professions profissionais profissional project projected projecting projecto projectos projects \
+        prosecuted prosecuting prospect prospects protectors protest protested protesting protests proto provate proyecto proyectos puncture punishing qualify qualifying quantity \
+        quilt quite quitting react reacted reacting reacts ready rebel rebels receitas receives recurring reforming regarding remote repel reporting \
+        resorting retourne retraite retraites revel revere reversal reverted reward rewarded rewarding rewards reworked rewritten riduce rounding ruining runnin \
+        russia russland russlands sacan saeed scant scare scares seize sensibile sequence sequences shade shades shake shakes shale shame \
+        shane shapes shards shark sharks sharp sharper sharpness shave sheen sheep sheer shilling shire shore shores shortest shrine \
+        shrines shrunk sidewalk sidewalks sientes signatories silenced silencing sketchy skill skilled skills smallest smart snare snickers soares societal \
+        sorten sozial soziales space spacex spades spare spares speedy spices spied spill spilled spilling spills stall stalled stalling \
+        stalls stark starling starr starred starring stars startled startling starved starving stell stiles stirling stomp stomping stony stores \
+        storey storm stormed storming storms stormy straps stricken stricter strides strikers strikes striking stripe strives striving stuart stump \
+        stumps summaries suspicion suspicions swamp swamps sweet sweets tablet tablets tackling talks tally tanks teaching teachings thanking tracing \
+        trailing training transaction transactions transition transitioned transitioning transitions translating translational trapping trekking tricking trucking turin unload unloaded unloading \
+        unser unseres unter vista wards webseite weite whine whyte widen widened widening wilde woods works worlds worms
+        """.split(separator: " ").map(String.init)
 
     /// Words too general to tell one starter from another.
     static let plain: Set<String> = Set("photo photos picture pictures image images text video videos into from with that this your mine make turn want need have please some them then just only also file files thing something anything notes words page pages link links code list sheet".split(separator: " ").map(String.init))
@@ -548,7 +629,9 @@ enum PlannerWords {
         for ch in ask.lowercased() {
             if ch >= "a" && ch <= "z" { word.append(ch) } else { out += fix(word); word = ""; out.append(ch) }
         }
-        return out + fix(word)
+        out += fix(word)
+        // A film of the screen is a video, not a sound.
+        return out.contains("screen") ? out.replacingOccurrences(of: #"\bscreen ?recording(s?)\b"#, with: "video$1", options: .regularExpression) : out
     }
 
     /// The words of a sentence: runs of letters, lower case.

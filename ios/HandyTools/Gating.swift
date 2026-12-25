@@ -91,7 +91,7 @@ struct QuotaChip: View {
     var body: some View {
         if !store.isPremium {
             let left = Usage.remaining(name, limit: limit)
-            Text("\(left) of \(limit) left today")
+            Text(L("\(left) of \(limit) left today"))
                 .font(HandyFont.caption)
                 .foregroundStyle(left == 0 ? HandyColor.danger : HandyColor.textSecondary)
         }

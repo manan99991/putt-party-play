@@ -50,9 +50,8 @@ enum CardKit {
 
     static func contact(_ e: Entry) -> CNMutableContact {
         let c = CNMutableContact()
-        let parts = e.card.name.split(separator: " ").map(String.init)
-        c.givenName = parts.first ?? ""
-        c.familyName = parts.count > 1 ? parts.dropFirst().joined(separator: " ") : ""
+        let p = DataGrab.person(e.card.name)
+        c.namePrefix = p.before; c.givenName = p.given; c.middleName = p.middle; c.familyName = p.family; c.nameSuffix = p.after
         c.jobTitle = e.card.title
         c.organizationName = e.card.company
         c.phoneNumbers = e.card.phones.map { CNLabeledValue(label: CNLabelWork, value: CNPhoneNumber(stringValue: $0)) }
@@ -80,14 +79,21 @@ enum CardKit {
         return c?.url
     }
 
-    /// Contacts already on the phone with the same email or number — so a card never makes a duplicate.
+    /// Is this contact the person on the card? Colleagues share a switchboard number and an info@ address (22 Dec: the second one
+    /// from an office was called "already in your Contacts" and never saved), so the names have to agree as well.
+    static func isThem(_ card: String, _ contact: String, byEmail: Bool) -> Bool {
+        if ContactsEngine.nameWords(contact).isEmpty { return byEmail || ContactsEngine.nameWords(card).isEmpty }   // the office's own entry isn't the person
+        return ContactsEngine.namesAgree(card, contact)
+    }
+
+    /// Contacts already on the phone with the same email or number, and a name that agrees — so a card never makes a duplicate.
     static func existing(_ card: DataGrab.Card, in store: CNContactStore = CNContactStore()) -> CNContact? {
         let keys = [CNContactGivenNameKey, CNContactFamilyNameKey, CNContactIdentifierKey] as [CNKeyDescriptor]
         for e in card.emails {
-            if let c = try? store.unifiedContacts(matching: CNContact.predicateForContacts(matchingEmailAddress: e), keysToFetch: keys).first { return c }
+            if let c = try? store.unifiedContacts(matching: CNContact.predicateForContacts(matchingEmailAddress: e), keysToFetch: keys).first(where: { isThem(card.name, "\($0.givenName) \($0.familyName)", byEmail: true) }) { return c }
         }
         for p in card.phones {
-            if let c = try? store.unifiedContacts(matching: CNContact.predicateForContacts(matching: CNPhoneNumber(stringValue: p)), keysToFetch: keys).first { return c }
+            if let c = try? store.unifiedContacts(matching: CNContact.predicateForContacts(matching: CNPhoneNumber(stringValue: p)), keysToFetch: keys).first(where: { isThem(card.name, "\($0.givenName) \($0.familyName)", byEmail: false) }) { return c }
         }
         return nil
     }

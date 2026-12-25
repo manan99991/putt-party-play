@@ -427,7 +427,7 @@ enum Celebrate {
         let top = CGPoint(x: 0.5, y: 0.16), bottom = CGPoint(x: 0.5, y: 0.82)
         guard let frame else { return top }
         let req = VNDetectFaceRectanglesRequest()
-        try? VNImageRequestHandler(cgImage: frame, options: [:]).perform([req])
+        try? VNImageRequestHandler(cgImage: frame, options: [:]).look([req])
         let faces = (req.results ?? []).map(\.boundingBox)        // 0…1, y up
         func covers(_ y: CGFloat) -> Bool { faces.contains { f in (1 - f.maxY) < y + 0.12 && (1 - f.minY) > y - 0.12 } }
         if !covers(top.y) { return top }
@@ -579,6 +579,18 @@ enum Celebrate {
         // Layers
 
         /// Snow with depth: tiny slow flakes far away, a few big soft out-of-focus ones right in front of the lens.
+        /// Where the wind has carried something that began at `x`: one breeze for the whole sky, that swells and drops, with
+        /// nearer things (`z` 1) carried faster. Everything leans the same way at the same moment, so it looks blown, not
+        /// shaken. What leaves on the right comes back in on the left, out of sight.
+        private func blown(_ x: CGFloat, _ y: CGFloat, _ z: CGFloat, _ t: Double) -> CGFloat {
+            let s = CGFloat(t)
+            let carried = W * (0.075 * s + 0.06 * sin(s * 0.9) + 0.018 * sin(s * 2.3 - y / max(1, H) * 3)) * (0.45 + 0.9 * z)
+            let span = W * 1.3
+            var m = (x + W * 0.15 + carried).truncatingRemainder(dividingBy: span)
+            if m < 0 { m += span }
+            return m - W * 0.15
+        }
+
         private func snow(_ t: Double, _ c: CGContext) {
             let n = count(110)
             for i in 0..<n {
@@ -588,7 +600,7 @@ enum Celebrate {
                 let y = loop(r(i, 2), 0.035 + 0.12 * z, t, span: 1.15) * H - H * 0.07
                 let x = loop(r(i, 3), 0.008 + 0.012 * z, t, span: 1.1) * W - W * 0.05
                     + sin(CGFloat(t) * (0.5 + r(i, 4)) + r(i, 5) * 6) * u * (0.02 + 0.05 * z)
-                put(dot(), c, at: CGPoint(x: x, y: y), size: s, alpha: near ? 0.32 : 0.4 + 0.55 * z)
+                put(dot(), c, at: CGPoint(x: blown(x, y, z, t), y: y), size: s, alpha: near ? 0.32 : 0.4 + 0.55 * z)
             }
         }
 
@@ -742,7 +754,7 @@ enum Celebrate {
                 let x = r(i, 44) * W + sin(CGFloat(t) * (0.6 + r(i, 45)) + r(i, 46) * 6) * u * (0.04 + 0.06 * z)
                 let ang = sin(CGFloat(t) * 1.1 + r(i, 47) * 6) * 0.8 + CGFloat(t) * 0.5 * (r(i, 48) - 0.5)
                 let tumble = cos(CGFloat(t) * (1.2 + 2 * r(i, 50)) + r(i, 51) * 6)
-                put(glyph(e[i % e.count]), c, at: CGPoint(x: x, y: y), size: s, angle: ang, sx: max(0.2, abs(tumble)), alpha: 0.55 + 0.45 * z)
+                put(glyph(e[i % e.count]), c, at: CGPoint(x: blown(x, y, z, t), y: y), size: s, angle: ang, sx: max(0.2, abs(tumble)), alpha: 0.55 + 0.45 * z)
             }
         }
 
@@ -891,7 +903,7 @@ enum Celebrate {
                 let x = r(i, 113) * W + sin(CGFloat(t) * (1.2 + r(i, 114) * 1.5) + r(i, 115) * 6) * u * 0.05
                 let flick = 0.5 + 0.5 * sin(CGFloat(t) * (7 + r(i, 116) * 6) + r(i, 117) * 6)
                 let life = max(0, min(1, y / H * 1.5))
-                put(dot(), c, at: CGPoint(x: x, y: y), size: u * (0.012 + 0.02 * z) * (0.7 + 0.3 * flick), alpha: (0.45 + 0.55 * flick) * life, tint: col)
+                put(dot(), c, at: CGPoint(x: blown(x, y, z, t), y: y), size: u * (0.012 + 0.02 * z) * (0.7 + 0.3 * flick), alpha: (0.45 + 0.55 * flick) * life, tint: col)
             }
             c.restoreGState()
         }
@@ -976,7 +988,7 @@ enum Celebrate {
             let lock = NSLock()
         }
         let state = State()
-        return try? await AVMutableVideoComposition.videoComposition(with: asset) { request in
+        let made = try? await AVMutableVideoComposition.videoComposition(with: asset) { request in
             let render = request.renderSize
             var src = request.sourceImage
             // Upright: some phones hand the frame over as recorded (sideways); turn it to match the output.
@@ -1009,6 +1021,7 @@ enum Celebrate {
             }
             request.finish(with: out.cropped(to: CGRect(origin: .zero, size: render)), context: nil)
         }
+        return made?.inStandardColor()
     }
 
     /// A frame with a celebration on it. The light (fireworks, glows, bokeh, embers, sparkle) is added onto the

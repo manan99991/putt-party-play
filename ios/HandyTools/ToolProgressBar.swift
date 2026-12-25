@@ -21,6 +21,7 @@ struct ToolProgressBar: View {
     // re-renders that update `value`, so the estimate keeps counting from the true start.
     @State private var startedAt = Date()
     @State private var spin = false
+    @State private var guess = TimeLeft()
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -52,22 +53,23 @@ struct ToolProgressBar: View {
         .padding(.vertical, 2)
         .animation(.easeInOut(duration: 0.25), value: value)
         .onAppear { spin = true }
+        .onChange(of: value) { _, v in if let v { guess.saw(v, at: Date().timeIntervalSince(startedAt)) } }
     }
 
     private func status(at now: Date) -> String {
         let elapsed = max(0, now.timeIntervalSince(startedAt))
         if let v = value, v > 0.02 {
             let pct = Int((min(max(v, 0), 1)) * 100)
-            if v >= 0.999 { return "Finishing up…" }
+            if v >= 0.999 { return L("Finishing up…") }
             if elapsed > 2 {   // wait for a little signal before estimating, so the number doesn't jump around
-                let remaining = elapsed * (1 - v) / v
-                return remaining < 3 ? "Almost done · \(pct)%" : "About \(clock(remaining)) left · \(pct)%"
+                let remaining = guess.seconds(at: elapsed) ?? elapsed * (1 - v) / v
+                return remaining < 3 ? "\(L("Almost done")) · \(pct)%" : "\(LF("About %@ left", clock(remaining))) · \(pct)%"
             }
             return "\(pct)%"
         }
         // Not measurable: a running clock, so a long wait never looks frozen (10 Dec, on Manan's iPhone "Think it
         // through" sat on a bare spinner for a minute).
-        return elapsed >= 3 ? "Working… \(clock(elapsed))" : "Working…"
+        return elapsed >= 3 ? "\(L("Working…")) \(clock(elapsed))" : L("Working…")
     }
     private func clock(_ s: TimeInterval) -> String {
         let t = Int(s.rounded())
@@ -302,7 +304,7 @@ private struct OutputThumb: View {
             let gen = AVAssetImageGenerator(asset: AVURLAsset(url: url))
             gen.appliesPreferredTrackTransform = true
             gen.maximumSize = CGSize(width: 200, height: 200)
-            guard let cg = try? gen.copyCGImage(at: CMTime(seconds: 0.1, preferredTimescale: 600), actualTime: nil) else { return nil }
+            guard let cg = gen.grab(0.1) else { return nil }
             return UIImage(cgImage: cg)
         }.value
     }
@@ -367,8 +369,14 @@ struct EstimatedProgressBar: View {
     }
     static func status(elapsed: Double, expected: Double) -> String {
         let left = expected - elapsed
-        if left > 1.5 { return "\(L("About")) \(Int(left.rounded()))s \(L("left"))" }
+        if left > 1.5 { return LF("About %@ left", "\(Int(left.rounded())) s") }
         if left > -2 { return L("Almost done…") }
         return "\(L("Taking a little longer than usual")) · \(Int(elapsed.rounded()))s"
     }
+}
+
+/// Under the bar of a job that can take a while. Nothing picked is lost by it.
+struct StopJob: View {
+    let act: () -> Void
+    var body: some View { Button(L("Stop"), action: act).textButton().frame(maxWidth: .infinity).accessibilityIdentifier("job-stop") }
 }

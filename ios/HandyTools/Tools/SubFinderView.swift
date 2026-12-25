@@ -7,12 +7,14 @@ import UserNotifications
 struct SubFinderView: View {
     @State private var busy = false
     @State private var progress: Double = 0
-    @State private var subs: [SubFinder.Sub]? = SubFinderView.saved()?.subs
-    @State private var checkedAt: Date? = SubFinderView.saved()?.at
+    @ObservedObject private var store = SubStore.shared
+    private var subs: [SubFinder.Sub]? { store.subs }
+    @State private var editing: EditSub?
+    @State private var nothing = false
+    private struct EditSub: Identifiable { let id = UUID(); let sub: SubFinder.Sub? }
     @State private var reminded: Set<String> = []
     @State private var note: String?
 
-    private var yearTotal: Double { (subs ?? []).reduce(0) { $0 + $1.perYear } }
 
     var body: some View {
         ToolPage(title: "Subscriptions", subtitle: "Find every subscription you pay for, and what it costs a year", working: busy) {
@@ -22,28 +24,32 @@ struct SubFinderView: View {
                 "See every subscription, what it costs a year, and how to cancel.",
             ])
             PictureIn(title: subs == nil ? "Pick statement screenshots" : "Pick other screenshots", id: "subfinder") { read($0) }
+            Button { editing = EditSub(sub: nil) } label: { Label(L("Add one by hand"), systemImage: "plus").frame(maxWidth: .infinity) }.secondaryButton().accessibilityIdentifier("subfinder-add")
             if subs == nil && !busy { example }
             if busy { ToolProgressBar(value: progress, label: "Reading your statement…") }
-            if let note { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+            if let note { SayText(note).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
             if let subs, !busy {
-                if subs.isEmpty {
+                if nothing || subs.isEmpty {
                     Text(L("No subscriptions found in these screenshots. Try a statement page with a month of card payments.")).font(HandyFont.body)
-                } else {
+                }
+                if !subs.isEmpty {
                     VStack(spacing: 4) {
-                        if let checkedAt {
+                        if let checkedAt = store.at {
                             Text(L("Last checked") + " " + checkedAt.formatted(date: .abbreviated, time: .omitted))
                                 .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
                         }
                         Text(L("You pay about")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
-                        Text(SubFinder.money(yearTotal)).font(HandyFont.display).foregroundStyle(HandyColor.accent)
+                        ForEach(Array(SubFinder.totals(subs).enumerated()), id: \.offset) { _, t in Text(SubFinder.money(t.year, t.currency)).font(HandyFont.display).foregroundStyle(HandyColor.accent) }
                         Text(L("a year for") + " \(subs.count) " + L(subs.count == 1 ? "subscription" : "subscriptions")).font(HandyFont.bodyStrong)
                     }.frame(maxWidth: .infinity).cardStyle()
                     ForEach(subs) { s in row(s) }
+                    ShareButton(item: SubFinder.text(subs)) { Label(L("Share the list"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
                     Text(L("Read from your screenshots on your phone; nothing is uploaded. Prices are what your statement shows."))
                         .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
                 }
             }
         }
+        .sheet(item: $editing) { e in SubEditPage(sub: e.sub) }
     }
 
     /// Before the first check: what the answer looks like, so the page shows its purpose on open (made-up figures,
@@ -70,26 +76,23 @@ struct SubFinderView: View {
         .accessibilityIdentifier("subfinder-example")
     }
 
-    private struct Saved: Codable { var subs: [SubFinder.Sub]; var at: Date }
-    private static let key = "subfinder.last"
-    /// The last check, kept on this phone only, so the answer is still here next time.
-    private static func saved() -> Saved? {
-        guard let d = UserDefaults.standard.data(forKey: key) else { return nil }
-        return try? JSONDecoder().decode(Saved.self, from: d)
-    }
-
     private func row(_ s: SubFinder.Sub) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .firstTextBaseline) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(s.name).font(HandyFont.bodyStrong)
-                    Text(SubFinder.money(s.perMonth) + " " + L("a month") + " · " + SubFinder.money(s.perYear) + " " + L("a year"))
+                    Text((s.rate == .monthly ? "" : SubFinder.money(s.amount, s.currency) + " " + L(s.rate.title).lowercased() + " · ") + SubFinder.money(s.perMonth, s.currency) + " " + L("a month") + " · " + SubFinder.money(s.perYear, s.currency) + " " + L("a year"))
                         .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                    if let w = s.was, w != s.amount {
+                        Text(String(format: L(s.amount > w ? "Went up from %@: %@ more a year" : "Went down from %@: %@ less a year"), SubFinder.money(w, s.currency), SubFinder.money(abs(s.amount - w) * s.rate.perYear, s.currency))).font(HandyFont.micro).foregroundStyle(s.amount > w ? HandyColor.danger : HandyColor.success).fixedSize(horizontal: false, vertical: true)
+                    }
                     if let n = s.next(), n > Date() {
                         Text(L("Next charge about") + " " + n.formatted(date: .abbreviated, time: .omitted)).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
                     }
                 }
                 Spacer()
+                Button { editing = EditSub(sub: s) } label: { Image(systemName: "pencil").frame(width: 40, height: 40).contentShape(Rectangle()) }.buttonStyle(.plain).foregroundStyle(HandyColor.accent).accessibilityLabel(L("Change"))
+                Button { store.remove(s) } label: { Image(systemName: "trash").frame(width: 40, height: 40).contentShape(Rectangle()) }.buttonStyle(.plain).foregroundStyle(HandyColor.textSecondary).accessibilityLabel(L("Delete"))
             }
             HStack(spacing: 8) {
                 Link(destination: SubFinder.howToCancel(s)) { Label(L("How to cancel"), systemImage: "xmark.circle").frame(maxWidth: .infinity) }
@@ -112,11 +115,7 @@ struct SubFinderView: View {
                 progress = Double(i + 1) / Double(images.count)
             }
             let found = SubFinder.find(in: text)
-            subs = found
-            if !found.isEmpty {
-                checkedAt = Date()
-                if let d = try? JSONEncoder().encode(Saved(subs: found, at: Date())) { UserDefaults.standard.set(d, forKey: Self.key) }
-            }
+            nothing = found.isEmpty; store.take(found)
             busy = false
         }
     }
@@ -127,14 +126,60 @@ struct SubFinderView: View {
             let ok = (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])) ?? false
             guard ok else { note = "Notifications are off for Tenzy. Turn them on in Settings to get the reminder."; return }
             let cal = Calendar.current
-            guard let day = cal.date(byAdding: .day, value: -2, to: next), let at = cal.date(bySettingHour: 9, minute: 0, second: 0, of: day), at > Date() else { return }
+            guard let when = SubFinder.reminder(before: next) else { note = "This one renews today, so there's no time left for a reminder. Cancel it now if you don't need it."; return }
+            let at = when.at
             let c = UNMutableNotificationContent()
-            c.title = s.name + " " + L("renews in 2 days")
-            c.body = SubFinder.money(s.amount) + ". " + L("Tap to see how to cancel if you don't need it.")
+            c.title = s.name + " " + L(when.days == 2 ? "renews in 2 days" : when.days == 1 ? "renews tomorrow" : "renews today")
+            c.body = SubFinder.money(s.amount, s.currency) + ". " + L("Tap to see how to cancel if you don't need it.")
             c.sound = .default; c.userInfo = ["open": "subfinder"]
             try? await UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "subfinder-\(s.name)", content: c,
                 trigger: UNCalendarNotificationTrigger(dateMatching: cal.dateComponents([.year, .month, .day, .hour, .minute], from: at), repeats: false)))
             reminded.insert(s.name)
         }
+    }
+}
+
+/// One subscription, typed in or put right.
+private struct SubEditPage: View {
+    let sub: SubFinder.Sub?
+    @State private var name = ""
+    @State private var price = ""
+    @State private var every = PayEvery.monthly
+    @State private var currency = Invoice.localCurrency
+    @State private var next = Date()
+    @State private var known = false
+    @Environment(\.dismiss) private var dismiss
+    private var amount: Double { Amount.parse(price) ?? 0 }
+    var body: some View {
+        NavigationStack {
+            Form {
+                TextField(L("Name"), text: $name).accessibilityIdentifier("sub-name")
+                HStack {
+                    TextField(L("Price"), text: $price).keyboardType(.decimalPad).accessibilityIdentifier("sub-price")
+                    Picker("", selection: $currency) { ForEach(Array(Set(Invoice.currencies + [currency])).sorted(), id: \.self) { Text($0).tag($0) } }.labelsHidden()
+                }
+                Picker(L("How often"), selection: $every) { ForEach(PayEvery.allCases, id: \.self) { Text(L($0.title)).tag($0) } }
+                Toggle(L("I know the next date"), isOn: $known)
+                if known { DatePicker(L("Next charge"), selection: $next, displayedComponents: .date) }
+            }
+            .navigationTitle(L(sub == nil ? "Add one by hand" : "Change")).navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button(L("Cancel")) { dismiss() } }
+                ToolbarItem(placement: .confirmationAction) { Button(L("Keep"), action: keep).disabled(name.trimmingCharacters(in: .whitespaces).isEmpty || amount <= 0).accessibilityIdentifier("sub-keep") }
+            }
+        }
+        .onAppear {
+            guard let s = sub, name.isEmpty else { return }
+            name = s.name; price = Amount.typed(s.amount); every = s.rate; currency = s.currency ?? currency; if let n = s.next() { next = n; known = true }
+        }
+    }
+    private func keep() {
+        let n = name.trimmingCharacters(in: .whitespaces), svc = SubFinder.service(for: n)
+        var s = sub ?? SubFinder.Sub(name: n, amount: amount, yearly: false, lastCharged: nil, times: 1, cancelURL: svc?.cancel.flatMap(URL.init(string:)), known: svc != nil)
+        if s.amount != amount { s.was = sub == nil ? nil : s.amount }
+        s.name = n; s.amount = amount; s.every = every; s.yearly = every == .yearly; s.currency = currency; s.byHand = true
+        // The date of the last charge that makes the next one fall on the day given.
+        if known { s.lastCharged = PayEvery.before(next, every) } else { s.lastCharged = nil }
+        SubStore.shared.put(s, for: sub?.name); dismiss()
     }
 }

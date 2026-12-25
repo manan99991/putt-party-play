@@ -15,17 +15,22 @@ enum DataGrab {
         var payment = ""         // how it was paid, when the receipt says
         var taxRate: Double?     // e.g. 6.25 for "Sales Tax 6.25%"
         var lines: [Line] = []
+        var off = 0.0            // discounts taken off the lines
+        var added = false        // no line names a total: this one is the lines added up, and isn't taken for granted
+        var doubt = false        // the total may begin with a misread currency sign, and nothing on the receipt settles it
         static func == (a: Receipt, b: Receipt) -> Bool { a.merchant == b.merchant && a.total == b.total && a.items.map(\.0) == b.items.map(\.0) }
     }
     struct Card: Equatable { var name = ""; var title = ""; var company = ""; var phones: [String] = []; var emails: [String] = []; var website = ""; var address = "" }
-    struct Event: Equatable { var title = ""; var start: Date?; var end: Date?; var location = ""; var notes = ""; var url = "" }
+    struct Event: Equatable { var unsure = false; var title = ""; var start: Date?; var end: Date?; var location = ""; var notes = ""; var url = "" }
 
     // MARK: detect
 
-    static func detect(_ text: String) -> Kind {
+    static func detect(_ given: String) -> Kind {
+        let text = ReceiptWords.prepared(given)
         let lower = text.lowercased()
         let lines = text.split(whereSeparator: \.isNewline).map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
         let moneyLines = lines.filter { $0.range(of: moneyPattern, options: .regularExpression) != nil }.count
+        if headedTable(lines) { return .table }
         if lower.range(of: #"\b(total|subtotal|amount due|balance due|change|cash|visa|mastercard|receipt|thank you for)\b"#, options: .regularExpression) != nil, moneyLines >= 2 { return .receipt }
         let emails = matches(#"[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}"#, in: text, options: .caseInsensitive).count
         let phones = phoneNumbers(in: text).count
@@ -36,12 +41,23 @@ enum DataGrab {
         return .text
     }
 
+    /// Straight columns under a heading row ("Item  Qty  Price  Total"), with nothing that only a till prints: a table, not a receipt.
+    static func headedTable(_ lines: [String]) -> Bool {
+        guard lines.count >= 3, let h = lines.prefix(3).firstIndex(where: { l in
+            let c = columns(l).map { $0.lowercased() }
+            return c.count >= 3 && c.filter { ["item", "items", "qty", "quantity", "price", "unit price", "amount", "total", "description", "product", "name", "cost", "date", "category", "units", "sku"].contains($0) }.count >= 2 && !l.contains(where: \.isNumber)
+        }) else { return false }
+        let under = lines[(h + 1)...], wide = columns(lines[h]).count
+        guard under.count >= 2, Double(under.filter { abs(columns($0).count - wide) <= 1 }.count) >= 0.6 * Double(under.count) else { return false }
+        return lines.joined(separator: "\n").lowercased().range(of: #"\b(subtotal|sales tax|visa|mastercard|amex|debit|cash|change due|receipt|invoice|thank you)\b"#, options: .regularExpression) == nil
+    }
+
     // MARK: receipt
 
     /// A price: "$12.50", "1,234.56", "1.234,56" — or a whole-number currency grouped in thousands, the way
     /// rupiah, won, yen and dong are printed ("60.000", "Rp 25.000", "1,250,000"). Dates and phone numbers
     /// ("11.02.2019", "555.123.4567") are not prices.
-    static let moneyPattern = #"(?:[$€£₹¥₩]|USD|EUR|GBP|INR|CAD|AUD|IDR|Rp\.?)?\s?-?(?:(?<![\d.,/])\d{1,3}(?:[,.]?\d{3}){0,3}[.,]\d{2}\b(?![.,/]\d)|(?<![\d.,])\d{1,3}(?:[.,]\d{3})+(?![.,]?\d))"#
+    static let moneyPattern = #"(?:R\$|[$€£₹¥₩]|USD|EUR|GBP|INR|CAD|AUD|IDR|Rp\.?)?\s?-?(?:(?<![\d.,/])\d{1,3}(?:[,.]?\d{3}){0,3}[.,]\d{2}\b(?![.,/]\d)|(?<![\d.,])\d{1,3}(?:[.,]\d{3})+(?![.,]?\d))"#
 
     /// Words that head a receipt but aren't the shop's name.
     private static let notAShop = #"^(receipt|sales receipt|cash receipt|receipt example|invoice|tax invoice|bill|from|bill to|ship to|sold to|customer( name| address)?|logo|date.*|invoice (number|no\.?)|receipt (number|no\.?|#)|description|qty|thank you.*|welcome.*|copy|duplicate|original)$"#
@@ -64,7 +80,41 @@ enum DataGrab {
         return out
     }
 
-    static func receipt(_ text: String) -> Receipt {
+    /// The receipt as read, in whatever language it's printed. On a rupee receipt whose numbers don't agree, a "7" in front of an amount may
+    /// be the ₹ sign: the reading in which the lines, the tax and the total agree is the right one, and without one the total is doubted.
+    static func receipt(_ given: String) -> Receipt {
+        let text = ReceiptWords.prepared(given)
+        var r = parsed(text)
+        // A 7 most of all; and, as Android's reader gave for the same photos, a 1 or another digit. Only when the sums then agree.
+        for d in ["7", "1", "2", "4", "3"] {
+            let sevens = ReceiptWords.signs(text, digit: d); guard !sevens.isEmpty else { continue }
+            if agrees(r), !r.added {
+                // It adds up as printed. If it also adds up with the digit taken for the sign, nothing on the paper decides: it's asked.
+                // The other amounts show their sign (as ₹, R, F…) and every one without starts with a 7: then the 7 is the sign.
+                if d == "7", ReceiptWords.onlySevensLackASign(text), case let other = parsed(ReceiptWords.without(sevens, in: text)), agrees(other), !other.added { r = other; break }
+                if d == "7", let t = r.total, String(format: "%.2f", t).hasPrefix("7"), case let other = parsed(ReceiptWords.without(sevens, in: text)), agrees(other), other.total != r.total { r.doubt = true }
+                break
+            }
+            if sevens.count <= (d == "7" ? 7 : 4), let better = (1..<(1 << sevens.count)).sorted(by: { $0.nonzeroBitCount > $1.nonzeroBitCount }).lazy
+                .map({ m in parsed(ReceiptWords.without(sevens.indices.filter { m >> $0 & 1 == 1 }.map { sevens[$0] }, in: text)) }).first(where: { agrees($0) && !$0.added }) { r = better; break }
+            else if sevens.count > (d == "7" ? 7 : 4), case let all = parsed(ReceiptWords.without(sevens, in: text)), agrees(all), !all.added { r = all; break }
+            else if d == "7", let t = r.total, String(format: "%.2f", t).hasPrefix("7") { r.doubt = true }
+        }
+        if let c = ReceiptWords.currency(given) { r.currency = c }
+        return r
+    }
+    /// Something on the receipt bears the total out: the lines add up to it, or the subtotal and tax do.
+    static func agrees(_ r: Receipt) -> Bool {
+        guard let t = r.total, t > 0 else { return false }
+        let items = r.lines.map(\.amount).reduce(0, +), extra = (r.tax ?? 0) + (r.tip ?? 0)
+        let near = { (a: Double) in abs(a - t) <= 0.02 }
+        if !r.lines.isEmpty { return near(items) || near(items + extra) || near(items - r.off) || near(items - r.off + extra) || abs(items + extra - r.off - t) <= 0.5 && isWhole(t) }
+        if let s = r.subtotal { return near(s + extra) || near(s + extra - r.off) }
+        return false
+    }
+    private static func isWhole(_ t: Double) -> Bool { abs(t - t.rounded()) < 0.001 }     // rounded to a full rupee, yen or franc at the till
+
+    private static func parsed(_ text: String) -> Receipt {
         var r = Receipt()
         let lines = text.split(whereSeparator: \.isNewline).map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
         let flat = lines.map { ocrDigits(columns($0).joined(separator: " ")) }
@@ -72,8 +122,10 @@ enum DataGrab {
         // The shop: right after "From", else the first top line that names a business, else the first plain line.
         // A business name can sit below a logo, a title or (in a screenshot) the browser bar: look a little further
         // for one that says it's a business, but take a plain line only from the very top.
-        let topCells = lines.prefix(25).map { columns($0).first ?? $0 }
-        let firstCells = Array(topCells.prefix(10))
+        // A line with a price on it is something bought, never the shop: "COFFEE  $3.25" was once taken for one. (23 Dec)
+        let priced = lines.map { $0.range(of: moneyPattern, options: .regularExpression) != nil }
+        let topCells = lines.prefix(min(25, priced.firstIndex(of: true) ?? 25)).map { columns($0).first ?? $0 }
+        let firstCells = zip(lines, priced).prefix(10).filter { !$0.1 }.map { columns($0.0).first ?? $0.0 }
         func shopLike(_ l: String) -> Bool {
             let low = l.lowercased().trimmingCharacters(in: CharacterSet(charactersIn: " :#"))
             return l.count > 2 && l.range(of: moneyPattern, options: .regularExpression) == nil && l.range(of: #"^\d"#, options: .regularExpression) == nil
@@ -92,13 +144,18 @@ enum DataGrab {
         // Day or month first? A date on the receipt that can only be one way decides (26/02/2019 → day first);
         // else where the receipt is from (ringgit, GST, VAT, pounds, euros, rupees print day first).
         let order = numericDateOrder(in: text)
-        let dayFirst: Bool? = order ?? (text.range(of: #"\bRM\s?\d|SDN\.?\s?BHD|\bGST\b|\bVAT\b|£|€|₹|\bS/B\b"#, options: [.regularExpression, .caseInsensitive]) != nil ? true : nil)
+        let dayFirst: Bool? = order ?? (text.range(of: #"\bRM\s?\d|SDN\.?\s?BHD|\bGST\b|\bVAT\b|£|€|₹|\bS/B\b"#, options: [.regularExpression, .caseInsensitive]) != nil ? true : ReceiptWords.dayFirst(text))
         func receiptDates(_ l: String) -> [Date] {
             let printed = printedDates(in: l, dayFirst: dayFirst)
             return printed.isEmpty ? calendarDates(in: l) : printed
         }
         r.date = dated.first { $0.lowercased().contains("date") && !receiptDates($0).isEmpty }.flatMap { receiptDates($0).first }
             ?? dated.lazy.compactMap { receiptDates($0).first }.first
+        // A receipt isn't from the future: where the date can be read both ways and this way it would be, it's the other way.
+        if order == nil, let d = r.date, d > Date().addingTimeInterval(86_400) {
+            let other = dated.lazy.compactMap { l in printedDates(in: l, dayFirst: !(dayFirst ?? monthsSecond)).first }.first
+            if let other, other <= Date().addingTimeInterval(86_400), abs(other.timeIntervalSince(d)) < 400 * 86_400 { r.date = other }
+        }
         if let m = matches(#"(?:receipt|invoice|order|transaction|ticket)\s*(?:#|no\.?|number|num)\s*[:#]?\s*[A-Z0-9][A-Z0-9-]{2,}"#, in: flat.joined(separator: "\n"), options: .caseInsensitive).first,
            let id = matches(#"[A-Z0-9][A-Z0-9-]{2,}$"#, in: m, options: .caseInsensitive).first { r.number = id }
         let low = text.lowercased()
@@ -125,6 +182,8 @@ enum DataGrab {
             // (10 Dec: "TOTAL AMOUNT 235.85" in the summary beat "TOTAL AMOUNT DUE 250.00").
             if raw.range(of: #"\b(gst|tax|vat)\s*(summary|analysis|breakdown)\b"#, options: [.regularExpression, .caseInsensitive]) != nil { summary = true; continue }
             if summary, raw.range(of: #"\b(cash|tendered|change|paid|card|visa)\b"#, options: [.regularExpression, .caseInsensitive]) == nil { continue }
+            // A shop's registration number isn't an amount ("CNPJ 12.345.678/0001-90").
+            if raw.range(of: #"\b(cnpj|cpf|cif|nif|siret|siren|abn|gstin|fssai|ust-?id(-?nr)?|steuer-?nr|uid|(vat|tax|gst|hst) (no|reg|id))\b|\bCHE-?\s?\d"#, options: [.regularExpression, .caseInsensitive]) != nil { continue }
             // A percentage is a rate, never a price ("Sales Tax 6.25%  9.06").
             let rate = matches(#"\d{1,2}(?:[.,]\d{1,3})?\s?%"#, in: raw).first
             let l = raw.replacingOccurrences(of: #"\d{1,2}(?:[.,]\d{1,3})?\s?%"#, with: " ", options: .regularExpression)
@@ -148,6 +207,8 @@ enum DataGrab {
                 r.tax = (r.tax ?? 0) + amt
                 if let rate { r.taxRate = Double(rate.replacingOccurrences(of: "%", with: "").replacingOccurrences(of: ",", with: ".").trimmingCharacters(in: .whitespaces)) }
             }
+            else if lowLabel.range(of: #"^\W*(?:\w+ )?(discounts?|coupons?|savings?|you saved|less)\b"#, options: .regularExpression) != nil { r.off += abs(amt); continue }
+            else if lowLabel.range(of: #"^\W*rounding\b"#, options: .regularExpression) != nil { continue }
             else if lowLabel.range(of: #"\b(tip|gratuity)\b"#, options: .regularExpression) != nil { r.tip = amt }
             else if lowLabel.range(of: #"\btotal\b.*\b(due|payable)\b"#, options: .regularExpression) != nil, amt > 0 { strongTotal = max(strongTotal ?? 0, amt) }
             else if lowLabel.range(of: #"\b(balance due|balance|amount due)\b"#, options: .regularExpression) != nil { if amt > 0 { balance = amt } }
@@ -162,6 +223,8 @@ enum DataGrab {
             else if lowLabel.range(of: #"\b(change|baki)\b"#, options: .regularExpression) != nil { change = amt; continue }
             else if lowLabel.range(of: #"\b(cash|tendered|tunai)\b"#, options: .regularExpression) != nil { tendered = amt; continue }
             else if lowLabel.range(of: #"\b(visa|mastercard|amex|card|auth|approval|paid)\b"#, options: .regularExpression) != nil { continue }
+            // The whole total again, under it: how it was paid ("EFTPOS  $78.45"), not one more thing bought.
+            else if !r.items.isEmpty, amt == strongTotal ?? r.total { continue }
             else if label.filter(\.isLetter).count >= 2, amt > 0, label.split(separator: " ").count <= 9,
                     lowLabel.range(of: #"\b(due date|p\.?o\.?|invoice|receipt (date|number|#))\b"#, options: .regularExpression) == nil {
                 // "1  Front and rear brake cables  100.00  100.00": quantity, item, price of one, line amount.
@@ -178,8 +241,8 @@ enum DataGrab {
             if r.total == nil || (r.total.map { abs($0 - paid) > 0.01 && ($0 > t || $0 == 0) } ?? false) { r.total = paid }
         }
         if r.total == nil { r.total = balance }
-        if r.total == nil, let s = r.subtotal { r.total = s + (r.tax ?? 0) + (r.tip ?? 0) }
-        if r.total == nil, !r.items.isEmpty { r.total = r.items.map(\.1).reduce(0, +) }
+        if r.total == nil, let s = r.subtotal { r.total = s + (r.tax ?? 0) + (r.tip ?? 0); r.added = true }
+        if r.total == nil, !r.items.isEmpty { r.total = r.items.map(\.1).reduce(0, +); r.added = true }
         return r
     }
 
@@ -242,11 +305,14 @@ enum DataGrab {
 
     /// A plain sentence when the numbers on the receipt don't agree, so a misread is caught before it's filed.
     static func check(_ r: Receipt) -> String? {
+        if r.doubt { return "Check this total: the currency sign may have been read as a 7. Compare it with the receipt." }
+        if r.added { return "No line on it says which is the total, so this is the lines added up. Check it against the receipt." }
+        if agrees(r) { return nil }
         let items = r.lines.map(\.amount).reduce(0, +)
         func money(_ v: Double) -> String { String(format: "%@%.2f", r.currency.isEmpty ? "" : r.currency, v) }
         if !r.lines.isEmpty, let s = r.subtotal, abs(items - s) > 0.02 { return "The items add up to \(money(items)), but the subtotal says \(money(s)). Check the lines below against the photo." }
         if let s = r.subtotal, let t = r.total, abs(s + (r.tax ?? 0) + (r.tip ?? 0) - t) > 0.02 { return "Subtotal plus tax comes to \(money(s + (r.tax ?? 0) + (r.tip ?? 0))), but the total says \(money(t))." }
-        if r.subtotal == nil, r.tax == nil, !r.lines.isEmpty, let t = r.total, abs(items - t) > 0.02 { return "The items add up to \(money(items)), but the total says \(money(t))." }
+        if r.subtotal == nil, !r.lines.isEmpty, let t = r.total, abs(items - t) > 0.02 { return "The items add up to \(money(items)), but the total says \(money(t))." }
         return nil
     }
 
@@ -255,9 +321,10 @@ enum DataGrab {
     /// only marked. Pure, so it is tested.
     static func entryProblems(_ r: Receipt) -> (block: String?, unsure: Set<String>) {
         var unsure = Set<String>()
-        if r.merchant.trimmingCharacters(in: .whitespaces).isEmpty { unsure.insert("shop") }
+        if r.merchant.trimmingCharacters(in: .whitespaces).isEmpty || ExpenseCheck.isPlaceholder(r.merchant) { unsure.insert("shop") }
         if r.date == nil { unsure.insert("date") }
         guard let t = r.total, t > 0 else { unsure.insert("total"); return ("No total was found. Type it in from the receipt before adding.", unsure) }
+        if ExpenseCheck.taxImpossible(r.tax, total: t) { unsure.insert("tax"); return ("The tax is too big for this total. One of the two was read wrong: check them against the receipt.", unsure) }
         if let warn = check(r) { unsure.insert("total"); return (warn, unsure) }
         return (nil, unsure)
     }
@@ -278,13 +345,33 @@ enum DataGrab {
     /// One row for an expense sheet.
     /// Reads like a receipt or invoice: at least two money amounts and a total, tax, paid or card line — and not a
     /// weekly board (day names across the top).
-    static func looksLikeReceipt(_ text: String) -> Bool {
+    static func looksLikeReceipt(_ given: String) -> Bool {
+        let text = ReceiptWords.prepared(given)
         let lines = text.split(whereSeparator: \.isNewline).map(String.init)
         let money = lines.filter { $0.range(of: #"\d[.,]\d{2}\b"#, options: .regularExpression) != nil }.count
         let low = text.lowercased()
         let words = low.range(of: #"\b(total|subtotal|amount|tax|vat|gst|paid|cash|change|visa|mastercard|amex|debit|credit|balance|receipt|invoice)\b"#, options: .regularExpression) != nil
         let days = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"].filter { low.range(of: "\\b\($0)\\b", options: .regularExpression) != nil }.count
-        return money >= 2 && words && days < 4
+        return money >= 2 && words && days < 4 && !statementOrMenu(low, lines)
+    }
+
+    static let typeIt = "Tenzy can't read this receipt: its language or its print. Type the shop, the date and the total from the photo."
+    /// Three priced lines or more and a sign of a shop (a currency, a tax number), and not one word a receipt is known by.
+    static func unreadableReceipt(_ given: String) -> Bool {
+        let text = ReceiptWords.prepared(given), lines = text.split(whereSeparator: \.isNewline).map(String.init)
+        guard !looksLikeReceipt(given), lines.filter({ $0.range(of: moneyPattern, options: .regularExpression) != nil }).count >= 4 else { return false }
+        return ReceiptWords.isRupee(text) && !headedTable(lines)
+    }
+
+    /// A bank or card statement (many dated lines, or its own words) or a menu (many prices and nothing totalled): full of amounts, and
+    /// never one purchase. (23 Dec, from the Android check: both were offered as receipts, ready to be added.)
+    static func statementOrMenu(_ low: String, _ lines: [String]) -> Bool {
+        if low.range(of: #"\b(statement (period|date|balance|of account)|account (summary|statement)|(opening|closing|beginning|ending|previous|available) balance|minimum payment)\b"#, options: .regularExpression) != nil { return true }
+        let priced = lines.filter { $0.range(of: #"\d[.,]\d{2}\b"#, options: .regularExpression) != nil }
+        let dated = priced.filter { $0.range(of: #"^\s*(\d{1,2}[/.-]\d{1,2}([/.-]\d{2,4})?|\d{4}-\d{2}-\d{2}|(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? \d{1,2}|\d{1,2} (jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec))\b"#, options: [.regularExpression, .caseInsensitive]) != nil }
+        if dated.count >= 4, dated.count * 2 >= priced.count { return true }
+        let totalled = low.range(of: #"\b(sub-?\s?total|total|amount (due|paid)|balance due|to pay|paid|change( due)?|visa|mastercard|amex|receipt|invoice)\b"#, options: .regularExpression) != nil
+        return priced.count >= 6 && !totalled
     }
 
     static func expenseRow(_ r: Receipt) -> String {
@@ -327,6 +414,32 @@ enum DataGrab {
         return out
     }
 
+    /// Words on a card that are nobody's name and no company: a social handle, a label, a template's own filler ("Company
+    /// Name", "Your slogan here"), a slogan. 21 Dec, Manan's cards: names came out as Instagram handles, and "TAGLINE GOES
+    /// HERE" or a slogan was saved as the company.
+    enum CardNoise { case handle, label, filler, slogan }
+    static func cardNoise(_ raw: String) -> CardNoise? {
+        let t = raw.trimmingCharacters(in: .whitespaces)
+        func has(_ p: String) -> Bool { t.range(of: p, options: [.regularExpression, .caseInsensitive]) != nil }
+        let net = "(?:instagram|insta|ig|facebook|fb|twitter|tiktok|linkedin|snapchat|youtube|pinterest|behance|dribbble|whatsapp|wechat|telegram|skype|threads|github)"
+        if t.contains("@") && !t.contains(" ") || has(#"^@\s*\S+"#) || has("^\(net)\\s*[:/@|-]") || has("^\(net)\\s+\\S+$") || has("^\(net)$") { return .handle }
+        // One run-together word with an underscore, a leading slash or trailing numbers: brightpath_co, /sarahdesigns, janedoe88.
+        if !t.contains(" "), has(#"^/?[a-z0-9.]*_[a-z0-9._]*$"#) || has(#"^/[a-z0-9._-]{3,}$"#) || t.range(of: #"^[a-z.]{4,}\d{1,4}$"#, options: .regularExpression) != nil { return .handle }
+        if has(#"^(?:tel|telephone|phone|mobile|mob|cell|office|direct|fax|e-?mail|web|website|address|addr|p|t|m|f|e|w|a|scan me|scan here|follow us|find us|visit us|call us|contact|contact us|hours|open)\s*[:.]?$"#) { return .label }
+        if has(#"\blorem\b|\bipsum\b|\b(?:goes|go) here\b|^(?:insert|enter|add)\s+(?:your|company|name|logo|text)"#)
+            || has(#"^(?:your|the|my)?\s*(?:company|business|brand|studio|full|first|last|sur|sample|client|job|position|tag\s*line|slogan|motto|logo|real|website|street|city|state|address)\s*(?:name|title|tagline|slogan|logo|position|address|line\s*\d?|here|text|state|zip)?(?:\s+(?:here|surname|tagline|slogan|text))?$"#)
+                && has(#"name|title|slogan|tag\s*line|motto|logo|here|position|address|\btext\b"#)
+            || has(#"^(?:your|name)\s+(?:name|surname|here|last\s*name|company|business|logo|slogan|tagline)(?:\s+(?:here|name))?$"#) { return .filler }
+        let words = t.lowercased().split { !($0.isLetter || $0 == "'" || $0 == "’") }.map(String.init)
+        guard words.count >= 3 else { return has(#"^(?:since|est\.?|established)\s+\d{4}$"#) ? .slogan : nil }
+        if has(#"\b(?:inc|llc|llp|ltd|limited|gmbh|corp|plc)\b\.?$"#) { return nil }
+        let talk: Set<String> = ["your", "you", "we", "our", "us", "we're", "you're", "that", "is", "are", "every", "always", "where", "when", "because", "makes", "making",
+                                 "it", "it's", "just", "never", "more", "than", "since", "with"]
+        if words.contains(where: talk.contains) || t.hasSuffix("!") || t.hasSuffix("?") || t.hasSuffix(".") && words.count >= 4 { return .slogan }
+        if t.hasPrefix("\"") || t.hasPrefix("“") || t.hasPrefix("'") && t.hasSuffix("'") { return .slogan }
+        return nil
+    }
+
     static func card(_ text: String) -> Card {
         var c = Card()
         let cells = cardCells(text)
@@ -361,10 +474,22 @@ enum DataGrab {
         } else if let ci = cells.firstIndex(where: { $0.text.range(of: cityLine, options: .regularExpression) != nil }) {
             c.address = cells[ci].text; addressCells.insert(ci)
         }
-        let candidates = cells.indices.filter { !addressCells.contains($0) && !isContact(cells[$0].text) && cells[$0].text.filter(\.isLetter).count >= 2 }
+        // A slogan-shaped line is still the company when it spells the company's own web or email address.
+        func bare(_ s: String) -> String { s.lowercased().filter { $0.isLetter || $0.isNumber } }
+        var hosts: [String] = c.emails.compactMap { $0.split(separator: "@").last.map(String.init) }
+        hosts.append(c.website.lowercased().replacingOccurrences(of: #"^(?:https?://)?(?:www\.)?"#, with: "", options: .regularExpression))
+        let ownNames: [String] = hosts.compactMap { $0.split(separator: ".").first.map { bare(String($0)) } }.filter { $0.count >= 4 }
+        func noise(_ t: String) -> Bool {
+            switch cardNoise(t) {
+            case nil: return false
+            case .slogan: return !ownNames.contains(bare(t))
+            default: return true
+            }
+        }
+        let candidates = cells.indices.filter { !addressCells.contains($0) && !isContact(cells[$0].text) && cells[$0].text.filter(\.isLetter).count >= 2 && !noise(cells[$0].text) }
         func cell(_ i: Int) -> String { cells[i].text }
         let companyWord = #"\b(inc|llc|llp|plc|ltd|limited|gmbh|ag|sa|corp|corporation|incorporated|co\.|company|group|studio|studios|labs|partners|agency|solutions|technologies|technology|consulting|robotics|systems|bank|university|college|school|academy|institute|hospital|clinic|dental|medical|health|healthcare|pharmacy|design|media|realty|properties|law|associates|& co|enterprises|holdings|industries|international|global|services|ventures|capital|foods|motors|builders|construction|restaurant|cafe|café|bakery|salon|spa|fitness|foundation|church|hotel|travel|insurance|logistics|electric|plumbing|auto|automotive|software|networks|analytics|digital|marketing|communications|productions|records|publishing|press|architects|engineering|energy|pharma|biotech|bio)\b"#
-        let personLike = #"^(?:dr\.?\s+|mr\.?\s+|mrs\.?\s+|ms\.?\s+)?[A-Z][a-zA-Z'’.-]+(?: [A-Z][a-zA-Z'’.-]+){1,3}(?:,?\s+(?:phd|ph\.d\.|md|m\.d\.|dds|dmd|esq\.?|cpa|mba|rn|jr\.?|sr\.?|ii|iii|pe|pmp|cfa))*$"#
+        let personLike = #"^(?:dr\.?\s+|mr\.?\s+|mrs\.?\s+|ms\.?\s+)?[A-Z][a-zA-Z'’.-]+(?: [A-Z][a-zA-Z'’.-]+){1,3}(?:,?\s+(?i:phd|ph\.d\.|md|m\.d\.|dds|dmd|esq\.?|cpa|mba|rn|jr\.?|sr\.?|ii|iii|pe|pmp|cfa))*$"#
         // The company's name usually matches its email address: sarah@brightpath.co → "BrightPath"; tom@blueoceanrealty.com
         // → "BLUE OCEAN" + "REALTY" printed on two lines.
         let generic: Set<String> = ["gmail", "yahoo", "outlook", "hotmail", "icloud", "aol", "proton", "protonmail", "live", "msn", "me", "mac", "gmx", "mail"]
@@ -380,7 +505,9 @@ enum DataGrab {
                     joined += squash(cell(idx))
                     // A person's own name is never the company, even on a personal domain (jane@janedoe.com).
                     let looksLikeAPerson = cell(idx).range(of: personLike, options: .regularExpression) != nil && cell(idx).range(of: companyWord, options: [.regularExpression, .caseInsensitive]) == nil
-                    if looksLikeAPerson && len == 1 { continue }
+                    // …unless someone else is named on the card: "Every Little Thing" over "Nina Park" at everylittlething.com.
+                    let someoneElse = candidates.contains { $0 != idx && cell($0).range(of: personLike, options: .regularExpression) != nil && cell($0).range(of: titleWords, options: [.regularExpression, .caseInsensitive]) == nil }
+                    if looksLikeAPerson && len == 1 && !((joined == domain || domain.count >= 5 && joined.hasPrefix(domain)) && someoneElse) { continue }     // "Brightwave Solar" at brightwave.com, over "Maria Lopez"
                     if joined == domain || (len == 1 && domain.count >= 5 && joined.hasPrefix(domain)) {
                         domainCompany = Array(candidates[start..<(start + len)]); break search
                     }
@@ -410,23 +537,54 @@ enum DataGrab {
             c.company = name
         }
         let rest = candidates.filter { $0 != ti && !companyParts.contains($0) }
-        c.name = rest.first { cell($0).range(of: personLike, options: .regularExpression) != nil }.map(cell)
-            ?? rest.first { cell($0).range(of: #"^[A-Za-z][A-Za-z'’.-]*(?: [A-Za-z][A-Za-z'’.-]*){1,3}$"#, options: .regularExpression) != nil }.map(cell)
-            ?? rest.first.map(cell) ?? ""
+        // The person: the line that agrees with their email address (sarah.oconnor@…) before any other name-shaped line.
+        let mailbox = (c.emails.first?.split(separator: "@").first).map { $0.lowercased() } ?? ""
+        let mailLetters = mailbox.filter(\.isLetter)
+        func agrees(_ i: Int) -> Bool {
+            let w = cell(i).lowercased().split(separator: " ").map { $0.filter(\.isLetter) }.filter { $0.count >= 3 }
+            return mailLetters.count >= 3 && w.contains { mailLetters.contains($0) }
+        }
+        let people = rest.filter { cell($0).range(of: personLike, options: .regularExpression) != nil }
+        let plain = #"^\p{L}[\p{L}'’.-]*(?: \p{L}[\p{L}'’.-]*){1,3}$"#
+        func ordinary(_ i: Int) -> Bool { cell(i).range(of: #"\b(?:the|of|and|to|in|for|a|an|on|at|by)\b"#, options: [.regularExpression, .caseInsensitive]) != nil }
+        c.name = (people.first(where: agrees) ?? people.first ?? rest.first { cell($0).range(of: plain, options: .regularExpression) != nil && !ordinary($0) }
+                  ?? rest.first { cell($0).split(separator: " ").count <= 5 && agrees($0) }).map(cell) ?? ""
+        if c.name.isEmpty {
+            // No readable name printed: first.last@ spells it, unless it's a shared mailbox.
+            let parts = mailbox.split(whereSeparator: { $0 == "." || $0 == "_" })
+            let shared: Set<String> = ["info", "hello", "contact", "sales", "support", "office", "admin", "team", "mail", "hi", "help", "billing", "service", "your", "name", "first", "last"]
+            if parts.count == 2, parts.allSatisfy({ p in p.count >= 2 && p.allSatisfy(\.isLetter) && !shared.contains(String(p)) }) { c.name = parts.map { $0.capitalized }.joined(separator: " ") }
+        }
         return c
+    }
+
+    /// A name in its parts: "Dr. Mia Lopez, DDS" is Mia Lopez, a doctor. The letters after a name were filed as the family name (24 Dec).
+    static func person(_ name: String) -> (before: String, given: String, middle: String, family: String, after: String) {
+        let letters = #"(?i)^(?:jr|sr|ii|iii|iv|esq|dds|dmd|dvm|ph\.?d|cpa|cfa|pmp|rn|psy\.?d|pharm\.?d|mba|b\.?sc|m\.?sc|ll\.?[bm])\.?$|^(?-i:M\.?D|J\.?D|P\.?E|MA|BA|FRCS|OBE)\.?$"#
+        var w = name.replacingOccurrences(of: ",", with: " ").split(separator: " ").map(String.init), after: [String] = [], before: [String] = []
+        while w.count > 1, let l = w.last, l.range(of: letters, options: .regularExpression) != nil { after.insert(w.removeLast(), at: 0) }
+        while w.count > 1, let f = w.first, f.range(of: #"(?i)^(?:dr|mr|mrs|ms|miss|prof|rev)\.?$"#, options: .regularExpression) != nil { before.append(w.removeFirst()) }
+        var family = w.count > 1 ? w.removeLast() : ""
+        // "Maria de la Cruz", "Jan van den Berg": the small words belong to the family name.
+        let small: Set<String> = ["de", "la", "las", "los", "del", "da", "do", "dos", "das", "di", "van", "von", "den", "der", "ter", "bin", "ibn", "al", "el", "le", "du", "st", "st."]
+        while !family.isEmpty, w.count > 1, let l = w.last, small.contains(l.lowercased()) { family = w.removeLast() + " " + family }
+        // "Jane R. Doe": the letter is a middle name, not part of the first one.
+        var middle: [String] = []
+        while w.count > 1, let l = w.last, l.range(of: #"^\p{L}\.?$"#, options: .regularExpression) != nil { middle.insert(w.removeLast(), at: 0) }
+        return (before.joined(separator: " "), w.joined(separator: " "), middle.joined(separator: " "), family, after.joined(separator: " "))
     }
 
     static func vcard(_ c: Card) -> String {
         var v = ["BEGIN:VCARD", "VERSION:3.0"]
-        let parts = c.name.split(separator: " ").map(String.init)
-        v.append("N:\(parts.last ?? "");\(parts.dropLast().joined(separator: " "));;;")
-        v.append("FN:\(c.name)")
-        if !c.company.isEmpty { v.append("ORG:\(c.company)") }
-        if !c.title.isEmpty { v.append("TITLE:\(c.title)") }
+        let p = person(c.name)
+        v.append("N:\(VCardText.safe(p.family));\(VCardText.safe(p.given));\(VCardText.safe(p.middle));\(VCardText.safe(p.before));\(VCardText.safe(p.after))")
+        v.append("FN:\(VCardText.safe(c.name))")
+        if !c.company.isEmpty { v.append("ORG:\(VCardText.safe(c.company))") }
+        if !c.title.isEmpty { v.append("TITLE:\(VCardText.safe(c.title))") }
         for p in c.phones { v.append("TEL;TYPE=WORK,VOICE:\(p)") }
         for e in c.emails { v.append("EMAIL;TYPE=WORK:\(e)") }
         if !c.website.isEmpty { v.append("URL:\(c.website.hasPrefix("http") ? c.website : "https://" + c.website)") }
-        if !c.address.isEmpty { v.append("ADR;TYPE=WORK:;;\(c.address.replacingOccurrences(of: ",", with: "\\,"));;;;") }
+        if !c.address.isEmpty { v.append("ADR;TYPE=WORK:;;\(VCardText.safe(c.address));;;;") }
         v.append("END:VCARD")
         return v.joined(separator: "\r\n")
     }
@@ -476,13 +634,33 @@ enum DataGrab {
     private static let eventWords = #"\b(dinner|party|festival|fest|concert|conference|workshop|meetup|meet-up|gala|fair|night|show|class|webinar|seminar|summit|expo|exhibition|tournament|match|game|race|run|walk|market|sale|launch|celebration|ceremony|service|wedding|birthday|reunion|fundraiser|auction|screening|recital|performance|tour|events?|dating|brunch|lunch|breakfast|open house|camp|retreat|talk|lecture)\b"#
     private static let venueWords = #"\b(hall|ballroom|auditorium|center|centre|park|theat(er|re)|stadium|arena|club|hotel|church|temple|school|library|room|gallery|museum|studio|bar|cafe|café|restaurant|garden|plaza|square|pavilion|venue|campus|field|beach)\b"#
     private static let timeRange = #"(\d{1,2})(?::(\d{2}))?\s*(am|pm|a\.m\.|p\.m\.)?\s*(?:-|–|—|to|until|till)\s*(\d{1,2})(?::(\d{2}))?\s*(am|pm|a\.m\.|p\.m\.)"#
+    private static let bareTimes = #"(?<![\d:./,$€£-])([01]?\d|2[0-3]):([0-5]\d)(?!:?\d|[%.]\d)(?:\s*(?:-|–|—|to|until|till)\s*([01]?\d|2[0-3]):([0-5]\d)(?!:?\d))?"#
+    /// "2:30" for the dentist is the afternoon; "02:30", "9:30" and "19:45" are what they say.
+    private static func plainTime(_ h: String, _ m: String) -> (Int, Int)? {
+        guard let hh = Int(h), let mm = Int(m) else { return nil }
+        return ((1...6).contains(hh) && !h.hasPrefix("0") ? hh + 12 : hh, mm)
+    }
     private static let oneTime = #"\b(\d{1,2})(?::(\d{2}))?\s*(am|pm|a\.m\.|p\.m\.)"#
 
+    /// The one weekday a line names, when it gives no date in figures: 1 for Sunday.
+    private static func weekday(_ l: String) -> Int? {
+        let found = Rx.of(#"(?i)(?<!\p{L})(sun|mon|tue|wed|thu|fri|sat)(?:s|nes|rs|ur)?(?:day)?(?!\p{L})"#).all(l).map { $0[1].lowercased() }
+        guard found.count == 1, !Rx.of(#"(?i)(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\p{L}*\.? ?\d|\d(?:st|nd|rd|th)?(?: of)? ?(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)|\d{1,2}[./-]\d{1,2}"#).hit(l) else { return nil }
+        return ["sun", "mon", "tue", "wed", "thu", "fri", "sat"].firstIndex(of: found[0]).map { $0 + 1 }
+    }
+    private static func squash(_ s: String) -> String { s.lowercased().filter { $0.isLetter || $0.isNumber } }
     /// An event from a poster, flyer or invite. `heights` (each piece of text → its printed height, from the
     /// photo) lets the biggest words become the title, the way a person reads a poster.
     static func event(_ text: String, heights: [String: CGFloat] = [:], now: Date = Date()) -> Event {
         var e = Event()
         // Stock watermarks are read in pieces ("utterstoc", "hutterstock") stuck to real words: cut them out.
+        // "14 days from Nov 28" is 12 December. A line whose day isn't certain gives none: never the day it's counted from.
+        var guessed: Set<String> = [], counted = false
+        let text = text.split(separator: "\n", omittingEmptySubsequences: false).map { l -> String in
+            let r = DayCount.read(String(l), now: now); counted = counted || r.counted
+            if r.unclear { guessed.insert(squash(r.text)) }
+            return r.text
+        }.joined(separator: "\n")
         let lines = text.split(whereSeparator: \.isNewline).map { stripWatermark(String($0)).trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty && !isWatermark($0) }
         // Posters set the day and time between bullets and icons ("WHEN× © 9PM • 12 MARCH"): read them as spaces.
         let flat = lines.map { columns($0).joined(separator: " ").replacingOccurrences(of: #"[•·×©®™|◆●▪︎★☆]+"#, with: " ", options: .regularExpression)
@@ -499,7 +677,8 @@ enum DataGrab {
             return (hh, mm)
         }
         var startHM: (Int, Int)?, endHM: (Int, Int)?
-        let joined = flat.joined(separator: "\n")
+        let certain = guessed.isEmpty ? flat : flat.filter { !guessed.contains(squash($0)) }; e.unsure = !guessed.isEmpty
+        let joined = certain.joined(separator: "\n")
         if let re = try? NSRegularExpression(pattern: timeRange, options: .caseInsensitive),
            let m = re.firstMatch(in: joined, range: NSRange(joined.startIndex..., in: joined)) {
             func g(_ i: Int) -> String? { Range(m.range(at: i), in: joined).map { String(joined[$0]) } }
@@ -509,14 +688,20 @@ enum DataGrab {
                   let m = re.firstMatch(in: joined, range: NSRange(joined.startIndex..., in: joined)) {
             func g(_ i: Int) -> String? { Range(m.range(at: i), in: joined).map { String(joined[$0]) } }
             startHM = hm(g(1) ?? "", g(2), g(3))
-        }
+        } else if let m = Rx.of(bareTimes).find(joined) {
+            // "9:30 - 11:00" and "9:30" with no am or pm. (24 Dec: the time was left out and the day came back whole.)
+            startHM = plainTime(m[1], m[2])
+            if !m[3].isEmpty { endHM = plainTime(m[3], m[4]); if let a = startHM, let b = endHM, a.0 >= 12, b.0 < 12, b.0 + 12 > a.0 { endHM = (b.0 + 12, b.1) } }
+        } else if let m = Rx.of(#"(?i)(?<!\p{L})(noon|midday|midnight)(?!\p{L})"#).find(joined) { startHM = m[1].lowercased() == "midnight" ? (0, 0) : (12, 0) }
         var day: Date?
         var dayLine: Int?
-        for (i, l) in flat.enumerated() where !l.lowercased().contains("rsvp") && !l.lowercased().contains("deadline") {
-            if let d = dateMatches(in: l).first?.date { day = d; dayLine = i; break }
+        for (i, l) in flat.enumerated() where !l.lowercased().contains("rsvp") && !l.lowercased().contains("deadline") && !guessed.contains(squash(l)) {
+            if let d = dateMatches(in: l, daysFirst: true).first?.date { day = d; dayLine = i; break }
         }
-        if day == nil, let d = dateMatches(in: joined).first?.date { day = d }
+        if day == nil, let d = dateMatches(in: joined, daysFirst: true).first?.date { day = d }
         if day == nil, let d = monthDay(in: joined, now: now) { day = d }
+        // "Before 5pm Saturday" is a Saturday: a weekday that's named, with no date beside it, is the next one of that name.
+        if let i = dayLine, let d = day, let named = weekday(flat[i]), cal.component(.weekday, from: d) != named { day = cal.nextDate(after: cal.startOfDay(for: now).addingTimeInterval(-1), matching: DateComponents(weekday: named), matchingPolicy: .nextTime) ?? d }
         if var d = day {
             // "Saturday Oct 20" with no year is the next one, never one already gone.
             if !hasYear, d < cal.startOfDay(for: now), let next = cal.date(byAdding: .year, value: 1, to: d) { d = next }
@@ -534,14 +719,20 @@ enum DataGrab {
             }
         }
 
+        // How to reach them is never where it is: "Call 555-0142 to book a place", "RSVP at 415 555 0199".
+        func reach(_ l: String) -> Bool {
+            l.range(of: #"^\W*(?:call|phone|tel|text|ring|whatsapp|rsvp|fax|mobile|cell|contact|e-?mail)\b"#, options: [.regularExpression, .caseInsensitive]) != nil
+                || l.range(of: #"(?:\+?\d[\s().-]?){9,}|@"#, options: .regularExpression) != nil && l.range(of: #"\b(?:street|st|avenue|ave|road|rd|lane|ln|hall|park|square|drive|way|plaza)\b"#, options: [.regularExpression, .caseInsensitive]) == nil
+        }
         // Where: a labelled place, else a line with a street address, else one that names a venue.
-        let labelled = flat.first { $0.range(of: #"^(where|location|venue|place|at)\b[:\s]"#, options: [.regularExpression, .caseInsensitive]) != nil }
+        let labelled = flat.first { $0.range(of: #"^(where|location|venue|place|at)\b[:\s]"#, options: [.regularExpression, .caseInsensitive]) != nil && !reach($0) }
         if let l = labelled {
             e.location = l.replacingOccurrences(of: #"^(where|location|venue|place|at)\b[:\s-]*"#, with: "", options: [.regularExpression, .caseInsensitive]).trimmingCharacters(in: .whitespaces)
         } else if let det = try? NSDataDetector(types: NSTextCheckingResult.CheckingType.address.rawValue),
-                  let l = flat.first(where: { det.firstMatch(in: $0, range: NSRange($0.startIndex..., in: $0)) != nil }) {
+                  let l = flat.first(where: { !reach($0) && det.firstMatch(in: $0, range: NSRange($0.startIndex..., in: $0)) != nil }) {
             e.location = l
-        } else if let l = flat.first(where: { $0.range(of: venueWords, options: [.regularExpression, .caseInsensitive]) != nil && dateMatches(in: $0).isEmpty }) {
+        } else if let l = flat.first(where: { v in !reach(v) && v.range(of: venueWords, options: [.regularExpression, .caseInsensitive]) != nil && dateMatches(in: v).isEmpty
+                    && flat.contains { $0 != v && !reach($0) && dateMatches(in: $0).isEmpty } }) {      // "Book Club" and nothing else but the day: that's what it is, not where
             e.location = l
         }
         if e.location == e.location.uppercased() { e.location = e.location.capitalized }
@@ -567,6 +758,13 @@ enum DataGrab {
             e.title = flat.indices.filter(plain).first { flat[$0].range(of: eventWords, options: [.regularExpression, .caseInsensitive]) != nil }.map { flat[$0] }
                 ?? flat.indices.first(where: plain).map { flat[$0] } ?? lines.first ?? "Event"
         }
+        // A list of things to do isn't one event: it's the line the day came from, never one line's name with another's day.
+        let listed = text.split(separator: "\n").filter { $0.range(of: #"^\s*(?:[-–•*☐]|\[ ?\]|\d{1,2}[.)])\s+\S"#, options: .regularExpression) != nil }
+        if listed.count >= 2, let i = dayLine, listed.contains(where: { squash(String($0)) == squash(flat[i]) }) {
+            var t = flat[i].replacingOccurrences(of: #"^\s*(?:[-–•*☐]|\[ ?\]|\d{1,2}[.)])\s+"#, with: "", options: .regularExpression)
+            if counted { t = t.replacingOccurrences(of: #",?\s*on [A-Z][a-z]+ \d{1,2},? \d{4}"#, with: "", options: .regularExpression) }
+            e.title = t.prefix(1).uppercased() + t.dropFirst(); if e.location != "", !squash(flat[i]).contains(squash(e.location)) { e.location = "" }
+        }
         // Poster capitals read as a normal title ("Speed Dating DINNER" → "Speed Dating Dinner").
         e.title = e.title.split(separator: " ").map { w in w.count > 3 && w == w.uppercased() ? w.capitalized : String(w) }.joined(separator: " ")
 
@@ -582,7 +780,7 @@ enum DataGrab {
             if low.range(of: #"[$€£₹]\s?\d|\bfree\b|price|ticket|admission|entry|rsvp|contact|call|@|www\.|dress|bring|parking|doors"#, options: .regularExpression) != nil { key.append(String(tidy)) }
             else if l.split(separator: " ").count >= 4 { more.append(String(tidy)) }
         }
-        e.notes = (key + more).prefix(8).joined(separator: "\n")
+        e.notes = (key + more).joined(separator: "\n")
         return e
     }
 
@@ -650,10 +848,19 @@ enum DataGrab {
     /// The table as rows of cells, every row padded to the same width — what the grid preview and the
     /// Excel export use. `ragged` counts rows that had fewer cells than the widest row.
     static func tableRows(_ text: String) -> (rows: [[String]], ragged: Int) {
-        let rows = text.split(whereSeparator: \.isNewline).map { columns(String($0)) }.filter { !$0.isEmpty }
+        let rows = tableCells(text)
         let width = rows.map(\.count).max() ?? 0
         let ragged = rows.filter { $0.count < width }.count
         return (rows.map { $0 + Array(repeating: "", count: max(0, width - $0.count)) }, ragged)
+    }
+    /// The table's own lines. What stands above a table with columns (the phone's clock, a page's title) and below it (a page number) isn't a
+    /// row of it: a line there with one cell is left out. A list with one column keeps every line.
+    static func tableCells(_ text: String) -> [[String]] {
+        let rows = text.split(whereSeparator: \.isNewline).map { columns(String($0)) }.filter { !$0.isEmpty }
+        func clock(_ r: [String]) -> Bool { r[0].range(of: #"^\d{1,2}:\d{2}(\s?[AP]M)?$"#, options: [.regularExpression, .caseInsensitive]) != nil && r.dropFirst().allSatisfy { $0.count <= 5 } }
+        let wide = rows.filter { $0.count >= 2 && !clock($0) }.count
+        guard wide >= 2, wide * 2 > rows.count, let first = rows.firstIndex(where: { $0.count >= 2 && !clock($0) }), let last = rows.lastIndex(where: { $0.count >= 2 }) else { return rows }
+        return Array(rows[first...last])
     }
 
     /// Receipt lines as spreadsheet rows (header first), money as plain numbers.
@@ -678,8 +885,13 @@ enum DataGrab {
     }
     static func formatRate(_ v: Double) -> String { v == v.rounded() ? String(Int(v)) : String(format: "%g", v) }
 
+    /// The table for pasting into a spreadsheet: one tab between cells. 22 Dec: it was the CSV with every comma turned into a tab, so
+    /// "1,200" or "Smith, John" landed in two columns and everything after it moved along.
+    static func tableTSV(_ text: String) -> String {
+        tableRows(text).rows.map { $0.map { $0.replacingOccurrences(of: #"[\t\r\n]+"#, with: " ", options: .regularExpression) }.joined(separator: "\t") }.joined(separator: "\n")
+    }
     static func tableCSV(_ text: String) -> String {
-        let rows = text.split(whereSeparator: \.isNewline).map { columns(String($0)) }.filter { !$0.isEmpty }
+        let rows = tableCells(text)
         let width = rows.map(\.count).max() ?? 0
         return rows.map { r in (r + Array(repeating: "", count: max(0, width - r.count))).map(csv).joined(separator: ",") }.joined(separator: "\n")
     }
@@ -734,6 +946,8 @@ enum DataGrab {
     }
     /// true when some numeric date on the page can only be day-first (a first number over 12), false when one can
     /// only be month-first, nil when nothing settles it.
+    /// The phone's own region writes the day first.
+    static var monthsSecond: Bool { !(DateFormatter.dateFormat(fromTemplate: "MMdd", options: 0, locale: .current) ?? "MM").hasPrefix("M") }
     static func numericDateOrder(in text: String) -> Bool? {
         guard let re = try? NSRegularExpression(pattern: #"(?<![\d/.-])(\d{1,2})[/.-](\d{1,2})[/.-](\d{4}|\d{2})(?![\d/])"#) else { return nil }
         let ns = text as NSString
@@ -757,8 +971,21 @@ enum DataGrab {
         }
     }
 
-    private static func dateMatches(in text: String) -> [(date: Date, duration: TimeInterval)] {
+    /// `daysFirst`: what names a day comes before a bare time ("before 5pm Saturday" was read as 5 pm today).
+    private static func dateMatches(in text: String, daysFirst: Bool = false) -> [(date: Date, duration: TimeInterval)] {
+        if daysFirst, let det = try? NSDataDetector(types: NSTextCheckingResult.CheckingType.date.rawValue) {
+            let all = det.matches(in: text, range: NSRange(text.startIndex..., in: text)), bare = #"(?i)^\W*(?:at |um |à |alle |a las |às )?\d{1,2}(?:[:.h]\d{0,2})?\s*(?:[ap]\.?m\.?|uhr|h)?\W*$"#
+            let days = all.filter { m in Range(m.range, in: text).map { text[$0].range(of: bare, options: .regularExpression) == nil } ?? false }
+            if !days.isEmpty { return days.compactMap { m in m.date.map { ($0, m.duration) } } }
+        }
         guard let det = try? NSDataDetector(types: NSTextCheckingResult.CheckingType.date.rawValue) else { return [] }
         return det.matches(in: text, range: NSRange(text.startIndex..., in: text)).compactMap { m in m.date.map { ($0, m.duration) } }
+    }
+}
+
+/// Words inside a contact card: a comma or a semicolon in "Smith, Jones & Co; Ltd" would otherwise end the field there.
+enum VCardText {
+    static func safe(_ s: String) -> String {
+        s.replacingOccurrences(of: "\\", with: "\\\\").replacingOccurrences(of: ",", with: "\\,").replacingOccurrences(of: ";", with: "\\;").replacingOccurrences(of: #"\r?\n"#, with: "\\\\n", options: .regularExpression)
     }
 }
