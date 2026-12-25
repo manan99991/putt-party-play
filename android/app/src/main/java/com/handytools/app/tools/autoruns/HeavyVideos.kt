@@ -116,14 +116,18 @@ object HeavyVideos {
     }
 
     /** [uri] encoded again at [bitrate] in [mime] (sound kept as it is), into the cache. null if the phone couldn't. */
-    suspend fun encode(ctx: Context, uri: Uri, bitrate: Int, mime: String, progress: (Double) -> Unit = {}, constant: Boolean = false, /** Smaller frame sides by this factor ("Smallest"), or null for the same size. */ scale: Float? = null): File? {
+    suspend fun encode(ctx: Context, uri: Uri, bitrate: Int, mime: String, progress: (Double) -> Unit = {}, constant: Boolean = false, /** Smaller frame sides by this factor ("Smallest"), or null for the same size. */ scale: Float? = null,
+               /** The sound written again as high-quality AAC, for a film whose own sound can't be copied as it is (the iPhone's fallback, 25 Dec). */ aac: Boolean = false): File? {
         val out = File(File(ctx.cacheDir, "autoruns").also { it.mkdirs() }, "smaller-${System.nanoTime()}.mp4")
         val ok = com.handytools.app.tools.power.VideoJob.run(ctx, listOf(uri), out, { progress(it.toDouble()) }) { l ->
             val enc = DefaultEncoderFactory.Builder(ctx)
                 .setRequestedVideoEncoderSettings(VideoEncoderSettings.Builder().setBitrate(bitrate)
                     .apply { if (constant) setBitrateMode(android.media.MediaCodecInfo.EncoderCapabilities.BITRATE_MODE_CBR) }.build())
                 .setEnableFallback(true).build()
-            com.handytools.app.tools.power.VideoJob.builder(ctx).setVideoMimeType(mime).setEncoderFactory(enc).addListener(l).build().also { it.start(EditedMediaItem.Builder(com.handytools.app.tools.power.Hidden.film(ctx, uri)).apply { if (scale != null && scale < 1f) setEffects(androidx.media3.transformer.Effects(emptyList(), listOf(androidx.media3.effect.ScaleAndRotateTransformation.Builder().setScale(scale, scale).build()))) }.build(), out.absolutePath) }
+            val looks = if (scale != null && scale < 1f) listOf<androidx.media3.common.Effect>(androidx.media3.effect.ScaleAndRotateTransformation.Builder().setScale(scale, scale).build()) else emptyList()
+            // An audio step, even one that changes nothing, makes the sound be decoded and written again rather than copied.
+            val sounds = if (aac) listOf<androidx.media3.common.audio.AudioProcessor>(androidx.media3.common.audio.SonicAudioProcessor()) else emptyList()
+            com.handytools.app.tools.power.VideoJob.builder(ctx).setVideoMimeType(mime).apply { if (aac) setAudioMimeType(MimeTypes.AUDIO_AAC) }.setEncoderFactory(enc).addListener(l).build().also { it.start(EditedMediaItem.Builder(com.handytools.app.tools.power.Hidden.film(ctx, uri)).apply { if (looks.isNotEmpty() || sounds.isNotEmpty()) setEffects(androidx.media3.transformer.Effects(sounds, looks)) }.build(), out.absolutePath) }
         } == null
         return if (ok && out.length() > 0) out else { out.delete(); null }
     }
