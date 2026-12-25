@@ -1,7 +1,8 @@
-    rules: 16.686502604408354 ms a sentence
-BUILD SUCCESSFUL in 5m 55s
-    rules: reader and planner 66.60057940893272 ms a sentence
-BUILD SUCCESSFUL in 2m 12s
+e: The daemon has terminated unexpectedly on startup attempt #1 with error code: 0. The daemon process output:
+    rules: 14.275707405452435 ms a sentence
+BUILD SUCCESSFUL in 5m 31s
+    rules: reader and planner 67.96794937470997 ms a sentence
+BUILD SUCCESSFUL in 2m 13s
 
 == today's rules
          of  right   tap  wrong  opposite right+order
