@@ -65,6 +65,8 @@ enum Ask {
             for (i, r) in NearTools.ranked(words).prefix(6).enumerated() where tools.contains(r.0) && r.1 >= 0.3 { add(r.0, .tool, i, W_NEAR) }
             for (i, h) in hits(words, flows: flows, related: related).prefix(6).enumerated() where h.kind == .tool && tools.contains(h.id) { add(h.id, .tool, i, W_WORDS) }
         }
+        // The near word-for-word match counts like a tool the rules named.
+        if let spot { add(spot, .tool, 0, W_RULES * 2) }
         // 2. what people say for each tool
         for (i, r) in NearTools.ranked(request).prefix(6).enumerated() where tools.contains(r.0) && r.1 >= 0.3 { add(r.0, .tool, i, W_NEAR) }
         // 3. words and meaning, over tools and flows
