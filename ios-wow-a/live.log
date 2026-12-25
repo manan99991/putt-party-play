@@ -25,3 +25,39 @@ Test Case '-[HandyToolsTests.WowPhotoTests testASmallMoveIsSimilarAndAnotherPlac
 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/WowPhotoTests.swift:147: error: -[HandyToolsTests.WowPhotoTests testASmallMoveIsSimilarAndAnotherPlaceIsNot] : XCTAssertGreaterThanOrEqual failed: ("0.8730505108833313") is less than ("0.88") - scene-magazine-wide
 Test Case '-[HandyToolsTests.WowPhotoTests testASmallMoveIsSimilarAndAnotherPlaceIsNot]' failed (9.060 seconds).
 Test Case '-[HandyToolsTests.WowPhotoTests testAVideoBecomesAMovingSticker]' started.
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+Test Case '-[HandyToolsTests.WowPhotoTests testASmallMoveIsSimilarAndAnotherPlaceIsNot]' started.
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/WowPhotoTests.swift:147: error: -[HandyToolsTests.WowPhotoTests testASmallMoveIsSimilarAndAnotherPlaceIsNot] : XCTAssertGreaterThanOrEqual failed: ("0.8166536688804626") is less than ("0.88") - billboard-tokyo-wide
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/WowPhotoTests.swift:147: error: -[HandyToolsTests.WowPhotoTests testASmallMoveIsSimilarAndAnotherPlaceIsNot] : XCTAssertGreaterThanOrEqual failed: ("0.8452628254890442") is less than ("0.88") - billboard-newyork-wide
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/WowPhotoTests.swift:147: error: -[HandyToolsTests.WowPhotoTests testASmallMoveIsSimilarAndAnotherPlaceIsNot] : XCTAssertGreaterThanOrEqual failed: ("0.8730505108833313") is less than ("0.88") - scene-magazine-wide
+Test Case '-[HandyToolsTests.WowPhotoTests testASmallMoveIsSimilarAndAnotherPlaceIsNot]' failed (8.874 seconds).
+Test Case '-[HandyToolsTests.WowPhotoTests testAVideoBecomesAMovingSticker]' started.
+DIAG|sticker 80619 bytes
+DIAG|sticker 574657 bytes
+Test Case '-[HandyToolsTests.WowPhotoTests testAVideoBecomesAMovingSticker]' passed (38.569 seconds).
+Test Case '-[HandyToolsTests.WowPhotoTests testAVideoWithTwoSoundsIsLeftAlone]' started.
+Test Case '-[HandyToolsTests.WowPhotoTests testAVideoWithTwoSoundsIsLeftAlone]' passed (0.441 seconds).
+Test Case '-[HandyToolsTests.WowPhotoTests testHowMuchGoesFromTheOriginalToTheFix]' started.
+unrecognised property keyTest Case '-[HandyToolsTests.WowPhotoTests testHowMuchGoesFromTheOriginalToTheFix]' passed (1.017 seconds).
+Test Case '-[HandyToolsTests.WowPhotoTests testNoCropEverHasAnEmptyCorner]' started.
+Test Case '-[HandyToolsTests.WowPhotoTests testNoCropEverHasAnEmptyCorner]' passed (4.998 seconds).
+Test Case '-[HandyToolsTests.WowPhotoTests testOnlyRealSetsAreFoundInALibrary]' started.
+2026-12-25 05:56:07.247463+0000 HandyTools[76072:198398] [Context] [PREFLIGHTING] context 0x121d7d620: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+DIAG|shots looked 5 unread 0 papers 2 sets 0 blurry 1
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/WowPhotoTests.swift:171: error: -[HandyToolsTests.WowPhotoTests testOnlyRealSetsAreFoundInALibrary] : XCTAssertEqual failed: ("[]") is not equal to ("[Set(["6F134D7D-D1E6-4163-8AE0-E445E84A0883/L0/001", "51275942-7479-4F2A-93AF-82C15D70061F/L0/001"])]")
+Test Case '-[HandyToolsTests.WowPhotoTests testOnlyRealSetsAreFoundInALibrary]' failed (2.770 seconds).
+Test Case '-[HandyToolsTests.WowPhotoTests testSeeThroughStaysSeeThroughWhenCropped]' started.
+Test Case '-[HandyToolsTests.WowPhotoTests testSeeThroughStaysSeeThroughWhenCropped]' passed (0.018 seconds).
+Test Case '-[HandyToolsTests.WowPhotoTests testSetsAreAMinuteApartAtMostAndCopiesStayOut]' started.
+Test Case '-[HandyToolsTests.WowPhotoTests testSetsAreAMinuteApartAtMostAndCopiesStayOut]' passed (0.569 seconds).
+Test Case '-[HandyToolsTests.WowPhotoTests testSharpPhotosAreNeverCalledBlurryAndBlurredOnesAre]' started.
+Test Case '-[HandyToolsTests.WowPhotoTests testSharpPhotosAreNeverCalledBlurryAndBlurredOnesAre]' passed (2.887 seconds).
+Test Case '-[HandyToolsTests.WowPhotoTests testTheSoundIsCopiedAsItIs]' started.
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/WowPhotoTests.swift:221: error: -[HandyToolsTests.WowPhotoTests testTheSoundIsCopiedAsItIs] : XCTUnwrap failed: expected non-nil value of type "URL"
+Test Case '-[HandyToolsTests.WowPhotoTests testTheSoundIsCopiedAsItIs]' failed (0.273 seconds).
+Test Case '-[HandyToolsTests.WowPhotoTests testTurnMirrorAndFullSize]' started.
+Test Case '-[HandyToolsTests.WowPhotoTests testTurnMirrorAndFullSize]' passed (0.069 seconds).
+	 Executed 11 tests, with 5 failures (0 unexpected) in 60.487 (60.518) seconds
+	 Executed 11 tests, with 5 failures (0 unexpected) in 60.487 (60.523) seconds
+	 Executed 11 tests, with 5 failures (0 unexpected) in 60.487 (60.525) seconds
+** TEST EXECUTE FAILED **
