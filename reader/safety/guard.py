@@ -20,19 +20,37 @@ def load(p=os.path.join(H,'own-negations.txt')):
         if '\t' in l: s,k=l.rstrip('\n').split('\t',1); S.setdefault(s,set()).add(k)
     return S
 S=load() if os.path.exists(os.path.join(H,'own-negations.txt')) else {}
+FT=[None,None,None]
+FTSTEPS={'convertImage'}
 def loadsame(p=os.path.join(H,'same.tsv')):
     same=None; top=[]; extra=[]
     for l in open(p,encoding='utf-8'):
         if l.startswith('#') or not l.strip(): continue
         f=l.rstrip('\n').split('\t')
         if f[0]=='same': same=re.compile(f[1])
+        elif f[0]=='ftype:types': FT[0]=re.compile(f[1])
+        elif f[0]=='ftype:convert': FT[1]=re.compile(f[1])
+        elif f[0]=='ftype:keep': FT[2]=re.compile(f[1])
         elif f[0].startswith('same:'): extra.append((f[0][5:],re.compile(f[1])))
         else: top.append((f[0],set(f[1].split('|')),re.compile(f[2])))
     return same,top,extra
 SAME,TOP,EXTRA=loadsame()
 WIN=30
 LIKE=re.compile(r"\b(?:same|mismo|misma|m[eê]me|stesso|stessa|mesmo|mesma|gleich\w*)(?:\s+\w+)?\s+(?:as|que|como|come|wie)\b")
+def norm(x):
+    x=x[:-1] if x.endswith('s') else x
+    return 'jpg' if x in('jpeg','jpg') else ('tif' if x=='tiff' else x)
+def keeptype(t,st):
+    "a file-type change is planned, the words name a type but never ask for a different one"
+    if not (FTSTEPS&set(st)) or FT[0] is None: return False
+    ty={norm(m.group(0)) for m in FT[0].finditer(t)}
+    if not ty: return False
+    if len(ty)>=2: return False
+    for m in FT[0].finditer(t):
+        if FT[2] and FT[2].search(t[max(0,m.start()-30):m.end()+30]): return True
+    return not FT[1].search(t)
 def keepsame(t,st):
+    if keeptype(t,st): return 'format'
     "a planned step would change something the words say must stay the same"
     for m in SAME.finditer(t):
         if LIKE.match(t,m.start()): continue
@@ -72,6 +90,7 @@ def hit(a,b):
 def blocked(text,steps):
     "the planned steps the words forbid (for the question page's first choice: the plan without them)"
     t=' '.join(text.lower().split()); st=[s for s in steps if s and s!='none']; out=[]
+    if keeptype(t,st): out+=[x for x in st if x in FTSTEPS]
     hits=[(m,None,None) for m in SAME.finditer(t) if not LIKE.match(t,m.start())]
     hits+=[(m,None,name) for name,ex in EXTRA for m in ex.finditer(t)]
     own=set().union(*[S.get(x,set()) for x in st]) if st else set()

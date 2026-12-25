@@ -1,0 +1,38 @@
+it needs to stay heic after, make it lighter	convertImage+shrinkImage	1
+I'd like it back as a png when you're done shrinking it	convertImage+shrinkImage	1
+png going in, png coming out	convertImage	1
+the jpg should be a jpg afterwards too	convertImage	1
+do it like it was, a heic	convertImage	1
+it's a webp and it should remain one, take the gps off	convertImage+stripLocation	1
+cut out the dog, I need the result as png just like the original	cutout+convertImage	1
+debe seguir siendo heic al final	convertImage	1
+que me lo devuelvas en png igual que está	convertImage	1
+il doit rester en heic, enlève la position	convertImage+stripLocation	1
+le fichier reste en png	convertImage	1
+deve rimanere in heic	convertImage	1
+che torni come png, come era	convertImage	1
+tem que voltar em heic	convertImage	1
+soll danach noch heic sein	convertImage	1
+heic hi rahe, bas chhota karo	convertImage+shrinkImage	1
+終わってもheicのまま	convertImage	1
+处理完还是heic格式	convertImage	1
+the original to jpg	convertImage	0
+convert the heic into a jpg	convertImage	0
+save it as png	convertImage	0
+turn these heics into jpgs	convertImage	0
+I need it in jpg format	convertImage	0
+same settings as last time, jpg	convertImage	0
+the video with the kids, make it smaller	videoShrink	0
+make the photo with the dog smaller	shrinkImage	0
+send the picture with my mom to my sister	>whatsapp	0
+the original photo but smaller	shrinkImage	0
+pásala de heic a jpg	convertImage	0
+convertis le heic en jpg	convertImage	0
+converti da heic a jpg	convertImage	0
+converte de heic para jpg	convertImage	0
+wandle das heic in jpg um	convertImage	0
+heic ko jpg mein badlo	convertImage	0
+heicをjpgに変換	convertImage	0
+把heic转成jpg	convertImage	0
+la foto con mi madre más pequeña	shrinkImage	0
+das bild mit dem hund kleiner	shrinkImage	0

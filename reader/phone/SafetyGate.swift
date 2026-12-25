@@ -10,6 +10,23 @@ enum SafetyGate {
     static var same: NSRegularExpression? = nil
     static var topics: [(String, Set<String>, NSRegularExpression)] = []
     static var extra: [(String, NSRegularExpression)] = []
+    static var ftTypes: NSRegularExpression? = nil, ftConvert: NSRegularExpression? = nil, ftKeep: NSRegularExpression? = nil
+    static let ftSteps: Set<String> = ["convertImage"]
+    static func norm(_ x0: String) -> String { let x = x0.hasSuffix("s") ? String(x0.dropLast()) : x0; return (x == "jpeg" || x == "jpg") ? "jpg" : (x == "tiff" ? "tif" : x) }
+    /// a file-type change is planned, the words name one type but never ask for a different one
+    static func keepType(_ t: NSString, _ st: [String]) -> Bool {
+        guard let types = ftTypes, st.contains(where: { ftSteps.contains($0) }) else { return false }
+        let ms = types.matches(in: t as String, range: NSRange(location: 0, length: t.length))
+        let ty = Set(ms.map { norm(t.substring(with: $0.range)) })
+        if ty.isEmpty || ty.count >= 2 { return false }
+        for m in ms {
+            let a = max(0, m.range.location - 30), z = min(t.length, m.range.location + m.range.length + 30)
+            let w = t.substring(with: NSRange(location: a, length: z - a))
+            if let k = ftKeep, k.firstMatch(in: w, range: NSRange(location: 0, length: (w as NSString).length)) != nil { return true }
+        }
+        if let c = ftConvert, c.firstMatch(in: t as String, range: NSRange(location: 0, length: t.length)) != nil { return false }
+        return true
+    }
     static let like = try! NSRegularExpression(pattern: #"\b(?:same|mismo|misma|m[eê]me|stesso|stessa|mesmo|mesma|gleich\w*)\s+\w+\s+(?:as|que|como|come|wie)\b"#, options: [.useUnicodeWordBoundaries])
 
     /// same.tsv: "same<TAB>regex" and "topic<TAB>step|step<TAB>regex" lines.
@@ -19,13 +36,14 @@ enum SafetyGate {
             if l.hasPrefix("#") || l.trimmingCharacters(in: .whitespaces).isEmpty { continue }
             let f = l.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
             guard let rx = try? NSRegularExpression(pattern: f.last!, options: [.useUnicodeWordBoundaries]) else { continue }
-            if f[0] == "same" { same = rx } else if f[0].hasPrefix("same:") { e.append((String(f[0].dropFirst(5)), rx)) } else if f.count == 3 { t.append((f[0], Set(f[1].split(separator: "|").map(String.init)), rx)) }
+            if f[0] == "ftype:types" { ftTypes = rx } else if f[0] == "ftype:convert" { ftConvert = rx } else if f[0] == "ftype:keep" { ftKeep = rx } else if f[0] == "same" { same = rx } else if f[0].hasPrefix("same:") { e.append((String(f[0].dropFirst(5)), rx)) } else if f.count == 3 { t.append((f[0], Set(f[1].split(separator: "|").map(String.init)), rx)) }
         }
         topics = t; extra = e
     }
 
     /// a planned step would change something the words say must stay the same
     static func keepSame(_ t: NSString, _ st: [String]) -> String? {
+        if keepType(t, st) { return "format" }
         guard let s = same else { return nil }
         for m in s.matches(in: t as String, range: NSRange(location: 0, length: t.length)) {
             if like.firstMatch(in: t as String, options: .anchored, range: NSRange(location: m.range.location, length: t.length - m.range.location)) != nil { continue }
@@ -111,7 +129,7 @@ enum SafetyGate {
     static func blocked(_ text: String, _ steps: [String]) -> [String] {
         let t = text.lowercased().split(whereSeparator: { $0.isWhitespace }).joined(separator: " ") as NSString
         let st = steps.filter { !$0.isEmpty && $0 != "none" }
-        var out: [String] = []; var hits: [(NSRange, Bool?, String?)] = []
+        var out: [String] = st.filter { ftSteps.contains($0) && keepType(t, st) }; var hits: [(NSRange, Bool?, String?)] = []
         let all = NSRange(location: 0, length: t.length)
         if let s = same {
             for m in s.matches(in: t as String, range: all) {
