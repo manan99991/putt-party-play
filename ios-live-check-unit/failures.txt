@@ -1,6 +1,16 @@
-passed: 568
+passed: 667
 	 Executed 5 tests, with 1 failure (0 unexpected) in 1189.069 (1189.128) seconds
+	 Executed 5 tests, with 1 failure (0 unexpected) in 41.049 (41.284) seconds
+	 Executed 6 tests, with 4 failures (0 unexpected) in 14.942 (14.996) seconds
+	 Executed 9 tests, with 1 failure (0 unexpected) in 2147.811 (2147.991) seconds
 /Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/EntryPointTests.swift:77: error: -[HandyToolsTests.EntryPointTests testEveryToolTakesEveryKindOfFileItIsOfferedFor] : XCTAssertTrue failed - fitit showed nothing for a good image
 /Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/HiddenPartTests.swift:196: error: -[HandyToolsTests.HiddenPartTests testCuttingATenMinuteFilm] : XCTUnwrap failed: expected non-nil value of type "URL"
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/JobLiveTests.swift:53: error: -[HandyToolsTests.JobLiveTests testItAppearsWithALongJobAndGoesWithIt] : XCTAssertTrue failed - left on the Lock Screen
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/LegacyVideoDecoderTests.swift:118: error: -[HandyToolsTests.LegacyVideoDecoderTests testPauseAndJumpAnswerWhileItPlays] : XCTAssertEqual failed: ("ended") is not equal to ("playing")
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/LegacyVideoDecoderTests.swift:119: error: -[HandyToolsTests.LegacyVideoDecoderTests testPauseAndJumpAnswerWhileItPlays] : XCTAssertEqual failed: ("ended") is not equal to ("paused")
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/LegacyVideoDecoderTests.swift:123: error: -[HandyToolsTests.LegacyVideoDecoderTests testPauseAndJumpAnswerWhileItPlays] : XCTAssertEqual failed: ("playing") is not equal to ("paused") - a jump shouldn't start it
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/LegacyVideoDecoderTests.swift:123: error: -[HandyToolsTests.LegacyVideoDecoderTests testPauseAndJumpAnswerWhileItPlays] : XCTAssertEqualWithAccuracy failed: ("0.992506208") is not equal to ("0.504") +/- ("0.2")
 Test Case '-[HandyToolsTests.EntryPointTests testEveryToolTakesEveryKindOfFileItIsOfferedFor]' failed (851.942 seconds).
 Test Case '-[HandyToolsTests.HiddenPartTests testCuttingATenMinuteFilm]' failed (1486.474 seconds).
+Test Case '-[HandyToolsTests.JobLiveTests testItAppearsWithALongJobAndGoesWithIt]' failed (23.300 seconds).
+Test Case '-[HandyToolsTests.LegacyVideoDecoderTests testPauseAndJumpAnswerWhileItPlays]' failed (13.852 seconds).
