@@ -1,149 +1,170 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: numtests=6
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.LeavingAndDamagedOnDeviceTest:
-INSTRUMENTATION_STATUS: test=typedWorkAsksFirst
+com.handytools.app.PagesOnDeviceTest:
+INSTRUMENTATION_STATUS: test=withThingsInThem
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: numtests=6
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=typedWorkAsksFirst
+INSTRUMENTATION_STATUS: test=withThingsInThem
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: numtests=6
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aVideoThatNeverFinishesIsGivenUp
+INSTRUMENTATION_STATUS: test=lightTheme
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=10
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aVideoThatNeverFinishesIsGivenUp
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: words split in the middle, or lost expected:<[]> but was:<[translate|loses words: Trattoria Da Marco, translate|loses words: Trattoria da Marco]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.handytools.app.PagesOnDeviceTest.look(PagesOnDeviceTest.kt:115)
+	at com.handytools.app.PagesOnDeviceTest.look$default(PagesOnDeviceTest.kt:90)
+	at com.handytools.app.PagesOnDeviceTest.lightTheme(PagesOnDeviceTest.kt:167)
+
+INSTRUMENTATION_STATUS: stream=
+Error in lightTheme(com.handytools.app.PagesOnDeviceTest):
+java.lang.AssertionError: words split in the middle, or lost expected:<[]> but was:<[translate|loses words: Trattoria Da Marco, translate|loses words: Trattoria da Marco]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.handytools.app.PagesOnDeviceTest.look(PagesOnDeviceTest.kt:115)
+	at com.handytools.app.PagesOnDeviceTest.look$default(PagesOnDeviceTest.kt:90)
+	at com.handytools.app.PagesOnDeviceTest.lightTheme(PagesOnDeviceTest.kt:167)
+
+INSTRUMENTATION_STATUS: test=lightTheme
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: numtests=6
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=papersReadInAskFirst
+INSTRUMENTATION_STATUS: test=bigText
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: numtests=6
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=papersReadInAskFirst
+INSTRUMENTATION_STATUS: test=bigText
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: numtests=6
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=picturesWorkedOnAskFirst
+INSTRUMENTATION_STATUS: test=hugeText
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: numtests=6
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=picturesWorkedOnAskFirst
+INSTRUMENTATION_STATUS: test=hugeText
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
 INSTRUMENTATION_STATUS: current=5
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: numtests=6
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aDamagedFileOfAnyKindIsSaidAndOffersNoTools
+INSTRUMENTATION_STATUS: test=a3Buttons
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
 INSTRUMENTATION_STATUS: current=5
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=10
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aDamagedFileOfAnyKindIsSaidAndOffersNoTools
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: words split in the middle, or lost expected:<[]> but was:<[translate|loses words: Trattoria Da Marco, translate|loses words: Trattoria da Marco]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.handytools.app.PagesOnDeviceTest.look(PagesOnDeviceTest.kt:115)
+	at com.handytools.app.PagesOnDeviceTest.look$default(PagesOnDeviceTest.kt:90)
+	at com.handytools.app.PagesOnDeviceTest.a3Buttons(PagesOnDeviceTest.kt:159)
+
+INSTRUMENTATION_STATUS: stream=
+Error in a3Buttons(com.handytools.app.PagesOnDeviceTest):
+java.lang.AssertionError: words split in the middle, or lost expected:<[]> but was:<[translate|loses words: Trattoria Da Marco, translate|loses words: Trattoria da Marco]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.handytools.app.PagesOnDeviceTest.look(PagesOnDeviceTest.kt:115)
+	at com.handytools.app.PagesOnDeviceTest.look$default(PagesOnDeviceTest.kt:90)
+	at com.handytools.app.PagesOnDeviceTest.a3Buttons(PagesOnDeviceTest.kt:159)
+
+INSTRUMENTATION_STATUS: test=a3Buttons
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
 INSTRUMENTATION_STATUS: current=6
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: numtests=6
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aFinishedFileAsksUntilItIsSaved
+INSTRUMENTATION_STATUS: test=gestures
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
 INSTRUMENTATION_STATUS: current=6
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=10
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aFinishedFileAsksUntilItIsSaved
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
-INSTRUMENTATION_STATUS: current=7
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: words split in the middle, or lost expected:<[]> but was:<[translate|loses words: Trattoria Da Marco, translate|loses words: Trattoria da Marco]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.handytools.app.PagesOnDeviceTest.look(PagesOnDeviceTest.kt:115)
+	at com.handytools.app.PagesOnDeviceTest.look$default(PagesOnDeviceTest.kt:90)
+	at com.handytools.app.PagesOnDeviceTest.gestures(PagesOnDeviceTest.kt:160)
+
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aGoodFileIsNotCalledDamaged
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
-INSTRUMENTATION_STATUS: current=7
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=10
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aGoodFileIsNotCalledDamaged
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
-INSTRUMENTATION_STATUS: current=8
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=10
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=startAgainStartsAgainEverywhere
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
-INSTRUMENTATION_STATUS: current=8
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=10
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=startAgainStartsAgainEverywhere
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
-INSTRUMENTATION_STATUS: current=9
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=10
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aPileSwipedAwayAsksFirst
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
-INSTRUMENTATION_STATUS: current=9
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=10
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aPileSwipedAwayAsksFirst
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
-INSTRUMENTATION_STATUS: current=10
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=10
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=oneDamagedAmongSeveralIsLeftOut
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
-INSTRUMENTATION_STATUS: current=10
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=10
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=oneDamagedAmongSeveralIsLeftOut
-INSTRUMENTATION_STATUS_CODE: 0
+Error in gestures(com.handytools.app.PagesOnDeviceTest):
+java.lang.AssertionError: words split in the middle, or lost expected:<[]> but was:<[translate|loses words: Trattoria Da Marco, translate|loses words: Trattoria da Marco]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.handytools.app.PagesOnDeviceTest.look(PagesOnDeviceTest.kt:115)
+	at com.handytools.app.PagesOnDeviceTest.look$default(PagesOnDeviceTest.kt:90)
+	at com.handytools.app.PagesOnDeviceTest.gestures(PagesOnDeviceTest.kt:160)
+
+INSTRUMENTATION_STATUS: test=gestures
+INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_RESULT: stream=
 
-Time: 1,764.758
+Time: 3,600.221
+There were 3 failures:
+1) lightTheme(com.handytools.app.PagesOnDeviceTest)
+java.lang.AssertionError: words split in the middle, or lost expected:<[]> but was:<[translate|loses words: Trattoria Da Marco, translate|loses words: Trattoria da Marco]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.handytools.app.PagesOnDeviceTest.look(PagesOnDeviceTest.kt:115)
+	at com.handytools.app.PagesOnDeviceTest.look$default(PagesOnDeviceTest.kt:90)
+	at com.handytools.app.PagesOnDeviceTest.lightTheme(PagesOnDeviceTest.kt:167)
+2) a3Buttons(com.handytools.app.PagesOnDeviceTest)
+java.lang.AssertionError: words split in the middle, or lost expected:<[]> but was:<[translate|loses words: Trattoria Da Marco, translate|loses words: Trattoria da Marco]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.handytools.app.PagesOnDeviceTest.look(PagesOnDeviceTest.kt:115)
+	at com.handytools.app.PagesOnDeviceTest.look$default(PagesOnDeviceTest.kt:90)
+	at com.handytools.app.PagesOnDeviceTest.a3Buttons(PagesOnDeviceTest.kt:159)
+3) gestures(com.handytools.app.PagesOnDeviceTest)
+java.lang.AssertionError: words split in the middle, or lost expected:<[]> but was:<[translate|loses words: Trattoria Da Marco, translate|loses words: Trattoria da Marco]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.handytools.app.PagesOnDeviceTest.look(PagesOnDeviceTest.kt:115)
+	at com.handytools.app.PagesOnDeviceTest.look$default(PagesOnDeviceTest.kt:90)
+	at com.handytools.app.PagesOnDeviceTest.gestures(PagesOnDeviceTest.kt:160)
 
-OK (10 tests)
+FAILURES!!!
+Tests run: 6,  Failures: 3
 
 
 INSTRUMENTATION_CODE: -1
