@@ -45,25 +45,40 @@ enum ComicStrip {
         panels.indices.compactMap { i in
             let text = i < words.count ? words[i].trimmingCharacters(in: .whitespacesAndNewlines) : ""
             guard !text.isEmpty else { return nil }
-            let p = panels[i], maxW = p.width * 0.72
-            var letters = min(p.height * 0.075, p.width * 0.09), lines = CGRect.zero
-            while letters > 10 {
-                lines = (text as NSString).boundingRect(with: CGSize(width: maxW, height: .greatestFiniteMagnitude), options: [.usesLineFragmentOrigin], attributes: [.font: bubbleFont(letters)], context: nil)
-                if lines.height <= p.height * 0.38 { break }
-                letters -= 2
-            }
-            let pad = letters * 0.6, size = CGSize(width: min(maxW, ceil(lines.width)) + pad * 2, height: ceil(lines.height) + pad * 2)
-            let face = i < faces.count && i < pictures.count ? faces[i].map { place($0, of: pictures[i], in: p) } : nil
-            let mx = p.width * 0.06, my = p.height * 0.05, room = p.insetBy(dx: min(mx, max(0, (p.width - size.width) / 2)), dy: min(my, max(0, (p.height - size.height) / 2)))
-            func at(_ x: CGFloat, _ y: CGFloat) -> CGRect { CGRect(x: min(room.maxX - size.width, max(room.minX, x)), y: min(room.maxY - size.height, max(room.minY, y)), width: size.width, height: size.height) }
-            var box = at(room.minX, room.minY)
-            if let m = moved[i] { box = at(p.minX + m.x * p.width - size.width / 2, p.minY + m.y * p.height - size.height / 2) }
-            else if let f = face {
+            let p = panels[i], face = i < faces.count && i < pictures.count ? faces[i].map { place($0, of: pictures[i], in: p) } : nil
+            let first = min(p.height * 0.075, p.width * 0.09)
+            /// The bubble at a letter size: its box where it fits best, and how much of the eyes and mouth it covers.
+            func layout(_ start: CGFloat, wide: CGFloat) -> (box: CGRect, letters: CGFloat, covers: CGFloat) {
+                let maxW = p.width * wide; var letters = start, lines = CGRect.zero
+                while letters > 10 {
+                    lines = (text as NSString).boundingRect(with: CGSize(width: maxW, height: .greatestFiniteMagnitude), options: [.usesLineFragmentOrigin], attributes: [.font: bubbleFont(letters)], context: nil)
+                    if lines.height <= p.height * 0.38 { break }
+                    letters -= 2
+                }
+                let pad = letters * 0.6, size = CGSize(width: min(maxW, ceil(lines.width)) + pad * 2, height: ceil(lines.height) + pad * 2)
+                let mx = p.width * 0.04, my = p.height * 0.03, room = p.insetBy(dx: min(mx, max(0, (p.width - size.width) / 2)), dy: min(my, max(0, (p.height - size.height) / 2)))
+                func at(_ x: CGFloat, _ y: CGFloat) -> CGRect { CGRect(x: min(room.maxX - size.width, max(room.minX, x)), y: min(room.maxY - size.height, max(room.minY, y)), width: size.width, height: size.height) }
+                if let m = moved[i] { return (at(p.minX + m.x * p.width - size.width / 2, p.minY + m.y * p.height - size.height / 2), letters, 0) }
+                let corner = at(room.minX, room.minY)
+                guard let f = face else { return (corner, letters, 0) }
+                // What matters is the eyes down to the chin; the forehead and hair may be covered, as in every comic.
+                let features = CGRect(x: f.minX, y: f.minY + f.height * 0.3, width: f.width, height: f.height * 0.7)
+                func over(_ r: CGRect) -> CGFloat { let c = r.intersection(features); return c.isNull ? 0 : c.width * c.height / max(1, features.width * features.height) }
                 // Top left as in every comic, unless the face is there.
-                let spots = [box, at(room.maxX, room.minY), at(room.midX - size.width / 2, room.minY), at(room.minX, room.maxY), at(room.maxX, room.maxY)]
-                func over(_ r: CGRect) -> CGFloat { let c = r.intersection(f.insetBy(dx: -f.width * 0.08, dy: -f.height * 0.08)); return c.isNull ? 0 : c.width * c.height }
-                box = spots.enumerated().min { (over($0.element), $0.offset) < (over($1.element), $1.offset) }?.element ?? box
+                let spots = [corner, at(room.maxX, room.minY), at(room.midX - size.width / 2, room.minY), at(room.minX, room.maxY), at(room.maxX, room.maxY)]
+                let best = spots.enumerated().min { (over($0.element), $0.offset) < (over($1.element), $1.offset) }!.element
+                return (best, letters, over(best))
             }
+            // A close-up leaves no free corner: the bubble gets smaller and flatter, down to 60%, until it stays off the eyes.
+            var pick = layout(first, wide: 0.72)
+            if face != nil, moved[i] == nil, pick.covers > 0.005 {
+                for k in stride(from: 0.9, through: 0.6, by: -0.1) {
+                    let t = layout(max(10, first * k), wide: 0.9)
+                    if t.covers < pick.covers - 0.001 { pick = t }
+                    if pick.covers <= 0.005 { break }
+                }
+            }
+            let box = pick.box, letters = pick.letters
             // Down and to the right of the bubble when there is no face to point at.
             let tail = face.map { CGPoint(x: $0.midX, y: $0.minY + $0.height * 0.78) } ?? CGPoint(x: box.minX + box.width * 0.35 + letters * 1.4, y: min(p.maxY - 6, box.maxY + letters * 1.5))
             return Bubble(panel: i, text: text, box: box, letters: letters, tail: face == nil ? tail : short(of: tail, from: box, panel: p, letters: letters))

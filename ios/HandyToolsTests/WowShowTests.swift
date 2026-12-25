@@ -99,6 +99,12 @@ final class WowShowTests: XCTestCase {
         func white(_ i: UIImage, _ y: Double) -> Int { let g = Stitcher.grayscale(i, width: 200), row = Int(y * Double(g.px.count / 200)); return g.px[(row * 200)..<(row * 200 + 200)].filter { $0 > 230 }.count }
         let size = CGSize(width: 1000, height: 1000), up = ComicStrip.render(panels: [grey], words: ["Hello there friend"], title: "", canvas: size), down = ComicStrip.render(panels: [grey], words: ["Hello there friend"], title: "", canvas: size, moved: [0: CGPoint(x: 0.5, y: 0.8)])
         XCTAssertGreaterThan(white(up, 0.09), 30); XCTAssertLessThan(white(up, 0.8), 20); XCTAssertGreaterThan(white(down, 0.8), 30); XCTAssertLessThan(white(down, 0.09), 20)
+        // A close-up, as in a selfie: the bubble stays off the eyes and mouth.
+        let close = CGRect(x: 0.12, y: 0.08, width: 0.76, height: 0.8), pane = [CGRect(x: 0, y: 0, width: 500, height: 400)]
+        for w in ["Morning!", "Wait, what day is it?", "I can't believe this happened again"] {
+            let b = try XCTUnwrap(ComicStrip.bubbles(panels: pane, pictures: [CGSize(width: 1000, height: 800)], words: [w], faces: [close]).first), f = ComicStrip.place(close, of: CGSize(width: 1000, height: 800), in: pane[0])
+            XCTAssertLessThanOrEqual(b.box.maxY, f.minY + f.height * 0.3 + 2, "\(w): the bubble covers the eyes")
+        }
         if let dir = ProcessInfo.processInfo.environment["SHOTS_DIR"] {
             let six = ComicStrip.render(panels: Array(repeating: SampleAssets.person(), count: 6), words: ["Morning!", "Wait, what day is it?", "", "I can't believe this happened again", "Coffee.", "The end"], title: "Monday", canvas: CGSize(width: 1080, height: 1350), faces: Array(repeating: ComicStrip.face(in: SampleAssets.person()), count: 6))
             try? six.jpegData(compressionQuality: 0.8)?.write(to: URL(fileURLWithPath: dir).appendingPathComponent("comic-six.jpg"))
