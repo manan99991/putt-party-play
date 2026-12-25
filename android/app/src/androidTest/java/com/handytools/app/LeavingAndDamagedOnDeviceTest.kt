@@ -92,8 +92,8 @@ class LeavingAndDamagedOnDeviceTest {
     }
     @Test fun aFinishedFileAsksUntilItIsSaved() {
         asks("zip", "Ready") { open("zipmaker", "Add files", asset("letter.jpg"), asset("receipt1.jpg")); assertTrue(h.until(15, "2 files")); h.tap("Make zip"); assertTrue(h.until(40, "Save to my files")) }
-        asks("pdfpages", "Start again") { open("pdfpages", "Choose a PDF", pdf("three.pdf", 3)); assertTrue(h.until(30, "3 pages")); h.tap("Reverse the order"); h.tap("Make the new PDF"); assertTrue(h.until(60, "Save to my files")) }
-        open("pdfpages", "Choose a PDF", pdf("three.pdf", 3)); assertTrue(h.until(30, "3 pages")); h.tap("Reverse the order"); h.tap("Make the new PDF"); assertTrue(h.until(60, "Save to my files")); h.tap("Save to my files"); assertTrue(h.until(20, "Saved.")); h.ui.pressBack(); Thread.sleep(900); if (h.says("Leave without saving?")) wrong += "pdfpages: asks after saving"
+        asks("pdfpages", "Start again") { open("pdfpages", "Choose a PDF", pdf("three.pdf", 3)); assertTrue(h.until(30, "3 pages")); h.tap("Reverse order"); h.tap("Make new PDF"); assertTrue(h.until(60, "Save to my files")) }
+        open("pdfpages", "Choose a PDF", pdf("three.pdf", 3)); assertTrue(h.until(30, "3 pages")); h.tap("Reverse order"); h.tap("Make new PDF"); assertTrue(h.until(60, "Save to my files")); h.tap("Save to my files"); assertTrue(h.until(20, "Saved.")); h.ui.pressBack(); Thread.sleep(900); if (h.says("Leave without saving?")) wrong += "pdfpages: asks after saving"
         done()
     }
     @Test fun aPileSwipedAwayAsksFirst() {
@@ -125,7 +125,7 @@ class LeavingAndDamagedOnDeviceTest {
 
     @Test fun startAgainStartsAgainEverywhere() {
         val out = ArrayList<String>(); fun again(page: String, start: String, make: () -> Unit) { try { make(); h.tap("Start again"); Thread.sleep(1200); h.shot("again-$page"); if (h.find(start) == null || h.find("Start again") != null) out += page } catch (e: Throwable) { h.shot("again-broke-$page"); out += "$page: ${e.message}" } }
-        again("pages", "Choose a PDF") { open("pdfpages", "Choose a PDF", pdf("three.pdf", 3)); assertTrue(h.until(30, "3 pages")); h.tap("Reverse the order"); h.tap("Make the new PDF"); assertTrue(h.until(60, "Save to my files")) }
+        again("pages", "Choose a PDF") { open("pdfpages", "Choose a PDF", pdf("three.pdf", 3)); assertTrue(h.until(30, "3 pages")); h.tap("Reverse order"); h.tap("Make new PDF"); assertTrue(h.until(60, "Save to my files")) }
         again("redact", "Choose a PDF") { open("pdfredact", "Choose a PDF", pdf("letter.pdf", 1)); h.tap("Find personal details"); Thread.sleep(6000); h.tap("Redact & preview"); assertTrue(h.until(60, "Save to my files")) }
         again("protect", "Choose a PDF") { open("pdfprotect", "Choose a PDF", pdf("lock.pdf", 1)); assertTrue(h.until(30, "Password to open")); h.tap("Make a strong one for me"); h.tap("Protect"); assertTrue(h.until(60, "Save to my files")) }
         again("photos", "Choose a PDF") { open("pdfconvert", "Choose a PDF", pdf("three.pdf", 3)); assertTrue(h.until(30, "3 pages")); h.tap("Turn into photos"); assertTrue(h.until(60, "3 photos")) }
