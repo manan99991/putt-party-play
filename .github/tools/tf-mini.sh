@@ -77,7 +77,7 @@ plistlib.dump({"method":"app-store-connect","teamID":os.environ["TEAM_ID"],"sign
 PY
   xcodebuild -exportArchive -archivePath "$AR" -exportOptionsPlist "$W/upload.plist" -exportPath "$W/up" -authenticationKeyPath "$KP" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" > "$W/upload.log" 2>&1
   U=$?; grep -aE "error:|Upload|EXPORT (SUCCEEDED|FAILED)" "$W/upload.log" | sed -E 's/"[^"]*"/"(name)"/g' | tail -8 | sed 's/^/TF| /' | tee -a "$LOG"
-  say "upload exit $U"; [ $U = 0 ] && say "UPLOADED 1.2.71 build $BN" || exit 1
+  say "upload exit $U"; [ $U = 0 ] && say "UPLOADED $(grep -m1 MARKETING_VERSION project.yml | tr -dc "0-9.") build $BN" || exit 1
 else
   say "dry run: built, signed, checked; not uploaded"
 fi
