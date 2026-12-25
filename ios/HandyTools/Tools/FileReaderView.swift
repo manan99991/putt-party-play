@@ -76,12 +76,11 @@ struct FileReaderView: View {
             LegacyVideoPlayerView(source: url, kind: kind) { NotYetCard(kind: kind, ext: url.pathExtension) }
         case .notYet(let kind):
             NotYetCard(kind: kind, ext: url.pathExtension)
-        case .info(let kind, let detail, let hex):
+        case .info(let kind, let detail, _):
             VStack(alignment: .leading, spacing: HandySpacing.s8) {
                 Label(kind, systemImage: "doc.questionmark").font(HandyFont.bodyStrong)
                 Text(detail).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
-                Text(L("First bytes of the file")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
-                Text(hex).font(.system(size: 11, design: .monospaced)).textSelection(.enabled)
+                // 25 Dec (Manan): no raw bytes on a person's page; what it is and what can open it is enough.
                 Text(L("You can still share it to an app made for this kind of file.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
                 AskForTypeButton(ext: url.pathExtension, kind: kind)
             }.frame(maxWidth: .infinity, alignment: .leading).cardStyle(padding: HandySpacing.s12)

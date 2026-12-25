@@ -21,10 +21,13 @@ enum FileLanding {
     nonisolated static func stage(_ url: URL) -> URL? {
         guard let u = brought(url) else { return nil }
         let was = u.pathExtension.lowercased()
-        guard FileSniff.vague.contains(was) || FileKind.of(ext: was) == .other && UTType(filenameExtension: was)?.isDeclared != true, let real = FileSniff.ext(of: u) else { return u }
+        // 25 Dec (Manan: an MP4 named ".webm" opened as the wrong kind): what it is comes from the file itself. A name that
+        // says nothing, or a known name that the content contradicts, gets the ending of what it really is.
+        guard let real = FileSniff.ext(of: u), FileSniff.vague.contains(was) || FileKind.of(ext: was) == .other && UTType(filenameExtension: was)?.isDeclared != true
+                || FileSniff.contradicts(name: was, content: real) else { return u }
         let dir = FileManager.default.temporaryDirectory.appendingPathComponent("landed-\(UUID().uuidString.prefix(8))", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        let stem = FileSniff.vague.contains(was) ? u.deletingPathExtension().lastPathComponent : u.lastPathComponent
+        let stem = FileSniff.vague.contains(was) || FileSniff.contradicts(name: was, content: real) ? u.deletingPathExtension().lastPathComponent : u.lastPathComponent
         let named = dir.appendingPathComponent((stem.isEmpty ? "File" : stem) + "." + real)
         return (try? FileManager.default.copyItem(at: u, to: named)) != nil ? named : u
     }

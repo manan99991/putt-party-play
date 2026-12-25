@@ -221,3 +221,24 @@ final class ReceiptOffersTests: XCTestCase {
         for s in ["watermark my id", "read the words in my photo", "make a gif"] { XCTAssertFalse(BuilderView.aboutReceipts(s), s) }
     }
 }
+
+/// 25 Dec (Manan): an MP4 named ".webm" was taken for a WebM; what a file is comes from its bytes.
+final class ContentNotNameTests: XCTestCase {
+    func testAnMP4CalledWebmIsAnMP4() throws {
+        let src = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "smp-redfilm", withExtension: "mp4"))
+        let fake = FileManager.default.temporaryDirectory.appendingPathComponent("holiday-\(UUID().uuidString.prefix(4)).webm")
+        try? FileManager.default.removeItem(at: fake); try FileManager.default.copyItem(at: src, to: fake)
+        let staged = try XCTUnwrap(FileLanding.stage(fake))
+        XCTAssertEqual(staged.pathExtension, "mp4", "still called \(staged.lastPathComponent)")
+        XCTAssertTrue(staged.lastPathComponent.hasPrefix("holiday-"), "the name was lost: \(staged.lastPathComponent)")
+    }
+    func testSameFamilyNamesAreLeftAlone() {
+        XCTAssertFalse(FileSniff.contradicts(name: "jpeg", content: "jpg"))
+        XCTAssertFalse(FileSniff.contradicts(name: "mov", content: "mp4"))
+        XCTAssertFalse(FileSniff.contradicts(name: "png", content: "jpg"), "a picture is a picture")
+        XCTAssertTrue(FileSniff.contradicts(name: "webm", content: "mp4"))
+        XCTAssertTrue(FileSniff.contradicts(name: "mp3", content: "wav"))
+        XCTAssertTrue(FileSniff.contradicts(name: "pdf", content: "mp4"))
+        XCTAssertFalse(FileSniff.contradicts(name: "txt", content: "pdf"), "only media and paper names are changed")
+    }
+}
