@@ -8,7 +8,7 @@ object SafetyGate {
     /** Android's own pattern engine already reads letters and word edges in every script, and refuses Java's (?U) flag outright (the rule
      *  crashed on the phone). On a plain computer (the tests) the flag stays, so both read the same. */
     private val DALVIK = System.getProperty("java.vm.name").orEmpty().contains("Dalvik", ignoreCase = true)
-    private fun rx(p: String) = Regex(if (DALVIK) p.replace("(?U)", "") else p)
+    private fun rx(p: String, vararg o: RegexOption) = Regex(if (DALVIK) p.replace("(?U)", "") else p, o.toSet())
 
     @Volatile private var loaded = false
     /** The lists ship inside the app (and the plain tests), so they're there without anything being set up first. */
