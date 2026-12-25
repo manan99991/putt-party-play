@@ -16,7 +16,7 @@ send	>email|>whatsapp|>message|postTo	\b(?:send\w*|email\w*|e-mail|mail|share|po
 password	pdfLock	\b(?:password|passcode|lock\w*|contrase[nñ]a|mot de passe|verrou\w*|senha|passwort|kennwort|bloc\w*|sperr\w*)\b|パスワード|密码|पासवर्ड
 captions	videoCaptions	\b(?:captions?|subtitles?|subt[ií]tulos?|sous-titres?|sottotitoli|untertitel)\b|字幕|सबटाइटल
 summary	summarize	\b(?:summar\w*|resum\w*|riassun\w*|zusammenfass\w*|kurzfassung|saar)\b|要約|摘要|总结|सारांश
-collage	@collage	\b(?:collage|one image|one picture|una imagen|une image|un'immagine|uma imagem|ein bild|together|juntas?|ensemble|insieme|zusammen)\b|一枚|一张|拼图
+collage	@collage	\b(?:collage|merge\w*|combin\w*|glue\w*|junt\w*|une seule|unisci|zusammenf\w*|ek mein|one image|one picture|una imagen|une image|un'immagine|uma imagem|ein bild|together|juntas?|ensemble|insieme|zusammen)\b|一枚|一张|拼图|合并|合成|一枚に
 sticker	sticker	\b(?:stickers?|pegatina|autocollant|adesivo|figurinha|aufkleber)\b|ステッカー|贴纸|स्टिकर
 same:location	\b(?:(?:with|con|avec|com|mit|including|incl\.?)\s+(?:the\s+|la\s+|le\s+|a\s+|o\s+|dem\s+|den\s+|la\s+sua\s+|its\s+|my\s+)?(?:location|gps|place|coordinates|geotag\w*|ubicaci[oó]n|localizaci[oó]n|localisation|position|posizione|localiza[cç][aã]o|standort\w*|ort|koordinaten|coordenadas|coordonn[ée]es|coordinate)|still|left in|left on|attached|included|incluid[ao]|dentro|junto|drin|dabei|saath|sath|siga|sigue|continue|continua|encore|ancora|ainda|noch|show where|see where|go(?:es)? with it)\b|付き|まま|分かる|带着|保留|还有|साथ
 same:format	\b(?:still|already|remain\w*|fine as|in the format|in its format|siga|sigue|siendo|reste|restare|resti|continue|continua|bleiben|bleibt|selben|gleichen|isi|hi|wahi|rehne|stesso|stessa|mismo|misma|m[eê]me|mesmo|mesma)\b|まま|还是|同样|一样|同じ|वही|ही

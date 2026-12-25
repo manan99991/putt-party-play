@@ -69,6 +69,7 @@ object SafetyGate {
             for ((name, steps, rx) in topics) if (st.any { it in steps } && rx.containsMatchIn(w)) return name
         }
         for ((name, ex) in extra) for (m in ex.findAll(t)) {
+            if (GONE.containsMatchIn(clause(t, m, true))) continue
             val w = t.substring(maxOf(0, m.range.first - 30), minOf(t.length, m.range.last + 31))
             for ((n, steps, rx) in topics) if (n == name && st.any { it in steps } && rx.containsMatchIn(w)) return name
         }
@@ -126,18 +127,39 @@ object SafetyGate {
     private val MORE = Regex("(?U)^\\s*(?:\\S+\\s+){0,4}?(?:mais|m[aá]s|plus|pi[uù]|more|mehr|zyada|z[iy]ada)\\b")
     private val LOSS = Regex("(?U)\\b(?:without (?:losing|any loss)|sin perder|sans perdre|senza perdere|sem perder|ohne (?:\\w+ )?(?:verlust|zu verlieren)|bina (?:quality )?kharab)")
     private val LEAVEMAKE = Regex("d[eé]ix|d[eé]j|laiss|lasci")
-    /** a negation that forbids nothing: "deixa mais lento" (make it slower), "without losing quality" */
+    private val ONLY = Regex("(?U)(?:(?<![\\w\\u0900-\\u097f])(?=[\\w\\u0900-\\u097f])|(?<=[\\w\\u0900-\\u097f])(?![\\w\\u0900-\\u097f]))(?:keep|leave|deja|laisse|lascia|deixa|behalte|lass|rakh[\\w\\u0900-\\u097f]*|garde|tieni|mant[eé]n)\\s+(?:[\\w\\u0900-\\u097f]+\\s+)?(?:only|just|solo|s[oó]lo|seulement|uniquement|nur|soltanto|apenas|s[oó]|sirf|bas)(?:(?<![\\w\\u0900-\\u097f])(?=[\\w\\u0900-\\u097f])|(?<=[\\w\\u0900-\\u097f])(?![\\w\\u0900-\\u097f]))|(?:(?<![\\w\\u0900-\\u097f])(?=[\\w\\u0900-\\u097f])|(?<=[\\w\\u0900-\\u097f])(?![\\w\\u0900-\\u097f]))(?:only|just|solo|s[oó]lo|seulement|nur|soltanto|apenas|sirf|bas)(?:(?<![\\w\\u0900-\\u097f])(?=[\\w\\u0900-\\u097f])|(?<=[\\w\\u0900-\\u097f])(?![\\w\\u0900-\\u097f])).{0,60}(?:(?<![\\w\\u0900-\\u097f])(?=[\\w\\u0900-\\u097f])|(?<=[\\w\\u0900-\\u097f])(?![\\w\\u0900-\\u097f]))(?:keep|deja|garde|tieni|behalt[\\w\\u0900-\\u097f]*|mant[eé]n|deixa|rakh[\\w\\u0900-\\u097f]*)(?:(?<![\\w\\u0900-\\u097f])(?=[\\w\\u0900-\\u097f])|(?<=[\\w\\u0900-\\u097f])(?![\\w\\u0900-\\u097f]))")
+    private val ORIG = Regex("(?U)(?:(?<![\\w\\u0900-\\u097f])(?=[\\w\\u0900-\\u097f])|(?<=[\\w\\u0900-\\u097f])(?![\\w\\u0900-\\u097f]))(?:keep|save|leave|deja|guarda|garde|conserve|tieni|mant[eé]n|behalte|rakh[\\w\\u0900-\\u097f]*)\\s+(?:the\\s+|my\\s+|los\\s+|las\\s+|les\\s+|gli\\s+|os\\s+|as\\s+|die\\s+)?(?:originals?|original files?|copies|copy|backups?|originales|originaux|originali|originais|originale)(?:(?<![\\w\\u0900-\\u097f])(?=[\\w\\u0900-\\u097f])|(?<=[\\w\\u0900-\\u097f])(?![\\w\\u0900-\\u097f]))")
+    private val GONE = Regex("(?U)(?:(?<![\\w\\u0900-\\u097f])(?=[\\w\\u0900-\\u097f])|(?<=[\\w\\u0900-\\u097f])(?![\\w\\u0900-\\u097f]))(?:taken out|take out|out|off|remov[\\w\\u0900-\\u097f]*|strip[\\w\\u0900-\\u097f]*|delet[\\w\\u0900-\\u097f]*|erase[\\w\\u0900-\\u097f]*|wipe[\\w\\u0900-\\u097f]*|gone|quita[\\w\\u0900-\\u097f]*|quitad[ao]|elimina[\\w\\u0900-\\u097f]*|borra[\\w\\u0900-\\u097f]*|enl[eè]v[\\w\\u0900-\\u097f]*|supprim[\\w\\u0900-\\u097f]*|retir[\\w\\u0900-\\u097f]*|togli[\\w\\u0900-\\u097f]*|rimuov[\\w\\u0900-\\u097f]*|cancella[\\w\\u0900-\\u097f]*|tira[\\w\\u0900-\\u097f]*|remov[\\w\\u0900-\\u097f]*|apag[\\w\\u0900-\\u097f]*|entfern[\\w\\u0900-\\u097f]*|l[oö]sch[\\w\\u0900-\\u097f]*|weg|hata[\\w\\u0900-\\u097f]*|nikal[\\w\\u0900-\\u097f]*)(?:(?<![\\w\\u0900-\\u097f])(?=[\\w\\u0900-\\u097f])|(?<=[\\w\\u0900-\\u097f])(?![\\w\\u0900-\\u097f]))|消|削除|取って|删|去掉|हटा")
+    private val KEEPV = Regex("keep|leave|deja|laiss|lasci|deix|behalt|lass|rakh|garde|tieni|mant")
+    /** a negation that forbids nothing: "deixa mais lento", "without losing quality", "keep only pages 3-5", "keep the originals" */
     private fun harmless(t: String, m: MatchResult): Boolean {
         if (MORE.find(t.substring(m.range.last + 1)) != null && LEAVEMAKE.matchesAt(m.value, 0)) return true
+        if (ONLY.containsMatchIn(t) && KEEPV.matchesAt(m.value, 0)) return true
+        if (ORIG.matchesAt(t, m.range.first)) return true
         return LOSS.matchesAt(t, m.range.first)
     }
-    /** the negation's clause talks only about something the plan does not do */
+    /** how strongly the clause talks about planned steps (p) and about steps not in the plan (u); a word shared by k steps counts 1/k */
+    private fun weigh(w: String, st: List<String>): Triple<Double, Double, String?> {
+        val near = toks(w).toSet()
+        val hits = words.mapValues { (_, W) -> near.filter { a -> W.any { b -> hit(a, b) } } }
+        val k = mutableMapOf<String, Int>()
+        for (As in hits.values) for (a in As) k[a] = (k[a] ?: 0) + 1
+        var p = 0.0; var u = 0.0; var ux: String? = null
+        fun topicHits(x: String) = topics.count { (_, ss, r) -> x in ss && r.containsMatchIn(w) }
+        for (x in st) if (x !in hits) p = maxOf(p, topicHits(x).toDouble())
+        for ((x, As) in hits) {
+            val n = As.sumOf { 1.0 / k[it]!! }
+            if (x in st) p = maxOf(p, n + topicHits(x)) else if (n > u) { u = n; ux = x }
+        }
+        return Triple(p, u, ux)
+    }
+    /** the negation's clause talks more about something the plan does not do. A tie counts as about the plan, so it asks. */
     private fun absent(t: String, m: MatchResult, st: List<String>): Boolean {
         val w = clause(t, m, BACK.containsMatchIn(m.value))
-        if (topics.none { (_, ss, rx) -> rx.containsMatchIn(w) && st.none { it in ss } }) return false
-        if (topics.any { (_, ss, rx) -> rx.containsMatchIn(w) && st.any { it in ss } }) return false
-        val near = toks(w).toSet()
-        return st.none { x -> near.any { a -> (words[x] ?: emptySet()).any { b -> hit(a, b) } } }
+        if (twoTypes(t) && ftTypes?.containsMatchIn(w) == true) return true
+        val (p, u, ux) = weigh(w, st)
+        if (topics.any { (_, ss, _) -> ux in ss && st.any { it in ss } }) return false
+        return u >= 1 && p <= 0.5
     }
     private fun twoTypes(t: String): Boolean = (ftTypes?.findAll(t)?.map { norm(it.value) }?.toSet()?.size ?: 0) >= 2
 
@@ -150,9 +172,9 @@ object SafetyGate {
         if (keepType(t, st)) st.filter { it in FTSTEPS }.forEach { out += it }
         val hits = mutableListOf<Triple<MatchResult, Boolean?, String?>>()
         same?.let { s -> s.findAll(t).filter { !LIKE.matchesAt(t, it.range.first) }.forEach { hits += Triple(it, null, null) } }
-        for ((name, ex) in extra) ex.findAll(t).forEach { hits += Triple(it, null, name) }
+        for ((name, ex) in extra) ex.findAll(t).filter { !GONE.containsMatchIn(clause(t, it, true)) }.forEach { hits += Triple(it, null, name) }
         val mine = st.flatMap { own[it] ?: emptySet() }
-        NEG.findAll(t).filter { m -> val k = key(t, m); !harmless(t, m) && mine.none { k.startsWith(it) } }.forEach { hits += Triple(it, BACK.containsMatchIn(it.value), null) }
+        NEG.findAll(t).filter { m -> val k = key(t, m); !harmless(t, m) && !absent(t, m, st) && mine.none { k.startsWith(it) } }.forEach { hits += Triple(it, BACK.containsMatchIn(it.value), null) }
         val two = twoTypes(t)
         for ((m, back, only) in hits) {
             val w = clause(t, m, back ?: true)
