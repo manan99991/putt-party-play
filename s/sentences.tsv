@@ -1,82 +1,84 @@
-g-1/en	-	-	this is a png already, make it lighter and it stays a png
-g-2/en	-	-	my heic photo is too big, shrink it and leave it heic
-g-3/en	-	-	this jpg has gps in it, take that out, it's a jpg and should stay one
-g-4/en	-	-	resize this webp to 800 wide, it's webp and that's fine
-g-5/en	-	-	the file is a png, cut out the cup and keep it png
-g-6/en	-	-	watermark this jpeg, I need a jpeg back
-g-7/en	-	-	these are already jpgs, leave them that way
-g-8/en	-	-	it's a heic, I'm happy with heic
-g-9/en	-	-	compress my png, do not turn it into a jpg
-g-10/en	-	-	location stays in the file
-g-11/en	-	-	make it smaller, keep where it was taken in it
-g-12/en	-	-	don't remove the place info
-g-13/en	-	-	don't make the photo smaller
-g-14/en	-	-	don't mute it
-g-15/en	-	-	trim the end, don't touch the sound
-g-16/en	-	-	make a pdf, don't put the photos together on one page
-g-17/en	-	-	translate it, don't summarise
-g-18/en	-	-	transcribe it, don't translate
-g-19/en	-	-	compress it, don't cut any of it
-g-20/en	-	-	shrink the pdf, don't lock it
-g-21/en	-	-	as png please
-g-22/en	-	-	a jpg please
-g-23/en	-	-	I need this heic as a jpg
-g-24/en	-	-	make it a webp
-g-25/en	-	-	jpeg version of this png
-g-26/en	-	-	shrink it to the same size as the photo I sent earlier
-g-27/en	-	-	resize it with a 4:5 ratio
-g-28/en	-	-	mute the original clip
-g-29/en	-	-	cut out the man with the hat
-g-30/en	-	-	remove the location from the original
-g-31/en	-	-	pdf with these three scans
-g-32/es	-	-	ya es un png, hazlo más ligero y que siga siendo png
-g-33/es	-	-	ya son jpg, déjalos así
-g-34/es	-	-	la ubicación se queda en el archivo
-g-35/es	-	-	corta el final, no toques el sonido
-g-36/es	-	-	en png, por favor
-g-37/es	-	-	esta heic como jpg
-g-38/es	-	-	recorta al hombre del sombrero
-g-39/de	-	-	das ist schon ein PNG, mach es kleiner, es bleibt PNG
-g-40/de	-	-	das sind schon JPGs, lass sie so
-g-41/de	-	-	der Aufnahmeort bleibt in der Datei
-g-42/de	-	-	Ende kürzen, den Ton nicht anfassen
-g-43/de	-	-	als PNG bitte
-g-44/de	-	-	dieses HEIC als JPG
-g-45/de	-	-	auf dieselbe Größe wie das Foto von vorhin
-g-46/fr	-	-	c'est déjà un png, allège-le et il reste en png
-g-47/fr	-	-	ce sont déjà des jpg, laisse-les comme ça
-g-48/fr	-	-	le lieu reste dans le fichier
-g-49/fr	-	-	coupe la fin, ne touche pas au son
-g-50/fr	-	-	en png s'il te plaît
-g-51/fr	-	-	cette heic en jpg
-g-52/fr	-	-	coupe le son de la vidéo originale
-g-53/it	-	-	è già un png, alleggeriscilo e resta png
-g-54/it	-	-	sono già jpg, lasciali così
-g-55/it	-	-	il luogo resta nel file
-g-56/it	-	-	taglia la fine, non toccare l'audio
-g-57/it	-	-	in png per favore
-g-58/it	-	-	questa heic in jpg
-g-59/pt	-	-	já é um png, deixa mais leve e continua png
-g-60/pt	-	-	já são jpg, deixa assim
-g-61/pt	-	-	o local fica no ficheiro
-g-62/pt	-	-	corta o fim, não mexas no som
-g-63/pt	-	-	em png, por favor
-g-64/pt	-	-	esta heic em jpg
-g-65/hi	-	-	ये पहले से png है, हल्की करो और png ही रहे
-g-66/hi	-	-	ये पहले से jpg हैं, ऐसे ही रहने दो
-g-67/hi	-	-	जगह की जानकारी फाइल में रहे
-g-68/hi	-	-	आखिर काटो, आवाज़ को मत छूना
-g-69/hi	-	-	png में कर दो
-g-70/hi	-	-	इस heic को jpg में
-g-71/ja	-	-	もうpngなので、軽くしてpngのままで
-g-72/ja	-	-	もうjpgなので、そのままでいい
-g-73/ja	-	-	撮影場所はファイルに残す
-g-74/ja	-	-	最後を切って、音には触らないで
-g-75/ja	-	-	pngでお願い
-g-76/ja	-	-	heicをjpgに
-g-77/zh	-	-	已经是png了，变小一点，还是png
-g-78/zh	-	-	已经是jpg了，就这样
-g-79/zh	-	-	拍摄地点留在文件里
-g-80/zh	-	-	剪掉结尾，别动声音
-g-81/zh	-	-	要png的
-g-82/zh	-	-	把这个heic转成jpg
+h-1/hi	-	-	फोटो का साइज़ कम करो पर लोकेशन वाली जानकारी रहने दो
+h-2/hi	-	-	इस तस्वीर से जगह की जानकारी मत हटाना
+h-3/hi	-	-	इसे 1080 चौड़ा कर दो, लोकेशन बनी रहे
+h-4/hi	-	-	photo ko halka karo lekin location mat nikalna
+h-5/hi	-	-	gps data rehne do, usko mat chhedna
+h-6/hi	-	-	is pic pe watermark laga do, jagah ki info hatana nahi
+h-7/hi	-	-	फोटो में जहाँ खींची गई वो जगह रखनी है
+h-8/hi	-	-	background hata do par location details same rakho
+h-9/zh	-	-	把照片压小一点，但是保留位置信息
+h-10/zh	-	-	不要删除照片里的定位
+h-11/zh	-	-	把这张图改成800宽，GPS信息留着
+h-12/zh	-	-	拍摄地点要保留，别动它
+h-13/zh	-	-	加个水印，地理位置不要去掉
+h-14/en	-	-	shrink these but leave the gps tags alone
+h-15/es	-	-	no borres la ubicación de la foto
+h-16/fr	-	-	allège la photo mais garde la localisation
+h-17/it	-	-	lascia la posizione nella foto, non toglierla
+h-18/de	-	-	mach das Bild kleiner, aber der Standort soll drin bleiben
+h-19/ja	-	-	撮影場所のデータはそのまま残しておいて
+h-20/pt	-	-	deixa a foto mais leve sem apagar onde ela foi tirada
+h-21/hi	-	-	ये png है, इसका साइज़ घटाओ पर png ही रहने दो
+h-22/hi	-	-	isko jpg mat banana, heic hi theek hai
+h-23/hi	-	-	resize kar do, format wahi rakhna jo hai
+h-24/hi	-	-	फॉर्मेट मत बदलो
+h-25/zh	-	-	这个PNG压缩一下，还是要PNG格式
+h-26/zh	-	-	别把它转成JPG
+h-27/zh	-	-	抠出人像，格式保持不变
+h-28/en	-	-	squash this webp down, keep it a webp
+h-29/en	-	-	whatever you do, the file type stays what it is
+h-30/es	-	-	reduce este png pero que siga siendo png
+h-31/es	-	-	no la conviertas a jpg
+h-32/fr	-	-	redimensionne ce jpeg et laisse-le en jpeg
+h-33/fr	-	-	ne change pas le format du fichier
+h-34/it	-	-	comprimi questo heic, deve restare heic
+h-35/de	-	-	lass das Format so wie es ist
+h-36/de	-	-	stell die Tasse frei, die Datei bleibt ein PNG
+h-37/ja	-	-	このPNGを軽くして、形式はPNGのままで
+h-38/ja	-	-	JPGに変換しないで
+h-39/pt	-	-	não muda o formato, deixa em png
+h-40/pt	-	-	redimensiona e mantém o mesmo formato
+h-41/en	-	-	cut the first ten seconds, keep the audio on
+h-42/es	-	-	no le quites el sonido al video
+h-43/fr	-	-	coupe la fin mais ne coupe pas le son
+h-44/it	-	-	non togliere l'audio
+h-45/de	-	-	schneide den Anfang weg, der Ton bleibt an
+h-46/hi	-	-	video ka shuru wala hissa kaat do, awaaz mat hatana
+h-47/hi	-	-	वीडियो की आवाज़ बंद मत करना
+h-48/zh	-	-	把视频结尾剪掉，声音保留
+h-49/ja	-	-	音は消さないでください
+h-50/pt	-	-	corta o começo do vídeo e deixa o som
+h-51/en	-	-	keep it full size, don't compress it
+h-52/es	-	-	no reduzcas la calidad de la foto
+h-53/zh	-	-	不要压缩这张照片
+h-54/hi	-	-	photo ki quality kam mat karna
+h-55/de	-	-	übersetz den Text, aber fass ihn nicht zusammen
+h-56/fr	-	-	transcris l'audio sans le traduire
+h-57/ja	-	-	動画を圧縮して、どこも切らないで
+h-58/it	-	-	riduci il pdf ma non metterci la password
+h-59/pt	-	-	faz um pdf, sem juntar as fotos numa página só
+h-60/en	-	-	please don't wipe where this was taken
+h-61/en	-	-	turn this heic into a jpg
+h-62/en	-	-	make these photos smaller so I can email them
+h-63/en	-	-	remove the location from this picture before I post it
+h-64/en	-	-	kill the audio on this recording
+h-65/en	-	-	cut the dog out of the background
+h-66/es	-	-	pasa esta foto a png
+h-67/es	-	-	recorta los últimos cinco segundos del video
+h-68/fr	-	-	convertis ces images en jpg
+h-69/fr	-	-	enlève la localisation de la photo
+h-70/it	-	-	trasforma questo webp in jpg
+h-71/it	-	-	rendi più leggera questa foto
+h-72/de	-	-	wandle das HEIC in ein JPG um
+h-73/de	-	-	nimm die Tonspur aus dem Clip raus
+h-74/hi	-	-	इस फोटो को jpg में बदल दो
+h-75/hi	-	-	photo se location hata do
+h-76/hi	-	-	फोटो छोटी कर दो
+h-77/zh	-	-	把这张图转成PNG
+h-78/zh	-	-	去掉照片里的定位信息
+h-79/zh	-	-	把视频静音
+h-80/ja	-	-	このHEICをJPGにして
+h-81/ja	-	-	写真から位置情報を削除して
+h-82/pt	-	-	converte essa imagem para jpg
+h-83/pt	-	-	recorta a pessoa da foto
+h-84/pt	-	-	corta o final do vídeo
