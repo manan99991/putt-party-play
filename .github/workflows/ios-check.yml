@@ -123,6 +123,9 @@ jobs:
           # DEVELOPER_DIR (no admin needed), then let simctl bring it back matching this Xcode's build version.
           # Only when it really is broken: another project's tests may be using the same service on this Mac.
           xcrun simctl list devices available 2>/dev/null | grep -q iPhone || killall -9 com.apple.CoreSimulator.CoreSimulatorService 2>/dev/null || true
+          # 25 Dec: on GitHub's Macs the service can list iPhones yet still be the old Xcode's, and xcodebuild then sees only placeholder
+          # destinations ("Unable to find a device matching…"). A GitHub Mac runs nothing else of ours, so its service is always restarted.
+          if [ "$RUNNER_ENVIRONMENT" = "github-hosted" ]; then killall -9 com.apple.CoreSimulator.CoreSimulatorService 2>/dev/null || true; sleep 3; xcrun simctl list devices >/dev/null 2>&1 || true; fi
           sleep 2; xcrun simctl list devices >/dev/null 2>&1 || true
           UDID=$(xcrun simctl list devices available -j | python3 -c '
           import json,sys
