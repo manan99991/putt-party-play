@@ -1,5 +1,5 @@
 import Foundation
-// From tenzy-own-reader 65daba83e (reader/phone/SafetyGate.swift), unchanged apart from this line: change both copies together.
+// From tenzy-own-reader 642131ca6 (reader/phone/SafetyGate.swift), unchanged apart from this line: change both copies together.
 
 // One safety rule in front of BOTH today's rules and the reader (same as reader/safety/guard.py).
 enum SafetyGate {
@@ -11,6 +11,10 @@ enum SafetyGate {
     static var same: NSRegularExpression? = nil
     static var topics: [(String, Set<String>, NSRegularExpression)] = []
     static var extra: [(String, NSRegularExpression)] = []
+    static var kinds: [(String, Set<String>, NSRegularExpression)] = []
+    static let dev = try! NSRegularExpression(pattern: #"^[\u0900-\u097f]"#)
+    static let hinglish = try! NSRegularExpression(pattern: #"^(?:mat\b|nahi|nahin|rehne|rakh|bina|rahe)"#)
+    static let bina = try! NSRegularExpression(pattern: #"^(?:bina|बिना)"#)
     static var ftTypes: NSRegularExpression? = nil, ftConvert: NSRegularExpression? = nil, ftKeep: NSRegularExpression? = nil, ftHold: NSRegularExpression? = nil
     static let ftSteps: Set<String> = ["convertImage"]
     static func norm(_ x0: String) -> String { let x = x0.hasSuffix("s") ? String(x0.dropLast()) : x0; return (x == "jpeg" || x == "jpg") ? "jpg" : (x == "tiff" ? "tif" : x) }
@@ -34,14 +38,14 @@ enum SafetyGate {
 
     /// same.tsv: "same<TAB>regex" and "topic<TAB>step|step<TAB>regex" lines.
     static func loadSame(_ text: String) {
-        var t: [(String, Set<String>, NSRegularExpression)] = []; var e: [(String, NSRegularExpression)] = []
+        var t: [(String, Set<String>, NSRegularExpression)] = []; var e: [(String, NSRegularExpression)] = []; var kk: [(String, Set<String>, NSRegularExpression)] = []
         for l in text.split(separator: "\n") {
             if l.hasPrefix("#") || l.trimmingCharacters(in: .whitespaces).isEmpty { continue }
             let f = l.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
             guard let rx = try? NSRegularExpression(pattern: f.last!, options: [.useUnicodeWordBoundaries]) else { continue }
-            if f[0] == "ftype:types" { ftTypes = rx } else if f[0] == "ftype:convert" { ftConvert = rx } else if f[0] == "ftype:keep" { ftKeep = rx } else if f[0] == "ftype:hold" { ftHold = rx } else if f[0] == "same" { same = rx } else if f[0].hasPrefix("same:") { e.append((String(f[0].dropFirst(5)), rx)) } else if f.count == 3 { t.append((f[0], Set(f[1].split(separator: "|").map(String.init)), rx)) }
+            if f[0] == "ftype:types" { ftTypes = rx } else if f[0] == "ftype:convert" { ftConvert = rx } else if f[0] == "ftype:keep" { ftKeep = rx } else if f[0] == "ftype:hold" { ftHold = rx } else if f[0] == "same" { same = rx } else if f[0].hasPrefix("kind:") && f.count == 3 { kk.append((String(f[0].dropFirst(5)), Set(f[1].split(separator: "|").map(String.init)), rx)) } else if f[0].hasPrefix("same:") { e.append((String(f[0].dropFirst(5)), rx)) } else if f.count == 3 { t.append((f[0], Set(f[1].split(separator: "|").map(String.init)), rx)) }
         }
-        topics = t; extra = e
+        topics = t; extra = e; kinds = kk
     }
 
     /// a planned step would change something the words say must stay the same
@@ -81,6 +85,10 @@ enum SafetyGate {
 
     static func key(_ t: NSString, _ r: NSRange) -> String {
         let g = t.substring(with: r)
+        if found(dev, g) {
+            let b = t.substring(to: r.location).split(separator: " ").map(String.init)
+            return (b.last.map { $0 + " " } ?? "") + g
+        }
         if cj.firstMatch(in: g, range: NSRange(location: 0, length: (g as NSString).length)) != nil {
             let s = max(0, r.location - 1); return t.substring(with: NSRange(location: s, length: r.location + r.length - s))
         }
@@ -170,9 +178,22 @@ enum SafetyGate {
     }
     /// the negation's clause talks more about something the plan does not do. A tie counts as about the plan, so it asks.
     static func absent(_ t: NSString, _ r: NSRange, _ st: [String]) -> Bool {
-        let g = t.substring(with: r), w = clause(t, r, found(back, g))
+        let g = t.substring(with: r)
+        var w = clause(t, r, found(back, g)); var wk: String? = nil
+        let fwd = clause(t, r, false)
+        let fw = fwd.split(separator: " ").map(String.init)
+        if found(dev, g) || found(hinglish, g) {
+            let cs = cut.matches(in: t as String, range: NSRange(location: 0, length: t.length))
+            let a = ([0] + cs.map { $0.range.location + $0.range.length }).filter { $0 <= r.location }.max() ?? 0
+            let before = t.substring(with: NSRange(location: a, length: r.location - a)).split(separator: " ").map(String.init)
+            w = before.suffix(3).joined(separator: " ") + " " + fwd   // Hindi puts the thing just before the 'not'
+            wk = found(bina, g) ? fw.prefix(2).joined(separator: " ") : before.suffix(1).joined(separator: " ") + " " + fw.prefix(1).joined(separator: " ")
+        } else if isAscii(g) && !toks(fwd).isEmpty { w = fwd }   // 'keep the light': what follows is what it is about
+        let wkk = wk ?? (isAscii(g) ? fw.prefix(3).joined(separator: " ") : w)
         if twoTypes(t), let ty = ftTypes, found(ty, w) { return true }
         let (p, u, ux) = weigh(w, st)
+        let ks = kinds.filter { found($0.2, wkk) }
+        if !ks.isEmpty && p < 0.25 && ks.allSatisfy({ k in !st.contains(where: k.1.contains) }) && !topics.contains(where: { found($0.2, w) && st.contains(where: $0.1.contains) }) { return true }
         if let x = ux, topics.contains(where: { $0.1.contains(x) && st.contains(where: $0.1.contains) }) { return false }
         return u >= 1 && p <= 0.5
     }
