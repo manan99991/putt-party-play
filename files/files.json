@@ -550,5 +550,11 @@
 "type": "word",
 "state": "fine",
 "apart": false
+},
+{
+"file": "z26-mp4-named.webm",
+"type": "video",
+"state": "fine",
+"apart": false
 }
 ]
