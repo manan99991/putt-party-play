@@ -1,4 +1,4 @@
-SCORE|newwish|f34|do|tool-video,tool-audioconvert,tool-celebrate|false|||
+|false|||
 SCORE|newwish|f35|do|tool-audioconvert|true|||
 SCORE|newwish|f36|do|tool-fitit,tool-post,tool-audiocompress|false|||
 SCORE|newwish|f37|do|tool-meetingnotes|true|||
@@ -28,20 +28,23 @@ SCORE|newwish|f60|unclear|tool-fitit,tool-video,tool-celebrate|false|||
 SCORE|newwish|f61|unclear|tool-pdfsign,tool-pdfconvert,chain-pdf-summary|false|||
 SCORE|newwish|f62|do|tool-translate,tool-menu|true|readText+translate||
 SCORE|newwish|f63|unclear|tool-sorted,tool-scan,chain-receipt-run|false|||
-Test Case '-[HandyToolsTests.WhatIsItScoreTests testWhatTheyWant]' passed (4.423 seconds).
-Test Suite 'WhatIsItScoreTests' passed at 2026-12-24 23:41:53.443.
-	 Executed 4 tests, with 0 failures (0 unexpected) in 211.771 (211.777) seconds
-Test Suite 'HandyToolsTests.xctest' passed at 2026-12-24 23:41:53.444.
-	 Executed 15 tests, with 0 failures (0 unexpected) in 957.420 (957.525) seconds
-Test Suite 'Selected tests' passed at 2026-12-24 23:41:53.444.
-	 Executed 15 tests, with 0 failures (0 unexpected) in 957.420 (957.531) seconds
-2026-12-24 23:43:24.914 xcodebuild[20593:54884] [MT] IDETestOperationsObserverDebug: 1670.685 elapsed -- Testing started completed.
-2026-12-24 23:43:24.914 xcodebuild[20593:54884] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-24 23:43:24.914 xcodebuild[20593:54884] [MT] IDETestOperationsObserverDebug: 1670.686 sec, +1670.686 sec -- end
+Test Case '-[HandyToolsTests.WhatIsItScoreTests testWhatTheyWant]' passed (5.082 seconds).
+Test Suite 'WhatIsItScoreTests' passed at 2026-12-25 00:25:59.240.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 201.271 (201.279) seconds
+Test Suite 'HandyToolsTests.xctest' passed at 2026-12-25 00:25:59.241.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 882.883 (882.928) seconds
+Test Suite 'Selected tests' passed at 2026-12-25 00:25:59.241.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 882.883 (882.929) seconds
+2026-12-25 00:26:56.128 xcodebuild[20014:53929] [MT] IDETestOperationsObserverDebug: 1577.661 elapsed -- Testing started completed.
+2026-12-25 00:26:56.129 xcodebuild[20014:53929] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-25 00:26:56.129 xcodebuild[20014:53929] [MT] IDETestOperationsObserverDebug: 1577.661 sec, +1577.661 sec -- end
 
 Test session results, code coverage, and logs:
-	/Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-egjqabaltljegmeloncuatbpsaxi/Logs/Test/Test-HandyTools-2026.12.24_23-15-33-+0000.xcresult
+	/Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-atjcgpbsxgpsfpghcciqvpeutzwr/Logs/Test/Test-HandyTools-2026.12.25_00-00-38-+0000.xcresult
 
-** TEST EXECUTE SUCCEEDED **
+Failing tests:
+	WhatIsItPageTests.testHowMuchMemoryLookingTakes()
+
+** TEST EXECUTE FAILED **
 
 Testing started

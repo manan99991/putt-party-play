@@ -1,54 +1,12 @@
-intelligenceplatformd-2026-12-24-234340.ips {'codes': '0x0000000000000000, 0x0000000000000000', 'rawCodes': [0, 0], 'type': 'EXC_CRASH', 'signal': 'SIGKILL'} {'flags': 6, 'code': 4, 'namespace': 'LIBXPC', 'indicator': 'XPC_EXIT_REASON_SIGTERM_TIMEOUT'} None
+logd-2026-12-25-002706.ips {'codes': '0x0000000000000000, 0x0000000000000000', 'rawCodes': [0, 0], 'type': 'EXC_CRASH', 'signal': 'SIGKILL'} {'flags': 6, 'code': 4, 'namespace': 'LIBXPC', 'indicator': 'XPC_EXIT_REASON_SIGTERM_TIMEOUT'} None
    libsystem_kernel.dylib __sigsuspend_nocancel  
    libdispatch.dylib _dispatch_sigsuspend  
    libdispatch.dylib _dispatch_sig_thread  
-remindd-2026-12-24-234343.ips {'codes': '0x0000000000000000, 0x0000000000000000', 'rawCodes': [0, 0], 'type': 'EXC_CRASH', 'signal': 'SIGKILL'} {'flags': 6, 'code': 4, 'namespace': 'LIBXPC', 'indicator': 'XPC_EXIT_REASON_SIGTERM_TIMEOUT'} None
-   libsystem_kernel.dylib mach_msg2_trap  
-   libsystem_kernel.dylib mach_msg2_internal  
-   libsystem_kernel.dylib mach_msg_overwrite  
-   libsystem_kernel.dylib mach_msg  
-   libxpc.dylib _xpc_pipe_mach_msg  
-   libxpc.dylib _xpc_pipe_routine  
-   libxpc.dylib _xpc_interface_routine  
-   libxpc.dylib _xpc_look_up_endpoint  
-   libxpc.dylib xpc_pipe_create  
-   libsystem_trace.dylib _os_trace_diagnosticd_pipe  
-   libsystem_trace.dylib _os_log_impl_stream  
-   libsystem_trace.dylib _os_log_impl_flatten_and_send  
-   libsystem_trace.dylib _os_log  
-   libsystem_trace.dylib _os_log_impl  
-   ApplePushService -[APSConnection _deliverConnectionStatusChange:]  
-   ApplePushService __aps_connection_event_handler_block_invoke_2  
-   libdispatch.dylib _dispatch_call_block_and_release  
-   libdispatch.dylib _dispatch_client_callout  
-   libdispatch.dylib <deduplicated_symbol>  
-   libdispatch.dylib _dispatch_main_queue_drain  
-   libdispatch.dylib _dispatch_main_queue_callback_4CF  
-   CoreFoundation __CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__  
-   CoreFoundation __CFRunLoopRun  
-   CoreFoundation _CFRunLoopRunSpecificWithOptions  
-   remindd None  
-   remindd None  
-   dyld_sim start_sim  
-   dyld start  
-calaccessd-2026-12-24-234348.ips {'codes': '0x0000000000000000, 0x0000000000000000', 'rawCodes': [0, 0], 'type': 'EXC_CRASH', 'signal': 'SIGKILL'} {'flags': 6, 'code': 4, 'namespace': 'LIBXPC', 'indicator': 'XPC_EXIT_REASON_SIGTERM_TIMEOUT'} None
-   libsystem_kernel.dylib __ulock_wait2  
-   libsystem_platform.dylib _os_unfair_lock_lock_slow  
-   libsystem_trace.dylib _os_trace_diagnosticd_pipe  
-   libsystem_trace.dylib _os_log_impl_stream  
-   libsystem_trace.dylib _os_log_impl_flatten_and_send  
-   libsystem_trace.dylib _os_log  
-   libsystem_trace.dylib _os_log_impl  
-   CoreLocation None  
-   CoreFoundation _CFRelease  
-   libdispatch.dylib _dispatch_call_block_and_release  
-   libdispatch.dylib _dispatch_client_callout  
-   libdispatch.dylib <deduplicated_symbol>  
-   libdispatch.dylib _dispatch_main_queue_drain  
-   libdispatch.dylib _dispatch_main_queue_callback_4CF  
-   CoreFoundation __CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__  
-   CoreFoundation __CFRunLoopRun  
-   CoreFoundation _CFRunLoopRunSpecificWithOptions  
-   calaccessd None  
-   dyld_sim start_sim  
-   dyld start  
+biomed-2026-12-25-002707.ips {'codes': '0x0000000000000000, 0x0000000000000000', 'rawCodes': [0, 0], 'type': 'EXC_CRASH', 'signal': 'SIGKILL'} {'flags': 6, 'code': 4, 'namespace': 'LIBXPC', 'indicator': 'XPC_EXIT_REASON_SIGTERM_TIMEOUT'} None
+   libsystem_kernel.dylib __sigsuspend_nocancel  
+   libdispatch.dylib _dispatch_sigsuspend  
+   libdispatch.dylib _dispatch_sig_thread  
+intelligenceplatformd-2026-12-25-002707.000.ips {'codes': '0x0000000000000000, 0x0000000000000000', 'rawCodes': [0, 0], 'type': 'EXC_CRASH', 'signal': 'SIGKILL'} {'flags': 6, 'code': 4, 'namespace': 'LIBXPC', 'indicator': 'XPC_EXIT_REASON_SIGTERM_TIMEOUT'} None
+   libsystem_kernel.dylib __sigsuspend_nocancel  
+   libdispatch.dylib _dispatch_sigsuspend  
+   libdispatch.dylib _dispatch_sig_thread  
