@@ -18,7 +18,8 @@ enum ToolSchedules {
     static func plan(for chains: [Chain]) -> [(id: String, tool: Chain, when: DateComponents)] {
         var out: [(id: String, tool: Chain, when: DateComponents)] = []
         for c in chains {
-            guard let s = c.schedule else { continue }
+            // A tool that runs on its own says when it has finished (in the day's sweep), so no "time to run it" reminder as well.
+            guard let s = c.schedule, !CustomRuns.isOn(c) else { continue }
             for (i, when) in s.triggers.enumerated() where out.count < limit {
                 out.append((id: "\(prefix)\(c.id)-\(i)", tool: c, when: when))
             }
@@ -29,6 +30,7 @@ enum ToolSchedules {
     /// Replace every tool reminder with what the saved tools now ask for. Asks for permission only if a tool has one.
     static func sync(_ chains: [Chain]) {
         let wanted = plan(for: chains)
+        Task { @MainActor in SmartRunWorker.scheduleBackground() }   // a tool set to run on its own needs the background run booked
         let center = UNUserNotificationCenter.current()
         center.getPendingNotificationRequests { pending in
             let old = pending.map(\.identifier).filter { $0.hasPrefix(prefix) }
@@ -229,8 +231,12 @@ struct ScheduleCard: View {
     @Binding var schedule: ChainSchedule?
     var name = ""
     var toolID: String?
+    /// Runs on its own (25 Dec): nil binding where the card is shown for something else.
+    var ownRun: Binding<ChainOwnRun?>? = nil
+    var tool: Chain? = nil
     @State private var blocked = false
     @State private var testNote: String?
+    @State private var testing = false
 
     /// Monday first, Sunday last.
     private let week = [2, 3, 4, 5, 6, 7, 1]
@@ -261,19 +267,20 @@ struct ScheduleCard: View {
                     ForEach(week, id: \.self) { d in dayChip(d, picked: s.days.isEmpty || s.days.contains(d)) }
                 }
                 Text(s.label(uses24h: ToolSchedules.uses24h)).font(HandyFont.caption).foregroundStyle(HandyColor.accent)
+                ownRunControls
                 if blocked {
                     NotificationsOffCard(isOff: $blocked)
-                } else {
+                } else if ownRun?.wrappedValue == nil {
                     Text(L("Your phone shows a reminder at that time. Tap it and this tool opens, ready to run."))
                         .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 }
-                Button {
+                if ownRun?.wrappedValue == nil { Button {
                     Task {
                         guard await NotifyPermission.ensure() else { blocked = true; return }
                         await ToolSchedules.testRun(name: name, toolID: toolID); testNote = L("Test sent — it arrives in 5 seconds."); testNote = await NotifyCheck.report()
                     }
                 } label: { Label(L("Test run"), systemImage: "checkmark.seal").frame(maxWidth: .infinity) }.secondaryButton()
-                    .accessibilityIdentifier("schedule-testrun")
+                    .accessibilityIdentifier("schedule-testrun") }
                 if let testNote { Text(testNote).font(HandyFont.caption).foregroundStyle(HandyColor.success) }
             }
         }
@@ -287,6 +294,44 @@ struct ScheduleCard: View {
             // Turning the reminder on is the moment to ask — and to show how to fix it if the answer was no.
             guard on else { return }
             Task { let ok = await NotifyPermission.ensure(); await MainActor.run { blocked = !ok } }
+        }
+    }
+
+    /// "Run it on its own": only for a tool that starts from a photo or a video (what Tenzy can pick up by itself from Photos).
+    @ViewBuilder private var ownRunControls: some View {
+        if let own = ownRun, let tool {
+            if CustomRuns.canRun(tool) {
+                let what = CustomRuns.media(tool) == .video ? L("videos") : L("photos")
+                Toggle(isOn: Binding(get: { own.wrappedValue != nil }, set: { own.wrappedValue = $0 ? (own.wrappedValue ?? ChainOwnRun()) : nil })) {
+                    Label(L("Run it on its own"), systemImage: "bolt.badge.clock").font(HandyFont.bodyStrong)
+                }.accessibilityIdentifier("ownrun-on")
+                if let o = own.wrappedValue {
+                    Text(LF("At that time it runs on your new %@ since the last run — never the same one twice — and tells you in the day's one summary.", what))
+                        .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                    Picker(L("When it's done"), selection: Binding(get: { o.auto }, set: { own.wrappedValue?.auto = $0 })) {
+                        Text(L("Let me look first")).tag(false)
+                        Text(L("Save it for me")).tag(true)
+                    }.pickerStyle(.segmented).accessibilityIdentifier("ownrun-mode")
+                    Text(o.auto ? L("Each result is saved for you — photos and videos to Photos, anything else to Files › Tenzy — and the summary says where.")
+                                : L("Each result waits on its page. Tap the summary, look, then Save or Skip."))
+                        .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                    Button {
+                        Task {
+                            testing = true; defer { testing = false }
+                            guard await NotifyPermission.ensure() else { blocked = true; return }
+                            let out = await CustomRunStore.shared.run(tool, test: true)
+                            testNote = out.noAccess ? L("Tenzy can't see your photos, so it can't run on its own. Allow it in Settings › Apps › Tenzy › Photos.")
+                                : out.made.isEmpty
+                                ? LF("It works ✓ — nothing new in your %@ from the last day to run it on, so nothing was made.", what)
+                                : LF("It works ✓ — made %d from the last day. Open the tool's results to look at them.", out.made.count)
+                        }
+                    } label: { Label(testing ? L("Running…") : L("Test run"), systemImage: "checkmark.seal").frame(maxWidth: .infinity) }
+                        .secondaryButton().disabled(testing).accessibilityIdentifier("ownrun-testrun")
+                }
+            } else if let k = tool.startsWith {
+                Text(LF("This tool starts from %@, which Tenzy can't pick up by itself — so your phone reminds you instead.", L(k.label)))
+                    .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+            }
         }
     }
 

@@ -846,6 +846,7 @@ struct HomeView: View {
                 case "allhelpers": BuilderView(face: .tools, asPage: true).background(TenzyBackdrop()).toolbar(.hidden, for: .navigationBar)
                 // My stuff › Build a helper: start from nothing, from a ready-made one, or say it.
                 case "buildhelper": BuilderView(face: .build, asPage: true).background(TenzyBackdrop()).toolbar(.hidden, for: .navigationBar)
+                case let c where c.hasPrefix("customrun-"): CustomRunReview(toolID: String(c.dropFirst(10)))   // what one of my own tools made on its own
                 case let c where c.hasPrefix("category-"):   // Tools › a category: every one of its tools
                     // Its own "‹ Tools" back button and Tenzy's ground, so the bar is hidden (it showed a second back).
                     BuilderView(face: .category(String(c.dropFirst("category-".count))))

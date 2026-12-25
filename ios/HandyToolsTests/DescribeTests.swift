@@ -14,6 +14,25 @@ import XCTest
     private func own(_ s: String) -> String? { if case .own(let id, _, _, _) = Describe.read(s) { return id }; return nil }
     private func ours(_ route: String) -> String? { ToolRoutes.id(route) }
 
+    /// 25 Dec, as Android's DescribeTest: "unblur my photo" makes a soft photo sharper (Enhance); covered faces can't come back; colouring an old
+    /// photo is said honestly to be missing, with Photo Studio offered first — never the Cleaner because the word "old" was there.
+    func testUnblurIsEnhanceAndColouringAnOldPhotoIsSaidHonestly() throws {
+        for s in ["unblur my photo", "remove the blur from my photo", "remove blur from this picture", "fix my blurry photo", "sharpen my photo"] {
+            XCTAssertEqual(try plan(s).chain.steps.map(\.block), [.enhance], s)
+        }
+        XCTAssertEqual(try plan("remove the blur from my photo and make it smaller").chain.steps.map(\.block).first, .enhance)
+        for s in ["unblur the faces in my photo", "show the faces in my photo"] {
+            guard case .none(let cannot, _, _) = Describe.read(s) else { XCTFail("not refused: \(s), but \(Describe.read(s))"); continue }
+            XCTAssertTrue(cannot.contains { $0.contains("blurred") }, s)
+        }
+        for s in ["colour my old photo", "color my old photo", "colorize my old photo", "make my old photo colour", "bring colour back to my old photo", "colour this old black and white photo"] {
+            guard case .none(let cannot, let near, _) = Describe.read(s) else { XCTFail("not said: \(s), but \(Describe.read(s))"); continue }
+            XCTAssertEqual(cannot, ["adding color to a black and white photo"], s)
+            XCTAssertEqual(near.first, "studio", s)
+            XCTAssertFalse(near.contains { ["cleaner", "myphone", "celebrate", "colorvision"].contains($0) }, s + " \(near)")
+        }
+    }
+
     func testEveryPatternCanBeRead() {
         XCTAssertEqual((PlanSaid.patterns + PlanProof.patterns + PlanCheck.patterns).filter { !Rx.readable($0) }, [])
     }

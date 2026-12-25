@@ -2331,7 +2331,7 @@ struct BuilderView: View {
                 Button(L("Put on Home Screen")) { fromMine { homing = c } }
                 Button(L("Duplicate")) {
                     guard BuilderLimits.canSave(savedCount: mine.count, isPremium: StoreManager.shared.isPremium) else { proForSave(); return }
-                    var k = c; k.id = UUID().uuidString; k.name += " copy"; k.schedule = nil
+                    var k = c; k.id = UUID().uuidString; k.name += " copy"; k.schedule = nil; k.ownRun = nil
                     mine.append(k); persist(); note = "Duplicated as \(k.name)."
                 }
                 Button(L("Copy to share")) {
@@ -2440,7 +2440,7 @@ private struct ChainEditor: View {
                     Label(L("Then: the app opens with the video ready — you add a caption and tap Post."), systemImage: "arrow.up.forward.app.fill")
                         .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).padding(.top, HandySpacing.s12)
                 } else if endKind != nil { finishCard.padding(.top, HandySpacing.s12) }
-                if endKind != nil { ScheduleCard(schedule: $chain.schedule, name: chain.name, toolID: chain.id).padding(.top, HandySpacing.s12) }
+                if endKind != nil { ScheduleCard(schedule: $chain.schedule, name: chain.name, toolID: chain.id, ownRun: $chain.ownRun, tool: chain).padding(.top, HandySpacing.s12) }
                 if endKind == .text { WatchCard(watch: $chain.watch).padding(.top, HandySpacing.s12) }
                 if let p = chain.problem(starting: startKind), !chain.steps.isEmpty {
                     Text(p).font(HandyFont.caption).foregroundStyle(HandyColor.danger).padding(.top, HandySpacing.s12)

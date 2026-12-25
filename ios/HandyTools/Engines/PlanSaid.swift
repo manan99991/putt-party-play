@@ -22,7 +22,9 @@ enum PlanSaid {
         let what: String, route: String?, pattern: String, only: String?
         /// The words the rules should read in its place.
         let instead: String, thing: String
-        init(_ what: String, _ route: String?, _ pattern: String, only: String? = nil, instead: String = " ", thing: String = "photo") { self.what = what; self.route = route; self.pattern = pattern; self.only = only; self.instead = instead; self.thing = thing }
+        /// Never when these are said.
+        let unless: String?
+        init(_ what: String, _ route: String?, _ pattern: String, only: String? = nil, unless: String? = nil, instead: String = " ", thing: String = "photo") { self.what = what; self.route = route; self.pattern = pattern; self.only = only; self.instead = instead; self.thing = thing; self.unless = unless }
     }
     private static let NOT_PLACES = #"(?!(?:an? |the |my |one |his |her |their |our )*(?:single |new |running )?(?:pdf|file|folder|spread ?sheet|sheet|excel|table|list|calendar|contacts?|order|e-?mail|message|whats ?app|zip|qr|code|album|vault|expenses?|notes?|text|words?|english|spanish|french|german|italian|hindi|japanese|chinese|portuguese|row|column|log|collage|grid|frame|square|gif|video|slideshow|checklist|to-?do|planner|tasks?|one\b|row\b|phone|gallery|drive|cloud|black and white|colou?r|top|bottom|corner|middle|end|start|front|back\b|side))"#
 
@@ -42,6 +44,8 @@ enum PlanSaid {
         Way("putting a sticker on a photo", nil, #"\b(?:put|add|stick|place) (?:a |some |the |an )?(?:\w+ )?(?:stickers?|emojis?) (?:on|onto|in|to) (?:my |the |this |a )?(?:photos?|pictures?|images?|videos?|clips?)\b"#),
         Way("taking a signature off", nil, off("signatures?")),
         Way("adding a location to a photo", nil, on("(?:locations?|gps(?: \\w+)?|geo ?-?tags?|place it was taken)")),
+        // "Unblur my photo", "remove the blur from this picture": a soft photo made sharper (Enhance), as on Android. Faces, plates or words that were covered are another thing (below).
+        Way("", nil, #"\b(?:un-?blur|de-?blur)\w*\b|\b(?:remove|take off|take out|get rid of|undo|fix|clear|lose|reduce) (?:the |any |all |that |this )?(?:blur|blurriness|blurring|blurry(?: bits?| parts?)?)\b(?! (?:effect|filter))"#, only: #"\b(?:photos?|pictures?|images?|selfies?|shots?|pics?)\b"#, unless: #"\b(?:faces?|plates?|numbers?|names?|address|details|text|words|hidden|covered|censor\w*|pixel\w*|mosaic|emojis?|black bars?|blurry (?:photos|pictures|images|shots|pics)|all (?:my |the )?(?:photos|pictures)|gallery|phone)\b"#, instead: " sharpen "),
         Way("showing what was hidden or blurred", nil, #"\b(?:un-?blur|un-?hide|uncover|reveal|un-?redact|uncensor|de-?pixel\w*|un-?mask)\w*\b(?: (?:the |my |their |all |any |his |her |those )*(?:\w+ )?(?:faces?|plates?|numbers?|names?|address|details|text|words))?|\bshow (?:me )?(?:the |their |my |his |her |those )?(?:hidden |blurred |covered )?(?:faces?|(?:number )?plates?|names?|numbers?)\b(?! (?:in|as) (?:a|an|one) )|"# + off("(?:blur|mosaic|pixel(?:s|ation|ization)|censor(?:ing|ship)?|black bars?|emojis?)")),
         Way("making a PDF black and white", nil, #"\b(?:make |turn |print )?(?:this |my |the |a )?(?:\w+ )?pdf (?:in)?(?:to )?(?:black and white|gr[ae]y ?scale)(?: so (?:that )?it (?:prints|is|costs) \w+(?: to print)?)?"#, thing: "pdf"),
         Way("taking the writing off a photo", nil, #"\b(?:take|get|clean|wipe) \#(THE)(?:writing|lettering|text|words|caption) off\b(?! (?:the|this|my|a) (?:pdf|page|letter|screenshot|receipt|label|sign|menu))|\b(?:take off|remove|erase|delete|get rid of|clear|wipe off|rub out) \#(THE)(?:writing|lettering|text|words|caption)\b"#, only: #"\b(?:photos?|pictures?|images?|selfies?|memes?)\b"#),
@@ -63,7 +67,7 @@ enum PlanSaid {
         Way("a Word file", nil, #"\b(?:make|turn|change|convert|get|save|put) (?:\w+ ){1,8}?(?:in|to|into|as) (?:a |an )?(?:editable )?(?:microsoft )?word(?: file| doc\w*)?\b"#, only: #"\bpdfs?\b"#, instead: " turn my pdf into text ", thing: "pdf"),
         Way("splitting a video into parts", nil, #"\b(?:split|divide|break|cut) (?:up )?\#(THE)?(?:video|clip|movie|recording)s? (?:up |in |into )"#, thing: "video"),
         Way("opening a zip", "fileviewer", #"\bun-?zip\w*\b|\bextract \#(THE)?(?:\w+ )?zip\b|\bopen \#(THE)?zip\b"#),
-        Way("adding color to a black and white photo", nil, #"\bcolou?ri[sz]e\w*\b(?: (?:my|this|the|a|an|these|old)){0,2}(?: black[- ]?and[- ]?white)?|\bcolou?r (?:in )?(?:this|my|the|an?|it|these|old)\b(?! (?:text|words|in\b))(?: (?:old )?black and white)?|\b(?:(?:my |this |the |a )?black and white (?:photo |picture )?)?(?:back )?(?:in)?to (?:full )?colou?r\b(?! \w*(?:photo|picture))|"# + "(?:" + on("colou?rs?") + #")(?: (?:to|in|into) (?:my |this |the |a |an |these )*(?:old )?black[- ]?and[- ]?white)?"#),
+        Way("adding color to a black and white photo", nil, #"\bmake (?:it|this|my (?:old )?(?:photo|picture|pic)|the (?:old )?(?:photo|picture)|this (?:old )?(?:photo|picture)) (?:in )?colou?r(?:ed)?\b|\bcolou?ri[sz]e\w*\b(?: (?:my|this|the|a|an|these|old)){0,2}(?: black[- ]?and[- ]?white)?|\bcolou?r (?:in )?(?:this|my|the|an?|it|these|old)\b(?! (?:text|words|in\b))(?: (?:old )?black and white)?|\b(?:(?:my |this |the |a )?black and white (?:photo |picture )?)?(?:back )?(?:in)?to (?:full )?colou?r\b(?! \w*(?:photo|picture))|"# + "(?:" + on("colou?rs?") + #")(?: (?:to|in|into) (?:my |this |the |a |an |these )*(?:old )?black[- ]?and[- ]?white)?"#),
         Way("", nil, #"(?!\b(?:get|pull|rip) )(?:"# + off("(?:sound|audio|volume)") + ")", only: #"\b(?:videos?|clips?|movies?|footage|film|reel|captions?|sub-?titles?)\b"#, instead: " mute "),
         Way("", nil, off("colou?rs?"), instead: " black and white "),
         Way("", nil, #"\b(?:less|not so|not too|not) formal\b|\binformal\b|\b(?:more )?casual\b"#, instead: " friendlier "),
@@ -101,6 +105,7 @@ enum PlanSaid {
         for w in ways {
             let rx = Rx.of(w.pattern)
             if let only = w.only, !Rx.of(only).hit(s) { continue }
+            if let unless = w.unless, Rx.of(unless).hit(s) { continue }
             guard rx.hit(s) else { continue }
             s = rx.replace(s, w.instead)
             if !w.what.isEmpty {

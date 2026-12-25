@@ -43,7 +43,7 @@ enum Describe {
         if let c0 = a.chain {
             var c = PlanFill.settings(ask, yours(c0, ask)); c.name = ChainPlanner.called(c)
             if let d = doubt(ask, c) { return d }
-            let first = Plan(chain: c, sure: a.sure, not: a.cannot, elsewhere: a.elsewhere?.id, unlocks: a.unlocks, near: Array(near.filter { $0 != a.elsewhere?.id }.prefix(2)), more: PlanFill.more(ask, c, a.cannot))
+            let first = Plan(chain: c, sure: a.sure, not: a.cannot, elsewhere: a.elsewhere?.id, unlocks: a.unlocks, near: Array(colouring(a.cannot, near).filter { $0 != a.elsewhere?.id }.prefix(2)), more: PlanFill.more(ask, c, a.cannot))
             let plan = PlanKeep.right(ask, first); c = plan.chain
             if PlanKeep.refuses(ask, c) { return none(ask, plan.not, near) }
             if let o = PlanKeep.unclear(ask) {
@@ -85,7 +85,16 @@ enum Describe {
     }
 
     /// Nothing was read from the words: the nearest tools, and the step whose own examples come closest. Never steps for something else altogether.
-    private static func none(_ ask: String, _ cannot: [String], _ near: [String]) -> Said {
+    /// 25 Dec: colouring an old photo isn't clearing out old photos or the phone's age — Photo Studio is what comes nearest, never the Cleaner. As Android's.
+    static func colouring(_ cannot: [String], _ near: [String]) -> [String] {
+        guard cannot.contains(where: { $0.contains("color to a black and white") }) else { return near }
+        var out = ["studio"]
+        for n in near where !["cleaner", "myphone", "celebrate", "colorvision", "studio"].contains(n) && !out.contains(n) { out.append(n) }
+        return out
+    }
+
+    private static func none(_ ask: String, _ cannot: [String], _ near0: [String]) -> Said {
+        let near = colouring(cannot, near0)
         let s = clean(ask), steps = PlanReader.outside(s) || !PlanSaid.hear(s, raw: ask).missing.isEmpty || PlanKeep.unclear(ask) != nil ? nil : PlanFill.closest(ask)
         return .none(cannot: cannot, near: Array(near.prefix(3)), maybe: steps.map { PlanKeep.right(ask, Plan(chain: $0, sure: false, not: cannot, more: PlanFill.more(ask, $0, cannot))) }.flatMap { PlanKeep.refuses(ask, $0.chain) ? nil : $0 })
     }

@@ -569,6 +569,11 @@ extension ChainSchedule {
     }
 }
 
+/// A tool that runs on its own at its time (25 Dec; see CustomRuns.swift). `auto`: save each result straight away; otherwise it waits for a look.
+struct ChainOwnRun: Codable, Equatable {
+    var auto = false
+}
+
 struct Chain: Codable, Equatable, Identifiable {
     var id: String
     var name: String
@@ -596,6 +601,8 @@ struct Chain: Codable, Equatable, Identifiable {
     var flipbook: Bool?
     /// "Tell me when" the number in this tool's result crosses a value. nil: off.
     var watch: NumberWatch?
+    /// Runs on its own at `schedule`, on what's new in Photos (25 Dec). nil: the schedule is a plain reminder.
+    var ownRun: ChainOwnRun?
 
     /// nil when valid, otherwise a plain-words reason. Shared by the builder UI, imports and describe-it.
     func problem(starting with: ChainKind) -> String? {
@@ -1431,7 +1438,7 @@ extension Chain {
     /// this copy for?", watermark words, captions and the file name went along with a shared tool, often somebody's name.
     var withoutOwnWords: Chain {
         var c = self
-        c.finish?.to = ""; c.schedule = nil; c.watch = nil
+        c.finish?.to = ""; c.schedule = nil; c.watch = nil; c.ownRun = nil
         if let f = c.fileName, f != "Signed form {date}", f.replacingOccurrences(of: #"\{[a-z]+\}"#, with: "", options: .regularExpression).contains(where: \.isLetter) { c.fileName = nil }
         for i in c.steps.indices {
             for k in Self.ownWordKeys { if let v = c.steps[i].settings[k], !["", "For verification only", RunningList.defaultName].contains(v) { c.steps[i].settings[k] = nil } }
@@ -2841,7 +2848,7 @@ enum ToolLink {
 enum ChainSame {
     static func key(_ c: Chain) -> String {
         var n = c
-        n.id = ""; n.name = ""; n.blurb = nil; n.fileName = nil; n.schedule = nil; n.watch = nil
+        n.id = ""; n.name = ""; n.blurb = nil; n.fileName = nil; n.schedule = nil; n.watch = nil; n.ownRun = nil
         let enc = JSONEncoder(); enc.outputFormatting = .sortedKeys
         return (try? enc.encode(n)).map { String(decoding: $0, as: UTF8.self) } ?? c.id
     }

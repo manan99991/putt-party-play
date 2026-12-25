@@ -322,6 +322,8 @@ import Photos
         for k in Self.built where SmartRuns.isDue(plan(k), lastRun: lastRun(k), now: Date()) {
             await run(k)
         }
+        // The person's own tools set to run on their own, in the same sweep and the same one alert.
+        await CustomRunStore.shared.runDue()
         SmartRunAlerts.batching = false
         await SmartRunAlerts.tell()
     }
@@ -573,7 +575,7 @@ enum SmartRunWorker {
 
     @MainActor static func scheduleBackground() {
         let store = SmartRunStore.shared
-        let next = SmartRunStore.built.compactMap { SmartRuns.nextDue(store.plan($0), after: Date()) }.min()
+        let next = (SmartRunStore.built.compactMap { SmartRuns.nextDue(store.plan($0), after: Date()) } + [CustomRunStore.nextDue()].compactMap { $0 }).min()
         guard let next else { BGTaskScheduler.shared.cancel(taskRequestWithIdentifier: taskID); return }
         let r = BGProcessingTaskRequest(identifier: taskID)
         r.requiresExternalPower = false
@@ -652,17 +654,19 @@ enum SmartRunAlerts {
         }
     }
 
-    static func digest(_ ready: [(SmartRuns.Kind, Int)], done: [SmartRuns.Kind: Int] = [:]) -> UNMutableNotificationContent? {
+    /// `own`: what the person's own tools made in this sweep — the page it opens, the tool's name and its line.
+    static func digest(_ ready: [(SmartRuns.Kind, Int)], done: [SmartRuns.Kind: Int] = [:], own: [(page: String, title: String, line: String)] = []) -> UNMutableNotificationContent? {
         let r = ready.filter { $0.1 > 0 }
         let d = SmartRunStore.built.compactMap { k in done[k].flatMap { $0 > 0 ? (k, $0) : nil } }
-        guard !r.isEmpty || !d.isEmpty else { return nil }
+        guard !r.isEmpty || !d.isEmpty || !own.isEmpty else { return nil }
         let c = UNMutableNotificationContent()
-        c.title = r.count + d.count == 1 ? L((r.first ?? d.first!).0.title) : L("Today's sweep is done")
-        c.body = (d.map { doneLine($0.0, $0.1) } + r.map { line($0.0, $0.1) }).joined(separator: " · ")
+        let count = r.count + d.count + own.count
+        c.title = count == 1 ? (own.first.map(\.title) ?? L((r.first ?? d.first!).0.title)) : L("Today's sweep is done")
+        c.body = (d.map { doneLine($0.0, $0.1) } + own.map(\.line) + r.map { line($0.0, $0.1) }).joined(separator: " · ")
         c.sound = .default
         c.threadIdentifier = "autoruns"
-        let all = d.map(\.0) + r.map(\.0)
-        c.userInfo = ["open": all.count == 1 ? page(all[0]) : "autorunresults"]
+        let all = d.map { page($0.0) } + own.map(\.page) + r.map { page($0.0) }
+        c.userInfo = ["open": all.count == 1 ? all[0] : "autorunresults"]
         return c
     }
 
@@ -678,8 +682,11 @@ enum SmartRunAlerts {
         let away = UIApplication.shared.applicationState != .active
         guard away else { return }
         let done = store.takeFinished()
-        guard let c = digest(ready, done: done) else { return }
+        let ownDone = CustomRunStore.shared.takeFinished()
+        let own = CustomRunStore.shared.lines(done: ownDone)
+        guard let c = digest(ready, done: done, own: own) else { return }
         let fresh = ready.map { "\($0.0.rawValue)=\($0.1)" }.joined(separator: ",") + "|" + done.map { "\($0.key.rawValue)=\($0.value)" }.sorted().joined(separator: ",")
+            + "|" + own.map { $0.page + "=" + $0.line }.sorted().joined(separator: ",") + (own.isEmpty ? "" : "@\(Int(Date().timeIntervalSince1970))")
         let d = UserDefaults.standard
         guard d.string(forKey: "autoruns.told") != fresh else { return }   // the same results are never told twice
         d.set(fresh, forKey: "autoruns.told")
@@ -692,8 +699,10 @@ enum SmartRunAlerts {
 /// Several autoruns finished together: each result, one tap away.
 struct AutorunResultsView: View {
     @ObservedObject private var store = SmartRunStore.shared
+    @ObservedObject private var own = CustomRunStore.shared
     @Environment(\.dismiss) private var dismiss
     var body: some View {
+        let mine = ChainStore.load().filter { CustomRuns.isOn($0) && !own.recent($0.id).isEmpty }
         ScrollView {
             VStack(alignment: .leading, spacing: HandySpacing.s12) {
                 HStack {
@@ -702,7 +711,18 @@ struct AutorunResultsView: View {
                 }
                 Text(L("Ready for you")).font(HandyFont.display).accessibilityAddTraits(.isHeader)
                 let ready = SmartRunStore.built.map { ($0, store.waitingCount($0)) }.filter { $0.1 > 0 }
-                if ready.isEmpty { Text(L("You've looked at everything your autoruns made.")).font(HandyFont.body).foregroundStyle(HandyColor.textSecondary) }
+                ForEach(mine) { c in
+                    NavigationLink(value: CustomRuns.page(c.id)) {
+                        HStack {
+                            Image(systemName: "square.stack.3d.up.fill").foregroundStyle(HandyColor.accent).frame(width: 28)
+                            let n = own.waitingCount(c.id)
+                            Text(n > 0 ? CustomRuns.line(c.name, made: n, saved: 0, place: nil) : LF("%@: saved", c.name)).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary).lineLimit(1)
+                            Spacer()
+                            Image(systemName: "chevron.right").foregroundStyle(HandyColor.textSecondary)
+                        }.padding(HandySpacing.s12).background(RoundedRectangle(cornerRadius: 14).fill(HandyColor.surface))
+                    }.accessibilityIdentifier("autorunresult-own-\(c.id)")
+                }
+                if ready.isEmpty && mine.isEmpty { Text(L("You've looked at everything your autoruns made.")).font(HandyFont.body).foregroundStyle(HandyColor.textSecondary) }
                 ForEach(ready, id: \.0) { k, n in
                     NavigationLink(value: SmartRunAlerts.page(k)) {
                         HStack {
