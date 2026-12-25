@@ -24,11 +24,13 @@ jobs:
         env:
           IOS_DIST_P12_B64: ${{ secrets.IOS_DIST_P12_B64 }}
         run: |
-          set +x
+          set +x +e
           export DEVELOPER_DIR="$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer"
           LOG="$GITHUB_WORKSPACE/tf.log"; : > "$LOG"; say() { echo "TF| $*" | tee -a "$LOG"; }
           W="$RUNNER_TEMP/tf"; mkdir -p "$W"
           security list-keychains -d user | tr -d '"' | xargs > "$W/oldkc.txt"
+          (umask 077; printf '%s' "$IOS_DIST_P12_B64" | base64 -d > "$W/dist.p12")
+          bash "$GITHUB_WORKSPACE/.github/tools/mini-preflight.sh" "$W/dist.p12" tenzyshared | tee -a "$LOG"; [ "${PIPESTATUS[0]}" = 0 ] || exit 1
           # The shared distribution certificate, in a keychain of this job's own.
           (umask 077; printf '%s' "$IOS_DIST_P12_B64" | base64 -d > "$W/dist.p12")
           openssl pkcs12 -in "$W/dist.p12" -passin pass:tenzyshared -nokeys -clcerts -out "$W/dist.pem" 2>/dev/null || openssl pkcs12 -legacy -in "$W/dist.p12" -passin pass:tenzyshared -nokeys -clcerts -out "$W/dist.pem"
@@ -72,7 +74,7 @@ jobs:
           PY
           bash "$GITHUB_WORKSPACE/.github/tools/xcodegen.sh" generate >/dev/null
           BN=$(date +%s)
-          for p in HandyTools ClipboardKeyboard ShareExtension StickyWidget; do /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $BN" "$p/Info.plist" 2>/dev/null || /usr/libexec/PlistBuddy -c "Add :CFBundleVersion string $BN" "$p/Info.plist"; done
+          for p in HandyTools ShareExtension StickyWidget; do /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $BN" "$p/Info.plist" 2>/dev/null || /usr/libexec/PlistBuddy -c "Add :CFBundleVersion string $BN" "$p/Info.plist"; done
           say "version $(grep -m1 MARKETING_VERSION project.yml | tr -dc '0-9.') build $BN"
           AR="$W/Tenzy.xcarchive"
           xcodebuild archive -project HandyTools.xcodeproj -scheme HandyTools -configuration Release -destination generic/platform=iOS -archivePath "$AR" OTHER_CODE_SIGN_FLAGS="--keychain $KC" $XC > "$W/archive.log" 2>&1
