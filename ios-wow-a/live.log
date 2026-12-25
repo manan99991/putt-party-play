@@ -91,3 +91,65 @@ DIAG| pictures opened: 54 of 54, to the end
 DIAG| pictures opened: 54 of 54, to the end
 Test Case '-[HandyToolsTests.SpeedTests testATrimmedClipKeepsItsStart]' passed (1.110 seconds).
 Test Case '-[HandyToolsTests.SpeedTests testCopiesInPhotosAreAsTheirOriginalsWere]' started.
+AUDIT| SHRINK slow motion is marked by Photos: true
+AUDIT| SHRINK a Live Photo in Photos: true
+Test Case '-[HandyToolsTests.SpeedTests testCopiesInPhotosAreAsTheirOriginalsWere]' passed (26.578 seconds).
+Test Case '-[HandyToolsTests.SpeedTests testEverySpeedSaidInEveryLanguage]' started.
+Test Case '-[HandyToolsTests.SpeedTests testEverySpeedSaidInEveryLanguage]' passed (2.488 seconds).
+Test Case '-[HandyToolsTests.SpeedTests testHDRStaysHDR]' started.
+unrecognised property keyunrecognised property keyDIAG| pictures opened: 60 of 60, to the end
+Test Case '-[HandyToolsTests.SpeedTests testHDRStaysHDR]' passed (5.507 seconds).
+Test Case '-[HandyToolsTests.SpeedTests testJoinedClipsAtASpeed]' started.
+Test Case '-[HandyToolsTests.SpeedTests testJoinedClipsAtASpeed]' passed (2.699 seconds).
+Test Case '-[HandyToolsTests.SpeedTests testOddButGoodVideosAreNeverRefused]' started.
+DIAG| pictures opened: 180 of ?, to the end
+DIAG| pictures opened: 180 of 180, to the end
+DIAG| pictures opened: 180 of 180, to the end
+DIAG| pictures opened: 180 of 180, to the end
+unrecognised property keyunrecognised property keyAUDIT| ODD plain, 6.00 s: 0.60 s, 18 | 3.00 s, 180 | 12.00 s, 180 | 60.00 s, 180
+DIAG| pictures opened: 150 of ?, to the end
+DIAG| pictures opened: 150 of 150, to the end
+DIAG| pictures opened: 150 of 150, to the end
+DIAG| pictures opened: 150 of 150, to the end
+unrecognised property keyunrecognised property keyAUDIT| ODD changing pace, 9.87 s: 0.99 s, 15 | 4.93 s, 150 | 19.73 s, 150 | 98.67 s, 150
+DIAG| pictures opened: 150 of ?, to the end
+DIAG| pictures opened: 150 of 150, to the end
+DIAG| pictures opened: 150 of 150, to the end
+DIAG| pictures opened: 150 of 150, to the end
+unrecognised property keyunrecognised property keyAUDIT| ODD changing pace, no reordering, 9.87 s: 0.99 s, 15 | 4.93 s, 150 | 19.73 s, 150 | 98.67 s, 150
+DIAG| pictures opened: 6 of ?, to the end
+DIAG| pictures opened: 6 of 6, to the end
+DIAG| pictures opened: 6 of 6, to the end
+DIAG| pictures opened: 6 of 6, to the end
+DIAG| pictures opened: 6 of 6, to the end
+unrecognised property keyunrecognised property keyAUDIT| ODD screen recording that stands still, 12.00 s: 1.20 s, 3 | 6.00 s, 6 | 24.00 s, 6 | 120.00 s, 6
+DIAG| pictures opened: 1 of ?, to the end
+DIAG| pictures opened: 1 of 1, to the end
+DIAG| pictures opened: 1 of 1, to the end
+DIAG| pictures opened: 1 of 1, to the end
+AUDIT| ODD one picture, 4.00 s: 0.40 s, 1 | 2.00 s, 1 | 8.00 s, 1 | 40.00 s, 1
+DIAG| pictures opened: 91 of ?, to the end
+unrecognised property keyunrecognised property keyAUDIT| ODD first picture late, 3.40 s: 0.34 s, 11 | 1.70 s, 91 | 6.80 s, 91 | 34.00 s, 91
+DIAG| pictures opened: 180 of ?, to the end
+DIAG| pictures opened: 180 of 180, to the end
+DIAG| pictures opened: 180 of 180, to the end
+DIAG| pictures opened: 180 of 180, to the end
+unrecognised property keyunrecognised property keyAUDIT| ODD through a messenger, 6.00 s: 0.60 s, 18 | 3.00 s, 180 | 12.00 s, 180 | 60.00 s, 180
+DIAG| pictures opened: 97 of ?, to the end
+unrecognised property keyunrecognised property keyAUDIT| ODD cut without saving again, 3.23 s: 0.32 s, 10 | 1.61 s, 97 | 6.46 s, 97 | 32.30 s, 97
+DIAG| pictures opened: 129 of ?, to the end
+unrecognised property keyunrecognised property keyAUDIT| ODD messenger, then cut, 4.30 s: 0.43 s, 13 | 2.15 s, 129 | 8.60 s, 129 | 43.00 s, 129
+DIAG| pictures opened: 97 of ?, to the end
+DIAG| pictures opened: 97 of 97, to the end
+DIAG| pictures opened: 97 of 97, to the end
+DIAG| pictures opened: 97 of 97, to the end
+AUDIT| ODD trimmed by Tenzy, 3.23 s: 0.32 s, 10 | 1.61 s, 97 | 6.46 s, 97 | 32.30 s, 97
+DIAG| pictures opened: 180 of ?, to the end
+DIAG| pictures opened: 180 of 180, to the end
+DIAG| pictures opened: 180 of 180, to the end
+DIAG| pictures opened: 180 of 180, to the end
+unrecognised property keyunrecognised property keyAUDIT| ODD sound starts late, 6.00 s: 0.60 s, 18 | 3.00 s, 180 | 12.00 s, 180 | 60.00 s, 180
+DIAG| pictures opened: 180 of ?, to the end
+DIAG| pictures opened: 180 of 180, to the end
+DIAG| pictures opened: 180 of 180, to the end
+DIAG| pictures opened: 180 of 180, to the end
