@@ -1,6 +1,6 @@
 """The rules and the reader together: one answer, or one short question with two choices. Frozen on sets 1 to 9 and the apart sentences.
 python both.py folder rules.tsv [answers.tsv] : with a file of your own only counts are printed. The same decision is in phone/Settle.kt and Settle.swift."""
-import sys,re,itertools,numpy as np,gen,tok,score,onnxruntime as ort
+import dont,sys,re,itertools,numpy as np,gen,tok,score,onnxruntime as ort
 sig=score.sig
 def sure(o,steps):
     """How likely the whole plan is: every step in it and every step left out."""
@@ -26,6 +26,7 @@ GONE=r"\b(remove|removing|get rid|delete|mute|silence|kill|entfern\w*|l[oö]sch\
 SIZE=r"\b(size|smaller|shrink\w*|compress\w*|quality|megabytes?|mb|kleiner|verkleiner\w*|größe|tamaño|reduc\w*|taille|r[eé]dui\w*|dimensione|ridu\w*|tamanho|diminu\w*)\b|साइज़|छोटा|小さく|サイズ|压缩|变小|大小"
 ONEPIC=r"\b(separate|own page|each page|one per page|a page each|not (?:one|a single) (?:picture|image)|einzeln|jede seite|por separado|cada p[aá]gina|s[eé]par[eé]|chaque page|separat\w*|ogni pagina)\b|अलग|別々|一枚ずつ|分开|每页"
 def against(text,steps):
+    if dont.against(text,steps): return True
     t=text.lower(); near=lambda a,b:re.search('(?:'+a+r').{0,24}(?:'+b+')|(?:'+b+r').{0,24}(?:'+a+')',t)
     return bool(('pdfLock' in steps and re.search(PASS,t) and near(OFF,PASS)) or ('videoMute' in steps and near(KEEP,SOUND)) or ('videoAudio' in steps and near(GONE,SOUND)) or ('hideSensitive' in steps and near(KEEP,FACE)) or ('stripLocation' in steps and (near(KEEP,PLACE) or near(r"\\b(don'?t|do not|never|nicht|no|ne|non|não|mat)\\b|しないで|不要|别",PLACE))) or ('shrinkImage' in steps and (near(KEEP,SIZE) or near(r"\\b(don'?t|do not|without|not|nicht|ohne|no|sin|sans|ne|senza|não|sem|mat)\\b|しないで|不要|别",SIZE))) or ('@collage' in steps and re.search(ONEPIC,t)))
 class Both:
