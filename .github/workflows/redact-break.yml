@@ -1,0 +1,40 @@
+# Independent attempt to break Redact (25 Dec): runs only HandyToolsTests/RedactBreakTests on a GitHub cloud Mac.
+name: redact-break
+on:
+  push:
+    branches: [redact-break-25dec]
+concurrency: { group: redact-break, cancel-in-progress: true }
+jobs:
+  break:
+    runs-on: xcode-27
+    timeout-minutes: 150
+    defaults:
+      run: { working-directory: ios }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - run: echo "DEVELOPER_DIR=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer" >> "$GITHUB_ENV"
+      - name: Generate project
+        run: |
+          set -o pipefail
+          { xcrun metal -v >/dev/null 2>&1 || xcodebuild -downloadComponent MetalToolchain; } && brew install xcodegen >/dev/null && xcodegen generate && xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj
+      - name: Run RedactBreakTests
+        run: |
+          set -o pipefail
+          UDID=$(xcrun simctl list devices available -j | python3 -c '
+          import json,sys
+          d=json.load(sys.stdin)["devices"]
+          c=[x for k,v in d.items() if "iOS" in k for x in v if x["name"].startswith("iPhone")]
+          c.sort(key=lambda x:(x["name"] not in ("iPhone 18 Pro","iPhone 17 Pro"), "Duo" in x["name"] or "Fold" in x["name"], x["name"])); print(c[0]["udid"])')
+          xcrun simctl bootstatus "$UDID" -b
+          mkdir -p "$GITHUB_WORKSPACE/breakout"
+          TEST_RUNNER_BREAK_OUT="$GITHUB_WORKSPACE/breakout" xcodebuild test -project HandyTools.xcodeproj -scheme HandyTools -destination "id=$UDID" -derivedDataPath DD \
+            -only-testing:HandyToolsTests/RedactBreakTests -parallel-testing-enabled NO -test-timeouts-enabled NO \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO -skipPackagePluginValidation -skipMacroValidation \
+            2>&1 | tee check.log | grep -aE "error:|BREAK\||Test Case .*(passed|failed)|Executed .* test|TEST (SUCCEEDED|FAILED)|crash|Restarting" || true
+          cp check.log "$GITHUB_WORKSPACE/breakout/" || true
+          grep -aE "BREAK\|" check.log > "$GITHUB_WORKSPACE/breakout/break.txt" || true
+          grep -aq "TEST SUCCEEDED" check.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: redact-break, path: breakout }

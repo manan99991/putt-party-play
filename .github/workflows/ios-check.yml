@@ -4,7 +4,7 @@ name: iOS Build Check
 # handled by ios.yml) so this can verify the code builds without touching TestFlight.
 on:
   push:
-    branches-ignore: [handytools, ci-logs]
+    branches-ignore: [handytools, ci-logs, redact-break-25dec]
     paths: ["ios/**", ".github/workflows/ios-check.yml"]   # an empty commit runs nothing; to re-run, touch a file here
   workflow_dispatch:
     inputs:
