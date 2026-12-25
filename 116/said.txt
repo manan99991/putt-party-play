@@ -1,0 +1,16 @@
+text/plain shared: 0
+## Team lunch three days after 10 January at noon BEGIN:VCALENDAR VERSION:2.0 PRODID:-//Tenzy//EN BEGIN:VEVENT UID:1799841600000@tenzy DTSTAMP:20261225T012023Z DTSTART:20270113T120000Z DTEND:20270113T140000Z SUMMARY:Team lunch three days after 10 January at noon END:VEVENT END:VCALENDAR 
+text/plain shared: 0
+## Dentist a week from Friday 9:30 BEGIN:VCALENDAR VERSION:2.0 PRODID:-//Tenzy//EN BEGIN:VEVENT UID:1798795800000@tenzy DTSTAMP:20261225T012126Z DTSTART:20270101T093000Z DTEND:20270101T113000Z SUMMARY:Dentist a week from Friday 9:30 END:VEVENT END:VCALENDAR 
+text/plain shared: 0
+## Pay rent 19:45 on 3 February BEGIN:VCALENDAR VERSION:2.0 PRODID:-//Tenzy//EN BEGIN:VEVENT UID:1801683900000@tenzy DTSTAMP:20261225T012229Z DTSTART:20270203T194500Z DTEND:20270203T214500Z SUMMARY:Pay rent 19:45 on 3 February END:VEVENT END:VCALENDAR 
+
+## PLAN keep the last minute of my video => This will: | 1. Keep only the last 60 seconds | Change | Remove | Build it | No, something else
+
+## PLAN découpe la dernière minute de cette vidéo => This will: | 1. Keep only the last 60 seconds | Change | Remove | Build it | No, something else
+
+## PLAN guarda solo l'ultimo minuto del video => You asked: guarda solo l'ultimo minuto del video | Keep only that end | Cut that end off | Say it another way
+CRASH LOG: none
+None
+
+[261 s]
