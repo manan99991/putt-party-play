@@ -69,6 +69,20 @@ import XCTest
         XCTAssertEqual(differ, [])
     }
 
+    /// Manan's own words (25 Dec; 1.2.71 listed "Watermark my ID" and "Hear the words in a photo"): a receipts-to-expense-sheet runner first, and only
+    /// receipt / expense / table jobs in Build your own's list.
+    func testReceiptsFromTheLastDayIntoMyExcelSheet() {
+        let ask = "Build me an app that can scan my receipts in the last 24 hours, identify the expense and put them in my Excel sheet"
+        let flows = ChainTemplates.listed
+        let a = Ask.understand(ask, flows: flows)
+        XCTAssertTrue(["receipt-run", "receipt-to-row"].contains(a.best?.id ?? ""), "first: \(String(describing: a.best))")
+        let list = BuilderView.meaningHits(ask, flows: flows).map(\.id)
+        print("ASK| manan: \(list)")
+        XCTAssertTrue(["receipt-run", "receipt-to-row"].contains(list.first ?? ""), "list \(list)")
+        let ok = ["receipt", "expense", "datagrab", "table", "sheet", "warranty"]
+        XCTAssertTrue(list.allSatisfy { id in ok.contains { id.contains($0) } }, "list \(list)")
+    }
+
     /// The phone's model only reorders the few tools found, never adds one, and the rules' own tool stays first.
     func testTheModelOnlyReorders() async {
         Ask.standIn = { _, names in names.count > 1 ? 1 : nil }

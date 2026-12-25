@@ -98,6 +98,12 @@ enum Ask {
             // Steps that do it are what was asked for, sure or not: the tools stay one tap away under them.
             if case .plan(let p) = said, !p.not.isEmpty, !p.sure, let top = picks.first, top.score >= W_NEAR / K { picks.insert(s, at: 1) } else { picks.insert(s, at: 0) }
         }
+        // A ready-made or saved tool that is exactly the steps the words line up ("Read a receipt into your expenses"): that one, not a copy of it.
+        var planBlocks: [Block]?
+        switch said { case .plan(let p): planBlocks = p.chain.steps.map(\.block); case .own(_, _, _, let st): planBlocks = st?.chain.steps.map(\.block); default: planBlocks = nil }
+        if let pb = planBlocks, Set(pb).count >= 2, let f = flows.first(where: { Set($0.steps.map(\.block)) == Set(pb) }) {
+            picks.removeAll { $0.id == f.id }; picks.insert(Pick(id: f.id, kind: .flow, score: (picks.first?.score ?? 0) + 0.5), at: 0)
+        }
         // A saved tool called by its name ("run my receipt to sheet") is what was asked for.
         let low = request0.lowercased()
         if let f = flows.filter({ $0.name.count >= 3 && low.contains($0.name.lowercased()) }).max(by: { $0.name.count < $1.name.count }) {

@@ -1952,7 +1952,17 @@ struct BuilderView: View {
         let flowDocs = flows.map { c in
             MeaningSearch.Doc(id: c.id, kind: .flow, title: c.name, body: c.about + " " + c.steps.map { $0.block.title + " " + $0.block.does }.joined(separator: " "), keywords: flowKeywords(c))
         }
-        let hits = MeaningSearch.rank(q, docs: toolDocs + flowDocs, synonyms: { SearchSynonyms.expand($0) }, related: { MeaningSearch.related($0) })
+        var hits = MeaningSearch.rank(q, docs: toolDocs + flowDocs, synonyms: { SearchSynonyms.expand($0) }, related: { MeaningSearch.related($0) })
+        // A whole sentence (Manan, 25 Dec: a receipts-to-Excel request listed "Watermark my ID" and "Hear the words in a photo"): what Ask understood
+        // leads (a ready-made tool that is exactly those steps first), then only matches scoring half the best or more. Same as Android's HomeSearch.
+        if MeaningSearch.core(PlanReader.english(q)).count >= 4 {
+            if let top = hits.first?.score { hits = hits.filter { $0.score >= top * 0.5 } }
+            let a = SafetyLimits.$off.withValue(true) { Ask.understand(q, flows: flows) }
+            let lead = ([a.best].compactMap { $0 } + a.others).compactMap { p -> MeaningSearch.Hit? in
+                switch p.kind { case .tool: return .init(id: p.id, kind: .tool, score: 1e9); case .flow: return .init(id: p.id, kind: .flow, score: 1e9); case .steps: return nil }
+            }
+            hits = lead + hits.filter { h in !lead.contains { $0.id == h.id } }
+        }
         var seen: Set<String> = [], out: [MeaningSearch.Hit] = []
         for h in hits {
             // 11 Dec, "sticker": "Make a sticker" and the ready-made "Turn a photo into a sticker" both showed. A ready-made
