@@ -502,5 +502,53 @@
 "type": "other",
 "state": "empty",
 "apart": false
+},
+{
+"file": "z25-words-stored.zip",
+"type": "zip",
+"state": "fine",
+"apart": false
+},
+{
+"file": "z25-one-word-stored.zip",
+"type": "zip",
+"state": "fine",
+"apart": false
+},
+{
+"file": "z25-words-packed.zip",
+"type": "zip",
+"state": "fine",
+"apart": false
+},
+{
+"file": "z25-one-word-packed.zip",
+"type": "zip",
+"state": "fine",
+"apart": false
+},
+{
+"file": "z25-pdfs-stored.zip",
+"type": "zip",
+"state": "fine",
+"apart": false
+},
+{
+"file": "z25-mixed.zip",
+"type": "zip",
+"state": "fine",
+"apart": false
+},
+{
+"file": "z25-real.docx",
+"type": "word",
+"state": "fine",
+"apart": false
+},
+{
+"file": "z25-word-named-zip.zip",
+"type": "word",
+"state": "fine",
+"apart": false
 }
 ]
