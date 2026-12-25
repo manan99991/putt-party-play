@@ -86,23 +86,26 @@ enum SmallerVideo {
                      hdr: hdr, dolby: atoms?.keys.contains { $0 == "dvcC" || $0 == "dvvC" } ?? false, seconds: (try? await a.load(.duration).seconds) ?? 0)
     }
 
+    /// Why the last copy wasn't made, for the tests' report.
+    nonisolated(unsafe) static var why = ""
     static func make(_ url: URL, _ how: VideoStrength, progress: ((Double) -> Void)? = nil) async -> URL? {
+        why = ""
         let asset = AVURLAsset(url: url)
         guard let f = await facts(asset), f.seconds > 0, f.bps > 0, let vt = try? await asset.loadTracks(withMediaType: .video).first, let desc = try? await vt.load(.formatDescriptions).first,
-              let turn = try? await vt.load(.preferredTransform) else { return nil }
+              let turn = try? await vt.load(.preferredTransform) else { why = "facts"; return nil }
         // A second picture or sound track (spatial sound, another language) wouldn't be in the copy: then there is none.
-        guard let pictures = try? await asset.loadTracks(withMediaType: .video), pictures.count == 1, let sounds = try? await asset.loadTracks(withMediaType: .audio), sounds.count <= 1 else { return nil }
+        guard let pictures = try? await asset.loadTracks(withMediaType: .video), pictures.count == 1, let sounds = try? await asset.loadTracks(withMediaType: .audio), sounds.count <= 1 else { why = "tracks"; return nil }
         let at = sounds.first, heard = try? await at?.load(.formatDescriptions).first, about = (try? await asset.load(.metadata)) ?? []
         let k = how.longest.map { min(1, $0 / max(f.size.width, f.size.height, 1)) } ?? 1
         let w = max(2, Int(f.size.width * k / 2) * 2), h = max(2, Int(f.size.height * k / 2) * 2)
         let out = VideoEngine.tempURL("mov")
-        guard let reader = try? AVAssetReader(asset: asset), let writer = try? AVAssetWriter(outputURL: out, fileType: .mov) else { return nil }
+        guard let reader = try? AVAssetReader(asset: asset), let writer = try? AVAssetWriter(outputURL: out, fileType: .mov) else { why = "reader or writer"; return nil }
         writer.metadata = about
 
         let vo = AVAssetReaderTrackOutput(track: vt, outputSettings: [kCVPixelBufferPixelFormatTypeKey as String: f.hdr ? kCVPixelFormatType_420YpCbCr10BiPlanarVideoRange : kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange,
                                                                       kCVPixelBufferWidthKey as String: w, kCVPixelBufferHeightKey as String: h])
         vo.alwaysCopiesSampleData = false
-        guard reader.canAdd(vo) else { return nil }
+        guard reader.canAdd(vo) else { why = "picture reader"; return nil }
         reader.add(vo)
         var set: [String: Any] = [AVVideoCodecKey: AVVideoCodecType.hevc, AVVideoWidthKey: w, AVVideoHeightKey: h,
                                   AVVideoCompressionPropertiesKey: [AVVideoAverageBitRateKey: max(300_000, Int(f.bps * how.share(hevc: f.hevc))),
@@ -113,19 +116,19 @@ enum SmallerVideo {
            let m = CMFormatDescriptionGetExtension(desc, extensionKey: kCMFormatDescriptionExtension_YCbCrMatrix) as? String {
             set[AVVideoColorPropertiesKey] = [AVVideoColorPrimariesKey: p, AVVideoTransferFunctionKey: t, AVVideoYCbCrMatrixKey: m]
         }
-        guard writer.canApply(outputSettings: set, forMediaType: .video) else { return nil }
+        guard writer.canApply(outputSettings: set, forMediaType: .video) else { why = "picture settings"; return nil }
         let vi = AVAssetWriterInput(mediaType: .video, outputSettings: set)
         vi.expectsMediaDataInRealTime = false; vi.transform = turn
-        guard writer.canAdd(vi) else { return nil }
+        guard writer.canAdd(vi) else { why = "picture writer"; return nil }
         writer.add(vi)
         var pairs: [(AVAssetReaderTrackOutput, AVAssetWriterInput, String)] = [(vo, vi, "v")]
         if let at {
             let o = AVAssetReaderTrackOutput(track: at, outputSettings: nil), i = AVAssetWriterInput(mediaType: .audio, outputSettings: nil, sourceFormatHint: heard)
             i.expectsMediaDataInRealTime = false
-            guard reader.canAdd(o), writer.canAdd(i) else { return nil }   // never a copy without its sound
+            guard reader.canAdd(o), writer.canAdd(i) else { why = "sound \(reader.canAdd(o)) \(writer.canAdd(i))"; return nil }   // never a copy without its sound
             reader.add(o); writer.add(i); pairs.append((o, i, "a"))
         }
-        guard reader.startReading(), writer.startWriting() else { return nil }
+        guard reader.startReading(), writer.startWriting() else { why = "start: \(reader.error?.localizedDescription ?? "") \(writer.error.map { "\($0)" } ?? "")"; return nil }
         writer.startSession(atSourceTime: .zero)
 
         nonisolated(unsafe) let lanes = pairs, r = reader, wr = writer
@@ -148,11 +151,12 @@ enum SmallerVideo {
             return wr.status == .completed && r.status == .completed
         } ?? false
         guard ok, !Task.isCancelled else {
+            why = "writing: \(writer.status.rawValue) \(writer.error.map { "\($0)" } ?? "") reader \(reader.status.rawValue) \(reader.error.map { "\($0)" } ?? "")"
             reader.cancelReading(); if writer.status == .writing { writer.cancelWriting() }
             try? FileManager.default.removeItem(at: out); return nil
         }
         // HDR must still be HDR, and Dolby Vision still Dolby Vision, or there is no copy.
-        guard let now = await facts(AVURLAsset(url: out)), now.hdr == f.hdr, now.dolby || !f.dolby else { try? FileManager.default.removeItem(at: out); return nil }
+        guard let now = await facts(AVURLAsset(url: out)), now.hdr == f.hdr, now.dolby || !f.dolby else { why = "colour check"; try? FileManager.default.removeItem(at: out); return nil }
         progress?(1); return out
     }
 }

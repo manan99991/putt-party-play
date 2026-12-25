@@ -29,6 +29,16 @@ enum ShotLook {
     }
     static func isBlurry(_ sharpness: Double?) -> Bool { sharpness.map { $0 < blurryUnder } ?? false }
 
+    /// The 48 x 48 picture compared, each square the average of the pixels under it (as the limits were measured). Drawing a photo
+    /// straight down to 48 x 48 skips pixels: a small move of the camera then scored 0.82 instead of 0.9 (24 Dec, on the Mac).
+    static func small(_ g: [UInt8], w: Int, h: Int) -> [UInt8] {
+        guard w > 0, h > 0, g.count == w * h else { return [] }
+        return (0..<(side * side)).map { i in
+            let y0 = (i / side) * h / side, y1 = max(y0 + 1, (i / side + 1) * h / side), x0 = (i % side) * w / side, x1 = max(x0 + 1, (i % side + 1) * w / side)
+            var t = 0; for y in y0..<y1 { for x in x0..<x1 { t += Int(g[y * w + x]) } }
+            return UInt8(t / ((y1 - y0) * (x1 - x0)))
+        }
+    }
     /// How alike two small grey pictures (48 x 48) are, up to 1, at the best small move and zoom of the camera.
     static func alike(_ a: [UInt8], _ b: [UInt8]) -> Double {
         guard a.count == side * side, b.count == a.count else { return 0 }

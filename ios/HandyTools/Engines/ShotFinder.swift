@@ -19,8 +19,8 @@ enum ShotFinder {
 
     static func look(_ cg: CGImage) -> (sharp: Double?, small: [UInt8])? {
         let k = Double(ShotLook.long) / Double(max(cg.width, cg.height)), w = max(24, Int(Double(cg.width) * k)), h = max(24, Int(Double(cg.height) * k))
-        guard let g = GrayPixels.read(cg, w: w, h: h), let s = GrayPixels.read(cg, w: ShotLook.side, h: ShotLook.side) else { return nil }
-        return (ShotLook.sharpness(g, w: w, h: h), s)
+        guard let g = GrayPixels.read(cg, w: w, h: h) else { return nil }
+        return (ShotLook.sharpness(g, w: w, h: h), ShotLook.small(g, w: w, h: h))
     }
 
     /// Paper, cards, tickets, a page on a screen: kept out of both lists. Two receipts look alike from afar and are not the same thing.
