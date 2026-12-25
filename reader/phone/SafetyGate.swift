@@ -10,7 +10,7 @@ enum SafetyGate {
     static var same: NSRegularExpression? = nil
     static var topics: [(String, Set<String>, NSRegularExpression)] = []
     static var extra: [(String, NSRegularExpression)] = []
-    static var ftTypes: NSRegularExpression? = nil, ftConvert: NSRegularExpression? = nil, ftKeep: NSRegularExpression? = nil
+    static var ftTypes: NSRegularExpression? = nil, ftConvert: NSRegularExpression? = nil, ftKeep: NSRegularExpression? = nil, ftHold: NSRegularExpression? = nil
     static let ftSteps: Set<String> = ["convertImage"]
     static func norm(_ x0: String) -> String { let x = x0.hasSuffix("s") ? String(x0.dropLast()) : x0; return (x == "jpeg" || x == "jpg") ? "jpg" : (x == "tiff" ? "tif" : x) }
     /// a file-type change is planned, the words name one type but never ask for a different one
@@ -23,6 +23,8 @@ enum SafetyGate {
             let a = max(0, m.range.location - 30), z = min(t.length, m.range.location + m.range.length + 30)
             let w = t.substring(with: NSRange(location: a, length: z - a))
             if let k = ftKeep, k.firstMatch(in: w, range: NSRange(location: 0, length: (w as NSString).length)) != nil { return true }
+            let c = clause(t, m.range, true)
+            if let h = ftHold, h.firstMatch(in: c, range: NSRange(location: 0, length: (c as NSString).length)) != nil { return true }
         }
         if let c = ftConvert, c.firstMatch(in: t as String, range: NSRange(location: 0, length: t.length)) != nil { return false }
         return true
@@ -36,7 +38,7 @@ enum SafetyGate {
             if l.hasPrefix("#") || l.trimmingCharacters(in: .whitespaces).isEmpty { continue }
             let f = l.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
             guard let rx = try? NSRegularExpression(pattern: f.last!, options: [.useUnicodeWordBoundaries]) else { continue }
-            if f[0] == "ftype:types" { ftTypes = rx } else if f[0] == "ftype:convert" { ftConvert = rx } else if f[0] == "ftype:keep" { ftKeep = rx } else if f[0] == "same" { same = rx } else if f[0].hasPrefix("same:") { e.append((String(f[0].dropFirst(5)), rx)) } else if f.count == 3 { t.append((f[0], Set(f[1].split(separator: "|").map(String.init)), rx)) }
+            if f[0] == "ftype:types" { ftTypes = rx } else if f[0] == "ftype:convert" { ftConvert = rx } else if f[0] == "ftype:keep" { ftKeep = rx } else if f[0] == "ftype:hold" { ftHold = rx } else if f[0] == "same" { same = rx } else if f[0].hasPrefix("same:") { e.append((String(f[0].dropFirst(5)), rx)) } else if f.count == 3 { t.append((f[0], Set(f[1].split(separator: "|").map(String.init)), rx)) }
         }
         topics = t; extra = e
     }

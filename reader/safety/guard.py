@@ -20,7 +20,7 @@ def load(p=os.path.join(H,'own-negations.txt')):
         if '\t' in l: s,k=l.rstrip('\n').split('\t',1); S.setdefault(s,set()).add(k)
     return S
 S=load() if os.path.exists(os.path.join(H,'own-negations.txt')) else {}
-FT=[None,None,None]
+FT=[None,None,None,None]
 FTSTEPS={'convertImage'}
 def loadsame(p=os.path.join(H,'same.tsv')):
     same=None; top=[]; extra=[]
@@ -31,6 +31,7 @@ def loadsame(p=os.path.join(H,'same.tsv')):
         elif f[0]=='ftype:types': FT[0]=re.compile(f[1])
         elif f[0]=='ftype:convert': FT[1]=re.compile(f[1])
         elif f[0]=='ftype:keep': FT[2]=re.compile(f[1])
+        elif f[0]=='ftype:hold': FT[3]=re.compile(f[1])
         elif f[0].startswith('same:'): extra.append((f[0][5:],re.compile(f[1])))
         else: top.append((f[0],set(f[1].split('|')),re.compile(f[2])))
     return same,top,extra
@@ -48,6 +49,7 @@ def keeptype(t,st):
     if len(ty)>=2: return False
     for m in FT[0].finditer(t):
         if FT[2] and FT[2].search(t[max(0,m.start()-30):m.end()+30]): return True
+        if FT[3] and FT[3].search(clause(t,m,True)): return True
     return not FT[1].search(t)
 def keepsame(t,st):
     if keeptype(t,st): return 'format'

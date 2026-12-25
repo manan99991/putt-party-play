@@ -1,0 +1,39 @@
+location bani rahe, bas photo halki karo	stripLocation+shrinkImage	1
+jagah ki jaankari photo mein rehni chahiye	stripLocation	1
+lokeshan rakhna, size kam karo	stripLocation+shrinkImage	1
+स्थान की जानकारी रहने दो	stripLocation	1
+फोटो में जगह बनी रहे	stripLocation	1
+gps bhi rakho aur black and white karo	stripLocation+artFilter	1
+定位信息要留着	stripLocation	1
+地点信息别动,压缩一下	stripLocation+shrinkImage	1
+照片里的位置要在	stripLocation	1
+把定位也带上,变小	stripLocation+shrinkImage	1
+位置不要动	stripLocation	1
+保持地点信息	stripLocation	1
+keep it as a png, just smaller	convertImage+shrinkImage	1
+preserve the heic format	convertImage	1
+the file kind should be untouched	convertImage	1
+leave the type alone and compress it	convertImage+shrinkImage	1
+retain the original file format	convertImage	1
+it's an avif, leave it as avif	convertImage	1
+keep the file extension, crop it	convertImage	1
+mantén el formato png	convertImage	1
+garde le format heic	convertImage	1
+mantieni il formato png	convertImage	1
+mantém o formato heic	convertImage	1
+das format beibehalten	convertImage	1
+format rakho, bas chhota	convertImage+shrinkImage	1
+保留png格式	convertImage	1
+形式はそのままで	convertImage	1
+location hata do	stripLocation	0
+gps nikal do	stripLocation	0
+जगह की जानकारी हटा दो	stripLocation	0
+删掉定位	stripLocation	0
+去掉照片的位置信息	stripLocation	0
+make it a png	convertImage	0
+as a jpg please	convertImage	0
+I need this avif as a jpg	convertImage	0
+convert to webp	convertImage	0
+jpg chahiye	convertImage	0
+要jpg格式	convertImage	0
+pngにして	convertImage	0

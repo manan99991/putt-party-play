@@ -13,7 +13,7 @@ object SafetyGate {
     private var same: Regex? = null
     private var topics: List<Triple<String, Set<String>, Regex>> = emptyList()
     private var extra: List<Pair<String, Regex>> = emptyList()
-    private var ftTypes: Regex? = null; private var ftConvert: Regex? = null; private var ftKeep: Regex? = null
+    private var ftTypes: Regex? = null; private var ftConvert: Regex? = null; private var ftKeep: Regex? = null; private var ftHold: Regex? = null
     private val FTSTEPS = setOf("convertImage")
     private fun norm(x0: String): String { val x = if (x0.endsWith("s")) x0.dropLast(1) else x0; return if (x == "jpeg" || x == "jpg") "jpg" else if (x == "tiff") "tif" else x }
     /** a file-type change is planned, the words name one type but never ask for a different one */
@@ -23,7 +23,11 @@ object SafetyGate {
         val ms = types.findAll(t).toList()
         val ty = ms.map { norm(it.value) }.toSet()
         if (ty.isEmpty() || ty.size >= 2) return false
-        for (m in ms) { val w = t.substring(maxOf(0, m.range.first - 30), minOf(t.length, m.range.last + 31)); if (ftKeep?.containsMatchIn(w) == true) return true }
+        for (m in ms) {
+            val w = t.substring(maxOf(0, m.range.first - 30), minOf(t.length, m.range.last + 31))
+            if (ftKeep?.containsMatchIn(w) == true) return true
+            if (ftHold?.containsMatchIn(clause(t, m, true)) == true) return true
+        }
         return ftConvert?.containsMatchIn(t) != true
     }
     private val LIKE = Regex("(?U)\\b(?:same|mismo|misma|m[eê]me|stesso|stessa|mesmo|mesma|gleich\\w*)\\s+\\w+\\s+(?:as|que|como|come|wie)\\b")
@@ -34,7 +38,7 @@ object SafetyGate {
         for (l in text.lines()) {
             if (l.startsWith("#") || l.isBlank()) continue
             val f = l.split('\t')
-            if (f[0] == "ftype:types") ftTypes = Regex("(?U)" + f[1]) else if (f[0] == "ftype:convert") ftConvert = Regex("(?U)" + f[1]) else if (f[0] == "ftype:keep") ftKeep = Regex("(?U)" + f[1]) else if (f[0] == "same") same = Regex("(?U)" + f[1]) else if (f[0].startsWith("same:")) e += f[0].substring(5) to Regex("(?U)" + f[1]) else t += Triple(f[0], f[1].split('|').toSet(), Regex("(?U)" + f[2]))
+            if (f[0] == "ftype:types") ftTypes = Regex("(?U)" + f[1]) else if (f[0] == "ftype:convert") ftConvert = Regex("(?U)" + f[1]) else if (f[0] == "ftype:keep") ftKeep = Regex("(?U)" + f[1]) else if (f[0] == "ftype:hold") ftHold = Regex("(?U)" + f[1]) else if (f[0] == "same") same = Regex("(?U)" + f[1]) else if (f[0].startsWith("same:")) e += f[0].substring(5) to Regex("(?U)" + f[1]) else t += Triple(f[0], f[1].split('|').toSet(), Regex("(?U)" + f[2]))
         }
         topics = t; extra = e
     }
