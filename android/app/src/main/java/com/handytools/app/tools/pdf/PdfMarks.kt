@@ -158,15 +158,37 @@ object RedactFinder {
 
     fun norm(s: String): String = s.lowercase().filter { it.isLetterOrDigit() || it == ' ' }
 
-    /** The words under the boxes (what the person meant to hide), 3 letters or more, once each. */
+    /** How much of [a] lies under the boxes together: two boxes that each cover half of it cover all of it. */
+    fun under(a: NRect, boxes: List<NRect>): Float = minOf(1f, boxes.sumOf { covered(a, it).toDouble() }.toFloat())
+
+    /** A word a fifth or more of which is under black counts as hidden, whole: half a name gives the name away. */
+    const val HIDDEN_SHARE = 0.2f
+
+    /** The words under the boxes (what the person meant to hide), 2 letters or more, once each. */
     fun hiddenWords(lines: List<OcrLine>, boxes: List<NRect>): List<String> =
-        lines.flatMap { l -> if (l.words.isEmpty()) (if (boxes.any { covered(l.box, it) > 0.5f }) l.text.split(Regex("\\s+")) else emptyList()) else l.words.filter { (_, b) -> boxes.any { covered(b, it) > 0.5f } }.map { it.first } }
-            .map(::norm).filter { it.length >= 3 }.distinct().sorted()
+        lines.flatMap { l -> if (l.words.isEmpty()) (if (under(l.box, boxes) >= HIDDEN_SHARE) l.text.split(Regex("\\s+")) else emptyList()) else l.words.filter { (_, b) -> under(b, boxes) >= HIDDEN_SHARE }.map { it.first } }
+            .map(::norm).map { it.trim() }.filter { it.length >= 2 }.distinct().sorted()
+
+    /** Whether a hidden word stands in [text]: four letters or more anywhere; two or three ("Ann", "Li", "950") as a word of its own, or "Annual" would count. */
+    fun stands(hidden: String, text: String): Boolean {
+        val t = norm(text); val h = norm(hidden).trim()
+        if (h.isEmpty()) return false
+        if (h.length >= 4) return t.replace(" ", "").contains(h.replace(" ", ""))
+        return Regex("(^|\\s)" + Regex.escape(h) + "(\\s|$)").containsMatchIn(t)
+    }
 
     /** Which hidden words can still be found in the finished file's text. */
-    fun stillFound(hidden: List<String>, fileText: String): List<String> {
-        val t = norm(fileText)
-        return hidden.filter { t.contains(it) }
+    fun stillFound(hidden: List<String>, fileText: String): List<String> = hidden.filter { stands(it, fileText) }
+
+    /**
+     * What of a word read from the finished, blacked-out picture may be written back as invisible text, so the page can still be searched:
+     * not a word that comes within half its height of black, nor one that is (or holds) a hidden word the reader made up from what sticks out beside it.
+     */
+    fun mayWriteBack(word: String, box: NRect, boxes: List<NRect>, hidden: Collection<String>): Boolean {
+        val pad = box.height * 0.5f
+        val near = NRect(box.l - pad, box.t - pad, box.r + pad, box.b + pad)
+        if (boxes.any { covered(near, it) > 0f }) return false
+        return hidden.none { stands(it, word) }
     }
 }
 

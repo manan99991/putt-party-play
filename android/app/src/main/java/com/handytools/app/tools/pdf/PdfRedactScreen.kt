@@ -166,18 +166,20 @@ fun PdfRedactScreen() {
                     val first = plan.filterValues { it.isNotEmpty() }.keys.minOrNull() ?: 0
                     scope.launch {
                         val out = PdfCore.out(ctx, safeBase(name) + " (redacted).pdf")
-                        val ok = withContext(Dispatchers.IO) { PdfMarkup.redact(ctx, s, out, plan) }
+                        // What is under the boxes is read first, so none of it is written back as searchable words, and the proof below looks for it.
+                        val hidden = mutableListOf<String>()
+                        for ((i, list) in plan) if (list.isNotEmpty()) {
+                            val b = withContext(Dispatchers.IO) { PdfCore.render(s, i, 1400) } ?: continue
+                            hidden += RedactFinder.hiddenWords(PdfMarkup.ocr(b), list); b.recycle()
+                            hidden += RedactFinder.hiddenWords(withContext(Dispatchers.IO) { PdfMarkup.textLines(ctx, s, i) }, list)
+                        }
+                        val ok = withContext(Dispatchers.IO) { PdfMarkup.redact(ctx, s, out, plan, hidden.distinct()) }
                         preview = if (ok) withContext(Dispatchers.IO) { PdfCore.render(out, first, 900) } else null
                         working = false
                         if (!ok || preview == null) { note = I18n.t("Couldn't redact the PDF — try again."); return@launch }
                         result = out
                         com.handytools.app.ui.DoneNotice.finished(ctx, "pdfredact", "Redact", "Your redacted PDF is ready. Tap to see it.")
                         // Prove it: every word that was under a box, searched for in the finished file's words and a fresh read of its pages.
-                        val hidden = mutableListOf<String>()
-                        for ((i, list) in plan) if (list.isNotEmpty()) {
-                            val b = withContext(Dispatchers.IO) { PdfCore.render(s, i, 1400) } ?: continue
-                            hidden += RedactFinder.hiddenWords(PdfMarkup.ocr(b), list); b.recycle()
-                        }
                         var text = withContext(Dispatchers.IO) { PdfMarkup.text(ctx, out) }
                         for (i in plan.keys) {
                             val b = withContext(Dispatchers.IO) { PdfCore.render(out, i, 1400) } ?: continue

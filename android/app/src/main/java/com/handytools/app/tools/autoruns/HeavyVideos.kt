@@ -116,14 +116,14 @@ object HeavyVideos {
     }
 
     /** [uri] encoded again at [bitrate] in [mime] (sound kept as it is), into the cache. null if the phone couldn't. */
-    suspend fun encode(ctx: Context, uri: Uri, bitrate: Int, mime: String, progress: (Double) -> Unit = {}, constant: Boolean = false): File? {
+    suspend fun encode(ctx: Context, uri: Uri, bitrate: Int, mime: String, progress: (Double) -> Unit = {}, constant: Boolean = false, /** A smaller frame height ("Smallest"), or null for the same size. */ height: Int? = null): File? {
         val out = File(File(ctx.cacheDir, "autoruns").also { it.mkdirs() }, "smaller-${System.nanoTime()}.mp4")
         val ok = com.handytools.app.tools.power.VideoJob.run(ctx, listOf(uri), out, { progress(it.toDouble()) }) { l ->
             val enc = DefaultEncoderFactory.Builder(ctx)
                 .setRequestedVideoEncoderSettings(VideoEncoderSettings.Builder().setBitrate(bitrate)
                     .apply { if (constant) setBitrateMode(android.media.MediaCodecInfo.EncoderCapabilities.BITRATE_MODE_CBR) }.build())
                 .setEnableFallback(true).build()
-            com.handytools.app.tools.power.VideoJob.builder(ctx).setVideoMimeType(mime).setEncoderFactory(enc).addListener(l).build().also { it.start(EditedMediaItem.Builder(com.handytools.app.tools.power.Hidden.film(ctx, uri)).build(), out.absolutePath) }
+            com.handytools.app.tools.power.VideoJob.builder(ctx).setVideoMimeType(mime).setEncoderFactory(enc).addListener(l).build().also { it.start(EditedMediaItem.Builder(com.handytools.app.tools.power.Hidden.film(ctx, uri)).apply { if (scale != null && scale < 1f) setEffects(androidx.media3.transformer.Effects(emptyList(), listOf(androidx.media3.effect.ScaleAndRotateTransformation.Builder().setScale(scale, scale).build()))) }.build(), out.absolutePath) }
         } == null
         return if (ok && out.length() > 0) out else { out.delete(); null }
     }
