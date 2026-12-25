@@ -1,1 +1,1 @@
-HandyToolsTests/RedactBreakTests
+HandyToolsTests/ReceiptOffersTests HandyToolsUITests/HomeSizeUITests HandyToolsUITests/PromiseTests/testHomeFitsOneScreenWithTwelveTools HandyToolsUITests/FreezeGateTests/testHomeNeverFreezes
