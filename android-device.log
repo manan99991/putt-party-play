@@ -1,164 +1,214 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityScreensTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpaceOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.BuilderParityScreensTest:
-INSTRUMENTATION_STATUS: test=contactsFindsFiltersAndMergesMadeUpPeople
+com.handytools.app.SpaceOnDeviceTest:
+INSTRUMENTATION_STATUS: test=whyAFilm
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityScreensTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpaceOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=contactsFindsFiltersAndMergesMadeUpPeople
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityScreensTest
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=
+com.handytools.app.SpaceOnDeviceTest:
+INSTRUMENTATION_STATUS: test=whyAFilm
+INSTRUMENTATION_STATUS_CODE: -3
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpaceOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=seeAndReadReadsTextRightThere
+INSTRUMENTATION_STATUS: test=aMixedBatchDeniedThenAllowed
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityScreensTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpaceOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=seeAndReadReadsTextRightThere
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityScreensTest
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.handytools.app.SpaceOnDeviceTest.aMixedBatchDeniedThenAllowed(SpaceOnDeviceTest.kt:60)
+
+INSTRUMENTATION_STATUS: stream=
+Error in aMixedBatchDeniedThenAllowed(com.handytools.app.SpaceOnDeviceTest):
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.handytools.app.SpaceOnDeviceTest.aMixedBatchDeniedThenAllowed(SpaceOnDeviceTest.kt:60)
+
+INSTRUMENTATION_STATUS: test=aMixedBatchDeniedThenAllowed
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpaceOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=textStudioDoesEveryJobWithoutThePhonesAi
+INSTRUMENTATION_STATUS: test=aFilmIn1080
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityScreensTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpaceOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=textStudioDoesEveryJobWithoutThePhonesAi
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityScreensTest
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: over 25 MB: 0
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.SpaceOnDeviceTest.big(SpaceOnDeviceTest.kt:74)
+	at com.handytools.app.SpaceOnDeviceTest.aFilmIn1080(SpaceOnDeviceTest.kt:93)
+
+INSTRUMENTATION_STATUS: stream=
+Error in aFilmIn1080(com.handytools.app.SpaceOnDeviceTest):
+java.lang.AssertionError: over 25 MB: 0
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.SpaceOnDeviceTest.big(SpaceOnDeviceTest.kt:74)
+	at com.handytools.app.SpaceOnDeviceTest.aFilmIn1080(SpaceOnDeviceTest.kt:93)
+
+INSTRUMENTATION_STATUS: test=aFilmIn1080
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpaceOnDeviceTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=planMyDayHandsAWorryToThinkItThrough
+INSTRUMENTATION_STATUS: test=aFilmIn4k
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityScreensTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpaceOnDeviceTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=planMyDayHandsAWorryToThinkItThrough
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityScreensTest
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.handytools.app.SpaceOnDeviceTest.aFilmIn4k(SpaceOnDeviceTest.kt:96)
+
+INSTRUMENTATION_STATUS: stream=
+Error in aFilmIn4k(com.handytools.app.SpaceOnDeviceTest):
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.handytools.app.SpaceOnDeviceTest.aFilmIn4k(SpaceOnDeviceTest.kt:96)
+
+INSTRUMENTATION_STATUS: test=aFilmIn4k
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpaceOnDeviceTest
 INSTRUMENTATION_STATUS: current=5
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=thePostFinishCardMakesTheVideoReadyAndShowsIt
+INSTRUMENTATION_STATUS: test=theReminderForVideosOverOneGigabyte
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityScreensTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpaceOnDeviceTest
 INSTRUMENTATION_STATUS: current=5
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=thePostFinishCardMakesTheVideoReadyAndShowsIt
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ParityScreensTest
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: a tap opens the page
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.SpaceOnDeviceTest.theReminderForVideosOverOneGigabyte(SpaceOnDeviceTest.kt:109)
+
+INSTRUMENTATION_STATUS: stream=
+Error in theReminderForVideosOverOneGigabyte(com.handytools.app.SpaceOnDeviceTest):
+java.lang.AssertionError: a tap opens the page
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.SpaceOnDeviceTest.theReminderForVideosOverOneGigabyte(SpaceOnDeviceTest.kt:109)
+
+INSTRUMENTATION_STATUS: test=theReminderForVideosOverOneGigabyte
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpaceOnDeviceTest
 INSTRUMENTATION_STATUS: current=6
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.ParityScreensTest:
-INSTRUMENTATION_STATUS: test=measureWithoutArOffersTheRulerAndAPhoto
+INSTRUMENTATION_STATUS: test=manyAtOnce
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ParityScreensTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpaceOnDeviceTest
 INSTRUMENTATION_STATUS: current=6
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=measureWithoutArOffersTheRulerAndAPhoto
+INSTRUMENTATION_STATUS: test=manyAtOnce
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ParityScreensTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.KilledOnDeviceTest
 INSTRUMENTATION_STATUS: current=7
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aWrittenTimePinsItsStep
+com.handytools.app.KilledOnDeviceTest:
+INSTRUMENTATION_STATUS: test=a_before
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ParityScreensTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.KilledOnDeviceTest
 INSTRUMENTATION_STATUS: current=7
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aWrittenTimePinsItsStep
+INSTRUMENTATION_STATUS: test=a_before
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ParityScreensTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.KilledOnDeviceTest
 INSTRUMENTATION_STATUS: current=8
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=audioLabTunesGeneratesAndEjects
+INSTRUMENTATION_STATUS: test=b_after
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ParityScreensTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.KilledOnDeviceTest
 INSTRUMENTATION_STATUS: current=8
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=audioLabTunesGeneratesAndEjects
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ParityScreensTest
-INSTRUMENTATION_STATUS: current=9
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Tenzy was closed in between
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.KilledOnDeviceTest.b_after(KilledOnDeviceTest.kt:47)
+
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=measuringFromAPhotoWithACardInIt
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ParityScreensTest
-INSTRUMENTATION_STATUS: current=9
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=measuringFromAPhotoWithACardInIt
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ParityScreensTest
-INSTRUMENTATION_STATUS: current=10
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=planMyDayTurnsADumpIntoATimedPlanAndKeepsUp
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ParityScreensTest
-INSTRUMENTATION_STATUS: current=10
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=planMyDayTurnsADumpIntoATimedPlanAndKeepsUp
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ParityScreensTest
-INSTRUMENTATION_STATUS: current=11
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=seeReadMagnifiesInYellowOnBlack
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ParityScreensTest
-INSTRUMENTATION_STATUS: current=11
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=seeReadMagnifiesInYellowOnBlack
-INSTRUMENTATION_STATUS_CODE: 0
+Error in b_after(com.handytools.app.KilledOnDeviceTest):
+java.lang.AssertionError: Tenzy was closed in between
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.KilledOnDeviceTest.b_after(KilledOnDeviceTest.kt:47)
+
+INSTRUMENTATION_STATUS: test=b_after
+INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_RESULT: stream=
 
-Time: 60.775
+Time: 438.313
+There were 5 failures:
+1) aMixedBatchDeniedThenAllowed(com.handytools.app.SpaceOnDeviceTest)
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.handytools.app.SpaceOnDeviceTest.aMixedBatchDeniedThenAllowed(SpaceOnDeviceTest.kt:60)
+2) aFilmIn1080(com.handytools.app.SpaceOnDeviceTest)
+java.lang.AssertionError: over 25 MB: 0
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.SpaceOnDeviceTest.big(SpaceOnDeviceTest.kt:74)
+	at com.handytools.app.SpaceOnDeviceTest.aFilmIn1080(SpaceOnDeviceTest.kt:93)
+3) aFilmIn4k(com.handytools.app.SpaceOnDeviceTest)
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.handytools.app.SpaceOnDeviceTest.aFilmIn4k(SpaceOnDeviceTest.kt:96)
+4) theReminderForVideosOverOneGigabyte(com.handytools.app.SpaceOnDeviceTest)
+java.lang.AssertionError: a tap opens the page
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.SpaceOnDeviceTest.theReminderForVideosOverOneGigabyte(SpaceOnDeviceTest.kt:109)
+5) b_after(com.handytools.app.KilledOnDeviceTest)
+java.lang.AssertionError: Tenzy was closed in between
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.KilledOnDeviceTest.b_after(KilledOnDeviceTest.kt:47)
 
-OK (11 tests)
+FAILURES!!!
+Tests run: 7,  Failures: 5
 
 
 INSTRUMENTATION_CODE: -1
