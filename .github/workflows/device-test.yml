@@ -63,6 +63,14 @@ jobs:
           sed -i '' '/^      - target: ShareExtension$/d; /^      - target: StickyWidget$/d' project.yml
           grep -rl 'bundleIdentifier: "com.tenzy.toolkit"' HandyToolsUITests | xargs sed -i '' 's/bundleIdentifier: "com.tenzy.toolkit"/bundleIdentifier: "com.tenzy.toolkit.devtest"/'
           bash "$GITHUB_WORKSPACE/.github/tools/xcodegen.sh" generate >/dev/null 2>&1
+          # The profile is made here too (Xcode's own download wasn't found by the build): one phone, the test app only.
+          read PID PUUID PNAME < <(python3 "$GITHUB_WORKSPACE/.github/tools/devcert.py" profile "$RUNNER_TEMP/tz-cert" "$TZ_CERT" "$UDID" 2>> "$RUNNER_TEMP/tz-cert.log")
+          echo "TZ_PROFILE=$PID" >> "$GITHUB_ENV"; echo "TZ_PUUID=$PUUID" >> "$GITHUB_ENV"
+          for PD in "$HOME/Library/MobileDevice/Provisioning Profiles" "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"; do
+            mkdir -p "$PD"; [ -n "$PUUID" ] && cp "$RUNNER_TEMP/tz-cert/dev.mobileprovision" "$PD/$PUUID.mobileprovision"
+          done
+          echo "PHONE| temporary profile made: $([ -n "$PUUID" ] && echo yes || echo no)" >> "$PUB"
+          [ -n "$PUUID" ] || grep -a "CERT|" "$RUNNER_TEMP/tz-cert.log" | cut -c1-300 | head -3 | sed 's/^/PHONE| /' >> "$PUB"
           DD="$RUNNER_TEMP/tz-phone-dd"
           AUTH=(-allowProvisioningUpdates -allowProvisioningDeviceRegistration -authenticationKeyPath "$KP" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
           xcodebuild build-for-testing -project HandyTools.xcodeproj -scheme HandyTools -destination "id=$UDID" -derivedDataPath "$DD" \
@@ -89,6 +97,8 @@ jobs:
           ASC_KEY_P8_B64: ${{ secrets.ASC_KEY_P8_B64 }}
         run: |
           set +x
+          if [ -n "$TZ_PROFILE" ]; then python3 "$GITHUB_WORKSPACE/.github/tools/devcert.py" unprofile "$TZ_PROFILE" 2>/dev/null | sed 's/^/PHONE| temporary profile: /' >> "$GITHUB_WORKSPACE/phone.log"; fi
+          [ -n "$TZ_PUUID" ] && rm -f "$HOME/Library/MobileDevice/Provisioning Profiles/$TZ_PUUID.mobileprovision" "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles/$TZ_PUUID.mobileprovision"
           if [ -n "$TZ_CERT" ]; then
             python3 "$GITHUB_WORKSPACE/.github/tools/devcert.py" revoke "$TZ_CERT" 2>/dev/null | head -1 | sed 's/^/PHONE| temporary certificate: /' >> "$GITHUB_WORKSPACE/phone.log"
           fi

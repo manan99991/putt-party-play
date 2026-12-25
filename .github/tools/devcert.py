@@ -58,10 +58,42 @@ def make(out):
     os.remove(k)
     print(cid)
 
+def find(path, work):
+    st, d = call("GET", path, None, work); return d.get("data", []) if st < 300 else []
+
+def profile(out, cid, udid, bundle="com.tenzy.toolkit.devtest"):
+    """A development profile for the test app on this one phone. Prints '<profile id> <uuid>'; writes out/dev.mobileprovision."""
+    work = out
+    dev = find(f"/v1/devices?filter[udid]={udid}", work)
+    if dev: did = dev[0]["id"]
+    else:
+        st, d = call("POST", "/v1/devices", {"data": {"type": "devices", "attributes": {"name": "Tenzy test iPhone", "udid": udid, "platform": "IOS"}}}, work)
+        if st >= 300: print(f"CERT| device refused {st}: {[e.get('title') for e in d.get('errors', [])]}", file=sys.stderr); sys.exit(1)
+        did = d["data"]["id"]
+    b = find(f"/v1/bundleIds?filter[identifier]={bundle}", work)
+    b = [x for x in b if x["attributes"]["identifier"] == bundle]
+    if b: bid = b[0]["id"]
+    else:
+        st, d = call("POST", "/v1/bundleIds", {"data": {"type": "bundleIds", "attributes": {"identifier": bundle, "name": "Tenzy test app", "platform": "IOS"}}}, work)
+        if st >= 300: print(f"CERT| app id refused {st}: {[e.get('title') for e in d.get('errors', [])]}", file=sys.stderr); sys.exit(1)
+        bid = d["data"]["id"]
+    st, d = call("POST", "/v1/profiles", {"data": {"type": "profiles", "attributes": {"name": f"Tenzy test {int(time.time())}", "profileType": "IOS_APP_DEVELOPMENT"},
+        "relationships": {"bundleId": {"data": {"type": "bundleIds", "id": bid}}, "certificates": {"data": [{"type": "certificates", "id": cid}]},
+                          "devices": {"data": [{"type": "devices", "id": did}]}}}}, work)
+    if st >= 300: print(f"CERT| profile refused {st}: {[(e.get('title'), (e.get('detail') or '')[:120]) for e in d.get('errors', [])]}", file=sys.stderr); sys.exit(1)
+    a = d["data"]["attributes"]
+    with open(os.path.join(out, "dev.mobileprovision"), "wb") as f: f.write(base64.b64decode(a["profileContent"]))
+    print(d["data"]["id"], a["uuid"], a["name"])
+
+def unprofile(pid, work):
+    st, _ = call("DELETE", f"/v1/profiles/{pid}", None, work); print("PROFILE DELETED" if st in (200, 204) else f"PROFILE NOT DELETED {st}")
+
 def revoke(cid, work):
     st, d = call("DELETE", f"/v1/certificates/{cid}", None, work)
     print("REVOKED" if st in (200, 204) else f"NOT REVOKED {st}")
 
 if __name__ == "__main__":
     if sys.argv[1] == "make": make(sys.argv[2])
+    elif sys.argv[1] == "profile": profile(sys.argv[2], sys.argv[3], sys.argv[4])
+    elif sys.argv[1] == "unprofile": unprofile(sys.argv[2], tempfile.mkdtemp())
     else: revoke(sys.argv[2], tempfile.mkdtemp())
