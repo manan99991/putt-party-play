@@ -44,9 +44,13 @@ Everything compiles, app and tests, with the release merged up to 92557e55e. Onl
 - WowShowTests: 5 passed (among them a finished square Beat Reel cut on the person's own song, beat read back at 0.5 s); then it stuck in Apple's language reader under Put Me In's own-scene check. Fixed in a4262e426 with a 3-second limit; not yet re-run.
 - Every other group has not run. No tool is fully proven with its finished file yet, and no page has been looked at.
 
-## Next: bulk space saving beyond Photos (planned, not built)
+## Bulk space saving beyond Photos (built 25 Dec; in the release branch as 940e67efd)
 
-Asked for 25 Dec. Starts only after Shrink Videos makes its copy of a video with sound again. iPhone first; Android (af3446a62ea743481) follows once the iPhone version is proven with finished files.
+Asked for 25 Dec. Built on iPhone: Free up space has "Files too: PDFs, recordings, videos in folders" (FileSpaceView, FileSpace, FileRules).
+Proven on a Mac with real files (WowFilesTests, run 51753295841): a 60 s recording 5.3 MB -> 211 KB, same length; a 6-page scanned PDF 890 KB -> 94 KB, every page there;
+the scan finds big PDFs, recordings and old files and skips small ones. Pure rules: 16 of 16 on Linux. Still to prove on a Mac: the video-with-sound copy and the original going
+to Recently Deleted (the test's own film was the undecodable clip.mov; now replaced by a film made in the test). Differences from the plan below: old files are shown and can be
+ticked to go to Recently Deleted; the copy is saved next to the original as "<name> (smaller)". Android: build from the details below once the iPhone video case is green.
 
 **Where it looks.** Free up space gets a fourth choice, "Files", beside All, Videos and Photos. It looks in Tenzy's own files (results, kept work, recordings) and in folders the person picks in Files ("Add a folder", remembered with the system's bookmark, so it is asked once). An app can't look through the whole phone, so it says so in one line: "Tenzy can only look in folders you add."
 
