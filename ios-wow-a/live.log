@@ -1,0 +1,93 @@
+Test Case '-[HandyToolsTests.SpeedTests testADamagedVideoIsRefusedAtEverySpeed]' started.
+DIAG| pictures opened: 180 of ?, to the end
+DIAG| pictures opened: 60 of ?, stopped: -11821
+AUDIT| HURT a third damaged 10× faster: refused, named ["IMG_2041.mp4"]
+DIAG| pictures opened: 60 of ?, stopped: -11821
+DIAG| pictures opened: 60 of 180, stopped: -11821
+DIAG| pictures opened: 60 of ?, stopped: -11821
+AUDIT| HURT a third damaged 2× faster: refused, named ["IMG_2041.mp4"]
+DIAG| pictures opened: 60 of 180, stopped: -11821
+DIAG| pictures opened: 60 of ?, stopped: -11821
+DIAG| pictures opened: 60 of 180, stopped: -11821
+DIAG| pictures opened: 60 of ?, stopped: -11821
+AUDIT| HURT a third damaged 2× slower: refused, named ["IMG_2041.mp4"]
+DIAG| pictures opened: 60 of 180, stopped: -11821
+DIAG| pictures opened: 60 of ?, stopped: -11821
+DIAG| pictures opened: 60 of 180, stopped: -11821
+DIAG| pictures opened: 60 of ?, stopped: -11821
+AUDIT| HURT a third damaged 10× slower: refused, named ["IMG_2041.mp4"]
+DIAG| pictures opened: 60 of 180, stopped: -11821
+DIAG| pictures opened: 60 of ?, stopped: -11821
+DIAG| pictures opened: 75 of ?, stopped: -11821
+AUDIT| HURT a little damaged 10× faster: refused, named ["IMG_2041.mp4"]
+DIAG| pictures opened: 75 of ?, stopped: -11821
+DIAG| pictures opened: 75 of 180, stopped: -11821
+DIAG| pictures opened: 75 of ?, stopped: -11821
+AUDIT| HURT a little damaged 2× faster: refused, named ["IMG_2041.mp4"]
+DIAG| pictures opened: 75 of 180, stopped: -11821
+DIAG| pictures opened: 75 of ?, stopped: -11821
+DIAG| pictures opened: 75 of 180, stopped: -11821
+DIAG| pictures opened: 75 of ?, stopped: -11821
+AUDIT| HURT a little damaged 2× slower: refused, named ["IMG_2041.mp4"]
+DIAG| pictures opened: 75 of 180, stopped: -11821
+DIAG| pictures opened: 75 of ?, stopped: -11821
+DIAG| pictures opened: 75 of 180, stopped: -11821
+DIAG| pictures opened: 75 of ?, stopped: -11821
+AUDIT| HURT a little damaged 10× slower: refused, named ["IMG_2041.mp4"]
+DIAG| pictures opened: 75 of 180, stopped: -11821
+DIAG| pictures opened: 75 of ?, stopped: -11821
+DIAG| pictures opened: 63 of ?, stopped: -11821
+AUDIT| HURT a hole in it 10× faster: refused, named ["IMG_2041.mp4"]
+DIAG| pictures opened: 63 of ?, stopped: -11821
+DIAG| pictures opened: 63 of 180, stopped: -11821
+DIAG| pictures opened: 63 of ?, stopped: -11821
+AUDIT| HURT a hole in it 2× faster: refused, named ["IMG_2041.mp4"]
+DIAG| pictures opened: 63 of 180, stopped: -11821
+DIAG| pictures opened: 63 of ?, stopped: -11821
+DIAG| pictures opened: 63 of 180, stopped: -11821
+DIAG| pictures opened: 63 of ?, stopped: -11821
+AUDIT| HURT a hole in it 2× slower: refused, named ["IMG_2041.mp4"]
+DIAG| pictures opened: 63 of 180, stopped: -11821
+DIAG| pictures opened: 63 of ?, stopped: -11821
+DIAG| pictures opened: 63 of 180, stopped: -11821
+DIAG| pictures opened: 63 of ?, stopped: -11821
+AUDIT| HURT a hole in it 10× slower: refused, named ["IMG_2041.mp4"]
+DIAG| pictures opened: 63 of 180, stopped: -11821
+DIAG| pictures opened: 63 of ?, stopped: -11821
+DIAG| pictures opened: 90 of ?, to the end
+AUDIT| HURT the end missing 10× faster: refused, named ["IMG_2041.mp4"]
+DIAG| pictures opened: 90 of ?, to the end
+DIAG| pictures opened: 90 of 90, to the end
+DIAG| pictures opened: 90 of ?, to the end
+AUDIT| HURT the end missing 2× faster: refused, named ["IMG_2041.mp4"]
+DIAG| pictures opened: 90 of 90, to the end
+DIAG| pictures opened: 90 of ?, to the end
+DIAG| pictures opened: 90 of 90, to the end
+DIAG| pictures opened: 90 of ?, to the end
+AUDIT| HURT the end missing 2× slower: refused, named ["IMG_2041.mp4"]
+DIAG| pictures opened: 90 of 90, to the end
+DIAG| pictures opened: 90 of ?, to the end
+DIAG| pictures opened: 90 of 90, to the end
+DIAG| pictures opened: 90 of ?, to the end
+AUDIT| HURT the end missing 10× slower: refused, named ["IMG_2041.mp4"]
+DIAG| pictures opened: 90 of 90, to the end
+DIAG| pictures opened: 90 of ?, to the end
+Test Case '-[HandyToolsTests.SpeedTests testADamagedVideoIsRefusedAtEverySpeed]' passed (38.175 seconds).
+Test Case '-[HandyToolsTests.SpeedTests testAFilmWithTwoSoundTracksIsLeftAlone]' started.
+Test Case '-[HandyToolsTests.SpeedTests testAFilmWithTwoSoundTracksIsLeftAlone]' passed (0.275 seconds).
+Test Case '-[HandyToolsTests.SpeedTests testAMinuteIsInStepAtEverySpeed]' started.
+AUDIT| SPEED minute 2.0: loud from 15.0 to 29.99875, should be 15.0 to 30.0
+AUDIT| SPEED minute 4.0: loud from 7.499875 to 14.99875, should be 7.5 to 15.0
+AUDIT| SPEED minute 10.0: loud from 3.004625 to 5.99875, should be 3.0 to 6.0
+AUDIT| SPEED minute 30.0: loud from 1.002375 to 1.995, should be 1.0 to 2.0
+AUDIT| SPEED minute 0.5: loud from 59.99 to 119.99875, should be 60.0 to 120.0
+Test Case '-[HandyToolsTests.SpeedTests testAMinuteIsInStepAtEverySpeed]' passed (5.258 seconds).
+Test Case '-[HandyToolsTests.SpeedTests testASmallerCopyLosesNothingButBytes]' started.
+AUDIT| SMALLER 30: 42727 to 27959 bytes, asked for 700000
+AUDIT| SMALLER 60 sideways: 66286 to 36571 bytes, asked for 700000
+unrecognised property keyunrecognised property keyunrecognised property keyTest Case '-[HandyToolsTests.SpeedTests testASmallerCopyLosesNothingButBytes]' passed (33.292 seconds).
+Test Case '-[HandyToolsTests.SpeedTests testATrimmedClipKeepsItsStart]' started.
+DIAG| pictures opened: 54 of 54, to the end
+DIAG| pictures opened: 54 of 54, to the end
+Test Case '-[HandyToolsTests.SpeedTests testATrimmedClipKeepsItsStart]' passed (1.110 seconds).
+Test Case '-[HandyToolsTests.SpeedTests testCopiesInPhotosAreAsTheirOriginalsWere]' started.
