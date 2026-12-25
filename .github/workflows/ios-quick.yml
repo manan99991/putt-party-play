@@ -42,6 +42,8 @@ jobs:
       # 105 min with NO verdict — a timeout, not a code failure. Fix: do what ios.yml already proves — split the one
       # heavy compile from the test runs, each with its own budget, and reuse the built products (the .xctestrun in
       # DD/Build/Products) across the runs so the tests are fast and actually finish with a real pass/fail.
+      - name: Lessons hold (docs/memory/tenzy-lessons.md)
+        run: bash "$GITHUB_WORKSPACE/.github/tools/lessons-check.sh"
       - name: Build the app + tests once (DD) — the one heavy compile, on its own clock
         timeout-minutes: 150  # the serial mini's full compile; isolated here so it can finish and the test runs reuse it
         run: |
