@@ -1,0 +1,22 @@
+name: Understand sheets
+# Contact sheets of the Commons pictures from the fetch run named in what-lab/sheets/from, pushed to understand-testset/sheets for hand-checking.
+on:
+  push:
+    branches: [tenzy-understand]
+    paths: ['.github/what-lab/sheets/**']
+permissions: { contents: write, actions: read }
+jobs:
+  sheets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: .github, fetch-depth: 1 }
+      - env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: gh run download "$(cat .github/what-lab/sheets/from)" -R "$GITHUB_REPOSITORY" -n commons -D cm
+      - run: pip -q install pillow && python3 .github/what-lab/sheets.py cm sh
+      - uses: actions/checkout@v4
+        with: { ref: understand-testset, path: ts, fetch-depth: 1 }
+      - run: |
+          rm -rf ts/sheets && cp -r sh ts/sheets && cd ts && git config user.name lab && git config user.email lab@users.noreply.github.com
+          git add sheets && git commit -qm "Contact sheets of the Commons pictures for hand-checking [skip ci]" && git push -q
