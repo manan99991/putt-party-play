@@ -27,7 +27,7 @@ struct Segments<Value: Hashable, Content: View>: View {
                             .lineLimit(1).minimumScaleFactor(0.65)
                             .foregroundStyle(on ? HandyColor.onAccent : HandyColor.textPrimary)
                             .padding(.horizontal, 4)
-                            .frame(maxWidth: .infinity, minHeight: 34)
+                            .frame(maxWidth: .infinity, minHeight: 38)
                             .background(on ? HandyColor.accent : Color.clear, in: Capsule())
                             .contentShape(Capsule())
                     }

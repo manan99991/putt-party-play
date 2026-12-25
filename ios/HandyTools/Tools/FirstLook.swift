@@ -60,8 +60,8 @@ struct FirstLook: View {
                     Text(L("What it does")).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
                     Spacer()
                     Image(systemName: open ? "chevron.up" : "chevron.down").font(.nunito(size: 12, weight: .semibold)).foregroundStyle(HandyColor.textSecondary)
-                }.contentShape(Rectangle())
-            }.buttonStyle(.plain).accessibilityIdentifier("first-look")
+                }.frame(minHeight: 44).contentShape(Rectangle())
+            }.buttonStyle(.plain).padding(.vertical, -11).accessibilityIdentifier("first-look")
             if open {
                 row("checkmark.circle.fill", HandyColor.success, lines.can)
                 row("info.circle.fill", HandyColor.amber, lines.cannot)

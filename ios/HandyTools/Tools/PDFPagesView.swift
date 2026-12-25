@@ -191,7 +191,7 @@ struct PDFPagesView: View {
         }.disabled(working)
     }
     private func act(_ title: String, _ icon: String, _ id: String, _ go: @escaping () -> Void) -> some View {
-        Button(action: go) { Label(L(title), systemImage: icon) }.compactButton().accessibilityIdentifier(id)
+        Button(action: go) { Label(L(title), systemImage: icon) }.quietCompactButton().accessibilityIdentifier(id)
     }
     private func move(_ to: Int) { keep(); items = PDFPages.moved(items, ticked, to: to) }
 
