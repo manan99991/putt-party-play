@@ -174,3 +174,23 @@ Restarting after unexpected exit, crash, or test timeout; summary will include t
 	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
 	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.004) seconds
 ** TEST EXECUTE FAILED **
+== line 8: HandyToolsTests/BeatReelTests HandyToolsTests/SynthTests (7cf3e04444ec8bf09c385e8f8f8496ac1cc8cfa2) 06:04:00
+Test Case '-[HandyToolsTests.BeatReelTests testAPortraitAndALandscapeClipBothFillTheTallFrame]' started.
+Test Case '-[HandyToolsTests.BeatReelTests testAPortraitAndALandscapeClipBothFillTheTallFrame]' passed (0.006 seconds).
+Test Case '-[HandyToolsTests.BeatReelTests testAReelIsReallyMade]' started.
+Test Case '-[HandyToolsTests.BeatReelTests testAReelIsReallyMade]' passed (23.764 seconds).
+Test Case '-[HandyToolsTests.BeatReelTests testThePlanCutsOnTheBeat]' started.
+Test Case '-[HandyToolsTests.BeatReelTests testThePlanCutsOnTheBeat]' passed (0.003 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 23.774 (23.783) seconds
+Test Case '-[HandyToolsTests.SynthTests testARecordScratchFreezeIsReallyMade]' started.
+Test Case '-[HandyToolsTests.SynthTests testARecordScratchFreezeIsReallyMade]' passed (5.278 seconds).
+Test Case '-[HandyToolsTests.SynthTests testEveryEffectIsItsOwnSound]' started.
+Test Case '-[HandyToolsTests.SynthTests testEveryEffectIsItsOwnSound]' passed (0.857 seconds).
+Test Case '-[HandyToolsTests.SynthTests testEveryStyleHitsItsBarsAndNeverClips]' started.
+Test Case '-[HandyToolsTests.SynthTests testEveryStyleHitsItsBarsAndNeverClips]' passed (8.946 seconds).
+Test Case '-[HandyToolsTests.SynthTests testTheMomentIsTheLaughAndTheLooksArriveOnTime]' started.
+Test Case '-[HandyToolsTests.SynthTests testTheMomentIsTheLaughAndTheLooksArriveOnTime]' passed (0.006 seconds).
+	 Executed 4 tests, with 0 failures (0 unexpected) in 15.087 (15.091) seconds
+	 Executed 7 tests, with 0 failures (0 unexpected) in 38.861 (38.878) seconds
+	 Executed 7 tests, with 0 failures (0 unexpected) in 38.861 (38.879) seconds
+** TEST EXECUTE SUCCEEDED **
