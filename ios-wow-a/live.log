@@ -1,0 +1,8 @@
+Test Case '-[HandyToolsTests.WowShowTests testAMovedBubbleIsDrawnWhereItWasPut]' started.
+Test Case '-[HandyToolsTests.WowShowTests testAMovedBubbleIsDrawnWhereItWasPut]' passed (1.487 seconds).
+Test Case '-[HandyToolsTests.WowShowTests testAnotherJokeGoesWhereItsLoudAndFree]' started.
+Test Case '-[HandyToolsTests.WowShowTests testAnotherJokeGoesWhereItsLoudAndFree]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.WowShowTests testAReelToTheirOwnSongCutsOnItsBeat]' started.
+DIAG|reel own song (size: (1080.0, 1080.0), seconds: 8.808333333333334), beat 0.49999999999999933 from 0.0
+Test Case '-[HandyToolsTests.WowShowTests testAReelToTheirOwnSongCutsOnItsBeat]' passed (18.278 seconds).
+Test Case '-[HandyToolsTests.WowShowTests testAShortWideTrailer]' started.

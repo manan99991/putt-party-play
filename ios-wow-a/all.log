@@ -28,3 +28,4 @@ Test Case '-[HandyToolsTests.WowDailyTests testTheReadersOwnLabelsAreKnown]' pas
 	 Executed 12 tests, with 0 failures (0 unexpected) in 4.539 (4.567) seconds
 	 Executed 12 tests, with 0 failures (0 unexpected) in 4.539 (4.568) seconds
 ** TEST EXECUTE SUCCEEDED **
+== line 2: HandyToolsTests/WowShowTests (7cf3e04444ec8bf09c385e8f8f8496ac1cc8cfa2) 05:41:17
