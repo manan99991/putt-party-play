@@ -1,10 +1,15 @@
-# what failed last first; the rest passed on 25 Dec (run 51728894524)
-HandyToolsTests/WowFilesTests
-HandyToolsTests/WowVideoTests
+# the full Group A suite on the release branch's code
 HandyToolsTests/WowPhotoTests
-HandyToolsTests/ShrinkKeepsTests/testAShrunkPhotoKeepsItsHDRAndDepth
+HandyToolsTests/WowVideoTests
+HandyToolsTests/WowFilesTests
 HandyToolsTests/WowDailyTests
 HandyToolsTests/WowShowTests
-HandyToolsTests/ShrinkKeepsTests/testALivePhotoIsNeverOfferedAsAStill
+HandyToolsTests/ShrinkKeepsTests
+HandyToolsTests/BeatReelTests HandyToolsTests/SynthTests
+HandyToolsTests/TrailerTests
+HandyToolsTests/SeeSayShootOutputTests
 HandyToolsTests/SpeedTests
-HandyToolsTests/ShrinkKeepsTests/testTheSmallerCopyStaysInItsAlbums
+HandyToolsTests/StudioTests HandyToolsTests/StickerMotionTests
+HandyToolsTests/CleanerPlanTests HandyToolsTests/CleanerDuplicatesTests HandyToolsTests/SpaceRecoverTests
+HandyToolsTests/SmartRunsTests HandyToolsTests/SocialPostTests HandyToolsTests/AppBinTests
+HandyToolsTests/NightListenTests HandyToolsTests/ToolGuideTests

@@ -28,7 +28,10 @@ enum ShotFinder {
         let r = VNRecognizeTextRequest(); r.recognitionLevel = .fast; r.usesLanguageCorrection = false
         let d = VNDetectDocumentSegmentationRequest()
         try? VNImageRequestHandler(cgImage: cg).look([r])
-        if (r.results ?? []).filter({ ($0.topCandidates(1).first?.string.count ?? 0) >= 4 }).count >= 4 { return true }
+        // Words that fill a real part of the picture: a street full of signs has many short lines and little area (25 Dec, a city
+        // street was put with the papers and its second shot was never offered).
+        let lines = (r.results ?? []).filter { ($0.topCandidates(1).first?.string.count ?? 0) >= 4 }
+        if lines.count >= 4, ShotLook.textShare(lines.map { Double($0.boundingBox.width * $0.boundingBox.height) }) >= 0.12 { return true }
         let codes = VNDetectBarcodesRequest(); try? VNImageRequestHandler(cgImage: cg).look([codes]); if !(codes.results ?? []).isEmpty { return true }
         try? VNImageRequestHandler(cgImage: cg).look([d])
         guard let page = d.results?.first, page.confidence > 0.8 else { return false }
