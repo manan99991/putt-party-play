@@ -396,4 +396,3 @@ Tenzy %@\n%@ %@ · Android %@
 %@, keep only the %@ %@ seconds of the video
 Download/Tenzy
 I asked Tenzy: %@\n\nWhat it can't do yet: 
-I asked Tenzy: %@\n\nWhat it can't do yet:
