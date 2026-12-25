@@ -31,3 +31,9 @@ Test Case '-[HandyToolsUITests.SendSheetTests testFromMyStuff]' started.
 <unknown>:0: error: -[HandyToolsUITests.SendSheetTests testFromMyStuff] : Application 'com.tenzy.toolkit' does not have a process ID
 Test Case '-[HandyToolsUITests.SendSheetTests testFromMyStuff]' failed (114.563 seconds).
 Test Case '-[HandyToolsUITests.SendSheetTests testFromMyTools]' started.
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/SendSheetTests.swift:31: error: -[HandyToolsUITests.SendSheetTests testFromMyTools] : XCTAssertTrue failed - it didn't close, or another one was under it (My tools)
+Test Case '-[HandyToolsUITests.SendSheetTests testFromMyTools]' failed (346.681 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart1]' started.
+<unknown>:0: error: -[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart1] : Application 'com.tenzy.toolkit' does not have a process ID
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart1]' failed (551.937 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart2]' started.

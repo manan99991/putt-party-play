@@ -1,40 +1,40 @@
-    t =   258.21s                                                 Tap "actionGroupCell" Cell
-    t =   258.21s                                                     Wait for com.tenzy.toolkit to idle
-    t =   258.21s                                                     Find the "actionGroupCell" Cell
-    t =   258.26s                                                     Check for interrupting elements affecting "actionGroupCell" Cell
-    t =   258.44s                                                     Synthesize event
-    t =   258.85s                                                     Wait for com.tenzy.toolkit to idle
-    t =   258.85s                                                 Waiting 3.0s for "ActivityListView" Other to exist
-    t =   259.92s                                                     Checking `Expect predicate `existsNoRetry == 1` for object "ActivityListView" Other`
-    t =   259.92s                                                         Checking existence of `"ActivityListView" Other`
-    t =   261.01s                                                 Checking existence of `"Close" Button`
-    t =   261.61s                                                 Tap Target Application 'com.tenzy.toolkit'[0.50, 0.04]
-    t =   261.61s                                                     Wait for com.tenzy.toolkit to idle
-    t =   261.72s                                                     Find the Target Application 'com.tenzy.toolkit'
-    t =   261.75s                                                     Check for interrupting elements affecting "Tenzy" Application
-    t =   261.81s                                                     Synthesize event
-    t =   261.81s                                                         Find the Target Application 'com.tenzy.toolkit'
-    t =   261.83s                                                         Find the Target Application 'com.tenzy.toolkit'
-    t =   261.90s                                                         Find the Target Application 'com.tenzy.toolkit'
-    t =   263.08s                                                     Wait for com.tenzy.toolkit to idle
-    t =   263.16s                                                 Waiting 4.0s for "ActivityListView" Other to not exist
-    t =   264.20s                                                     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
-    t =   264.27s                                                         Checking existence of `"ActivityListView" Other`
-    t =   264.56s                                                 Waiting 10.0s for "ActivityListView" Other to not exist
-    t =   265.63s                                                     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
-    t =   265.63s                                                         Checking existence of `"ActivityListView" Other`
-    t =   266.10s                                                 Waiting 5.0s for "sheet-send-Expenses 2026-12" Button to exist
-    t =   267.18s                                                     Checking `Expect predicate `existsNoRetry == 1` for object "sheet-send-Expenses 2026-12" Button`
-    t =   267.18s                                                         Checking existence of `"sheet-send-Expenses 2026-12" Button`
-    t =   267.21s                                                 Find the "sheet-send-Expenses 2026-12" Button
-    t =   267.83s                                                 Checking existence of `"ActivityListView" Other`
-    t =   268.13s                                                 Tap "sheet-send-Expenses 2026-12" Button[0.50, 0.92]
-    t =   268.13s                                                     Wait for com.tenzy.toolkit to idle
-    t =   268.13s                                                     Find the "sheet-send-Expenses 2026-12" Button
-    t =   268.21s                                                     Check for interrupting elements affecting "sheet-send-Expenses 2026-12" Button
-    t =   268.47s                                                     Synthesize event
-    t =   268.48s                                                         Find the "sheet-send-Expenses 2026-12" Button
-    t =   268.52s                                                         Find the "sheet-send-Expenses 2026-12" Button
-    t =   268.58s                                                         Find the "sheet-send-Expenses 2026-12" Button
-    t =   269.06s                                                     Wait for com.tenzy.toolkit to idle
-    t =   290.57s                                                 Waiting 15.0s for "ActivityListView" Other to exist
+    t =   336.83s SMOKE scrub
+SMOKE| scrub opening at 2026-12-25 03:34:51 +0000
+    t =   336.83s                                                     Checking existence of `Alert (First Match)`
+    t =   337.09s                                                     Open com.tenzy.toolkit
+    t =   337.09s                                                         Launch com.tenzy.toolkit
+2026-12-24 21:34:51.921 xcodebuild[8625:7299241] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-24 21:34:51.922 xcodebuild[8625:7299241] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   338.67s                                                             Setting up automation session
+    t =   348.98s                                                             Wait for com.tenzy.toolkit to idle
+    t =   398.15s                                                     Wait for com.tenzy.toolkit to become Running Foreground
+    t =   399.17s                                                     Requesting snapshot of accessibility hierarchy for app with pid 14448
+    t =   400.00s                                                     Requesting snapshot of accessibility hierarchy for app with pid 14448
+    t =   400.03s                                                     Swipe up Target Application 'com.tenzy.toolkit'
+    t =   400.03s                                                         Wait for com.tenzy.toolkit to idle
+    t =   400.03s                                                         Find the Target Application 'com.tenzy.toolkit'
+    t =   400.05s                                                         Check for interrupting elements affecting "Tenzy" Application
+    t =   400.36s                                                         Synthesize event
+    t =   400.83s                                                         Wait for com.tenzy.toolkit to idle
+    t =   416.19s                                                     Requesting snapshot of accessibility hierarchy for app with pid 14448
+    t =   422.15s                                                     Requesting snapshot of accessibility hierarchy for app with pid 14448
+    t =   422.37s                                                     Terminate com.tenzy.toolkit:14448
+    t =   435.43s SMOKE identify
+SMOKE| identify opening at 2026-12-25 03:36:30 +0000
+    t =   435.45s                                                     Checking existence of `Alert (First Match)`
+    t =   435.64s                                                     Open com.tenzy.toolkit
+    t =   435.64s                                                         Launch com.tenzy.toolkit
+2026-12-24 21:36:30.570 xcodebuild[8625:7299241] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-24 21:36:30.571 xcodebuild[8625:7299241] [MT] IDELaunchParametersSnapshot: no debugger version
+<unknown>:0: error: -[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart1] : Application 'com.tenzy.toolkit' does not have a process ID
+    t =   551.31s Tear Down
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart1]' failed (551.937 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart2]' started.
+    t =     0.00s Start Test at 2026-12-24 21:38:26.672
+    t =     0.24s Set Up
+    t =     0.24s SMOKE reclaim
+SMOKE| reclaim opening at 2026-12-25 03:38:26 +0000
+    t =     0.26s                                                             Checking existence of `Alert (First Match)`
+    t =     2.22s                                                             Open com.tenzy.toolkit
+    t =     2.22s                                                                 Launch com.tenzy.toolkit
+    t =     2.22s                                                                     Terminate com.tenzy.toolkit:14680
