@@ -61,6 +61,17 @@ object VideoRescue {
         finally { x.release(); mux?.let { runCatching { if (started) it.stop() }; runCatching { it.release() } } }
     }
 
+    /**
+     * The re-make failed: everything that can be read is copied out; and when even that can't be made, the pictures are decoded through
+     * and the part before the damage is saved (25 Dec: noise inside the pictures). With what to say beside it. Null: nothing could be saved.
+     */
+    fun saveWhatCan(ctx: Context, uri: Uri, sound: Boolean, fromMs: Long = 0L, toMs: Long = Long.MAX_VALUE): Pair<File, String?>? {
+        copyOut(ctx, uri, sound, fromMs, toMs)?.let { (f, s) -> return f to note(s) }
+        val at = com.handytools.app.tools.DamagedFile.breaksAt(ctx, uri) ?: return null
+        if (at <= fromMs + 500) return null
+        return copyOut(ctx, uri, sound, fromMs, minOf(toMs, at))?.let { (f, _) -> f to com.handytools.app.I18n.f(com.handytools.app.tools.DamagedFile.FROM, com.handytools.app.tools.DamagedFile.clock(at)) }
+    }
+
     /** What the page says when only part of it could be saved. */
     fun note(s: Salvage.Saved): String? = if (!s.damaged) null else com.handytools.app.I18n.f("Part of this video is damaged. Here's everything that could be read: %@.", clock(s.seconds))
     private fun clock(sec: Double): String { val t = sec.toLong(); return if (t >= 3600) "%d:%02d:%02d".format(t / 3600, t / 60 % 60, t % 60) else "%d:%02d".format(t / 60, t % 60) }

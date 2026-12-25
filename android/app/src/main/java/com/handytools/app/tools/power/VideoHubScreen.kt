@@ -170,7 +170,7 @@ fun VideoHubScreen(initialUri: Uri? = null) {
             }
             working = false
             // A damaged file is said to be damaged, in plain words, not "try again".
-            if (r == null) { status = com.handytools.app.tools.PhoneRoom.why(ctx, withContext(Dispatchers.IO) { runCatching { com.handytools.app.tools.DamagedFile.why(ctx, v, ctx.contentResolver.getType(v) ?: "video/mp4", "") }.getOrNull() }?.let { I18n.t(it) } ?: failText(m)); return@long }
+            if (r == null) { status = com.handytools.app.tools.PhoneRoom.why(ctx, withContext(Dispatchers.IO) { runCatching { com.handytools.app.tools.DamagedFile.afterFail(ctx, v, ctx.contentResolver.getType(v) ?: "video/mp4") }.getOrNull() }?.let { I18n.t(it) } ?: failText(m)); return@long }
             Usage.use(ctx, "video", Limits.FREE_VIDEO_PER_DAY)
             result = r; status = r.note
             HandyHaptics.success(ctx)

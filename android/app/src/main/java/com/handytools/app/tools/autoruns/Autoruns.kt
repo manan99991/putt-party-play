@@ -180,7 +180,11 @@ object Autoruns {
     /** One summary for every runner's results today: "Today's sweep is done: 11 expenses added · 12 photos in your collage". A tap opens
      *  the one result, or the list of today's results when there are several. */
     fun digest(ctx: Context) {
-        val all = AutorunMade.today(ctx); if (all.isEmpty()) { ctx.getSystemService(NotificationManager::class.java)?.cancel(DIGEST); return }
+        val built = AutorunMade.today(ctx)
+        val own = CustomRuns.today(ctx)
+        // The person's own tools join the same one summary: (kind or null, line, where).
+        val all = built.map { Triple<SmartRuns.Kind?, String, String?>(it.first, it.second, it.third) } + own.map { Triple<SmartRuns.Kind?, String, String?>(null, it.third, null) }
+        if (all.isEmpty()) { ctx.getSystemService(NotificationManager::class.java)?.cancel(DIGEST); return }
         if (!Permissions.canPostNotifications(ctx)) return
         val nm = ctx.getSystemService(NotificationManager::class.java) ?: return
         nm.createNotificationChannel(NotificationChannel(CHANNEL, I18n.t("Smart autoruns"), NotificationManager.IMPORTANCE_DEFAULT))
@@ -188,7 +192,8 @@ object Autoruns {
         val wheres = all.mapNotNull { (k, s, w) -> w?.let { "$s: $it" } }
         val body = (listOf(text) + wheres).joinToString("\n")
         val one = all.singleOrNull()?.first
-        val intent = Intent(ctx, MainActivity::class.java).putExtra("route", "autoruns").apply { if (one != null) putExtra("autorun", one.id).putExtra("ready", true) else putExtra("results", true) }
+        val ownOne = if (all.size == 1 && one == null) own.firstOrNull()?.first else null
+        val intent = Intent(ctx, MainActivity::class.java).putExtra("route", "autoruns").apply { if (one != null) putExtra("autorun", one.id).putExtra("ready", true) else if (ownOne != null) putExtra("customrun", ownOne) else putExtra("results", true) }
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
         val open = PendingIntent.getActivity(ctx, DIGEST, intent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         val n = NotificationCompat.Builder(ctx, CHANNEL).setSmallIcon(R.drawable.ic_notif).setContentTitle(I18n.t("Smart autoruns")).setContentText(text)

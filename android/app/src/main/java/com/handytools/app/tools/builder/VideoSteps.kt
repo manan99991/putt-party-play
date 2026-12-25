@@ -39,7 +39,10 @@ object VideoSteps {
     private inline fun <T> tried(job: () -> T?): T? = try { job() } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (_: Throwable) { null }
     /** The full re-make of a damaged file failed: everything that can be read of it, copied as it is. */
     private fun rescue(ctx: Context, uri: Uri, sound: Boolean, from: Long = 0L, to: Long = Long.MAX_VALUE): File? =
-        com.handytools.app.tools.power.VideoRescue.copyOut(ctx, uri, sound, from, to)?.first
+        com.handytools.app.tools.power.VideoRescue.saveWhatCan(ctx, uri, sound, from, to)?.let { (f, n) -> said = n; f }
+    /** What the last step wants said with its result (a damaged video saved in part). Read once. */
+    @Volatile private var said: String? = null
+    fun takeNote(): String? = said.also { said = null }
 
     private suspend fun exportNow(ctx: Context, item: EditedMediaItem, out: File, bitrate: Int?): Boolean = com.handytools.app.tools.power.VideoJob.run(ctx, listOfNotNull(item.mediaItem.localConfiguration?.uri), out, {}) { l ->
         val b = com.handytools.app.tools.power.VideoJob.builder(ctx).setVideoMimeType(MimeTypes.VIDEO_H264).addListener(l)

@@ -50,7 +50,7 @@ object VideoMake {
     fun takeNote(): String? = said.also { said = null }
     /** The full re-make failed: everything that can be read is copied out as it is. */
     private fun rescue(ctx: Context, uri: Uri, sound: Boolean, from: Long = 0L, to: Long = Long.MAX_VALUE): File? =
-        VideoRescue.copyOut(ctx, uri, sound, from, to)?.let { (f, s) -> said = VideoRescue.note(s); f }
+        VideoRescue.saveWhatCan(ctx, uri, sound, from, to)?.let { (f, n) -> said = n; f }
     private fun item(ctx: Context, uri: Uri, effects: List<Effect> = emptyList()) = EditedMediaItem.Builder(Hidden.film(ctx, uri)).setEffects(Effects(emptyList(), effects))
 
     /** Under [target] bytes, or as near as this phone gets, and never bigger than it was. */

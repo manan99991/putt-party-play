@@ -276,6 +276,9 @@ object AutoRun {
     }
 }
 
+/** A tool that runs on its own at its time (see autoruns/CustomRuns.kt). [auto]: save each result straight away; otherwise it waits for a look. Same JSON as the iPhone's. */
+data class OwnRun(val auto: Boolean = false)
+
 /** @param combine when several pages or photos go in at once, put every result into one PDF instead of one file each. */
 data class Chain(val id: String, val name: String, val steps: List<Step>, val finish: Finish? = null, val combine: Boolean = false,
                  /** What the result file is called, e.g. "Signed form {date}". Empty keeps the plain default. */
@@ -293,7 +296,9 @@ data class Chain(val id: String, val name: String, val steps: List<Step>, val fi
                  /** Before and after: the first and last of the photos side by side, each with its label. */
                  val versus: Boolean = false,
                  /** Several photos flip like the pages of a book: a page-riffle video (the iPhone's flipbook). */
-                 val flipbook: Boolean = false) {
+                 val flipbook: Boolean = false,
+                 /** Runs on its own at [schedule], on what's new in the gallery (25 Dec, as on the iPhone). null: the schedule is a plain reminder. */
+                 val ownRun: OwnRun? = null) {
     /** Several videos joined and nothing else: a tool with no step of its own. */
     val onlyJoins: Boolean get() = steps.isEmpty() && combine
     val start: Kind get() = steps.firstOrNull()?.takes ?: if (onlyJoins) Kind.VIDEO else Kind.IMAGE
@@ -356,7 +361,8 @@ data class Chain(val id: String, val name: String, val steps: List<Step>, val fi
     }).also { o -> if (collage) o.put("collage", true); if (gif) o.put("gif", true); if (versus) o.put("versus", true); if (flipbook) o.put("flipbook", true); finish?.let { f -> o.put("finish", JSONObject().put("kind", f.kind).put("to", if (forSharing) "" else f.to)) }; if (combine) o.put("combine", true); if (fileName.isNotBlank()) o.put("fileName", fileName); if (onePage) o.put("onePage", true)
         // A shared tool never carries the owner's reminder times.
         if (!forSharing) schedule?.let { w -> o.put("schedule", JSONObject().put("hour", w.hour).put("minute", w.minute).put("days", JSONArray(w.cleanDays))) }
-        if (!forSharing && auto.isNotEmpty()) o.put("auto", auto) }
+        if (!forSharing && auto.isNotEmpty()) o.put("auto", auto)
+        if (!forSharing) ownRun?.let { o.put("ownRun", JSONObject().put("auto", it.auto)) } }
 
     /** For a one-PDF run each page keeps its picture: the steps without a trailing "Make a PDF", which the join replaces. */
     val stepsPerPage: List<Step> get() = if (joinAt < 0) steps else steps.take(joinAt)
@@ -389,7 +395,8 @@ data class Chain(val id: String, val name: String, val steps: List<Step>, val fi
                     Schedule(w.optInt("hour", 9), w.optInt("minute", 0), if (a == null) emptyList() else (0 until a.length()).map { a.optInt(it) })
                 },
                 o.optString("auto", "").takeIf { it in AutoRun.ALL } ?: AutoRun.OFF,
-                o.optBoolean("collage", false), o.optBoolean("gif", false), o.optBoolean("versus", false), o.optBoolean("flipbook", false))
+                o.optBoolean("collage", false), o.optBoolean("gif", false), o.optBoolean("versus", false), o.optBoolean("flipbook", false),
+                o.optJSONObject("ownRun")?.let { OwnRun(it.optBoolean("auto", false)) })
         } catch (_: Exception) { null }
 
         /** Accepts a copied tool only if it is well formed and its steps fit together. */
@@ -398,7 +405,7 @@ data class Chain(val id: String, val name: String, val steps: List<Step>, val fi
             if (!t.startsWith(PREFIX)) return null
             val c = try { fromJson(JSONObject(t.removePrefix(PREFIX))) } catch (_: Exception) { null } ?: return null
             if (c.steps.size > 12 || c.problem() != null) return null
-            return c.copy(id = UUID.randomUUID().toString(), schedule = null, auto = AutoRun.OFF)   // a pasted tool never arrives with reminders or auto-offers switched on
+            return c.copy(id = UUID.randomUUID().toString(), schedule = null, auto = AutoRun.OFF, ownRun = null)   // a pasted tool never arrives with reminders or auto-offers switched on
         }
 
         fun blank() = Chain(UUID.randomUUID().toString(), "", emptyList())

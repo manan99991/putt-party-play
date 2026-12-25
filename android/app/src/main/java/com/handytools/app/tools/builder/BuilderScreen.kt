@@ -355,7 +355,7 @@ fun BuilderScreen() {
                     onRename = { newName = c.name; renaming = c },
                     onTop = if (mine.firstOrNull()?.id == c.id) null else ({ mine.removeAll { it.id == c.id }; mine.add(0, c); saveAll(); note = com.handytools.app.I18n.f("%@ is now first.", c.name) }),
                     onPin = { note = if (pinToHome(ctx, c)) com.handytools.app.I18n.f("Follow the phone's prompt to put %@ on your Home screen.", c.name) else com.handytools.app.I18n.t("This phone's Home screen doesn't take shortcuts from apps.") },
-                    onDuplicate = { if (BuilderLimits.canSave(mine.size, premium)) { val k = c.copy(id = java.util.UUID.randomUUID().toString(), name = c.name + " copy", schedule = null, auto = AutoRun.OFF); mine.add(k); saveAll(); note = com.handytools.app.I18n.f("Duplicated as %@.", k.name) } else proForSave() })
+                    onDuplicate = { if (BuilderLimits.canSave(mine.size, premium)) { val k = c.copy(id = java.util.UUID.randomUUID().toString(), name = c.name + " copy", schedule = null, auto = AutoRun.OFF, ownRun = null); mine.add(k); saveAll(); note = com.handytools.app.I18n.f("Duplicated as %@.", k.name) } else proForSave() })
             }
             val sheetCount = SheetStore.all(ctx).size
             if (sheetCount > 0) HCard(Modifier.fillMaxWidth(), onClick = { showSheets = true }) { Column(Modifier.padding(HandyTokens.Space12)) { Text(com.handytools.app.I18n.t("My sheets"), style = MaterialTheme.typography.titleSmall); Text(if (sheetCount == 1) com.handytools.app.I18n.t("1 sheet your tools add to") else com.handytools.app.I18n.f("%@ sheets your tools add to", sheetCount), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) } }
@@ -785,7 +785,8 @@ private fun ChainEditor(start: Chain, hint: String? = null, described: Boolean =
                     else -> "When the tool finishes, WhatsApp opens with the result attached. You pick the chat and tap Send." },
                 style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
         }
-        if (chain.end != null) ScheduleCard(chain.schedule) { w -> chain = chain.copy(schedule = w) }
+        if (chain.end != null) ScheduleCard(chain.schedule, runsOnItsOwn = com.handytools.app.tools.autoruns.CustomRuns.isOn(chain)) { w -> chain = chain.copy(schedule = w) }
+        if (chain.end != null && chain.schedule != null) OwnRunCard(chain) { o -> chain = chain.copy(ownRun = o) }
         if (chain.end != null && chain.start == Kind.IMAGE) AutoRunCard(chain.auto) { a -> chain = chain.copy(auto = a) }
         if (problem != null && chain.steps.isNotEmpty()) Text(problem, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
         // A name is optional: a tool saved without one is named for what it does.

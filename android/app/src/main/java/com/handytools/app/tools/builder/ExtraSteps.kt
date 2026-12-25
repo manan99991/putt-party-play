@@ -79,7 +79,7 @@ object ExtraSteps {
         val ctx: Context = HandyApp.instance
         fun stop(why: String): Outcome = Outcome.Stopped(why)
         // A damaged video is said to be damaged, in plain words, never "try again".
-        fun fail(): Outcome = Outcome.Stopped((input as? Payload.Clip)?.let { c -> runCatching { com.handytools.app.tools.DamagedFile.why(com.handytools.app.HandyApp.instance, c.uri, com.handytools.app.HandyApp.instance.contentResolver.getType(c.uri) ?: "video/mp4", "") }.getOrNull() }?.let { com.handytools.app.I18n.t(it) }
+        fun fail(): Outcome = Outcome.Stopped((input as? Payload.Clip)?.let { c -> runCatching { com.handytools.app.tools.DamagedFile.afterFail(com.handytools.app.HandyApp.instance, c.uri, com.handytools.app.HandyApp.instance.contentResolver.getType(c.uri) ?: "video/mp4") }.getOrNull() }?.let { com.handytools.app.I18n.t(it) }
             ?: com.handytools.app.I18n.f("%@ couldn't finish. Try again.", b.title))
         fun clip(f: File): Outcome = Outcome.Done(Payload.Clip(Uri.fromFile(f)))
 
@@ -218,7 +218,7 @@ object ExtraSteps {
 
                 b == Block.VIDEO_TRIM && input is Payload.Clip -> {
                     val (from, to) = TextTidy.trimWindow(step.settings["side"], step.settings["secs"], MediaEngine.videoDurationMs(ctx, input.uri))
-                    if (to <= from) fail() else VideoSteps.trim(ctx, input.uri, from, to)?.let { clip(it) } ?: fail()
+                    if (to <= from) fail() else VideoSteps.trim(ctx, input.uri, from, to)?.let { Outcome.Done(Payload.Clip(Uri.fromFile(it)), damaged = VideoSteps.takeNote()) } ?: fail()
                 }
                 b == Block.VIDEO_ROTATE && input is Payload.Clip ->
                     VideoSteps.rotate(ctx, input.uri, TextTidy.turnDegrees(step.settings["turn"]))?.let { clip(it) } ?: fail()

@@ -297,6 +297,12 @@
             android:exported="false"
             android:permission="android.permission.BIND_JOB_SERVICE" />
 
+        <!-- A tool the person built, set to run on its own: its work at its time, with no page open. -->
+        <service
+            android:name=".tools.autoruns.CustomRunWork"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
         <!-- Price Watch: a few times a day, only with a connection and a battery that isn't low (system job scheduler). -->
         <service
             android:name=".tools.pricewatch.PriceWatchJob"

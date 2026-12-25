@@ -182,7 +182,7 @@ object ChainRunner {
         fun none() = Outcome.Stopped(
             if (b.takes == Kind.TEXT) com.handytools.app.I18n.f("%@ didn't find anything in that text.", b.title) else com.handytools.app.I18n.f("%@ didn't find anything in it. Try a clearer or closer picture.", b.title), empty = true)
         // A damaged video is said to be damaged, in plain words, never "try again".
-        fun fail() = Outcome.Stopped((raw as? Payload.Clip)?.let { c -> runCatching { com.handytools.app.tools.DamagedFile.why(com.handytools.app.HandyApp.instance, c.uri, com.handytools.app.HandyApp.instance.contentResolver.getType(c.uri) ?: "video/mp4", "") }.getOrNull() }?.let { com.handytools.app.I18n.t(it) }
+        fun fail() = Outcome.Stopped((raw as? Payload.Clip)?.let { c -> runCatching { com.handytools.app.tools.DamagedFile.afterFail(com.handytools.app.HandyApp.instance, c.uri, com.handytools.app.HandyApp.instance.contentResolver.getType(c.uri) ?: "video/mp4") }.getOrNull() }?.let { com.handytools.app.I18n.t(it) }
             ?: com.handytools.app.I18n.f("%@ couldn't finish. Try again.", b.title))
 
         // A step this phone can't do says so plainly instead of failing halfway.
@@ -209,7 +209,7 @@ object ChainRunner {
                     // Re-encoded to fit the limit. The new file carries no location or camera details from the original.
                     VideoSteps.shrink(com.handytools.app.HandyApp.instance, input.uri, com.handytools.app.tools.Bytes.of(TextTidy.videoLimit(step.settings["mb"])))?.let { Outcome.Done(Payload.Clip(android.net.Uri.fromFile(it))) } ?: fail()
                 b == Block.VIDEO_MUTE && input is Payload.Clip ->
-                    VideoSteps.mute(com.handytools.app.HandyApp.instance, input.uri)?.let { Outcome.Done(Payload.Clip(android.net.Uri.fromFile(it))) } ?: fail()
+                    VideoSteps.mute(com.handytools.app.HandyApp.instance, input.uri)?.let { Outcome.Done(Payload.Clip(android.net.Uri.fromFile(it)), damaged = VideoSteps.takeNote()) } ?: fail()
                 b == Block.VIDEO_STILL && input is Payload.Clip ->
                     MediaEngine.videoFrame(com.handytools.app.HandyApp.instance, input.uri)?.let { Outcome.Done(Payload.Pic(it)) } ?: fail()
                 b == Block.VIDEO_AUDIO && input is Payload.Clip ->

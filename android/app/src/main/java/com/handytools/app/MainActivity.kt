@@ -140,6 +140,7 @@ class MainActivity : ComponentActivity() {
             com.handytools.app.tools.builder.ToolReminders.pending = id
         }
         intent.getStringExtra("autorun")?.let { com.handytools.app.tools.autoruns.Autoruns.pendingReady = intent.getBooleanExtra("ready", false); com.handytools.app.tools.autoruns.Autoruns.pending = it }   // a tapped autorun notification
+        intent.getStringExtra("customrun")?.let { com.handytools.app.tools.autoruns.CustomRuns.pending = it }   // a tapped summary of one of my own tools
         importTool(intent)
         if (intent.getBooleanExtra("findBig", false)) com.handytools.app.tools.reclaim.ShrinkOpen.find = true   // a tapped "lots of big videos" reminder starts the search
         if (intent.hasExtra("doctab")) com.handytools.app.tools.power.DocsOpenTab.tab = intent.getIntExtra("doctab", 0)   // a tapped bill reminder opens the Scan tab
@@ -440,6 +441,7 @@ class MainActivity : ComponentActivity() {
             com.handytools.app.tools.builder.ToolReminders.pending = id
         }
         intent.getStringExtra("autorun")?.let { com.handytools.app.tools.autoruns.Autoruns.pendingReady = intent.getBooleanExtra("ready", false); com.handytools.app.tools.autoruns.Autoruns.pending = it }   // a tapped autorun notification
+        intent.getStringExtra("customrun")?.let { com.handytools.app.tools.autoruns.CustomRuns.pending = it }   // a tapped summary of one of my own tools
         importTool(intent)
         if (intent.getBooleanExtra("findBig", false)) com.handytools.app.tools.reclaim.ShrinkOpen.find = true   // a tapped "lots of big videos" reminder starts the search
         if (intent.hasExtra("doctab")) com.handytools.app.tools.power.DocsOpenTab.tab = intent.getIntExtra("doctab", 0)   // a tapped bill reminder opens the Scan tab

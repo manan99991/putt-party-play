@@ -87,6 +87,11 @@ fun AutorunsScreen() {
     var fromNotice by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     val tapped = Autoruns.pending
     LaunchedEffect(tapped) { tapped?.let { id -> SmartRuns.Kind.of(id)?.let { fromNotice = Autoruns.pendingReady; running = it }; Autoruns.pending = null; Autoruns.pendingReady = false } }
+    // A tapped summary of one of the person's own tools: that tool's results.
+    var ownOpen by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
+    val tappedOwn = CustomRuns.pending
+    LaunchedEffect(tappedOwn) { tappedOwn?.let { ownOpen = it; CustomRuns.pending = null } }
+    ownOpen?.let { id -> CustomRunReview(id) { ownOpen = null }; return }
     val r = running
     if (r != null) { val made = remember(r, fromNotice) { if (fromNotice) AutorunMade.load(ctx, r) else null }; AutorunRun(r, made) { running = null; fromNotice = false }; return }
 
@@ -98,13 +103,23 @@ fun AutorunsScreen() {
         Spacer(Modifier.height(HandyTokens.Space12))
         // Ready for you: today's results, each one tap from what was made.
         val ready = remember(running) { AutorunMade.today(ctx).filter { AutorunMade.load(ctx, it.first) != null } }
-        if (ready.isNotEmpty()) {
+        val own = remember(running, ownOpen) { CustomRuns.today(ctx) }
+        if (ready.isNotEmpty() || own.isNotEmpty()) {
             Text(I18n.t("Ready for you"), Modifier.padding(bottom = HandyTokens.Space8), style = MaterialTheme.typography.titleSmall, color = Handy.palette.textSecondary)
             ready.forEach { (k, short, where) ->
                 HCard(Modifier.fillMaxWidth().testTag("ready-${k.id}"), onClick = { fromNotice = true; running = k }) {
                     Column(Modifier.padding(HandyTokens.Space12)) {
                         Text(I18n.t(k.title), style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         Text(listOfNotNull(short, where).joinToString(" · "), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, maxLines = 2)
+                    }
+                }
+                Spacer(Modifier.height(HandyTokens.Space8))
+            }
+            own.forEach { (id, name, line) ->
+                HCard(Modifier.fillMaxWidth().testTag("ready-own-$id"), onClick = { ownOpen = id }) {
+                    Column(Modifier.padding(HandyTokens.Space12)) {
+                        Text(name, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(line, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, maxLines = 2)
                     }
                 }
                 Spacer(Modifier.height(HandyTokens.Space8))

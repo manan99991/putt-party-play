@@ -40,6 +40,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.launch
 import androidx.core.app.NotificationCompat
 import com.handytools.app.MainActivity
 import com.handytools.app.Permissions
@@ -83,6 +84,8 @@ object ToolReminders {
     /** Show the reminder for one tool. Does nothing if the tool is gone or notifications are off. */
     fun show(ctx: Context, id: String) {
         val c = ChainStore.load(ctx).firstOrNull { it.id == id && it.schedule != null } ?: return
+        // A tool set to run on its own runs now, and says so in the day's one summary once its results are there (no reminder as well).
+        if (com.handytools.app.tools.autoruns.CustomRuns.isOn(c)) { com.handytools.app.tools.autoruns.CustomRunWork.start(ctx, c.id); return }
         post(ctx, id.hashCode(), c.name, "Time to run this tool. Tap to open it.", id, null)
     }
 
@@ -120,7 +123,7 @@ class ToolReminderReceiver : BroadcastReceiver() {
 
 /** "Remind me": a switch, a time, and the days. Lives at the bottom of the builder. */
 @Composable
-fun ScheduleCard(schedule: Schedule?, onChange: (Schedule?) -> Unit) {
+fun ScheduleCard(schedule: Schedule?, runsOnItsOwn: Boolean = false, onChange: (Schedule?) -> Unit) {
     val ctx = LocalContext.current
     val uses24h = DateFormat.is24HourFormat(ctx)
     var allowed by remember { mutableStateOf(Permissions.canPostNotifications(ctx)) }
@@ -159,10 +162,60 @@ fun ScheduleCard(schedule: Schedule?, onChange: (Schedule?) -> Unit) {
                 }
                 Text(schedule.label(uses24h), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
                 Text(
-                    if (allowed) com.handytools.app.I18n.t("Your phone shows a reminder around that time. Tap it and this tool opens, ready to run.")
+                    if (allowed && runsOnItsOwn) com.handytools.app.I18n.t("Around that time it runs by itself, and the day's one summary says what it made.")
+                    else if (allowed) com.handytools.app.I18n.t("Your phone shows a reminder around that time. Tap it and this tool opens, ready to run.")
                     else com.handytools.app.I18n.t("Notifications are off for Tenzy. Turn them on in Settings to get this reminder."),
                     style = MaterialTheme.typography.bodySmall, color = if (allowed) Handy.palette.textSecondary else MaterialTheme.colorScheme.error)
             }
+        }
+    }
+}
+
+/** "Run it on its own" (25 Dec, as on the iPhone): only for a tool that starts from a photo or a video, with Review or Auto and a Test run. */
+@Composable
+fun OwnRunCard(chain: Chain, onChange: (OwnRun?) -> Unit) {
+    val ctx = LocalContext.current
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    var said by remember { mutableStateOf<String?>(null) }
+    var testing by remember { mutableStateOf(false) }
+    val perm = if (Build.VERSION.SDK_INT >= 33) (if (chain.start == Kind.VIDEO) Manifest.permission.READ_MEDIA_VIDEO else Manifest.permission.READ_MEDIA_IMAGES) else Manifest.permission.READ_EXTERNAL_STORAGE
+    val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
+    val what = com.handytools.app.I18n.t(if (chain.start == Kind.VIDEO) "videos" else "photos")
+    if (!com.handytools.app.tools.autoruns.CustomRuns.canRun(chain)) {
+        Text(com.handytools.app.I18n.f("This tool starts from %@, which Tenzy can't pick up by itself — so your phone reminds you instead.", com.handytools.app.I18n.t(chain.start.label)),
+            style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+        return
+    }
+    HCard(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(HandyTokens.Space12), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(com.handytools.app.I18n.t("Run it on its own"), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
+                Switch(chain.ownRun != null, { on ->
+                    onChange(if (on) (chain.ownRun ?: OwnRun()) else null)
+                    if (on && androidx.core.content.ContextCompat.checkSelfPermission(ctx, perm) != android.content.pm.PackageManager.PERMISSION_GRANTED) ask.launch(perm)
+                }, Modifier.semantics { contentDescription = "ownrun-on" })
+            }
+            val o = chain.ownRun ?: return@Column
+            Text(com.handytools.app.I18n.f("At that time it runs on your new %@ since the last run — never the same one twice — and tells you in the day's one summary.", what),
+                style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+            com.handytools.app.ui.ChipRow {
+                com.handytools.app.ui.HChip(com.handytools.app.I18n.t("Let me look first"), !o.auto) { onChange(o.copy(auto = false)) }
+                com.handytools.app.ui.HChip(com.handytools.app.I18n.t("Save it for me"), o.auto) { onChange(o.copy(auto = true)) }
+            }
+            Text(com.handytools.app.I18n.t(if (o.auto) "Each result is saved for you — photos and videos to your gallery, anything else to Downloads › Tenzy — and the summary says where."
+                else "Each result waits on its page. Tap the summary, look, then Save or Skip."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+            com.handytools.app.ui.HSecondaryButton(com.handytools.app.I18n.t(if (testing) "Running…" else "Test run"), Modifier.fillMaxWidth(), enabled = !testing) {
+                scope.launch {
+                    testing = true
+                    said = if (androidx.core.content.ContextCompat.checkSelfPermission(ctx, perm) != android.content.pm.PackageManager.PERMISSION_GRANTED) { ask.launch(perm); com.handytools.app.I18n.t("Tenzy can't see your photos yet. Allow it, then tap Test run again.") }
+                    else kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { com.handytools.app.tools.autoruns.CustomRuns.runNow(ctx, chain, test = true) }.let { m ->
+                        if (m.made.isEmpty()) com.handytools.app.I18n.f("It works ✓ — nothing new in your %@ from the last day to run it on, so nothing was made.", what)
+                        else com.handytools.app.I18n.f("It works ✓ — made %@ from the last day. Open Smart autoruns › Ready for you to look at them.", m.made.size.toString())
+                    }
+                    testing = false
+                }
+            }
+            said?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary) }
         }
     }
 }
