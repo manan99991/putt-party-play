@@ -35,16 +35,14 @@ object Describe {
                 collage = c.collage && "@collage" !in off, gif = c.gif && "@gifmaker" !in off)
             val gone = lines(c).map { it.text } - lines(rest).map { it.text }.toSet()
             val choices = ArrayList<Pair<String, Said.Plan?>>()
-            // Today's rules already left out what the words ruled out: the plan stands as it is, no question.
-            if (off.isEmpty() || gone.isEmpty()) return r
-            // Every step named as ruled out is the request itself ("write out my recording, don't translate it" names the writing out): the words
-            // asked for it, so it isn't what they ruled out. The plan stands.
-            if (rest.steps.isEmpty() && rest.finish == null && !rest.collage && !rest.gif) return r
-            run {
-                // First, what the words asked for: the plan without what they ruled out. Nothing runs from here; the plan page comes next.
-                if (rest.problem() == null) choices += I18n.f("Leave out: %@", gone.joinToString(", ")) to Said.Plan(rest.copy(name = ChainPlanner.named(rest)), false, r.not, r.elsewhere, r.unlocks, r.near, r.more)
+            val nothingLeft = rest.steps.isEmpty() && rest.finish == null && !rest.collage && !rest.gif
+            if (off.isNotEmpty() && gone.isNotEmpty()) {
+                // First, what the words asked for: without what they ruled out ("keep the location" with only "remove the location": nothing runs).
+                // Nothing runs from any choice here: the plan page comes next.
+                if (nothingLeft) choices += I18n.t("Keep it as it is") to null
+                else if (rest.problem() == null) choices += I18n.f("Leave out: %@", gone.joinToString(", ")) to Said.Plan(rest.copy(name = ChainPlanner.named(rest)), false, r.not, r.elsewhere, r.unlocks, r.near, r.more)
                 choices += I18n.f("Do it all, also: %@", gone.joinToString(", ")) to r
-            }
+            } else choices += I18n.f("Yes: %@", c.name.ifBlank { I18n.t("show me the steps") }) to r
             return Said.Ask(I18n.t("Check this before Tenzy goes on"), choices.first().first to ask0, plans = choices)
         }
         return r
