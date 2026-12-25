@@ -114,7 +114,7 @@ class OwnPlan(private val reader: OwnReader, say: List<String>) {
         if (b != null && b != listOf("?") && b != NONE && !ask(words, b)) return null
         val h = reader.read(words.lowercase(java.util.Locale.ROOT).takeIf { it.length == words.length } ?: words, kind, count, shows)
         val a = h.steps.first().filter { it != "none" }
-        if (a.isEmpty() || ask(words, a) || SafetyGate.touches(words, a)) return null   // any doubt about the reader's plan: the neutral page, nothing highlighted
+        if (a.isEmpty() || ask(words, a) || SafetyGate.touches(words, a) || h.limits >= reader.limitsAt) return null   // any doubt (word lists, or the learned check firing at all): the neutral page, nothing highlighted   // any doubt about the reader's plan: the neutral page, nothing highlighted
         val said = h.values.map { (k, s, e) -> k to words.substring(s, e) }
         val c = chain(words, first(h.start, a), said)
         // It may go ahead by itself only when the words give the safety rule nothing to weigh and it is sure; else it is only the highlighted choice.

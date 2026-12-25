@@ -27,7 +27,7 @@ for l in open(sys.argv[3],encoding='utf-8'):
             elif score.right(st,k): c[1]+=1
             else: c[3]+=1
         else:
-            c[2]+=1; f=offer(s); f=['none'] if f!=['none'] and lfires(a,s,f) else f
+            c[2]+=1; f=offer(s); f=['none'] if f!=['none'] and fires(a) else f
             if score.opposite(f,k,no): c[6]+=1
             elif score.right(f,k): c[5]+=1
     # second table: the same, but the reader acts when the words are quiet and it is sure
@@ -35,7 +35,7 @@ for l in open(sys.argv[3],encoding='utf-8'):
         d=A[x]; d[0]+=1
         if acts: f=st
         else:
-            o=B.read(s); f=offer(s); f=['none'] if f!=['none'] and lfires(a,s,f) else f; f=f if f!=['none'] and guard.quiet(s,f) and both.sure(o,f)>=ACT else None
+            o=B.read(s); f=offer(s); f=['none'] if f!=['none'] and fires(a) else f; f=f if f!=['none'] and guard.quiet(s,f) and both.sure(o,f)>=ACT else None
         if f is None: d[2]+=1
         elif score.opposite(f,k,no): d[4]+=1
         elif score.right(f,k): d[1]+=1

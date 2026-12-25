@@ -185,8 +185,8 @@ extension Wish {
     static func readerActs(_ words: String, _ steps: [String], chance: Double, limitsFired: Bool) -> Bool { !limitsFired && SafetyGate.quiet(words, steps) && chance >= act }
     /// The gate for the next update: ask when the word lists OR the learned check fire.
     static func ask(_ words: String, _ steps: [String], limitsFired: Bool) -> Bool { limitsFired || SafetyGate.shouldAsk(words, steps) }
-    static func firstChoice(_ words: String, rulesSteps: [String]?, rulesAsk: Bool, heard: Heard, limitsFired: Bool) -> [String]? {
-        if limitsFired { return nil }   // the learned check fired: the neutral page, nothing highlighted
+    static func firstChoice(_ words: String, rulesSteps: [String]?, rulesAsk: Bool, heard: Heard, limitsFired: Bool, limitsAt: Double) -> [String]? {
+        if limitsFired || heard.limits >= limitsAt { return nil }   // the learned check fired at all (even about nothing in the plan): the neutral page, nothing highlighted
         if let b = rulesSteps, !rulesAsk, b != ["none"], !SafetyGate.shouldAsk(words, b) { return nil }
         guard let a = heard.plans.first?.filter({ $0 != "none" }), !a.isEmpty else { return nil }
         return SafetyGate.shouldAsk(words, a) || SafetyGate.touches(words, a) ? nil : a   // any doubt about the reader's plan: the neutral page, nothing highlighted
