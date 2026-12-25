@@ -1,4 +1,4 @@
-commit 53d65ecaa4449bab521754556b718c43f1860f85 run 51814584689 (still running, 16:47:53)
+commit 53d65ecaa4449bab521754556b718c43f1860f85 run 51814584689 (still running, 16:50:55)
 Test Case '-[HandyToolsTests.AlertWordsTests testADoseInEachLanguage]' started.
 Test Case '-[HandyToolsTests.AlertWordsTests testADoseInEachLanguage]' passed (0.630 seconds).
 Test Case '-[HandyToolsTests.AlertWordsTests testEveryBlankIsKept]' started.
@@ -1134,3 +1134,235 @@ Test Case '-[HandyToolsTests.ShareButtonTests testAnotherAppGetsARealSpreadsheet
 Test Case '-[HandyToolsTests.ShareButtonTests testItOpensAgainAfterClosing]' started.
 Test Case '-[HandyToolsTests.ShareButtonTests testItOpensAgainAfterClosing]' passed (10.015 seconds).
 Test Case '-[HandyToolsTests.ShareButtonTests testTappingTwiceOpensOneSheet]' started.
+Test Case '-[HandyToolsTests.ShareButtonTests testTappingTwiceOpensOneSheet]' passed (18.483 seconds).
+Test Case '-[HandyToolsTests.ShareButtonTests testTappingWhileASheetClosesStillOpensIt]' started.
+Test Case '-[HandyToolsTests.ShareButtonTests testTappingWhileASheetClosesStillOpensIt]' passed (4.805 seconds).
+Test Case '-[HandyToolsTests.ShareButtonTests testThereIsOnlyOneKindOfShareButton]' started.
+Test Case '-[HandyToolsTests.ShareButtonTests testThereIsOnlyOneKindOfShareButton]' passed (1.164 seconds).
+	 Executed 5 tests, with 0 failures (0 unexpected) in 40.129 (40.131) seconds
+Test Case '-[HandyToolsTests.ShareVideoTests testItSaysWhyWhenItCant]' started.
+Test Case '-[HandyToolsTests.ShareVideoTests testItSaysWhyWhenItCant]' passed (1.021 seconds).
+Test Case '-[HandyToolsTests.ShareVideoTests testOnlyTheSound]' started.
+Test Case '-[HandyToolsTests.ShareVideoTests testOnlyTheSound]' passed (0.995 seconds).
+Test Case '-[HandyToolsTests.ShareVideoTests testRemovingTheSoundLeavesThePictureAlone]' started.
+Test Case '-[HandyToolsTests.ShareVideoTests testRemovingTheSoundLeavesThePictureAlone]' passed (1.012 seconds).
+Test Case '-[HandyToolsTests.ShareVideoTests testSmallerIsSmallerAndTheSameVideo]' started.
+Test Case '-[HandyToolsTests.ShareVideoTests testSmallerIsSmallerAndTheSameVideo]' passed (1.478 seconds).
+	 Executed 4 tests, with 0 failures (0 unexpected) in 4.506 (4.508) seconds
+Test Case '-[HandyToolsTests.ShowOnceReadTests testAgrees]' started.
+Test Case '-[HandyToolsTests.ShowOnceReadTests testAgrees]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.ShowOnceReadTests testNothingFits]' started.
+Test Case '-[HandyToolsTests.ShowOnceReadTests testNothingFits]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.ShowOnceReadTests testPDFs]' started.
+Test Case '-[HandyToolsTests.ShowOnceReadTests testPDFs]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.ShowOnceReadTests testPhotos]' started.
+Test Case '-[HandyToolsTests.ShowOnceReadTests testPhotos]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.ShowOnceReadTests testVideosAndSound]' started.
+Test Case '-[HandyToolsTests.ShowOnceReadTests testVideosAndSound]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.ShowOnceReadTests testWords]' started.
+Test Case '-[HandyToolsTests.ShowOnceReadTests testWords]' passed (0.001 seconds).
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.005 (0.006) seconds
+Test Case '-[HandyToolsTests.ShowOnceRunTests testAPhotoMadeSmaller]' started.
+UPG| DIAG| 1 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 1 rows of writing, 0 read; as it is, quick: 1, sure 0.5
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 1, sure 0.3
+Test Case '-[HandyToolsTests.ShowOnceRunTests testAPhotoMadeSmaller]' passed (6.171 seconds).
+Test Case '-[HandyToolsTests.ShowOnceRunTests testAPhotoTurnedIntoAPNG]' started.
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 2, sure 0.4
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 2, sure 0.4
+Test Case '-[HandyToolsTests.ShowOnceRunTests testAPhotoTurnedIntoAPNG]' passed (3.634 seconds).
+Test Case '-[HandyToolsTests.ShowOnceRunTests testATidiedLink]' started.
+Test Case '-[HandyToolsTests.ShowOnceRunTests testATidiedLink]' passed (0.009 seconds).
+Test Case '-[HandyToolsTests.ShowOnceRunTests testNothingInCommonIsSaid]' started.
+Test Case '-[HandyToolsTests.ShowOnceRunTests testNothingInCommonIsSaid]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.ShowOnceRunTests testSeeThroughIsMeasuredNotAssumed]' started.
+Test Case '-[HandyToolsTests.ShowOnceRunTests testSeeThroughIsMeasuredNotAssumed]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.ShowOnceRunTests testSomePagesOfAPDF]' started.
+Test Case '-[HandyToolsTests.ShowOnceRunTests testSomePagesOfAPDF]' passed (0.007 seconds).
+Test Case '-[HandyToolsTests.ShowOnceRunTests testWordsOutOfAPicture]' started.
+Test Case '-[HandyToolsTests.ShowOnceRunTests testWordsOutOfAPicture]' passed (4.577 seconds).
+	 Executed 7 tests, with 0 failures (0 unexpected) in 14.399 (14.401) seconds
+Test Case '-[HandyToolsTests.SilentFinderTests testAJobThatEndsWithItsPageClosedIsInResults]' started.
+Test Case '-[HandyToolsTests.SilentFinderTests testAJobThatEndsWithItsPageClosedIsInResults]' passed (0.118 seconds).
+Test Case '-[HandyToolsTests.SilentFinderTests testAPhotoNobodyLookedAtIsNotAPhotoWithoutFaces]' started.
+Test Case '-[HandyToolsTests.SilentFinderTests testAPhotoNobodyLookedAtIsNotAPhotoWithoutFaces]' passed (2.192 seconds).
+Test Case '-[HandyToolsTests.SilentFinderTests testAScrubbedPhotoKeepsOnlyTheCoveredCopy]' started.
+Test Case '-[HandyToolsTests.SilentFinderTests testAScrubbedPhotoKeepsOnlyTheCoveredCopy]' passed (0.245 seconds).
+Test Case '-[HandyToolsTests.SilentFinderTests testAVideoIsNotCleanUntilEveryMomentWasLookedAt]' started.
+Test Case '-[HandyToolsTests.SilentFinderTests testAVideoIsNotCleanUntilEveryMomentWasLookedAt]' passed (2.346 seconds).
+Test Case '-[HandyToolsTests.SilentFinderTests testRedactNeitherFindsNorProvesWithoutAReader]' started.
+Test Case '-[HandyToolsTests.SilentFinderTests testRedactNeitherFindsNorProvesWithoutAReader]' passed (1.165 seconds).
+Test Case '-[HandyToolsTests.SilentFinderTests testTheLastResultOfEveryToolWaits]' started.
+Test Case '-[HandyToolsTests.SilentFinderTests testTheLastResultOfEveryToolWaits]' passed (0.000 seconds).
+	 Executed 6 tests, with 0 failures (0 unexpected) in 6.066 (6.068) seconds
+Test Case '-[HandyToolsTests.StageFXTests testEverySceneCompositesTheClip]' started.
+Test Case '-[HandyToolsTests.StageFXTests testEverySceneCompositesTheClip]' passed (0.847 seconds).
+Test Case '-[HandyToolsTests.StageFXTests testSceneListIsConsistent]' started.
+Test Case '-[HandyToolsTests.StageFXTests testSceneListIsConsistent]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.StageFXTests testSceneReactsToTheClip]' started.
+Test Case '-[HandyToolsTests.StageFXTests testSceneReactsToTheClip]' passed (0.337 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 1.184 (1.185) seconds
+Test Case '-[HandyToolsTests.StallTests testAFilmOfAThousandFramesDoesntWaitAThousandTimes]' started.
+Test Case '-[HandyToolsTests.StallTests testAFilmOfAThousandFramesDoesntWaitAThousandTimes]' passed (1.622 seconds).
+Test Case '-[HandyToolsTests.StallTests testAnExportHangs]' started.
+Test Case '-[HandyToolsTests.StallTests testAnExportHangs]' passed (9.477 seconds).
+Test Case '-[HandyToolsTests.StallTests testAppleIntelligenceHangs]' started.
+Test Case '-[HandyToolsTests.StallTests testAppleIntelligenceHangs]' passed (6.036 seconds).
+Test Case '-[HandyToolsTests.StallTests testAReadRightAfterTwoSilencesHasAllItsWords]' started.
+UPG| text reading (careful): no answer
+UPG| DIAG| 9 rows of writing, 0 read; as it is, plain: 9, sure 1.0
+UPG| text reading (careful): no answer
+Test Case '-[HandyToolsTests.StallTests testAReadRightAfterTwoSilencesHasAllItsWords]' passed (0.506 seconds).
+Test Case '-[HandyToolsTests.StallTests testBurstFramesThatDontOpenAreLeftOut]' started.
+Test Case '-[HandyToolsTests.StallTests testBurstFramesThatDontOpenAreLeftOut]' passed (2.506 seconds).
+Test Case '-[HandyToolsTests.StallTests testLongWorkThatMovesIsNeverCutOff]' started.
+Test Case '-[HandyToolsTests.StallTests testLongWorkThatMovesIsNeverCutOff]' passed (5.073 seconds).
+Test Case '-[HandyToolsTests.StallTests testNetworkAndMapsHang]' started.
+Test Case '-[HandyToolsTests.StallTests testNetworkAndMapsHang]' passed (9.427 seconds).
+Test Case '-[HandyToolsTests.StallTests testNothingIsBookedAheadForAutoruns]' started.
+Test Case '-[HandyToolsTests.StallTests testNothingIsBookedAheadForAutoruns]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.StallTests testOnlyAPictureThatWasLookedAtCanBeClutter]' started.
+Test Case '-[HandyToolsTests.StallTests testOnlyAPictureThatWasLookedAtCanBeClutter]' passed (4.025 seconds).
+Test Case '-[HandyToolsTests.StallTests testPhotosAndICloudHang]' started.
+Test Case '-[HandyToolsTests.StallTests testPhotosAndICloudHang]' passed (10.823 seconds).
+Test Case '-[HandyToolsTests.StallTests testSpeechHangs]' started.
+Test Case '-[HandyToolsTests.StallTests testSpeechHangs]' passed (2.062 seconds).
+Test Case '-[HandyToolsTests.StallTests testStopEndsAGuardedWaitAtOnce]' started.
+Test Case '-[HandyToolsTests.StallTests testStopEndsAGuardedWaitAtOnce]' passed (0.305 seconds).
+Test Case '-[HandyToolsTests.StallTests testTheUnreadAreShownButNeverCountedOrTicked]' started.
+Test Case '-[HandyToolsTests.StallTests testTheUnreadAreShownButNeverCountedOrTicked]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.StallTests testTimeLeftIsTrue]' started.
+Test Case '-[HandyToolsTests.StallTests testTimeLeftIsTrue]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.StallTests testTimeLeftOnARealScan]' started.
+Test Case '-[HandyToolsTests.StallTests testTimeLeftOnARealScan]' passed (18.385 seconds).
+Test Case '-[HandyToolsTests.StallTests testVisionHangs]' started.
+UPG| text reading (careful): no answer
+UPG| text reading (plain): no answer
+UPG| DIAG| unknown rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| text reading (quick): no answer
+UPG| DIAG| unknown rows of writing, 0 read; as it is, quick: 0, sure 0.0
+Test Case '-[HandyToolsTests.StallTests testVisionHangs]' passed (6.073 seconds).
+Test Case '-[HandyToolsTests.StallTests testWithAReaderThatNeverAnswersNothingIsOffered]' started.
+Test Case '-[HandyToolsTests.StallTests testWithAReaderThatNeverAnswersNothingIsOffered]' passed (3.686 seconds).
+	 Executed 17 tests, with 0 failures (0 unexpected) in 80.014 (80.024) seconds
+Test Case '-[HandyToolsTests.StallThenReadTests testADimPhotoIsStillRead]' started.
+Test Case '-[HandyToolsTests.StallThenReadTests testADimPhotoIsStillRead]' passed (1.948 seconds).
+Test Case '-[HandyToolsTests.StallThenReadTests testADimPhotoTheFinderMissesIsStillRead]' started.
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 1, sure 1.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 19, sure 0.5
+Test Case '-[HandyToolsTests.StallThenReadTests testADimPhotoTheFinderMissesIsStillRead]' passed (0.483 seconds).
+Test Case '-[HandyToolsTests.StallThenReadTests testAReceiptsReturnDateIsStillFound]' started.
+Test Case '-[HandyToolsTests.StallThenReadTests testAReceiptsReturnDateIsStillFound]' passed (1.005 seconds).
+Test Case '-[HandyToolsTests.StallThenReadTests testAStripIsStillNotThePage]' started.
+Test Case '-[HandyToolsTests.StallThenReadTests testAStripIsStillNotThePage]' passed (0.466 seconds).
+Test Case '-[HandyToolsTests.StallThenReadTests testEveryPageOfAPDFKeepsItsWords]' started.
+Test Case '-[HandyToolsTests.StallThenReadTests testEveryPageOfAPDFKeepsItsWords]' passed (2.276 seconds).
+	 Executed 5 tests, with 0 failures (0 unexpected) in 6.177 (6.178) seconds
+Test Case '-[HandyToolsTests.StepRuleTests testANameMatchesTheChoicesInside]' started.
+Test Case '-[HandyToolsTests.StepRuleTests testANameMatchesTheChoicesInside]' passed (0.005 seconds).
+Test Case '-[HandyToolsTests.StepRuleTests testAPhotoStepOnEveryPageOfAPDF]' started.
+Test Case '-[HandyToolsTests.StepRuleTests testAPhotoStepOnEveryPageOfAPDF]' passed (2.289 seconds).
+Test Case '-[HandyToolsTests.StepRuleTests testAStepRunsOnlyWhenItsRuleHolds]' started.
+Test Case '-[HandyToolsTests.StepRuleTests testAStepRunsOnlyWhenItsRuleHolds]' passed (3.642 seconds).
+Test Case '-[HandyToolsTests.StepRuleTests testAToolThatCouldGetStuckIsRefused]' started.
+Test Case '-[HandyToolsTests.StepRuleTests testAToolThatCouldGetStuckIsRefused]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.StepRuleTests testDescribedConditions]' started.
+Test Case '-[HandyToolsTests.StepRuleTests testDescribedConditions]' passed (1.544 seconds).
+Test Case '-[HandyToolsTests.StepRuleTests testLineByLineKeepsTheLines]' started.
+Test Case '-[HandyToolsTests.StepRuleTests testLineByLineKeepsTheLines]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.StepRuleTests testOldAndNewToolsBothOpen]' started.
+Test Case '-[HandyToolsTests.StepRuleTests testOldAndNewToolsBothOpen]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.StepRuleTests testSaysMeansTheWholeWordHoweverItIsWritten]' started.
+Test Case '-[HandyToolsTests.StepRuleTests testSaysMeansTheWholeWordHoweverItIsWritten]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.StepRuleTests testSaysReadsAPhotoAndAPDF]' started.
+Test Case '-[HandyToolsTests.StepRuleTests testSaysReadsAPhotoAndAPDF]' passed (5.548 seconds).
+Test Case '-[HandyToolsTests.StepRuleTests testStepsRulesAndNamesAreInEveryLanguage]' started.
+Test Case '-[HandyToolsTests.StepRuleTests testStepsRulesAndNamesAreInEveryLanguage]' passed (0.110 seconds).
+	 Executed 10 tests, with 0 failures (0 unexpected) in 13.142 (13.144) seconds
+Test Case '-[HandyToolsTests.StopJobTests testASearchablePDFStops]' started.
+Test Case '-[HandyToolsTests.StopJobTests testASearchablePDFStops]' passed (4.625 seconds).
+Test Case '-[HandyToolsTests.StopJobTests testAZipStops]' started.
+Test Case '-[HandyToolsTests.StopJobTests testAZipStops]' passed (3.248 seconds).
+Test Case '-[HandyToolsTests.StopJobTests testLeftAloneTheyFinish]' started.
+Test Case '-[HandyToolsTests.StopJobTests testLeftAloneTheyFinish]' passed (6.992 seconds).
+Test Case '-[HandyToolsTests.StopJobTests testPagesToPicturesAndProtectingStop]' started.
+Test Case '-[HandyToolsTests.StopJobTests testPagesToPicturesAndProtectingStop]' passed (0.042 seconds).
+	 Executed 4 tests, with 0 failures (0 unexpected) in 14.907 (14.908) seconds
+Test Case '-[HandyToolsTests.StrengthAudioTests testAQuietClipIsAsLoudAsTheOthersAndTheyFollowInOrder]' started.
+Test Case '-[HandyToolsTests.StrengthAudioTests testAQuietClipIsAsLoudAsTheOthersAndTheyFollowInOrder]' passed (0.376 seconds).
+Test Case '-[HandyToolsTests.StrengthAudioTests testARingtoneIsOneiPhoneTakes]' started.
+Test Case '-[HandyToolsTests.StrengthAudioTests testARingtoneIsOneiPhoneTakes]' passed (1.198 seconds).
+Test Case '-[HandyToolsTests.StrengthAudioTests testASongWithNoNoiseIsLeftAlone]' started.
+Test Case '-[HandyToolsTests.StrengthAudioTests testASongWithNoNoiseIsLeftAlone]' passed (0.678 seconds).
+Test Case '-[HandyToolsTests.StrengthAudioTests testAVeryLongRecordingFitsAnEmail]' started.
+Test Case '-[HandyToolsTests.StrengthAudioTests testAVeryLongRecordingFitsAnEmail]' passed (0.345 seconds).
+Test Case '-[HandyToolsTests.StrengthAudioTests testBlendedClipsOverlapWithoutAHoleOrABump]' started.
+Test Case '-[HandyToolsTests.StrengthAudioTests testBlendedClipsOverlapWithoutAHoleOrABump]' passed (0.372 seconds).
+Test Case '-[HandyToolsTests.StrengthAudioTests testFLACIsExactlyTheSameSoundAndSmaller]' started.
+Test Case '-[HandyToolsTests.StrengthAudioTests testFLACIsExactlyTheSameSoundAndSmaller]' passed (0.218 seconds).
+Test Case '-[HandyToolsTests.StrengthAudioTests testNoiseIsTakenOutFromUnderTheVoiceToo]' started.
+Test Case '-[HandyToolsTests.StrengthAudioTests testNoiseIsTakenOutFromUnderTheVoiceToo]' passed (1.497 seconds).
+Test Case '-[HandyToolsTests.StrengthAudioTests testTheMiddleCanBeCutOut]' started.
+Test Case '-[HandyToolsTests.StrengthAudioTests testTheMiddleCanBeCutOut]' passed (0.274 seconds).
+	 Executed 8 tests, with 0 failures (0 unexpected) in 4.958 (4.960) seconds
+Test Case '-[HandyToolsTests.StrengthBusinessTests testADiscountComesOffBeforeTaxAndIsOnThePage]' started.
+Test Case '-[HandyToolsTests.StrengthBusinessTests testADiscountComesOffBeforeTaxAndIsOnThePage]' passed (0.010 seconds).
+Test Case '-[HandyToolsTests.StrengthBusinessTests testADriveCanBePutRight]' started.
+Test Case '-[HandyToolsTests.StrengthBusinessTests testADriveCanBePutRight]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.StrengthBusinessTests testAQuoteIsFoundAgainAndBecomesAnInvoice]' started.
+Test Case '-[HandyToolsTests.StrengthBusinessTests testAQuoteIsFoundAgainAndBecomesAnInvoice]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.StrengthBusinessTests testKilometresStayAsTypedWithARateOfYourOwn]' started.
+Test Case '-[HandyToolsTests.StrengthBusinessTests testKilometresStayAsTypedWithARateOfYourOwn]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.StrengthBusinessTests testTheLogoIsDrawnAtTheTopAndMovesNothing]' started.
+Test Case '-[HandyToolsTests.StrengthBusinessTests testTheLogoIsDrawnAtTheTopAndMovesNothing]' passed (0.011 seconds).
+Test Case '-[HandyToolsTests.StrengthBusinessTests testTheRulersCardFitsOnEveryPhone]' started.
+Test Case '-[HandyToolsTests.StrengthBusinessTests testTheRulersCardFitsOnEveryPhone]' passed (0.000 seconds).
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.030 (0.031) seconds
+Test Case '-[HandyToolsTests.StrengthFilesTests testAJoinThatCouldBeInTwoPlacesIsShownToThePerson]' started.
+Test Case '-[HandyToolsTests.StrengthFilesTests testAJoinThatCouldBeInTwoPlacesIsShownToThePerson]' passed (3.472 seconds).
+Test Case '-[HandyToolsTests.StrengthFilesTests testALabelsAllergensAreWholeWordsInNineLanguages]' started.
+Test Case '-[HandyToolsTests.StrengthFilesTests testALabelsAllergensAreWholeWordsInNineLanguages]' passed (0.030 seconds).
+Test Case '-[HandyToolsTests.StrengthFilesTests testALongVideoAsAGIFPlaysAtItsRealSpeed]' started.
+Test Case '-[HandyToolsTests.StrengthFilesTests testALongVideoAsAGIFPlaysAtItsRealSpeed]' passed (1.036 seconds).
+Test Case '-[HandyToolsTests.StrengthFilesTests testAMissingPartIsNamedAndTheOrderChosenIsKept]' started.
+Test Case '-[HandyToolsTests.StrengthFilesTests testAMissingPartIsNamedAndTheOrderChosenIsKept]' passed (0.167 seconds).
+Test Case '-[HandyToolsTests.StrengthFilesTests testAMovingGIFBecomesAVideoAtItsOwnSpeed]' started.
+Test Case '-[HandyToolsTests.StrengthFilesTests testAMovingGIFBecomesAVideoAtItsOwnSpeed]' passed (0.072 seconds).
+Test Case '-[HandyToolsTests.StrengthFilesTests testASearchNeverGivesASecretAway]' started.
+Test Case '-[HandyToolsTests.StrengthFilesTests testASearchNeverGivesASecretAway]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.StrengthFilesTests testChatScreenshotsJoinWithoutRepeatingAMessage]' started.
+Test Case '-[HandyToolsTests.StrengthFilesTests testChatScreenshotsJoinWithoutRepeatingAMessage]' passed (15.972 seconds).
+Test Case '-[HandyToolsTests.StrengthFilesTests testMayContainIsNotSaidToBeInIt]' started.
+Test Case '-[HandyToolsTests.StrengthFilesTests testMayContainIsNotSaidToBeInIt]' passed (0.005 seconds).
+Test Case '-[HandyToolsTests.StrengthFilesTests testNoLineOfTextIsCutBetweenPages]' started.
+Test Case '-[HandyToolsTests.StrengthFilesTests testNoLineOfTextIsCutBetweenPages]' passed (0.005 seconds).
+Test Case '-[HandyToolsTests.StrengthFilesTests testPhotosKeepTheirNameAndBecomeTheKindAsked]' started.
+unrecognised property keyTest Case '-[HandyToolsTests.StrengthFilesTests testPhotosKeepTheirNameAndBecomeTheKindAsked]' passed (0.273 seconds).
+Test Case '-[HandyToolsTests.StrengthFilesTests testSeeThroughPartsAreWhiteInAJPG]' started.
+Test Case '-[HandyToolsTests.StrengthFilesTests testSeeThroughPartsAreWhiteInAJPG]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.StrengthFilesTests testSeveralPhotosMakeOnePDFInOrder]' started.
+Test Case '-[HandyToolsTests.StrengthFilesTests testSeveralPhotosMakeOnePDFInOrder]' passed (0.009 seconds).
+Test Case '-[HandyToolsTests.StrengthFilesTests testSeveralRecordingsAreSavedUnderTheirNamesAndNoneReplacesAnother]' started.
+Test Case '-[HandyToolsTests.StrengthFilesTests testSeveralRecordingsAreSavedUnderTheirNamesAndNoneReplacesAnother]' passed (0.190 seconds).
+Test Case '-[HandyToolsTests.StrengthFilesTests testTheCartCountsHowManyAndTheTax]' started.
+Test Case '-[HandyToolsTests.StrengthFilesTests testTheCartCountsHowManyAndTheTax]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.StrengthFilesTests testTheVaultKeepsWhatWasDeletedForThirtyDaysStillLocked]' started.
+Test Case '-[HandyToolsTests.StrengthFilesTests testTheVaultKeepsWhatWasDeletedForThirtyDaysStillLocked]' passed (0.007 seconds).
+Test Case '-[HandyToolsTests.StrengthFilesTests testTheVaultOnlyCountsWhatOpensAgainWhole]' started.
+Test Case '-[HandyToolsTests.StrengthFilesTests testTheVaultOnlyCountsWhatOpensAgainWhole]' passed (0.020 seconds).
+Test Case '-[HandyToolsTests.StrengthFilesTests testTwentyShotsJoinIntoTheWholePage]' started.
