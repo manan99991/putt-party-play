@@ -168,3 +168,4 @@ Test Case '-[HandyToolsTests.ShrinkKeepsTests testALivePhotoIsNeverOfferedAsASti
 	 Executed 1 test, with 0 failures (0 unexpected) in 3.626 (3.646) seconds
 	 Executed 1 test, with 0 failures (0 unexpected) in 3.626 (3.647) seconds
 ** TEST EXECUTE SUCCEEDED **
+== line 7: HandyToolsTests/ShrinkKeepsTests/testTheSmallerCopyStaysInItsAlbums (7cf3e04444ec8bf09c385e8f8f8496ac1cc8cfa2) 05:58:56
