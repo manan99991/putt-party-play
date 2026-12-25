@@ -26,8 +26,8 @@ Daemon will be stopped at the end of the build
 
 > Task :app:processDebugManifest
 > Task :app:preDebugUnitTestBuild UP-TO-DATE
-> Task :app:javaPreCompileDebugUnitTest
 > Task :app:processDebugManifestForPackage
+> Task :app:javaPreCompileDebugUnitTest
 > Task :app:javaPreCompileDebug
 > Task :app:processDebugResources
 > Task :app:kspDebugKotlin
@@ -110,71 +110,40 @@ w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/test
 
 > Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
 > Task :app:processDebugUnitTestJavaRes
-
 > Task :app:testDebugUnitTest
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798187314565.json
 
-CountedDaysTest > aLengthThatWasSaidIsTheLength FAILED
-    java.lang.AssertionError at CountedDaysTest.kt:60
-
-DescribeTest > whatToLeaveAloneIsLeftAlone FAILED
-    java.lang.AssertionError at DescribeTest.kt:8
-
-DescribeTest > whatWasNamedExactlyIsInItOrSaid FAILED
-    java.lang.AssertionError at DescribeTest.kt:8
-
-DescribeTest > itIsOnlySentWhenAsked FAILED
-    java.lang.AssertionError at DescribeTest.kt:8
-
-DescribeTest > whatWasSaidAboutAStepIsOnTheStep FAILED
-    java.lang.AssertionError at DescribeTest.kt:8
-
-DescribeTest > aSizeIsReadInEveryLanguageOrAskedAbout FAILED
-    java.lang.AssertionError at DescribeTest.kt:8
-
-DescribeTest > aDontWithNoPlaceIsAskedAndNothingIsBuilt FAILED
-    java.lang.AssertionError at DescribeTest.kt:197
-
-DescribeTest > theLocationStaysWhenItIsAskedFor FAILED
-    java.lang.AssertionError at DescribeTest.kt:106
-
-DescribeTest > anySpeedInAnyLanguage FAILED
-    java.lang.AssertionError at DescribeTest.kt:156
-
-DescribeTest > itStartsFromWhatWasNamed FAILED
-    java.lang.AssertionError at DescribeTest.kt:8
-
-DescribeTest > whatIsntIncludedIsNamed FAILED
-    java.lang.AssertionError at DescribeTest.kt:8
-
-DescribeTest > itSaysSoWhenItIsNotSure FAILED
-    java.lang.AssertionError at DescribeTest.kt:8
-
-1036 tests completed, 12 failed
-
-> Task :app:testDebugUnitTest FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798183523708.json
-
-FAILURE: Build failed with an exception.
-
-* What went wrong:
-Execution failed for task ':app:testDebugUnitTest'.
-> There were failing tests. See the report at: file:///home/runner/work/putt-party-play/putt-party-play/android/app/build/reports/tests/testDebugUnitTest/index.html
-
-* Try:
-> Run with --scan to get full insights.
-
-BUILD FAILED in 5m 34s
+BUILD SUCCESSFUL in 5m 47s
 26 actionable tasks: 26 executed
-== failing tests ==
-com.handytools.app.tools.CountedDaysTest aLengthThatWasSaidIsTheLength :: java.lang.AssertionError: expected:<[]> but was:<[I'm only in the first minute of this video, keep that: asks, not first 60]>
-com.handytools.app.tools.builder.DescribeTest whatToLeaveAloneIsLeftAlone :: java.lang.AssertionError: no plan for: shrink my photos, keep the GPS data, but Ask
-com.handytools.app.tools.builder.DescribeTest whatWasNamedExactlyIsInItOrSaid :: java.lang.AssertionError: no plan for: make this photo smaller without losing quality, but Ask
-com.handytools.app.tools.builder.DescribeTest itIsOnlySentWhenAsked :: java.lang.AssertionError: no plan for: compress my pdf but don't email it, but Ask
-com.handytools.app.tools.builder.DescribeTest whatWasSaidAboutAStepIsOnTheStep :: java.lang.AssertionError: no plan for: hide the text but leave the faces alone, but Ask
-com.handytools.app.tools.builder.DescribeTest aSizeIsReadInEveryLanguageOrAskedAbout :: java.lang.AssertionError: no plan for: 動画を５MB以下にして、音は消さないで, but Ask
-com.handytools.app.tools.builder.DescribeTest aDontWithNoPlaceIsAskedAndNothingIsBuilt :: java.lang.AssertionError: it has its place: make my photo smaller but don't crop it
-com.handytools.app.tools.builder.DescribeTest theLocationStaysWhenItIsAskedFor :: java.lang.AssertionError: send my photo with the location taken out
-com.handytools.app.tools.builder.DescribeTest anySpeedInAnyLanguage :: java.lang.AssertionError: expected:<[]> but was:<[deixa meu vídeo 3 vezes mais lento: null null]>
-com.handytools.app.tools.builder.DescribeTest itStartsFromWhatWasNamed :: java.lang.AssertionError: no plan for: don't lock my pdf, just shrink it, but Ask
-com.handytools.app.tools.builder.DescribeTest whatIsntIncludedIsNamed :: java.lang.AssertionError: no plan for: shrink all my photos but keep the originals, but Ask
-com.handytools.app.tools.builder.DescribeTest itSaysSoWhenItIsNotSure :: java.lang.AssertionError: no plan for: compress my photo but keep the location, but Ask
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:generateDebugBuildConfig
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:mergeDebugShaders
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets
+> Task :app:desugarDebugFileDependencies
+> Task :app:compressDebugAssets
+> Task :app:mergeDebugJniLibFolders
+> Task :app:checkDebugDuplicateClasses
+> Task :app:mergeDebugNativeLibs
+> Task :app:kspDebugKotlin
+> Task :app:mergeExtDexDebug
