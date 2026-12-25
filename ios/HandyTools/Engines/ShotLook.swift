@@ -43,14 +43,15 @@ enum ShotLook {
     static func alike(_ a: [UInt8], _ b: [UInt8]) -> Double {
         guard a.count == side * side, b.count == a.count else { return 0 }
         let fa = a.map(Float.init), fb = b.map(Float.init)
-        return Double(max(match(fa, fb), match(closer(fa), fb), match(fa, closer(fb))))
+        // Full size, 5% and 10% closer either way: with only 10%, a 5% zoom fell between and a second shot from the same spot scored 0.79 (25 Dec).
+        return Double(([match(fa, fb)] + [0.95, 0.9].flatMap { z in [match(closer(fa, z), fb), match(fa, closer(fb, z))] }).max() ?? 0)
     }
-    /// The middle nine tenths, back at full size.
-    private static func closer(_ a: [Float]) -> [Float] {
-        let n = side, k = Float(43), o = Float(2.5)
+    /// The middle part (`z` of the width), back at full size.
+    private static func closer(_ a: [Float], _ z: Float) -> [Float] {
+        let n = side, k = Float(n) * z, o = (Float(n) - k) / 2
         return (0..<(n * n)).map { i in
             let y = o + (Float(i / n) + 0.5) * k / Float(n) - 0.5, x = o + (Float(i % n) + 0.5) * k / Float(n) - 0.5
-            let y0 = Int(y), x0 = Int(x), fy = y - Float(y0), fx = x - Float(x0)
+            let y0 = min(n - 2, max(0, Int(y))), x0 = min(n - 2, max(0, Int(x))), fy = y - Float(y0), fx = x - Float(x0)
             return (a[y0 * n + x0] * (1 - fx) + a[y0 * n + x0 + 1] * fx) * (1 - fy) + (a[(y0 + 1) * n + x0] * (1 - fx) + a[(y0 + 1) * n + x0 + 1] * fx) * fy
         }
     }

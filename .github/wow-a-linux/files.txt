@@ -7,3 +7,4 @@ Engines/TripSums.swift
 Engines/ReelPlan.swift
 Engines/TrailerPlan.swift
 Engines/FunnySums.swift
+Engines/FileRules.swift

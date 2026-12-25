@@ -51,6 +51,11 @@ struct ReclaimView: View {
                 "Tap Shrink. It carries on if you leave and tells you when it's done.",
                 "Look at each before and after, then tap Keep — iPhone moves the originals to Recently Deleted for 30 days.",
             ])
+            // Beyond Photos: big videos, PDFs and recordings in Tenzy's own files and in folders added.
+            if stage == .start || stage == .done {
+                NavigationLink { FileSpaceView() } label: { Label(L("Files too: PDFs, recordings, videos in folders"), systemImage: "folder").frame(maxWidth: .infinity) }
+                    .secondaryButton().accessibilityIdentifier("reclaim-files")
+            }
             switch stage {
             case .start: start
             case .scanning: scanningCard

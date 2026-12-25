@@ -1,6 +1,7 @@
 import XCTest
 import AVFoundation
 import Photos
+import ImageIO
 @testable import HandyTools
 
 /// Wow pass, group A, batch 2: Video Studio, Social Video, Identify, Animate, Search My Photos, See & Read.
@@ -93,6 +94,8 @@ final class WowVideoTests: XCTestCase {
         var s = Animate.Settings(); s.style = .crossfade; s.secondsEach = 2; s.words = ["", "Grandma's garden", ""]
         let made = await Animate.render([plain(.darkGray), plain(.brown), plain(.blue)], settings: s, scale: 0.5, fps: 20), u = try XCTUnwrap(made)
         func white(_ t: Double) async throws -> Int { let shot = await VideoEngine.thumbnail(u, at: t), i = try XCTUnwrap(shot); var n = 0; for y in 0..<30 { for x in 0..<50 { let p = pixel(i, 0.1 + Double(x) * 0.016, 0.66 + Double(y) * 0.005); if p.prefix(3).min()! > 215 { n += 1 } } }; return n }
+        let still = Animate.still([plain(.darkGray), plain(.brown), plain(.blue)], settings: s, at: 2.7 / Animate.timeline(count: 3, settings: s).seconds, scale: 0.5)
+        if let d = ProcessInfo.processInfo.environment["SHOTS_DIR"], let still { try? still.pngData()?.write(to: URL(fileURLWithPath: d).appendingPathComponent("animate-still.png")) }
         if let d = ProcessInfo.processInfo.environment["SHOTS_DIR"], let shot = await VideoEngine.thumbnail(u, at: 2.7) { try? shot.pngData()?.write(to: URL(fileURLWithPath: d).appendingPathComponent("animate-words.png")) }
         let (a, b, c) = (try await white(0.8), try await white(2.7), try await white(4.8)); XCTAssertEqual(a, 0); XCTAssertGreaterThan(b, 20, "no words on the second photo"); XCTAssertEqual(c, 0)
         let long = Animate.wordsImage(String(repeating: "long words here ", count: 12), size: CGSize(width: 1080, height: 1920)); XCTAssertEqual(long.size, CGSize(width: 1080, height: 1920))
@@ -121,7 +124,7 @@ final class WowVideoTests: XCTestCase {
     }
     func testSeveralFoundPhotosBecomeFilesAndAnAlbum() async throws {
         let d = ShrinkKeepsTests.jpeg(ShrinkKeepsTests.picture(9, 800, 600)), a = try await ShrinkKeepsTests.add(d), b = try await ShrinkKeepsTests.add(d)
-        let got = await PhotoGather.files([b.localIdentifier, "not there", a.localIdentifier]); XCTAssertEqual(got.files.count, 2); XCTAssertEqual(got.missing, 1); XCTAssertEqual(try Data(contentsOf: got.files[0]), d, "not the original")
+        let got = await PhotoGather.files([b.localIdentifier, "not there", a.localIdentifier]); XCTAssertEqual(got.files.count, 2); XCTAssertEqual(got.missing, 1); XCTAssertTrue(try Self.samePixels(Data(contentsOf: got.files[0]), d), "not the original picture")
         let name = "Lake \(Int.random(in: 1000...9999))", ok = await PhotoGather.album(name, [a.localIdentifier]), again = await PhotoGather.album(name, [b.localIdentifier]); XCTAssertTrue(ok && again)
         XCTAssertEqual(ShrinkKeepsTests.albums(a), [name]); XCTAssertEqual(ShrinkKeepsTests.albums(b), [name])
         let o = PHFetchOptions(); o.predicate = NSPredicate(format: "title = %@", name); XCTAssertEqual(PHAssetCollection.fetchAssetCollections(with: .album, subtype: .albumRegular, options: o).count, 1, "a second album of the same name")
@@ -134,5 +137,14 @@ final class WowVideoTests: XCTestCase {
         ReadingPlace.save(ReadingPlace(text: text, sentence: 17, of: 40, date: Date()), u); XCTAssertEqual(ReadingPlace.load(u)?.sentence, 17); XCTAssertEqual(ReadingPlace.load(u)?.text, text)
         ReadingPlace.save(ReadingPlace(text: "A short note.", sentence: 0, of: 1, date: Date()), u); XCTAssertEqual(ReadingPlace.load(u)?.sentence, 17, "a short note took the long text's place")
         ReadingPlace.save(ReadingPlace(text: text, sentence: 39, of: 40, date: Date()), u); XCTAssertNil(ReadingPlace.load(u), "it was read to the end")
+    }
+    /// The same picture pixel for pixel: Photos may add its own tags to a file it keeps, but the photo itself is never written again.
+    static func samePixels(_ a: Data, _ b: Data) throws -> Bool {
+        func px(_ d: Data) throws -> [UInt8] {
+            let s = try XCTUnwrap(CGImageSourceCreateWithData(d as CFData, nil)), cg = try XCTUnwrap(CGImageSourceCreateImageAtIndex(s, 0, nil)); var p = [UInt8](repeating: 0, count: cg.width * cg.height * 4)
+            let c = try XCTUnwrap(CGContext(data: &p, width: cg.width, height: cg.height, bitsPerComponent: 8, bytesPerRow: cg.width * 4, space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
+            c.draw(cg, in: CGRect(x: 0, y: 0, width: cg.width, height: cg.height)); return p
+        }
+        return try px(a) == px(b)
     }
 }

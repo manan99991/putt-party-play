@@ -88,7 +88,21 @@ enum SmallerVideo {
 
     /// Why the last copy wasn't made, for the tests' report.
     nonisolated(unsafe) static var why = ""
+    /// How the last copy's sound was made: "as it was", or "AAC" when the original's couldn't be copied as it was.
+    nonisolated(unsafe) static var sound = ""
+    /// The sound copied as it is with the file's own tags; if the writer refuses that, without the tags; then the sound written again as
+    /// high-quality AAC. 24 Dec: a film with sound got no copy at all.
     static func make(_ url: URL, _ how: VideoStrength, progress: ((Double) -> Void)? = nil) async -> URL? {
+        var all: [String] = []
+        for (tags, asIs) in [(true, true), (false, true), (false, false)] {
+            if Task.isCancelled { return nil }
+            if let u = await once(url, how, tags: tags, asIs: asIs, progress: progress) { sound = asIs ? "as it was" : "AAC"; why = all.joined(separator: "; "); return u }
+            all.append("\(tags ? "tags" : "no tags") \(asIs ? "as is" : "AAC"): \(why)")
+            if ["facts", "tracks", "colour check"].contains(why) { break }   // a second way of writing the sound won't change these
+        }
+        why = all.joined(separator: "; "); return nil
+    }
+    private static func once(_ url: URL, _ how: VideoStrength, tags: Bool, asIs: Bool, progress: ((Double) -> Void)?) async -> URL? {
         why = ""
         let asset = AVURLAsset(url: url)
         guard let f = await facts(asset), f.seconds > 0, f.bps > 0, let vt = try? await asset.loadTracks(withMediaType: .video).first, let desc = try? await vt.load(.formatDescriptions).first,
@@ -100,7 +114,7 @@ enum SmallerVideo {
         let w = max(2, Int(f.size.width * k / 2) * 2), h = max(2, Int(f.size.height * k / 2) * 2)
         let out = VideoEngine.tempURL("mov")
         guard let reader = try? AVAssetReader(asset: asset), let writer = try? AVAssetWriter(outputURL: out, fileType: .mov) else { why = "reader or writer"; return nil }
-        writer.metadata = about
+        if tags { writer.metadata = about }
 
         let vo = AVAssetReaderTrackOutput(track: vt, outputSettings: [kCVPixelBufferPixelFormatTypeKey as String: f.hdr ? kCVPixelFormatType_420YpCbCr10BiPlanarVideoRange : kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange,
                                                                       kCVPixelBufferWidthKey as String: w, kCVPixelBufferHeightKey as String: h])
@@ -123,7 +137,10 @@ enum SmallerVideo {
         writer.add(vi)
         var pairs: [(AVAssetReaderTrackOutput, AVAssetWriterInput, String)] = [(vo, vi, "v")]
         if let at {
-            let o = AVAssetReaderTrackOutput(track: at, outputSettings: nil), i = AVAssetWriterInput(mediaType: .audio, outputSettings: nil, sourceFormatHint: heard)
+            let asbd = heard.flatMap { CMAudioFormatDescriptionGetStreamBasicDescription($0)?.pointee }, ch = max(1, min(2, Int(asbd?.mChannelsPerFrame ?? 2))), rate = (asbd?.mSampleRate ?? 0) > 0 ? asbd!.mSampleRate : 44_100
+            let o = AVAssetReaderTrackOutput(track: at, outputSettings: asIs ? nil : [AVFormatIDKey: kAudioFormatLinearPCM])
+            let i = asIs ? AVAssetWriterInput(mediaType: .audio, outputSettings: nil, sourceFormatHint: heard)
+                         : AVAssetWriterInput(mediaType: .audio, outputSettings: [AVFormatIDKey: kAudioFormatMPEG4AAC, AVNumberOfChannelsKey: ch, AVSampleRateKey: min(48_000, rate), AVEncoderBitRateKey: ch == 1 ? 128_000 : 256_000])
             i.expectsMediaDataInRealTime = false
             guard reader.canAdd(o), writer.canAdd(i) else { why = "sound \(reader.canAdd(o)) \(writer.canAdd(i))"; return nil }   // never a copy without its sound
             reader.add(o); writer.add(i); pairs.append((o, i, "a"))
