@@ -1,40 +1,40 @@
-Test Case '-[HandyToolsTests.EngineTests testVaultCryptoRoundTripsAndRejectsTampering]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.EngineTests testVideoEngineTrimsConvertsMutesAndMakesGIF]' started.
-2026-12-25 11:07:27.772932-0600 HandyTools[63892:1298487] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-25 11:07:27.773421-0600 HandyTools[63892:1298487] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-25 11:07:27.823122-0600 HandyTools[63892:1298493] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-25 11:07:27.823350-0600 HandyTools[63892:1298493] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-25 11:07:27.823844-0600 HandyTools[63892:1298493] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-25 11:07:27.823879-0600 HandyTools[63892:1298493] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-25 11:07:27.828173-0600 HandyTools[63892:1298484] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-25 11:07:27.884480-0600 HandyTools[63892:1299207] [] <<<< FMDW_UserData >>>> signalled err=-12588 at <>:1205
-2026-12-25 11:07:27.889338-0600 HandyTools[63892:1298497] [] <<<< FigExportCommmon >>>> signalled err=-12785 at <>:4110
-2026-12-25 11:07:27.890157-0600 HandyTools[63892:1298497] [] <<<< FigExportCommmon >>>> signalled err=-12785 at <>:4110
-2026-12-25 11:07:27.901082-0600 HandyTools[63892:1298277] [] <<<< FMDW_UserData >>>> signalled err=-12588 at <>:1205
-2026-12-25 11:07:27.901210-0600 HandyTools[63892:1298277] [] <<<< FMDW_UserData >>>> signalled err=-12588 at <>:1205
-2026-12-25 11:07:27.901336-0600 HandyTools[63892:1298277] [] <<<< FMDW_UserData >>>> signalled err=-12588 at <>:1205
-2026-12-25 11:07:27.904269-0600 HandyTools[63892:1298484] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-25 11:07:27.904301-0600 HandyTools[63892:1298484] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-25 11:07:27.937928-0600 HandyTools[63892:1298484] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-25 11:07:27.937972-0600 HandyTools[63892:1298484] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-25 11:07:27.943228-0600 HandyTools[63892:1298484] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-25 11:07:27.943261-0600 HandyTools[63892:1298484] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-25 11:07:27.948526-0600 HandyTools[63892:1298498] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-25 11:07:27.948568-0600 HandyTools[63892:1298498] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-25 11:07:27.953736-0600 HandyTools[63892:1299004] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-25 11:07:27.953771-0600 HandyTools[63892:1299004] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-25 11:07:27.958980-0600 HandyTools[63892:1299044] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-25 11:07:27.959016-0600 HandyTools[63892:1299044] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-25 11:07:27.964783-0600 HandyTools[63892:1299044] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-25 11:07:27.964824-0600 HandyTools[63892:1299044] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-25 11:07:27.970681-0600 HandyTools[63892:1299044] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-25 11:07:27.970718-0600 HandyTools[63892:1299044] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-25 11:07:27.976487-0600 HandyTools[63892:1299044] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-25 11:07:27.976527-0600 HandyTools[63892:1299044] [] (Fig) signalled err=-12900 at <>:1250
-<unknown>:0: warning: -[HandyToolsTests.EngineTests testVideoEngineTrimsConvertsMutesAndMakesGIF] : [Internal] Thread running at User-initiated quality-of-service class waiting on a thread without a QoS class specified (base priority 31). Investigate ways to avoid priority inversions
-Test Case '-[HandyToolsTests.EngineTests testVideoEngineTrimsConvertsMutesAndMakesGIF]' passed (0.256 seconds).
-Test Case '-[HandyToolsTests.EngineTests testVideoFormatFillAndFit]' started.
-Test Case '-[HandyToolsTests.EngineTests testVideoFormatFillAndFit]' passed (0.005 seconds).
-Test Case '-[HandyToolsTests.EngineTests testVideoRecorderMakesARealMovieWithSound]' started.
-2026-12-25 11:07:28.086627-0600 HandyTools[63892:1299002] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-25 11:07:28.087375-0600 HandyTools[63892:1299002] [] (Fig) signalled err=-12900 at <>:2705
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|formatfix|video|good|PASS|0.080|
+2026-12-25 11:15:30.921986-0600 HandyTools[63892:1307953] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|formatfix|video|damaged|PASS|0.003|• How to use / That file couldn't be opened. It may be damaged.
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|audiomix|video|good|PASS|0.025|
+2026-12-25 11:15:46.443549-0600 HandyTools[63892:1308368] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
+ENTRY|audiomix|video|damaged|PASS|0.041|
+2026-12-25 11:15:49.626123-0600 HandyTools[63892:1308265] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+ENTRY|audioconvert|video|good|PASS|0.234|
+2026-12-25 11:15:51.505294-0600 HandyTools[63892:1308368] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
+ENTRY|audioconvert|video|damaged|PASS|0.251|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+2026-12-25 11:15:55.599041-0600 HandyTools[63892:1306182] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-25 11:15:55.599092-0600 HandyTools[63892:1306182] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-25 11:15:55.599145-0600 HandyTools[63892:1306182] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-25 11:15:55.599169-0600 HandyTools[63892:1306182] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-25 11:15:55.604365-0600 HandyTools[63892:1306182] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 11:15:55.604442-0600 HandyTools[63892:1306182] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 11:15:55.607529-0600 HandyTools[63892:1306182] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 11:15:55.607664-0600 HandyTools[63892:1306182] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 11:15:55.612140-0600 HandyTools[63892:1308372] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 11:15:55.612187-0600 HandyTools[63892:1308372] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 11:15:55.612259-0600 HandyTools[63892:1308372] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 11:15:55.612315-0600 HandyTools[63892:1308372] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+ENTRY|ringtone|video|good|PASS|0.187|
+2026-12-25 11:15:56.506583-0600 HandyTools[63892:1308368] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
+2026-12-25 11:15:56.512372-0600 HandyTools[63892:1308368] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
+ENTRY|ringtone|video|damaged|PASS|0.104|
