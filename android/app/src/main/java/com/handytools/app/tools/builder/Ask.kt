@@ -15,7 +15,7 @@ object Ask {
     class Answer(val best: Pick?, val others: List<Pick>, val said: Describe.Said) {
         val topTool: String? get() = (listOfNotNull(best) + others).firstOrNull { it.kind == Kind.TOOL }?.id
     }
-    private const val W_RULES = 3.0; private const val W_NEAR = 1.6; private const val W_WORDS = 1.0; private const val K = 2.0
+    private const val W_RULES = 3.0; private const val W_NEAR = 1.6; private const val W_WORDS = 1.0; private const val K = 2.0; private const val SPOT = 0.8
 
     /** `offered`: only these tools count (the jobs for a file in hand, "What now?"); null weighs every tool. */
     fun understand(request0: String, flows: List<Chain> = emptyList(), offered: Set<String>? = null): Answer {
@@ -26,9 +26,12 @@ object Ask {
         val score = HashMap<String, Double>(); val kind = HashMap<String, Kind>()
         fun add(id: String, k: Kind, rank: Int, w: Double) { score[id] = (score[id] ?: 0.0) + w / (K + rank); kind.putIfAbsent(id, k) }
         var planned = false
+        // Almost word for word what people say for one tool ("turn on the torch", "put text on a picture"): that beats a rule's guess about other words.
+        val near = NearTools.ranked(request).take(3)
+        val spot = near.firstOrNull()?.takeIf { it.second >= SPOT && it.first in tools }?.first
         when (said) {
-            is Describe.Said.Own -> { if (said.route in tools) add(said.route, Kind.TOOL, 0, W_RULES * 2); said.near.forEachIndexed { i, n -> if (n in tools) add(n, Kind.TOOL, i + 1, W_RULES * 0.5) } }
-            is Describe.Said.Plan -> { planned = said.chain.steps.isNotEmpty(); said.near.forEachIndexed { i, n -> if (n in tools) add(n, Kind.TOOL, i + 1, W_RULES * 0.4) } }
+            is Describe.Said.Own -> { if (said.route in tools) add(said.route, Kind.TOOL, 0, if (spot != null && near.none { it.first == said.route }) W_RULES * 0.5 else W_RULES * 2); said.near.forEachIndexed { i, n -> if (n in tools) add(n, Kind.TOOL, i + 1, W_RULES * 0.5) } }
+            is Describe.Said.Plan -> { planned = said.chain.steps.isNotEmpty() && (spot == null || said.chain.steps.any { spot in NearTools.homes(it.block) }); said.near.forEachIndexed { i, n -> if (n in tools) add(n, Kind.TOOL, i + 1, W_RULES * 0.4) } }
             is Describe.Said.Ask -> planned = false
             is Describe.Said.None -> said.near.forEachIndexed { i, n -> if (n in tools) add(n, Kind.TOOL, i, W_RULES * 0.6) }
         }
@@ -87,10 +90,11 @@ object Ask {
         val han = t.any { it in '\u4E00'..'\u9FFF' }; val kana = t.any { it in '\u3040'..'\u30FF' }; val deva = t.any { it in '\u0900'..'\u097F' }
         val lang = when { kana -> "ja"; deva -> "hi"; han -> "zh"; else -> lexicon.filter { it.lang !in setOf("ja", "zh", "hi", "polite") && it.rx.containsMatchIn(t) }
             .groupingBy { it.lang }.eachCount().let { n -> val top = n.values.maxOrNull() ?: 0
-                if (top >= 2 || top >= 1 && PlanReader.english(t.trim()) != t.trim()) listOf("es", "fr", "de", "it", "pt").firstOrNull { n[it] == top } else null } } ?: return ""
+                if (top >= 2 || top >= 1 && (PlanReader.english(t.trim()) != t.trim() || ENGLISH.none { " $it " in t })) listOf("es", "fr", "de", "it", "pt").firstOrNull { n[it] == top } else null } } ?: return ""
         return lexicon.filter { it.lang == lang && it.rx.containsMatchIn(t) }.map { it.en }.distinct().joinToString(" ")
     }
 
+    private val ENGLISH = listOf("the", "my", "this", "a", "to", "and", "of", "is", "it", "on", "in", "for", "from", "with", "me", "i")
     private val kept = LinkedHashMap<String, List<String>>()
     /** Tool routes in the order search shows them. */
     @Synchronized fun order(request: String): List<String> = kept.getOrPut(request) {
