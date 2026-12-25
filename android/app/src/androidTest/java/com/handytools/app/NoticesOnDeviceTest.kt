@@ -117,7 +117,7 @@ class NoticesOnDeviceTest {
             Triple("tool reminder", { com.handytools.app.tools.builder.ToolReminders.post(ctx, 4242, "Notice Test Tool", "Time to run this tool. Tap to open it.", "notice-tool", null) }, "Notice Test Tool"),
             Triple("morning summary", { com.handytools.app.tools.brief.MorningSummary.post(ctx, test = true) }, "Morning"),
             Triple("bills", { com.handytools.app.tools.power.BillReminder.post(ctx, "Electric bill due", "Due in 3 days", true) }, "Bill"),
-            Triple("receipts", { com.handytools.app.tools.receipts.ReceiptStore.post(ctx, test = true) }, "receipt"),
+            Triple("receipts", { com.handytools.app.tools.receipts.ReceiptAlerts.post(ctx, test = true) }, "receipt"),
             Triple("shrink", { com.handytools.app.tools.shrink.ShrinkReminder.post(ctx, 12, 10, true) }, "smaller"))
         for ((name, post, shows) in cases) {
             nm.cancelAll(); h.ui.pressHome(); Thread.sleep(800); post(); Thread.sleep(800)
