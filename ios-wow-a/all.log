@@ -53,3 +53,4 @@ Test Case '-[HandyToolsTests.WowShowTests testThreeJokesInOneVideo]' passed (20.
 	 Executed 9 tests, with 0 failures (0 unexpected) in 100.015 (100.041) seconds
 	 Executed 9 tests, with 0 failures (0 unexpected) in 100.015 (100.044) seconds
 ** TEST EXECUTE SUCCEEDED **
+== line 3: HandyToolsTests/WowVideoTests (7cf3e04444ec8bf09c385e8f8f8496ac1cc8cfa2) 05:44:18
