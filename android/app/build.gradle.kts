@@ -111,8 +111,6 @@ dependencies {
     implementation("androidx.compose.ui:ui-tooling-preview")
     debugImplementation("androidx.compose.ui:ui-tooling")
     implementation("androidx.navigation:navigation-compose:2.8.5")
-    // Autoruns do their work at their time with no page open, and say so only once the result is there.
-    implementation("androidx.work:work-runtime-ktx:2.9.1")
     implementation("androidx.datastore:datastore-preferences:1.1.1")
     implementation("androidx.dynamicanimation:dynamicanimation:1.0.0")
 
