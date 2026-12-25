@@ -46,7 +46,7 @@ internal object PlanNumbers {
     private val ABOUT_A = Regex("""(?i)\b(only|just|to|down to|under|about|exactly|keep) (?:about |just |only )?an? (minute|second)\b(?! and)""")
     /** "1:30" is a length only where a length is meant: next to first, last, or how far. "At 1:30" is a time of day. */
     private val CLOCK = Regex("""(?i)\b(first|last|only|just|down to|up to|until|till|to|erste[n]?|letzte[n]?|primeros?|[uú]ltimos?|premi[eè]re?s?|derni[eè]re?s?|primi|ultimi|primeiros?) (\d{1,2}):([0-5]\d)(?!\d|:| ?[ap]\.?m)""")
-    private val CUTS = Regex("""(?i)(?<![\p{L}\p{M}])(?:re)?(?:cort[aáeo]\w*|quit[aáeo]\w*|elimin[aáeo]\w*|borr[aáeo]\w*|coup[eé]\w*|enl[eè]v\w*|retir\w*|supprim\w*|(?:ab|weg|raus)?schneid\w*|entfern\w*|l[oö]sch\w*|tagli\w*|togli\w*|rimuov\w*|remov\w*|tir[ae]\w*|apag\w*)|切|剪|删|去掉|カット|削除|काट|हटा""")
+    private val CUTS = Regex("""(?i)(?<![\p{L}\p{M}])(?:re|d[eé])?(?:cort[aáeo]\w*|quit[aáeo]\w*|elimin[aáeo]\w*|borr[aáeo]\w*|coup[eé]\w*|enl[eè]v\w*|retir\w*|supprim\w*|(?:ab|weg|raus)?schneid\w*|entfern\w*|l[oö]sch\w*|tagli\w*|togli\w*|rimuov\w*|remov\w*|tir[ae]\w*|apag\w*)|切|剪|删|去掉|カット|削除|काट|हटा""")
     private val STAYS = Regex("""(?i)(?<![\p{L}\p{M}])(?:s[oó]lo|solamente|qu[eé]da\w*|d[eé]ja\w*|conserv\w*|mant[eé]n\w*|seulement|uniquement|gard\w*|nur|behalt\w*|soltanto|tieni\w*|tenere|apenas|somente|fique|only|just|keep\w*)(?![\p{L}\p{M}])|只|保留|留下|だけ|残|सिर्फ|केवल|रख""")
     private val SIDE_SAID = Regex(""" (first|last) (\d+) (seconds|minutes) """)
     /** "Coupe la dernière minute", "corta el último minuto": kept, or cut off? The verb means both, so it's asked, as in English. */
