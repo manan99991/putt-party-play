@@ -88,3 +88,66 @@ Test Case '-[HandyToolsTests.WowVideoTests testWordsAreOnTheirOwnPhotoOnly]' fai
 	 Executed 13 tests, with 3 failures (0 unexpected) in 92.088 (92.114) seconds
 ** TEST EXECUTE FAILED **
 == line 4: HandyToolsTests/WowPhotoTests (7cf3e04444ec8bf09c385e8f8f8496ac1cc8cfa2) 05:47:53
+Test Case '-[HandyToolsTests.WowPhotoTests testABadFileInABatchIsSaid]' started.
+Test Case '-[HandyToolsTests.WowPhotoTests testABadFileInABatchIsSaid]' passed (0.018 seconds).
+Test Case '-[HandyToolsTests.WowPhotoTests testADragMovesThePictureWithTheFinger]' started.
+Test Case '-[HandyToolsTests.WowPhotoTests testADragMovesThePictureWithTheFinger]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.WowPhotoTests testAFixedPhotoKeepsItsDateAndPlace]' started.
+Test Case '-[HandyToolsTests.WowPhotoTests testAFixedPhotoKeepsItsDateAndPlace]' passed (2.433 seconds).
+Test Case '-[HandyToolsTests.WowPhotoTests testAFrameWithNothingFoundBorrowsAndNothingAtAllIsSaid]' started.
+Test Case '-[HandyToolsTests.WowPhotoTests testAFrameWithNothingFoundBorrowsAndNothingAtAllIsSaid]' passed (3.344 seconds).
+Test Case '-[HandyToolsTests.WowPhotoTests testALeaningPhotoIsLevelled]' started.
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/WowPhotoTests.swift:54: error: -[HandyToolsTests.WowPhotoTests testALeaningPhotoIsLevelled] : XCTAssertEqualWithAccuracy failed: ("3.999999969014533") is not equal to ("-4.0") +/- ("1.0")
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/WowPhotoTests.swift:58: error: -[HandyToolsTests.WowPhotoTests testALeaningPhotoIsLevelled] : XCTAssertLessThan failed: ("200") is not less than ("24") - still leaning: 450 against 650
+Test Case '-[HandyToolsTests.WowPhotoTests testALeaningPhotoIsLevelled]' failed (0.274 seconds).
+Test Case '-[HandyToolsTests.WowPhotoTests testAnHDRVideoStaysHDR]' started.
+unrecognised property keyunrecognised property keyunrecognised property keyunrecognised property keyunrecognised property keyunrecognised property keyunrecognised property keyunrecognised property keyunrecognised property keyTest Case '-[HandyToolsTests.WowPhotoTests testAnHDRVideoStaysHDR]' passed (138.042 seconds).
+Test Case '-[HandyToolsTests.WowPhotoTests testAScreenRecordingIsKnownByItsName]' started.
+Test Case '-[HandyToolsTests.WowPhotoTests testAScreenRecordingIsKnownByItsName]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.WowPhotoTests testASmallerVideoIsTheSameVideo]' started.
+unrecognised property keyunrecognised property keyDIAG|save same 12622425 -> 8790692, (1280.0, 720.0), 30.0 fps, hevc true, 48.88854934108126 dB
+unrecognised property keyunrecognised property keyDIAG|save smaller 12622425 -> 6727072, (1280.0, 720.0), 30.0 fps, hevc true, 48.519230350949655 dB
+unrecognised property keyunrecognised property keyDIAG|save smallest 12622425 -> 4403594, (1280.0, 720.0), 30.0 fps, hevc true, 48.27343671416845 dB
+Test Case '-[HandyToolsTests.WowPhotoTests testASmallerVideoIsTheSameVideo]' passed (201.499 seconds).
+Test Case '-[HandyToolsTests.WowPhotoTests testASmallMoveIsSimilarAndAnotherPlaceIsNot]' started.
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/WowPhotoTests.swift:147: error: -[HandyToolsTests.WowPhotoTests testASmallMoveIsSimilarAndAnotherPlaceIsNot] : XCTAssertGreaterThanOrEqual failed: ("0.8166536688804626") is less than ("0.88") - billboard-tokyo-wide
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/WowPhotoTests.swift:147: error: -[HandyToolsTests.WowPhotoTests testASmallMoveIsSimilarAndAnotherPlaceIsNot] : XCTAssertGreaterThanOrEqual failed: ("0.8452628254890442") is less than ("0.88") - billboard-newyork-wide
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/WowPhotoTests.swift:147: error: -[HandyToolsTests.WowPhotoTests testASmallMoveIsSimilarAndAnotherPlaceIsNot] : XCTAssertGreaterThanOrEqual failed: ("0.8730505108833313") is less than ("0.88") - scene-magazine-wide
+Test Case '-[HandyToolsTests.WowPhotoTests testASmallMoveIsSimilarAndAnotherPlaceIsNot]' failed (9.060 seconds).
+Test Case '-[HandyToolsTests.WowPhotoTests testAVideoBecomesAMovingSticker]' started.
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+Test Case '-[HandyToolsTests.WowPhotoTests testASmallMoveIsSimilarAndAnotherPlaceIsNot]' started.
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/WowPhotoTests.swift:147: error: -[HandyToolsTests.WowPhotoTests testASmallMoveIsSimilarAndAnotherPlaceIsNot] : XCTAssertGreaterThanOrEqual failed: ("0.8166536688804626") is less than ("0.88") - billboard-tokyo-wide
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/WowPhotoTests.swift:147: error: -[HandyToolsTests.WowPhotoTests testASmallMoveIsSimilarAndAnotherPlaceIsNot] : XCTAssertGreaterThanOrEqual failed: ("0.8452628254890442") is less than ("0.88") - billboard-newyork-wide
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/WowPhotoTests.swift:147: error: -[HandyToolsTests.WowPhotoTests testASmallMoveIsSimilarAndAnotherPlaceIsNot] : XCTAssertGreaterThanOrEqual failed: ("0.8730505108833313") is less than ("0.88") - scene-magazine-wide
+Test Case '-[HandyToolsTests.WowPhotoTests testASmallMoveIsSimilarAndAnotherPlaceIsNot]' failed (8.874 seconds).
+Test Case '-[HandyToolsTests.WowPhotoTests testAVideoBecomesAMovingSticker]' started.
+DIAG|sticker 80619 bytes
+DIAG|sticker 574657 bytes
+Test Case '-[HandyToolsTests.WowPhotoTests testAVideoBecomesAMovingSticker]' passed (38.569 seconds).
+Test Case '-[HandyToolsTests.WowPhotoTests testAVideoWithTwoSoundsIsLeftAlone]' started.
+Test Case '-[HandyToolsTests.WowPhotoTests testAVideoWithTwoSoundsIsLeftAlone]' passed (0.441 seconds).
+Test Case '-[HandyToolsTests.WowPhotoTests testHowMuchGoesFromTheOriginalToTheFix]' started.
+unrecognised property keyTest Case '-[HandyToolsTests.WowPhotoTests testHowMuchGoesFromTheOriginalToTheFix]' passed (1.017 seconds).
+Test Case '-[HandyToolsTests.WowPhotoTests testNoCropEverHasAnEmptyCorner]' started.
+Test Case '-[HandyToolsTests.WowPhotoTests testNoCropEverHasAnEmptyCorner]' passed (4.998 seconds).
+Test Case '-[HandyToolsTests.WowPhotoTests testOnlyRealSetsAreFoundInALibrary]' started.
+2026-12-25 05:56:07.247463+0000 HandyTools[76072:198398] [Context] [PREFLIGHTING] context 0x121d7d620: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+DIAG|shots looked 5 unread 0 papers 2 sets 0 blurry 1
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/WowPhotoTests.swift:171: error: -[HandyToolsTests.WowPhotoTests testOnlyRealSetsAreFoundInALibrary] : XCTAssertEqual failed: ("[]") is not equal to ("[Set(["6F134D7D-D1E6-4163-8AE0-E445E84A0883/L0/001", "51275942-7479-4F2A-93AF-82C15D70061F/L0/001"])]")
+Test Case '-[HandyToolsTests.WowPhotoTests testOnlyRealSetsAreFoundInALibrary]' failed (2.770 seconds).
+Test Case '-[HandyToolsTests.WowPhotoTests testSeeThroughStaysSeeThroughWhenCropped]' started.
+Test Case '-[HandyToolsTests.WowPhotoTests testSeeThroughStaysSeeThroughWhenCropped]' passed (0.018 seconds).
+Test Case '-[HandyToolsTests.WowPhotoTests testSetsAreAMinuteApartAtMostAndCopiesStayOut]' started.
+Test Case '-[HandyToolsTests.WowPhotoTests testSetsAreAMinuteApartAtMostAndCopiesStayOut]' passed (0.569 seconds).
+Test Case '-[HandyToolsTests.WowPhotoTests testSharpPhotosAreNeverCalledBlurryAndBlurredOnesAre]' started.
+Test Case '-[HandyToolsTests.WowPhotoTests testSharpPhotosAreNeverCalledBlurryAndBlurredOnesAre]' passed (2.887 seconds).
+Test Case '-[HandyToolsTests.WowPhotoTests testTheSoundIsCopiedAsItIs]' started.
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/WowPhotoTests.swift:221: error: -[HandyToolsTests.WowPhotoTests testTheSoundIsCopiedAsItIs] : XCTUnwrap failed: expected non-nil value of type "URL"
+Test Case '-[HandyToolsTests.WowPhotoTests testTheSoundIsCopiedAsItIs]' failed (0.273 seconds).
+Test Case '-[HandyToolsTests.WowPhotoTests testTurnMirrorAndFullSize]' started.
+Test Case '-[HandyToolsTests.WowPhotoTests testTurnMirrorAndFullSize]' passed (0.069 seconds).
+	 Executed 11 tests, with 5 failures (0 unexpected) in 60.487 (60.518) seconds
+	 Executed 11 tests, with 5 failures (0 unexpected) in 60.487 (60.523) seconds
+	 Executed 11 tests, with 5 failures (0 unexpected) in 60.487 (60.525) seconds
+** TEST EXECUTE FAILED **
