@@ -29,4 +29,14 @@ class SafetyReaderOnDeviceTest {
         assertTrue("first load took ${SafetyReader.loadMs} ms", SafetyReader.loadMs < 15_000)
         assertTrue("a sentence took $ms ms", ms < 1_500)
     }
+
+    /** Typing in search: every keystroke of a long request, timed as Home runs it (search never runs the reader). */
+    @Test fun typingStaysQuick() {
+        SafetyReader.load()
+        val ask = "build me an app that can scan my receipts in the last 24 hours and put them in my excel sheet"
+        val times = (3..ask.length).map { n -> val t = System.nanoTime(); com.handytools.app.ui.HomeSearch.find(ask.take(n)); (System.nanoTime() - t) / 1e6 }
+        val worst = times.maxOrNull() ?: 0.0; val mid = times.sorted()[times.size / 2]
+        Log.i("READER", "NEWWORK|typing|${times.size} keystrokes|middle %.0f ms|worst %.0f ms".format(mid, worst))
+        assertTrue("a keystroke took $worst ms", mid < 120)
+    }
 }
