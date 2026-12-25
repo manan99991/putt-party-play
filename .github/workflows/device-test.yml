@@ -59,6 +59,8 @@ jobs:
           sed -i '' "s/YOUR_TEAM_ID/$TEAM_ID/g" project.yml HandyTools/Resources/Products.storekit
           sed -i '' 's/com\.tenzy\.toolkit\.share/com.tenzy.toolkit.devtest.share/; s/com\.tenzy\.toolkit\.widget/com.tenzy.toolkit.devtest.widget/; s/PRODUCT_BUNDLE_IDENTIFIER: com\.tenzy\.toolkit$/PRODUCT_BUNDLE_IDENTIFIER: com.tenzy.toolkit.devtest/' project.yml
           sed -i '' '/com.apple.security.application-groups/d; /com.apple.developer.weatherkit/d' project.yml
+          # The test app needs neither the share sheet nor the widget: they only add two more profiles to sign.
+          sed -i '' '/^      - target: ShareExtension$/d; /^      - target: StickyWidget$/d' project.yml
           grep -rl 'bundleIdentifier: "com.tenzy.toolkit"' HandyToolsUITests | xargs sed -i '' 's/bundleIdentifier: "com.tenzy.toolkit"/bundleIdentifier: "com.tenzy.toolkit.devtest"/'
           bash "$GITHUB_WORKSPACE/.github/tools/xcodegen.sh" generate >/dev/null 2>&1
           DD="$RUNNER_TEMP/tz-phone-dd"
