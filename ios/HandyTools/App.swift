@@ -377,6 +377,15 @@ enum SearchSynonyms {
     }
     let hits = MeaningSearch.rank(raw, docs: docs, synonyms: { SearchSynonyms.expand($0) }, related: { MeaningSearch.related($0) })
     let letters = letterSearchTools(raw)
+    // A sentence ("make my video smaller for whatsapp", "puedo traducir este menú"): the one understanding Describe uses leads (Ask),
+    // so search and Describe name the same tool first. Plain words keep the tuned rankings below.
+    if MeaningSearch.core(PlanReader.english(raw)).count >= 2 {
+        let lead = Ask.order(raw, related: { MeaningSearch.related($0) }).compactMap { id in TOOLS.first { $0.id == id } }
+        if !lead.isEmpty {
+            let rest = (hits.compactMap { h in TOOLS.first { $0.id == h.id } } + letters).filter { t in !lead.contains { $0.id == t.id } }
+            var seen = Set<String>(); return (lead + rest).filter { seen.insert($0.id).inserted }
+        }
+    }
     if hits.isEmpty { return letters }
     // One plain word ("pdf", "hum"): the letter ranking is tuned tool by tool, so it leads and meaning adds the rest.
     if MeaningSearch.core(raw).count <= 1, !letters.isEmpty {
