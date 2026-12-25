@@ -71,7 +71,8 @@ class AskTest {
         val differ = mutableListOf<String>(); var n = 0
         for (c in all) {
             if (c.style == "custom" || MeaningSearch.core(PlanReader.english(c.ask)).size < 2) continue
-            val t = Ask.understand(c.ask).topTool ?: continue
+            // The tool the Describe page puts first: its own tool, or the first of the closest ones.
+            val t = when (val sh = Ask.understand(c.ask).shown) { is Describe.Said.Own -> sh.route; is Describe.Said.None -> sh.near.firstOrNull(); else -> null } ?: continue
             n++
             val s = searchTools(c.ask).firstOrNull()?.route
             if (s != t) differ += "${c.ask}: search $s, describe $t"
