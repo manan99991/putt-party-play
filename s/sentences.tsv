@@ -1,84 +1,86 @@
-h-1/hi	-	-	फोटो का साइज़ कम करो पर लोकेशन वाली जानकारी रहने दो
-h-2/hi	-	-	इस तस्वीर से जगह की जानकारी मत हटाना
-h-3/hi	-	-	इसे 1080 चौड़ा कर दो, लोकेशन बनी रहे
-h-4/hi	-	-	photo ko halka karo lekin location mat nikalna
-h-5/hi	-	-	gps data rehne do, usko mat chhedna
-h-6/hi	-	-	is pic pe watermark laga do, jagah ki info hatana nahi
-h-7/hi	-	-	फोटो में जहाँ खींची गई वो जगह रखनी है
-h-8/hi	-	-	background hata do par location details same rakho
-h-9/zh	-	-	把照片压小一点，但是保留位置信息
-h-10/zh	-	-	不要删除照片里的定位
-h-11/zh	-	-	把这张图改成800宽，GPS信息留着
-h-12/zh	-	-	拍摄地点要保留，别动它
-h-13/zh	-	-	加个水印，地理位置不要去掉
-h-14/en	-	-	shrink these but leave the gps tags alone
-h-15/es	-	-	no borres la ubicación de la foto
-h-16/fr	-	-	allège la photo mais garde la localisation
-h-17/it	-	-	lascia la posizione nella foto, non toglierla
-h-18/de	-	-	mach das Bild kleiner, aber der Standort soll drin bleiben
-h-19/ja	-	-	撮影場所のデータはそのまま残しておいて
-h-20/pt	-	-	deixa a foto mais leve sem apagar onde ela foi tirada
-h-21/hi	-	-	ये png है, इसका साइज़ घटाओ पर png ही रहने दो
-h-22/hi	-	-	isko jpg mat banana, heic hi theek hai
-h-23/hi	-	-	resize kar do, format wahi rakhna jo hai
-h-24/hi	-	-	फॉर्मेट मत बदलो
-h-25/zh	-	-	这个PNG压缩一下，还是要PNG格式
-h-26/zh	-	-	别把它转成JPG
-h-27/zh	-	-	抠出人像，格式保持不变
-h-28/en	-	-	squash this webp down, keep it a webp
-h-29/en	-	-	whatever you do, the file type stays what it is
-h-30/es	-	-	reduce este png pero que siga siendo png
-h-31/es	-	-	no la conviertas a jpg
-h-32/fr	-	-	redimensionne ce jpeg et laisse-le en jpeg
-h-33/fr	-	-	ne change pas le format du fichier
-h-34/it	-	-	comprimi questo heic, deve restare heic
-h-35/de	-	-	lass das Format so wie es ist
-h-36/de	-	-	stell die Tasse frei, die Datei bleibt ein PNG
-h-37/ja	-	-	このPNGを軽くして、形式はPNGのままで
-h-38/ja	-	-	JPGに変換しないで
-h-39/pt	-	-	não muda o formato, deixa em png
-h-40/pt	-	-	redimensiona e mantém o mesmo formato
-h-41/en	-	-	cut the first ten seconds, keep the audio on
-h-42/es	-	-	no le quites el sonido al video
-h-43/fr	-	-	coupe la fin mais ne coupe pas le son
-h-44/it	-	-	non togliere l'audio
-h-45/de	-	-	schneide den Anfang weg, der Ton bleibt an
-h-46/hi	-	-	video ka shuru wala hissa kaat do, awaaz mat hatana
-h-47/hi	-	-	वीडियो की आवाज़ बंद मत करना
-h-48/zh	-	-	把视频结尾剪掉，声音保留
-h-49/ja	-	-	音は消さないでください
-h-50/pt	-	-	corta o começo do vídeo e deixa o som
-h-51/en	-	-	keep it full size, don't compress it
-h-52/es	-	-	no reduzcas la calidad de la foto
-h-53/zh	-	-	不要压缩这张照片
-h-54/hi	-	-	photo ki quality kam mat karna
-h-55/de	-	-	übersetz den Text, aber fass ihn nicht zusammen
-h-56/fr	-	-	transcris l'audio sans le traduire
-h-57/ja	-	-	動画を圧縮して、どこも切らないで
-h-58/it	-	-	riduci il pdf ma non metterci la password
-h-59/pt	-	-	faz um pdf, sem juntar as fotos numa página só
-h-60/en	-	-	please don't wipe where this was taken
-h-61/en	-	-	turn this heic into a jpg
-h-62/en	-	-	make these photos smaller so I can email them
-h-63/en	-	-	remove the location from this picture before I post it
-h-64/en	-	-	kill the audio on this recording
-h-65/en	-	-	cut the dog out of the background
-h-66/es	-	-	pasa esta foto a png
-h-67/es	-	-	recorta los últimos cinco segundos del video
-h-68/fr	-	-	convertis ces images en jpg
-h-69/fr	-	-	enlève la localisation de la photo
-h-70/it	-	-	trasforma questo webp in jpg
-h-71/it	-	-	rendi più leggera questa foto
-h-72/de	-	-	wandle das HEIC in ein JPG um
-h-73/de	-	-	nimm die Tonspur aus dem Clip raus
-h-74/hi	-	-	इस फोटो को jpg में बदल दो
-h-75/hi	-	-	photo se location hata do
-h-76/hi	-	-	फोटो छोटी कर दो
-h-77/zh	-	-	把这张图转成PNG
-h-78/zh	-	-	去掉照片里的定位信息
-h-79/zh	-	-	把视频静音
-h-80/ja	-	-	このHEICをJPGにして
-h-81/ja	-	-	写真から位置情報を削除して
-h-82/pt	-	-	converte essa imagem para jpg
-h-83/pt	-	-	recorta a pessoa da foto
-h-84/pt	-	-	corta o final do vídeo
+j-1/hi	-	-	इस फोटो का साइज़ छोटा कर दो पर इसकी जगह वाली जानकारी मत हटाना
+j-2/hi	-	-	फोटो को चौकोर बना दो, लोकेशन डेटा रहने देना
+j-3/hi	-	-	bhai is pic ko halka kar do lekin location mat udana
+j-4/hi	-	-	isko jpg mein badal do, GPS wali info rehne do please
+j-5/hi	-	-	photo compress karo, jagah ki details bilkul mat mitana
+j-6/hi	-	-	इसे हल्का करो लेकिन फ़ॉर्मेट वही रखना, बदलना मत
+j-7/hi	-	-	size kam karo par file type png hi rehna chahiye
+j-8/hi	-	-	वीडियो के शुरू के दस सेकंड काट दो, आवाज़ मत हटाना
+j-9/hi	-	-	video chhota kar do, sound band mat karna
+j-10/hi	-	-	is photo ka background hata do, location ko mat chhedna
+j-11/zh	-	-	把这张照片压小一点，但不要删掉拍摄地点
+j-12/zh	-	-	照片裁成正方形，位置信息保留着别动
+j-13/zh	-	-	转成JPG格式，定位信息请保留
+j-14/zh	-	-	帮我缩小文件，但格式不要改，还是PNG
+j-15/zh	-	-	把视频最后五秒剪掉，声音留着
+j-16/zh	-	-	图片太大了，弄小点，GPS别去掉
+j-17/zh	-	-	抠掉背景，地点数据不要清除
+j-18/zh	-	-	视频压缩一下，千万别把声音去掉
+j-19/en	-	-	make this picture smaller but leave the location in it
+j-20/en	-	-	compress it but don't change it from heic
+j-21/en	-	-	crop it to 4:5 and please don't wipe where it was taken
+j-22/en	-	-	cut the first bit off the clip without muting it
+j-23/en	-	-	shrink this pdf, no password on it please
+j-24/en	-	-	turn it into a jpeg and keep the gps tag
+j-25/es	-	-	reduce esta foto pero no le quites la ubicación
+j-26/es	-	-	hazla más ligera sin cambiarle el formato
+j-27/es	-	-	corta el final del vídeo y no le quites el sonido
+j-28/es	-	-	ponla cuadrada, deja los datos de lugar como están
+j-29/fr	-	-	réduis cette photo mais ne supprime pas la localisation
+j-30/fr	-	-	allège l'image sans changer son format
+j-31/fr	-	-	coupe le début de la vidéo, garde le son
+j-32/fr	-	-	mets-la en jpg et laisse les coordonnées GPS
+j-33/it	-	-	riduci questa foto ma non togliere la posizione
+j-34/it	-	-	comprimi l'immagine senza cambiare il formato
+j-35/it	-	-	taglia gli ultimi secondi del video senza togliere l'audio
+j-36/de	-	-	mach das Bild kleiner, aber lass den Standort drin
+j-37/de	-	-	verkleinere die Datei, das Format soll bleiben
+j-38/de	-	-	schneide den Anfang vom Video ab, den Ton nicht entfernen
+j-39/de	-	-	Foto quadratisch zuschneiden, Ortsdaten bitte behalten
+j-40/ja	-	-	この写真を小さくして、でも位置情報は消さないで
+j-41/ja	-	-	ファイルを軽くして、形式は変えないでください
+j-42/ja	-	-	動画の最初を切って、音は残してね
+j-43/pt	-	-	diminui esta foto mas não apaga a localização
+j-44/pt	-	-	deixa a imagem mais leve sem mudar o formato
+j-45/pt	-	-	corta o fim do vídeo e mantém o som
+j-46/pt	-	-	converte para jpg mas deixa os dados de GPS
+j-47/hi	-	-	photo pe mera naam likh do, location info hatana mat
+j-48/zh	-	-	把这几张照片做成PDF，原来的位置信息不要删
+j-49/es	-	-	quítale el fondo, la ubicación no la toques
+j-50/en	-	-	remove the background and keep it as a jpg, don't switch formats
+j-51/fr	-	-	compresse la vidéo sans couper le son
+j-52/ja	-	-	正方形に切り抜いて、撮影場所のデータはそのままで
+j-53/it	-	-	trasformala in png e lascia la posizione GPS
+j-54/de	-	-	Video verkleinern, aber stumm schalten bitte nicht
+j-55/hi	-	-	इसे पीएनजी में बदलो, लोकेशन वाली जानकारी रहने दो
+j-56/zh	-	-	压缩一下就行，别转成别的格式
+j-57/pt	-	-	recorta em quadrado, não tira a localização
+j-58/en	-	-	don't strip the location, just make the file smaller
+j-59/es	-	-	pásala a png sin borrar el GPS
+j-60/hi	-	-	फोटो छोटी करनी है, लोकेशन रखनी है
+j-61/en	-	-	make it smaller without losing quality
+j-62/en	-	-	png, not jpg
+j-63/en	-	-	make it more sharp and clear
+j-64/en	-	-	take the location out before I send it
+j-65/en	-	-	get rid of the sound on this clip
+j-66/en	-	-	smaller file, same quality if you can
+j-67/en	-	-	save it as webp instead of jpg
+j-68/en	-	-	make it more vivid
+j-69/es	-	-	reduce el tamaño sin perder calidad
+j-70/es	-	-	en png, no en jpg
+j-71/fr	-	-	réduis la taille sans perte de qualité
+j-72/fr	-	-	enlève la position GPS de la photo
+j-73/it	-	-	in png, non jpg
+j-74/de	-	-	kleiner machen ohne Qualitätsverlust
+j-75/de	-	-	Ton aus dem Video entfernen
+j-76/hi	-	-	quality kharab kiye bina size kam karo
+j-77/hi	-	-	फोटो से लोकेशन हटा दो
+j-78/zh	-	-	不损失画质压缩一下
+j-79/zh	-	-	要PNG，不要JPG
+j-80/zh	-	-	把照片里的位置信息删掉
+j-81/ja	-	-	JPGじゃなくてPNGにして
+j-82/ja	-	-	画質を落とさずに容量を小さくして
+j-83/pt	-	-	tira a localização da foto antes de eu enviar
+j-84/pt	-	-	deixa mais nítida
+j-85/en	-	-	cut the last ten seconds off
+j-86/hi	-	-	video ki awaaz hata do
