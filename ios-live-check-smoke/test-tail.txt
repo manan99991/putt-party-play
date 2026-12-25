@@ -1,40 +1,40 @@
-    t =   227.48s                                                 Find the "sheet-send-Expenses 2026-12" Button
-    t =   227.50s                                                 Find the "sheet-send-Expenses 2026-12" Button
-    t =   227.52s                                                 Double tap "sheet-send-Expenses 2026-12" Button[0.50, 0.92]
-    t =   227.52s                                                     Wait for com.tenzy.toolkit to idle
-    t =   227.52s                                                     Find the "sheet-send-Expenses 2026-12" Button
-    t =   227.56s                                                     Check for interrupting elements affecting "sheet-send-Expenses 2026-12" Button
-    t =   227.73s                                                     Synthesize event
-    t =   227.73s                                                         Find the "sheet-send-Expenses 2026-12" Button
-    t =   227.75s                                                         Find the "sheet-send-Expenses 2026-12" Button
-    t =   227.80s                                                         Find the "sheet-send-Expenses 2026-12" Button
-    t =   228.29s                                                     Wait for com.tenzy.toolkit to idle
-    t =   228.53s                                                 Waiting 15.0s for "ActivityListView" Other to exist
-    t =   229.61s                                                     Checking `Expect predicate `existsNoRetry == 1` for object "ActivityListView" Other`
-    t =   229.69s                                                         Checking existence of `"ActivityListView" Other`
-    t =   234.24s                                                         Capturing element debug description
-    t =   234.56s                                                     Checking `Expect predicate `existsNoRetry == 1` for object "ActivityListView" Other`
-    t =   234.56s                                                         Checking existence of `"ActivityListView" Other`
-    t =   235.36s                                                         Capturing element debug description
-    t =   235.57s                                                     Checking `Expect predicate `existsNoRetry == 1` for object "ActivityListView" Other`
-    t =   235.57s                                                         Checking existence of `"ActivityListView" Other`
-    t =   239.74s                                                         Capturing element debug description
-    t =   240.60s                                                     Checking `Expect predicate `existsNoRetry == 1` for object "ActivityListView" Other`
-    t =   240.65s                                                         Checking existence of `"ActivityListView" Other`
-    t =   243.84s                                                         Capturing element debug description
-    t =   243.85s                                                     Checking existence of `"ActivityListView" Other`
-DIAG| send from My tools round 1: 24.3 s (the test's own waiting in it)
-    t =   251.78s                                                 Find the Target Application 'com.tenzy.toolkit'
-    t =   255.55s Added attachment named 'My tools 1'
-    t =   255.58s                                                 Waiting 10.0s for Cell (First Match) to exist
-    t =   256.62s                                                     Checking `Expect predicate `existsNoRetry == 1` for object Cell (First Match)`
-    t =   256.67s                                                         Checking existence of `Cell (First Match)`
-    t =   257.86s                                                 Find the Cell (First Match)
-    t =   258.09s                                                 Find the "actionGroupCell" Cell
-    t =   258.13s                                                 Find the "actionGroupCell" Cell
-    t =   258.17s                                                 Find the "actionGroupCell" Cell
     t =   258.21s                                                 Tap "actionGroupCell" Cell
     t =   258.21s                                                     Wait for com.tenzy.toolkit to idle
     t =   258.21s                                                     Find the "actionGroupCell" Cell
     t =   258.26s                                                     Check for interrupting elements affecting "actionGroupCell" Cell
     t =   258.44s                                                     Synthesize event
+    t =   258.85s                                                     Wait for com.tenzy.toolkit to idle
+    t =   258.85s                                                 Waiting 3.0s for "ActivityListView" Other to exist
+    t =   259.92s                                                     Checking `Expect predicate `existsNoRetry == 1` for object "ActivityListView" Other`
+    t =   259.92s                                                         Checking existence of `"ActivityListView" Other`
+    t =   261.01s                                                 Checking existence of `"Close" Button`
+    t =   261.61s                                                 Tap Target Application 'com.tenzy.toolkit'[0.50, 0.04]
+    t =   261.61s                                                     Wait for com.tenzy.toolkit to idle
+    t =   261.72s                                                     Find the Target Application 'com.tenzy.toolkit'
+    t =   261.75s                                                     Check for interrupting elements affecting "Tenzy" Application
+    t =   261.81s                                                     Synthesize event
+    t =   261.81s                                                         Find the Target Application 'com.tenzy.toolkit'
+    t =   261.83s                                                         Find the Target Application 'com.tenzy.toolkit'
+    t =   261.90s                                                         Find the Target Application 'com.tenzy.toolkit'
+    t =   263.08s                                                     Wait for com.tenzy.toolkit to idle
+    t =   263.16s                                                 Waiting 4.0s for "ActivityListView" Other to not exist
+    t =   264.20s                                                     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
+    t =   264.27s                                                         Checking existence of `"ActivityListView" Other`
+    t =   264.56s                                                 Waiting 10.0s for "ActivityListView" Other to not exist
+    t =   265.63s                                                     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
+    t =   265.63s                                                         Checking existence of `"ActivityListView" Other`
+    t =   266.10s                                                 Waiting 5.0s for "sheet-send-Expenses 2026-12" Button to exist
+    t =   267.18s                                                     Checking `Expect predicate `existsNoRetry == 1` for object "sheet-send-Expenses 2026-12" Button`
+    t =   267.18s                                                         Checking existence of `"sheet-send-Expenses 2026-12" Button`
+    t =   267.21s                                                 Find the "sheet-send-Expenses 2026-12" Button
+    t =   267.83s                                                 Checking existence of `"ActivityListView" Other`
+    t =   268.13s                                                 Tap "sheet-send-Expenses 2026-12" Button[0.50, 0.92]
+    t =   268.13s                                                     Wait for com.tenzy.toolkit to idle
+    t =   268.13s                                                     Find the "sheet-send-Expenses 2026-12" Button
+    t =   268.21s                                                     Check for interrupting elements affecting "sheet-send-Expenses 2026-12" Button
+    t =   268.47s                                                     Synthesize event
+    t =   268.48s                                                         Find the "sheet-send-Expenses 2026-12" Button
+    t =   268.52s                                                         Find the "sheet-send-Expenses 2026-12" Button
+    t =   268.58s                                                         Find the "sheet-send-Expenses 2026-12" Button
+    t =   269.06s                                                     Wait for com.tenzy.toolkit to idle
+    t =   290.57s                                                 Waiting 15.0s for "ActivityListView" Other to exist
