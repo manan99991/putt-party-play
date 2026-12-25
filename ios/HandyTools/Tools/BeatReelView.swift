@@ -6,16 +6,24 @@ import AVKit
 /// style's look on top. Watch it, then keep it, share it or post it.
 struct BeatReelView: View {
     @State private var pieces: [ClipPiece] = []
-    @State private var style = "upbeat"
+    @Kept("reel.style") private var style = "party"
     @State private var length: Double? = nil
     @Kept("reel.shape") private var shape = ReelShape.tall.rawValue
+    @State private var title = ""
     /// Their own song instead of Tenzy's music.
     @State private var song: MusicTrack.Pick?
     @State private var pickingSong = false
     @State private var readingSong = false
     @State private var made = ReelShape.tall
     @State private var working = false
+    @State private var saving = false
     @State private var progress = 0.0
+    @State private var stageText = "Reading your clips…"
+    /// The clips as read once (faces, best moments…), kept while the same clips are picked.
+    @State private var read: [ReelAnalyzer.Source] = []
+    @State private var readFor: [URL] = []
+    @State private var built: ReelRenderer.Built?
+    @State private var take = 0
     @State private var result: URL?
     @StateObject private var playerHold = PlayerHold()
     private var player: AVPlayer { get { playerHold.player } nonmutating set { playerHold.player = newValue } }
@@ -23,10 +31,11 @@ struct BeatReelView: View {
     @State private var runTask: Task<Void, Never>?
 
     private let two = [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)]
+    private let five = Array(repeating: GridItem(.flexible(), spacing: 6), count: 5)
     private let lengths: [(String, Double?)] = [("Auto", nil), ("15 s", 15), ("30 s", 30), ("60 s", 60)]
 
     var body: some View {
-        ToolPage(title: "Beat Reel", subtitle: "Your clips, cut to the beat of your song or ours.", working: working) {
+        ToolPage(title: "Beat Reel", subtitle: "Your clips, read and cut to the beat in the style you pick.", working: working || saving) {
             if let result {
                 VideoPlayer(player: player).aspectRatio(made.size.width / made.size.height, contentMode: .fit).frame(maxHeight: 480).frame(maxWidth: .infinity)
                     .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous)).accessibilityIdentifier("reel-result")
@@ -35,31 +44,67 @@ struct BeatReelView: View {
                 Button { ToolHandoff.shared.put(.video(result), for: "post"); NotificationCenter.default.post(name: .openTool, object: "post") } label: {
                     Label(L("Post it"), systemImage: "paperplane.fill").frame(maxWidth: .infinity)
                 }.secondaryButton().accessibilityIdentifier("reel-post")
-                Button { self.result = nil; player.pause() } label: { Label(L("Change the music or length"), systemImage: "slider.horizontal.3").frame(maxWidth: .infinity) }
-                    .textButton()
+                Button { self.result = nil; player.pause(); if let b = built { player.replaceCurrentItem(with: ReelRenderer.previewItem(b)); player.play() } } label: {
+                    Label(L("Try another style"), systemImage: "slider.horizontal.3").frame(maxWidth: .infinity)
+                }.textButton()
+            } else if built != nil {
+                // The live preview: the edit plays as it will be saved; another style or take re-edits in a moment.
+                VideoPlayer(player: player).aspectRatio(made.size.width / made.size.height, contentMode: .fit).frame(maxHeight: 440).frame(maxWidth: .infinity)
+                    .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous)).accessibilityIdentifier("reel-preview")
+                LazyVGrid(columns: five, spacing: 6) {
+                    ForEach(ReelStyle.all) { s in
+                        Button { style = s.id; take = 0; reEdit() } label: {
+                            VStack(spacing: 1) {
+                                Text(s.emoji).font(.nunito(size: 20))
+                                Text(L(s.name)).font(HandyFont.micro).foregroundStyle(HandyColor.textPrimary).lineLimit(1).minimumScaleFactor(0.7)
+                            }
+                            .padding(.vertical, 6).frame(maxWidth: .infinity)
+                            .background(style == s.id ? HandyColor.accent.opacity(0.18) : HandyColor.surface, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                            .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(style == s.id ? HandyColor.accent : HandyColor.border, lineWidth: style == s.id ? 2 : 1))
+                        }
+                        .buttonStyle(.plain).disabled(working || saving).accessibilityIdentifier("reel-live-\(s.id)").accessibilityAddTraits(style == s.id ? .isSelected : [])
+                    }
+                }
+                HStack(spacing: 8) {
+                    Button { take += 1; reEdit() } label: { Label(L("Shuffle"), systemImage: "shuffle").frame(maxWidth: .infinity) }
+                        .secondaryButton().disabled(working || saving).accessibilityIdentifier("reel-shuffle")
+                    Button { save() } label: { Label(L("Save"), systemImage: "square.and.arrow.down").frame(maxWidth: .infinity) }
+                        .primaryButton().disabled(working || saving).accessibilityIdentifier("reel-save")
+                }
+                if working || saving {
+                    ToolProgressBar(value: progress > 0 ? progress : nil, label: saving ? "Saving in full quality…" : stageText)
+                    Button(L("Stop")) { runTask?.cancel() }.textButton().frame(maxWidth: .infinity)
+                }
+                Button { built = nil; player.pause() } label: { Label(L("Change clips, music or length"), systemImage: "pencil").frame(maxWidth: .infinity) }
+                    .textButton().disabled(saving)
             } else {
                 ClipsPicker(pieces: $pieces, prefix: "reel")
                 if !pieces.isEmpty {
-                    Text(L("The music")).font(HandyFont.cardTitle)
-                    songRow
+                    Text(L("The style")).font(HandyFont.cardTitle)
                     LazyVGrid(columns: two, spacing: 8) {
-                        ForEach(Synth.styles) { s in
-                            Button { style = s.id; song = nil } label: {
+                        ForEach(ReelStyle.all) { s in
+                            Button { style = s.id } label: {
                                 HStack(spacing: 8) {
-                                    Text(s.emoji).font(.nunito(size: 24))
+                                    Text(s.emoji).font(.nunito(size: 22))
                                     VStack(alignment: .leading, spacing: 1) {
                                         Text(L(s.name)).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary).lineLimit(1)
-                                        Text("\(Int(s.bpm)) BPM").font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
+                                        Text(L(s.blurb)).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).lineLimit(2).minimumScaleFactor(0.85)
                                     }
                                     Spacer(minLength: 0)
                                 }
-                                .padding(10).frame(maxWidth: .infinity)
-                                .background(song == nil && style == s.id ? HandyColor.accent.opacity(0.16) : HandyColor.surface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-                                .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(song == nil && style == s.id ? HandyColor.accent : HandyColor.border, lineWidth: song == nil && style == s.id ? 2 : 1))
+                                .padding(10).frame(maxWidth: .infinity, minHeight: 58)
+                                .background(style == s.id ? HandyColor.accent.opacity(0.16) : HandyColor.surface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                                .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(style == s.id ? HandyColor.accent : HandyColor.border, lineWidth: style == s.id ? 2 : 1))
                                 .contentShape(Rectangle())
                             }
-                            .buttonStyle(.plain).accessibilityIdentifier("reel-style-\(s.id)").accessibilityAddTraits(song == nil && style == s.id ? .isSelected : [])
+                            .buttonStyle(.plain).accessibilityIdentifier("reel-style-\(s.id)").accessibilityAddTraits(style == s.id ? .isSelected : [])
                         }
+                    }
+                    Text(L("The music")).font(HandyFont.cardTitle)
+                    songRow
+                    VStack(alignment: .leading, spacing: HandySpacing.s8) {
+                        Text(L("Title (optional)")).font(HandyFont.bodyStrong)
+                        TextField(L("Summer 2026"), text: $title).textFieldStyle(.handy).accessibilityIdentifier("reel-title")
                     }
                     HStack(spacing: 6) {
                         Text(L("Shape")).font(HandyFont.bodyStrong)
@@ -76,12 +121,12 @@ struct BeatReelView: View {
                     Button { make() } label: { Label(L("Make my reel"), systemImage: "music.note").frame(maxWidth: .infinity) }
                         .primaryButton().disabled(working || readingSong || pieces.isEmpty).accessibilityIdentifier("reel-make")
                     if working {
-                        ToolProgressBar(value: progress > 0 ? progress : nil, label: "Cutting to the beat…")
+                        ToolProgressBar(value: progress > 0 ? progress : nil, label: stageText)
                         Button(L("Stop")) { runTask?.cancel() }.textButton().frame(maxWidth: .infinity)
                     }
                 }
             }
-            if let errorText { SayText(errorText).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let errorText { SayText(errorText).font(HandyFont.caption).foregroundStyle(HandyColor.danger).accessibilityIdentifier("reel-error") }
         }
         .sheet(isPresented: $pickingSong) { MusicPickerSheet { s in useSong(s) } }
         .asksBeforeLeaving(pieces.count > 1, change: pieces.count)
@@ -137,20 +182,58 @@ struct BeatReelView: View {
         }
     }
 
+    /// Reads the clips (once for the same clips), makes the edit and plays it live.
     private func make() {
-        working = true; progress = 0; errorText = nil
-        let urls = pieces.map(\.url), st = style, len = length, form = ReelShape(rawValue: shape) ?? .tall, own = song
+        working = true; progress = 0; errorText = nil; take = 0
+        let urls = pieces.map(\.url)
+        let have = readFor == urls ? read : []
         runTask = Task {
-            let out = await BeatReel.make(urls, style: st, seconds: len, shape: form, song: own) { p in Task { @MainActor in progress = p } }
-            await MainActor.run {
-                working = false
-                if Task.isCancelled { errorText = "Stopped."; return }
-                guard let out else {
-                    errorText = "Couldn't make the reel — try other clips."
-                    if Launch.uitest, let why = BeatReel.lastProblem { errorText = (errorText ?? "") + " [\(why)]" }   // for the test's report
+            var srcs = have
+            if srcs.isEmpty {
+                await MainActor.run { stageText = "Reading your clips — faces, smiles, best moments…" }
+                let r = await ReelAnalyzer.read(urls) { p in Task { @MainActor in progress = 0.85 * p } }
+                srcs = r.sources
+                if srcs.isEmpty {
+                    await MainActor.run { working = false; errorText = "None of the \(urls.count) clips could be opened. Try saving them to Photos again, then pick them — your settings are kept." }
                     return
                 }
-                made = form; result = out; HandyHaptics.success()
+                let skipped = r.skipped
+                await MainActor.run { read = srcs; readFor = urls; if !skipped.isEmpty { errorText = "Left out (couldn't be opened): \(skipped.joined(separator: ", "))" } }
+            }
+            await edit(srcs)
+        }
+    }
+
+    private func reEdit() {
+        guard !read.isEmpty else { make(); return }
+        working = true; progress = 0; errorText = nil
+        let srcs = read
+        runTask = Task { await edit(srcs) }
+    }
+
+    private func edit(_ srcs: [ReelAnalyzer.Source]) async {
+        await MainActor.run { stageText = "Cutting to the beat…"; progress = max(progress, 0.9) }
+        let st = ReelStyle.style(style), form = ReelShape(rawValue: shape) ?? .tall
+        let e = await ReelMaker.edit(srcs, style: st, song: song, seconds: length, shape: form, take: take, title: title)
+        await MainActor.run {
+            working = false
+            if Task.isCancelled { errorText = "Stopped. Your clips and settings are kept."; return }
+            guard let e else { errorText = "The reel couldn't be made (\(BeatReel.lastProblem ?? "no reason given")). Your clips and settings are kept — tap Make again."; return }
+            made = form; built = e.built; result = nil
+            player.replaceCurrentItem(with: ReelRenderer.previewItem(e.built)); player.play()
+        }
+    }
+
+    private func save() {
+        guard let b = built else { return }
+        saving = true; progress = 0; errorText = nil; player.pause()
+        runTask = Task {
+            let out = await ReelRenderer.export(b) { p in Task { @MainActor in progress = p } }
+            await MainActor.run {
+                saving = false
+                if Task.isCancelled { errorText = "Stopped. Tap Save to try again."; return }
+                guard let out else { errorText = "Saving stopped (\(BeatReel.lastProblem ?? "no reason given")). Tap Save to try again — nothing is lost."; return }
+                result = out; HandyHaptics.success()
             }
         }
     }
