@@ -357,6 +357,7 @@ targets:
       - HandyTools/Engines/WhatIsItType.swift
       - HandyTools/Engines/WhatIsItJobs.swift
       - HandyTools/Engines/WhatIsItEyes.swift
+      - HandyTools/Engines/WhatIsItHints.swift
       - HandyTools/Engines/MRZ.swift
       # The email / message composer, so a tool that ends with "Email it" can do that from the share sheet too.
       - HandyTools/Tools/BuilderSend.swift
