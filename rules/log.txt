@@ -1,8 +1,7 @@
-e: The daemon has terminated unexpectedly on startup attempt #1 with error code: 0. The daemon process output:
-    rules: 14.275707405452435 ms a sentence
-BUILD SUCCESSFUL in 5m 31s
-    rules: reader and planner 67.96794937470997 ms a sentence
-BUILD SUCCESSFUL in 2m 13s
+    rules: 14.139166564965198 ms a sentence
+BUILD SUCCESSFUL in 5m 5s
+    rules: reader and planner 58.8341685388631 ms a sentence
+BUILD SUCCESSFUL in 1m 57s
 
 == today's rules
          of  right   tap  wrong  opposite right+order
