@@ -146,7 +146,7 @@ fun TranslateWords(text: String) {
         made?.let { m ->
             SelectionContainer { Text(m, Modifier.testTag("translated-words"), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onBackground) }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                HSecondaryButton("Copy", Modifier.weight(1f)) { (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager).setPrimaryClip(android.content.ClipData.newPlainText("Tenzy", m)) }
+                HSecondaryButton("Copy", Modifier.weight(1f)) { com.handytools.app.tools.LongCopy.copy(ctx, "Tenzy", m) }
                 HSecondaryButton("Share", Modifier.weight(1f)) { Share.text(ctx, m) }
             }
         }

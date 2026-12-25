@@ -100,10 +100,16 @@ object HealthTools {
     fun boot(ctx: Context) = MedAlarms.sync(ctx, gone = true)
 
     /** Every alarm of theirs that's switched on, set again: after an update, and for anyone who had a build without them (which cancelled them). */
-    fun rearm(ctx: Context) {
-        runCatching { MedAlarms.sync(ctx, gone = true) }
-        runCatching { com.handytools.app.tools.diary.DiaryStore.arm(ctx); com.handytools.app.tools.diary.DiaryStore.armMonth(ctx) }
-        runCatching { com.handytools.app.tools.power.Bedtime.arm(ctx) }
+    fun rearm(ctx: Context) = book(ctx, gone = true)
+
+    /** At every launch: what was lost (a force stop, a phone that cleared them, the alarm list full) is booked again. The diary and the
+     *  bedtime nudge first (Booking.FIRST), each on its own so one refusal never stops the next, then the medicines in their share; and
+     *  if the phone refused one of the first because the list was full, it's tried again once the medicines are within their share. */
+    fun book(ctx: Context, gone: Boolean = false) {
+        val first = listOf({ com.handytools.app.tools.diary.DiaryStore.arm(ctx) }, { com.handytools.app.tools.diary.DiaryStore.armMonth(ctx) }, { com.handytools.app.tools.power.Bedtime.arm(ctx) })
+        val refused = first.filter { runCatching { it() }.isFailure }
+        runCatching { MedAlarms.sync(ctx, gone = gone) }
+        refused.forEach { runCatching { it() } }
     }
 
     data class Running(val title: String, val line: String, val route: String)

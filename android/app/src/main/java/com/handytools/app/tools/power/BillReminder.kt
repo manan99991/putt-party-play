@@ -160,17 +160,18 @@ object BillReminder {
     }
 
     fun post(ctx: Context, title: String, body: String, test: Boolean) {
+        BillDuePage.remember(ctx, title, body)
         if (!Permissions.canPostNotifications(ctx)) return
         val nm = ctx.getSystemService(NotificationManager::class.java) ?: return
         nm.createNotificationChannel(NotificationChannel(CHANNEL, I18n.t("Bill reminders"), NotificationManager.IMPORTANCE_DEFAULT))
         val open = PendingIntent.getActivity(ctx, NOTE_ID,
-            Intent(ctx, MainActivity::class.java).putExtra("route", "docs").putExtra("doctab", 1)
+            Intent(ctx, MainActivity::class.java).putExtra("route", "billdue").putExtra("billTitle", title).putExtra("billBody", body)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         val n = NotificationCompat.Builder(ctx, CHANNEL).setSmallIcon(R.drawable.ic_notif)
             .setContentTitle((if (test) I18n.t("Test") + " · " else "") + title).setContentText(body)
             .setStyle(NotificationCompat.BigTextStyle().bigText(body)).setContentIntent(open).setAutoCancel(true).build()
-        runCatching { nm.notify(NOTE_ID, n) }
+        runCatching { com.handytools.app.tools.notice.Notices.send(ctx, com.handytools.app.tools.notice.Notices.Kind.BILLS, CHANNEL, NOTE_ID, n) }
     }
 }
 

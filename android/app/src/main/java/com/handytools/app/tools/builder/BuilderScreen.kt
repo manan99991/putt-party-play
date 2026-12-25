@@ -313,7 +313,7 @@ fun BuilderScreen() {
         if (!BuilderLimits.canSave(mine.size, premium)) { proForSave(); return false }
         mine.add(c); saveAll(); return true
     }
-    question?.let { q -> WhichWay(q, ask, onPick = { pick, less -> question = null; ask = pick; describe(answered = true, without = less) }) { question = null }; return }
+    question?.let { q -> WhichWay(q, ask, onPick = { pick, less -> question = null; ask = pick; describe(answered = true, without = less) }, onPlan = { p -> question = null; if (p != null) show(p) else note = com.handytools.app.I18n.t("Nothing was changed.") }) { question = null }; return }
     plan?.takeIf { running == null }?.let { p ->
         PlanPage(p, ask, if (these.isEmpty()) null else com.handytools.app.tools.power.countLabel(these.size, theseKind), planHint,
             onBuild = { c -> val made = c.copy(name = ChainPlanner.savedName(c)); if (keep(made)) { plan = null; ask = ""; running = made } },
@@ -569,7 +569,7 @@ private fun ToolLinkDialog(c: Chain, onDone: () -> Unit) {
 }
 
 private fun copy(ctx: Context, c: Chain) {
-    (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText(com.handytools.app.I18n.t("Tenzy tool"), c.shareText))
+    com.handytools.app.tools.LongCopy.copy(ctx, com.handytools.app.I18n.t("Tenzy tool"), c.shareText)
 }
 /** Puts a tool on the Home screen as its own icon: one tap opens Tenzy with that tool ready to run. False if the launcher can't. */
 private fun pinToHome(ctx: Context, c: Chain): Boolean = try {
@@ -1426,7 +1426,7 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
                 // A long text scrolls in a box of its own, so what can be done with it stays in reach (24 Dec: 31 swipes to Run).
                 Column(Modifier.fillMaxWidth().heightIn(max = 340.dp).verticalScroll(rememberScrollState())) { Text(r.text, style = MaterialTheme.typography.bodyMedium) }
                 HSecondaryButton("Copy") {
-                    (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText(com.handytools.app.I18n.t("Tenzy"), r.text))
+                    com.handytools.app.tools.LongCopy.copy(ctx, com.handytools.app.I18n.t("Tenzy"), r.text)
                     if (android.os.Build.VERSION.SDK_INT < 33) android.widget.Toast.makeText(ctx, com.handytools.app.I18n.t("Copied"), android.widget.Toast.LENGTH_SHORT).show()
                 }
             }
@@ -1630,7 +1630,7 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
             }
             val texts = ok.mapNotNull { b -> b.text?.let { "$noun ${b.n}\n$it" } }
             if (texts.isNotEmpty()) HSecondaryButton("Copy all text") {
-                (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText(com.handytools.app.I18n.t("Tenzy"), texts.joinToString("\n\n")))
+                com.handytools.app.tools.LongCopy.copy(ctx, com.handytools.app.I18n.t("Tenzy"), texts.joinToString("\n\n"))
                 if (android.os.Build.VERSION.SDK_INT < 33) android.widget.Toast.makeText(ctx, com.handytools.app.I18n.t("Copied"), android.widget.Toast.LENGTH_SHORT).show()
             }
         }

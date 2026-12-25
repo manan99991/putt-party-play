@@ -153,7 +153,7 @@ fun HistoryScreen(onBack: () -> Unit) {
                             Share.files(ctx, found, mime)
                         }) { Text(com.handytools.app.I18n.t("Save or share")) }
                         else item.text?.let { t ->
-                            TextButton({ (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText(com.handytools.app.I18n.t("Tenzy"), t)) }) { Text(com.handytools.app.I18n.t("Copy")) }
+                            TextButton({ com.handytools.app.tools.LongCopy.copy(ctx, com.handytools.app.I18n.t("Tenzy"), t) }) { Text(com.handytools.app.I18n.t("Copy")) }
                         }
                         TextButton({ RunHistory.remove(ctx, item); items = RunHistory.all(ctx) }) { Text(com.handytools.app.I18n.t("Remove")) }
                     }

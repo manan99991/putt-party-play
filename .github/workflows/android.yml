@@ -69,6 +69,7 @@ jobs:
       - name: Unit tests
         # Teed into build.log so a failing test's name and message reach ci-logs (12 Dec: a red unit test was invisible).
         run: |
+          for t in 1 2 3; do gradle --no-daemon -q help >/dev/null 2>&1 && break; echo "plugin download failed (try $t), again in 30 s"; sleep 30; done   # lessons file, 3
           gradle --no-daemon testDebugUnitTest --warning-mode none 2>&1 | tee build.log; rc=${PIPESTATUS[0]}
           if [ $rc -ne 0 ]; then
             echo "== failing tests ==" | tee -a build.log
@@ -151,7 +152,7 @@ jobs:
           mkdir -p out && cp android/app/build/outputs/apk/debug/app-debug.apk out/HandyTools-debug.apk
           # A clearly-named sideload copy for the owner: this debug APK is INTERNAL_UNLOCK on a dispatch (every Pro
           # tool unlocked), installs by direct download with no Play/track/declaration (applicationId com.tenzy.toolkit).
-          cp android/app/build/outputs/apk/debug/app-debug.apk out/tenzy-1.0.25-unlocked.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk out/tenzy-1.0.26-unlocked.apk
           cp android/app/build/outputs/bundle/release/app-release.aab out/HandyTools-release-unsigned.aab
           # This repo is public, so only the main line hands its builds out. Branch and test builds stay with their own run.
           if [ "${{ github.ref_name }}" = handytools ]; then
@@ -181,7 +182,7 @@ jobs:
           prerelease: true
           files: |
             out/HandyTools-debug.apk
-            out/tenzy-1.0.25-unlocked.apk
+            out/tenzy-1.0.26-unlocked.apk
             out/HandyTools-release-unsigned.aab
 
       # Upload the signed AAB via fastlane supply (same tool that successfully pushed the listing).
@@ -278,6 +279,7 @@ jobs:
       - name: Unit tests and a release bundle without them
         # One at a time, as above: together they run the compiler out of memory.
         run: |
+          for t in 1 2 3; do gradle --no-daemon -q help >/dev/null 2>&1 && break; echo "plugin download failed (try $t), again in 30 s"; sleep 30; done   # lessons file, 3
           for t in testDebugUnitTest compileDebugAndroidTestKotlin bundleRelease; do gradle --no-daemon $t -PhealthTools=false --warning-mode none; done
       - name: Nothing of theirs is in it
         run: python3 qa/health_check.py off

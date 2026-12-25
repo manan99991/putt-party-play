@@ -153,14 +153,24 @@ object DiaryStore {
         prefs(ctx).edit().putBoolean("remind", on).putInt("hour", hour).putInt("minute", minute).apply(); arm(ctx)
     }
 
-    private fun alarmPi(ctx: Context) = PendingIntent.getBroadcast(ctx, 7760, Intent(ctx, DiaryReceiver::class.java).setAction(DiaryReceiver.ASK),
+    private fun alarmPi(ctx: Context, still: Boolean = false) = PendingIntent.getBroadcast(ctx, if (still) 7768 else 7760, Intent(ctx, DiaryReceiver::class.java).setAction(DiaryReceiver.ASK),
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
 
     /** An ordinary inexact alarm each evening (no exact-alarm permission); re-armed after each one and after a restart. */
     fun arm(ctx: Context) {
         val am = ctx.getSystemService(AlarmManager::class.java) ?: return
-        am.cancel(alarmPi(ctx))
-        if (remindOn(ctx)) am.setWindow(AlarmManager.RTC_WAKEUP, DayDiary.nextAt(System.currentTimeMillis(), hour(ctx), minute(ctx)), 10 * 60_000L, alarmPi(ctx))
+        am.cancel(alarmPi(ctx)); am.cancel(alarmPi(ctx, still = true))
+        if (!remindOn(ctx)) return
+        val at = DayDiary.nextAt(System.currentTimeMillis(), hour(ctx), minute(ctx))
+        // Its twin may ring on a phone lying still (Doze holds a window alarm back); the first to come asks, the other is quiet.
+        runCatching { am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, alarmPi(ctx, still = true)) }
+        am.setWindow(AlarmManager.RTC_WAKEUP, at, 10 * 60_000L, alarmPi(ctx))
+    }
+    /** The evening question, once however many of its alarms ring. */
+    fun askOnce(ctx: Context) {
+        val now = System.currentTimeMillis(); val last = prefs(ctx).getLong("asked", 0L)
+        if (!com.handytools.app.tools.notice.Booking.fresh(last, now)) return
+        prefs(ctx).edit().putLong("asked", now).apply(); ask(ctx)
     }
 
     // ---- Monthly review reminder (on the 1st of each month)
@@ -244,7 +254,7 @@ class DiaryReceiver : BroadcastReceiver() {
     override fun onReceive(ctx: Context, intent: Intent) {
         runCatching {
             when (intent.action) {
-                ASK -> { if (DiaryStore.remindOn(ctx)) DiaryStore.ask(ctx); DiaryStore.arm(ctx) }
+                ASK -> { if (DiaryStore.remindOn(ctx)) DiaryStore.askOnce(ctx); DiaryStore.arm(ctx) }
                 MONTH -> { if (DiaryStore.monthRemindOn(ctx)) DiaryStore.askMonthReview(ctx); DiaryStore.armMonth(ctx) }
                 GOOD, BAD -> {
                     val mood = if (intent.action == GOOD) DayDiary.Mood.GOOD else DayDiary.Mood.BAD

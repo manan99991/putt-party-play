@@ -65,7 +65,7 @@ open class ShrinkRun(private val route: String, private val title: String, priva
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
     /** Shrink every pick (item, isVideo) with the frame-checked ShrinkEngine, reporting progress + time-left. */
-    fun start(ctx: Context, picks: List<Pair<ShrinkEngine.Item, Boolean>>) {
+    fun start(ctx: Context, picks: List<Pair<ShrinkEngine.Item, Boolean>>, strength: com.handytools.app.tools.shrink.VideoStrength = com.handytools.app.tools.shrink.VideoStrength.SAME) {
         val s = state
         if (s.running) return
         val app = ctx.applicationContext
@@ -86,7 +86,7 @@ open class ShrinkRun(private val route: String, private val title: String, priva
                     if (share > 0.02f && el > 3_000) s.etaMs = (el / share * (1f - share)).toLong()
                 }
                 var couldnt = false; var why: String? = null
-                val r = if (pair.second) ShrinkEngine.video(app, pair.first, { couldnt = true }, { why = it }) { p -> moved((i + p) / n) } else ShrinkEngine.photo(app, pair.first) { why = it }
+                val r = if (pair.second) ShrinkEngine.video(app, pair.first, { couldnt = true }, { why = it }, strength) { p -> moved((i + p) / n) } else ShrinkEngine.photo(app, pair.first) { why = it }
                 s.progress = (i + 1f) / n
                 moved(s.progress)
                 withContext(Dispatchers.Main) { if (r != null) s.made.add(r to pair.second) else { s.skipped++; if (why != null) s.left.add(pair.first.name to why!!) else if (couldnt) s.couldnt++ } }
@@ -113,7 +113,7 @@ open class ShrinkRun(private val route: String, private val title: String, priva
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
             val note = NotificationCompat.Builder(ctx, "reclaim-done").setSmallIcon(R.drawable.ic_notif)
                 .setContentTitle(I18n.t(title)).setContentText(line).setContentIntent(pi).setAutoCancel(true).build()
-            nm.notify(noteId, note)
+            com.handytools.app.tools.notice.Notices.send(ctx, com.handytools.app.tools.notice.Notices.Kind.JOBS, "reclaim-done", noteId, note)
         }
     }
 }

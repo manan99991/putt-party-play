@@ -53,6 +53,11 @@ object SmallerRun {
             finished = true
         }
     }
+    /** The copies were made with no page open: they're shown as they are, ready to save. */
+    fun show(made: AutorunMade.Made.Smaller) {
+        if (job?.isActive == true || saving || finished) return
+        clear(); ready += made.ready.filter { it.file.exists() }; left += made.left; finished = true
+    }
     /** The page is closed (turning the phone isn't that). Copies being saved go on, and saved ones whose originals weren't decided on yet are shown again. */
     fun leave() { if (saving || finished && safe.isNotEmpty() && answer == null) return; job?.cancel(); clear() }
     /** The person has answered the phone's question about the originals. */

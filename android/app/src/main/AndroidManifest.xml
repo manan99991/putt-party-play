@@ -291,6 +291,12 @@
             </intent-filter>
         </receiver>
 
+        <!-- Autoruns: the work done at its time with no page open; the notification comes once the result is there. -->
+        <service
+            android:name=".tools.autoruns.AutorunWork"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
         <!-- Price Watch: a few times a day, only with a connection and a battery that isn't low (system job scheduler). -->
         <service
             android:name=".tools.pricewatch.PriceWatchJob"

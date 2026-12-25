@@ -6,6 +6,11 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.LinearProgressIndicator
@@ -61,6 +66,8 @@ fun AnimateScreen() {
     var songName by page.keep("songName") { mutableStateOf<String?>(null) }
     var analyzingMusic by page.keep("analyzingMusic") { mutableStateOf(false) }
     var syncBeat by page.keep("syncBeat") { mutableStateOf(true) }
+    var chosen by page.keep("chosen") { mutableStateOf<Int?>(null) }
+    var removed by page.keep("removed") { mutableStateOf<Triple<Bitmap, String, Int>?>(null) }
 
     // One only: one song plays under the whole video.
     val musicPicker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
@@ -80,8 +87,8 @@ fun AnimateScreen() {
             status = null; video = null
             val loaded = withContext(Dispatchers.IO) { AnimateRender.load(ctx, uris) }
             if (loaded.isEmpty()) { status = "Couldn't open those photos."; return@launch }
-            photos = loaded
-            settings = settings.copy(style = AnimatePlan.suggestedStyle(loaded.size))
+            photos = loaded; chosen = null; removed = null
+            settings = settings.copy(style = AnimatePlan.suggestedStyle(loaded.size), words = emptyList())
         }
     }
 
@@ -131,6 +138,55 @@ fun AnimateScreen() {
         Text("${photos.size} ${I18n.t(if (photos.size == 1) "photo" else "photos")} · ${"%.0f".format(tl.seconds)} s",
             color = Handy.palette.textSecondary, fontSize = 12.sp)
 
+        // Each photo: tap it to move it, take it out, or put words on it (the iPhone's photo card).
+        fun word(i: Int) = settings.words.getOrNull(i).orEmpty()
+        fun setWords(change: (MutableList<String>) -> Unit) {
+            val w = settings.words.toMutableList(); while (w.size < photos.size) w.add("")
+            change(w); settings = settings.copy(words = if (w.all { it.isEmpty() }) emptyList() else w.take(photos.size)); video = null
+        }
+        Spacer(Modifier.size(8.dp))
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            photos.forEachIndexed { i, b ->
+                Box(Modifier.size(52.dp).clip(RoundedCornerShape(8.dp))
+                    .then(if (chosen == i) Modifier.border(3.dp, Handy.palette.accent, RoundedCornerShape(8.dp)) else Modifier)
+                    .clickable { chosen = if (chosen == i) null else i }.testTag("animate-photo-$i")
+                    .semantics { contentDescription = "${I18n.t("Photo")} ${i + 1}" }) {
+                    Image(b.asImageBitmap(), null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+                    if (word(i).isNotEmpty()) Text("T", color = androidx.compose.ui.graphics.Color.White, fontSize = 10.sp,
+                        modifier = Modifier.align(androidx.compose.ui.Alignment.BottomEnd).padding(2.dp).background(androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.6f), androidx.compose.foundation.shape.CircleShape).padding(horizontal = 4.dp))
+                }
+            }
+        }
+        val c = chosen
+        if (c != null && c in photos.indices) {
+            Spacer(Modifier.size(8.dp))
+            HCard(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(12.dp)) {
+                    Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                        Text("${I18n.t("Photo")} ${c + 1} ${I18n.t("of")} ${photos.size}", fontSize = 15.sp, modifier = Modifier.weight(1f))
+                        fun move(by: Int) { val to = c + by; if (to !in photos.indices) return
+                            photos = photos.toMutableList().also { java.util.Collections.swap(it, c, to) }; setWords { java.util.Collections.swap(it, c, to) }; chosen = to }
+                        if (c > 0) Box(Modifier.testTag("animate-earlier")) { HCompactButton("Earlier") { move(-1) } }
+                        Spacer(Modifier.size(4.dp))
+                        if (c < photos.size - 1) Box(Modifier.testTag("animate-later")) { HCompactButton("Later") { move(1) } }
+                        Spacer(Modifier.size(4.dp))
+                        if (photos.size > 1) HCompactButton("Remove") {
+                            removed = Triple(photos[c], word(c), c); setWords { it.removeAt(c) }; photos = photos.toMutableList().also { it.removeAt(c) }; chosen = null
+                        }
+                    }
+                    Spacer(Modifier.size(6.dp))
+                    androidx.compose.material3.OutlinedTextField(word(c), { v -> setWords { it[c] = v.take(120) } }, Modifier.fillMaxWidth().testTag("animate-words"),
+                        label = { Text(I18n.t("Words on this photo (optional)")) }, maxLines = 3)
+                }
+            }
+        } else if (photos.size > 1) Text(I18n.t("Tap a photo to move it or put words on it."), color = Handy.palette.textSecondary, fontSize = 12.sp, modifier = Modifier.padding(top = 4.dp))
+        removed?.let { r ->
+            HCompactButton("Put it back") {
+                val at = minOf(r.third, photos.size)
+                photos = photos.toMutableList().also { it.add(at, r.first) }; setWords { it.add(minOf(at, it.size), r.second) }; removed = null
+            }
+        }
+
         for (g in AnimatePlan.Group.entries) {
             Spacer(Modifier.size(12.dp))
             Text(I18n.t(g.title), color = Handy.palette.textSecondary, fontSize = 13.sp)
@@ -152,10 +208,14 @@ fun AnimateScreen() {
             AnimatePlan.FORMATS.forEach { f -> HChip("${I18n.t(f.name)} · ${f.ratio}", f == settings.format) { settings = settings.copy(format = f); video = null } }
         }
         Spacer(Modifier.size(12.dp))
-        Text(I18n.t("Pace"), color = Handy.palette.textSecondary, fontSize = 13.sp)
-        Spacer(Modifier.size(6.dp))
-        com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            AnimatePlan.Pace.entries.forEach { p -> HChip(I18n.t(p.title), p == settings.pace) { settings = settings.copy(pace = p); video = null } }
+        // Seconds a photo (the iPhone's slider): 0.5 to 8 s in quarter seconds; untouched, the style decides.
+        val usual = AnimatePlan.timeline(maxOf(1, photos.size), settings.copy(secondsEach = null)).let { (it.hold + it.trans).coerceIn(0.5, 8.0) }
+        Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+            Text(I18n.t("Seconds a photo"), color = Handy.palette.textSecondary, fontSize = 13.sp)
+            Spacer(Modifier.size(8.dp))
+            HSlider((settings.secondsEach ?: usual).toFloat(), { v -> settings = settings.copy(secondsEach = Math.round(v * 4) / 4.0); video = null },
+                Modifier.weight(1f).testTag("animate-seconds").semantics { contentDescription = I18n.t("Seconds a photo") }, valueRange = 0.5f..8f)
+            Text("%.2g s".format(settings.secondsEach ?: usual), fontSize = 13.sp, modifier = Modifier.width(48.dp))
         }
         if (!settings.style.is3D) {
             Spacer(Modifier.size(12.dp))

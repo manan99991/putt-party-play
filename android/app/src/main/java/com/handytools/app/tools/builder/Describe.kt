@@ -10,7 +10,9 @@ import com.handytools.app.I18n
 object Describe {
     sealed class Said {
         /** One short question; each answer is what its button says and the request it makes. */
-        class Ask(val question: String, val first: Pair<String, String>, val second: Pair<String, String>? = null, /** What the first answer goes on without: the plan says so. */ val without: String? = null) : Said()
+        class Ask(val question: String, val first: Pair<String, String>, val second: Pair<String, String>? = null, /** What the first answer goes on without: the plan says so. */ val without: String? = null,
+            /** Choices that are plans already (null: keep it as it is, nothing runs). When there, these are the buttons. */ val plans: List<Pair<String, Plan?>> = emptyList(),
+            /** No choice is the obvious one: they stand side by side, none highlighted. */ val neutral: Boolean = false) : Said()
         /** Steps to look over. [near]: other tools it may have been. */
         class Plan(val chain: Chain, val sure: Boolean, val not: List<String>, val elsewhere: String?, val unlocks: Boolean, val near: List<String>, /** Steps it could have as well, for what was left out. */ val more: List<PlanFill.More> = emptyList()) : Said()
         /** A tool of Tenzy's own does it. */
@@ -24,6 +26,32 @@ object Describe {
 
     /** [answered]: this is what somebody picked on a question, so nothing more is asked: the plan comes next, with what has no place in it said there. */
     fun read(ask0: String, answered: Boolean = false, without: String? = null): Said {
+        val r = rules(ask0, answered, without)
+        // The words say what not to do ("don't", "without", "keep", in any of the nine languages), and that isn't part of a step's own request:
+        // a plan could do the very thing that was ruled out, so it's asked first. What is picked here is read as an answer.
+        if (!answered && without == null && r is Said.Plan && SafetyGate.shouldAsk(ask0, SafetyGate.ids(r.chain))) {
+            val c = r.chain; val off = SafetyGate.blocked(ask0, SafetyGate.ids(c))
+            val ends = mapOf("mail" to ">email", "message" to ">message", "whatsapp" to ">whatsapp")
+            val rest = c.copy(steps = c.steps.filter { it.block.id !in off }, finish = c.finish?.takeIf { ends[it.kind] !in off },
+                collage = c.collage && "@collage" !in off, gif = c.gif && "@gifmaker" !in off)
+            val gone = lines(c).map { it.text } - lines(rest).map { it.text }.toSet()
+            val choices = ArrayList<Pair<String, Said.Plan?>>()
+            val nothingLeft = rest.steps.isEmpty() && rest.finish == null && !rest.collage && !rest.gif
+            if (off.isNotEmpty() && gone.isNotEmpty()) {
+                // First, what the words asked for: without what they ruled out ("keep the location" with only "remove the location": nothing runs).
+                // Nothing runs from any choice here: the plan page comes next.
+                // Every step is what the words may rule out: no choice is the obvious one, so neither is highlighted and nothing runs until one is tapped.
+                if (nothingLeft) return Said.Ask(I18n.t("Check this before Tenzy goes on"), I18n.f("Yes: %@", c.name.ifBlank { I18n.t("show me the steps") }) to ask0,
+                    plans = listOf(I18n.f("Yes: %@", c.name.ifBlank { I18n.t("show me the steps") }) to r, I18n.t("Keep it as it is") to null), neutral = true)
+                if (rest.problem() == null) choices += I18n.f("Leave out: %@", gone.joinToString(", ")) to Said.Plan(rest.copy(name = ChainPlanner.named(rest)), false, r.not, r.elsewhere, r.unlocks, r.near, r.more)
+                choices += I18n.f("Do it all, also: %@", gone.joinToString(", ")) to r
+            } else choices += I18n.f("Yes: %@", c.name.ifBlank { I18n.t("show me the steps") }) to r
+            return Said.Ask(I18n.t("Check this before Tenzy goes on"), choices.first().first to ask0, plans = choices)
+        }
+        return r
+    }
+
+    private fun rules(ask0: String, answered: Boolean, without: String?): Said {
         val ask = PlanSpeed.plain(PlanNumbers.digits(ask0))
         if (without != null) return when (val r = read(ask, answered = true)) {
             is Said.Plan -> Said.Plan(r.chain, r.sure, (r.not + "“$without”").distinct(), r.elsewhere, r.unlocks, r.near, r.more); is Said.Own -> Said.Own(r.route, (r.not + "“$without”").distinct(), r.near, r.steps); else -> r }
@@ -51,7 +79,7 @@ object Describe {
             // Nothing is built past a "don't" that has no place, or on a size that couldn't be read.
             var dont = PlanDont.settle(ask, c, cannot); dont.ask?.let { if (!answered) return PlanDont.question(ask, it); dont = PlanDont.Settled(null, (dont.not + "“$it”").distinct()) }
             PlanDont.size(ask, c)?.let { if (!answered) return PlanDont.sizeQuestion(ask, it, c); dont = PlanDont.Settled(null, dont.not + "“$it”") }
-            val plan = Said.Plan(c, answered || a.sure && dont.not.isEmpty() && PlanFill.unexplained(plain, c, PlanDont.parts(ask)).isEmpty(), dont.not, a.elsewhere?.route, a.unlocks, near.filter { it != a.elsewhere?.route }.take(2), PlanFill.more(ask, c, a.cannot.filterNot { PlanHeld.has(it, c) || PlanHeld.source(it, plain, c) } + named.filter(PlanNamed::offers).map { "“$it”" }))
+            val plan = Said.Plan(c, answered || a.sure && dont.not.isEmpty() && PlanFill.unexplained(plain, c, PlanDont.parts(ask)).isEmpty(), dont.not, a.elsewhere?.route, a.unlocks, colouring(dont.not, near).filter { it != a.elsewhere?.route }.take(2), PlanFill.more(ask, c, a.cannot.filterNot { PlanHeld.has(it, c) || PlanHeld.source(it, plain, c) } + named.filter(PlanNamed::offers).map { "“$it”" }))
             // The meaning search is a second opinion: when it's clear about another tool, that comes first and the steps are one tap away.
             // Steps that do every part of it are what was asked for.
             if (!a.sure || a.cannot.any { !PlanHeld.has(it, c) && !PlanHeld.source(it, plain, c) }) NearTools.rather(ask, c)?.let { r -> return Said.Own(r, emptyList(), near.filter { it != r }.take(2), plan) }
@@ -69,9 +97,12 @@ object Describe {
         return PlanFill.settings(ask, Chain(java.util.UUID.randomUUID().toString(), "", listOf(Step(b, defaults(b))))).let { it.copy(name = ChainPlanner.named(it)) }
     }
     /** Nothing was read from the words: the nearest tools, and the step whose own examples come closest. Never steps for something else altogether. */
+    internal fun colouring(cannot: List<String>, near: List<String>): List<String> =
+        if (cannot.any { "color to a black and white" in it }) (listOf("media") + near.filter { it !in setOf("cleanup", "myphone", "videofx", "colorvision") }).distinct() else near
     private fun none(ask: String, cannot: List<String>, near: List<String>): Said.None {
         val steps = if (PlanReader.outside(PlannerWords.tidy(PlanReader.english(ask))) || PlanSaid.hear(PlannerWords.tidy(PlanReader.english(ask)), ask).missing.isNotEmpty()) null else PlanFill.closest(ask)
-        return Said.None(cannot, near.take(3), steps?.let { c -> Said.Plan(c, false, cannot, null, false, emptyList(), PlanFill.more(ask, c, cannot)) })
+        // Colouring an old photo isn't clearing out old photos or the phone's age: the photo tools are what come nearest (iPhone: Photo Studio).
+        return Said.None(cannot, colouring(cannot, near).take(3), steps?.let { c -> Said.Plan(c, false, cannot, null, false, emptyList(), PlanFill.more(ask, c, cannot)) })
     }
 
     /** Words nobody said aren't written on their picture: the plan asks for them. Both sides of a card go on one page as they are. */

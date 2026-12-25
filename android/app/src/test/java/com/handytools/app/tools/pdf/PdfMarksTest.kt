@@ -166,3 +166,24 @@ class PdfMarksTest {
         assertTrue(com.handytools.app.tools.audio.MeetingDigest.email(r, emptyList(), "x").second.lines().count { it.startsWith("• ") } >= r.actions.size)
     }
 }
+
+/** Redact writes back only what can still be seen, and counts a word as hidden when a fifth of it is black (the iPhone's 25 Dec rules). */
+class RedactWriteBackTest {
+    private val box = listOf(NRect(0.30f, 0.20f, 0.50f, 0.23f))
+
+    @Test fun aWordBesideOrTouchingTheBlackIsNotWrittenBack() {
+        org.junit.Assert.assertFalse("touching", RedactFinder.mayWriteBack("Taylor", NRect(0.50f, 0.20f, 0.58f, 0.23f), box, emptyList()))
+        org.junit.Assert.assertFalse("within half its height", RedactFinder.mayWriteBack("Taylor", NRect(0.51f, 0.20f, 0.59f, 0.23f), box, emptyList()))
+        org.junit.Assert.assertTrue("well clear", RedactFinder.mayWriteBack("Footer", NRect(0.10f, 0.80f, 0.30f, 0.83f), box, emptyList()))
+        org.junit.Assert.assertFalse("a hidden word the reader made up", RedactFinder.mayWriteBack("Sam,", NRect(0.10f, 0.80f, 0.30f, 0.83f), box, listOf("sam")))
+    }
+
+    @Test fun aFifthUnderBlackHidesTheWholeWordAndShortWordsCountWhole() {
+        val w = OcrLine("Ann Annual", NRect(0.1f, 0.2f, 0.5f, 0.23f), listOf("Ann" to NRect(0.25f, 0.2f, 0.33f, 0.23f), "Annual" to NRect(0.6f, 0.2f, 0.8f, 0.23f)))
+        org.junit.Assert.assertEquals(listOf("ann"), RedactFinder.hiddenWords(listOf(w), box))
+        org.junit.Assert.assertTrue(RedactFinder.stillFound(listOf("ann"), "Annual report").isEmpty())
+        org.junit.Assert.assertEquals(listOf("ann"), RedactFinder.stillFound(listOf("ann"), "Dear Ann,"))
+        // Two boxes that each cover half of a word cover all of it.
+        org.junit.Assert.assertEquals(1f, RedactFinder.under(NRect(0f, 0f, 1f, 1f), listOf(NRect(0f, 0f, 0.5f, 1f), NRect(0.5f, 0f, 1f, 1f))), 1e-4f)
+    }
+}

@@ -76,26 +76,30 @@ object ShrinkEngine {
      * worse is never offered. Null when no try is both smaller and good; [couldnt] is called when that says nothing about its looks:
      * the phone couldn't make the copy at this picture size, or its frames couldn't be read to check it. The same for Shrink Videos, Free up space and the autorun.
      */
-    suspend fun video(ctx: Context, given: Item, couldnt: () -> Unit = {}, /** Told why, when a smaller copy would lose something: it's left alone. */ left: (String) -> Unit = {}, progress: (Float) -> Unit): Made? {
+    suspend fun video(ctx: Context, given: Item, couldnt: () -> Unit = {}, /** Told why, when a smaller copy would lose something: it's left alone. */ left: (String) -> Unit = {}, strength: VideoStrength = VideoStrength.SAME, progress: (Float) -> Unit): Made? {
         withContext(Dispatchers.IO) { Keepsake.videoLoss(ctx, given.uri) ?: if (Keepsake.hiddenPlace(ctx, given.uri)) Keepsake.PLACE else null }?.let { left(it); return null }
         var tried = false
         // A film that has only just reached the phone has no length in Android's list yet; the film itself has.
         val it = if (given.durationMs > 0) given else given.copy(durationMs = withContext(Dispatchers.IO) { com.handytools.app.tools.power.MediaEngine.videoDurationMs(ctx, given.uri) })
         val hevc = runCatching { androidx.media3.transformer.EncoderUtil.getSupportedEncoders(MimeTypes.VIDEO_H265).isNotEmpty() }.getOrDefault(false)
-        val tries = com.handytools.app.tools.autoruns.SmartRuns.smallerBitrates(it.bytes, it.durationMs / 1000.0)
+        val shown = sizeOf { r -> r.setDataSource(ctx, it.uri) }
+        val srcHevc = withContext(Dispatchers.IO) { runCatching { val x = android.media.MediaExtractor(); try { x.setDataSource(ctx, it.uri, null)
+            (0 until x.trackCount).any { t -> x.getTrackFormat(t).getString(android.media.MediaFormat.KEY_MIME) == MimeTypes.VIDEO_H265 } } finally { x.release() } }.getOrDefault(false) }
+        val scale = shown?.let { (long, short) -> strength.height(long, short)?.let { h -> h.toFloat() / short } }
+        val tries = strength.bitrates(it.bytes, it.durationMs / 1000.0, srcHevc)
         for ((n, bitrate) in tries.withIndex()) {
             val from = if (n == 0) 0f else 0.9f; val span = if (n == 0) 0.9f else 0.09f
             val made = com.handytools.app.tools.autoruns.HeavyVideos.encode(ctx, it.uri, bitrate, if (hevc) MimeTypes.VIDEO_H265 else MimeTypes.VIDEO_H264,
-                { p -> progress(from + span * p.toFloat()) }) ?: if (com.handytools.app.tools.Trouble.now) break else continue
+                { p -> progress(from + span * p.toFloat()) }, scale = scale) ?: if (com.handytools.app.tools.Trouble.now) break else continue
             val out = File(outDir(ctx), "tenzy-${System.nanoTime()}.mp4")
             if (!made.renameTo(out)) { made.copyTo(out, overwrite = true); made.delete() }
             // A phone whose encoder stops below this size hands back a smaller picture: that isn't the same video.
-            if (sizeOf { r -> r.setDataSource(ctx, it.uri) }.let { a -> a != null && a != sizeOf { r -> r.setDataSource(out.absolutePath) } }) { out.delete(); continue }
+            if (scale == null && shown != null && shown != sizeOf { r -> r.setDataSource(out.absolutePath) }) { out.delete(); continue }
             tried = true
             val after = out.length()
             if (!videoWorthIt(it.bytes, after)) { out.delete(); continue }
             val db = withContext(Dispatchers.Default) { worstVideoMatch(ctx, it.uri, out, it.durationMs) } ?: run { out.delete(); couldnt(); return null }
-            if (db < com.handytools.app.tools.autoruns.SmartRuns.VIDEO_FLOOR_DB) { out.delete(); return null }     // smaller still would only look worse
+            if (db < strength.floor) { out.delete(); return null }     // smaller still would only look worse
             // As much a film as the original: its colors, its sound, its day and its place.
             val same = withContext(Dispatchers.IO) { val a = com.handytools.app.tools.power.Pace.look(ctx, it.uri); val b = com.handytools.app.tools.power.Pace.look(ctx, Uri.fromFile(out)); if (a.hdr && !b.hdr) Keepsake.HDR_VIDEO else if (a.sound && !b.sound || !Keepsake.carry(ctx, it.uri, out, it.taken)) Keepsake.DATE else null }
             if (same != null) { out.delete(); left(same); return null }

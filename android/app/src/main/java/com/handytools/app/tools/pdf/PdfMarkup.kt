@@ -110,13 +110,31 @@ object PdfMarkup {
      * in, and replaces the page. Other pages are copied as they were. The form layer, notes and document details are
      * left behind, so nothing hidden rides along.
      */
-    fun redact(ctx: Context, src: File, out: File, boxes: Map<Int, List<NRect>>): Boolean = runCatching {
+    /**
+     * Blacking out that really removes: a page with a box on it is drawn afresh as a picture with the black already in it, and only that
+     * picture goes in, never the page's words, links, notes or form values. The words that can still be seen are read from that picture and
+     * written back invisibly, so the copy can still be searched (none within half its height of black, none that is a [hidden] word).
+     * The file's own details (author, title, dates, XMP), its list of contents, form and attachments are never copied; on the pages left as
+     * they are, a link or note that names something hidden is left off. (The iPhone's PDFRedactor.)
+     */
+    suspend fun redact(ctx: Context, src: File, out: File, boxes: Map<Int, List<NRect>>, hidden: List<String> = emptyList()): Boolean = runCatching {
         open(ctx, src).use { doc ->
             PDDocument().use { dst ->
+                val font = PDType1Font.HELVETICA
                 for (i in 0 until doc.numberOfPages) {
                     val list = boxes[i].orEmpty()
                     val page = doc.getPage(i)
-                    if (list.isEmpty()) { dst.importPage(page); continue }
+                    if (list.isEmpty()) {
+                        val kept = dst.importPage(page)
+                        kept.cosObject.removeItem(COSName.METADATA)
+                        runCatching {
+                            val anns = kept.annotations
+                            val clean = anns.filter { an -> val said = listOfNotNull(an.contents, (an.cosObject.getDictionaryObject(COSName.A) as? com.tom_roush.pdfbox.cos.COSDictionary)?.getString(COSName.URI)).joinToString(" ")
+                                hidden.none { RedactFinder.stands(it, said) } }
+                            if (clean.size != anns.size) kept.annotations = clean
+                        }
+                        continue
+                    }
                     val (sw, sh, _) = shown(page)
                     val px = (sw / 72f * 200f).toInt().coerceIn(600, 2200)
                     val bmp = PdfCore.render(src, i, px) ?: return@runCatching false
@@ -126,14 +144,57 @@ object PdfMarkup {
                     val np = PDPage(PDRectangle(sw, sh))
                     dst.addPage(np)
                     val img = JPEGFactory.createFromImage(dst, bmp, 0.85f)
-                    PDPageContentStream(dst, np).use { it.drawImage(img, 0f, 0f, sw, sh) }
+                    val seen = runCatching { ocr(bmp) }.getOrDefault(emptyList())
                     bmp.recycle()
+                    PDPageContentStream(dst, np).use { cs ->
+                        cs.drawImage(img, 0f, 0f, sw, sh)
+                        val back = seen.flatMap { l -> l.words.ifEmpty { listOf(l.text to l.box) } }
+                            .filter { (w, r) -> RedactFinder.mayWriteBack(w, r, list, hidden) }
+                        if (back.isNotEmpty()) {
+                            cs.beginText(); cs.setRenderingMode(RenderingMode.NEITHER)
+                            for ((w, r) in back) {
+                                val text = encodable(font, w); if (text.isBlank()) continue
+                                val fs = (r.height * sh * 0.85f).coerceAtLeast(1f)
+                                cs.setFont(font, fs)
+                                val natural = font.getStringWidth(text) / 1000f * fs
+                                if (natural > 0f) cs.setHorizontalScaling((r.width * sw / natural * 100f).coerceIn(20f, 400f))
+                                cs.setTextMatrix(Matrix.getTranslateInstance(r.l * sw, (1 - r.b) * sh + r.height * sh * 0.2f))
+                                cs.showText(text)
+                            }
+                            cs.endText()
+                        }
+                    }
                 }
                 dst.save(out)
             }
         }
         true
     }.getOrDefault(false)
+
+    /** The page's own words, each with its place as the page is shown (fractions), as one line per word; empty for a scan. */
+    fun textLines(ctx: Context, file: File, page: Int): List<OcrLine> = runCatching {
+        open(ctx, file).use { doc ->
+            val (sw, sh, _) = shown(doc.getPage(page))
+            val out = mutableListOf<OcrLine>()
+            val st = object : PDFTextStripper() {
+                override fun writeString(text: String?, pos: MutableList<com.tom_roush.pdfbox.text.TextPosition>?) {
+                    val ps = pos.orEmpty(); var word = StringBuilder(); var box: NRect? = null
+                    fun flush() { val b = box; if (word.isNotBlank() && b != null) out += OcrLine(word.toString(), b, listOf(word.toString() to b)); word = StringBuilder(); box = null }
+                    for (p in ps) {
+                        val ch = p.unicode ?: continue
+                        if (ch.isBlank()) { flush(); continue }
+                        val r = NRect(p.xDirAdj / sw, (p.yDirAdj - p.heightDir) / sh, (p.xDirAdj + p.widthDirAdj) / sw, p.yDirAdj / sh).clamp()
+                        box = box?.let { NRect(minOf(it.l, r.l), minOf(it.t, r.t), maxOf(it.r, r.r), maxOf(it.b, r.b)) } ?: r
+                        word.append(ch)
+                    }
+                    flush()
+                }
+            }
+            st.startPage = page + 1; st.endPage = page + 1; st.sortByPosition = true
+            st.getText(doc)
+            out
+        }
+    }.getOrDefault(emptyList())
 
     /** Everything a PDF says in words (empty for a picture-only scan or a file that can't be read). */
     fun text(ctx: Context, file: File, page: Int? = null): String = runCatching {

@@ -106,7 +106,7 @@ object ReceiptAlerts {
         due.forEachIndexed { i, (r, a) ->
             val (title, body) = message(r, a)
             runCatching {
-                nm.notify(7450 + ((r.id + a.ordinal) % 500).toInt() + i, NotificationCompat.Builder(ctx, "receipts").setSmallIcon(R.drawable.ic_notif)
+                com.handytools.app.tools.notice.Notices.send(ctx, com.handytools.app.tools.notice.Notices.Kind.BILLS, "receipts", 7450 + ((r.id + a.ordinal) % 500).toInt() + i, NotificationCompat.Builder(ctx, "receipts").setSmallIcon(R.drawable.ic_notif)
                     .setContentTitle((if (test) I18n.t("Test run") + " · " else "") + title).setContentText(body)
                     .setStyle(NotificationCompat.BigTextStyle().bigText(body)).setContentIntent(open).setAutoCancel(true).build())
             }

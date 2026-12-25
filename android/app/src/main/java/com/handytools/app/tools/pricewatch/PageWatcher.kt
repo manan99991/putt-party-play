@@ -121,7 +121,7 @@ object PageWatcher {
         nm.createNotificationChannel(NotificationChannel(CHANNEL, I18n.t("Price Watch"), NotificationManager.IMPORTANCE_DEFAULT))
         val open = PendingIntent.getActivity(ctx, 7741, Intent(ctx, MainActivity::class.java).putExtra("route", "pricewatch")
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
-        runCatching { nm.notify(("pw" + p.id + (if (test) "t" else "")).hashCode(), NotificationCompat.Builder(ctx, CHANNEL).setSmallIcon(R.drawable.ic_notif)
+        runCatching { com.handytools.app.tools.notice.Notices.send(ctx, com.handytools.app.tools.notice.Notices.Kind.WATCH, CHANNEL, ("pw" + p.id + (if (test) "t" else "")).hashCode(), NotificationCompat.Builder(ctx, CHANNEL).setSmallIcon(R.drawable.ic_notif)
             .setContentTitle((if (test) I18n.t("Test") + " · " else "") + I18n.t("Price Watch")).setContentText(line + " " + I18n.t("Tap to see it."))
             .setStyle(NotificationCompat.BigTextStyle().bigText(line + " " + I18n.t("Tap to see it."))).setContentIntent(open).setAutoCancel(true).build()) }
     }

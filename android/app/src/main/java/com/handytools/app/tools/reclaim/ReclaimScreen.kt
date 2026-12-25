@@ -81,6 +81,9 @@ enum class ShrinkKind(val route: String, val tag: String, val photos: Boolean, v
     PHOTOS("shrinkphotos", "shrink", true, false, ShrinkPhotosJob),
 }
 
+/** A tapped reminder about big videos: the page opens already looking for them. */
+object ShrinkOpen { var find by androidx.compose.runtime.mutableStateOf(false) }
+
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
 fun BulkShrinkScreen(kind: ShrinkKind, footer: @Composable () -> Unit = {}) {
@@ -100,6 +103,7 @@ fun BulkShrinkScreen(kind: ShrinkKind, footer: @Composable () -> Unit = {}) {
     }
     val found = remember { mutableStateListOf<Pair<ShrinkEngine.Item, Boolean>>() }
     val picked = remember { mutableStateListOf<Uri>() }
+    var strength by remember { mutableStateOf(com.handytools.app.tools.shrink.VideoStrength.SAME) }
     var reclaimed by remember { mutableStateOf(0L) }
     var note by remember { mutableStateOf<String?>(null) }
     var pendingKeep by remember { mutableStateOf<List<Pair<ShrinkEngine.Made, Boolean>>>(emptyList()) }
@@ -129,6 +133,11 @@ fun BulkShrinkScreen(kind: ShrinkKind, footer: @Composable () -> Unit = {}) {
         }
     }
 
+    // Android ends the app when a permission is changed in Settings: where they were is kept, and brought back on return (25 Dec).
+    val memo = remember { ctx.getSharedPreferences("resume", 0) }; val memoKey = "reclaim." + kind.route
+    fun keepPlace(st: String) { if (st == "picking") memo.edit().putString(memoKey, Resume.write(Resume.Was(st, ticked = picked.map { it.toString() }, at = System.currentTimeMillis()))).apply() else if (st != "start") memo.edit().remove(memoKey).apply() }
+    var restore by remember { mutableStateOf<List<String>?>(null) }
+
     fun scan() {
         note = null
         scope.launch {
@@ -141,6 +150,7 @@ fun BulkShrinkScreen(kind: ShrinkKind, footer: @Composable () -> Unit = {}) {
                 vids.map { Reclaim.Pick(it.uri.toString(), it.bytes, true) }, 20
             ).map { it.id }.toSet()
             picked.clear(); picked.addAll(combined.filter { it.first.uri.toString() in big }.map { it.first.uri })
+            restore?.let { kept -> restore = null; picked.clear(); picked.addAll(Resume.ticks(kept, combined.map { it.first.uri.toString() }).map(Uri::parse)) }
             stage = "picking"
         }
     }
@@ -156,7 +166,7 @@ fun BulkShrinkScreen(kind: ShrinkKind, footer: @Composable () -> Unit = {}) {
     fun run() {
         val chosen = found.filter { it.first.uri in picked }
         if (Build.VERSION.SDK_INT >= 33) notifPerm.launch(Manifest.permission.POST_NOTIFICATIONS)
-        job.start(ctx, chosen)
+        job.start(ctx, chosen, strength)
         stage = "working"
     }
 
@@ -179,6 +189,10 @@ fun BulkShrinkScreen(kind: ShrinkKind, footer: @Composable () -> Unit = {}) {
         }
     }
 
+    // Back after Android ended the app: the same step, with the same ticks, once the photos are read again.
+    LaunchedEffect(Unit) { if (stage == "start" && !s.running) Resume.read(memo.getString(memoKey, null), System.currentTimeMillis())?.takeIf { it.stage == "picking" }?.let { restore = it.ticked; askAndScan() } }
+    LaunchedEffect(stage, picked.size) { keepPlace(stage) }
+    LaunchedEffect(ShrinkOpen.find) { if (ShrinkOpen.find && kind.videos && stage == "start") { ShrinkOpen.find = false; askAndScan() } }
     PowerToolPage(kind.route, compactHeader = stage == "working" || stage == "results") {
         when (stage) {
             "start" -> {
@@ -221,6 +235,19 @@ fun BulkShrinkScreen(kind: ShrinkKind, footer: @Composable () -> Unit = {}) {
                             }
                         }
                     } }
+                    // How much smaller, for videos: three strengths, what each means, and about how big they'll be (the iPhone's StrengthPicker).
+                    val pickedVideos = found.filter { it.second && it.first.uri in picked }
+                    if (pickedVideos.isNotEmpty()) {
+                        Spacer(Modifier.height(8.dp))
+                        Text(I18n.t("How much smaller"), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().testTag("shrink-strength")) {
+                            val all = com.handytools.app.tools.shrink.VideoStrength.entries
+                            all.forEachIndexed { k, v -> SegmentedButton(strength == v, { strength = v }, SegmentedButtonDefaults.itemShape(k, all.size)) { Text(I18n.t(v.title), maxLines = 1) } }
+                        }
+                        val b = pickedVideos.sumOf { it.first.bytes }
+                        Text("${I18n.t(strength.line)} ${ShrinkEngine.human(b)} → ${I18n.t("about")} ${ShrinkEngine.human(strength.about(b))}",
+                            style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                    }
                     Spacer(Modifier.height(10.dp))
                     HPrimaryButton("${I18n.t("Shrink")} ${picked.size}", Modifier.fillMaxWidth().testTag("${kind.tag}-run"), enabled = picked.isNotEmpty()) { run() }
                 }
@@ -275,7 +302,7 @@ fun BulkShrinkScreen(kind: ShrinkKind, footer: @Composable () -> Unit = {}) {
                          style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                 }
                 Spacer(Modifier.height(10.dp))
-                HSecondaryButton(I18n.t("Start over")) { s.reset(); stage = "start" }
+                HSecondaryButton(I18n.t("Start over")) { s.reset(); stage = "start"; memo.edit().remove(memoKey).apply() }
             }
             "done" -> {
                 if (reclaimed > 0) {

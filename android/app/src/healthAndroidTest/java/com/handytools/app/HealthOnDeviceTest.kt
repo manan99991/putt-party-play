@@ -123,7 +123,7 @@ class HealthOnDeviceTest {
         // What the build without them did: cancelled the alarms (its own code, by name), dropped the channel, told the person.
         val armed = ctx.getSharedPreferences("medalarms", 0).getStringSet("armed", emptySet()).orEmpty().toList()
         val am = ctx.getSystemService(android.app.AlarmManager::class.java)
-        (armed.map { it.split("|") }.map { Triple("meds.MedReceiver", it[0], (it[0] + it[1] + it[2]).hashCode()) } + listOf(Triple("diary.DiaryReceiver", "com.tenzy.diary.ASK", 7760), Triple("power.BedtimeReceiver", "com.tenzy.rest.BEDTIME", 7363)))
+        (armed.map { it.split("|") }.map { Triple("meds.MedReceiver", it[0], (it[0] + it[1] + it[2]).hashCode()) } + listOf(Triple("diary.DiaryReceiver", "com.tenzy.diary.ASK", 7760), Triple("power.BedtimeReceiver", "com.tenzy.rest.BEDTIME", 7363), Triple("diary.DiaryReceiver", "com.tenzy.diary.ASK", 7768), Triple("power.BedtimeReceiver", "com.tenzy.rest.BEDTIME", 7366)))
             .forEach { (c, a, code) -> OldMedicines.oldAlarm(ctx, "com.handytools.app.tools.$c", a, code)!!.let { am.cancel(it); it.cancel() } }
         nm.deleteNotificationChannel("medicine")
         ctx.getSharedPreferences("old_medicines", 0).edit().putBoolean("settled", true).putBoolean("posted", true).putBoolean("seen", true).commit()

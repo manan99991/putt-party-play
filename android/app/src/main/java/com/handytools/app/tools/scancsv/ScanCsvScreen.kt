@@ -373,7 +373,7 @@ private fun TablePart(text: String) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             HSecondaryButton("Save CSV", Modifier.weight(1f).testTag("datagrab-csv")) { saveAndShare(ctx, tableName(text) + ".csv", DataGrab.tableCSV(rows).toByteArray(), "text/csv") }
             HSecondaryButton(if (copied) "Copied" else "Copy for a spreadsheet", Modifier.weight(1f)) {
-                (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("Tenzy", DataGrab.tabs(rows))); copied = true
+                com.handytools.app.tools.LongCopy.copy(ctx, "Tenzy", DataGrab.tabs(rows)); copied = true
             }
         }
         Text(t("Excel keeps numbers as numbers, so they add up and sort. Opens in Excel, Google Sheets and Numbers."), fontSize = 12.sp, color = Handy.palette.textSecondary)

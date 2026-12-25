@@ -148,7 +148,7 @@ object OwnReminders {
             .setAutoCancel(true)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .build()
-        runCatching { nm.notify(("own-${r.id}").hashCode(), n) }
+        runCatching { com.handytools.app.tools.notice.Notices.send(ctx, com.handytools.app.tools.notice.Notices.Kind.REMINDERS, CHANNEL, ("own-${r.id}").hashCode(), n) }
     }
 }
 

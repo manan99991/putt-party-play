@@ -46,7 +46,7 @@ object ShrinkReminder {
         nm.createNotificationChannel(NotificationChannel(CHANNEL, I18n.t("Shrink Videos"), NotificationManager.IMPORTANCE_DEFAULT))
         val (title, body) = message(count, limit)
         val open = PendingIntent.getActivity(ctx, "shrink".hashCode(),
-            Intent(ctx, MainActivity::class.java).putExtra("route", "shrinkvideos").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),
+            Intent(ctx, MainActivity::class.java).putExtra("route", "shrinkvideos").putExtra("findBig", true).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         val n = NotificationCompat.Builder(ctx, CHANNEL).setSmallIcon(R.drawable.ic_notif)
             .setContentTitle((if (test) "Test · " else "") + title).setContentText(body)

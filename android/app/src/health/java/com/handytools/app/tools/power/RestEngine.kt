@@ -423,15 +423,22 @@ object Bedtime {
         arm(ctx)
     }
 
-    private fun pi(ctx: Context) = PendingIntent.getBroadcast(ctx, 7363, Intent(ctx, BedtimeReceiver::class.java).setAction(BedtimeReceiver.NUDGE),
+    private fun pi(ctx: Context, still: Boolean = false) = PendingIntent.getBroadcast(ctx, if (still) 7366 else 7363, Intent(ctx, BedtimeReceiver::class.java).setAction(BedtimeReceiver.NUDGE),
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
 
     fun arm(ctx: Context) {
         val am = ctx.getSystemService(AlarmManager::class.java) ?: return
-        am.cancel(pi(ctx))
+        am.cancel(pi(ctx)); am.cancel(pi(ctx, still = true))
         if (!on(ctx)) return
         val at = RestNight.nextBedtime(hour(ctx), minute(ctx)).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
+        // Its twin rings on a phone lying still too; the first to come tells, the other is quiet.
+        runCatching { am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi(ctx, still = true)) }
         am.setWindow(AlarmManager.RTC_WAKEUP, at, 5 * 60_000L, pi(ctx))
+    }
+    fun notifyOnce(ctx: Context) {
+        val now = System.currentTimeMillis(); val last = prefs(ctx).getLong("bed.told", 0L)
+        if (!com.handytools.app.tools.notice.Booking.fresh(last, now)) return
+        prefs(ctx).edit().putLong("bed.told", now).apply(); notify(ctx)
     }
 
     fun notify(ctx: Context, test: Boolean = false) {
@@ -451,6 +458,6 @@ object Bedtime {
 class BedtimeReceiver : BroadcastReceiver() {
     companion object { const val NUDGE = "com.tenzy.rest.BEDTIME" }
     override fun onReceive(ctx: Context, intent: Intent) {
-        runCatching { if (intent.action == NUDGE && Bedtime.on(ctx)) Bedtime.notify(ctx); Bedtime.arm(ctx) }
+        runCatching { if (intent.action == NUDGE && Bedtime.on(ctx)) Bedtime.notifyOnce(ctx); Bedtime.arm(ctx) }
     }
 }

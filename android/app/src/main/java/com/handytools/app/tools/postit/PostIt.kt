@@ -229,7 +229,7 @@ object PostIt {
     /** Copies the caption (with the platform's tags). Returns the words copied, "" if there were none. */
     fun copyCaption(ctx: Context, caption: String, p: Platform): String {
         val words = caption(caption, p)
-        if (words.isNotEmpty()) (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager)?.setPrimaryClip(ClipData.newPlainText("caption", words))
+        if (words.isNotEmpty()) com.handytools.app.tools.LongCopy.copy(ctx, "caption", words)
         return words
     }
 

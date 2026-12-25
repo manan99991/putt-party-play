@@ -1,5 +1,6 @@
-• Medicine reminders stay set for weekly medicines, ones that start later, and after an update or restart
-• Videos you share no longer carry where they were filmed
-• Hide faces and location on videos now removes the place
-• Events keep the time you said, like "at noon"
-• Asking for the last minute of a video keeps the last minute, in every language
+• Tap a notification and land on what it made: the collage, the film, the smaller videos, the bill
+• One summary a day for all your autoruns, with only what's new since the last run
+• Choose per autorun: look first, or let Tenzy finish it for you (sheet, photos, videos, Downloads)
+• Describe it checks with you when your words rule something out
+• Medicine, diary and bedtime reminders ring even on a phone left still
+• Free up space and Shrink videos: clearer strengths, and the page you left comes back after a settings change

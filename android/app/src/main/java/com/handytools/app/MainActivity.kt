@@ -139,8 +139,9 @@ class MainActivity : ComponentActivity() {
             com.handytools.app.tools.builder.ToolReminders.pendingPhoto = intent.getStringExtra("photo")?.let { android.net.Uri.parse(it) }?.takeIf { it.scheme == "content" }
             com.handytools.app.tools.builder.ToolReminders.pending = id
         }
-        intent.getStringExtra("autorun")?.let { com.handytools.app.tools.autoruns.Autoruns.pending = it }   // a tapped autorun notification
+        intent.getStringExtra("autorun")?.let { com.handytools.app.tools.autoruns.Autoruns.pendingReady = intent.getBooleanExtra("ready", false); com.handytools.app.tools.autoruns.Autoruns.pending = it }   // a tapped autorun notification
         importTool(intent)
+        if (intent.getBooleanExtra("findBig", false)) com.handytools.app.tools.reclaim.ShrinkOpen.find = true   // a tapped "lots of big videos" reminder starts the search
         if (intent.hasExtra("doctab")) com.handytools.app.tools.power.DocsOpenTab.tab = intent.getIntExtra("doctab", 0)   // a tapped bill reminder opens the Scan tab
         val routeExtra = landing(intent.getStringExtra("route"))
         // Pro-preview unlock exists ONLY for the CI screenshot capture and is compiled out of
@@ -348,6 +349,7 @@ class MainActivity : ComponentActivity() {
                     composable("memory") { MemoryScreen() }
                     composable("lens") { LensScreen() }
                     composable("shrinkvideos") { com.handytools.app.tools.shrink.ShrinkScreen(videos = true) }
+                    composable("billdue") { com.handytools.app.tools.power.BillDueScreen(onOpen = { openTool(it) }) }
                     composable("shrinkphotos") { com.handytools.app.tools.shrink.ShrinkScreen(videos = false) }
                     composable("storage") { StorageScreen(onOpen = { openTool(it) }) }
                     // Group launchers: one tile that opens a list of its folded-in tools.
@@ -437,8 +439,9 @@ class MainActivity : ComponentActivity() {
             com.handytools.app.tools.builder.ToolReminders.pendingPhoto = intent.getStringExtra("photo")?.let { android.net.Uri.parse(it) }?.takeIf { it.scheme == "content" }
             com.handytools.app.tools.builder.ToolReminders.pending = id
         }
-        intent.getStringExtra("autorun")?.let { com.handytools.app.tools.autoruns.Autoruns.pending = it }   // a tapped autorun notification
+        intent.getStringExtra("autorun")?.let { com.handytools.app.tools.autoruns.Autoruns.pendingReady = intent.getBooleanExtra("ready", false); com.handytools.app.tools.autoruns.Autoruns.pending = it }   // a tapped autorun notification
         importTool(intent)
+        if (intent.getBooleanExtra("findBig", false)) com.handytools.app.tools.reclaim.ShrinkOpen.find = true   // a tapped "lots of big videos" reminder starts the search
         if (intent.hasExtra("doctab")) com.handytools.app.tools.power.DocsOpenTab.tab = intent.getIntExtra("doctab", 0)   // a tapped bill reminder opens the Scan tab
         val routeExtra = landing(intent.getStringExtra("route"))
         if (routeExtra == "homepro" && com.handytools.app.BuildConfig.DEBUG) HandyApp.instance.billing.setPreviewPremium(true)

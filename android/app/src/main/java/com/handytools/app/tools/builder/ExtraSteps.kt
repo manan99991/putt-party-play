@@ -78,7 +78,9 @@ object ExtraSteps {
         val b = step.block
         val ctx: Context = HandyApp.instance
         fun stop(why: String): Outcome = Outcome.Stopped(why)
-        fun fail(): Outcome = Outcome.Stopped(com.handytools.app.I18n.f("%@ couldn't finish. Try again.", b.title))
+        // A damaged video is said to be damaged, in plain words, never "try again".
+        fun fail(): Outcome = Outcome.Stopped((input as? Payload.Clip)?.let { c -> runCatching { com.handytools.app.tools.DamagedFile.why(com.handytools.app.HandyApp.instance, c.uri, com.handytools.app.HandyApp.instance.contentResolver.getType(c.uri) ?: "video/mp4", "") }.getOrNull() }?.let { com.handytools.app.I18n.t(it) }
+            ?: com.handytools.app.I18n.f("%@ couldn't finish. Try again.", b.title))
         fun clip(f: File): Outcome = Outcome.Done(Payload.Clip(Uri.fromFile(f)))
 
         return try {

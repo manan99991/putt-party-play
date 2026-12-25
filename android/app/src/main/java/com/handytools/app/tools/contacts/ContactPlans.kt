@@ -90,7 +90,7 @@ object ContactPlans {
             b.addAction(0, I18n.t("Directions"), PendingIntent.getActivity(ctx, BASE + 3000 + n,
                 Intent(Intent.ACTION_VIEW, Uri.parse("google.navigation:q=" + Uri.encode(a))).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), flags))
         }
-        runCatching { nm.notify(BASE + 4000 + n, b.build()) }
+        runCatching { com.handytools.app.tools.notice.Notices.send(ctx, com.handytools.app.tools.notice.Notices.Kind.CONTACTS, CHANNEL, BASE + 4000 + n, b.build()) }
     }
 
     /** The calendar's own "new event" screen, filled in: the person sees it and taps Save to keep it. */

@@ -5,7 +5,9 @@ import org.junit.Test
 
 /** From a sentence to what is shown: the question, the numbered plan, what isn't included and the nearest tools (23 Dec). */
 class DescribeTest {
-    private fun plan(s: String) = Describe.read(s) as? Describe.Said.Plan ?: throw AssertionError("no plan for: $s, but ${Describe.read(s)::class.simpleName}")
+    /** The plan, or, when the safety rule asks first because the words may rule out a step, the plan as it stands that the question offers. */
+    private fun offered(s: String): Describe.Said.Plan? = when (val r = Describe.read(s)) { is Describe.Said.Plan -> r; is Describe.Said.Ask -> r.plans.lastOrNull { it.second != null }?.second; else -> null }
+    private fun plan(s: String) = offered(s) ?: throw AssertionError("no plan for: $s, but ${Describe.read(s)::class.simpleName}")
     private fun said(s: String) = Describe.lines(plan(s).chain).map { it.text }
 
     @Test fun aPlanSaysWhichWayAndHowMuch() {
@@ -38,6 +40,33 @@ class DescribeTest {
         ask("pdf password").let { assertEquals(Block.PDF_LOCK, plan(it.first.second).chain.steps.single().block); assertEquals("pdfprotect", (Describe.read(it.second!!.second) as Describe.Said.Own).route) }
         // An answer is never asked about again.
         for (s in listOf("split pdf pages 3-5", "video sound", "first 20 seconds of my video", "pdf password", "faces in my photo", "photo location", "background of my photo")) ask(s).let { q -> listOfNotNull(q.first, q.second).forEach { assertNull("asked twice: " + it.second, Describe.question(it.second)) } }
+    }
+
+    /** 25 Dec: "découpe" (French for cut, as people say it to a video) was read as keep-only, never asked, while "coupe", "corta" and "cut" were. */
+    @Test fun frenchDecoupeIsAskedLikeEveryOtherLanguage() {
+        for (s in listOf("découpe les 10 premières secondes de ma vidéo", "découper les 10 dernières secondes de ma vidéo", "découpez les 10 premières secondes de ma vidéo", "coupe les 10 premières secondes de ma vidéo", "corta los primeros 10 segundos de mi video", "cut the first 10 seconds of my video")) {
+            val q = Describe.read(s) as? Describe.Said.Ask ?: throw AssertionError("not asked: $s, but ${Describe.read(s)::class.simpleName}")
+            assertEquals(s, "Which part do you want to keep?", q.question)
+            val last = "dernières" in s
+            assertEquals(s, listOf(if (last) "Keep only the last 10 seconds" else "Keep only the first 10 seconds"), said(q.first.second))
+            assertEquals(s, "video", (Describe.read(q.second!!.second) as Describe.Said.Own).route)
+        }
+    }
+
+    /** 25 Dec, the iPhone's way: "unblur my photo" makes a soft photo sharper (Enhance), covered faces can't come back, and colouring an old photo is said
+     *  to be missing with the photo tools offered — never the Cleaner or "About my phone" because the word "old" was there. */
+    @Test fun colourAnOldPhotoAndRemoveTheBlurGoTheRightWay() {
+        for (s in listOf("unblur my photo", "remove the blur from my photo", "remove blur from this picture", "fix my blurry photo", "sharpen my photo"))
+            assertEquals(s, listOf(Block.ENHANCE), plan(s).chain.steps.map { it.block })
+        assertEquals(listOf(Block.ENHANCE, Block.SHRINK), plan("remove the blur from my photo and make it smaller").chain.steps.map { it.block })
+        for (s in listOf("unblur the faces in my photo", "show the faces in my photo")) (Describe.read(s) as? Describe.Said.None ?: throw AssertionError("not refused: $s")).let { assertTrue(s, it.cannot.any { c -> "blurred" in c }); assertTrue(s, "scrubber" in it.near) }
+        for (s in listOf("delete blurry photos", "remove blurry photos", "find blurry photos and delete them")) assertEquals(s, "cleanup", (Describe.read(s) as Describe.Said.Own).route)
+        for (s in listOf("colour my old photo", "color my old photo", "colorize my old photo", "make my old photo colour", "bring colour back to my old photo", "colour this old black and white photo")) {
+            val n = Describe.read(s) as? Describe.Said.None ?: throw AssertionError("not said: $s, but ${Describe.read(s)::class.simpleName}")
+            assertEquals(s, listOf("adding color to a black and white photo"), n.cannot)
+            assertEquals(s, "media", n.near.first()); assertTrue(s + " " + n.near, n.near.none { it in setOf("cleanup", "myphone", "videofx", "colorvision") })
+        }
+        plan("colour my old photo and shrink it").let { p -> assertEquals(listOf(Block.SHRINK), p.chain.steps.map { it.block }); assertEquals(listOf("adding color to a black and white photo"), p.not); assertTrue(p.near.toString(), "cleanup" !in p.near) }
     }
 
     @Test fun clearWordsAreNeverAskedAbout() {
@@ -194,7 +223,7 @@ class DescribeTest {
         for ((ask, part) in listOf("summarise my pdf but leave out the prices" to "leave out the prices", "trim my video to 10 seconds and don't lose the end" to "don't lose the end", "translate my pdf to French but keep the names" to "keep the names", "shrink my pdf without changing the order" to "without changing the order"))
             asked(ask).let { q -> assertTrue("$ask: ${q.question}", part in q.question); assertTrue("without it, it's a plan: ${q.first.second}", Describe.read(q.first.second) is Describe.Said.Plan); assertFalse(part in q.first.second) }
         for (ask in listOf("make my photo smaller but don't crop it", "make a pdf from my photos, not a video", "convert my photo to png, not jpg", "make my pdf smaller and don't send it", "make my photo no more than 3 MB", "blur the faces but not the number plates in my photo", "haz mi foto más pequeña sin recortarla", "mach mein Foto kleiner, aber nicht zuschneiden"))
-            assertTrue("it has its place: $ask", Describe.read(ask) is Describe.Said.Plan)
+            assertTrue("it has its place: $ask", offered(ask) != null)
     }
     @Test fun aNoIsHeardInEveryLanguage() {
         for (no in listOf("don't translate it", "sin sonido", "no lo recortes", "sans le son", "ne le coupe pas", "nicht zuschneiden", "ohne Ton", "non tagliarlo", "senza audio", "não corte", "sem som", "आवाज़ मत हटाओ", "音は消さないで", "切り取らないで", "不要去掉声音", "别裁剪")) assertEquals(no, 1, PlanDont.parts(no).size)
