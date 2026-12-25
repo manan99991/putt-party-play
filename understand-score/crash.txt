@@ -1,4 +1,4 @@
-SettingsSearchReindexService-2026-12-25-040835.ips {'codes': '0x0000000000000001, 0x00000001c1694914', 'rawCodes': [1, 7539869972], 'type': 'EXC_BREAKPOINT', 'signal': 'SIGTRAP'} {'flags': 0, 'code': 5, 'namespace': 'SIGNAL', 'indicator': 'Trace/BPT trap: 5', 'byProc': 'exc handler', 'byPid': 44449} None
+SettingsSearchReindexService-2026-12-25-092535.ips {'codes': '0x0000000000000001, 0x00000001c1694914', 'rawCodes': [1, 7539869972], 'type': 'EXC_BREAKPOINT', 'signal': 'SIGTRAP'} {'flags': 0, 'code': 5, 'namespace': 'SIGNAL', 'indicator': 'Trace/BPT trap: 5', 'byProc': 'exc handler', 'byPid': 46298} None
    libswiftCore.dylib _assertionFailure(_:_:file:line:flags:)  
    libswiftXPC.dylib __XPC_INTERNAL_CRASH__(_:file:line:)  
    libswiftXPC.dylib __XPC_API_MISUSE__(_:file:line:)  
@@ -9,7 +9,7 @@ SettingsSearchReindexService-2026-12-25-040835.ips {'codes': '0x0000000000000001
    XPCDistributed <deduplicated_symbol>  
    XPCDistributed <deduplicated_symbol>  
    libswift_Concurrency.dylib completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*)  
-intelligencetasksd-2026-12-25-040853.ips {'codes': '0x0000000000000001, 0x00000001c1694914', 'rawCodes': [1, 7539869972], 'type': 'EXC_BREAKPOINT', 'signal': 'SIGTRAP'} {'flags': 0, 'code': 5, 'namespace': 'SIGNAL', 'indicator': 'Trace/BPT trap: 5', 'byProc': 'exc handler', 'byPid': 45310} None
+intelligencetasksd-2026-12-25-092624.ips {'codes': '0x0000000000000001, 0x00000001c1694914', 'rawCodes': [1, 7539869972], 'type': 'EXC_BREAKPOINT', 'signal': 'SIGTRAP'} {'flags': 0, 'code': 5, 'namespace': 'SIGNAL', 'indicator': 'Trace/BPT trap: 5', 'byProc': 'exc handler', 'byPid': 48425} None
    libswiftCore.dylib _assertionFailure(_:_:file:line:flags:)  
    libswiftXPC.dylib __XPC_INTERNAL_CRASH__(_:file:line:)  
    libswiftXPC.dylib __XPC_API_MISUSE__(_:file:line:)  
@@ -19,7 +19,7 @@ intelligencetasksd-2026-12-25-040853.ips {'codes': '0x0000000000000001, 0x000000
    IntelligenceTasksEngine None  
    IntelligenceTasksEngine None  
    libswift_Concurrency.dylib completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*)  
-intelligencetasksd-2026-12-25-041133.ips {'codes': '0x0000000000000001, 0x00000001c1694914', 'rawCodes': [1, 7539869972], 'type': 'EXC_BREAKPOINT', 'signal': 'SIGTRAP'} {'flags': 0, 'code': 5, 'namespace': 'SIGNAL', 'indicator': 'Trace/BPT trap: 5', 'byProc': 'exc handler', 'byPid': 53130} None
+intelligencetasksd-2026-12-25-092906.ips {'codes': '0x0000000000000001, 0x00000001c1694914', 'rawCodes': [1, 7539869972], 'type': 'EXC_BREAKPOINT', 'signal': 'SIGTRAP'} {'flags': 0, 'code': 5, 'namespace': 'SIGNAL', 'indicator': 'Trace/BPT trap: 5', 'byProc': 'exc handler', 'byPid': 56429} None
    libswiftCore.dylib _assertionFailure(_:_:file:line:flags:)  
    libswiftXPC.dylib __XPC_INTERNAL_CRASH__(_:file:line:)  
    libswiftXPC.dylib __XPC_API_MISUSE__(_:file:line:)  

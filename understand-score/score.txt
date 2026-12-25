@@ -1,52 +1,53 @@
-2026-12-25 03:57:12.439307+0000 HandyTools[19516:55905] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNConnectionErrorDomain Code=1014 "LNConnectionErrorCodeOperationFailure" UserInfo={NSLocalizedDescription=LNConnectionErrorCodeOperationFailure, NSLocalizedFailureReason=timeout}
-Test Case '-[HandyToolsTests.WhatIsItPageTests testAPhotoBecomesAPageForPDFToolsAndAPDFBecomesWords]' passed (0.321 seconds).
-Test Case '-[HandyToolsTests.WhatIsItPageTests testAPileIsNamedOnlyByWhatWasCounted]' passed (0.004 seconds).
-Test Case '-[HandyToolsTests.WhatIsItPageTests testEveryJobOnTheMapIsRealAndCanBeOpened]' passed (1.719 seconds).
-Test Case '-[HandyToolsTests.WhatIsItPageTests testEveryToolThatTakesATypeIsReachableOnce]' passed (0.021 seconds).
-SHOW|memory one photo|before 50 MB, most 213 MB, so 163 MB for the look|6843 ms|receipt
-SHOW|memory one photo again|before 194 MB, most 236 MB, so 42 MB for the look|6296 ms|receipt
-2026-12-25 04:00:18.172271+0000 HandyTools[19516:78057] [Context] [PREFLIGHTING] context 0x1241bb000: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6010 "Timed out waiting for model to be loaded." UserInfo={NSDescription=Timed out waiting for model to be loaded.}
-2026-12-25 04:00:19.809590+0000 HandyTools[19516:78063] [ANMSHOW|memory the Share sheet's look|before 216 MB, most 243 MB, so 27 MB
-2026-12-25 04:00:33.171781+0000 HandyTools[19516:78063] [Context] [PREFLIGHTING] context 0x1241bb000: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6010 "Timed out waiting for model to be loaded." UserInfo={NSDescription=Timed out waiting for model to be loaded.}
-2026-12-25 04:00:33.780677+0000 HandyTools[19516:77995] [Inference] E5RTNetwork: unable to compile network: /var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.PuU0am/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivaSHOW|fifty|50 photos
-SHOW|memory opening fifty photos|before 222 MB, most 225 MB, so 3 MB
-2026-12-25 04:00:36.519494+0000 HandyTools[19516:77995] [Context] [PREFLIGHTING] context 0x1241bb000: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-25 04:00:39.380471+0000 HandyTools[19516:78684] [Context] [PREFLIGHTING] context 0x1241bb000: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-25 04:00:43.127957+0000 HandyTools[19516:78675] [Context] [PREFLIGHTING] context 0x1241bb000: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compileSHOW|memory fifty photos|before 223 MB, most 243 MB, so 20 MB for the look|14951 ms|receipt
-2026-12-25 04:00:51.165599+0000 HandyTools[19516:78765] [Context] [PREFLIGHTING] context 0x1241bb000: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-Test Case '-[HandyToolsTests.WhatIsItPageTests testLongNamesGetTheirOwnRow]' passed (0.008 seconds).
+2026-12-25 09:14:23.799938+0000 HandyTools[21019:60636] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNConnectionErrorDomain Code=1014 "LNConnectionErrorCodeOperationFailure" UserInfo={NSLocalizedDescription=LNConnectionErrorCodeOperationFailure, NSLocalizedFailureReason=timeout}
+Test Case '-[HandyToolsTests.WhatIsItPageTests testAPhotoBecomesAPageForPDFToolsAndAPDFBecomesWords]' passed (0.519 seconds).
+Test Case '-[HandyToolsTests.WhatIsItPageTests testAPileIsNamedOnlyByWhatWasCounted]' passed (0.005 seconds).
+Test Case '-[HandyToolsTests.WhatIsItPageTests testEveryJobOnTheMapIsRealAndCanBeOpened]' passed (1.267 seconds).
+Test Case '-[HandyToolsTests.WhatIsItPageTests testEveryToolThatTakesATypeIsReachableOnce]' passed (0.015 seconds).
+SHOW|memory one photo|before 49 MB, most 200 MB, so 151 MB for the look|5045 ms|receipt
+SHOW|memory one photo again|before 181 MB, most 247 MB2026-12-25 09:17:01.486638+0000 HandyTools[21019:76825] [ANMD] Timed out waiting for model to be loaded.
+2026-12-25 09:17:04.314476+0000 HandyTools[21019:76825] [Context] [PREFLIGHTING] context 0x1239797a0: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6010 "Timed out waiting for model to be loaded." UserInfo={NSDescription=Timed out waiting for model to be loaded.}
+2026-12-25 09:17:04.569034+0000 HandyTools[21019:77155] [Context] [PREFLIGHTING] context 0x1239797a0: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6010 "Timed out waiting for model to be loaded." UserInfo={NSDescription=Timed out waiting for model to be loaded.}
+SHOW|memory the Share sheet's look|before 218 MB, most 244 MB, so 26 MB
+SHOW|fifty|50 photos
+SHOW|memory opening fifty photos|before 219 MB, most 221 MB, so 2 MB
+2026-12-25 09:17:14.882615+0000 HandyTools[21019:77149] [Context] [PREFLIGHTING] context 0x1239797a0: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6010 "Timed out waiting for model to be loaded." UserInfo={NSDescription=Timed out waiting for model to be loaded.}
+2026-12-25 09:17:17.753046+0000 HandyTools[21019:77719] [Context] [PREFLIGHTING] context 0x1239797a0: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6010 "Timed out waiting for model to be loaded." UserInfo={NSDescription=Timed out waiting for model to be loaded.}
+SHOW|memory fifty photos|before 219 MB, most 241 MB, so 22 MB for the look|11560 ms|receipt
+2026-12-25 09:17:24.273437+0000 HandyTools[21019:77153] [Context] [PREFLIGHTING] context 0x1239797a0: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6010 "Timed out waiting for model to be loaded." UserInfo={NSDescription=Timed out waiting for model to be loaded.}
+2026-12-25 09:17:24.371811+0000 HandyTools[21019:60721] [Context] [PREFLIGHTING] context 0x1239797a0: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+Test Case '-[HandyToolsTests.WhatIsItPageTests testLongNamesGetTheirOwnRow]' passed (0.006 seconds).
 SHOW|reader|21 lines
 SHOW|film|true
 SHOW|bill-yes|start
 SHOW|bill-yes|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 12.0, right: 0.0)
-2026-12-25 04:01:43.219108+0000 HandyTools[27857:83713] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6010 "Timed out waiting for model to be loaded." UserInfo={NSDescription=Timed out waiting for model to be loaded.}
-2026-12-25 04:01:43.825041+0000 HandyTools[27857:83719] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:18:55.701595+0000 HandyTools[28557:82654] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6010 "Timed out waiting for model to be loaded." UserInfo={NSDescription=Timed out waiting for model to be loaded.}
+2026-12-25 09:18:56.976698+0000 HandyTools[28557:86111] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 SHOW|bill-yes|done
 SHOW|message-time|start
 SHOW|message-time|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 12.0, right: 0.0)
 SHOW|message-time|done
 SHOW|mixed|start
 SHOW|mixed|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 12.0, right: 0.0)
-2026-12-25 04:02:18.765338+0000 HandyTools[27857:85957] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-25 04:02:21.316307+0000 HandyTools[27857:85948] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-25 04:02:21.327777+0000 HandyTools[27857:85950] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-25 04:02:21.464535+0000 HandyTools[27857:83711] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-25 04:02:26.996061+0000 HandyTools[27857:85952] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:19:25.822855+0000 HandyTools[28557:86192] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:19:25.646743+0000 HandyTools[28557:89757] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:19:28.886070+0000 HandyTools[28557:89760] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:19:32.099926+0000 HandyTools[28557:82658] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:19:39.657095+0000 HandyTools[28557:89748] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 SHOW|mixed|done
 SHOW|bill|start
 SHOW|bill|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 12.0, right: 0.0)
-2026-12-25 04:03:30.356803+0000 HandyTools[27857:85946] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-25 04:03:30.274813+0000 HandyTools[27857:90951] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:20:43.047998+0000 HandyTools[28557:86097] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:20:43.048166+0000 HandyTools[28557:82614] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 SHOW|bill|done
 SHOW|contract|start
 SHOW|contract|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 12.0, right: 0.0)
 SHOW|contract|done
 SHOW|receipts|start
 SHOW|receipts|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 12.0, right: 0.0)
-2026-12-25 04:04:05.538474+0000 HandyTools[27857:92171] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-25 04:04:11.004098+0000 HandyTools[27857:92170] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-25 04:04:13.590256+0000 HandyTools[27857:92189] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-25 04:04:13.818798+0000 HandyTools[27857:92173] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:21:12.179781+0000 HandyTools[28557:89752] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:21:16.375283+0000 HandyTools[28557:89754] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:21:17.376095+0000 HandyTools[28557:89748] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:21:19.461189+0000 HandyTools[28557:89749] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 SHOW|receipts|done
 SHOW|message|start
 SHOW|message|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 12.0, right: 0.0)
@@ -56,18 +57,18 @@ SHOW|video|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 1
 SHOW|video|done
 SHOW|bill|start
 SHOW|bill|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 34.0, right: 0.0)
-2026-12-25 04:05:48.021293+0000 HandyTools[27857:92189] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-25 04:05:48.277012+0000 HandyTools[27857:90952] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:22:58.355597+0000 HandyTools[28557:108661] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:22:58.620232+0000 HandyTools[28557:108663] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 SHOW|bill|done
 SHOW|contract|start
 SHOW|contract|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 34.0, right: 0.0)
 SHOW|contract|done
 SHOW|receipts|start
 SHOW|receipts|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 34.0, right: 0.0)
-2026-12-25 04:06:18.384986+0000 HandyTools[27857:105626] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-25 04:06:18.801276+0000 HandyTools[27857:105626] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-25 04:06:22.545117+0000 HandyTools[27857:105622] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-25 04:06:25.959794+0000 HandyTools[27857:105620] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:23:28.837768+0000 HandyTools[28557:108660] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:23:29.201243+0000 HandyTools[28557:111648] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:23:33.435785+0000 HandyTools[28557:111648] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:23:36.818915+0000 HandyTools[28557:111650] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 SHOW|receipts|done
 SHOW|message|start
 SHOW|message|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 34.0, right: 0.0)
@@ -77,43 +78,43 @@ SHOW|video|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 3
 SHOW|video|done
 SHOW|real-receipts|start
 SHOW|real-receipts|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 12.0, right: 0.0)
-2026-12-25 04:08:05.582357+0000 HandyTools[27857:118705] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-25 04:08:07.915063+0000 HandyTools[27857:118715] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-25 04:08:08.442451+0000 HandyTools[27857:118715] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-25 04:08:10.055107+0000 HandyTools[27857:118714] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-25 04:08:12.728833+0000 HandyTools[27857:105727] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-25 04:08:16.361812+0000 HandyTools[27857:101881] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-25 04:08:20.208518+0000 HandyTools[27857:101881] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-25 04:08:23.749325+0000 HandyTools[27857:118712] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-25 04:08:27.122964+0000 HandyTools[27857:118705] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:25:15.948122+0000 HandyTools[28557:125387] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:25:18.138545+0000 HandyTools[28557:89756] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:25:18.788175+0000 HandyTools[28557:89756] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:25:20.600597+0000 HandyTools[28557:125386] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:25:23.997083+0000 HandyTools[28557:89756] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:25:28.314719+0000 HandyTools[28557:125382] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:25:33.066378+0000 HandyTools[28557:125388] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:25:37.443594+0000 HandyTools[28557:125381] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:25:41.940740+0000 HandyTools[28557:125380] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 SHOW|real-receipts|done
 SHOW|menu-de|start
 SHOW|menu-de|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 12.0, right: 0.0)
-2026-12-25 04:09:22.234130+0000 HandyTools[27857:127425] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-25 04:09:22.425882+0000 HandyTools[27857:127424] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:26:33.038203+0000 HandyTools[28557:89756] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:26:33.285389+0000 HandyTools[28557:133649] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 SHOW|menu-de|done
 SHOW|form-ja|start
 SHOW|form-ja|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 12.0, right: 0.0)
-2026-12-25 04:09:37.578126+0000 HandyTools[27857:128916] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-25 04:09:37.790057+0000 HandyTools[27857:127433] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:26:48.398127+0000 HandyTools[28557:135531] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:26:48.643824+0000 HandyTools[28557:133666] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 SHOW|form-ja|done
 SHOW|scam|start
 SHOW|scam|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 12.0, right: 0.0)
-2026-12-25 04:09:52.288381+0000 HandyTools[27857:130625] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-25 04:09:52.442570+0000 HandyTools[27857:130626] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:27:03.383678+0000 HandyTools[28557:136410] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:27:03.563169+0000 HandyTools[28557:133666] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 SHOW|scam|done
-Test Case '-[HandyToolsTests.WhatIsItPageTests testPagePictures]' passed (530.009 seconds).
+Test Case '-[HandyToolsTests.WhatIsItPageTests testPagePictures]' passed (523.392 seconds).
 OPEN|a.jpg
-2026-12-25 04:10:09.458863+0000 HandyTools[27857:130622] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-25 04:10:09.699751+0000 HandyTools[27857:130626] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:27:22.098991+0000 HandyTools[28557:138240] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:27:22.279397+0000 HandyTools[28557:138244] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 OPEN|a.png
-2026-12-25 04:10:10.681534+0000 HandyTools[27857:132727] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:27:23.284681+0000 HandyTools[28557:138241] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 OPEN|a.pdf
 OPEN|a.wav
-2026-12-25 04:10:12.113643+0000 HandyTools[27857:132725] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:27:25.027119+0000 HandyTools[28557:138378] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 OPEN|a.txt
 OPEN|a.csv
-OPEN|sample-B2D569.mov
+OPEN|sample-419FBA.mov
 OPEN|empty jpg
 OPEN|junk jpg
 OPEN|empty heic
@@ -160,11 +161,11 @@ OPEN|empty
 OPEN|junk 
 OPEN|missing
 OPEN|two photos
-2026-12-25 04:10:51.359027+0000 HandyTools[27857:137880] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:28:04.300163+0000 HandyTools[28557:144094] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 OPEN|a photo and a PDF
+2026-12-25 09:28:04.803007+0000 HandyTools[28557:144094] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 OPEN|words Hi Sam, 
 OPEN|words https://
-2026-12-25 04:10:53.858646+0000 HandyTools[27857:137885] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 OPEN|words +1 212 5
 OPEN|words 1Z999AA1
 OPEN|voice.mp4
@@ -174,32 +175,35 @@ OPEN|letter.rtf
 OPEN|conf.json
 OPEN|page.html
 OPEN|IMG_0042
-2026-12-25 04:11:01.412083+0000 HandyTools[27857:137885] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:28:14.392719+0000 HandyTools[28557:133647] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:28:14.583990+0000 HandyTools[28557:138240] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 OPEN|sheet.xls
-2026-12-25 04:11:01.864734+0000 HandyTools[27857:137872] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 OPEN|report.zip
 OPEN|draw.svg
+OPEN|z25-mixed.zip
 OPEN|note.jpg
 OPEN|report.doc
 OPEN|movie.jpg
 OPEN|sticker.webp
-2026-12-25 04:11:07.002329+0000 HandyTools[27857:137883] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-25 04:11:07.119965+0000 HandyTools[27857:137876] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:28:20.830640+0000 HandyTools[28557:145428] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:28:21.058413+0000 HandyTools[28557:133647] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+OPEN|z25-one-word-stored.zip
 OPEN|archive.pdf
 OPEN|half.docx
 OPEN|beach.heic
-2026-12-25 04:11:09.455931+0000 HandyTools[27857:137884] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-25 04:11:09.777917+0000 HandyTools[27857:137876] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:28:24.186469+0000 HandyTools[28557:145428] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:28:24.365461+0000 HandyTools[28557:145425] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 OPEN|photo-really-webp.jpg
-2026-12-25 04:11:10.558855+0000 HandyTools[27857:137897] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-25 04:11:10.783676+0000 HandyTools[27857:137897] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:28:25.292797+0000 HandyTools[28557:144094] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 OPEN|old.avi
+2026-12-25 09:28:25.719388+0000 HandyTools[28557:145426] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 OPEN|photo-really-png.jpg
-2026-12-25 04:11:12.340914+0000 HandyTools[27857:132748] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-25 04:11:12.559847+0000 HandyTools[27857:137897] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:28:26.736947+0000 HandyTools[28557:144094] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 OPEN|book.epub
+2026-12-25 09:28:27.392701+0000 HandyTools[28557:145485] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 OPEN|nokia.3gp
 OPEN|things.zip
+OPEN|z25-words-stored.zip
 OPEN|flash.flv
 OPEN|tv.ts
 OPEN|plan.docx
@@ -207,17 +211,18 @@ OPEN|book.bin
 OPEN|utf16.txt
 OPEN|backup.dat
 OPEN|shot.png
-2026-12-25 04:11:20.556065+0000 HandyTools[27857:140132] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-25 04:11:20.746820+0000 HandyTools[27857:140129] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:28:35.607351+0000 HandyTools[28557:147384] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:28:35.820083+0000 HandyTools[28557:145426] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 OPEN|half.zip
 OPEN|movie.bin
 OPEN|scan-of-paper.jpg
 OPEN|nothing.jpg
 OPEN|track.opus
+OPEN|z25-real.docx
 OPEN|note.txt
 OPEN|moving.jpg
-2026-12-25 04:11:26.496912+0000 HandyTools[27857:140828] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-25 04:11:26.667216+0000 HandyTools[27857:140825] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:28:42.353706+0000 HandyTools[28557:147776] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:28:42.554408+0000 HandyTools[28557:133647] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 OPEN|web.webm
 OPEN|film.mkv
 OPEN|document
@@ -226,15 +231,17 @@ OPEN|locked.zip
 OPEN|README
 OPEN|data.csv
 OPEN|nothing.pdf
+OPEN|z25-pdfs-stored.zip
 OPEN|site.webloc
 OPEN|holiday.jpg
-2026-12-25 04:11:34.660209+0000 HandyTools[27857:142175] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-25 04:11:34.890988+0000 HandyTools[27857:142178] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:28:51.477672+0000 HandyTools[28557:149616] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:28:51.580677+0000 HandyTools[28557:149616] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 OPEN|plan.odt
 OPEN|walk.pdf
 OPEN|locked.pdf
 OPEN|words.pdf
 OPEN|voice.txt
+OPEN|z25-one-word-packed.zip
 OPEN|sound.mp4
 OPEN|memo.m4a
 OPEN|logs.gz
@@ -248,16 +255,17 @@ OPEN|camcorder.vob
 OPEN|half.pdf
 OPEN|fair.ics
 OPEN|scan.tiff
-2026-12-25 04:11:49.353052+0000 HandyTools[27857:140129] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-25 04:11:49.538626+0000 HandyTools[27857:145016] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:29:07.191025+0000 HandyTools[28557:149614] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:29:07.343132+0000 HandyTools[28557:150752] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 OPEN|photo-really-heic.jpg
-2026-12-25 04:11:50.403120+0000 HandyTools[27857:145085] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:29:08.419577+0000 HandyTools[28557:150752] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 OPEN|clip.mp4
-2026-12-25 04:11:50.887528+0000 HandyTools[27857:145015] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:29:08.862747+0000 HandyTools[28557:149612] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+OPEN|z25-word-named-zip.zip
 OPEN|track.flac
 OPEN|old.bmp
-2026-12-25 04:11:52.722630+0000 HandyTools[27857:145019] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-25 04:11:52.896271+0000 HandyTools[27857:145015] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:29:11.350526+0000 HandyTools[28557:133647] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:29:11.553284+0000 HandyTools[28557:150808] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 OPEN|phone.amr
 OPEN|odd.xyz
 OPEN|ringtone
@@ -266,31 +274,32 @@ OPEN|table.tsv
 OPEN|invoice.txt
 OPEN|mail.eml
 OPEN|party.gif
-2026-12-25 04:11:59.843885+0000 HandyTools[27857:145406] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:29:17.934852+0000 HandyTools[28557:150833] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-25 09:29:18.124805+0000 HandyTools[28557:149615] [Context] [PREFLIGHTING] context 0x12e25c540: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 OPEN|anna.vcf
-2026-12-25 04:11:59.956484+0000 HandyTools[27857:145406] [Context] [PREFLIGHTING] context 0x12de3b480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 OPEN|oldplan-noend
+OPEN|z25-words-packed.zip
 OPEN|clip.mov
 OPEN|oldplan.doc
 OPEN|song.mp3
 OPEN|picture.pdf
 OPEN|talk
-SHOW|opened|142 of 143, most memory 373 MB
-Test Case '-[HandyToolsTests.WhatIsItPageTests testThePageOpensForEveryKindOfFile]' passed (119.025 seconds).
-Test Case '-[HandyToolsTests.WhatIsItPageTests testWhatAMessageHasInIt]' passed (0.023 seconds).
-Test Case '-[HandyToolsTests.WhatIsItPageTests testYesMakesItSureAtOnce]' passed (0.012 seconds).
-SHOW|fifty at 900|10 held|-1 MB more
+SHOW|opened|150 of 151, most memory 368 MB
+Test Case '-[HandyToolsTests.WhatIsItPageTests testThePageOpensForEveryKindOfFile]' passed (127.174 seconds).
+Test Case '-[HandyToolsTests.WhatIsItPageTests testWhatAMessageHasInIt]' passed (0.058 seconds).
+Test Case '-[HandyToolsTests.WhatIsItPageTests testYesMakesItSureAtOnce]' passed (0.020 seconds).
+SHOW|fifty at 900|10 held|0 MB more
 SHOW|fifty at 900|20 held|0 MB more
 SHOW|fifty at 900|30 held|0 MB more
-SHOW|fifty at 900|40 held|1 MB more
-SHOW|fifty at 900|50 held|2 MB more
+SHOW|fifty at 900|40 held|0 MB more
+SHOW|fifty at 900|50 held|1 MB more
 SHOW|fifty at 2048|10 held|1 MB more
-SHOW|fifty at 2048|20 held|4 MB more
-SHOW|fifty at 2048|30 held|6 MB more
-SHOW|fifty at 2048|40 held|7 MB more
-SHOW|fifty at 2048|50 held|7 MB more
-Test Case '-[HandyToolsTests.WhatIsItPageTests testZFiftyPhotosAsBefore]' passed (6.527 seconds).
-	 Executed 6 tests, with 0 failures (0 unexpected) in 655.605 (655.636) seconds
+SHOW|fifty at 2048|20 held|2 MB more
+SHOW|fifty at 2048|30 held|4 MB more
+SHOW|fifty at 2048|40 held|5 MB more
+SHOW|fifty at 2048|50 held|11 MB more
+Test Case '-[HandyToolsTests.WhatIsItPageTests testZFiftyPhotosAsBefore]' passed (7.584 seconds).
+	 Executed 6 tests, with 0 failures (0 unexpected) in 658.234 (658.258) seconds
 SCORE|newpage|bill-12542|writing|false|0.328|book-page|chain-photo-words,chain-photo-listen,tool-menu,tool-translate,tool-planner,tool-scan|false
 SCORE|newpage|bill-12705|object|false|0.955||tool-identify,chain-photo-words,tool-vault,chain-poster-to-event,tool-studio,tool-scan|false
 SCORE|newpage|bill-13400|book-page|false|0.952|book-page|chain-photo-listen,tool-menu,chain-photo-words,chain-poster-to-event,tool-translate,tool-planner|false
@@ -497,7 +506,7 @@ SCORE|newpage|parking-6824|place|false|0.652|place|tool-studio,tool-identify,cha
 SCORE|newpage|parking-6848|parking-sign|true|0.671||tool-parksign,tool-translate,chain-poster-to-event,chain-photo-words|false
 SCORE|newpage|parking-7111|parking-sign|false|0.484|parking-sign,poster|tool-parksign,chain-poster-to-event,chain-photo-words,tool-menu,tool-translate,tool-textstudio|false
 SCORE|newpage|parking-7489|object|false|0.326|product,place|tool-identify,tool-studio,tool-parksign,tool-pricecheck,tool-scrub,tool-translate|false
-SCORE|newpage|pet0-1|animal|true|0.996||tool-sticker,tool-identify,tool-studio,tool-meme,tool-animate,tool-collage|false
+SCORE|newpage|pet0-1|animal|false|0.996||tool-sticker,tool-identify,tool-studio,tool-scrub,tool-meme,tool-animate|false
 SCORE|newpage|pet16-0|animal|true|1.000||tool-sticker,tool-identify,tool-studio,tool-meme,tool-animate,tool-collage|false
 SCORE|newpage|pet24-0|animal|true|0.922||tool-sticker,tool-identify,tool-studio,tool-meme,tool-animate,tool-collage|false
 SCORE|newpage|pet32-1|animal|true|0.999||tool-sticker,tool-identify,tool-studio,tool-meme,tool-animate,tool-collage|false
@@ -507,7 +516,7 @@ SCORE|newpage|pet56-0|animal|true|0.999||tool-sticker,tool-identify,tool-studio,
 SCORE|newpage|pet64-0|animal|true|0.999||tool-sticker,tool-identify,tool-studio,tool-meme,tool-animate,tool-collage|false
 SCORE|newpage|pet72-1|animal|true|0.981||tool-sticker,tool-identify,tool-studio,tool-meme,tool-animate,tool-collage|false
 SCORE|newpage|pet8-1|animal|false|0.774|animal|tool-sticker,tool-studio,tool-identify,tool-scrub,tool-meme,tool-collage|false
-SCORE|newpage|pet80-1|animal|true|0.992||tool-sticker,tool-identify,tool-studio,tool-meme,tool-animate,tool-collage|false
+SCORE|newpage|pet80-1|animal|false|0.992||tool-sticker,tool-identify,tool-studio,tool-scrub,tool-meme,tool-collage|false
 SCORE|newpage|pet88-1|animal|true|1.000||tool-sticker,tool-identify,tool-studio,tool-meme,tool-animate,tool-collage|false
 SCORE|newpage|poster-17592|poster|false|0.334|poster,product|chain-poster-to-event,tool-identify,chain-photo-words,tool-translate,tool-pricecheck,chain-photo-listen|false
 SCORE|newpage|poster-17600|menu|false|0.678|menu|tool-menu,chain-photo-words,chain-photo-listen,chain-poster-to-event,tool-translate,tool-scan|false
@@ -634,10 +643,10 @@ SCORE|newpage|card2|business-card|true|0.843||tool-cards,chain-photo-words,tool-
 SCORE|newpage|card3|business-card|true|0.907||tool-cards,chain-photo-words,tool-translate,tool-scan|false
 SCORE|newpage|card4|business-card|false|0.196|business-card,product|tool-cards,tool-identify,chain-photo-words,tool-pricecheck,tool-translate,tool-studio|false
 SCORE|newpage|card5|business-card|true|0.768||tool-cards,chain-photo-words,tool-translate,tool-scan|false
-SCORE|newpage|chat1|chat|true|0.952||chain-photo-words,tool-translate,tool-textstudio,tool-shield,tool-scrub,tool-stitch|false
-SCORE|newpage|chat2|chat|true|0.952||chain-photo-words,tool-translate,tool-textstudio,tool-shield,tool-scrub,tool-stitch|false
-SCORE|newpage|chat3|chat|true|0.952||chain-photo-words,tool-translate,tool-textstudio,tool-shield,tool-scrub,tool-stitch|false
-SCORE|newpage|chat4|chat|true|0.950||chain-photo-words,tool-translate,tool-textstudio,tool-shield,tool-scrub,tool-stitch|false
+SCORE|newpage|chat1|chat|false|0.952|product,form|chain-photo-words,tool-identify,tool-pdfform,chain-poster-to-event,tool-translate,tool-pricecheck|false
+SCORE|newpage|chat2|chat|false|0.952|product,form|chain-photo-words,tool-identify,tool-pdfform,chain-poster-to-event,tool-translate,tool-pricecheck|false
+SCORE|newpage|chat3|chat|false|0.952|product,form|chain-photo-words,tool-identify,tool-pdfform,chain-poster-to-event,tool-translate,tool-pricecheck|false
+SCORE|newpage|chat4|chat|false|0.950|product,form|chain-photo-words,tool-identify,tool-pdfform,chain-poster-to-event,tool-translate,tool-pricecheck|false
 SCORE|newpage|con1|contract|true|0.758||tool-terms,tool-pdfsign,tool-scan,chain-photo-listen,tool-translate,chain-photo-words|false
 SCORE|newpage|con2|contract|true|0.697||tool-terms,tool-pdfsign,tool-scan,chain-photo-listen,tool-translate,chain-photo-words|false
 SCORE|newpage|con3|writing|false|0.354|contract|chain-photo-words,tool-terms,tool-identify,tool-menu,tool-translate,tool-pdfsign|false
@@ -645,7 +654,7 @@ SCORE|newpage|con4|contract|false|0.637|contract|tool-terms,tool-identify,tool-m
 SCORE|newpage|cv1|cv|false|0.643|cv|tool-scan,tool-menu,tool-identify,chain-photo-words,tool-translate,tool-pricecheck|false
 SCORE|newpage|cv2|cv|false|0.615|cv|tool-scan,tool-vault,tool-identify,chain-photo-words,tool-menu,tool-pricecheck|false
 SCORE|newpage|err1|error|false|0.607|error|tool-fixit,tool-identify,chain-photo-words,tool-planner,tool-pricecheck,tool-translate|false
-SCORE|newpage|err2|error|true|0.790||tool-fixit,chain-photo-words,tool-translate,tool-textstudio|false
+SCORE|newpage|err2|error|false|0.790|product,form|tool-fixit,tool-identify,tool-pdfform,chain-photo-words,chain-poster-to-event,tool-pricecheck|false
 SCORE|newpage|err3|product|false|0.369|product|tool-identify,chain-photo-words,tool-translate,tool-planner,tool-pricecheck,chain-photo-listen|false
 SCORE|newpage|err4|error|false|0.636|error|tool-fixit,tool-identify,tool-planner,chain-photo-words,tool-pricecheck,tool-studio|false
 SCORE|newpage|exp1|expense-sheet|true|0.821||tool-datagrab,tool-scan,chain-photo-words,tool-translate|true
@@ -689,9 +698,9 @@ SCORE|newpage|look4|expense-sheet|true|0.833||tool-datagrab,tool-scan,chain-phot
 SCORE|newpage|look5|receipt|true|0.971||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-datagrab,tool-translate|true
 SCORE|newpage|look6|bill|true|0.830||tool-sorted,tool-scan,chain-receipt-run,tool-translate,chain-photo-listen,tool-shield|false
 SCORE|newpage|look7|poster|false|0.264|poster,menu|chain-poster-to-event,tool-menu,tool-sorted,chain-photo-words,tool-datagrab,tool-translate|false
-SCORE|newpage|mail1|email|true|0.747||tool-textstudio,chain-photo-words,tool-shield,chain-poster-to-event,tool-translate|false
+SCORE|newpage|mail1|email|false|0.747|product,form|tool-textstudio,tool-identify,tool-pdfform,chain-photo-words,chain-poster-to-event,tool-pricecheck|false
 SCORE|newpage|mail2|email|false|0.408|email|tool-textstudio,chain-photo-words,tool-identify,chain-poster-to-event,tool-translate,tool-pricecheck|false
-SCORE|newpage|mail3|email|true|0.730||tool-textstudio,chain-photo-words,tool-shield,chain-poster-to-event,tool-translate|false
+SCORE|newpage|mail3|email|false|0.730|product,form|tool-textstudio,tool-identify,tool-pdfform,chain-photo-words,chain-poster-to-event,tool-pricecheck|false
 SCORE|newpage|mail4|email|false|0.520|email|tool-textstudio,tool-identify,chain-photo-words,chain-photo-listen,tool-pricecheck,tool-translate|false
 SCORE|newpage|med1|medicine-label|true|0.849||tool-medreminder,chain-photo-listen,tool-translate,tool-identify,chain-photo-words|false
 SCORE|newpage|med2|medicine-label|false|0.471|medicine-label,book-page|tool-medreminder,chain-photo-listen,tool-identify,chain-photo-words,tool-pricecheck,tool-translate|false
@@ -923,6 +932,22 @@ SCORE|newfile|web.webm|video|webm|fine
 SCORE|landed|web.webm|file|fine
 SCORE|newfile|words.pdf|text|txt|fine
 SCORE|landed|words.pdf|pdf|damaged
+SCORE|newfile|z25-mixed.zip|zip|zip|fine
+SCORE|landed|z25-mixed.zip|file|fine
+SCORE|newfile|z25-one-word-packed.zip|zip|zip|fine
+SCORE|landed|z25-one-word-packed.zip|file|fine
+SCORE|newfile|z25-one-word-stored.zip|zip|zip|fine
+SCORE|landed|z25-one-word-stored.zip|file|fine
+SCORE|newfile|z25-pdfs-stored.zip|zip|zip|fine
+SCORE|landed|z25-pdfs-stored.zip|file|fine
+SCORE|newfile|z25-real.docx|word|docx|fine
+SCORE|landed|z25-real.docx|text|fine
+SCORE|newfile|z25-word-named-zip.zip|word|docx|fine
+SCORE|landed|z25-word-named-zip.zip|file|fine
+SCORE|newfile|z25-words-packed.zip|zip|zip|fine
+SCORE|landed|z25-words-packed.zip|file|fine
+SCORE|newfile|z25-words-stored.zip|zip|zip|fine
+SCORE|landed|z25-words-stored.zip|file|fine
 SCORE|newtext|t1|address|true|0.99||chain-links-and-numbers,chain-text-to-qr,tool-translate,chain-short-summary,tool-textstudio,chain-listen-later
 SCORE|newtext|t2|address|false|0.63|address|chain-links-and-numbers,chain-short-summary,tool-shield,chain-text-to-qr,tool-textstudio,tool-translate
 SCORE|newtext|t3|writing|false|0.86||chain-short-summary,chain-links-and-numbers,tool-shield,tool-textstudio,chain-text-to-qr,tool-translate
@@ -959,7 +984,7 @@ SCORE|newtext|t33|receipt|false|0.80|receipt|chain-own-text-expense,chain-short-
 SCORE|newtext|t34|message|true|0.88||tool-textstudio,tool-translate,chain-tidy-text,tool-shield,chain-short-summary,chain-listen-later
 SCORE|newtext|t35|writing|false|0.41|error|chain-short-summary,tool-shield,chain-links-and-numbers,tool-textstudio,tool-translate,chain-text-to-qr
 SCORE|newtext|t36|writing|false|0.81||chain-short-summary,tool-terms,tool-thinking,tool-textstudio,tool-translate,chain-listen-later
-Test Case '-[HandyToolsTests.WhatIsItScoreTests testTheOneEngine]' passed (32.750 seconds).
+Test Case '-[HandyToolsTests.WhatIsItScoreTests testTheOneEngine]' passed (34.793 seconds).
 SCORE|file|IMG_0042|image|A photo||fine
 SCORE|file|README|file|A file||fine
 SCORE|file|anna.vcf|text|anna.vcf||fine
@@ -1044,6 +1069,14 @@ SCORE|file|voice.txt|file|A file|txt|fine
 SCORE|file|walk.pdf|pdf|A PDF|pdf|fine
 SCORE|file|web.webm|file|A file|webm|fine
 SCORE|file|words.pdf|pdf|A file|pdf|damaged
+SCORE|file|z25-mixed.zip|file|A file|zip|fine
+SCORE|file|z25-one-word-packed.zip|file|A file|zip|fine
+SCORE|file|z25-one-word-stored.zip|file|A file|zip|fine
+SCORE|file|z25-pdfs-stored.zip|file|A file|zip|fine
+SCORE|file|z25-real.docx|text|z25-real.docx||fine
+SCORE|file|z25-word-named-zip.zip|file|A file|zip|fine
+SCORE|file|z25-words-packed.zip|file|A file|zip|fine
+SCORE|file|z25-words-stored.zip|file|A file|zip|fine
 SCORE|text|t1|Some text|Text|lowRisk
 SCORE|text|t2|Some text|Text|lowRisk
 SCORE|text|t3|Some text|Text|lowRisk
@@ -1080,7 +1113,7 @@ SCORE|text|t33|Some text|Receipt|lowRisk
 SCORE|text|t34|Some text|Text|lowRisk
 SCORE|text|t35|Some text|Text|lowRisk
 SCORE|text|t36|Some text|Text|lowRisk
-2026-12-25 04:12:45.771002+0000 HandyTools[27857:151411] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x103d33b60> connection from pid 27857 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x103d33b60> connection from pid 27857 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
+2026-12-25 09:30:08.285600+0000 HandyTools[28557:152675] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1094ec140> connection from pid 28557 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1094ec140> connection from pid 28557 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
 SCORE|wish|w1|-|-|-|-|untangle
 SCORE|wish|w2|-|-|-|-|page-summary,short-summary,identify,shield
 SCORE|wish|w3|-|-|-|identify|billsplit,brief
@@ -1181,7 +1214,22 @@ SCORE|wish|w97|-|-|-|translate|
 SCORE|wish|w98|-|-|-|shrinkImage|daydiary
 SCORE|wish|w99|-|-|-|-|
 SCORE|wish|w100|-|-|-|-|
-Test Case '-[HandyToolsTests.WhatIsItScoreTests testTodaysFilesAndWords]' passed (4.454 seconds).
+SCORE|wish|x1|-|-|-|stripLocation|photo-collage,collage,receipt-run,pdf-join
+SCORE|wish|x2|-|-|-|-|id-both-sides,page-listen,page-summary,page-to-pdf
+SCORE|wish|x3|-|-|-|-|audiostudio,listen-later,photo-listen,photos-gif
+SCORE|wish|x4|-|-|-|photoPdf|photos-flipbook,doc-portal,page-to-pdf,pdf-listen
+SCORE|wish|x5|-|-|-|stripLocation|shrinkphotos,video,doc-portal,form-portal
+SCORE|wish|x6|-|-|-|stripLocation+shrinkImage|celebrate,id-both-sides,beatreel,receipt-run
+SCORE|wish|x7|-|-|-|voiceChange|video-quiet,audiostudio,ringtone,soundboard
+SCORE|wish|x8|-|-|ringtone|-|animate,meeting-email,memo-to-notes,memo-to-tasks
+SCORE|wish|x9|-|-|-|-|id-both-sides,page-listen,page-summary,form-portal
+SCORE|wish|x10|-|-|-|scamCheck|shield,pdfsign,sorted,fixit
+SCORE|wish|x11|-|-|-|readText+wifiQr|wifi-sign,qrwifi,fixit,form-portal
+SCORE|wish|x12|-|-|-|summarize|lecture-summary,pdf-summary,page-summary,short-summary
+SCORE|wish|x13|-|-|-|rewrite|thinking,fixit,receipt-run,shield
+SCORE|wish|x14|-|-|-|-|celebrate
+SCORE|wish|x15|-|-|-|identify|identify,id-both-sides,table-to-sheet,video-minute-email
+Test Case '-[HandyToolsTests.WhatIsItScoreTests testTodaysFilesAndWords]' passed (5.039 seconds).
 SCORE|page|bill-12542|studio
 SCORE|jobs|bill-12542|tool-studio
 SCORE|home|bill-12542|-
@@ -4894,14 +4942,14 @@ SCORE|paper|wb4|-
 SCORE|scan|wb4|other
 SCORE|grab|wb4|Text
 SCORE|receipts|wb4|-
-Test Case '-[HandyToolsTests.WhatIsItScoreTests testTodaysRecognisers]' passed (111.135 seconds).
+Test Case '-[HandyToolsTests.WhatIsItScoreTests testTodaysRecognisers]' passed (120.988 seconds).
 SCORE|newwish|w1|do|tool-billsplit,tool-scan|false|||
 SCORE|newwish|w2|do|tool-billsplit,tool-scan|true|||
 SCORE|newwish|w3|do|tool-billsplit,chain-receipt-run,tool-scan|true|||
 SCORE|newwish|w4|do|chain-receipt-run,tool-warranty,chain-receipt-to-row|false|||
 SCORE|newwish|w5|do|tool-warranty,chain-return-by|false|||
 SCORE|newwish|w6|do|word|true|||
-SCORE|newwish|w7|do|tool-scan,chain-whiteboard-email,tool-zipmaker|true|||
+SCORE|newwish|w7|do|tool-scan,tool-fitit|true|||
 SCORE|newwish|w8|do|tool-scan|true|||
 SCORE|newwish|w9|do|tool-translate,tool-menu|true|readText+translate||
 SCORE|newwish|w10|do|tool-translate|true|||
@@ -4927,7 +4975,7 @@ SCORE|newwish|w29|do|tool-scrub,chain-hide-sensitive,tool-faceemoji|true|||
 SCORE|newwish|w30|do|tool-sticker,chain-sticker-maker,tool-celebrate|true|||
 SCORE|newwish|w31|do|tool-identify|true|||
 SCORE|newwish|w32|do|tool-fitit|true|||
-SCORE|newwish|w33|do|tool-fitit,tool-studio|false|||
+SCORE|newwish|w33|do|tool-fitit,tool-studio|true|||
 SCORE|newwish|w34|do|tool-formatfix,word|true|||
 SCORE|newwish|w35|do|tool-studio,tool-scrub|false|||
 SCORE|newwish|w36|do|tool-studio,tool-celebrate|true|||
@@ -4945,7 +4993,7 @@ SCORE|newwish|w47|do|tool-pdfpages|true|||
 SCORE|newwish|w48|do|tool-pdfprotect,tool-zipmaker,tool-vault|true|||
 SCORE|newwish|w49|do|tool-pdfsign,tool-pdfredact|false|||
 SCORE|newwish|w50|do|tool-fitit|true|||
-SCORE|newwish|w51|do|tool-video,chain-video-gif|true|||
+SCORE|newwish|w51|do|tool-video,tool-fitit,chain-video-gif|false|||
 SCORE|newwish|w52|do|tool-fitit,tool-audiocompress|true|||
 SCORE|newwish|w53|do|chain-reel-captions,tool-celebrate|false|||
 SCORE|newwish|w54|do|tool-meetingnotes,chain-video-words|true|videoAudio+speechText||
@@ -4960,7 +5008,7 @@ SCORE|newwish|w62|do|tool-audioclean|true|||
 SCORE|newwish|w63|do|tool-audioconvert|true|||
 SCORE|newwish|w64|do|voices|true|||
 SCORE|newwish|w65|do|tool-textstudio|true|||
-SCORE|newwish|w66|unclear|tool-textstudio,tool-translate|false|||
+SCORE|newwish|w66|do|tool-textstudio|false|||
 SCORE|newwish|w67|do|tool-textstudio|true|||
 SCORE|newwish|w68|do|tool-translate|true|||
 SCORE|newwish|w69|do|chain-text-to-qr,chain-contact-qr|true|||
@@ -4984,7 +5032,7 @@ SCORE|newwish|w86|build||true|||
 SCORE|newwish|w87|build||true|||
 SCORE|newwish|w88|build||true|||
 SCORE|newwish|w89|build||true|||
-SCORE|newwish|w90|unclear|tool-terms,tool-datagrab|false|||print it
+SCORE|newwish|w90|unclear|tool-scan,tool-terms|false|||print it
 SCORE|newwish|w91|do|tool-textstudio|true|||
 SCORE|newwish|w92|unclear|tool-fitit,tool-video|false|||make this a 3d model
 SCORE|newwish|w93|unclear|chain-receipt-run,tool-warranty|false|||
@@ -4992,9 +5040,24 @@ SCORE|newwish|w94|unclear|tool-pdfsign,tool-pdfconvert|false|||
 SCORE|newwish|w95|do|tool-scan|true|||
 SCORE|newwish|w96|do|word,tool-pdfconvert,tool-textstudio|false|||
 SCORE|newwish|w97|do|tool-translate,tool-menu|true|readText+translate||
-SCORE|newwish|w98|do|tool-fitit,tool-video,tool-audiocompress|true|||
+SCORE|newwish|w98|do|tool-fitit,tool-video|true|||
 SCORE|newwish|w99|unclear|tool-billsplit,chain-receipt-run|false|||
 SCORE|newwish|w100|unclear|tool-billsplit,chain-receipt-run|false|||
+SCORE|newwish|x1|do|tool-collage,chain-photo-collage|true|||
+SCORE|newwish|x2|do|tool-pdfpages,tool-pdfsign,tool-pdfconvert|true|||
+SCORE|newwish|x3|do|tool-meetingnotes,tool-audioedit,tool-audioconvert|false|||
+SCORE|newwish|x4|do|tool-scan|true|||
+SCORE|newwish|x5|do|tool-fitit|true|||
+SCORE|newwish|x6|do|tool-pdfannotate,tool-pdfpages,tool-pdfprotect|false|||
+SCORE|newwish|x7|do|voices|true|||
+SCORE|newwish|x8|do|tool-ringtone|true|||
+SCORE|newwish|x9|do|tool-scan|true|||
+SCORE|newwish|x10|do|tool-shield|true|||
+SCORE|newwish|x11|do|tool-qrwifi,tool-pdfsign|true|readText+wifiQr||
+SCORE|newwish|x12|do|tool-textstudio|true|||
+SCORE|newwish|x13|do|tool-textstudio,tool-celebrate|true|readText+rewrite||
+SCORE|newwish|x14|do|tool-studio|true|||
+SCORE|newwish|x15|do|tool-identify|true|||
 SCORE|newwish|f0|do|tool-billsplit,chain-receipt-run|true|||
 SCORE|newwish|f1|do|tool-billsplit,tool-scan|false|||
 SCORE|newwish|f2|do|tool-warranty|true|||
@@ -5059,8 +5122,8 @@ SCORE|newwish|f60|unclear|tool-fitit,tool-video|false|||
 SCORE|newwish|f61|unclear|tool-pdfsign,tool-pdfconvert|false|||
 SCORE|newwish|f62|do|tool-translate,tool-menu|true|readText+translate||
 SCORE|newwish|f63|unclear|tool-sorted,tool-scan|false|||
-Test Case '-[HandyToolsTests.WhatIsItScoreTests testWhatTheyWant]' passed (4.280 seconds).
-	 Executed 4 tests, with 0 failures (0 unexpected) in 152.619 (152.626) seconds
-	 Executed 10 tests, with 0 failures (0 unexpected) in 808.224 (808.270) seconds
-	 Executed 10 tests, with 0 failures (0 unexpected) in 808.224 (808.272) seconds
+Test Case '-[HandyToolsTests.WhatIsItScoreTests testWhatTheyWant]' passed (4.589 seconds).
+	 Executed 4 tests, with 0 failures (0 unexpected) in 165.409 (165.422) seconds
+	 Executed 10 tests, with 0 failures (0 unexpected) in 823.643 (823.688) seconds
+	 Executed 10 tests, with 0 failures (0 unexpected) in 823.643 (823.695) seconds
 ** TEST EXECUTE FAILED **

@@ -30,19 +30,19 @@ SCORE|newwish|f60|unclear|tool-fitit,tool-video|false|||
 SCORE|newwish|f61|unclear|tool-pdfsign,tool-pdfconvert|false|||
 SCORE|newwish|f62|do|tool-translate,tool-menu|true|readText+translate||
 SCORE|newwish|f63|unclear|tool-sorted,tool-scan|false|||
-Test Case '-[HandyToolsTests.WhatIsItScoreTests testWhatTheyWant]' passed (4.280 seconds).
-Test Suite 'WhatIsItScoreTests' passed at 2026-12-25 04:14:44.931.
-	 Executed 4 tests, with 0 failures (0 unexpected) in 152.619 (152.626) seconds
-Test Suite 'HandyToolsTests.xctest' passed at 2026-12-25 04:14:44.932.
-	 Executed 10 tests, with 0 failures (0 unexpected) in 808.224 (808.270) seconds
-Test Suite 'Selected tests' passed at 2026-12-25 04:14:44.933.
-	 Executed 10 tests, with 0 failures (0 unexpected) in 808.224 (808.272) seconds
-2026-12-25 04:15:18.382 xcodebuild[18703:51015] [MT] IDETestOperationsObserverDebug: 1446.450 elapsed -- Testing started completed.
-2026-12-25 04:15:18.387 xcodebuild[18703:51015] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-25 04:15:18.391 xcodebuild[18703:51015] [MT] IDETestOperationsObserverDebug: 1446.450 sec, +1446.450 sec -- end
+Test Case '-[HandyToolsTests.WhatIsItScoreTests testWhatTheyWant]' passed (4.589 seconds).
+Test Suite 'WhatIsItScoreTests' passed at 2026-12-25 09:32:18.007.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 165.409 (165.422) seconds
+Test Suite 'HandyToolsTests.xctest' passed at 2026-12-25 09:32:18.008.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 823.643 (823.688) seconds
+Test Suite 'Selected tests' passed at 2026-12-25 09:32:18.010.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 823.643 (823.695) seconds
+2026-12-25 09:32:59.468 xcodebuild[20207:54851] [MT] IDETestOperationsObserverDebug: 1518.076 elapsed -- Testing started completed.
+2026-12-25 09:32:59.469 xcodebuild[20207:54851] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-25 09:32:59.469 xcodebuild[20207:54851] [MT] IDETestOperationsObserverDebug: 1518.077 sec, +1518.077 sec -- end
 
 Test session results, code coverage, and logs:
-	/Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-cepdagywmdyjurcjmspbkjhvodgm/Logs/Test/Test-HandyTools-2026.12.25_03-51-11-+0000.xcresult
+	/Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-btmvusvjlozgvgfunqsxdjflblbn/Logs/Test/Test-HandyTools-2026.12.25_09-07-40-+0000.xcresult
 
 Failing tests:
 	WhatIsItPageTests.testHowMuchMemoryLookingTakes()
