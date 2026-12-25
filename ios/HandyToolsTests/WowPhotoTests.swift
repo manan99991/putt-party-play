@@ -218,7 +218,7 @@ final class WowPhotoTests: XCTestCase {
     func testTheSoundIsCopiedAsItIs() async throws {
         // Made here, with sound: the bundled clip.mov can't be decoded on the simulator (-11821).
         let made0 = await SampleAssets.movie(seconds: 4, size: CGSize(width: 1280, height: 720), withSound: true), clip = try XCTUnwrap(made0), was = AVURLAsset(url: clip)
-        let a = try XCTUnwrap(try await was.loadTracks(withMediaType: .audio).first, "the made film has no sound")
+        let heard = try await was.loadTracks(withMediaType: .audio), a = try XCTUnwrap(heard.first, "the made film has no sound")
         let out = await SmallerVideo.make(clip, .same); print("DIAG|sound copy: \(out == nil ? "none, " + SmallerVideo.why : "made, sound \(SmallerVideo.sound) \(SmallerVideo.why)")")
         let b = try await AVURLAsset(url: try XCTUnwrap(out, SmallerVideo.why)).loadTracks(withMediaType: .audio).first, t = try XCTUnwrap(b)
         let (x, y) = (try await a.load(.formatDescriptions).first!, try await t.load(.formatDescriptions).first!)
