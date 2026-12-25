@@ -2,6 +2,5 @@
 • Translate works out the language and keeps earlier translations
 • PDFs: make a Word file, mark pages with arrows, boxes and words, organize many pages at once
 • Medicine Reminders for as-needed doses, skips and late doses
-• Similar shots and blurry photos shown large, best one picked
 • Photo Studio crop, turn and straighten; stickers from a video
 • Describe it checks with you more carefully when your words rule something out
