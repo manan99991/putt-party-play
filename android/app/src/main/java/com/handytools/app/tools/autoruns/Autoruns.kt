@@ -167,7 +167,36 @@ object Autoruns {
     }
 
     /** The result of [k] is there: its notification, which opens that result. */
-    fun ready(ctx: Context, k: SmartRuns.Kind, made: AutorunMade.Made) { AutorunMade.save(ctx, k, made); notify(ctx, k, AutorunMade.said(made), ready = true) }
+    fun ready(ctx: Context, k: SmartRuns.Kind, made: AutorunMade.Made) {
+        AutorunMade.save(ctx, k, made)
+        // Auto: the job is finished here and the summary says where it went; if it couldn't be saved, it waits in Tenzy to look at.
+        val where = if (AutorunMade.auto(ctx, k) && k in AutorunMade.autoCan) AutorunMade.finish(ctx, made) else null
+        // What it was made from is never used again (a receipt row, a collage photo, a video).
+        AutorunMade.dealt(ctx, k, AutorunMade.sources(made))
+        AutorunMade.note(ctx, k, AutorunMade.short(made, where != null), where)
+        digest(ctx)
+    }
+
+    /** One summary for every runner's results today: "Today's sweep is done: 11 expenses added · 12 photos in your collage". A tap opens
+     *  the one result, or the list of today's results when there are several. */
+    fun digest(ctx: Context) {
+        val all = AutorunMade.today(ctx); if (all.isEmpty()) { ctx.getSystemService(NotificationManager::class.java)?.cancel(DIGEST); return }
+        if (!Permissions.canPostNotifications(ctx)) return
+        val nm = ctx.getSystemService(NotificationManager::class.java) ?: return
+        nm.createNotificationChannel(NotificationChannel(CHANNEL, I18n.t("Smart autoruns"), NotificationManager.IMPORTANCE_DEFAULT))
+        val text = I18n.t("Today's sweep is done:") + " " + all.joinToString(" · ") { it.second }
+        val wheres = all.mapNotNull { (k, s, w) -> w?.let { "$s: $it" } }
+        val body = (listOf(text) + wheres).joinToString("\n")
+        val one = all.singleOrNull()?.first
+        val intent = Intent(ctx, MainActivity::class.java).putExtra("route", "autoruns").apply { if (one != null) putExtra("autorun", one.id).putExtra("ready", true) else putExtra("results", true) }
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+        val open = PendingIntent.getActivity(ctx, DIGEST, intent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+        val n = NotificationCompat.Builder(ctx, CHANNEL).setSmallIcon(R.drawable.ic_notif).setContentTitle(I18n.t("Smart autoruns")).setContentText(text)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(body)).setOnlyAlertOnce(true).setContentIntent(open).setAutoCancel(true).build()
+        runCatching { nm.notify(DIGEST, n) }
+    }
+    const val DIGEST = 7950
+
 
     /** What the receipts reminder says, or null for nothing: none waiting and none unread, or already said today. Remembers that it was said. */
     fun receiptsNews(ctx: Context, waiting: Int, unread: Int, today: String): String? {
@@ -189,7 +218,8 @@ object Autoruns {
     }
 
     /** Nothing left to say: its alert goes. */
-    fun quiet(ctx: Context, k: SmartRuns.Kind) { ctx.getSystemService(NotificationManager::class.java)?.cancel(("autorun." + k.id).hashCode()); com.handytools.app.tools.notice.Notices.summarise(ctx, com.handytools.app.tools.notice.Notices.Kind.AUTORUNS, CHANNEL) }
+    fun quiet(ctx: Context, k: SmartRuns.Kind) {
+        AutorunMade.seen(ctx, k); digest(ctx); ctx.getSystemService(NotificationManager::class.java)?.cancel(("autorun." + k.id).hashCode()); com.handytools.app.tools.notice.Notices.summarise(ctx, com.handytools.app.tools.notice.Notices.Kind.AUTORUNS, CHANNEL) }
 
     fun clearReady(ctx: Context, k: SmartRuns.Kind) { prefs(ctx).edit().remove("ready.from." + k.id).remove("ready.to." + k.id).apply() }
 
