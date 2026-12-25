@@ -30,6 +30,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
@@ -353,8 +355,8 @@ private fun PageGrid(items: List<PageItem>, thumbs: Map<Pair<Int, Int>, Bitmap?>
     var dragOver by remember { mutableStateOf<Int?>(null) }
     Column(Modifier.fillMaxWidth().testTag("pdfpages-grid")
         .onSizeChanged { size = it }
-        .pointerInput(items) { androidx.compose.foundation.gestures.detectHorizontalDragGestures(onDragStart = { o -> at(o)?.let(onSwipe) }) { ch, _ -> at(ch.position)?.let(onSwipe) } }
-        .pointerInput(items) { androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress(
+        .pointerInput(items) { detectHorizontalDragGestures(onDragStart = { o -> at(o)?.let(onSwipe) }) { ch, _ -> at(ch.position)?.let(onSwipe) } }
+        .pointerInput(items) { detectDragGesturesAfterLongPress(
             onDragStart = { o -> dragFrom = at(o); dragOver = dragFrom }, onDragEnd = { val f = dragFrom; val t = dragOver; dragFrom = null; dragOver = null; if (f != null && t != null) onDrag(f, t) },
             onDragCancel = { dragFrom = null; dragOver = null }) { ch, _ -> dragOver = at(ch.position) } }) {
         for (r in 0 until rows) Row(Modifier.fillMaxWidth()) {

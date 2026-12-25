@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.calculateZoom
 import androidx.compose.foundation.gestures.calculatePan
 import androidx.compose.foundation.layout.Column
@@ -155,7 +156,7 @@ fun PdfAnnotateScreen() {
                     Box(Modifier.graphicsLayer { scaleX = zoom; scaleY = zoom; translationX = pan.x; translationY = pan.y }) {
                         PageFrame(pg, 420.dp) { size ->
                             Box(Modifier.fillMaxSize().testTag("annotate-page").pointerInput(page, tool, color, thick, pageWords) {
-                                androidx.compose.foundation.gestures.awaitEachGesture {
+                                awaitEachGesture {
                                     val down = awaitFirstDown()
                                     fun fx(o: Offset) = (o.x / size.width).coerceIn(0f, 1f)
                                     fun fy(o: Offset) = (o.y / size.height).coerceIn(0f, 1f)
