@@ -43,7 +43,7 @@ object VoiceNotes {
     private fun index(ctx: Context): File = File(dir(ctx), "index.json")
 
     fun load(ctx: Context): List<VoiceNote> {
-        return SavedList.read(index(ctx), this::one).filter { it.path.isEmpty() || File(it.path).exists() }.sortedByDescending { it.createdAt }
+        return SavedList.read(index(ctx), this::one).filter { it.transcript.isNotBlank() || File(it.path).exists() }.sortedByDescending { it.createdAt }
     }
     private fun one(o: JSONObject) = VoiceNote(
                     id = o.getString("id"), title = o.optString("title", "Voice note"), path = o.getString("path"),
@@ -90,11 +90,14 @@ object VoiceNotes {
     /** "Keep the sound with the words" (on unless turned off, as on the iPhone). */
     fun keepSound(ctx: Context) = ctx.getSharedPreferences("voice", 0).getBoolean("keepSound", true)
     fun setKeepSound(ctx: Context, on: Boolean) = ctx.getSharedPreferences("voice", 0).edit().putBoolean("keepSound", on).apply()
-    /** Only the words stay: the recording is let go (the person chose not to keep it). A note with no words keeps its sound all the same. */
+    /**
+     * Only the words stay: the recording goes to Tenzy's Recently deleted for 30 days (with its notice), never deleted outright.
+     * Put back, it lands where it was and the note has its sound again. A note with no words keeps its sound all the same.
+     */
     fun dropSound(ctx: Context, id: String) {
-        val all = load(ctx); val n = all.firstOrNull { it.id == id } ?: return
-        if (n.transcript.isBlank() || n.path.isEmpty()) return
-        save(ctx, all.map { if (it.id == id) it.copy(path = "") else it }); File(n.path).delete()
+        val n = load(ctx).firstOrNull { it.id == id } ?: return
+        if (n.transcript.isBlank() || !n.file.exists()) return
+        com.handytools.app.tools.bin.AppBin.keep(ctx, "voiceSound", n.title, null, files = listOf(n.file))
     }
 
     /** Of one kind ("voice", "meeting"), or both when null; newest first. */

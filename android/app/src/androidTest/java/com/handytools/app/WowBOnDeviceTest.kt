@@ -139,6 +139,27 @@ class WowBOnDeviceTest {
         assertFalse(com.handytools.app.tools.power.VoiceNotes.load(ctx).any { it.id == n.id })
     }
 
+    /** "Keep the sound with the words" off: the words stay, the recording goes to Recently deleted (never gone for good) and comes back when put back. */
+    @Test fun withoutTheSoundTheRecordingIsInRecentlyDeleted() {
+        val src = asset("tools-b/nodate.m4a"); val ms = com.handytools.app.tools.power.VoiceAudio.durationMs(src); val bytes = src.length()
+        val n = com.handytools.app.tools.power.VoiceNotes.add(ctx, src, "Call Anna today.", ms, "Anna")
+        val path = n.file.absolutePath
+        try {
+            com.handytools.app.tools.power.VoiceNotes.dropSound(ctx, n.id)
+            assertFalse("not on the note any more", File(path).exists())
+            val kept = com.handytools.app.tools.power.VoiceNotes.load(ctx).firstOrNull { it.id == n.id }
+            assertNotNull("the words stay", kept); assertEquals("Call Anna today.", kept!!.transcript)
+            val e = com.handytools.app.tools.bin.AppBin.all(ctx).firstOrNull { it.kind == "voiceSound" && it.title == "Anna" }
+            assertNotNull("in Recently deleted", e)
+            assertTrue(com.handytools.app.tools.bin.AppBin.restore(ctx, e!!))
+            assertTrue("put back where it was", File(path).exists()); assertEquals(bytes, File(path).length())
+            // A note with no words keeps its sound all the same.
+            val quiet = com.handytools.app.tools.power.VoiceNotes.add(ctx, asset("tools-b/nodate.m4a"), "", ms, "Quiet")
+            com.handytools.app.tools.power.VoiceNotes.dropSound(ctx, quiet.id); assertTrue(quiet.file.exists())
+            com.handytools.app.tools.power.VoiceNotes.delete(ctx, quiet)
+        } finally { com.handytools.app.tools.power.VoiceNotes.load(ctx).firstOrNull { it.id == n.id }?.let { com.handytools.app.tools.power.VoiceNotes.delete(ctx, it) } }
+    }
+
     /** The note's page: tap a line to hear it, change the words (moments kept), and it's all there when the page is opened again. */
     @Test fun theNotePageChangesTheWordsAndKeepsThem() {
         val src = asset("tools-b/nodate.m4a"); val ms = com.handytools.app.tools.power.VoiceAudio.durationMs(src)
