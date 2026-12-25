@@ -177,7 +177,7 @@ extension Wish {
     static func firstChoice(_ words: String, rulesSteps: [String]?, rulesAsk: Bool, heard: Heard) -> [String]? {
         if let b = rulesSteps, !rulesAsk, b != ["none"], !SafetyGate.shouldAsk(words, b) { return nil }
         guard let a = heard.plans.first?.filter({ $0 != "none" }), !a.isEmpty else { return nil }
-        return SafetyGate.shouldAsk(words, a) ? nil : a   // any doubt about the reader's plan: the neutral page, nothing highlighted
+        return SafetyGate.shouldAsk(words, a) || SafetyGate.touches(words, a) ? nil : a   // any doubt about the reader's plan: the neutral page, nothing highlighted
     }
     static func settle(_ rules: Wish, _ heard: Heard, offered: [String], asked: Bool) -> Wish {
         // The small sums, "open it" and reminders are the rules' own; so is anything the reader can't place.

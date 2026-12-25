@@ -1,0 +1,16 @@
+fais-en un pdf, mais la taille reste	photoPdf+shrinkImage	1
+je veux garder les métadonnées de lieu	stripLocation	1
+le son, tu le laisses	videoMute	1
+pas question de traduire	translate	1
+sans rien recadrer, mets en noir et blanc	artFilter+@media	1
+fanne un pdf ma senza rimpicciolirla	photoPdf+shrinkImage	1
+i metadati della posizione li voglio tenere	stripLocation	1
+l'audio lo lasci com'è	videoMute	1
+guai a tradurlo	translate	1
+la dimensione non si tocca	shrinkImage	1
+做成pdf但是尺寸不要变	photoPdf+shrinkImage	1
+位置信息我要保留	stripLocation	1
+声音留着别动	videoMute	1
+不用翻译	translate	1
+千万别压缩	shrinkImage	1
+脸别打码	hideSensitive	1

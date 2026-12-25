@@ -10,7 +10,7 @@ C=collections.defaultdict(lambda:[0]*7); A=collections.defaultdict(lambda:[0]*5)
 ACT=0.9   # the reader acts by itself only when the words give the safety rule nothing to weigh and it is this sure
 def offer(t):
     o=B.read(t); mine=score.plans(*o[2:5]); a=[x for x in mine[0] if x!='none'] or ['none']
-    if a!=['none'] and guard.ask(t,a): return ['none']   # the safety rule has doubts about the reader's plan: neutral page, nothing highlighted
+    if a!=['none'] and (guard.ask(t,a) or guard.touches(t,a)): return ['none']   # the safety rule has doubts about the reader's plan: neutral page, nothing highlighted
     return a
 for l in open(sys.argv[3],encoding='utf-8'):
     a,k,no,s=l.rstrip('\n').split('\t'); pl=[x.split('+') for x in r.get(a,['none'])]; st=pl[0]; g=score.lang(s,a)
