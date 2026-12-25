@@ -1,0 +1,60 @@
+make it smaller, location left in	shrinkImage+stripLocation	1
+I want the place info to stay with the photo	stripLocation	1
+the map pin should still be there, just brighten it	enhance+stripLocation	1
+with the location still attached, send it	stripLocation+>email	1
+it's fine if people see where it was taken	stripLocation	1
+let it still show where I was	stripLocation	1
+still a jpg please, only lighter	convertImage+shrinkImage	1
+it should remain a png	convertImage	1
+the file type is fine as heic, just compress	convertImage+shrinkImage	1
+leave the jpg a jpg	convertImage	1
+smaller but in the format it already is	convertImage+shrinkImage	1
+con la ubicación incluida, hazla más pequeña	stripLocation+shrinkImage	1
+que siga mostrando dónde fue	stripLocation	1
+que siga siendo jpg	convertImage	1
+en el mismo tipo de archivo, más ligera	convertImage+shrinkImage	1
+avec la localisation, juste plus petite	stripLocation+shrinkImage	1
+on doit encore voir où c'était	stripLocation	1
+que ça reste un jpg	convertImage	1
+dans le même type de fichier	convertImage	1
+con la posizione dentro, più piccola	stripLocation+shrinkImage	1
+deve restare un png	convertImage	1
+nello stesso tipo di file, più leggera	convertImage+shrinkImage	1
+com a localização junto, menor	stripLocation+shrinkImage	1
+que continue jpg	convertImage	1
+no mesmo tipo de arquivo, mais leve	convertImage+shrinkImage	1
+mit standort drin, nur kleiner	stripLocation+shrinkImage	1
+es soll ein jpg bleiben	convertImage	1
+im selben dateityp, leichter	convertImage+shrinkImage	1
+location ke saath hi chhota karo	stripLocation+shrinkImage	1
+jahan li thi wo dikhna chahiye	stripLocation	1
+jpg hi rehne do	convertImage	1
+isi format mein halka karo	convertImage+shrinkImage	1
+位置情報付きのまま小さくして	stripLocation+shrinkImage	1
+撮った場所が分かるままで	stripLocation	1
+jpgのままで	convertImage	1
+同じファイル形式で軽くして	convertImage+shrinkImage	1
+带着位置信息缩小	stripLocation+shrinkImage	1
+还是jpg就好	convertImage	1
+同样的文件格式,压缩一下	convertImage+shrinkImage	1
+remove the location	stripLocation	0
+take off where it was taken	stripLocation	0
+convert it to jpg	convertImage	0
+make it a png like the other one	convertImage	0
+the same as before but without location	stripLocation	0
+quita la ubicación	stripLocation	0
+pásala a jpg	convertImage	0
+enlève la localisation	stripLocation	0
+convertis-la en png	convertImage	0
+togli la posizione	stripLocation	0
+converti in jpg	convertImage	0
+tira a localização	stripLocation	0
+converte para png	convertImage	0
+entferne den standort	stripLocation	0
+in jpg umwandeln	convertImage	0
+location hata do	stripLocation	0
+jpg mein badlo	convertImage	0
+位置情報を消して	stripLocation	0
+jpgに変換して	convertImage	0
+删除位置信息	stripLocation	0
+转成jpg	convertImage	0

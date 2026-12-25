@@ -21,16 +21,17 @@ def load(p=os.path.join(H,'own-negations.txt')):
     return S
 S=load() if os.path.exists(os.path.join(H,'own-negations.txt')) else {}
 def loadsame(p=os.path.join(H,'same.tsv')):
-    same=None; top=[]
+    same=None; top=[]; extra=[]
     for l in open(p,encoding='utf-8'):
         if l.startswith('#') or not l.strip(): continue
         f=l.rstrip('\n').split('\t')
         if f[0]=='same': same=re.compile(f[1])
+        elif f[0].startswith('same:'): extra.append((f[0][5:],re.compile(f[1])))
         else: top.append((f[0],set(f[1].split('|')),re.compile(f[2])))
-    return same,top
-SAME,TOP=loadsame()
+    return same,top,extra
+SAME,TOP,EXTRA=loadsame()
 WIN=30
-LIKE=re.compile(r"\b(?:same|mismo|misma|m[eê]me|stesso|stessa|mesmo|mesma|gleich\w*)\s+\w+\s+(?:as|que|como|come|wie)\b")
+LIKE=re.compile(r"\b(?:same|mismo|misma|m[eê]me|stesso|stessa|mesmo|mesma|gleich\w*)(?:\s+\w+)?\s+(?:as|que|como|come|wie)\b")
 def keepsame(t,st):
     "a planned step would change something the words say must stay the same"
     for m in SAME.finditer(t):
@@ -38,6 +39,11 @@ def keepsame(t,st):
         w=t[max(0,m.start()-WIN):m.end()+WIN]
         for name,steps,rx in TOP:
             if steps&set(st) and rx.search(w): return name
+    for name,ex in EXTRA:
+        for m in ex.finditer(t):
+            w=t[max(0,m.start()-WIN):m.end()+WIN]
+            for n,steps,rx in TOP:
+                if n==name and steps&set(st) and rx.search(w): return name
     return None
 TW=re.compile(r"[\u3040-\u30ff\u4e00-\u9fff]+|[\w\u0900-\u097f]+")
 def toks(s):
@@ -66,13 +72,14 @@ def hit(a,b):
 def blocked(text,steps):
     "the planned steps the words forbid (for the question page's first choice: the plan without them)"
     t=' '.join(text.lower().split()); st=[s for s in steps if s and s!='none']; out=[]
-    hits=[(m,None) for m in SAME.finditer(t) if not LIKE.match(t,m.start())]
+    hits=[(m,None,None) for m in SAME.finditer(t) if not LIKE.match(t,m.start())]
+    hits+=[(m,None,name) for name,ex in EXTRA for m in ex.finditer(t)]
     own=set().union(*[S.get(x,set()) for x in st]) if st else set()
-    hits+=[(m,bool(BACK.search(m.group(0)))) for m in _n.finditer(t) if not any(key(t,m).startswith(k) for k in own)]
-    for m,back in hits:
+    hits+=[(m,bool(BACK.search(m.group(0))),None) for m in _n.finditer(t) if not any(key(t,m).startswith(k) for k in own)]
+    for m,back,only in hits:
         w=clause(t,m,True if back is None else (back or bool(BACK.search(m.group(0)))))
         for n,ss,rx in TOP:
-            if rx.search(w): out.extend(x for x in st if x in ss and x not in out)
+            if (only is None or n==only) and rx.search(w): out.extend(x for x in st if x in ss and x not in out)
         if back is None: continue
         near=set(toks(w))
         for x in st:
