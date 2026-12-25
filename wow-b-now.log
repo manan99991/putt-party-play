@@ -1,1 +1,31 @@
 SPLIT 05:48:06 run 1 of 7, 80 min left, load { 467.59 370.51 242.75 }
+Test Case '-[HandyToolsTests.WowPDFTests testANameLeftOnAnotherPageIsPointedOut]' started.
+2026-12-25 05:49:48.015907+0000 HandyTools[30898:90741] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1095fd2c0> connection from pid 30898 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1095fd2c0> connection from pid 30898 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
+Test Case '-[HandyToolsTests.WowPDFTests testANameLeftOnAnotherPageIsPointedOut]' passed (9.486 seconds).
+Test Case '-[HandyToolsTests.WowPDFTests testATypedNameIsFoundOnEveryPageAndIsGoneAfterwards]' started.
+Test Case '-[HandyToolsTests.WowPDFTests testATypedNameIsFoundOnEveryPageAndIsGoneAfterwards]' passed (11.195 seconds).
+Test Case '-[HandyToolsTests.WowPDFTests testAWordHalfUnderABoxIsGoneWhole]' started.
+2026-12-25 05:50:06.918649+0000 HandyTools[30898:90741] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1095c14a0> connection from pid 30898 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1095c14a0> connection from pid 30898 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/WowPDFTests.swift:187: error: -[HandyToolsTests.WowPDFTests testAWordHalfUnderABoxIsGoneWhole] : XCTAssertTrue failed - above and below: what can be seen should be found: Keys go Monday
+Test Case '-[HandyToolsTests.WowPDFTests testAWordHalfUnderABoxIsGoneWhole]' failed (13.496 seconds).
+Test Case '-[HandyToolsTests.WowPDFTests testAWordWrittenBackNeverBringsTheNameAlong]' started.
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/WowPDFTests.swift:197: error: -[HandyToolsTests.WowPDFTests testAWordWrittenBackNeverBringsTheNameAlong] : XCTUnwrap failed: expected non-nil value of type "CGRect" - touching
+Test Case '-[HandyToolsTests.WowPDFTests testAWordWrittenBackNeverBringsTheNameAlong]' failed (4.510 seconds).
+Test Case '-[HandyToolsTests.WowPDFTests testEveryLetterIsWhereItStands]' started.
+Test Case '-[HandyToolsTests.WowPDFTests testEveryLetterIsWhereItStands]' passed (0.010 seconds).
+Test Case '-[HandyToolsTests.WowPDFTests testRedactLeavesNothingBehindAnywhereInTheFile]' started.
+Test Case '-[HandyToolsTests.WowPDFTests testRedactLeavesNothingBehindAnywhereInTheFile]' passed (6.501 seconds).
+Test Case '-[HandyToolsTests.WowPDFTests testShortNamesCountAsWholeWords]' started.
+2026-12-25 05:50:35.539853+0000 HandyTools[30898:90741] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x109861d60> connection from pid 30898 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x109861d60> connection from pid 30898 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
+Test Case '-[HandyToolsTests.WowPDFTests testShortNamesCountAsWholeWords]' passed (11.452 seconds).
+Test Case '-[HandyToolsTests.WowPDFTests testTheProofCatchesAFileThatOnlyCoversTheWords]' started.
+Test Case '-[HandyToolsTests.WowPDFTests testTheProofCatchesAFileThatOnlyCoversTheWords]' passed (1.171 seconds).
+Test Case '-[HandyToolsTests.WowPDFTests testTheTrapFileReallyHoldsEverythingItShould]' started.
+Test Case '-[HandyToolsTests.WowPDFTests testTheTrapFileReallyHoldsEverythingItShould]' passed (0.004 seconds).
+Test Suite 'WowPDFTests' failed at 2026-12-25 05:50:38.837.
+	 Executed 9 tests, with 2 failures (0 unexpected) in 57.825 (57.839) seconds
+	 Executed 9 tests, with 2 failures (0 unexpected) in 57.825 (57.840) seconds
+	 Executed 9 tests, with 2 failures (0 unexpected) in 57.825 (57.841) seconds
+** TEST EXECUTE FAILED **
+ROOM least free while it ran: 34 GB
+SPLIT 06:01:01 run 2 of 7, 67 min left, load { 543.74 508.72 405.06 }
