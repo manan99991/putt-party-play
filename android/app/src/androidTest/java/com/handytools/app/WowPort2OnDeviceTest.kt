@@ -93,8 +93,10 @@ class WowPort2OnDeviceTest {
         val out = File(ctx.cacheDir, "wow2-pages-out.pdf")
         assertTrue(PdfPages.build(ctx, sources, items, out)); assertTrue(PdfPages.numbered(ctx, out, PdfPages.Numbers.OF_ALL))
         PDDocument.load(out).use { d -> assertEquals(6, d.numberOfPages); assertEquals(90, d.getPage(3).rotation) }
+        // A turned page is read sideways, so its letters may come out broken over lines: compared without the breaks.
         val texts = (0 until 6).map { pageText(out, it) }; log("pages: $texts")
-        listOf("Charlie", "Alpha", "Alpha", "Bravo").forEachIndexed { i, w -> assertTrue("page ${i + 1} is $w: $texts", texts[i].contains("$w page")) }
+        val flat = texts.map { it.replace(Regex("\\s+"), "") }
+        listOf("Charlie", "Alpha", "Alpha", "Bravo").forEachIndexed { i, w -> assertTrue("page ${i + 1} is $w: $texts", flat[i].contains("${w}page")) }
         texts.forEachIndexed { i, t -> assertTrue("page ${i + 1} is numbered: $texts", t.contains("${i + 1} / 6")) }
         assertEquals("the blank page has only its number: $texts", "5 / 6", texts[4])
         val split = PdfPages.split(ctx, sources, items, "Doc", 4)
