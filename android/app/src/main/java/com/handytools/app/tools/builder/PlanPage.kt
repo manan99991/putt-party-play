@@ -43,7 +43,9 @@ internal fun WhatYouHave(ask: String, open: (String) -> Unit) {
 internal fun WhichWay(q: Describe.Said.Ask, said: String, onPick: (String, String?) -> Unit, onPlan: (Describe.Said.Plan?) -> Unit = {}, onBack: () -> Unit) {
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(HandyTokens.Gutter).testTag("which-way"), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
         ToolHeader(I18n.t(q.question), I18n.f("You asked: %@", said))
-        if (q.plans.isNotEmpty()) q.plans.forEachIndexed { i, (label, p) ->
+        if (q.neutral) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
+            q.plans.forEachIndexed { i, (label, p) -> HSecondaryButton(label, Modifier.weight(1f).testTag(if (i == 0) "which-neutral-yes" else "which-neutral-keep")) { onPlan(p) } }
+        } else if (q.plans.isNotEmpty()) q.plans.forEachIndexed { i, (label, p) ->
             if (i == 0) HPrimaryButton(label, Modifier.testTag("which-first")) { onPlan(p) } else HSecondaryButton(label, Modifier.testTag("which-second")) { onPlan(p) }
         } else {
             HPrimaryButton(q.first.first, Modifier.testTag("which-first")) { onPick(q.first.second, q.without) }
@@ -122,3 +124,7 @@ internal fun PlanPage(plan: Describe.Said.Plan, said: String, files: String?, hi
         HSecondaryButton("No, something else", Modifier.testTag("plan-no")) { no = true }
     }
 }
+
+/** The question page on its own, for the phone tests. */
+@Composable
+fun WhichWayForTest(q: Describe.Said.Ask, said: String, onPlan: (Describe.Said.Plan?) -> Unit) = WhichWay(q, said, onPick = { _, _ -> }, onPlan = onPlan) { }

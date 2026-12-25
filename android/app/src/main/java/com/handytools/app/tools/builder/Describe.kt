@@ -11,7 +11,8 @@ object Describe {
     sealed class Said {
         /** One short question; each answer is what its button says and the request it makes. */
         class Ask(val question: String, val first: Pair<String, String>, val second: Pair<String, String>? = null, /** What the first answer goes on without: the plan says so. */ val without: String? = null,
-            /** Choices that are plans already (null: keep it as it is, nothing runs). When there, these are the buttons. */ val plans: List<Pair<String, Plan?>> = emptyList()) : Said()
+            /** Choices that are plans already (null: keep it as it is, nothing runs). When there, these are the buttons. */ val plans: List<Pair<String, Plan?>> = emptyList(),
+            /** No choice is the obvious one: they stand side by side, none highlighted. */ val neutral: Boolean = false) : Said()
         /** Steps to look over. [near]: other tools it may have been. */
         class Plan(val chain: Chain, val sure: Boolean, val not: List<String>, val elsewhere: String?, val unlocks: Boolean, val near: List<String>, /** Steps it could have as well, for what was left out. */ val more: List<PlanFill.More> = emptyList()) : Said()
         /** A tool of Tenzy's own does it. */
@@ -39,8 +40,10 @@ object Describe {
             if (off.isNotEmpty() && gone.isNotEmpty()) {
                 // First, what the words asked for: without what they ruled out ("keep the location" with only "remove the location": nothing runs).
                 // Nothing runs from any choice here: the plan page comes next.
-                if (nothingLeft) choices += I18n.t("Keep it as it is") to null
-                else if (rest.problem() == null) choices += I18n.f("Leave out: %@", gone.joinToString(", ")) to Said.Plan(rest.copy(name = ChainPlanner.named(rest)), false, r.not, r.elsewhere, r.unlocks, r.near, r.more)
+                // Every step is what the words may rule out: no choice is the obvious one, so neither is highlighted and nothing runs until one is tapped.
+                if (nothingLeft) return Said.Ask(I18n.t("Check this before Tenzy goes on"), I18n.f("Yes: %@", c.name.ifBlank { I18n.t("show me the steps") }) to ask0,
+                    plans = listOf(I18n.f("Yes: %@", c.name.ifBlank { I18n.t("show me the steps") }) to r, I18n.t("Keep it as it is") to null), neutral = true)
+                if (rest.problem() == null) choices += I18n.f("Leave out: %@", gone.joinToString(", ")) to Said.Plan(rest.copy(name = ChainPlanner.named(rest)), false, r.not, r.elsewhere, r.unlocks, r.near, r.more)
                 choices += I18n.f("Do it all, also: %@", gone.joinToString(", ")) to r
             } else choices += I18n.f("Yes: %@", c.name.ifBlank { I18n.t("show me the steps") }) to r
             return Said.Ask(I18n.t("Check this before Tenzy goes on"), choices.first().first to ask0, plans = choices)
