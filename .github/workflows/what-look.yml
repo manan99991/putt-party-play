@@ -9,7 +9,7 @@ permissions: { contents: write, actions: read }
 concurrency: { group: understand-look, cancel-in-progress: true }
 jobs:
   look:
-    runs-on: xcode-27
+    runs-on: macos-15-intel   # the arm image reads no text
     timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
