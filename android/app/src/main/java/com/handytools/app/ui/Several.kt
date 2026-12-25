@@ -27,7 +27,7 @@ private val SEVERAL: Map<String, Several> = mapOf(
     "lens" to Several(inTurn = I + P), "translate" to Several(inTurn = I), "faceemoji" to Several(inTurn = I), "meme" to Several(inTurn = I),
     "scenes" to Several(inTurn = I), "scancsv" to Several(inTurn = I), "receipts" to Several(inTurn = I), "sorted" to Several(inTurn = I),
     "billsplit" to Several(inTurn = I), "pricecheck" to Several(inTurn = I), "parksign" to Several(inTurn = I), "fixit" to Several(inTurn = I),
-    "identify" to Several(inTurn = I), "colorvision" to Several(inTurn = I), "codes" to Several(inTurn = I), "safety" to Several(inTurn = I),
+    "identify" to Several(inTurn = I), "colorvision" to Several(inTurn = I), "codes" to Several(inTurn = I), "safety" to Several(I),   // 25 Dec: up to 10 screenshots read as one talk
     "planner" to Several(inTurn = I), "untangle" to Several(inTurn = I), "seeread" to Several(inTurn = I), "fitit" to Several(inTurn = I + V + P),
     "share" to Several(inTurn = I + V + A + P), "video" to Several(inTurn = V), "videofx" to Several(inTurn = I + V), "funny" to Several(inTurn = V),
     "gifmaker" to Several(inTurn = V), "post" to Several(inTurn = V), "voice" to Several(inTurn = A),
