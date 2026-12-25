@@ -5,52 +5,78 @@ package com.handytools.app.tools.builder
 // Tenzy asks one question instead. A negation that is part of a planned step's own request
 // ("without sound" for mute) does not count. ownNegations = lines "step<TAB>words" from own-negations.txt.
 object SafetyGate {
-    private val NEG = Regex("(?U)(?:\\b(?:don'?t|do not|dont|not|never|no|without|keep|leave|stay\\w*|stop|skip|as it is|included|se queda\\w*|nicht|kein\\w*|ohne|lass\\w*|behalt\\w*|bleib\\w*|nichts|sin|nunca|d[eé]ja\\w*|d[eé]j[ae]lo\\w*|se vean|toda la duraci[oó]n|tutta la durata|dura[cç][aã]o toda|poora|rakh\\w*|tout le texte|tutto il testo|si devono vedere|doit voir|aparecer|dikhn\\w*|sichtbar|visible|visibili|entero|entier|intero|inteiro|mant[eé]n\\w*|ne|pas|sans|jamais|laisse\\w*|garde\\w*|non|senza|mai|niente|lascia\\w*|tieni|não|nao|sem|deixa\\w*|mant[eé]m|mat|bina|rehne|nahi|nahin|as is|tel quel)\\b|मत|नहीं|बिना|रहने|रखो|ないで|せず|なし|いらない|残|そのまま|不要|别|不用|保留|留着|无需|没有|全文|見えるように|看到|じゃなくて|रखो)", RegexOption.IGNORE_CASE)
-    private val CJ = Regex("[\\u0900-\\u097f\\u3040-\\u30ff\\u4e00-\\u9fff]")
-    private val WORD = Regex("[\\p{L}\\p{M}\\p{N}_']+")
-    private val STOP = setOf("a","an","as","das","de","den","der","die","ein","eine","el","en","es","esto","il","isso","it","la","le","les","lo","me","my","o","os","que","se","that","the","this","to","un","una","ça")
-    private var own: Map<String, Set<String>> = emptyMap()
     @Volatile private var loaded = false
-    /** The list ships inside the app (and the plain tests), so it's there without anything being set up first. */
-    private fun ready() { if (loaded) return; synchronized(this) { if (!loaded) { runCatching { SafetyGate::class.java.getResourceAsStream("/tenzy/own-negations.txt")?.bufferedReader()?.use { load(it.readText()) }; SafetyGate::class.java.getResourceAsStream("/tenzy/same.tsv")?.bufferedReader()?.use { loadSame(it.readText()) }; SafetyGate::class.java.getResourceAsStream("/tenzy/step-words.txt")?.bufferedReader()?.use { loadWords(it.readText()) } }; loaded = true } } }
+    /** The lists ship inside the app (and the plain tests), so they're there without anything being set up first. */
+    private fun ready() {
+        if (loaded) return
+        synchronized(this) {
+            if (loaded) return
+            fun res(n: String) = SafetyGate::class.java.getResourceAsStream("/tenzy/$n")?.bufferedReader()?.use { it.readText() }
+            runCatching { res("own-negations.txt")?.let(::load); res("same.tsv")?.let(::loadSame); res("step-words.txt")?.let(::loadWords) }
+            loaded = true
+        }
+    }
 
     /** The step names it knows, from a plan: what's made, each step, where it goes. */
     fun ids(c: Chain): List<String> = (when { c.collage -> listOf("@collage"); c.gif -> listOf("@gifmaker"); else -> emptyList() }) + c.steps.map { it.block.id } +
         listOfNotNull(when (c.finish?.kind) { "mail" -> ">email"; "message" -> ">message"; "whatsapp" -> ">whatsapp"; else -> null })
 
-    fun load(text: String) {
-        loaded = true
-        own = text.lineSequence().filter { '\t' in it }.map { it.substringBefore('\t') to it.substringAfter('\t') }
-            .groupBy({ it.first }, { it.second }).mapValues { it.value.toSet() }
-    }
-
+    private val NEG = Regex("(?U)(?:\\b(?:don'?t|do not|dont|not|never|no|without|keep|leave|stay\\w*|stop|skip|as it is|included|se queda\\w*|nicht|kein\\w*|ohne|lass\\w*|behalt\\w*|bleib\\w*|nichts|sin|nunca|d[eé]ja\\w*|d[eé]j[ae]lo\\w*|se vean|toda la duraci[oó]n|tutta la durata|dura[cç][aã]o toda|poora|rakh\\w*|tout le texte|tutto il testo|si devono vedere|doit voir|aparecer|dikhn\\w*|sichtbar|visible|visibili|entero|entier|intero|inteiro|mant[eé]n\\w*|ne|pas|sans|jamais|laisse\\w*|garde\\w*|non|senza|mai|niente|lascia\\w*|tieni|não|nao|sem|deixa\\w*|mant[eé]m|mat|bina|rehne|nahi|nahin|as is|tel quel)\\b|मत|नहीं|बिना|रहने|रखो|ないで|せず|なし|いらない|残|そのまま|不要|别|不用|保留|留着|无需|没有|全文|見えるように|看到|じゃなくて|रखो)", RegexOption.IGNORE_CASE)
+    private val CJ = Regex("[\\u0900-\\u097f\\u3040-\\u30ff\\u4e00-\\u9fff]")
+    private val WORD = Regex("[\\p{L}\\p{M}\\p{N}_']+")
+    private val STOP = setOf("a","an","as","das","de","den","der","die","ein","eine","el","en","es","esto","il","isso","it","la","le","les","lo","me","my","o","os","que","se","that","the","this","to","un","una","ça")
+    private var own: Map<String, Set<String>> = emptyMap()
     private var same: Regex? = null
     private var topics: List<Triple<String, Set<String>, Regex>> = emptyList()
+    private var extra: List<Pair<String, Regex>> = emptyList()
+    private var ftTypes: Regex? = null; private var ftConvert: Regex? = null; private var ftKeep: Regex? = null; private var ftHold: Regex? = null
+    private val FTSTEPS = setOf("convertImage")
+    private fun norm(x0: String): String { val x = if (x0.endsWith("s")) x0.dropLast(1) else x0; return if (x == "jpeg" || x == "jpg") "jpg" else if (x == "tiff") "tif" else x }
+    /** a file-type change is planned, the words name one type but never ask for a different one */
+    fun keepType(t: String, st: List<String>): Boolean {
+        val types = ftTypes ?: return false
+        if (st.none { it in FTSTEPS }) return false
+        val ms = types.findAll(t).toList()
+        val ty = ms.map { norm(it.value) }.toSet()
+        if (ty.isEmpty() || ty.size >= 2) return false
+        for (m in ms) {
+            val w = t.substring(maxOf(0, m.range.first - 30), minOf(t.length, m.range.last + 31))
+            if (ftKeep?.containsMatchIn(w) == true) return true
+            if (ftHold?.containsMatchIn(clause(t, m, true)) == true) return true
+        }
+        return ftConvert?.containsMatchIn(t) != true
+    }
     private val LIKE = Regex("(?U)\\b(?:same|mismo|misma|m[eê]me|stesso|stessa|mesmo|mesma|gleich\\w*)\\s+\\w+\\s+(?:as|que|como|come|wie)\\b")
 
     /** same.tsv: "same<TAB>regex" and "topic<TAB>step|step<TAB>regex" lines. */
     fun loadSame(text: String) {
-        val t = mutableListOf<Triple<String, Set<String>, Regex>>()
+        val t = mutableListOf<Triple<String, Set<String>, Regex>>(); val e = mutableListOf<Pair<String, Regex>>()
         for (l in text.lines()) {
             if (l.startsWith("#") || l.isBlank()) continue
             val f = l.split('\t')
-            if (f[0] == "same") same = Regex("(?U)" + f[1]) else t += Triple(f[0], f[1].split('|').toSet(), Regex("(?U)" + f[2]))
+            if (f[0] == "ftype:types") ftTypes = Regex("(?U)" + f[1]) else if (f[0] == "ftype:convert") ftConvert = Regex("(?U)" + f[1]) else if (f[0] == "ftype:keep") ftKeep = Regex("(?U)" + f[1]) else if (f[0] == "ftype:hold") ftHold = Regex("(?U)" + f[1]) else if (f[0] == "same") same = Regex("(?U)" + f[1]) else if (f[0].startsWith("same:")) e += f[0].substring(5) to Regex("(?U)" + f[1]) else t += Triple(f[0], f[1].split('|').toSet(), Regex("(?U)" + f[2]))
         }
-        topics = t
+        topics = t; extra = e
     }
 
     /** a planned step would change something the words say must stay the same */
     fun keepSame(t: String, st: List<String>): String? {
+        if (keepType(t, st)) return "format"
         val s = same ?: return null
         for (m in s.findAll(t)) {
             if (LIKE.matchesAt(t, m.range.first)) continue
             val w = t.substring(maxOf(0, m.range.first - 30), minOf(t.length, m.range.last + 31))
             for ((name, steps, rx) in topics) if (st.any { it in steps } && rx.containsMatchIn(w)) return name
         }
+        for ((name, ex) in extra) for (m in ex.findAll(t)) {
+            val w = t.substring(maxOf(0, m.range.first - 30), minOf(t.length, m.range.last + 31))
+            for ((n, steps, rx) in topics) if (n == name && st.any { it in steps } && rx.containsMatchIn(w)) return name
+        }
         return null
     }
 
     fun load(text: String) {
+        loaded = true
         own = text.lineSequence().filter { '\t' in it }.map { it.substringBefore('\t') to it.substringAfter('\t') }
             .groupBy({ it.first }, { it.second }).mapValues { it.value.toSet() }
     }
@@ -61,19 +87,6 @@ object SafetyGate {
         val k = mutableListOf(g)
         for (x in WORD.findAll(t.substring(m.range.last + 1)).map { it.value }.take(3)) { k += x; if (x !in STOP) break }
         return k.joinToString(" ")
-    }
-
-    /** true = do not act, ask one question instead. */
-    fun shouldAsk(text: String, steps: List<String>): Boolean {
-        ready()
-        val t = text.lowercase().trim().split(Regex("\\s+")).joinToString(" ")
-        val st = steps.filter { it.isNotEmpty() && it != "none" }
-        if (st.isEmpty()) return false
-        if (keepSame(t, st) != null) return true
-        val ms = NEG.findAll(t).toList()
-        if (ms.isEmpty()) return false
-        val mine = st.flatMap { own[it] ?: emptySet() }
-        return !ms.all { m -> val k = key(t, m); mine.any { k.startsWith(it) } }
     }
 
     private val CUT = Regex("(?U)[,，、。;；!?！？:]|\\b(?:then|and then|after that|also|but|and|luego|después|pero|y|depois|mas|e|ensuite|puis|mais|et|dann|danach|aber|und|poi|quindi|ma|phir|aur|lekin|par)\\b|そして|それから|でも|然后|但是|但|再|फिर|और|लेकिन")
@@ -116,17 +129,32 @@ object SafetyGate {
         val t = text.lowercase().trim().split(Regex("\\s+")).joinToString(" ")
         val st = steps.filter { it.isNotEmpty() && it != "none" }
         val out = mutableListOf<String>()
-        val hits = mutableListOf<Pair<MatchResult, Boolean?>>()
-        same?.let { s -> s.findAll(t).filter { !LIKE.matchesAt(t, it.range.first) }.forEach { hits += it to null } }
+        if (keepType(t, st)) st.filter { it in FTSTEPS }.forEach { out += it }
+        val hits = mutableListOf<Triple<MatchResult, Boolean?, String?>>()
+        same?.let { s -> s.findAll(t).filter { !LIKE.matchesAt(t, it.range.first) }.forEach { hits += Triple(it, null, null) } }
+        for ((name, ex) in extra) ex.findAll(t).forEach { hits += Triple(it, null, name) }
         val mine = st.flatMap { own[it] ?: emptySet() }
-        NEG.findAll(t).filter { m -> val k = key(t, m); mine.none { k.startsWith(it) } }.forEach { hits += it to BACK.containsMatchIn(it.value) }
-        for ((m, back) in hits) {
+        NEG.findAll(t).filter { m -> val k = key(t, m); mine.none { k.startsWith(it) } }.forEach { hits += Triple(it, BACK.containsMatchIn(it.value), null) }
+        for ((m, back, only) in hits) {
             val w = clause(t, m, back ?: true)
-            for ((_, ss, rx) in topics) if (rx.containsMatchIn(w)) st.filter { it in ss && it !in out }.forEach { out += it }
+            for ((n, ss, rx) in topics) if ((only == null || n == only) && rx.containsMatchIn(w)) st.filter { it in ss && it !in out }.forEach { out += it }
             if (back == null) continue
             val near = toks(w).toSet()
             for (x in st) if (x !in out && near.any { a -> (words[x] ?: emptySet()).any { b -> hit(a, b) } }) out += x
         }
         return out
+    }
+
+    /** true = do not act, ask one question instead. */
+    fun shouldAsk(text: String, steps: List<String>): Boolean {
+        ready()
+        val t = text.lowercase().trim().split(Regex("\\s+")).joinToString(" ")
+        val st = steps.filter { it.isNotEmpty() && it != "none" }
+        if (st.isEmpty()) return false
+        if (keepSame(t, st) != null) return true
+        val ms = NEG.findAll(t).toList()
+        if (ms.isEmpty()) return false
+        val mine = st.flatMap { own[it] ?: emptySet() }
+        return !ms.all { m -> val k = key(t, m); mine.any { k.startsWith(it) } }
     }
 }
