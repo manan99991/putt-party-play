@@ -54,11 +54,18 @@ final class LogicTests: XCTestCase {
         XCTAssertEqual(ReelShape.fitting([CGSize(width: 16, height: 9), CGSize(width: 9, height: 16)]), .tall); XCTAssertEqual(ReelShape.fitting([]), .tall)
     }
     // Cleaner: Similar shots and Blurry
+    /// A photo-like picture: a soft sky-to-ground light, and a few large hard-edged shapes placed by the seed.
     private func picture(_ seed: Int, shift: Int = 0, blur: Int = 0) -> [UInt8] {
-        let w = 512; var g = [UInt8](repeating: 0, count: w * w)
-        for y in 0..<w { for x in 0..<w { let a = (x + shift) / (16 + seed * 7), b = y / (12 + seed * 5); g[y * w + x] = UInt8(((a + b + seed) % 3) * 100) } }
+        let w = 512; var g = [UInt8](repeating: 0, count: w * w), r = UInt64(seed * 7919 + 17)
+        func next(_ n: Int) -> Int { r = r &* 6364136223846793005 &+ 1442695040888963407; return Int((r >> 33) % UInt64(n)) }
+        var shapes: [(x: Int, y: Int, w: Int, h: Int, v: Int)] = []; for _ in 0..<9 { shapes.append((next(440), next(440), 40 + next(140), 40 + next(140), next(256))) }
+        for y in 0..<w { for x in 0..<w {
+            var v = 60 + y * 120 / w; let xx = x + shift
+            for s in shapes where xx >= s.x && xx < s.x + s.w && y >= s.y && y < s.y + s.h { v = s.v }
+            g[y * w + x] = UInt8(max(0, min(255, v)))
+        } }
         guard blur > 0 else { return g }
-        var o = g; for y in 0..<w { for x in 0..<w { var s = 0, n = 0; for dy in -blur...blur { for dx in -blur...blur { let yy = y + dy, xx = x + dx; if yy >= 0, yy < w, xx >= 0, xx < w { s += Int(g[yy * w + xx]); n += 1 } } }; o[y * w + x] = UInt8(s / n) } }
+        var o = g; for y in 0..<w { for x in 0..<w { var t = 0, n = 0; for dy in -blur...blur { for dx in -blur...blur { let yy = y + dy, xx = x + dx; if yy >= 0, yy < w, xx >= 0, xx < w { t += Int(g[yy * w + xx]); n += 1 } } }; o[y * w + x] = UInt8(t / n) } }
         return o
     }
     private func small(_ g: [UInt8], _ w: Int = 512) -> [UInt8] { ShotLook.small(g, w: w, h: w) }

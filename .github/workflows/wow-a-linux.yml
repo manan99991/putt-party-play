@@ -20,4 +20,4 @@ jobs:
           while read -r f; do cp "ios/HandyTools/$f" $P/Sources/Logic/; done < $P/files.txt
           (cd $P && swift test 2>&1) | grep -vE "^\[[0-9]+/[0-9]+\] (Compiling|Emitting|Linking|Write|Build)" | grep -vE "warning:|^\S*[0-9]+ \||^ +.\[0;36m|^\s*$" | tail -150 > linux.txt; r=${PIPESTATUS[0]}
           cat linux.txt; bash .github/wow-a-pub.sh linux linux.txt || true
-          grep -q "with 0 failures" linux.txt
+          grep -A1 "All tests" linux.txt | grep -q "with 0 failures"
