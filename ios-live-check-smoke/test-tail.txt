@@ -1,14 +1,3 @@
-    t =   142.20s                                             Find the Button (First Match)
-    t =   142.26s                                             Check for interrupting elements affecting "sheet-putback-Expenses 2026-12" Button
-    t =   142.69s                                             Synthesize event
-    t =   143.66s                                             Wait for com.tenzy.toolkit to idle
-    t =   144.72s                                         Waiting 10.0s for "sheet-repeats-Expenses 2026-12" Button to exist
-    t =   145.80s                                             Checking `Expect predicate `existsNoRetry == 1` for object "sheet-repeats-Expenses 2026-12" Button`
-    t =   145.85s                                                 Checking existence of `"sheet-repeats-Expenses 2026-12" Button`
-    t =   147.23s                                                 Capturing element debug description
-    t =   149.73s                                                     Requesting snapshot of accessibility hierarchy for app with pid 10837
-    t =   155.39s                                                     Requesting snapshot of accessibility hierarchy for app with pid 10837
-    t =   155.42s                                                     Requesting snapshot of accessibility hierarchy for app with pid 10837
     t =   155.42s                                                     Requesting snapshot of accessibility hierarchy for app with pid 10837
     t =   155.45s                                             Checking existence of `"sheet-repeats-Expenses 2026-12" Button`
     t =   162.40s Tear Down
@@ -38,3 +27,14 @@ Test Case '-[HandyToolsUITests.SendSheetTests testFromAReceiptJustAdded]' starte
     t =    80.22s                                                 Find the "smartrun-on-receipts" Switch
     t =    81.15s                                             Wait for com.tenzy.toolkit to idle
     t =    89.38s                                         Checking existence of `Alert (First Match)`
+    t =    91.24s                                         Checking existence of `Alert (First Match)`
+    t =    92.27s                                         Checking existence of `Alert (First Match)`
+    t =    92.34s                                         Waiting 15.0s for "smartrun-test-receipts" Any to exist
+    t =    93.43s                                             Checking `Expect predicate `existsNoRetry == 1` for object "smartrun-test-receipts" Any`
+    t =    93.55s                                                 Checking existence of `"smartrun-test-receipts" Any`
+    t =    94.33s                                         Tap "smartrun-test-receipts" Any
+    t =    94.33s                                             Wait for com.tenzy.toolkit to idle
+    t =    94.34s                                             Find the "smartrun-test-receipts" Any
+    t =    94.38s                                             Check for interrupting elements affecting "smartrun-test-receipts" Button
+    t =    94.83s                                             Synthesize event
+    t =    95.69s                                             Wait for com.tenzy.toolkit to idle
