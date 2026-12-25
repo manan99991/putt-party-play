@@ -126,6 +126,19 @@ fun PdfProtectScreen() {
     var note by remember { mutableStateOf<String?>(null) }
     var working by remember { mutableStateOf(false) }
     var progress by remember { mutableStateOf(0 to 0) }
+    // 24 Dec: more PDFs done the same way, each read back on its own.
+    var extras by remember { mutableStateOf<List<Pair<String, File>>>(emptyList()) }
+    var moreDone by remember { mutableStateOf<List<File>>(emptyList()) }
+    val more = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenMultipleDocuments()) { uris ->
+        scope.launch {
+            val bad = mutableListOf<String>()
+            for (u in uris) {
+                val n = PdfCore.name(ctx, u); val f = withContext(Dispatchers.IO) { PdfCore.copy(ctx, u) }
+                if (f != null && !withContext(Dispatchers.IO) { PdfSecure.isLocked(ctx, f) }) extras = extras + (n to f) else bad += n
+            }
+            note = if (bad.isEmpty()) null else I18n.f("Couldn't open %@.", bad.joinToString(", "))
+        }
+    }
     val current = PdfSecureRules.current(prot, useMark, useLock, pw)
 
     // The live preview follows every change, a moment after the last one.
@@ -136,7 +149,7 @@ fun PdfProtectScreen() {
         livePreview = withContext(Dispatchers.IO) { PdfSecure.preview(ctx, s, current.copy(burnIn = false), 700) }
     }
 
-    fun reset() { src = null; result = null; resultPreview = null; check = null; pw = ""; pw2 = ""; made = null; note = null; livePreview = null }
+    fun reset() { extras = emptyList(); moreDone = emptyList(); src = null; result = null; resultPreview = null; check = null; pw = ""; pw2 = ""; made = null; note = null; livePreview = null }
 
     PowerToolPage("pdfprotect", compactHeader = src != null) {
         val r = result; val s = src
@@ -159,6 +172,11 @@ fun PdfProtectScreen() {
                         }
                     }
                 }
+                if (moreDone.isNotEmpty()) {
+                    Text("✓ " + I18n.f("%d PDFs protected, each one opened again to check.", moreDone.size + 1), Modifier.testTag("protect-many-done"), fontSize = 13.sp, color = HandyColors.Accent)
+                    HSecondaryButton("Share all", Modifier.fillMaxWidth().testTag("protect-share-all")) { Share.files(ctx, listOf(r) + moreDone, "application/pdf") }
+                }
+                note?.let { Text(t(it), fontSize = 13.sp, color = Danger) }
                 ResultCard(r, "application/pdf", resultPreview,
                     if (a == null) t("The lock is off. Anyone can open this copy.") else t("Protected — checked on the saved file below.")) { reset() }
                 if (a != null && a.openPassword.isNotEmpty()) {
@@ -251,6 +269,18 @@ fun PdfProtectScreen() {
                             Text(t("Honoured by Adobe, Chrome and other standard PDF apps. Nobody can switch these back on — keep your original."), fontSize = 12.sp, color = Handy.palette.textSecondary)
                         }
                     }
+                    HCard(Modifier.fillMaxWidth()) {
+                        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            extras.forEach { x ->
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Text("📄 " + x.first, Modifier.weight(1f), maxLines = 1, color = MaterialTheme.colorScheme.onSurface)
+                                    TextButton({ extras = extras.filter { it !== x } }) { Text("✕", color = Handy.palette.textSecondary) }
+                                }
+                            }
+                            HSecondaryButton("Do more PDFs the same way", Modifier.fillMaxWidth().testTag("protect-more")) { more.launch(arrayOf("application/pdf")) }
+                            if (extras.isNotEmpty()) Text(I18n.f("%d PDFs get the same password and watermark.", extras.size + 1), fontSize = 12.sp, color = Handy.palette.textSecondary)
+                        }
+                    }
                     val plan = PdfSecureRules.plan(current)
                     Text(if (plan.isEmpty()) t("Turn something on above.") else plan.joinToString(" · ") { t(it) }, Modifier.testTag("protect-summary"),
                         fontSize = 12.sp, color = if (plan.isEmpty()) Color(0xFFF5A623) else MaterialTheme.colorScheme.onSurface)
@@ -277,7 +307,13 @@ fun PdfProtectScreen() {
                             when {
                                 !ok || c == null -> note = t("Couldn't save the PDF — try again.")
                                 p.openPassword.isNotEmpty() && c.opensWithoutPassword -> note = t("The lock didn't take — try again.")
-                                else -> { applied = p; check = c; resultPreview = livePreview ?: withContext(Dispatchers.IO) { PdfSecure.preview(ctx, s, p, 900) }; result = out }
+                                else -> {
+                                    // The others the same way; one that didn't take is said, never handed over as protected.
+                                    val others = if (extras.isEmpty()) emptyList() else withContext(Dispatchers.IO) { PdfSecure.same(ctx, extras, p) }
+                                    moreDone = others.mapNotNull { it.second }
+                                    others.filter { it.second == null }.map { it.first }.takeIf { it.isNotEmpty() }?.let { note = I18n.f("Couldn't protect %@.", it.joinToString(", ")) }
+                                    applied = p; check = c; resultPreview = livePreview ?: withContext(Dispatchers.IO) { PdfSecure.preview(ctx, s, p, 900) }; result = out
+                                }
                             }
                         }
                         working = false

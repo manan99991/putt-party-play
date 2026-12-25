@@ -27,7 +27,9 @@ import java.time.temporal.ChronoUnit
 data class Letter(
     val id: String = java.util.UUID.randomUUID().toString(), val kind: String, val title: String, val amount: String? = null, val due: LocalDate? = null,
     val summary: String = "", /** Days before; null none, 0 on the day. */ val remindDays: Int? = null, val hour: Int = 9, val alsoOnDay: Boolean = true,
-    val done: Boolean = false, val added: Long = System.currentTimeMillis())
+    val done: Boolean = false, val added: Long = System.currentTimeMillis(),
+    /** How often it comes back; the day of the month it really falls on; the bills of one series; the letter's own pages, kept as a PDF on this phone. */
+    val repeats: BillRepeats? = null, val day: Int? = null, val series: String? = null, val page: String? = null)
 
 /** What to do with kept letters. Plain Kotlin, unit-tested. */
 object Letters {
@@ -47,6 +49,9 @@ object Letters {
     /** What's still due, month by month: how many, and what they add up to. */
     fun months(all: List<Letter>): List<Triple<YearMonth, Int, Double>> = all.filter { !it.done && it.due != null }.groupBy { YearMonth.from(it.due) }.toSortedMap()
         .map { (m, l) -> Triple(m, l.size, l.sumOf { money(it.amount) }) }
+    /** What's still due each month, every currency on its own: "€1.234,56 + $40.00". */
+    fun monthTotals(all: List<Letter>): List<Triple<YearMonth, Int, String>> = all.filter { !it.done && it.due != null }.groupBy { YearMonth.from(it.due) }.toSortedMap()
+        .map { (m, l) -> Triple(m, l.size, BillMoney.total(l.mapNotNull { it.amount })) }
     fun money(a: String?): Double = a.orEmpty().filter { it.isDigit() || it == '.' }.toDoubleOrNull() ?: 0.0
     fun overdue(l: Letter, today: LocalDate): Boolean = !l.done && l.due != null && l.due.isBefore(today)
 
@@ -66,9 +71,12 @@ object Letters {
 
     fun json(l: Letter): JSONObject = JSONObject().put("id", l.id).put("kind", l.kind).put("title", l.title).put("amount", l.amount ?: "").put("due", l.due?.toString() ?: "")
         .put("summary", l.summary).put("remind", l.remindDays ?: -1).put("hour", l.hour).put("onDay", l.alsoOnDay).put("done", l.done).put("added", l.added)
+        .put("repeats", l.repeats?.name ?: "").put("day", l.day ?: 0).put("series", l.series ?: "").put("page", l.page ?: "")
     fun from(o: JSONObject): Letter = Letter(o.getString("id"), o.optString("kind"), o.optString("title"), o.optString("amount").ifEmpty { null },
         o.optString("due").ifEmpty { null }?.let { LocalDate.parse(it) }, o.optString("summary"), o.optInt("remind", -1).takeIf { it >= 0 }, o.optInt("hour", 9),
-        o.optBoolean("onDay", true), o.optBoolean("done"), o.optLong("added"))
+        o.optBoolean("onDay", true), o.optBoolean("done"), o.optLong("added"),
+        o.optString("repeats").ifEmpty { null }?.let { r -> runCatching { BillRepeats.valueOf(r) }.getOrNull() }, o.optInt("day", 0).takeIf { it > 0 },
+        o.optString("series").ifEmpty { null }, o.optString("page").ifEmpty { null })
 }
 
 /** The kept letters on this phone, and their reminders (ordinary alarms, so no special permission; they can be a few minutes late). */
@@ -78,7 +86,20 @@ object LetterStore {
     private fun write(ctx: Context, all: List<Letter>) { SavedList.write(file(ctx), JSONArray().also { a -> all.forEach { a.put(Letters.json(it)) } }, Letters::from) }
     @Synchronized fun save(ctx: Context, l: Letter) { com.handytools.app.tools.Handed.over(); val all = load(ctx); write(ctx, if (all.any { it.id == l.id }) all.map { if (it.id == l.id) l else it } else all + l); arm(ctx, l) }
     /** To Recently deleted, where it can be put back for 30 days. */
-    @Synchronized fun delete(ctx: Context, l: Letter) { AppBin.keep(ctx, "letter", l.title, file(ctx), "id", l.id); arm(ctx, l.copy(done = true)); write(ctx, load(ctx).filter { it.id != l.id }) }
+    @Synchronized fun delete(ctx: Context, l: Letter) { AppBin.keep(ctx, "letter", l.title, file(ctx), "id", l.id, listOfNotNull(l.page?.let { LetterPages.file(ctx, it) }.takeIf { it?.exists() == true })); arm(ctx, l.copy(done = true)); write(ctx, load(ctx).filter { it.id != l.id }) }
+    /** Done, or back. A bill that comes back puts its next one in the list; ticked by mistake, that next one (untouched) goes again. */
+    @Synchronized fun toggleDone(ctx: Context, l: Letter) {
+        val all = load(ctx); val cur = all.firstOrNull { it.id == l.id } ?: return
+        if (!cur.done) {
+            save(ctx, cur.copy(done = true, series = cur.series ?: if (cur.repeats != null) cur.id else null))
+            BillRepeats.following(cur.copy(series = cur.series ?: cur.id), load(ctx))?.let { save(ctx, it) }
+        } else {
+            save(ctx, cur.copy(done = false))
+            val series = cur.series ?: cur.id
+            load(ctx).filter { it.id != cur.id && it.series == series && !it.done && cur.due != null && (it.due ?: LocalDate.MIN).isAfter(cur.due) && it.added >= cur.added }
+                .forEach { n -> arm(ctx, n.copy(done = true)); write(ctx, load(ctx).filter { it.id != n.id }) }
+        }
+    }
     fun sync(ctx: Context) = load(ctx).forEach { arm(ctx, it) }
 
     private fun pending(ctx: Context, id: String, second: Boolean) = PendingIntent.getBroadcast(ctx, (id + second).hashCode(),
@@ -108,4 +129,32 @@ class LetterReceiver : BroadcastReceiver() {
         val l = LetterStore.load(ctx).firstOrNull { it.id == intent.getStringExtra("id") } ?: return
         if (!l.done) LetterStore.post(ctx, l)
     }
+}
+
+/** The letter's own page, kept with it as a PDF on this phone (the iPhone's SortedLetters.keepPages). */
+object LetterPages {
+    fun folder(ctx: Context) = File(ctx.filesDir, "letters").apply { mkdirs() }
+    fun file(ctx: Context, name: String) = File(folder(ctx), name)
+    /** One page a picture, at most 2200 pixels wide. The file's name, or null when it couldn't be written. */
+    fun keep(ctx: Context, pages: List<android.graphics.Bitmap>): String? = runCatching {
+        if (pages.isEmpty()) return null
+        val doc = android.graphics.pdf.PdfDocument()
+        pages.forEachIndexed { i, b ->
+            val s = minOf(1f, 2200f / b.width); val w = (b.width * s).toInt().coerceAtLeast(1); val h = (b.height * s).toInt().coerceAtLeast(1)
+            val pg = doc.startPage(android.graphics.pdf.PdfDocument.PageInfo.Builder(w, h, i + 1).create())
+            pg.canvas.drawBitmap(b, null, android.graphics.Rect(0, 0, w, h), android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG))
+            doc.finishPage(pg)
+        }
+        val name = java.util.UUID.randomUUID().toString() + ".pdf"
+        file(ctx, name).outputStream().use { doc.writeTo(it) }; doc.close(); name
+    }.getOrNull()
+    /** The first page as a picture, to look at. */
+    fun picture(ctx: Context, name: String, width: Int = 1400): android.graphics.Bitmap? = runCatching {
+        android.os.ParcelFileDescriptor.open(file(ctx, name), android.os.ParcelFileDescriptor.MODE_READ_ONLY).use { fd ->
+            android.graphics.pdf.PdfRenderer(fd).use { r -> r.openPage(0).use { p ->
+                val h = (width.toFloat() * p.height / p.width).toInt().coerceAtLeast(1)
+                android.graphics.Bitmap.createBitmap(width, h, android.graphics.Bitmap.Config.ARGB_8888).also { it.eraseColor(android.graphics.Color.WHITE); p.render(it, null, null, android.graphics.pdf.PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY) }
+            } }
+        }
+    }.getOrNull()
 }

@@ -286,6 +286,13 @@ jobs:
           adb exec-out run-as com.tenzy.toolkit tar -c -C files facefun > "$RUNNER_TEMP/facefun.tar" 2>/dev/null \
             && tar -x -C "$RUNNER_TEMP" -f "$RUNNER_TEMP/facefun.tar" && rm -f "$RUNNER_TEMP/facefun.tar" || echo "the pictures couldn't be pulled"
           echo "pictures pulled: $(ls "$RUNNER_TEMP/facefun" 2>/dev/null | wc -l)"
+          # On a failure: the screen as it was and the app's own log lines, published with the page pictures.
+          if ! grep -q "^OK (" device-tests.log; then
+            mkdir -p "$RUNNER_TEMP/shots"
+            adb exec-out screencap -p > "$RUNNER_TEMP/shots/zz-failure-screen.png" 2>/dev/null || true
+            adb logcat -d -v time 2>/dev/null | grep -E "com.tenzy|handytools|AndroidRuntime|TestRunner|MediaPlayer|BPARITY|NEWWORK" | tail -400 > "$RUNNER_TEMP/shots/zz-failure-logcat.txt" || true
+            echo "---- failure log (last 60)"; tail -60 "$RUNNER_TEMP/shots/zz-failure-logcat.txt" || true
+          fi
           # Pages photographed by the page tests (made-up things only), to look at.
           adb exec-out run-as com.tenzy.toolkit tar -c -C files shots > "$RUNNER_TEMP/shots.tar" 2>/dev/null \
             && tar -x -C "$RUNNER_TEMP" -f "$RUNNER_TEMP/shots.tar" && rm -f "$RUNNER_TEMP/shots.tar" || echo "no page pictures"

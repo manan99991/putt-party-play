@@ -178,16 +178,19 @@ fun SafetyToolScreen() {
     }
     // Read a suspicious message straight out of a screenshot (OCR on-device), so you don't have to
     // retype it — then check it automatically.
-    val msgPicker = com.handytools.app.tools.rememberLinePhotos(busy = { msgBusy }) { uri: Uri? ->
-        if (uri == null) return@rememberLinePhotos
+    // 24 Dec: up to 10 screenshots of one talk, read as one: the lines one shot repeats from the last are there once.
+    val msgPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(10)) { uris: List<Uri> ->
+        if (uris.isEmpty()) return@rememberLauncherForActivityResult
         msgBusy = true; msgNote = null
         scope.launch {
             val text = withContext(Dispatchers.IO) {
-                val bmp = CaptureImages.load(ctx, uri, 1600) ?: return@withContext null
-                com.handytools.app.tools.ReadingOrder.of(bmp)
+                com.handytools.app.tools.shield.ScamTalk.joined(uris.mapNotNull { uri ->
+                    val bmp = CaptureImages.load(ctx, uri, 1600) ?: return@mapNotNull null
+                    com.handytools.app.tools.ReadingOrder.of(bmp)?.split('\n')
+                })
             }
             msgBusy = false
-            if (text.isNullOrBlank()) msgNote = "Couldn't read any text in that screenshot. Try a clearer image, or paste the text."
+            if (text.isBlank()) msgNote = "Couldn't read any text in that screenshot. Try a clearer image, or paste the text."
             else { message = text; show(SafetyEngine.checkMessage(text)) }
         }
     }
@@ -419,6 +422,15 @@ private fun ResultCard(c: SafetyEngine.Check, label: String?, onReport: () -> Un
                 HSecondaryButton("🚩 Report", modifier = Modifier.weight(1f), onClick = onReport)
                 HSecondaryButton("⛔ Block", modifier = Modifier.weight(1f), onClick = onBlock)
             }
+            if (c.kind == SafetyEngine.Kind.MESSAGE) {
+                val from = remember(c.input) { ScamAnalyzer.analyze(c.input).senders }
+                if (from.isNotEmpty()) {
+                    Spacer(Modifier.height(HandyTokens.Space12))
+                    Text(com.handytools.app.I18n.t("Who it says to contact"), fontWeight = FontWeight.SemiBold)
+                    from.forEach { x -> Text((if (x.bad) "⚠️ " else "• ") + x.value + " — " + x.note, fontSize = 13.sp, color = if (x.bad) HandyColors.Danger else Handy.palette.textSecondary, modifier = Modifier.padding(top = 2.dp).testTag("safety-sender")) }
+                }
+            }
+            if (c.kind == SafetyEngine.Kind.MESSAGE && c.verdict != ScamAnalyzer.Verdict.LOW_RISK) AlreadyHappened()
             if (c.kind == SafetyEngine.Kind.MESSAGE && c.verdict != ScamAnalyzer.Verdict.LOW_RISK) {
                 Spacer(Modifier.height(HandyTokens.Space8))
                 val ctx2 = androidx.compose.ui.platform.LocalContext.current
@@ -516,3 +528,21 @@ internal fun newestScreenshot(ctx: android.content.Context): Uri? = runCatching 
         if (c.moveToFirst()) android.content.ContentUris.withAppendedId(uri, c.getLong(0)) else null
     }
 }.getOrNull()
+
+
+/** "Did something happen already?": tick what happened, the first steps come first. General steps, not legal advice. */
+@Composable
+private fun AlreadyHappened() {
+    var open by remember { mutableStateOf(false) }
+    var picked by remember { mutableStateOf(setOf<com.handytools.app.tools.shield.ScamTalk.Already>()) }
+    Spacer(Modifier.height(HandyTokens.Space12))
+    HSecondaryButton("Did something happen already?", Modifier.fillMaxWidth().testTag("safety-already")) { open = !open }
+    if (open) {
+        com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            com.handytools.app.tools.shield.ScamTalk.Already.entries.forEach { a -> HChip(com.handytools.app.I18n.t(a.title), a in picked) { picked = if (a in picked) picked - a else picked + a } }
+        }
+        com.handytools.app.tools.shield.ScamTalk.after(picked).forEachIndexed { i, s ->
+            Text("${i + 1}. " + com.handytools.app.I18n.t(s), fontSize = 13.sp, modifier = Modifier.padding(top = 4.dp).testTag("safety-after"))
+        }
+    }
+}

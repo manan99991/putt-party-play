@@ -1,5 +1,8 @@
 package com.handytools.app.tools.untangle
 
+import androidx.compose.material.icons.outlined.DragHandle
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
+import androidx.compose.ui.input.pointer.pointerInput
 import android.Manifest
 import android.app.AlarmManager
 import android.app.NotificationChannel
@@ -300,13 +303,34 @@ fun UntangleScreen() {
             }
             // ---- Steps
             val current = p.remaining.firstOrNull()?.id
-            p.steps.forEach { st ->
+            p.steps.forEach { st -> androidx.compose.runtime.key(st.id) {
+                var dragged by remember { mutableStateOf(0f) }
+                val rowPx = with(androidx.compose.ui.platform.LocalDensity.current) { 64.dp.toPx() }
+                DayPlan.free(st, p)?.let { m -> Text(I18n.f("Free: %@", DayPlan.cardDuration(m)), fontSize = 12.sp, color = HandyColors.Accent, modifier = Modifier.testTag("untangle-free")) }
+                if (!st.isRest && (st.status == DayPlan.Status.TODO || st.status == DayPlan.Status.DOING)) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    TextButton({ update { DayPlan.setLength(it, st.id, DayPlan.nudge(st.minutes, false)) } }, enabled = st.minutes > 5, modifier = Modifier.testTag("untangle-less")) { Text("−", color = HandyColors.Accent) }
+                    Text(DayPlan.cardDuration(st.minutes), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurface)
+                    TextButton({ update { DayPlan.setLength(it, st.id, DayPlan.nudge(st.minutes, true)) } }, enabled = st.minutes < 720, modifier = Modifier.testTag("untangle-more")) { Text("+", color = HandyColors.Accent) }
+                    if (st.fixedAt == null) {
+                        TextButton({ update { DayPlan.move(it, st.id, true, LocalDateTime.now()) } }) { Text("↑", color = Handy.palette.textSecondary) }
+                        TextButton({ update { DayPlan.move(it, st.id, false, LocalDateTime.now()) } }) { Text("↓", color = Handy.palette.textSecondary) }
+                        // Drag to order: hold the handle and move it up or down; each row's height moves it one place.
+                        androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Outlined.DragHandle, t("Drag to order"), tint = Handy.palette.textSecondary,
+                            modifier = Modifier.testTag("untangle-drag").size(40.dp).padding(8.dp).pointerInput(st.id) {
+                                detectVerticalDragGestures(onDragEnd = { dragged = 0f }, onDragCancel = { dragged = 0f }) { ch, dy ->
+                                    ch.consume(); dragged += dy
+                                    val by = (dragged / rowPx).toInt()
+                                    if (by != 0) { update { DayPlan.drag(it, st.id, by, LocalDateTime.now()) }; dragged -= by * rowPx }
+                                }
+                            })
+                    }
+                }
                 StepCard(st, st.id == current, st.id in expanded,
                     onToggle = { expanded = if (st.id in expanded) expanded - st.id else expanded + st.id },
                     onDone = { update { DayPlan.markDone(it, st.id, LocalDateTime.now()) } },
                     onMore = { update { DayPlan.extend(it, st.id, 10, LocalDateTime.now()) } },
                     onSkip = { update { DayPlan.skip(it, st.id, LocalDateTime.now()) } })
-            }
+            } }
             // ---- Footer
             HPrimaryButton("Add the plan to my calendar, with alerts", Modifier.testTag("untangle-calendar")) {
                 val f = File(File(ctx.cacheDir, "untangle").apply { mkdirs() }, "My plan.ics").also { it.writeText(DayPlan.ics(p, LocalDateTime.now())) }

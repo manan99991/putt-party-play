@@ -266,6 +266,9 @@ data class FormField(
 object Searchable {
     fun hasText(text: String) = text.trim().length >= 20
     fun words(text: String) = text.split(Regex("\\s+")).count { it.isNotBlank() }
+    fun letters(text: String) = text.count { it.isLetterOrDigit() }
+    /** Letters and numbers only, lower case: how a line is looked for in what a page already holds. */
+    fun key(text: String) = text.lowercase().filter { it.isLetterOrDigit() }
 }
 
 /** Annotate's marks sit on the line (the iPhone's 24 Dec Annotate): a sweep across words becomes one box per line, round just the

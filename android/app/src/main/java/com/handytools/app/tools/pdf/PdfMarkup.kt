@@ -264,16 +264,21 @@ object PdfMarkup {
      * are, so Find, select and copy work in any PDF app. Pages that already have words are left alone. The pages look
      * the same. Returns the words added, or null when the file can't be read.
      */
-    suspend fun searchable(ctx: Context, src: File, out: File, progress: (Int, Int) -> Unit): Int? = runCatching {
+    suspend fun searchable(ctx: Context, src: File, out: File, every: Boolean = false, left: (Int) -> Unit = {}, progress: (Int, Int) -> Unit): Int? = runCatching {
         open(ctx, src).use { doc ->
             val n = doc.numberOfPages
             val font = PDType1Font.HELVETICA
-            var words = 0
+            var words = 0; var kept = 0
             for (i in 0 until n) {
                 val already = runCatching { PDFTextStripper().apply { startPage = i + 1; endPage = i + 1 }.getText(doc) }.getOrDefault("")
-                if (!Searchable.hasText(already)) {
+                // 24 Dec: a page with 200 letters or more is typed already and is left alone (counted), unless every page is asked for (a patchy scan).
+                if (!every && Searchable.letters(already) >= 200) kept++
+                else {
                     val bmp = PdfCore.render(src, i, 1800)
-                    val lines = bmp?.let { ocr(it) }.orEmpty()
+                    val had = Searchable.key(already)
+                    // Only what can't be found yet, so nothing is in the file twice.
+                    val lines = bmp?.let { ocr(it) }.orEmpty().filter { l -> had.isEmpty() || !had.contains(Searchable.key(l.text)) }
+                    if (lines.isEmpty() && Searchable.letters(already) > 0) kept++
                     bmp?.recycle()
                     if (lines.isNotEmpty()) {
                         val page = doc.getPage(i)
@@ -300,6 +305,7 @@ object PdfMarkup {
                 progress(i + 1, n)
             }
             doc.save(out)
+            left(kept)
             words
         }
     }.getOrNull()

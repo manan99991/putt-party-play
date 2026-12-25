@@ -41,7 +41,7 @@ import com.handytools.app.ui.PowerToolPage
 import java.io.File
 
 /** Everything Meeting Notes made from one recording. */
-data class MeetingOut(val name: String, val transcript: String, val digest: MeetingDigest.Result, val subject: String, val email: String) {
+data class MeetingOut(val name: String, val transcript: String, val digest: MeetingDigest.Result, val subject: String, val email: String, /** Kept in Past meetings with its sound. */ val kept: com.handytools.app.tools.power.VoiceNote? = null) {
     fun allText(): String = buildString {
         append(digest.headline).append("\n\n")
         if (digest.points.isNotEmpty()) { append(t("Summary")).append(":\n"); digest.points.forEach { append("• ").append(it).append('\n') }; append('\n') }
@@ -67,9 +67,18 @@ suspend fun meetingNotes(ctx: Context, uri: Uri, name: String, spoken: String? =
     report(0.8f)
     val d = MeetingDigest.onDevice(text, { i, p -> OnDeviceAI.ask(i, p, 50_000) }) { i, n -> report(0.8f + 0.18f * i / n) } ?: MeetingDigest.builtIn(text)
     val (subject, body) = MeetingDigest.email(d, MeetingDigest.people(d), name)
+    val kept = keepMeeting(ctx, uri, text, info.durationSec, d.headline.ifBlank { name })
     report(1f)
-    return MeetingOut(name, text, d, subject, body)
+    return MeetingOut(name, text, d, subject, body, kept)
 }
+
+/** The meeting kept by itself in Past meetings with its sound (a video: only the sound), as on the iPhone. Never stops the notes when it can't. */
+fun keepMeeting(ctx: Context, uri: Uri, text: String, seconds: Double, title: String): com.handytools.app.tools.power.VoiceNote? = runCatching {
+    val m4a = File(ctx.cacheDir, "meeting-keep-${System.nanoTime()}.m4a")
+    val sound = runCatching { AudioCore.render(ctx, listOf(AudioCore.Piece(uri)), m4a, AudioMath.Format.M4A, bitRate = 64_000, channels = 1) }.getOrNull()
+    if (sound == null || !sound.exists() || sound.length() < 500) { m4a.delete(); return@runCatching null }
+    com.handytools.app.tools.power.VoiceNotes.add(ctx, sound, text, (seconds * 1000).toLong(), title.take(60), kind = "meeting", lines = NoteLine.spread(text, seconds))
+}.getOrNull()
 
 /**
  * Meeting Notes (the iPhone's MeetingNotesView): a recorded meeting, call or interview — or one recorded right here —
@@ -110,6 +119,7 @@ fun MeetingNotesScreen() {
                         if (e.contains("Talk and take notes")) HSecondaryButton("Open Talk and take notes") { openTool?.invoke("voice") }
                     }
                     if (job.error == null) ExampleCard("Team call, 24 minutes", "Recording", "5 points · 4 to-dos · email")
+                    SavedNotesList("meeting")
                 }
             }
         }
@@ -158,6 +168,10 @@ private fun MeetingResult(out: MeetingOut, again: () -> Unit) {
     Section("Transcript", out.transcript) {
         Column(Modifier.fillMaxWidth().heightIn(max = 200.dp).verticalScroll(rememberScrollState())) { Body(out.transcript) }
     }
+    val kept = out.kept
+    if (kept != null) {
+        NoteLinesWithSound(kept.allLines, kept.file.absolutePath) { l -> com.handytools.app.tools.power.VoiceNotes.put(ctx, kept.copy(lines = l)) }
+    } else com.handytools.app.tools.ask.NoteLinesCard(remember(out.transcript) { com.handytools.app.tools.ask.linesOf(out.transcript) })
     com.handytools.app.tools.TranslateWords(out.transcript)
     HPrimaryButton("Share all notes") { Share.text(ctx, out.allText()) }
     HSecondaryButton("Save notes as a file") {
