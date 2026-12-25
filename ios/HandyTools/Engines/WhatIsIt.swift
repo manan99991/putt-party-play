@@ -29,6 +29,8 @@ enum WhatIsIt {
         var labels: [String: Double] = [:]
         var faces: [Double] = [], animals: [Double] = [], codes: [Code] = []
         var width = 3.0, height = 4.0, screenshot = false
+        /// From the picture's own details: a camera photo is never a screen; a screenshot always is (26 Dec).
+        var origin: PictureOrigin = .other
         /// The careful scam check (ScamAnalyzer) called this a likely scam.
         var scam = false
         /// Items, tax and tip that come to the total: proof of a receipt or a bill, whatever it looks like.
@@ -158,6 +160,11 @@ enum WhatIsIt {
             a.maybe = Array(ranked.dropFirst().map(\.0).filter { ![.writing, .plainPhoto, .object].contains($0) }.prefix(2))
         }
         // A chat, an e-mail or an error message is a thing on a screen: words alone never prove which (a recipe or a booking on a screen reads like a chat).
+        // A photo taken by a camera of a screen can show a chat, but it's never "sure" either way, and a camera photo never tops as a screen kind
+        // when a paper kind is close behind.
+        if l.origin == .camera, let s = a.subject, [.chat, .email, .error].contains(s), let alt = ranked.dropFirst().first(where: { ![.chat, .email, .error, .writing, .plainPhoto, .object].contains($0.0) }), alt.1 >= ranked[0].1 * 0.5 {
+            a.subject = alt.0; a.sure = false; a.maybe = [alt.0, s]
+        }
         if let s = a.subject, [.chat, .email, .error].contains(s), !l.scam, a.sure {
             a.sure = false; a.maybe = Array(ranked.dropFirst().map(\.0).filter { ![.writing, .plainPhoto, .object].contains($0) }.prefix(2))
         }

@@ -51,3 +51,11 @@ final class WhatIsItHintsTests: XCTestCase {
         XCTAssertFalse(WhatIsItAI.merge(unsure([.poster, .ticket]), pick: .poster, sure: true).sure)
     }
 }
+
+final class PictureOriginTests: XCTestCase {
+    func testOrigins() {
+        XCTAssertEqual(PictureOrigin.of(["{Exif}": ["UserComment": "Screenshot"]], png: true), .screenshot)
+        XCTAssertEqual(PictureOrigin.of(["{TIFF}": ["Make": "Apple"], "{Exif}": ["FNumber": 1.8]], png: false), .camera)
+        XCTAssertEqual(PictureOrigin.of([:], png: false), .other)
+    }
+}

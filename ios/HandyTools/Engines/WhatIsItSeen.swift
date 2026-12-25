@@ -1,3 +1,4 @@
+import ImageIO
 import AVFoundation
 import PDFKit
 import SoundAnalysis
@@ -60,7 +61,13 @@ extension WhatIsItEyes {
         case .image(let img): look = await photo(Carried(v: { img.cgImage != nil ? img : nil }), png: nil) ?? look
         case .file(let d, _):
             switch found.type {
-            case .photo, .gif: if let l = await photo(Carried(v: { UIImage.downsampled(d, maxDimension: 2400) }), png: found.ext == "png" ? d : nil) { look = l; look.type = found.type }
+            case .photo, .gif:
+                if let l = await photo(Carried(v: { UIImage.downsampled(d, maxDimension: 2400) }), png: found.ext == "png" ? d : nil) { look = l; look.type = found.type }
+                // Where it came from, from its own details (location never read): a screenshot is a screen whatever its shape.
+                if let src = CGImageSourceCreateWithData(d as CFData, nil), let props = CGImageSourceCopyPropertiesAtIndex(src, 0, nil) as? [String: Any] {
+                    look.origin = PictureOrigin.of(props, png: found.ext == "png")
+                    if look.origin == .screenshot { look.screenshot = true }
+                }
             case .pdf: if found.state != .locked { look = await pdf(d) ?? look }
             case .audio: if let u = await OffPool.run({ ToolHandoff.fileURL(p, name: "look") }) { look = await played(u, look); try? FileManager.default.removeItem(at: u) }
             default: break

@@ -61,3 +61,16 @@ enum WhatIsItHints {
     static func forget() { UserDefaults.standard.removeObject(forKey: key) }
     static var hasTaught: Bool { !taught().isEmpty }
 }
+
+/// Where a picture came from, from its own hidden details (26 Dec). Location fields are never read.
+enum PictureOrigin: String, Sendable {
+    case camera, screenshot, other
+    /// `p` is the image's property dictionary (ImageIO keys as strings, so this also builds where ImageIO doesn't exist).
+    static func of(_ p: [String: Any], png: Bool) -> PictureOrigin {
+        let exif = p["{Exif}"] as? [String: Any] ?? [:], tiff = p["{TIFF}"] as? [String: Any] ?? [:]
+        if let c = exif["UserComment"] as? String, c.lowercased().contains("screenshot") { return .screenshot }
+        if tiff["Make"] != nil || exif["LensModel"] != nil || exif["ExposureTime"] != nil || exif["FNumber"] != nil { return .camera }
+        if png, exif.isEmpty, tiff["Make"] == nil { return .other }
+        return .other
+    }
+}
