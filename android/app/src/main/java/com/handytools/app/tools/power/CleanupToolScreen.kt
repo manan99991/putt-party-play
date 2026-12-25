@@ -33,6 +33,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Contacts
 import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.PhotoLibrary
 import androidx.compose.material.icons.outlined.Photo
 import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material.icons.outlined.Videocam
@@ -113,6 +114,7 @@ fun CleanupToolScreen() {
     val scope = rememberCoroutineScope()
     var tab by remember { mutableIntStateOf(0) }
     var quickSort by remember { mutableStateOf(false) }
+    var similar by remember { mutableStateOf(false) }
     val modern = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
 
     // ---- photo/video permission
@@ -283,6 +285,7 @@ fun CleanupToolScreen() {
 
     // ------------------------------------------------------------------------------------------ UI
     if (quickSort) { androidx.activity.compose.BackHandler { quickSort = false }; QuickSortScreen { quickSort = false }; return }
+    if (similar) { com.handytools.app.tools.shots.SimilarShotsScreen { similar = false }; return }
     androidx.activity.compose.BackHandler(reviewing != null) { reviewing = null }
     val trashCount = trashAll.size
     val tabs = listOf("Space", "Contacts", if (trashCount > 0) "Trash ($trashCount)" else "Trash")
@@ -296,7 +299,7 @@ fun CleanupToolScreen() {
                 videosSeen = videosSeen, onVideos = { runCatching { ctx.startActivity(settingsIntent) } },
                 onScan = { runScan() }, onReview = { id -> reviewing = id; selected = category(id)?.suggested?.map { it.uri }?.toSet() ?: emptySet(); status = null },
                 onSelect = { sel -> selected = sel }, onSet = { u, on -> selected = if (on) selected + u else selected - u }, onBack = { reviewing = null }, onTrash = { moveToTrash() },
-                onFreeBiggest = { freeBiggest() }, onQuickSort = { quickSort = true }
+                onFreeBiggest = { freeBiggest() }, onQuickSort = { quickSort = true }, onSimilar = { similar = true }
             )
             1 -> ContactsTab(
                 contactsGranted, contactsDenied, settingsIntent, { contactsLauncher.launch(arrayOf(Manifest.permission.READ_CONTACTS, Manifest.permission.WRITE_CONTACTS)) },
@@ -362,7 +365,7 @@ private fun SpaceTab(
     scanning: Boolean, phase: String, progress: Float, scan: CleanScan?, scanFailed: Boolean, tick: Int,
     cat: CleanCategory?, selected: Set<Uri>, status: String?,
     onScan: () -> Unit, onReview: (String) -> Unit, onSelect: (Set<Uri>) -> Unit, onSet: (Uri, Boolean) -> Unit, onBack: () -> Unit, onTrash: () -> Unit,
-    onFreeBiggest: () -> Unit = {}, onQuickSort: () -> Unit = {}, videosSeen: Boolean = true, onVideos: () -> Unit = {},
+    onFreeBiggest: () -> Unit = {}, onQuickSort: () -> Unit = {}, onSimilar: () -> Unit = {}, videosSeen: Boolean = true, onVideos: () -> Unit = {},
 ) {
     if (!granted) {
         if (denied) PermissionCard("Photos & videos", com.handytools.app.I18n.t("Tenzy needs to see your photos and videos to find what you can free up."), false, settingsIntent, "Open settings", com.handytools.app.I18n.t("Scanned on this phone only — nothing is uploaded."))
@@ -411,7 +414,7 @@ private fun SpaceTab(
                 }
             }
         }
-        if (granted) MoreWaysToTidy(onQuickSort)
+        if (granted) MoreWaysToTidy(onQuickSort, onSimilar)
     } else if (cat.id == "shots") {
         ShotsReview(cat.items, selected, onSelect, onSet, onTrash, onBack)
     } else {
@@ -721,8 +724,20 @@ private fun ThumbGridReadOnly(items: List<CleanItem>) {
 
 /** Two more ways to tidy: one photo at a time, or a reminder. They come after the scan and what it found. */
 @Composable
-private fun MoreWaysToTidy(onQuickSort: () -> Unit) {
+private fun MoreWaysToTidy(onQuickSort: () -> Unit, onSimilar: () -> Unit = {}) {
     Column {
+        HCard(Modifier.fillMaxWidth().padding(top = 12.dp).testTag("clean-similar"), onClick = onSimilar) {
+            Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)).background(Handy.palette.accentSoft), contentAlignment = Alignment.Center) {
+                    Icon(Icons.Outlined.PhotoLibrary, null, tint = HandyColors.Accent)
+                }
+                Spacer(Modifier.width(12.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(com.handytools.app.I18n.t("Similar shots and blurry photos"), style = MaterialTheme.typography.titleMedium)
+                    Text(com.handytools.app.I18n.t("See them large, side by side. You choose."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                }
+            }
+        }
         HCard(Modifier.fillMaxWidth().padding(top = 12.dp), onClick = onQuickSort) {
             Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)).background(Handy.palette.accentSoft), contentAlignment = Alignment.Center) {
