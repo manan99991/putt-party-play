@@ -16,7 +16,7 @@ var t = 0.0, n = 0, seen: [String: WhatIsIt.Answer] = [:]
 for (file, tag) in [("made.jsonl", "newmade"), ("photos.jsonl", "newphoto"), ("made2.jsonl", "newmade2"), ("open2.jsonl", "newphoto2")] {
 for l in (try? String(contentsOf: set.appendingPathComponent(file), encoding: .utf8))?.split(separator: "\n") ?? [] {
     guard let j = try? JSONSerialization.jsonObject(with: Data(l.utf8)) as? [String: Any], let id = j["id"] as? String else { continue }
-    var k = WhatIsIt.Look(); k.width = num(j["w"]); k.height = num(j["h"]); k.screenshot = (j["png"] as? Bool ?? false) && max(k.width, k.height) / min(k.width, k.height) >= 1.9
+    var k = WhatIsIt.Look(); k.width = num(j["w"]); k.height = num(j["h"]); k.screenshot = (j["png"] as? Bool ?? false) && (1.6...2.4).contains(max(k.width, k.height) / min(k.width, k.height)) && min(k.width, k.height) >= 600
     k.pieces = (j["lines"] as! [[String: Any]]).map { o in let b = o["b"] as! [Any]; return .init(text: o["t"] as! String, x: num(b[0]), y: num(b[1]), w: num(b[2]), h: num(b[3])) }
     for a in j["labels"] as! [[Any]] { k.labels[a[0] as! String] = num(a[1]) }
     k.faces = (j["faces"] as! [Any]).map(num); k.animals = (j["animals"] as! [[Any]]).map { num($0[1]) }; k.codes = (j["codes"] as! [[String: Any]]).map { .init(kind: $0["kind"] as! String, says: $0["says"] as! String, area: num($0["area"])) }

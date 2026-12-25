@@ -143,6 +143,10 @@ enum WhatIsIt {
             a.sure = false
             a.maybe = Array(ranked.dropFirst().map(\.0).filter { ![.writing, .plainPhoto, .object].contains($0) }.prefix(2))
         }
+        // A chat, an e-mail or an error message is a thing on a screen: words alone never prove which (a recipe or a booking on a screen reads like a chat).
+        if let s = a.subject, [.chat, .email, .error].contains(s), !l.scam, a.sure {
+            a.sure = false; a.maybe = Array(ranked.dropFirst().map(\.0).filter { ![.writing, .plainPhoto, .object].contains($0) }.prefix(2))
+        }
         // "An animal" only when Apple saw one (its cat and dog finder, or its picture label "animal") (25 Dec: blank paper, night scenes and a blender were called animals, sure).
         if a.subject == .animal, (l.animals.max() ?? 0) < 0.5, (l.labels["animal"] ?? 0) < 0.2 { a.sure = false }
         if a.subject == .food, (["food", "baked_goods", "fruit", "vegetable", "dessert", "meal"].map { l.labels[$0] ?? 0 }.max() ?? 0) < 0.2 { a.sure = false }

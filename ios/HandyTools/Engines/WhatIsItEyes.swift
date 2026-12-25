@@ -114,6 +114,6 @@ enum ScreenShape {
         let sw = min(screen.width, screen.height), sh = max(screen.width, screen.height)
         if abs(w - sw) < 2, abs(h - sh) < 2 { return true }
         let ratio = h / w
-        return ratio >= 1.95 && ratio <= 2.25 && w >= 640
+        return ratio >= 1.6 && ratio <= 2.4 && w >= 600     // 16:9 phones too (25 Dec, second clean set)
     }
 }
