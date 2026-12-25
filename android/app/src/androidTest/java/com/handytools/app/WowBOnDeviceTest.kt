@@ -123,10 +123,12 @@ class WowBOnDeviceTest {
             // Played from the second line at 2×: it starts there and runs about twice as fast.
             val p = com.handytools.app.tools.audio.LinePlayer(); val from = lines[1].at!!
             InstrumentationRegistry.getInstrumentation().runOnMainSync { p.load(again.file.absolutePath); p.pick(2f); p.play(from = from) }
-            assertTrue(p.length > 1.0); Thread.sleep(400)
-            InstrumentationRegistry.getInstrumentation().runOnMainSync { p.tick() }
-            val moved = p.now - from; log("played from $from at 2x: +$moved s in 0.4 s")
-            assertTrue("starts at the line, not the top: $moved", p.now >= from - 0.05); assertTrue("plays faster than 1×: $moved", moved > 0.45 || !p.playing)
+            assertTrue(p.length > 1.0); assertTrue("starts at the line, not the top", p.now >= from - 0.05)
+            // The emulator's sound takes a moment to start: the speed is measured over one second once it runs.
+            Thread.sleep(500); InstrumentationRegistry.getInstrumentation().runOnMainSync { p.tick() }; val a = p.now
+            Thread.sleep(1000); InstrumentationRegistry.getInstrumentation().runOnMainSync { p.tick() }; val moved = p.now - a
+            log("played from $from at 2x: +$moved s in 1 s"); assertTrue("starts at the line, not the top: $a", a >= from - 0.05)
+            assertTrue("plays faster than 1×: $moved", moved > 1.3)
             InstrumentationRegistry.getInstrumentation().runOnMainSync { p.jump(-10.0); p.tick() }; assertTrue(p.now < from)
             InstrumentationRegistry.getInstrumentation().runOnMainSync { p.close() }
         } finally { com.handytools.app.tools.power.VoiceNotes.load(ctx).firstOrNull { it.id == n.id }?.let { com.handytools.app.tools.power.VoiceNotes.delete(ctx, it) } }
@@ -140,7 +142,7 @@ class WowBOnDeviceTest {
             lines = listOf(NoteLine(0.0, "We meet on friday at tree.", "Sam"), NoteLine(1.0, "Bring the plans.")))
         try {
             var open by androidx.compose.runtime.mutableStateOf(true)
-            rule.setContent { com.handytools.app.ui.HandyTheme { if (open) com.handytools.app.tools.audio.NotePage(n) { open = false } } }
+            rule.setContent { com.handytools.app.ui.HandyTheme { if (open) com.handytools.app.tools.audio.NotePageBody(n, { open = false }) } }
             rule.waitUntil(10_000) { rule.onAllNodesWithTag("note-play", true).fetchSemanticsNodes().isNotEmpty() }
             rule.onNodeWithTag("line-play-1", true).performScrollTo().performClick(); rule.waitForIdle()
             rule.onNodeWithTag("note-edit", true).performScrollTo().performClick(); rule.waitForIdle()

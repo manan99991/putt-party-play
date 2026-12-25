@@ -148,13 +148,23 @@ fun SavedNotesList(kind: String?, most: Int = Int.MAX_VALUE, refresh: Int = 0, o
 /** One kept note or meeting on its own page: hear it, tap a line to hear that moment, find a word, who said it, change the words, ask about it, send it. */
 @Composable
 fun NotePage(start: VoiceNote, close: () -> Unit) {
+    val done = remember { arrayOfNulls<() -> Unit>(1) }   // not a state: handing it over must not redraw the page
+    com.handytools.app.ui.SolidDialog({ done[0]?.invoke() ?: close() }, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+        NotePageBody(start, close) { done[0] = it }
+    }
+}
+
+/** The page itself, so it can be shown and tested on its own; [onBack] hands over what closing does (it keeps words being changed). */
+@Composable
+fun NotePageBody(start: VoiceNote, close: () -> Unit, onBack: ((() -> Unit) -> Unit) = {}) {
     val ctx = LocalContext.current
     var note by remember(start.id) { mutableStateOf(start) }
     var editing by remember { mutableStateOf(false) }
     var draft by remember { mutableStateOf("") }
     fun keep(n: VoiceNote) { note = n; VoiceNotes.put(ctx, n) }
     fun done() { if (editing) { val l = NoteLine.rejoined(note.allLines, draft); keep(note.copy(lines = l, transcript = NoteLine.text(l))) }; close() }
-    com.handytools.app.ui.SolidDialog({ done() }, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+    onBack { done() }
+    run {
         Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).testTag("note-page")) {
             Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(t(if (note.kind == "meeting") "Meeting" else "Voice note"), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, maxLines = 1)
