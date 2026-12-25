@@ -1,31 +1,50 @@
-ce 1200 -maximum-test-execution-time-allowance 1500 -xctestrun DD/Build/Products/HandyTools_iphonesimulator27.3-arm64.xctestrun -destination id=05C22DCA-6EC8-42A1-8643-809849D2E8EC "-only-testing:HandyToolsTests/WhatIsItScoreTests" "-only-testing:HandyToolsTests/WhatIsItPageTests"
-
-2026-12-25 10:09:19.450730+0000 HandyTools[20613:57118] [availability] Failed to get or decode unavailable reasons
-2026-12-25 10:09:19.451491+0000 HandyTools[20613:57118] [availability] Failed to get or decode unavailable reasons
-2026-12-25 10:09:19.451978+0000 HandyTools[20613:57118] [availability] Failed to get or decode unavailable reasons
-2026-12-25 10:09:19.841384+0000 HandyTools[20613:60750] [unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: client is not entitled
-2026-12-25 10:09:19.897321+0000 HandyTools[20613:57118] [Invalid Configuration] Bound preference ShrinkHeightKey tried to update multiple times per frame.
-2026-12-25 10:09:22.041891+0000 HandyTools[20613:57118] [API] cannot add handler to 0 from 0 - dropping
-2026-12-25 10:09:22.122241+0000 HandyTools[20613:57118] [XPCErrors] non-launching port is incompatible with service identifier "com.apple.PointerUI.pointeruid.default-service"
-2026-12-25 10:09:22.267669+0000 HandyTools[20613:57118] [API] cannot add handler to 0 from 0 - dropping
-2026-12-25 10:09:22.507754+0000 HandyTools[20613:57118] [Invalid Configuration] onChange(of: Int) action tried to update multiple times per frame.
-2026-12-25 10:09:22.577707+0000 HandyTools[20613:60757] [unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: client is not entitled
-2026-12-25 10:09:39.534997+0000 HandyTools[20613:60756] No Assistant asset for language en-US
-2026-12-25 10:09:54.971980+0000 HandyTools[20613:60756] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNConnectionErrorDomain Code=1014 "LNConnectionErrorCodeOperationFailure" UserInfo={NSLocalizedDescription=LNConnectionErrorCodeOperationFailure, NSLocalizedFailureReason=timeout}
-
-
-*** If you believe this error represents a bug, please attach the result bundle at /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-dcfvjniwzppcvwgzusbocsyuiiod/Logs/Test/Test-HandyTools-2026.12.25_10-05-36-+0000.xcresult
-
-2026-12-25 10:18:20.779 xcodebuild[19963:53763] [MT] IDETestOperationsObserverDebug: 763.668 elapsed -- Testing started completed.
-2026-12-25 10:18:20.780 xcodebuild[19963:53763] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-25 10:18:20.780 xcodebuild[19963:53763] [MT] IDETestOperationsObserverDebug: 763.670 sec, +763.670 sec -- end
+ain-safe-to-share|true|||
+SCORE|newwish|f32|do|chain-photo-listen|false|||
+SCORE|newwish|f33|do|tool-video,tool-audioconvert,tool-audioedit|true|||
+SCORE|newwish|f34|do|tool-video,tool-audioconvert,tool-celebrate|false|||
+SCORE|newwish|f35|do|tool-audioconvert|true|||
+SCORE|newwish|f36|do|tool-fitit,tool-post,tool-audiocompress|false|||
+SCORE|newwish|f37|do|tool-meetingnotes|true|||
+SCORE|newwish|f38|do|tool-meetingnotes,tool-audioclean|true|||
+SCORE|newwish|f39|do|tool-ringtone,tool-meetingnotes|false|||
+SCORE|newwish|f40|do|tool-audiocompress|false|||
+SCORE|newwish|f41|do|tool-untangle|false|||
+SCORE|newwish|f42|do|tool-translate|false|||
+SCORE|newwish|f43|do|tool-sorted|true|||
+SCORE|newwish|f44|do|tool-shield|true|||
+SCORE|newwish|f45|do|tool-textstudio|true|||
+SCORE|newwish|f46|do|chain-text-to-qr|true|||
+SCORE|newwish|f47|do|tool-medreminder|false|||
+SCORE|newwish|f48|do|tool-animate,tool-celebrate|true|||
+SCORE|newwish|f49|do|tool-scan,tool-billsplit|false|||
+SCORE|newwish|f50|do|tool-menu,tool-translate|true|||
+SCORE|newwish|f51|do|tool-warranty,chain-receipt-to-row|true|readText+expenseRow+addToList||
+SCORE|newwish|f52|unclear|tool-pdfsign,tool-pdfconvert|false|||
+SCORE|newwish|f53|unclear|chain-photo-listen,tool-scan|false|||
+SCORE|newwish|f54|unclear|tool-studio,tool-sticker|false|||
+SCORE|newwish|f55|do|tool-video|true|||
+SCORE|newwish|f56|do|tool-translate|false|||
+SCORE|newwish|f57|do|chain-receipt-run,tool-warranty,chain-receipt-to-row|false|||
+SCORE|newwish|f58|unclear|chain-memo-to-notes,tool-meetingnotes|false|||
+SCORE|newwish|f59|do|tool-scrub|true|||
+SCORE|newwish|f60|unclear|tool-fitit,tool-video|false|||
+SCORE|newwish|f61|unclear|tool-pdfsign,tool-pdfconvert|false|||
+SCORE|newwish|f62|do|tool-translate,tool-menu|true|readText+translate||
+SCORE|newwish|f63|unclear|tool-sorted,tool-scan|false|||
+Test Case '-[HandyToolsTests.WhatIsItScoreTests testWhatTheyWant]' passed (5.032 seconds).
+Test Suite 'WhatIsItScoreTests' passed at 2026-12-25 12:01:33.545.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 181.463 (181.471) seconds
+Test Suite 'HandyToolsTests.xctest' passed at 2026-12-25 12:01:33.546.
+	 Executed 15 tests, with 0 failures (0 unexpected) in 1171.499 (1171.608) seconds
+Test Suite 'Selected tests' passed at 2026-12-25 12:01:33.547.
+	 Executed 15 tests, with 0 failures (0 unexpected) in 1171.499 (1171.620) seconds
+2026-12-25 12:02:13.134 xcodebuild[19525:53924] [MT] IDETestOperationsObserverDebug: 1868.522 elapsed -- Testing started completed.
+2026-12-25 12:02:13.134 xcodebuild[19525:53924] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-25 12:02:13.134 xcodebuild[19525:53924] [MT] IDETestOperationsObserverDebug: 1868.522 sec, +1868.522 sec -- end
 
 Test session results, code coverage, and logs:
-	/Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-dcfvjniwzppcvwgzusbocsyuiiod/Logs/Test/Test-HandyTools-2026.12.25_10-05-36-+0000.xcresult
+	/Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-chaeuencifwgaqbycvoysklesadk/Logs/Test/Test-HandyTools-2026.12.25_11-31-04-+0000.xcresult
 
-Testing failed:
-	HandyTools (20613) encountered an error (The test runner hung before establishing connection.)
-
-** TEST EXECUTE FAILED **
+** TEST EXECUTE SUCCEEDED **
 
 Testing started
