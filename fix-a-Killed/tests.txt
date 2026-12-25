@@ -1,0 +1,80 @@
+INSTRUMENTATION_STATUS: class=com.handytools.app.Killed
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.handytools.app.Killed:
+INSTRUMENTATION_STATUS: test=initializationError
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.Killed
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.RuntimeException: Failed loading specified test class 'com.handytools.app.Killed'
+	at androidx.test.internal.runner.DirectTestLoader.doCreateRunner(DirectTestLoader.java:50)
+	at androidx.test.internal.runner.TestLoader.getRunnersFor(TestLoader.java:64)
+	at androidx.test.internal.runner.TestRequestBuilder.build(TestRequestBuilder.java:842)
+	at androidx.test.runner.AndroidJUnitRunner.buildRequest(AndroidJUnitRunner.java:663)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:437)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2205)
+Caused by: java.lang.ClassNotFoundException: com.handytools.app.Killed
+	at java.lang.Class.classForName(Native Method)
+	at java.lang.Class.forName(Class.java:454)
+	at androidx.test.internal.runner.DirectTestLoader.doCreateRunner(DirectTestLoader.java:44)
+	... 5 more
+Caused by: java.lang.ClassNotFoundException: Didn't find class "com.handytools.app.Killed" on path: DexPathList[[zip file "/system/framework/android.test.runner.jar", zip file "/system/framework/android.test.mock.jar", zip file "/system/framework/android.test.base.jar", zip file "/data/app/~~MVwSJsvQpXI6UEYyocoIyw==/com.tenzy.toolkit.test-vA4RGmEIGC8RR-rvn3EDWA==/base.apk", zip file "/data/app/~~3Sk6ut21vkNHKj21riWtcQ==/com.tenzy.toolkit-l6CtKmjbgxYp6-2595JHIw==/base.apk"],nativeLibraryDirectories=[/data/app/~~MVwSJsvQpXI6UEYyocoIyw==/com.tenzy.toolkit.test-vA4RGmEIGC8RR-rvn3EDWA==/lib/x86_64, /data/app/~~3Sk6ut21vkNHKj21riWtcQ==/com.tenzy.toolkit-l6CtKmjbgxYp6-2595JHIw==/lib/x86_64, /data/app/~~MVwSJsvQpXI6UEYyocoIyw==/com.tenzy.toolkit.test-vA4RGmEIGC8RR-rvn3EDWA==/base.apk!/lib/x86_64, /data/app/~~3Sk6ut21vkNHKj21riWtcQ==/com.tenzy.toolkit-l6CtKmjbgxYp6-2595JHIw==/base.apk!/lib/x86_64, /system/lib64, /system_ext/lib64]]
+	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:207)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:379)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:312)
+	... 8 more
+
+INSTRUMENTATION_STATUS: stream=
+Error in initializationError(com.handytools.app.Killed):
+java.lang.RuntimeException: Failed loading specified test class 'com.handytools.app.Killed'
+	at androidx.test.internal.runner.DirectTestLoader.doCreateRunner(DirectTestLoader.java:50)
+	at androidx.test.internal.runner.TestLoader.getRunnersFor(TestLoader.java:64)
+	at androidx.test.internal.runner.TestRequestBuilder.build(TestRequestBuilder.java:842)
+	at androidx.test.runner.AndroidJUnitRunner.buildRequest(AndroidJUnitRunner.java:663)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:437)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2205)
+Caused by: java.lang.ClassNotFoundException: com.handytools.app.Killed
+	at java.lang.Class.classForName(Native Method)
+	at java.lang.Class.forName(Class.java:454)
+	at androidx.test.internal.runner.DirectTestLoader.doCreateRunner(DirectTestLoader.java:44)
+	... 5 more
+Caused by: java.lang.ClassNotFoundException: Didn't find class "com.handytools.app.Killed" on path: DexPathList[[zip file "/system/framework/android.test.runner.jar", zip file "/system/framework/android.test.mock.jar", zip file "/system/framework/android.test.base.jar", zip file "/data/app/~~MVwSJsvQpXI6UEYyocoIyw==/com.tenzy.toolkit.test-vA4RGmEIGC8RR-rvn3EDWA==/base.apk", zip file "/data/app/~~3Sk6ut21vkNHKj21riWtcQ==/com.tenzy.toolkit-l6CtKmjbgxYp6-2595JHIw==/base.apk"],nativeLibraryDirectories=[/data/app/~~MVwSJsvQpXI6UEYyocoIyw==/com.tenzy.toolkit.test-vA4RGmEIGC8RR-rvn3EDWA==/lib/x86_64, /data/app/~~3Sk6ut21vkNHKj21riWtcQ==/com.tenzy.toolkit-l6CtKmjbgxYp6-2595JHIw==/lib/x86_64, /data/app/~~MVwSJsvQpXI6UEYyocoIyw==/com.tenzy.toolkit.test-vA4RGmEIGC8RR-rvn3EDWA==/base.apk!/lib/x86_64, /data/app/~~3Sk6ut21vkNHKj21riWtcQ==/com.tenzy.toolkit-l6CtKmjbgxYp6-2595JHIw==/base.apk!/lib/x86_64, /system/lib64, /system_ext/lib64]]
+	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:207)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:379)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:312)
+	... 8 more
+
+INSTRUMENTATION_STATUS: test=initializationError
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 0.011
+There was 1 failure:
+1) initializationError(com.handytools.app.Killed)
+java.lang.RuntimeException: Failed loading specified test class 'com.handytools.app.Killed'
+	at androidx.test.internal.runner.DirectTestLoader.doCreateRunner(DirectTestLoader.java:50)
+	at androidx.test.internal.runner.TestLoader.getRunnersFor(TestLoader.java:64)
+	at androidx.test.internal.runner.TestRequestBuilder.build(TestRequestBuilder.java:842)
+	at androidx.test.runner.AndroidJUnitRunner.buildRequest(AndroidJUnitRunner.java:663)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:437)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2205)
+Caused by: java.lang.ClassNotFoundException: com.handytools.app.Killed
+	at java.lang.Class.classForName(Native Method)
+	at java.lang.Class.forName(Class.java:454)
+	at androidx.test.internal.runner.DirectTestLoader.doCreateRunner(DirectTestLoader.java:44)
+	... 5 more
+Caused by: java.lang.ClassNotFoundException: Didn't find class "com.handytools.app.Killed" on path: DexPathList[[zip file "/system/framework/android.test.runner.jar", zip file "/system/framework/android.test.mock.jar", zip file "/system/framework/android.test.base.jar", zip file "/data/app/~~MVwSJsvQpXI6UEYyocoIyw==/com.tenzy.toolkit.test-vA4RGmEIGC8RR-rvn3EDWA==/base.apk", zip file "/data/app/~~3Sk6ut21vkNHKj21riWtcQ==/com.tenzy.toolkit-l6CtKmjbgxYp6-2595JHIw==/base.apk"],nativeLibraryDirectories=[/data/app/~~MVwSJsvQpXI6UEYyocoIyw==/com.tenzy.toolkit.test-vA4RGmEIGC8RR-rvn3EDWA==/lib/x86_64, /data/app/~~3Sk6ut21vkNHKj21riWtcQ==/com.tenzy.toolkit-l6CtKmjbgxYp6-2595JHIw==/lib/x86_64, /data/app/~~MVwSJsvQpXI6UEYyocoIyw==/com.tenzy.toolkit.test-vA4RGmEIGC8RR-rvn3EDWA==/base.apk!/lib/x86_64, /data/app/~~3Sk6ut21vkNHKj21riWtcQ==/com.tenzy.toolkit-l6CtKmjbgxYp6-2595JHIw==/base.apk!/lib/x86_64, /system/lib64, /system_ext/lib64]]
+	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:207)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:379)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:312)
+	... 8 more
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1
