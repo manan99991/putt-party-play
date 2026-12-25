@@ -1,6 +1,6 @@
 CHANGES FOR YOUR LAST TWO POINTS
 - Guideline 5 (CallKit): removed on every device. No CallKit framework, symbol or string is in the app or its extensions.
-- 2.5.4 (location): "location" is no longer in UIBackgroundModes. Tenzy never runs GPS in the background.
+- 2.5.4 (location): "location" is no longer in UIBackgroundModes. Tenzy never follows the user's location in the background. With the one opt-in feature below it asks for at most one location after iPhone reports an arrival.
 
 APP PRIVACY (5.1.2(i)): no ads, no ad SDK, no IDFA, no ATT prompt, no data collected. The label still shows Device ID because live 1.2.45 has NSUserTrackingUsageDescription; we set "Data Not Collected" once this version is live.
 
@@ -10,7 +10,7 @@ TENZY PRO: monthly US$2.99, yearly US$29.99, 7-day free trial. Settings > "Tenzy
 
 BACKGROUND MODES (iPhone and iPad)
 - audio: Sleep Sounds > play a sound > lock the screen: it goes on. Find My Phone > Turn on > lock > whistle: it rings. The whistle is heard on the device, nothing is recorded, and it stops after the hours chosen.
-- fetch: Price Watch > add a shop page: checked now and then; a price drop gives a notice.
+- fetch: Price Watch > add a shop page: checked now and then; a price drop gives a notice. It also tops up Medicine Reminders.
 - processing: Search My Photos finishes its index, and Autoruns the user switched on run, while charging.
 - A video or PDF job the user started goes on after leaving, with its progress shown.
 
