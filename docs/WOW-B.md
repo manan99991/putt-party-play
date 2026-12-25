@@ -43,8 +43,12 @@ Words in quotes are the English on screen; the other eight languages are in `ios
   choice counts for every kind of result.
 - **Annotate**: highlight, underline, strike out, draw, arrow, box, words; thin, middle, thick; undo and redo; pinch to zoom. The page stays as it was, never a picture.
 - **Organize Pages**: tick many; rotate, move, copy, delete, save as their own PDF; blank page; photos as pages; page numbers; split every so many pages.
-- **Redact**: type a word: it is hidden on every page, whole words only. Only pages with a box become a picture (about 200 dpi) with the rest of the words laid back in. Details, outline, notes, form
-  values and attachments are removed. The finished file is read back; if a hidden word is found, every page is made afresh. If the file's name holds the word, the result is called "Redacted PDF".
+- **Redact**: type a word: it is hidden on every page; names of 2 or 3 letters only as whole words. A page with a box becomes a picture (about 200 dpi) with the black in it; a word a fifth or more
+  under black counts as hidden whole, and a word mostly under black is blacked whole. A page with no box goes over as it is only if it holds nothing unseen (no pictures, layers, notes to itself,
+  invisible, covered, written-over or outside-the-page words); else it is made afresh too. Details, outline, notes, form values, attachments and links naming a hidden word are removed. Visible words are
+  written back for search, but next to black only the page's own word, clear of every box by half its height; when unsure, left out. The finished file is checked; Share and "gone, not just covered"
+  appear only after a clean check, else a copy of pictures only, with no words, checked; if even that fails, no copy and the boxes stay. The PDF is opened again every 4 pages so a long one doesn't
+  fill the memory.
 - **Make Searchable**: pages untouched; a page with 200 letters or more is left alone and counted, unless every page is asked for.
 - **Protect**: several PDFs at once, one password.
 - **Make a Zip**: folders; "in several zips for email" at 18 MB each; the place is removed by changing the file's details only (JPEG, HEIC, PNG, WebP, TIFF, RAW, MOV, MP4), picture bytes identical.
@@ -74,3 +78,12 @@ Words in quotes are the English on screen; the other eight languages are in `ios
   forbid parking all day.
 - **Car Accident Kit**: more cars; nine damage spots; sketch with cars that turn by 45 degrees, on its own page of the report; your details kept for next time.
 - **Price List**: groups as headings in the PDF; all prices by a percentage, to the cent, 0.50, whole numbers or .99, with undo; CSV in and out (comma, semicolon or tab).
+
+## Changed 25 Dec, for Android to match
+
+- Every chip, small button, field and "How to use" / "What it does" row is at least 44 points tall; hint text in empty fields is the normal secondary grey, not the faintest.
+- A row of several actions uses quiet outlined buttons; a page has one bright button (Organize Pages first).
+- Annotate: highlighting the same words again joins with the highlight already there (same colour, same line) instead of darkening it.
+- Shorter words: Contacts and Photo to Checklist intros; Scam Check "Warn my family" and "Forward it to 7726 (free)", each with a small line below; Park "Take a photo"; Organize "One PDF per page".
+- PDF letters: the place of each letter skips the line breaks the text holds (iPhone counts them differently); Word tables and Redact depend on it.
+- List of contents: kept when marking or watermarking (the top entry has no title of its own).
