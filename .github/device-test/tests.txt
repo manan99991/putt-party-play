@@ -1,0 +1,1 @@
+HandyToolsTests/AutorunAlertTapTests HandyToolsTests/MedicineAlertTests HandyToolsTests/MicCheckTests HandyToolsTests/HiddenPartTests HandyToolsUITests/ReminderRealTests/testTappingAnAlertOpensItsOwnPage

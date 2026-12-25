@@ -1,0 +1,63 @@
+name: Real iPhone, test app
+# A separate test app (com.tenzy.toolkit.devtest) on the plugged-in iPhone: our tests, our files, then removed.
+# The public log holds pass/fail lines and counts only: no device name, id, serial, iOS build or readings.
+on:
+  push:
+    branches: [tenzy-upgrades-21dec]
+    paths: ['.github/device-test/**']
+permissions: { contents: write }
+concurrency: { group: tenzy-mini, cancel-in-progress: false }
+jobs:
+  phone:
+    runs-on: [self-hosted, tenzy-mac]
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test app on the phone
+        working-directory: ios
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8_B64: ${{ secrets.ASC_KEY_P8_B64 }}
+          TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          set +e +x
+          export DEVELOPER_DIR="$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer"
+          PUB="$GITHUB_WORKSPACE/phone.log"; : > "$PUB"
+          J="$RUNNER_TEMP/tz-devs.json"
+          xcrun devicectl list devices --json-output "$J" >/dev/null 2>&1
+          read UDID CID < <(python3 -c "import json,sys;d=json.load(open(sys.argv[1]));x=next((x for x in d['result']['devices'] if x['hardwareProperties'].get('platform')=='iOS' and x['connectionProperties'].get('pairingState')=='paired'),None);print(x['hardwareProperties']['udid'],x['identifier']) if x else print('','')" "$J")
+          rm -f "$J"
+          [ -n "$UDID" ] || { echo "PHONE| no paired iPhone" >> "$PUB"; exit 0; }
+          echo "PHONE| a paired iPhone is connected" >> "$PUB"
+          KP="$RUNNER_TEMP/tz-key.p8"; (umask 077; printf '%s' "$ASC_KEY_P8_B64" | base64 -d > "$KP")
+          sed -i '' "s/YOUR_TEAM_ID/$TEAM_ID/g" project.yml HandyTools/Resources/Products.storekit
+          sed -i '' 's/com\.tenzy\.toolkit\.share/com.tenzy.toolkit.devtest.share/; s/com\.tenzy\.toolkit\.widget/com.tenzy.toolkit.devtest.widget/; s/PRODUCT_BUNDLE_IDENTIFIER: com\.tenzy\.toolkit$/PRODUCT_BUNDLE_IDENTIFIER: com.tenzy.toolkit.devtest/' project.yml
+          sed -i '' '/com.apple.security.application-groups/d; /com.apple.developer.weatherkit/d' project.yml
+          grep -rl 'bundleIdentifier: "com.tenzy.toolkit"' HandyToolsUITests | xargs sed -i '' 's/bundleIdentifier: "com.tenzy.toolkit"/bundleIdentifier: "com.tenzy.toolkit.devtest"/'
+          bash "$GITHUB_WORKSPACE/.github/tools/xcodegen.sh" generate >/dev/null 2>&1
+          DD="$RUNNER_TEMP/tz-phone-dd"
+          AUTH=(-allowProvisioningUpdates -allowProvisioningDeviceRegistration -authenticationKeyPath "$KP" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
+          xcodebuild build-for-testing -project HandyTools.xcodeproj -scheme HandyTools -destination "id=$UDID" -derivedDataPath "$DD" \
+            CODE_SIGN_STYLE=Automatic DEVELOPMENT_TEAM="$TEAM_ID" "${AUTH[@]}" > "$RUNNER_TEMP/tz-build.log" 2>&1
+          B=$?; echo "PHONE| build exit $B" >> "$PUB"
+          [ $B -eq 0 ] || grep -E "error:" "$RUNNER_TEMP/tz-build.log" | grep -viE "udid|serial|$UDID" | sed -E 's/[0-9A-F]{8}-[0-9A-F-]{20,}/(id)/g' | head -15 >> "$PUB"
+          if [ $B -eq 0 ]; then
+            TESTS=$(tr ' ' '\n' < "$GITHUB_WORKSPACE/.github/device-test/tests.txt" | sed '/^$/d; s/^/-only-testing:/' | tr '\n' ' ')
+            xcodebuild test-without-building -project HandyTools.xcodeproj -scheme HandyTools -destination "id=$UDID" -derivedDataPath "$DD" \
+              $TESTS "${AUTH[@]}" > "$RUNNER_TEMP/tz-test.log" 2>&1
+            echo "PHONE| test exit $?" >> "$PUB"
+            grep -aE "^Test Case .*(passed|failed)|Executed [0-9]+ tests|ALERTS\| .*(opened|shown)|MEM\| " "$RUNNER_TEMP/tz-test.log" | sed -E 's/[0-9A-F]{8}-[0-9A-F-]{20,}/(id)/g' | tail -200 >> "$PUB"
+            grep -aE "error: -\[" "$RUNNER_TEMP/tz-test.log" | cut -c1-300 | sed -E 's/[0-9A-F]{8}-[0-9A-F-]{20,}/(id)/g' | head -30 >> "$PUB"
+          fi
+          for b in com.tenzy.toolkit.devtest com.tenzy.toolkit.HandyToolsUITests.xctrunner com.tenzy.toolkit.devtest.HandyToolsUITests.xctrunner; do
+            xcrun devicectl device uninstall app --device "$CID" "$b" >/dev/null 2>&1 && echo "PHONE| removed $b" >> "$PUB"
+          done
+          N=$(xcrun devicectl device info apps --device "$CID" 2>/dev/null | grep -c devtest); echo "PHONE| test apps left on the phone: $N" >> "$PUB"
+      - name: Remove the key and build leftovers
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/tz-key.p8" "$RUNNER_TEMP/tz-phone-dd" "$RUNNER_TEMP/tz-build.log" "$RUNNER_TEMP/tz-test.log" "$RUNNER_TEMP/tz-devs.json"
+      - name: Publish pass/fail only
+        if: always()
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: bash .github/publish-log.sh ios-phone phone.log || true
