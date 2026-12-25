@@ -48,6 +48,8 @@ import com.handytools.app.ui.HPrimaryButton
 import com.handytools.app.ui.HSecondaryButton
 import com.handytools.app.ui.Handy
 import com.handytools.app.ui.HandyTokens
+import com.handytools.app.ui.dragSelectArea
+import com.handytools.app.ui.dragSelectRow
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -61,6 +63,9 @@ fun CustomRunReview(toolId: String, onClose: () -> Unit) {
     var tick by remember { mutableIntStateOf(0) }
     var note by remember { mutableStateOf<String?>(null) }
     var busy by remember { mutableStateOf(false) }
+    // Swipe to select (Manan's rule): hold a result and slide over the others to pick several, then Save or Skip them together.
+    val picked = remember { androidx.compose.runtime.mutableStateListOf<String>() }
+    val drag = com.handytools.app.ui.rememberDragSelect({ it in picked }) { id, on -> if (on) { if (id !in picked) picked.add(id) } else picked.remove(id) }
     val tool = remember { ChainStore.load(ctx).firstOrNull { it.id == toolId } }
     val all = remember(tick) { CustomRuns.results(ctx).filter { it.tool == toolId && File(it.file).exists() } }
     val waiting = all.filter { !it.saved }; val saved = all.filter { it.saved }.take(12)
@@ -79,9 +84,18 @@ fun CustomRunReview(toolId: String, onClose: () -> Unit) {
                 note = if (n == 0) I18n.t("Couldn't save these. Check that Tenzy may save to your phone in Settings.") else I18n.f("%1\$@ saved to %2\$@ ✓", n.toString(), w ?: ""); busy = false; tick++ }
         }
         note?.let { Text(it, Modifier.testTag("customrun-note"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary) }
-        waiting.forEach { r -> ResultRow(r, onSave = { scope.launch { busy = true; val w = withContext(Dispatchers.IO) { CustomRuns.saveOne(ctx, r.id) }
+        if (picked.isNotEmpty()) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            HSecondaryButton(I18n.f("Save %@ picked", picked.size.toString()), Modifier.weight(1f).testTag("customrun-savepicked"), enabled = !busy) {
+                val ids = picked.toList(); scope.launch { busy = true; var n = 0; var w: String? = null
+                    withContext(Dispatchers.IO) { ids.forEach { id -> CustomRuns.saveOne(ctx, id)?.let { n++; w = it } } }
+                    note = if (n == 0) I18n.t("Couldn't save these. Check that Tenzy may save to your phone in Settings.") else I18n.f("%1\$@ saved to %2\$@ ✓", n.toString(), w ?: ""); picked.clear(); busy = false; tick++ } }
+            HSecondaryButton(I18n.f("Skip %@ picked", picked.size.toString()), Modifier.weight(1f).testTag("customrun-skippicked"), enabled = !busy) { picked.toList().forEach { CustomRuns.skip(ctx, it) }; picked.clear(); tick++ }
+        }
+        Column(Modifier.dragSelectArea(drag), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
+        waiting.forEach { r -> ResultRow(r, picked = r.id in picked, onPick = { if (r.id in picked) picked.remove(r.id) else picked.add(r.id) }, modifier = Modifier.dragSelectRow(drag, r.id), onSave = { scope.launch { busy = true; val w = withContext(Dispatchers.IO) { CustomRuns.saveOne(ctx, r.id) }
             note = w?.let { I18n.f("Saved to %@ ✓", it) } ?: I18n.t("Couldn't save it. Check that Tenzy may save to your phone in Settings."); busy = false; tick++ } },
             onSkip = { CustomRuns.skip(ctx, r.id); tick++ }, busy = busy) }
+        }
         if (waiting.isEmpty()) Text(I18n.t(if (saved.isEmpty()) "Nothing new yet. When it runs and finds something new, it's here." else "You've looked at everything this tool made."),
             style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
         if (saved.isNotEmpty()) {
@@ -93,15 +107,16 @@ fun CustomRunReview(toolId: String, onClose: () -> Unit) {
 }
 
 @Composable
-private fun ResultRow(r: CustomRuns.Result, onSave: (() -> Unit)?, onSkip: (() -> Unit)?, busy: Boolean) {
+private fun ResultRow(r: CustomRuns.Result, onSave: (() -> Unit)?, onSkip: (() -> Unit)?, busy: Boolean, picked: Boolean = false, onPick: (() -> Unit)? = null, modifier: Modifier = Modifier) {
     val ctx = LocalContext.current
     val thumb by produceState<Bitmap?>(null, r.file) { value = withContext(Dispatchers.IO) { thumbnail(File(r.file)) } }
-    HCard(Modifier.fillMaxWidth().testTag("customrun-result")) {
+    HCard(modifier.fillMaxWidth().testTag("customrun-result"), onClick = onPick) {
         Row(Modifier.padding(HandyTokens.Space12), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(72.dp).clip(RoundedCornerShape(10.dp)).background(MaterialTheme.colorScheme.surfaceVariant).clickable { open(ctx, File(r.file)) }, contentAlignment = Alignment.Center) {
                 thumb?.let { Image(it.asImageBitmap(), I18n.t("Look at it"), Modifier.fillMaxSize(), contentScale = ContentScale.Crop) } ?: Text(File(r.file).extension.uppercase())
             }
             Spacer(Modifier.width(HandyTokens.Space12))
+            if (onPick != null) Text(if (picked) "✓" else "○", Modifier.padding(end = 8.dp), color = MaterialTheme.colorScheme.primary)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.MEDIUM, java.text.DateFormat.SHORT).format(java.util.Date(r.made)), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                 if (r.saved) Text(I18n.f("Saved to %@", r.where ?: I18n.t("your photos")), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary, maxLines = 2)

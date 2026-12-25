@@ -1,4 +1,6 @@
 {
+ "Save %@ picked": {"de": "%@ gewählte sichern", "es": "Guardar %@ elegidos", "fr": "Enregistrer %@ choisis", "hi": "चुने गए %@ सेव करें", "it": "Salva %@ scelti", "ja": "選んだ%@件を保存", "pt": "Salvar %@ escolhidos", "zh": "保存选中的 %@ 个"},
+ "Skip %@ picked": {"de": "%@ gewählte überspringen", "es": "Omitir %@ elegidos", "fr": "Passer %@ choisis", "hi": "चुने गए %@ छोड़ें", "it": "Salta %@ scelti", "ja": "選んだ%@件をスキップ", "pt": "Pular %@ escolhidos", "zh": "跳过选中的 %@ 个"},
  "Snowy": {"de": "Schnee", "es": "Nieve", "fr": "Neige", "hi": "बर्फ़", "it": "Neve", "ja": "雪", "pt": "Neve", "zh": "有雪"},
  "Rainy": {"de": "Regen", "es": "Lluvia", "fr": "Pluie", "hi": "बारिश", "it": "Pioggia", "ja": "雨", "pt": "Chuva", "zh": "有雨"},
  "Windy": {"de": "Windig", "es": "Viento", "fr": "Vent", "hi": "तेज़ हवा", "it": "Vento", "ja": "風が強い", "pt": "Vento", "zh": "有风"},
