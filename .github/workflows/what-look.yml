@@ -9,7 +9,7 @@ permissions: { contents: write, actions: read }
 concurrency: { group: understand-look, cancel-in-progress: true }
 jobs:
   look:
-    runs-on: macos-15-intel
+    runs-on: xcode-27
     timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
@@ -18,7 +18,7 @@ jobs:
         with: { ref: understand-testset, path: made, fetch-depth: 1 }
       # The pictures come from the Linux job that fetched them (its run id in run/from), so the Mac only reads.
       - env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
-        run: gh run download "$(cat .github/what-lab/run/from)" -R "$GITHUB_REPOSITORY" -n commons -D cm && ls cm | wc -l
+        run: gh run download "$(cat .github/what-lab/run/from)" -R "$GITHUB_REPOSITORY" -n commons -D all && mkdir cm && cp all/list.json cm/ && while read i; do cp all/$i.* cm/ 2>/dev/null; done < .github/what-lab/run/only.txt && ls cm | wc -l
       - run: |
           swiftc -O .github/what-lab/look.swift -o look && ./look cm commons.jsonl && cp cm/list.json commons-list.json && touch real.jsonl made2.jsonl && wc -l *.jsonl
           OSSL=$( [ -x /opt/homebrew/opt/openssl@3/bin/openssl ] && echo /opt/homebrew/opt/openssl@3/bin/openssl || ls /usr/local/opt/openssl@3/bin/openssl 2>/dev/null || echo openssl ); mkdir -p give
