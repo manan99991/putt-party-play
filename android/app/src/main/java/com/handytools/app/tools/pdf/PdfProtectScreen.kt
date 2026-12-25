@@ -233,7 +233,7 @@ fun PdfProtectScreen() {
                                     Row(verticalAlignment = Alignment.CenterVertically) {
                                         Text(made!!, Modifier.weight(1f).testTag("protect-made"), fontFamily = FontFamily.Monospace, fontWeight = FontWeight.SemiBold, fontSize = 17.sp,
                                             color = MaterialTheme.colorScheme.onSurface)
-                                        TextButton({ (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("Tenzy", made)) }) {
+                                        TextButton({ com.handytools.app.tools.LongCopy.copy(ctx, "Tenzy", made) }) {
                                             Text(t("Copy"), color = HandyColors.Accent)
                                         }
                                     }

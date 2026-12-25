@@ -102,7 +102,7 @@ private fun open(ctx: Context, intent: Intent, fallback: String = com.handytools
 }
 
 private fun copy(ctx: Context, text: String, msg: String = "Copied") {
-    (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText(com.handytools.app.I18n.t("Tenzy"), text))
+    com.handytools.app.tools.LongCopy.copy(ctx, com.handytools.app.I18n.t("Tenzy"), text)
     toast(ctx, msg)
 }
 

@@ -539,7 +539,7 @@ private fun ReadyFile(file: File, mime: String, count: Int) {
 private fun PersonDialog(p: Person, groups: Map<String, String>, onClose: () -> Unit) {
     val ctx = LocalContext.current
     fun go(i: Intent) = runCatching { ctx.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
-    fun copy(s: String) { ctx.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText("Contact", s)) }
+    fun copy(s: String) { com.handytools.app.tools.LongCopy.copy(ctx, "Contact", s) }
     val scope = rememberCoroutineScope()
     var photo by remember(p.id) { mutableStateOf<android.graphics.Bitmap?>(null) }
     var hasPhoto by remember(p.id) { mutableStateOf(p.hasPhoto) }

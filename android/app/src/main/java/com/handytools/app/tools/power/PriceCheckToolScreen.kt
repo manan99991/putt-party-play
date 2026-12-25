@@ -247,7 +247,7 @@ private fun CartPanel() {
             if (filled) {
                 TextButton({
                     val text = now.filter { it.first.isNotBlank() || it.second.isNotBlank() }.joinToString("\n") { (n, p, c) -> n.ifBlank { t("Item") } + (if (c > 1) " × $c" else "") + "  " + money((PriceDeal.price(p) ?: 0.0) * c) } + (if (taxed > 0) "\n" + t("Tax") + "  " + money(taxed) else "") + "\n" + t("Total") + "  " + money(total)
-                    (ctx.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager).setPrimaryClip(android.content.ClipData.newPlainText("Tenzy", text))
+                    com.handytools.app.tools.LongCopy.copy(ctx, "Tenzy", text)
                 }) { Text(t("Copy"), color = HandyColors.Accent) }
                 TextButton({ cleared = lines.toList(); lines.clear(); lines.add(CartLine()) }, Modifier.testTag("cart-clear")) { Text(t("Start over"), color = HandyColors.Accent) }
             } else if (cleared.isNotEmpty()) TextButton({ lines.clear(); lines.addAll(cleared); cleared = emptyList() }, Modifier.testTag("cart-back")) { Text(t("Put it back"), color = HandyColors.Accent) }

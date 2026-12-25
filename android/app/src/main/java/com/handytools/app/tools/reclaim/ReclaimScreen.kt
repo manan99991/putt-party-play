@@ -133,6 +133,11 @@ fun BulkShrinkScreen(kind: ShrinkKind, footer: @Composable () -> Unit = {}) {
         }
     }
 
+    // Android ends the app when a permission is changed in Settings: where they were is kept, and brought back on return (25 Dec).
+    val memo = remember { ctx.getSharedPreferences("resume", 0) }; val memoKey = "reclaim." + kind.route
+    fun keepPlace(st: String) { if (st == "picking") memo.edit().putString(memoKey, Resume.write(Resume.Was(st, ticked = picked.map { it.toString() }, at = System.currentTimeMillis()))).apply() else if (st != "start") memo.edit().remove(memoKey).apply() }
+    var restore by remember { mutableStateOf<List<String>?>(null) }
+
     fun scan() {
         note = null
         scope.launch {
@@ -145,6 +150,7 @@ fun BulkShrinkScreen(kind: ShrinkKind, footer: @Composable () -> Unit = {}) {
                 vids.map { Reclaim.Pick(it.uri.toString(), it.bytes, true) }, 20
             ).map { it.id }.toSet()
             picked.clear(); picked.addAll(combined.filter { it.first.uri.toString() in big }.map { it.first.uri })
+            restore?.let { kept -> restore = null; picked.clear(); picked.addAll(Resume.ticks(kept, combined.map { it.first.uri.toString() }).map(Uri::parse)) }
             stage = "picking"
         }
     }
@@ -183,6 +189,9 @@ fun BulkShrinkScreen(kind: ShrinkKind, footer: @Composable () -> Unit = {}) {
         }
     }
 
+    // Back after Android ended the app: the same step, with the same ticks, once the photos are read again.
+    LaunchedEffect(Unit) { if (stage == "start" && !s.running) Resume.read(memo.getString(memoKey, null), System.currentTimeMillis())?.takeIf { it.stage == "picking" }?.let { restore = it.ticked; askAndScan() } }
+    LaunchedEffect(stage, picked.size) { keepPlace(stage) }
     LaunchedEffect(ShrinkOpen.find) { if (ShrinkOpen.find && kind.videos && stage == "start") { ShrinkOpen.find = false; askAndScan() } }
     PowerToolPage(kind.route, compactHeader = stage == "working" || stage == "results") {
         when (stage) {
@@ -299,7 +308,7 @@ fun BulkShrinkScreen(kind: ShrinkKind, footer: @Composable () -> Unit = {}) {
                          style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                 }
                 Spacer(Modifier.height(10.dp))
-                HSecondaryButton(I18n.t("Start over")) { s.reset(); stage = "start" }
+                HSecondaryButton(I18n.t("Start over")) { s.reset(); stage = "start"; memo.edit().remove(memoKey).apply() }
             }
             "done" -> {
                 if (reclaimed > 0) {

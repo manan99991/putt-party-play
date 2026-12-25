@@ -30,8 +30,16 @@ object VideoSteps {
         File(File(ctx.cacheDir, "video-steps").also { it.mkdirs() }, "tenzy-${System.currentTimeMillis()}.$ext")
 
     /** Runs one export to the end. False if the phone's encoder refuses it or it takes longer than 15 minutes. */
-    private suspend fun export(ctx: Context, item: EditedMediaItem, out: File, bitrate: Int?): Boolean =
-        com.handytools.app.tools.KeepGoing.during(ctx) { exportNow(ctx, item, out, bitrate) }
+    private suspend fun export(ctx: Context, item: EditedMediaItem, out: File, bitrate: Int?): Boolean = try {
+        // Finished is not enough: what's handed on has to hold a picture (a damaged file could finish as an empty one).
+        com.handytools.app.tools.KeepGoing.during(ctx) { exportNow(ctx, item, out, bitrate) } && com.handytools.app.tools.power.VideoRescue.usable(ctx, out)
+    } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Throwable) { android.util.Log.w("VideoSteps", e); false }
+
+    /** A job that failed is null; one that was stopped stays stopped. */
+    private inline fun <T> tried(job: () -> T?): T? = try { job() } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (_: Throwable) { null }
+    /** The full re-make of a damaged file failed: everything that can be read of it, copied as it is. */
+    private fun rescue(ctx: Context, uri: Uri, sound: Boolean, from: Long = 0L, to: Long = Long.MAX_VALUE): File? =
+        com.handytools.app.tools.power.VideoRescue.copyOut(ctx, uri, sound, from, to)?.first
 
     private suspend fun exportNow(ctx: Context, item: EditedMediaItem, out: File, bitrate: Int?): Boolean = com.handytools.app.tools.power.VideoJob.run(ctx, listOfNotNull(item.mediaItem.localConfiguration?.uri), out, {}) { l ->
         val b = com.handytools.app.tools.power.VideoJob.builder(ctx).setVideoMimeType(MimeTypes.VIDEO_H264).addListener(l)
@@ -49,6 +57,8 @@ object VideoSteps {
     /** The videos one after another in one file, each whole and upright in the first one's shape, with their own sound. */
     suspend fun join(ctx: Context, clips: List<Uri>, progress: (Double) -> Unit = {}): File? {
         if (clips.size < 2) return null
+        // Clips made the same way are joined by copying every picture as it is: none is lost, and nothing is made again.
+        withContext(Dispatchers.IO) { runCatching { com.handytools.app.tools.power.VideoJoin.join(ctx, clips) }.getOrNull() }?.let { progress(1.0); return it }
         val dims = MediaEngine.videoFrame(ctx, clips[0]) ?: return null
         val k = minOf(1.0, 1920.0 / maxOf(dims.width, dims.height))
         val w = (dims.width * k).toInt() / 2 * 2; val h = (dims.height * k).toInt() / 2 * 2
@@ -64,8 +74,8 @@ object VideoSteps {
     /** Re-encode to a plain H.264 MP4 — the one format Windows, Android, WhatsApp and the web all play. Drops metadata. */
     suspend fun toMp4(ctx: Context, uri: Uri): File? {
         val out = outFile(ctx, "mp4")
-        val ok = export(ctx, EditedMediaItem.Builder(com.handytools.app.tools.power.Hidden.film(ctx, uri)).build(), out, null)
-        return if (ok && out.length() > 0L) out else { out.delete(); null }
+        val ok = tried { export(ctx, EditedMediaItem.Builder(com.handytools.app.tools.power.Hidden.film(ctx, uri)).build(), out, null) } ?: false
+        return if (ok && out.length() > 0L) out else { out.delete(); rescue(ctx, uri, sound = true) }
     }
 
     /** Reshape the video to [arW]:[arH]. fill crops to the centre; fit keeps the whole picture — over a soft blurred
@@ -88,17 +98,19 @@ object VideoSteps {
     /** The same video with no sound. */
     suspend fun mute(ctx: Context, uri: Uri): File? {
         val out = outFile(ctx, "mp4")
-        val ok = export(ctx, EditedMediaItem.Builder(com.handytools.app.tools.power.Hidden.film(ctx, uri)).setRemoveAudio(true).build(), out, null)
-        return if (ok && out.length() > 0L) out else { out.delete(); null }
+        val ok = tried { export(ctx, EditedMediaItem.Builder(com.handytools.app.tools.power.Hidden.film(ctx, uri)).setRemoveAudio(true).build(), out, null) } ?: false
+        return if (ok && out.length() > 0L) out else { out.delete(); rescue(ctx, uri, sound = false) }
     }
 
     /** Only the part between [startMs] and [endMs]. */
     suspend fun trim(ctx: Context, uri: Uri, startMs: Long, endMs: Long): File? {
         val out = outFile(ctx, "mp4")
-        val clip = MediaItem.Builder().setUri(uri)
-            .setClippingConfiguration(MediaItem.ClippingConfiguration.Builder().setStartPositionMs(startMs).setEndPositionMs(com.handytools.app.tools.power.Hidden.end(ctx, uri, endMs)).build()).build()
-        val ok = export(ctx, EditedMediaItem.Builder(clip).build(), out, null)
-        return if (ok && out.length() > 0L) out else { out.delete(); null }
+        val ok = tried {
+            val clip = MediaItem.Builder().setUri(uri)
+                .setClippingConfiguration(MediaItem.ClippingConfiguration.Builder().setStartPositionMs(startMs).setEndPositionMs(com.handytools.app.tools.power.Hidden.end(ctx, uri, endMs)).build()).build()
+            export(ctx, EditedMediaItem.Builder(clip).build(), out, null)
+        } ?: false
+        return if (ok && out.length() > 0L) out else { out.delete(); rescue(ctx, uri, sound = true, startMs, endMs) }
     }
 
     /** The video turned by a quarter or half turn. [clockwise] is 90, 180 or 270. */

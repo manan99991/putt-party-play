@@ -271,7 +271,7 @@ private fun NotACard(text: String, onDismiss: () -> Unit) {
             Text(t("There's no phone number or email laid out like a card. Here's what it says — copy it, or try a clearer photo of the card."), fontSize = 12.sp, color = Handy.palette.textSecondary)
             Text(text, fontFamily = FontFamily.Monospace, fontSize = 12.sp, maxLines = 8, color = MaterialTheme.colorScheme.onSurface)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                HSecondaryButton("Copy text", Modifier.weight(1f)) { ctx.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText("Card", text)) }
+                HSecondaryButton("Copy text", Modifier.weight(1f)) { com.handytools.app.tools.LongCopy.copy(ctx, "Card", text) }
                 HSecondaryButton("Dismiss", Modifier.weight(1f)) { onDismiss() }
             }
         }

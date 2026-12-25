@@ -165,7 +165,7 @@ fun TranslateToolScreen() {
     }
 
     fun copy(t: String) {
-        (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText(com.handytools.app.I18n.t("translation"), t))
+        com.handytools.app.tools.LongCopy.copy(ctx, com.handytools.app.I18n.t("translation"), t)
         Toast.makeText(ctx, com.handytools.app.I18n.t("Copied"), Toast.LENGTH_SHORT).show()
     }
 

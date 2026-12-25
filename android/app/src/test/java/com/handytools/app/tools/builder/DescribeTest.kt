@@ -42,6 +42,33 @@ class DescribeTest {
         for (s in listOf("split pdf pages 3-5", "video sound", "first 20 seconds of my video", "pdf password", "faces in my photo", "photo location", "background of my photo")) ask(s).let { q -> listOfNotNull(q.first, q.second).forEach { assertNull("asked twice: " + it.second, Describe.question(it.second)) } }
     }
 
+    /** 25 Dec: "découpe" (French for cut, as people say it to a video) was read as keep-only, never asked, while "coupe", "corta" and "cut" were. */
+    @Test fun frenchDecoupeIsAskedLikeEveryOtherLanguage() {
+        for (s in listOf("découpe les 10 premières secondes de ma vidéo", "découper les 10 dernières secondes de ma vidéo", "découpez les 10 premières secondes de ma vidéo", "coupe les 10 premières secondes de ma vidéo", "corta los primeros 10 segundos de mi video", "cut the first 10 seconds of my video")) {
+            val q = Describe.read(s) as? Describe.Said.Ask ?: throw AssertionError("not asked: $s, but ${Describe.read(s)::class.simpleName}")
+            assertEquals(s, "Which part do you want to keep?", q.question)
+            val last = "dernières" in s
+            assertEquals(s, listOf(if (last) "Keep only the last 10 seconds" else "Keep only the first 10 seconds"), said(q.first.second))
+            assertEquals(s, "video", (Describe.read(q.second!!.second) as Describe.Said.Own).route)
+        }
+    }
+
+    /** 25 Dec, the iPhone's way: "unblur my photo" makes a soft photo sharper (Enhance), covered faces can't come back, and colouring an old photo is said
+     *  to be missing with the photo tools offered — never the Cleaner or "About my phone" because the word "old" was there. */
+    @Test fun colourAnOldPhotoAndRemoveTheBlurGoTheRightWay() {
+        for (s in listOf("unblur my photo", "remove the blur from my photo", "remove blur from this picture", "fix my blurry photo", "sharpen my photo"))
+            assertEquals(s, listOf(Block.ENHANCE), plan(s).chain.steps.map { it.block })
+        assertEquals(listOf(Block.ENHANCE, Block.SHRINK), plan("remove the blur from my photo and make it smaller").chain.steps.map { it.block })
+        for (s in listOf("unblur the faces in my photo", "show the faces in my photo")) (Describe.read(s) as? Describe.Said.None ?: throw AssertionError("not refused: $s")).let { assertTrue(s, it.cannot.any { c -> "blurred" in c }); assertTrue(s, "scrubber" in it.near) }
+        for (s in listOf("delete blurry photos", "remove blurry photos", "find blurry photos and delete them")) assertEquals(s, "cleanup", (Describe.read(s) as Describe.Said.Own).route)
+        for (s in listOf("colour my old photo", "color my old photo", "colorize my old photo", "make my old photo colour", "bring colour back to my old photo", "colour this old black and white photo")) {
+            val n = Describe.read(s) as? Describe.Said.None ?: throw AssertionError("not said: $s, but ${Describe.read(s)::class.simpleName}")
+            assertEquals(s, listOf("adding color to a black and white photo"), n.cannot)
+            assertEquals(s, "media", n.near.first()); assertTrue(s + " " + n.near, n.near.none { it in setOf("cleanup", "myphone", "videofx", "colorvision") })
+        }
+        plan("colour my old photo and shrink it").let { p -> assertEquals(listOf(Block.SHRINK), p.chain.steps.map { it.block }); assertEquals(listOf("adding color to a black and white photo"), p.not); assertTrue(p.near.toString(), "cleanup" !in p.near) }
+    }
+
     @Test fun clearWordsAreNeverAskedAbout() {
         assertEquals(emptyList<String>(), PlannerCases.opposites.map { it.first }.filter { Describe.question(it) != null })
     }

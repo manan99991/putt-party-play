@@ -198,8 +198,12 @@ object MedAlarms {
         (old - wait.toSet()).forEach { cancel(ctx, am, it) }
         val next = snoozed + MedLogic.upcoming(meds, now).map { (m, at) -> MedLogic.Alarm(ACTION_DOSE, m.id, at, at) } +
             MedLogic.followUps(meds, { m, at -> MedStore.isTaken(log, m, at) }, followUpMinutes(ctx), now).map { (m, dose, at) -> MedLogic.Alarm(ACTION_FOLLOW, m.id, dose, at) }
-        next.forEach { set(ctx, am, it) }
-        ctx.getSharedPreferences(PREFS, 0).edit().putStringSet("armed", (wait + next).mapTo(mutableSetOf(), ::key)).commit()
+        // Never more than their share of the phone's alarm list, so the diary, the bedtime nudge and the autoruns always have a place too.
+        val booked = com.handytools.app.tools.notice.Booking.fit(next, com.handytools.app.tools.notice.Booking.MEDICINES, due = { it.due }, of = { it.med })
+        (next - booked.toSet()).forEach { cancel(ctx, am, it) }
+        // One the phone refuses never stops the rest from being set.
+        val placed = booked.filter { a -> runCatching { set(ctx, am, a) }.isSuccess }
+        ctx.getSharedPreferences(PREFS, 0).edit().putStringSet("armed", (wait + placed).mapTo(mutableSetOf(), ::key)).commit()
         // Long past its time it only asks whether it was taken: it never tells anyone to take a dose hours late.
         if (late.isNotEmpty()) again(ctx).edit().apply { late.forEach { putLong("told|${key(it)}", now) } }.commit()
         late.forEach { a -> meds.firstOrNull { it.id == a.med }?.let { postDose(ctx, it, a.dose, followUp = a.kind == ACTION_FOLLOW || now - a.dose > 15 * 60_000L) } }
