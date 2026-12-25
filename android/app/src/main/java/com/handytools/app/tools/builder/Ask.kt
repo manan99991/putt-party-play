@@ -72,7 +72,9 @@ object Ask {
         if (t.isEmpty()) return request
         val han = t.any { it in '\u4E00'..'\u9FFF' }; val kana = t.any { it in '\u3040'..'\u30FF' }; val deva = t.any { it in '\u0900'..'\u097F' }
         val lang = when { kana -> "ja"; deva -> "hi"; han -> "zh"; else -> lexicon.filter { it.lang !in setOf("ja", "zh", "hi", "polite") && it.rx.containsMatchIn(" $t ") }
-            .groupingBy { it.lang }.eachCount().maxByOrNull { it.value }?.takeIf { it.value >= 1 && PlanReader.english(t) != t || it.value >= 2 }?.key }
+            .groupingBy { it.lang }.eachCount().let { n -> val top = n.values.maxOrNull() ?: 0
+                // Ties go to the first in this order, as on the iPhone.
+                if (top >= 2 || top >= 1 && PlanReader.english(t) != t) listOf("es", "fr", "de", "it", "pt").firstOrNull { n[it] == top } else null } }
         val base = PlanReader.english(t)
         if (lang == null) return base
         val add = lexicon.filter { it.lang == lang && it.rx.containsMatchIn(" $t ") }.map { it.en }.distinct()
