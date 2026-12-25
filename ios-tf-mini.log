@@ -8,7 +8,14 @@ PRE| ready
 TF| distribution identities: 1
 TF| profiles made: 3
 TF| Private Cloud Compute in the profile: yes
-TF| version 1.2.71 build 1798232055
-TF| archive exit 65
-xcodebuild: error: Unknown build action 'TENZY_PCC'.
+TF| version 1.2.71 build 1798232635
+TF| archive exit 0
+TF| export exit 0
+TF| BUILT 14 program files looked at
+TF| BUILT Info.plist: background modes ["audio","fetch","processing"]; permissions NSAppleMusicUsageDescription NSCalendarsWriteOnlyAccessUsageDescription NSCameraUsageDescription NSContactsUsageDescription NSFaceIDUsageDescription NSLocationAlwaysAndWhenInUseUsageDescription NSLocationWhenInUseUsageDescription NSMicrophoneUsageDescription NSMotionUsageDescription NSPhotoLibraryAddUsageDescription NSPhotoLibraryUsageDescription NSRemindersFullAccessUsageDescription NSRemindersUsageDescription NSSpeechRecognitionUsageDescription
+TF| BUILT PlugIns/ShareExtension.appex/Info.plist: background modes none; permissions none
+TF| BUILT PlugIns/StickyWidget.appex/Info.plist: background modes none; permissions none
+TF| BUILT no tracking, no ads, nothing collected (3 privacy manifests), no CallKit, no background location
+TF| store build check exit 0
+TF| dry run: built, signed, checked; not uploaded
 TF| keychain list put back, temporary keychain and profiles removed
