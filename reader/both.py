@@ -23,9 +23,11 @@ SOUND=r"\b(sound|audio|music|song|voice|ton|musik|sonido|audio|m[uú]sica|son|mu
 FACE=r"\b(faces?|people|gesichter|caras|visages|facce|volti|rostos|chehre)\b|चेहर|顔|脸"
 PLACE=r"\b(location|place|gps|ort|standort|ubicaci[oó]n|lieu|position|posizione|luogo|localiza[cç][aã]o)\b|लोकेशन|位置|場所|地点"
 GONE=r"\b(remove|removing|get rid|delete|mute|silence|kill|entfern\w*|l[oö]sch\w*|quita\w*|elimina\w*|borra\w*|enl[eè]ve\w*|supprime\w*|coupe|togli\w*|rimuovi\w*|elimina|tira|remova|apaga|hata\w*|band karo)\b|हटा|बंद|消|なく|去掉|删|关掉"
+SIZE=r"\b(size|smaller|shrink\w*|compress\w*|quality|megabytes?|mb|kleiner|verkleiner\w*|größe|tamaño|reduc\w*|taille|r[eé]dui\w*|dimensione|ridu\w*|tamanho|diminu\w*)\b|साइज़|छोटा|小さく|サイズ|压缩|变小|大小"
+ONEPIC=r"\b(separate|own page|each page|one per page|a page each|not (?:one|a single) (?:picture|image)|einzeln|jede seite|por separado|cada p[aá]gina|s[eé]par[eé]|chaque page|separat\w*|ogni pagina)\b|अलग|別々|一枚ずつ|分开|每页"
 def against(text,steps):
     t=text.lower(); near=lambda a,b:re.search('(?:'+a+r').{0,24}(?:'+b+')|(?:'+b+r').{0,24}(?:'+a+')',t)
-    return bool(('pdfLock' in steps and re.search(PASS,t) and near(OFF,PASS)) or ('videoMute' in steps and near(KEEP,SOUND)) or ('videoAudio' in steps and near(GONE,SOUND)) or ('hideSensitive' in steps and near(KEEP,FACE)) or ('stripLocation' in steps and near(KEEP,PLACE)))
+    return bool(('pdfLock' in steps and re.search(PASS,t) and near(OFF,PASS)) or ('videoMute' in steps and near(KEEP,SOUND)) or ('videoAudio' in steps and near(GONE,SOUND)) or ('hideSensitive' in steps and near(KEEP,FACE)) or ('stripLocation' in steps and (near(KEEP,PLACE) or near(r"\\b(don'?t|do not|never|nicht|no|ne|non|não|mat)\\b|しないで|不要|别",PLACE))) or ('shrinkImage' in steps and (near(KEEP,SIZE) or near(r"\\b(don'?t|do not|without|not|nicht|ohne|no|sin|sans|ne|senza|não|sem|mat)\\b|しないで|不要|别",SIZE))) or ('@collage' in steps and re.search(ONEPIC,t)))
 class Both:
     def __init__(s,D):
         s.T=tok.Tok(D+'/pieces.tsv'); o=ort.SessionOptions(); o.intra_op_num_threads=2; s.S=ort.InferenceSession(D+'/reader-int8.onnx',o,providers=['CPUExecutionProvider']); s.mem={}

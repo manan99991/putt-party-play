@@ -121,9 +121,12 @@ class OwnPlan(private val reader: OwnReader, say: List<String>) {
         private const val FACE = """\b(faces?|people|gesichter|caras|visages|facce|volti|rostos|chehre)\b|चेहर|顔|脸"""
         private const val PLACE = """\b(location|place|gps|ort|standort|ubicaci[oó]n|lieu|position|posizione|luogo|localiza[cç][aã]o)\b|लोकेशन|位置|場所|地点"""
         private const val GONE = """\b(remove|removing|get rid|delete|mute|silence|kill|entfern\w*|l[oö]sch\w*|quita\w*|elimina\w*|borra\w*|enl[eè]ve\w*|supprime\w*|coupe|togli\w*|rimuovi\w*|elimina|tira|remova|apaga|hata\w*|band karo)\b|हटा|बंद|消|なく|去掉|删|关掉"""
+        private const val SIZE = """\b(size|smaller|shrink\w*|compress\w*|quality|megabytes?|mb|kleiner|verkleiner\w*|größe|tamaño|reduc\w*|taille|r[eé]dui\w*|dimensione|ridu\w*|tamanho|diminu\w*)\b|साइज़|छोटा|小さく|サイズ|压缩|变小|大小"""
+        private const val NOT = """\b(don'?t|do not|never|without|not|nicht|ohne|no|sin|sans|ne|senza|não|sem|mat)\b|しないで|不要|别"""
+        private val onePic = Regex("""\b(separate|own page|each page|one per page|a page each|not (?:one|a single) (?:picture|image)|einzeln|jede seite|por separado|cada p[aá]gina|s[eé]par[eé]|chaque page|separat\w*|ogni pagina)\b|अलग|別々|一枚ずつ|分开|每页""")
         private fun near(a: String, b: String) = Regex("(?:$a).{0,24}(?:$b)|(?:$b).{0,24}(?:$a)")
-        private val offPass = near(OFF, PASS); private val keepSound = near(KEEP, SOUND); private val goneSound = near(GONE, SOUND); private val keepFace = near(KEEP, FACE); private val keepPlace = near(KEEP, PLACE)
+        private val offPass = near(OFF, PASS); private val keepSound = near(KEEP, SOUND); private val goneSound = near(GONE, SOUND); private val keepFace = near(KEEP, FACE); private val keepPlace = near(KEEP, PLACE); private val notPlace = near(NOT, PLACE); private val keepSize = near(KEEP, SIZE); private val notSize = near(NOT, SIZE)
         fun against(words: String, steps: List<String>): Boolean { val t = words.lowercase()
-            return "pdfLock" in steps && offPass.containsMatchIn(t) || "videoMute" in steps && keepSound.containsMatchIn(t) || "videoAudio" in steps && goneSound.containsMatchIn(t) || "hideSensitive" in steps && keepFace.containsMatchIn(t) || "stripLocation" in steps && keepPlace.containsMatchIn(t) }
+            return "pdfLock" in steps && offPass.containsMatchIn(t) || "videoMute" in steps && keepSound.containsMatchIn(t) || "videoAudio" in steps && goneSound.containsMatchIn(t) || "hideSensitive" in steps && keepFace.containsMatchIn(t) || "stripLocation" in steps && (keepPlace.containsMatchIn(t) || notPlace.containsMatchIn(t)) || "shrinkImage" in steps && (keepSize.containsMatchIn(t) || notSize.containsMatchIn(t)) || "@collage" in steps && onePic.containsMatchIn(t) }
     }
 }

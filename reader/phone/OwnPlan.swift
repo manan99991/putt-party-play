@@ -150,10 +150,13 @@ enum OwnPlan {
     private static let face = #"\b(faces?|people|gesichter|caras|visages|facce|volti|rostos|chehre)\b|चेहर|顔|脸"#
     private static let place = #"\b(location|place|gps|ort|standort|ubicaci[oó]n|lieu|position|posizione|luogo|localiza[cç][aã]o)\b|लोकेशन|位置|場所|地点"#
     private static let gone = #"\b(remove|removing|get rid|delete|mute|silence|kill|entfern\w*|l[oö]sch\w*|quita\w*|elimina\w*|borra\w*|enl[eè]ve\w*|supprime\w*|coupe|togli\w*|rimuovi\w*|elimina|tira|remova|apaga|hata\w*|band karo)\b|हटा|बंद|消|なく|去掉|删|关掉"#
+    private static let size = #"\b(size|smaller|shrink\w*|compress\w*|quality|megabytes?|mb|kleiner|verkleiner\w*|größe|tamaño|reduc\w*|taille|r[eé]dui\w*|dimensione|ridu\w*|tamanho|diminu\w*)\b|साइज़|छोटा|小さく|サイズ|压缩|变小|大小"#
+    private static let notWord = #"\b(don'?t|do not|never|without|not|nicht|ohne|no|sin|sans|ne|senza|não|sem|mat)\b|しないで|不要|别"#
+    private static let onePic = #"\b(separate|own page|each page|one per page|a page each|not (?:one|a single) (?:picture|image)|einzeln|jede seite|por separado|cada p[aá]gina|s[eé]par[eé]|chaque page|separat\w*|ogni pagina)\b|अलग|別々|一枚ずつ|分开|每页"#
     private static func near(_ a: String, _ b: String, _ t: String) -> Bool { hit("(?:\(a)).{0,24}(?:\(b))|(?:\(b)).{0,24}(?:\(a))", t) }
     static func against(_ words: String, _ steps: [String]) -> Bool {
         let t = words.lowercased(), s = Set(steps)
-        return s.contains("pdfLock") && near(off, pass, t) || s.contains("videoMute") && near(keep, sound, t) || s.contains("videoAudio") && near(gone, sound, t) || s.contains("hideSensitive") && near(keep, face, t) || s.contains("stripLocation") && near(keep, place, t)
+        return s.contains("pdfLock") && near(off, pass, t) || s.contains("videoMute") && near(keep, sound, t) || s.contains("videoAudio") && near(gone, sound, t) || s.contains("hideSensitive") && near(keep, face, t) || s.contains("stripLocation") && (near(keep, place, t) || near(notWord, place, t)) || s.contains("shrinkImage") && (near(keep, size, t) || near(notWord, size, t)) || s.contains("@collage") && hit(onePic, t)
     }
 }
 
