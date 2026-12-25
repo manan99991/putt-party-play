@@ -70,7 +70,7 @@ object HealthTools {
     fun tint(route: String): Color? = if (route == "rest") Color(0xFF5B21B6) else null
 
     val jobNames: Map<String, String> = mapOf("medreminder" to "Medicine reminders", "daydiary" to "Mood diary", "rest" to "Sleep sounds")
-    val tryNext: List<HomeShelves.Suggest> = listOf(HomeShelves.Suggest("rest", "Sleep sounds", "Rain, waves or fan noise to fall asleep to", "rest"))
+    val tryNext: List<HomeShelves.Suggest> = listOf(HomeShelves.Suggest("rest", "Sleep sounds", "Rain, waves or a fan", "rest"))
 
     /** Each tool in its place on Home's shelves. */
     fun shelves(all: List<HomeShelves.Shelf>): List<HomeShelves.Shelf> = all.map { s ->
@@ -97,11 +97,11 @@ object HealthTools {
     }
 
     /** After a restart. (The diary and the bedtime nudge have receivers of their own.) */
-    fun boot(ctx: Context) = MedAlarms.sync(ctx)
+    fun boot(ctx: Context) = MedAlarms.sync(ctx, gone = true)
 
     /** Every alarm of theirs that's switched on, set again: after an update, and for anyone who had a build without them (which cancelled them). */
     fun rearm(ctx: Context) {
-        runCatching { MedAlarms.sync(ctx) }
+        runCatching { MedAlarms.sync(ctx, gone = true) }
         runCatching { com.handytools.app.tools.diary.DiaryStore.arm(ctx); com.handytools.app.tools.diary.DiaryStore.armMonth(ctx) }
         runCatching { com.handytools.app.tools.power.Bedtime.arm(ctx) }
     }
@@ -109,6 +109,9 @@ object HealthTools {
     data class Running(val title: String, val line: String, val route: String)
     fun running(ctx: Context): Running? = runCatching { MedStore.load(ctx).first }.getOrDefault(emptyList()).takeIf { it.isNotEmpty() }
         ?.let { m -> Running("Medicine reminders", m.joinToString(", ") { it.name }.take(80), "medreminder") }
+
+    /** Their medicines by name, with the dose and note, for Ask your stuff. */
+    fun kept(ctx: Context): List<Pair<String, String>> = MedStore.load(ctx).first.map { it.name to listOf(it.dose, it.note).filter { s -> s.isNotBlank() }.joinToString(" \u00B7 ") }
 
     fun summaryLines(ctx: Context, day: Long, is24: Boolean): List<String> =
         dosesLine(MedLogic.today(MedStore.load(ctx).first, day).map { it.first.name to it.second }, is24)
@@ -135,7 +138,7 @@ object HealthTools {
     fun card(doses: List<Triple<String, Long, Boolean>>, now: Long): ForYouAndroid.Card? =
         doses.filter { (_, at, taken) -> !taken && at <= now + 3_600_000 && at >= now - 3 * 3_600_000 }.minByOrNull { it.second }?.let { (name, at, _) ->
             val t = clock(at, false)
-            if (at < now) ForYouAndroid.Card("dose-$name-$at", "$name: did you take it?", "It was due at $t and isn't marked taken", "Open", "medreminder", "dose")
+            if (at < now) ForYouAndroid.Card("dose-$name-$at", com.handytools.app.I18n.f("%@: did you take it?", name), com.handytools.app.I18n.f("It was due at %@ and isn't marked taken", t), "Open", "medreminder", "dose")
             else ForYouAndroid.Card("dose-$name-$at", "$name at $t", "Your next dose is coming up", "Open", "medreminder", "dose")
         }
 
@@ -147,7 +150,7 @@ object HealthTools {
             art = "fy_dose", tint = Color(0xFFF97316), modifier = modifier.testTag("today-dose"),
             title = nextDose?.first ?: I18n.t("Medicines"),
             line = nextDose?.let { java.text.DateFormat.getTimeInstance(java.text.DateFormat.SHORT).format(java.util.Date(it.second)) + " · " + I18n.t("Taken?") } ?: I18n.t("Never miss a dose"),
-            button = if (nextDose != null) "✓" else I18n.t("Add"),
+            button = if (nextDose != null) "✓" else I18n.t("Add"), route = "medreminder",
         ) {
             if (nextDose != null) {
                 MedStore.load(ctx).first.firstOrNull { it.name == nextDose.first }?.let { MedStore.setTaken(ctx, it.id, nextDose.second, true) }

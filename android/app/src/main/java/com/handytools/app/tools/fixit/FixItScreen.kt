@@ -97,12 +97,12 @@ fun FixItScreen() {
         }
     }
     val camera = rememberCamera { run(it) }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { run(it) }
+    val picker = com.handytools.app.tools.rememberLinePhotos(busy = { busy }) { run(it) }
     fun search(q: String) { runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(FixIt.searchUrl(q)))) } }
 
     BackHandler(enabled = open != null || kind != null) { if (open != null) open = null else kind = null }
 
-    PowerToolPage("fixit") {
+    PowerToolPage("fixit", compactHeader = image != null || open != null) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             HPrimaryButton("Photograph", Modifier.weight(1f), enabled = !busy) { camera() }
             HSecondaryButton("From Photos", Modifier.weight(1f), enabled = !busy) { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
@@ -142,7 +142,7 @@ fun FixItScreen() {
                             Row(Modifier.padding(10.dp).heightIn(min = 40.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Box(Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).background(Color(kk.hex)))
                                 Spacer(Modifier.width(10.dp))
-                                Text(t(kk.title), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 2)
+                                com.handytools.app.ui.WholeWords(t(kk.title), style = androidx.compose.material3.MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, fontWeight = FontWeight.SemiBold))
                             }
                         }
                     }
@@ -163,7 +163,7 @@ fun FixItScreen() {
                     if (hits.isEmpty()) {
                         Text(t("That code isn't in Tenzy's list yet. The maker's page has every code:"), fontSize = 13.sp, color = Handy.palette.textSecondary)
                         Spacer(Modifier.height(6.dp))
-                        HSecondaryButton("Search the maker's fix") { search("$brand $typed error code") }
+                        HSecondaryButton("Search the maker's fix") { search(com.handytools.app.I18n.f("%@ %@ error code", brand, typed)) }
                     } else hits.forEach { c -> AnswerRow(c.answer) { open = c.answer } }
                 } else FixIt.codes.filter { it.brand == brand }.forEach { c -> AnswerRow(c.answer) { open = c.answer } }
             } else FixIt.answers(k).forEach { a -> AnswerRow(a) { open = a } }

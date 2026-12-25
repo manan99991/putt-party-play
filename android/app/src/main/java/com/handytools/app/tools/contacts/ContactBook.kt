@@ -172,14 +172,14 @@ object ContactBook {
     fun birthdayWish(p: Person, on: LocalDate): String {
         val first = if (p.given.isEmpty()) p.name else p.given
         val a = p.birthday?.let { age(it, on) }
-        if (a != null && a > 0 && (a % 10 == 0 || a == 18 || a == 21)) return "Happy ${ordinal(a)} birthday, $first! 🎉 What a milestone — hope it's a brilliant day."
-        return "Happy birthday, $first! 🎂 Hope you have a wonderful day."
+        if (a != null && a > 0 && (a % 10 == 0 || a == 18 || a == 21)) return com.handytools.app.I18n.f("Happy %@ birthday, %@! 🎉 What a milestone — hope it's a brilliant day.", ordinal(a), first)
+        return com.handytools.app.I18n.f("Happy birthday, %@! 🎂 Hope you have a wonderful day.", first)
     }
 
     fun birthdayMessage(p: Person, on: LocalDate): Pair<String, String> {
         val turning = p.birthday?.let { age(it, on) }?.let { " — turning $it" } ?: ""
-        val reach = p.phones.firstOrNull()?.let { " Call or text: ${it.value}." } ?: ""
-        return "${p.name}'s birthday is tomorrow$turning" to "Don't forget to wish them.$reach"
+        val reach = p.phones.firstOrNull()?.let { com.handytools.app.I18n.f(" Call or text: %@.", it.value) } ?: ""
+        return com.handytools.app.I18n.f("%@'s birthday is tomorrow%@", p.name, turning) to com.handytools.app.I18n.f("Don't forget to wish them.%@", reach)
     }
 
     fun parseBirthday(raw: String?): Birthday? {
@@ -253,11 +253,11 @@ object ContactBook {
         return when (kind) {
             PlanKind.CALL -> {
                 phone?.let { lines += "Number: $it" }
-                "Time to call ${p.name}" to (if (lines.isEmpty()) "Tap to call." else lines.joinToString(" · "))
+                com.handytools.app.I18n.f("Time to call %@", p.name) to (if (lines.isEmpty()) com.handytools.app.I18n.t("Tap to call.") else lines.joinToString(" · "))
             }
             PlanKind.VISIT, PlanKind.MEETING -> {
                 addr?.let { lines += it }; phone?.let { lines += it }
-                if (leaving && travelMinutes != null) "Leave now for ${p.name} — $travelMinutes min drive" to ("You're due at $at. " + lines.joinToString(" · "))
+                if (leaving && travelMinutes != null) com.handytools.app.I18n.f("Leave now for %@ — %@ min drive", p.name, travelMinutes) to (com.handytools.app.I18n.f("You're due at %@. ", at) + lines.joinToString(" · "))
                 else "${if (kind == PlanKind.VISIT) "Visit" else "Meeting with"} ${p.name} at $at" to lines.joinToString(" · ")
             }
         }

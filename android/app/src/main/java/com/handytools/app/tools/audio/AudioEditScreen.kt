@@ -78,6 +78,7 @@ fun AudioEditScreen() {
     var end by remember { mutableStateOf(0.0) }
     var autoNote by remember { mutableStateOf<String?>(null) }
     var cutPauses by remember { mutableStateOf(false) }
+    var cutOut by remember { mutableStateOf(false) }            // the chosen part goes, the rest stays
     var evenVolume by remember { mutableStateOf(false) }
     var ends by remember { mutableStateOf(Ends.SOFT) }
     var format by remember { mutableStateOf(AudioMath.Format.M4A) }
@@ -86,7 +87,7 @@ fun AudioEditScreen() {
 
     LaunchedEffect(file) {
         val f = file ?: return@LaunchedEffect
-        analysis = null; readError = null; reading = 0f; autoNote = null
+        analysis = null; readError = null; reading = 0f; autoNote = null; cutOut = false
         val a = withContext(Dispatchers.Default) { AudioCore.analyze(ctx, f.first) { reading = it } }
         if (a == null || a.duration <= 0) { readError = AudioCore.NO_AUDIO; return@LaunchedEffect }
         analysis = a; total = a.duration; bars = a.bars(90)
@@ -104,11 +105,11 @@ fun AudioEditScreen() {
     }
 
     val a = analysis
-    val pauses = remember(a, start, end) { a?.pauses(start, end) ?: emptyList() }
+    val pauses = remember(a, start, end, cutOut) { a?.let { if (cutOut) it.pauses(0.0, start) + it.pauses(end, total) else it.pauses(start, end) } ?: emptyList() }
     val cuts = if (cutPauses) pauses else emptyList()
     val savedSec = cuts.sumOf { it.endInclusive - it.start }
-    val newLength = max(0.0, end - start - savedSec)
-    val gainDB = a?.let { 20 * log10(it.boost(start, end).toDouble()) } ?: 0.0
+    val newLength = max(0.0, (if (cutOut) total - (end - start) else end - start) - savedSec)
+    val gainDB = a?.let { 20 * log10((if (cutOut) it.boost(0.0, total) else it.boost(start, end)).toDouble()) } ?: 0.0
 
     fun edited() { player.stop(); job.clear() }
 
@@ -117,13 +118,15 @@ fun AudioEditScreen() {
         val an = a ?: return
         if (end <= start) return
         player.stop()
-        val keep = AudioMath.keepRanges(start, end, cuts)
+        val keep = if (cutOut) AudioMath.keepRanges(0.0, total, cuts + listOf(start..end)) else AudioMath.keepRanges(start, end, cuts)
+        if (keep.isEmpty()) return
         val lens = keep.map { it.endInclusive - it.start }
         val len = lens.sum()
-        val gain = if (evenVolume) an.boost(start, end) else 1f
+        val gain = if (evenVolume) (if (cutOut) an.boost(0.0, total) else an.boost(start, end)) else 1f
         val fmt = format; val e = ends
         val facts = ArrayList<String>()
         facts += AudioMath.clock(len) + " " + t("long")
+        if (cutOut) facts += t("Cut out") + " " + AudioMath.clock(start) + " – " + AudioMath.clock(end)
         if (cuts.isNotEmpty()) facts += "${cuts.size} " + t(if (cuts.size == 1) "pause cut" else "pauses cut")
         if (evenVolume && abs(gainDB) >= 1) facts += "%+d dB".format(gainDB.roundToInt())
         if (e != Ends.CUT) facts += t(e.title)
@@ -132,11 +135,12 @@ fun AudioEditScreen() {
             val out = AudioCore.outFile(ctx, f.second + " (edited)", fmt.ext)
             AudioCore.render(ctx, keep.map { AudioCore.Piece(f.first, it.start, it.endInclusive) }, out, fmt,
                 shaper = EditShaper(len, e.fadeIn, e.fadeOut, gain, lens, if (keep.size > 1) 0.012 else 0.0), cancelled = cancelled, progress = report)
-            AudioJobs.Result(listOf(out), fmt.mime, "Your clip is ready. Play it, then save or share.", facts)
+            AudioJobs.Result(listOf(out), fmt.mime, "Your clip is ready. Play it, then save or share.", facts, used = keep.map { AudioCore.Piece(f.first, it.start, it.endInclusive) })
         }
     }
 
     PowerToolPage("audioedit", compactHeader = file != null || job.result != null) {
+        com.handytools.app.tools.AskForWork(if (file == null || job.result != null || job.running || total <= 0 || start <= 0.0 && end >= total) null else listOf(start, end, cutOut))
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             val res = job.result
             val cur = file
@@ -153,19 +157,28 @@ fun AudioEditScreen() {
                     if (a == null && readError == null) HCard(Modifier.fillMaxWidth()) {
                         Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Caption(t("Reading the sound…"))
-                            LinearProgressIndicator(progress = { reading }, Modifier.fillMaxWidth(), color = HandyColors.Accent)
+                            com.handytools.app.ui.ThinBar(progress = { reading }, Modifier.fillMaxWidth(), color = HandyColors.Accent)
                         }
                     }
                     if (a != null) {
                         HCard(Modifier.fillMaxWidth()) {
                             Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    HChip("Keep this part", !cutOut) { cutOut = false; edited() }
+                                    HChip("Cut this part out", cutOut) {
+                                        cutOut = true; autoNote = null
+                                        // Nearly all of it chosen, as it is at the start: begin with a piece in the middle instead.
+                                        if (end - start > total * 0.8) { start = total * 0.4; end = total * 0.6 }
+                                        edited()
+                                    }
+                                }
                                 TrimWave(bars, total, start, end, { s, e -> start = s; end = e; autoNote = null; edited() },
-                                    cuts = cuts, playhead = player.at, enabled = !job.running)
+                                    cuts = if (cutOut) cuts + listOf(start..end) else cuts, playhead = player.at, enabled = !job.running)
                                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
                                     Nudger("Start", start, { start = it.coerceIn(0.0, end - 0.5); edited() })
                                     Box(Modifier.size(52.dp).background(HandyColors.Accent, CircleShape)
                                         .clickable { if (player.playing) player.stop() else player.play(cur.first, start, end) }
-                                        .semantics { contentDescription = t(if (player.playing) "Stop" else "Play the part you're keeping") }, contentAlignment = Alignment.Center) {
+                                        .semantics { contentDescription = t(if (player.playing) "Stop" else if (cutOut) "Play the part you're cutting out" else "Play the part you're keeping") }, contentAlignment = Alignment.Center) {
                                         Icon(if (player.playing) Icons.Outlined.Stop else Icons.Outlined.PlayArrow, null, tint = HandyColors.OnAccent)
                                     }
                                     Nudger("End", end, { end = it.coerceIn(start + 0.5, total); edited() })
@@ -198,16 +211,16 @@ fun AudioEditScreen() {
                                     evenVolume, enabled = abs(gainDB) >= 1) { evenVolume = it; edited() }
                                 HorizontalDivider(color = Handy.palette.border)
                                 Caption(t("Start and end"))
-                                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) { Ends.values().forEach { e -> HChip(e.title, ends == e) { ends = e; edited() } } }
+                                com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(6.dp)) { Ends.values().forEach { e -> HChip(e.title, ends == e) { ends = e; edited() } } }
                                 Caption(t("Save as"))
-                                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                     listOf(AudioMath.Format.M4A, AudioMath.Format.WAV).forEach { f -> HChip(f.title, format == f) { format = f; edited() } }
                                 }
                                 Caption(t(if (format == AudioMath.Format.M4A) "Small, plays everywhere." else "Full quality, larger file."))
                             }
                         }
                         job.error?.let { ErrorLine(it) }
-                        if (job.running) ProgressCard(job) else HPrimaryButton("Make the clip") { run() }
+                        if (job.running) ProgressCard(job) else HPrimaryButton("Make the clip", enabled = newLength > 0.1) { run() }
                     }
                 }
             }

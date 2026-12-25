@@ -80,8 +80,7 @@ object TextRules {
             "clearer", "clear" -> { s = swap(s, wordy); s = swap(s, fillers.map { it to "" }); s = splitLong(s) }
             "shorter", "short" -> {
                 s = swap(swap(s, wordy), fillers.map { it to "" })
-                val n = TextWork.sentences(s).size
-                if (n > 2) s = TextWork.summarize(s, maxOf(1, (n + 1) / 2)).joinToString(" ")
+                if (TextWork.sentences(s).size > 2) s = TextWork.shorten(s)
             }
             "friendlier", "friendly" -> {
                 s = swap(s, listOf("asap" to "when you get a chance", "immediately" to "soon", "you must" to "could you please", "you need to" to "could you"))
@@ -92,6 +91,10 @@ object TextRules {
             "more formal", "formal" -> {
                 s = swap(s, contractions); s = swap(s, informal); s = swap(s, fillers.map { it to "" })
                 s = s.replace(emoji, "").replace(Regex("!+"), ".").replace(Regex("\\?{2,}"), "?")
+                // "Can you send me…?" and "I want…" are fine to a friend; to a stranger they're put more gently.
+                s = swap(s, listOf("can you please" to "could you please", "could you please" to "could you please", "can you" to "could you please", "could you" to "could you please", "can I" to "may I", "can we" to "could we",
+                    "I want to" to "I would like to", "I want" to "I would like", "I need" to "I require", "let me know" to "please let me know", "get" to "receive", "a lot of" to "a great deal of", "lots of" to "many", "sorry" to "I apologize", "I am I apologize" to "I apologize",
+                    "hope you had" to "I hope you had", "hope you are" to "I hope you are", "I I hope" to "I hope", "please please" to "please", "talk about" to "discuss", "ask about" to "enquire about", "buy" to "purchase", "help" to "assist"))
                 if (hasGreeting(s)) s = s.replaceFirst(Regex("(?i)^\\s*(hi|hello|hey)\\b"), "Hello")
             }
             "more casual", "casual" -> {
@@ -175,7 +178,7 @@ object TextRules {
         val out = linkedSetOf(
             "Regarding: $topic",
             if (asks) "Question about " + topic.lowercase() else "Update on " + topic.lowercase(),
-            date?.let { "$topic by ${it.lowercase().replaceFirstChar { c -> c.uppercaseChar() }}" } ?: "$topic: next steps",
+            date?.let { "$topic by ${it.lowercase().replaceFirstChar { c -> c.uppercaseChar() }}" } ?: com.handytools.app.I18n.f("%@: next steps", topic),
             "Follow-up: " + topic.lowercase(),
             "Quick note on " + topic.lowercase(),
         )

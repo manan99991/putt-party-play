@@ -44,6 +44,7 @@ import com.handytools.app.I18n
 import com.handytools.app.I18n.t
 import com.handytools.app.tools.builder.ExtraSteps
 import com.handytools.app.tools.builder.TextTidy
+import com.handytools.app.tools.comeIntoView
 import com.handytools.app.ui.HCard
 import com.handytools.app.ui.HCompactButton
 import com.handytools.app.ui.HPrimaryButton
@@ -95,15 +96,15 @@ fun TermsScreen() {
             result = r; busy = false
         }
     }
-    val shots = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(10)) { uris: List<Uri> ->
-        if (uris.isEmpty()) return@rememberLauncherForActivityResult
+    val shots = com.handytools.app.tools.rememberManyPhotos(10) { uris: List<Uri> ->
+        if (uris.isEmpty()) return@rememberManyPhotos
         busy = true; stage = "Reading the screenshots…"
         scope.launch {
             val all = withContext(Dispatchers.IO) {
                 val parts = ArrayList<String>()
                 for (u in uris) {
                     val bmp = com.handytools.app.SafeBitmap.decode(ctx, u, 2560) ?: continue
-                    parts += runCatching { TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS).process(InputImage.fromBitmap(bmp, 0)).await().text }.getOrDefault("")
+                    parts += com.handytools.app.tools.ReadingOrder.of(bmp)
                 }
                 parts.joinToString("\n").trim()
             }
@@ -122,7 +123,7 @@ fun TermsScreen() {
         }
     }
 
-    PowerToolPage("terms") {
+    PowerToolPage("terms", compactHeader = result != null) {
         OutlinedTextField(text, { text = it }, label = { Text(t("Paste the email or terms here")) }, minLines = 4, maxLines = 10, modifier = Modifier.fillMaxWidth())
         Row(Modifier.padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             OutlinedTextField(link, { link = it }, label = { Text(t("…or the link to the terms")) }, singleLine = true,
@@ -140,7 +141,7 @@ fun TermsScreen() {
             Text(t(stage), fontSize = 13.sp, color = Handy.palette.textSecondary)
         }
         note?.let { Text(t(it), color = HandyColors.Danger, fontSize = 13.sp, modifier = Modifier.padding(top = 8.dp)) }
-        result?.takeIf { !busy }?.let { r -> Cards(r) }
+        result?.takeIf { !busy }?.let { r -> androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth().comeIntoView(r, 380)); Cards(r) }
         NoteText(t("This explains the text in everyday words. It isn't legal advice. For questions about your rights, ask a lawyer or the company."))
     }
 }
@@ -186,6 +187,7 @@ private fun Cards(r: TermsExplainer.Explanation) {
         s += "\n" + t("Not legal advice. Explained by Tenzy.")
         runCatching { ctx.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, s), null)) }
     }
+    if (r.chosen) Text(t("It is long, so the AI read the parts that matter most. Tenzy's own checks read all of it."), fontSize = 12.sp, color = com.handytools.app.ui.Handy.palette.textSecondary)
     Text(t(if (r.byAI) "Written by the AI on your phone from the text you gave." else "Found by Tenzy's checks on your phone."),
         fontSize = 11.sp, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = 6.dp))
 }

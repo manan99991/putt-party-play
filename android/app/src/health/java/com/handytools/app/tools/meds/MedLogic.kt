@@ -71,6 +71,9 @@ object MedLogic {
 
     fun doses(m: Med, day: Long): List<Long> = if (!isDue(m, day)) emptyList() else clockTimes(m).map { at(day, it) }
 
+    /** Was this dose due after the medicine was added? One set up at noon has not missed this morning's. */
+    fun counts(m: Med, at: Long): Boolean = at >= m.start
+
     fun today(meds: List<Med>, now: Long): List<Pair<Med, Long>> =
         meds.flatMap { m -> doses(m, now).map { m to it } }.sortedBy { it.second }
 
@@ -82,7 +85,25 @@ object MedLogic {
             val day = addDays(startOfDay(now), offset)
             meds.filter { it.name.isNotBlank() }.forEach { m -> doses(m, day).filter { it > now }.forEach { out += m to it } }
         }
-        return out.sortedBy { it.second }.take(cap)
+        val soon = out.sortedBy { it.second }.take(cap)
+        // A weekly medicine, or one that starts later: its next dose is set however far off it is. Nothing else may ring before then to set it.
+        val far = meds.filter { m -> m.name.isNotBlank() && !m.paused && soon.none { it.first.id == m.id } }.mapNotNull { m -> next(m, now)?.let { m to it } }
+        return (soon + far).sortedBy { it.second }
+    }
+
+    /** The next dose after [now], looked for from the day it starts on. */
+    fun next(m: Med, now: Long): Long? { val from = maxOf(startOfDay(now), startOfDay(m.start)); return (0..8).firstNotNullOfOrNull { n -> doses(m, addDays(from, n)).firstOrNull { it > now } } }
+
+    /** One alarm that was set: for the dose at [dose], to ring at [due]. */
+    data class Alarm(val kind: String, val med: String, val dose: Long, val due: Long)
+    const val ON_ITS_WAY = 10 * 60_000L
+
+    /** Of the alarms whose time has passed without a sound: those Android may still bring in a moment, and those the person must be told about
+     *  now, one for each medicine. [gone]: the phone was off, or Tenzy was just updated, so none of them will come any more. */
+    fun passed(set: List<Alarm>, now: Long, gone: Boolean, wanted: (Alarm) -> Boolean): Pair<List<Alarm>, List<Alarm>> {
+        val past = set.filter { it.due <= now && wanted(it) }
+        val wait = if (gone) emptyList() else past.filter { now - it.due < ON_ITS_WAY }
+        return wait to (past - wait.toSet()).filter { now - it.due < DAY }.groupBy { it.med }.map { (_, l) -> l.maxBy { it.due } }
     }
 
     // ---- pill count ----
@@ -111,8 +132,8 @@ object MedLogic {
 
     fun refillMessage(m: Med): Pair<String, String> {
         val left = m.supply ?: 0
-        val days = daysLeft(m)?.let { if (it <= 0) " That's less than a day." else " That's about $it day${if (it == 1) "" else "s"}." } ?: ""
-        return "Time to refill ${m.name}" to "$left left.$days Order more or ask your pharmacy, then update the count in Tenzy."
+        val days = daysLeft(m)?.let { if (it <= 0) com.handytools.app.I18n.t(" That's less than a day.") else com.handytools.app.I18n.f(" Enough for about this many days: %@.", it) } ?: ""
+        return com.handytools.app.I18n.f("Time to refill %@", m.name) to com.handytools.app.I18n.f("%@ left.%@ Order more or ask your pharmacy, then update the count in Tenzy.", left, days)
     }
 
     // ---- plain words ----
@@ -121,9 +142,9 @@ object MedLogic {
 
     fun summary(m: Med, is24: Boolean = false): String {
         val times = clockTimes(m).map { it.label(is24) }
-        val timeText = if (times.size <= 4) times.joinToString(", ") else "${times.size} times a day"
+        val timeText = if (times.size <= 4) times.joinToString(", ") else com.handytools.app.I18n.f("%@ times a day", times.size)
         var s = when (m.pattern) {
-            Pattern.DAILY -> "Every day at $timeText"
+            Pattern.DAILY -> com.handytools.app.I18n.f("Every day at %@", timeText)
             Pattern.EVERY_HOURS -> "Every ${m.everyHours} h, $timeText"
             Pattern.WEEKDAYS -> listOf(2, 3, 4, 5, 6, 7, 1).filter { it in m.weekdays }.joinToString(", ") { dayNames.getValue(it) } + " at $timeText"
         }
@@ -143,9 +164,9 @@ object MedLogic {
     }
 
     fun weekSummary(taken: Int, due: Int, missed: List<String>): String {
-        if (due == 0) return "Reminders are set up — nothing was due yet this week."
+        if (due == 0) return com.handytools.app.I18n.t("Reminders are set up — nothing was due yet this week.")
         val pct = Math.round(taken * 100.0 / due).toInt()
-        var s = "This week: $taken of $due doses taken ($pct%)."
+        var s = com.handytools.app.I18n.f("This week: %@ of %@ doses taken (%@%%).", taken, due, pct)
         if (missed.isNotEmpty()) s += " Missed: " + missed.take(4).joinToString(", ") + if (missed.size > 4) " and ${missed.size - 4} more." else "."
         return s
     }
@@ -153,11 +174,11 @@ object MedLogic {
     /** The text a caregiver gets: how the week went, today's doses, and the medicines with their times. */
     fun update(name: String, meds: List<Med>, taken: Int, due: Int, missed: List<String>, today: List<Triple<String, String, Boolean>>): String {
         val first = name.trim().split(" ").firstOrNull().orEmpty()
-        val lines = mutableListOf(if (first.isEmpty()) "My medicines — an update from Tenzy:" else "Hi $first — my medicines, from Tenzy:")
+        val lines = mutableListOf(if (first.isEmpty()) com.handytools.app.I18n.t("My medicines — an update from Tenzy:") else com.handytools.app.I18n.f("Hi %@ — my medicines, from Tenzy:", first))
         lines += weekSummary(taken, due, missed)
         if (today.isNotEmpty()) lines += "Today: " + today.joinToString(", ") { "${it.first} ${it.second} ${if (it.third) "✓ taken" else "not yet"}" } + "."
         val active = meds.filter { !it.paused }
-        if (active.isNotEmpty()) lines += "My medicines:\n" + active.joinToString("\n") { "• ${it.name} — ${summary(it)}" }
+        if (active.isNotEmpty()) lines += com.handytools.app.I18n.t("My medicines:\n") + active.joinToString("\n") { "• ${it.name} — ${summary(it)}" }
         return lines.joinToString("\n")
     }
 }

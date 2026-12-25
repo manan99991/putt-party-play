@@ -139,7 +139,7 @@ object AnimateRender {
             }
             page?.let { doc.finishPage(it) }
             out.parentFile?.mkdirs()
-            out.outputStream().use { doc.writeTo(it) }
+            out.outputStream().use { doc.writeTo(it) }; com.handytools.app.tools.fitit.PdfShrink.light(out)
             out.length() > 0
         } catch (e: Throwable) {
             android.util.Log.e("Animate", "flipbook failed", e); false
@@ -198,11 +198,13 @@ object AnimateRender {
             painter = Painter(s, play, w, h)
             val info = MediaCodec.BufferInfo(); var track = -1; var started = false
             fun drain(end: Boolean) {
+                val still = com.handytools.app.tools.StillMoving(); var steps = 0L
                 while (true) {
                     val i = codec.dequeueOutputBuffer(info, if (end) 10_000 else 0)
-                    if (i == MediaCodec.INFO_TRY_AGAIN_LATER) { if (!end) return else continue }
+                    if (i == MediaCodec.INFO_TRY_AGAIN_LATER) { if (!end) return; if (cancelled() || still.stuck(steps)) throw java.io.IOException("the encoder stands still"); continue }
                     if (i == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) { track = muxer!!.addTrack(codec.outputFormat); muxer!!.start(); started = true; continue }
                     if (i < 0) continue
+                    steps++
                     val buf = codec.getOutputBuffer(i)!!
                     if (info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG != 0) info.size = 0
                     if (info.size > 0 && started) { buf.position(info.offset); buf.limit(info.offset + info.size); muxer!!.writeSampleData(track, buf, info) }

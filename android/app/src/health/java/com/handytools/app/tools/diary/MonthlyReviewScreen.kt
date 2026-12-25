@@ -52,7 +52,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.handytools.app.I18n
 import com.handytools.app.Permissions
@@ -236,7 +235,7 @@ fun MonthlyReviewContent(initialYear: Int, initialMonth: Int) {
     if (sharePreview && result != null) {
         val r = result!!
         val text = shareText(r, writeup)
-        Dialog(onDismissRequest = { sharePreview = false }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        com.handytools.app.ui.SolidDialog(onDismissRequest = { sharePreview = false }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
             Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
                 Column(Modifier.fillMaxSize().statusBarsPadding().padding(16.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -279,7 +278,7 @@ private fun StatTile(value: String, label: String, tint: Color, modifier: Modifi
     HCard(modifier) {
         Column(Modifier.fillMaxWidth().padding(vertical = 12.dp, horizontal = 4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Text(value, fontSize = 22.sp, fontWeight = FontWeight.Bold, color = tint)
-            Text(label, fontSize = 11.sp, color = Handy.palette.textSecondary, maxLines = 1, textAlign = TextAlign.Center)
+            Text(com.handytools.app.I18n.t(label), fontSize = 11.sp, color = Handy.palette.textSecondary, maxLines = 1, textAlign = TextAlign.Center)
         }
     }
 }

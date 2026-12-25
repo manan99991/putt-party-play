@@ -1,8 +1,5 @@
-• No ads anywhere
-• 34 new ready-made tools, captions, and 50 celebration videos
-• New receipts wait until you add or skip them, and the same one is never added twice
-• Looking through photos shows what it finds as it goes, and can be stopped
-• Sharing a file or sheet opens every time
-• Shrink videos and photos, and compare before you keep them
-• Find My Phone now listens for a whistle
-• Search finds tools and ready-made jobs together
+• Medicine reminders stay set for weekly medicines, ones that start later, and after an update or restart
+• Videos you share no longer carry where they were filmed
+• Hide faces and location on videos now removes the place
+• Events keep the time you said, like "at noon"
+• Asking for the last minute of a video keeps the last minute, in every language

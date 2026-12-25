@@ -67,7 +67,7 @@ import kotlinx.coroutines.withContext
 import java.io.File
 
 private fun t(s: String) = I18n.t(s)
-private val Danger = Color(0xFFE53935)
+private val Danger get() = com.handytools.app.ui.HandyColors.Danger
 private val Ok = Color(0xFF34B37E)
 
 /** Kept for older callers: the lock's strength words and the plain lock/unlock. */
@@ -111,7 +111,8 @@ fun PdfProtectScreen() {
     var src by remember { mutableStateOf<File?>(null) }
     var name by remember { mutableStateOf("Document") }
     var locked by remember { mutableStateOf(false) }
-    var useMark by remember { mutableStateOf(true) }
+    // Off until it's wanted: someone who only came for a password sent out a contract stamped CONFIDENTIAL.
+    var useMark by remember { mutableStateOf(false) }
     var useLock by remember { mutableStateOf(true) }
     var prot by remember { mutableStateOf(PdfSecureRules.Protection(watermark = t("CONFIDENTIAL"))) }
     var pw by remember { mutableStateOf("") }
@@ -166,7 +167,7 @@ fun PdfProtectScreen() {
                         fontSize = 12.sp, color = Handy.palette.textSecondary)
                 }
             }
-            s == null -> PdfPicker("Choose a PDF to watermark, lock with a password, block printing and copying — all at once — or unlock.") { uri ->
+            s == null -> PdfPicker("Choose a PDF to watermark, lock with a password, block printing and copying — all at once — or unlock.", unlocks = false) { uri ->
                 scope.launch {
                     val f = withContext(Dispatchers.IO) { PdfCore.copy(ctx, uri) }
                     if (f == null) { note = t("Couldn't open that PDF."); return@launch }
@@ -196,17 +197,17 @@ fun PdfProtectScreen() {
                                 OutlinedTextField(prot.watermark, { prot = prot.copy(watermark = it) }, Modifier.fillMaxWidth().testTag("protect-mark-text"), singleLine = true,
                                     label = { Text(t("Watermark words")) })
                                 ChipRow { PdfSecureRules.quickWords.forEach { w -> HChip(w, prot.watermark == t(w)) { prot = prot.copy(watermark = t(w)) } } }
-                                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                    PdfSecureRules.Style.entries.forEach { st -> Box(Modifier.weight(1f)) { HChip(st.title, prot.style == st) { prot = prot.copy(style = st) } } }
-                                }
+                                ChipRow { PdfSecureRules.Style.entries.forEach { st -> HChip(st.title, prot.style == st) { prot = prot.copy(style = st) } } }
                                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                                     PdfSecureRules.markColors.forEach { c ->
                                         Box(Modifier.size(30.dp).clip(CircleShape).background(Color(0xFF000000 or c.toLong()))
                                             .border(if (prot.color == c) 3.dp else 1.dp, if (prot.color == c) HandyColors.Accent else Handy.palette.border, CircleShape)
-                                            .clickable { prot = prot.copy(color = c) }.semantics { contentDescription = t("Colour") })
+                                            .clickable { prot = prot.copy(color = c) }.semantics { contentDescription = t("Color") })
                                     }
+                                }
+                                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                                     Text(t("Strength"), fontSize = 12.sp, color = Handy.palette.textSecondary)
-                                    Slider(prot.opacity, { prot = prot.copy(opacity = it) }, Modifier.weight(1f), valueRange = 0.08f..0.45f)
+                                    com.handytools.app.ui.HSlider(prot.opacity, { prot = prot.copy(opacity = it) }, Modifier.weight(1f), valueRange = 0.08f..0.45f)
                                 }
                                 OutlinedTextField(prot.recipient, { prot = prot.copy(recipient = it) }, Modifier.fillMaxWidth().testTag("protect-recipient"), singleLine = true,
                                     label = { Text(t("Who is this copy for? (optional)")) })
@@ -224,6 +225,7 @@ fun PdfProtectScreen() {
                                 PwField(pw2, { pw2 = it }, "Type it again", "protect-confirm")
                                 if (pw2.isNotEmpty() && pw2 != pw) Text(t("The two don't match yet."), fontSize = 12.sp, color = Color(0xFFF5A623))
                                 else if (pw.isNotEmpty() && made != pw) Text(t(PdfSecureRules.strength(pw)), fontSize = 12.sp, color = Handy.palette.textSecondary)
+                                else if (pw.isEmpty()) Text(t("Type a password, or switch it off."), Modifier.testTag("protect-need"), fontSize = 12.sp, color = Color(0xFFF5A623))
                                 HSecondaryButton("Make a strong one for me", Modifier.fillMaxWidth().testTag("protect-make")) {
                                     val p = PdfSecureRules.strongPassword(); pw = p; pw2 = p; made = p
                                 }

@@ -6,9 +6,6 @@ import android.graphics.Bitmap
 import android.net.Uri
 import android.provider.ContactsContract
 import com.google.android.gms.tasks.Tasks
-import com.google.mlkit.vision.common.InputImage
-import com.google.mlkit.vision.text.TextRecognition
-import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import com.handytools.app.tools.Deadline
 import com.handytools.app.tools.builder.TextTidy
 import com.handytools.app.tools.power.CaptureClassifier
@@ -39,7 +36,9 @@ object PaperFinds {
     /** A receipt found in a photo (the photo's uri as text, so the rules stay pure). [dated]: the day was printed on it, not taken from
      *  the photo. [taxOdd]: the tax read can't be right, so it's left out. [saved]: when the photo reached the phone. [looks]: see [look]. */
     data class Receipt(val photo: String, val merchant: String, val total: String, val dateMs: Long?, val tax: String = "", val taxOdd: Boolean = false,
-                       val dated: Boolean = false, val saved: Long = 0L, val looks: Long = 0L)
+                       val dated: Boolean = false, val saved: Long = 0L, val looks: Long = 0L,
+                       /** The day the photo was taken: tells two like receipts apart, and is never given out as the day on the paper. */ val taken: Long = 0L,
+                       /** Nothing on the paper bears the total out, or none could be read: to be looked at first. */ val check: Boolean = false)
     data class Card(val photo: String, val name: String, val title: String, val company: String, val phone: String, val email: String,
                     val taken: Long, val already: String? = null)
 
@@ -47,7 +46,7 @@ object PaperFinds {
     class Shot(val id: String, val created: Long, val saved: Long, val load: () -> Bitmap?)
 
     /** How long anything is waited for: opening one photo, reading its words, and the whole look (then what's left is for next time). */
-    data class Limits(val atOnce: Int = 3, val open: Long = 6_000, val read: Long = 10_000, val all: Long = Long.MAX_VALUE)
+    data class Limits(val atOnce: Int = 3, val open: Long = 6_000, val read: Long = 60_000, val all: Long = Long.MAX_VALUE)
 
     /**
      * Looks through [shots], a few at once, newest first. Nothing waits for one that's stuck: a photo that
@@ -58,7 +57,7 @@ object PaperFinds {
                       seen: (Shot, String, Bitmap) -> Unit): List<String> = coroutineScope {
         val queue = shots.sortedByDescending { it.saved }
         val later = ConcurrentLinkedQueue<Shot>()
-        val next = AtomicInteger(); val done = AtomicInteger(); val missed = java.util.Collections.synchronizedList(ArrayList<String>()); val one = Mutex()
+        val next = AtomicInteger(); val done = AtomicInteger(); val missed = java.util.Collections.synchronizedList(ArrayList<String>()); val one = Mutex(); val reader = Mutex()
         val end = if (limits.all == Long.MAX_VALUE) Long.MAX_VALUE else System.nanoTime() / 1_000_000 + limits.all
         progress(0, queue.size)
         // Twice over: the ones that open quickly, then the slow ones with the whole wait.
@@ -70,7 +69,9 @@ object PaperFinds {
                     if (System.nanoTime() / 1_000_000 > end) { missed += s.id; continue }
                     val b = Deadline.run(if (patient) limits.open else limits.open / 4) { s.load() }
                     if (b == null && !patient) { later += s; continue }
-                    val t = b?.let { pic -> Deadline.run(limits.read) { words(pic) ?: "" } }
+                    // The phone's reader does one picture at a time. Waiting for its turn isn't counted as reading: with three sent at
+                    // once the third ran out of time before it was looked at, and a receipt came back as nothing.
+                    val t = b?.let { pic -> reader.withLock { Deadline.run(limits.read) { words(pic) ?: "" } } }
                     if (b != null && t == null && !patient) { later += s; continue }          // a busy phone reads it the second time
                     // A picture still being read is left to the reader; anything else is let go here.
                     if (b == null || t == null) missed += s.id else one.withLock { runCatching { seen(s, t, b) }; b.recycle() }
@@ -88,14 +89,20 @@ object PaperFinds {
 
     fun receipt(id: String, created: Long, saved: Long, text: String, looks: Long = 0L): Receipt? {
         val r = CaptureClassifier.classify(text)
-        if (r.kind != CaptureKind.RECEIPT) return null
-        val total = com.handytools.app.tools.receipts.ReceiptRules.amount(r.total)?.let { String.format(Locale.US, "%.2f", it) } ?: return null
+        if (r.kind != CaptureKind.RECEIPT || com.handytools.app.tools.receipts.ReceiptRules.notReceipt(text)) return null
         val read = com.handytools.app.tools.receipts.ReceiptRules.read(text)
-        // A date still to come was read wrong: the photo's own day stands in, as when none is printed.
+        // A receipt whose total can't be read is still one: it's kept, with the total to be filled in.
+        val total = read.total?.let { String.format(Locale.US, "%.2f", it) }.orEmpty()
+        // A date still to come was read wrong: then none was read, and the person is asked.
         val printed = r.purchaseMs?.takeIf { it <= System.currentTimeMillis() + 86_400_000L }
-        return Receipt(id, r.merchant.takeUnless { ExpenseCheck.isPlaceholder(it) }.orEmpty(), total, printed ?: created,
-            read.tax?.let { String.format(Locale.US, "%.2f", it) }.orEmpty(), read.taxOdd, printed != null, saved, looks)
+        return Receipt(id, letters(r.merchant.takeUnless { ExpenseCheck.isPlaceholder(it) }.orEmpty()), total, printed,
+            read.tax?.let { String.format(Locale.US, "%.2f", it) }.orEmpty(), read.taxOdd, printed != null, saved, looks, created, read.check || total.isEmpty())
     }
+
+    /** "B0OKS" is BOOKS, "WA1MART" is WALMART: a digit inside a word of a shop's name was a letter that looks like it. Only for names; never an amount or a number. */
+    internal fun letters(s: String) = Regex("(?<=\\p{L})[015](?=\\p{L})").replace(s) { m ->
+        val low = s.getOrNull(m.range.first - 1)?.isLowerCase() == true && s.getOrNull(m.range.last + 1)?.isLowerCase() == true
+        when (m.value) { "0" -> if (low) "o" else "O"; "5" -> if (low) "s" else "S"; else -> if (low) "l" else if (s.getOrNull(m.range.first - 1) in "AEIOU".toList()) "L" else "I" } }
 
     /** Every photo in [window] read and sorted into receipts and cards. [progress] runs 0…1. */
     suspend fun read(ctx: Context, window: LongRange, progress: (Double) -> Unit = {}): Pair<List<Receipt>, List<Card>> = withContext(Dispatchers.Default) {
@@ -106,6 +113,43 @@ object PaperFinds {
         receipts += receiptPdfs(ctx, window)
         receipts to dedupedCards(cards).map { it.copy(already = existing(ctx, it)) }
     }
+    /** What one photo turned out to be: its words, the receipts in it (two can lie side by side), or a card. [words] null: the reader didn't answer. */
+    class Seen(val words: String?, val receipts: List<Receipt> = emptyList(), val texts: List<String> = emptyList(), val card: Card? = null, /** Its words stand in columns. */ val table: Boolean = false)
+    /** Reads [uris] (true: a PDF, its first page) and says what each is the moment it's read. The whole picture is read, never a part cut out of it. */
+    /** With someone watching, a slow phone's reader is given all the time it needs: they see how far it is and can stop it. Only one that has
+     *  said nothing at all for this long is taken for stuck, and then it's said, with a way to try again. */
+    internal var patience = 180_000L
+    /** A stand-in for the phone's reader, for the tests. */
+    internal var standIn: ((Bitmap) -> String?)? = null
+    private const val TABLE = "\u000B"          // before the words when they stand in columns
+    suspend fun readThese(ctx: Context, uris: Map<Uri, Boolean>, progress: (Int, Int) -> Unit, seen: (Uri, Seen) -> Unit) = withContext(Dispatchers.Default) {
+        val now = System.currentTimeMillis(); val told = java.util.Collections.synchronizedSet(HashSet<Uri>())
+        val shots = uris.keys.mapIndexed { i, u -> Shot(u.toString(), taken(ctx, u) ?: now, now - i) {
+            (if (uris[u] == true) com.handytools.app.tools.power.DocEngine.loadPage(ctx, u, true, 0) else PhotoDays.small(ctx, u, 2400))?.let(::sized) } }
+        fun read(b: Bitmap): String? = standIn?.let { return it(b) } ?: com.handytools.app.tools.receipts.ReceiptEyes.read(b).let { v -> (if (com.handytools.app.tools.scancsv.sheetOf(v) != null) TABLE else "") + com.handytools.app.tools.receipts.ReceiptRows.parts(v).joinToString("\u000C") }
+        run {
+            if (standIn == null) wake(patience)
+            sweep(shots, Limits(open = 30_000, read = patience), words = ::read, progress = progress) { s, all, b ->
+                val u = Uri.parse(s.id); told += u; val table = all.startsWith(TABLE); val text = all.removePrefix(TABLE); val parts = text.split("\u000C"); val looks = if (parts.size == 1) look(b) else 0L
+                val found = parts.mapIndexedNotNull { i, t -> receipt(if (i == 0) s.id else "${s.id}#$i", s.created, 0L, t, looks)?.let { it to t } }
+                seen(u, Seen(text, found.map { it.first }, found.map { it.second }, if (found.isEmpty()) card(s, text) else null, table))
+            }
+        }
+        uris.keys.filter { it !in told }.forEach { seen(it, Seen(null)) }
+    }
+    @Volatile private var awake = false
+    /** It takes a while to start, the first time and on a busy phone. That's waited for here, once, so it isn't counted against the
+     *  first photos (they'd be given up on, and their receipts not found until the next look). */
+    private suspend fun wake(start: Long = 30_000) { if (!awake) awake = Deadline.run(start) { com.handytools.app.tools.receipts.ReceiptEyes.wake(); true } == true }
+    /** Big enough to read, and no bigger: a small forwarded picture is blown up a little, a huge photo brought down. A long receipt keeps its length. */
+    private fun sized(b: Bitmap): Bitmap {
+        val most = maxOf(b.width, b.height); val long = most > 2 * minOf(b.width, b.height)
+        val to = if (most < 1000) 1000 else if (most > 2000 && !long) 2000 else return b
+        val k = to / most.toFloat(); return Bitmap.createScaledBitmap(b, (b.width * k).toInt().coerceAtLeast(1), (b.height * k).toInt().coerceAtLeast(1), true)
+    }
+    /** The day a photo was taken, from the photo itself. */
+    private fun taken(ctx: Context, u: Uri): Long? = runCatching { ctx.contentResolver.openInputStream(u)?.use { androidx.exifinterface.media.ExifInterface(it).getAttribute(androidx.exifinterface.media.ExifInterface.TAG_DATETIME_ORIGINAL) }
+        ?.let { SimpleDateFormat("yyyy:MM:dd HH:mm:ss", Locale.US).parse(it)?.time } }.getOrNull()
     private fun card(s: Shot, text: String): Card? {
         if (text.isBlank()) return null
         val r = CaptureClassifier.classify(text)
@@ -113,12 +157,9 @@ object PaperFinds {
             Card(s.id, r.name, r.title, r.company, r.phone, r.email, s.created) else null
     }
     private suspend fun <T> reader(start: Long = 30_000, use: suspend ((Bitmap) -> String?) -> T): T {
-        val r = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
-        fun read(b: Bitmap) = Tasks.await(r.process(InputImage.fromBitmap(b, 0))).text
-        // The reader takes a while to start, the first time and on a busy phone. That's waited for here, once, so it isn't
-        // counted against the first photos (they'd be given up on, and their receipts not found until the next look).
-        Deadline.run(start) { read(Bitmap.createBitmap(64, 64, Bitmap.Config.ARGB_8888)) }
-        try { return use { b -> read(b) } } finally { r.close() }
+        fun read(b: Bitmap) = com.handytools.app.tools.receipts.ReceiptRows.text(com.handytools.app.tools.receipts.ReceiptEyes.read(b))
+        wake(start)
+        return use { b -> read(b) }
     }
 
     /**
@@ -134,7 +175,7 @@ object PaperFinds {
         try {
             // At an alarm there are only seconds for all of it, the reader's start included.
             val brief = limits.all != Long.MAX_VALUE; val t0 = System.nanoTime()
-            fun left() = if (brief) limits.copy(all = (limits.all - (System.nanoTime() - t0) / 1_000_000).coerceAtLeast(0)) else limits
+            fun left() = if (brief) limits.copy(read = minOf(limits.read, 10_000), all = (limits.all - (System.nanoTime() - t0) / 1_000_000).coerceAtLeast(0)) else limits
             val missed = reader(if (brief) limits.all / 2 else 30_000) { words -> sweep(shots(ctx, window, was.read), left(), words, progress) { s, text, b ->
                 synchronized(looked) { looked += s.id }
                 receipt(s.id, s.created, s.saved, text, look(b))?.let { r -> ReceiptsWaiting.update(ctx) { it.offered(r) }; found() }
@@ -218,9 +259,10 @@ object PaperFinds {
 
     /** Adds [receipts] to the expense sheet, each once. */
     fun addToSheet(ctx: Context, receipts: List<Receipt>): Added {
+        com.handytools.app.tools.Handed.over()
         val f = expenseSheet(ctx)
         var sheet = if (f.exists()) f.readText() else ""
-        receipts.forEach { r -> sheet = TextTidy.mergedList(sheet, TextTidy.expenseRow(r.dateMs ?: r.saved.takeIf { it > 0 }, r.merchant, r.total, r.tax)) }
+        receipts.forEach { r -> sheet = TextTidy.mergedList(sheet, TextTidy.expenseRow(r.dateMs, r.merchant, r.total, r.tax)) }
         val was = if (f.exists()) TextTidy.sheetRows(f.readText()) else 0
         f.writeText(sheet)
         val n = TextTidy.sheetRows(sheet) - was

@@ -81,7 +81,7 @@ fun QuickButtonsScreen() {
                 QuickActions.setFlashlightLevel(ctx, level.toInt()); torch = true
             }
         }
-        LimitNote("Hotspot: Android doesn't let apps flip it directly anymore, so this jumps straight to the toggle.")
+        LimitNote("Hotspot opens the phone's own switch.")
     }
 }
 
@@ -96,7 +96,7 @@ private fun Big(label: String, icon: ImageVector, active: Boolean = false, modif
     ) {
         Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.SpaceBetween) {
             Icon(icon, null, Modifier.height(32.dp), tint = if (active) HandyColors.OnAccent else HandyColors.Accent)
-            Text(label, style = MaterialTheme.typography.titleMedium, color = if (active) HandyColors.OnAccent else MaterialTheme.colorScheme.onSurface)
+            Text(com.handytools.app.I18n.t(label), style = MaterialTheme.typography.titleMedium, color = if (active) HandyColors.OnAccent else MaterialTheme.colorScheme.onSurface)
         }
     }
 }

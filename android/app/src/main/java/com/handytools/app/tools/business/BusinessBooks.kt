@@ -15,10 +15,28 @@ object Mileage {
     data class Trip(
         val id: String, val date: Long, val from: String, val to: String, val why: String, val miles: Double,
         val roundTrip: Boolean = false, val purpose: Purpose = Purpose.BUSINESS,
+        /** Typed in kilometres: kept as typed, so 12 km never comes back as 12.1. */ val km: Double? = null,
     ) {
         /** The distance that counts: there and back when it's a round trip. */
         val counted: Double get() = round1(if (roundTrip) miles * 2 else miles)
+        fun distance(inKm: Boolean): Double = if (inKm) round1((km ?: (miles * PER_MILE)) * (if (roundTrip) 2 else 1)) else counted
+        /** One way, in the unit on screen, as a person would type it. */
+        fun typed(inKm: Boolean): String = com.handytools.app.tools.Amount.typed(if (inKm) km ?: round1(miles * PER_MILE) else if (km == null) miles else round1(miles))
     }
+
+    const val PER_MILE = 1.609344
+
+    /** Kilometres or miles, and a rate of the person's own where the IRS one means nothing (the iPhone's Rule). Without a rate
+     *  of their own, kilometres show no estimate rather than a wrong one. */
+    data class Rule(val km: Boolean = false, val own: Double? = null, val sign: String = "$") {
+        fun rate(t: Trip): Double = own ?: if (km) 0.0 else Mileage.rate(t.purpose, t.date)
+        val unit: String get() = if (km) "km" else "mi"
+        val money: String get() = if (own == null) "$" else sign
+        companion object { fun usual(country: String = Locale.getDefault().country) = country.uppercase().ifEmpty { "US" } !in setOf("US", "GB", "LR", "MM") }
+    }
+
+    /** The years with drives in them, newest first; this year always. */
+    fun years(trips: List<Trip>, now: Long = System.currentTimeMillis()): List<Int> = (trips.map { ymd(it.date) / 10000 } + ymd(now) / 10000).distinct().sortedDescending()
 
     /**
      * IRS standard mileage rates in dollars a mile from the day each applies (irs.gov): 2025 business 70¢, medical 21¢;
@@ -58,10 +76,10 @@ object Mileage {
     }
 
     /** Miles by purpose and the rough deduction for the trips in the month ([Calendar.MONTH]) or year of [day]. */
-    fun totals(trips: List<Trip>, field: Int, day: Long): Totals {
+    fun totals(trips: List<Trip>, field: Int, day: Long, rule: Rule = Rule()): Totals {
         val miles = mutableMapOf<Purpose, Double>(); var est = 0.0; var n = 0
         trips.filter { same(it.date, day, field) }.forEach { t ->
-            n++; miles[t.purpose] = round1((miles[t.purpose] ?: 0.0) + t.counted); est += t.counted * rate(t.purpose, t.date)
+            val far = t.distance(rule.km); n++; miles[t.purpose] = round1((miles[t.purpose] ?: 0.0) + far); est += far * rule.rate(t)
         }
         return Totals(miles, round2(est), n)
     }
@@ -78,20 +96,23 @@ object Mileage {
     private fun cell(s: String) = if (s.any { it in ",\"\n" }) "\"" + s.replace("\"", "\"\"") + "\"" else s
 
     /** The spreadsheet an accountant opens in Excel, Sheets or Numbers: one row a trip, then the totals. */
-    fun csv(trips: List<Trip>): String {
-        val rows = mutableListOf("Date,From,To,Purpose,Why,Round trip,Miles,Rate ($/mile),Estimate ($)")
+    fun csv(trips: List<Trip>, rule: Rule = Rule()): String {
+        val rows = mutableListOf(listOf("Date", "From", "To", "Purpose", "Why", "Round trip", if (rule.km) "Kilometers" else "Miles", cell("Rate (${rule.money}/${if (rule.km) "km" else "mile"})"), cell("Estimate (${rule.money})")).joinToString(","))
         var miles = 0.0; var est = 0.0
         trips.sortedBy { it.date }.forEach { t ->
-            val r = rate(t.purpose, t.date); val e = round2(t.counted * r)
-            miles += t.counted; est += e
+            val r = rule.rate(t); val far = t.distance(rule.km); val e = round2(far * r)
+            miles += far; est += e
             val c = GregorianCalendar().apply { timeInMillis = t.date }
             val day = String.format(Locale.US, "%04d-%02d-%02d", c.get(Calendar.YEAR), c.get(Calendar.MONTH) + 1, c.get(Calendar.DAY_OF_MONTH))
             rows += listOf(day, cell(t.from), cell(t.to), t.purpose.title, cell(t.why), if (t.roundTrip) "Yes" else "No",
-                String.format(Locale.US, "%.1f", t.counted), String.format(Locale.US, "%.3f", r), String.format(Locale.US, "%.2f", e)).joinToString(",")
+                String.format(Locale.US, "%.1f", far), String.format(Locale.US, "%.3f", r), String.format(Locale.US, "%.2f", e)).joinToString(",")
         }
         rows += listOf("Total", "", "", "", "", "", String.format(Locale.US, "%.1f", round1(miles)), "", String.format(Locale.US, "%.2f", round2(est))).joinToString(",")
         return rows.joinToString("\n") + "\n"
     }
+
+    /** "42.5", "12": the miles as a person writes them ("%g" made 42.5000 of it). */
+    fun plain(miles: Double): String = java.math.BigDecimal(miles).setScale(1, java.math.RoundingMode.HALF_UP).stripTrailingZeros().toPlainString()
 
     fun fileName(year: Int) = "Mileage $year.csv"
 }

@@ -80,7 +80,7 @@ object AudioNamer {
                 m.extractMetadata(MediaMetadataRetriever.METADATA_KEY_ARTIST) ?: "", m.extractMetadata(MediaMetadataRetriever.METADATA_KEY_ALBUM) ?: "",
                 m.embeddedPicture)
             val date = m.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DATE)?.let { s ->
-                runCatching { SimpleDateFormat("yyyyMMdd'T'HHmmss", Locale.US).parse(s.take(15)) }.getOrNull()
+                AudioMath.madeOn(s)
             }
             Triple(tags, date, m.extractMetadata(MediaMetadataRetriever.METADATA_KEY_HAS_VIDEO) == "yes")
         } catch (_: Exception) { Triple(AudioTagWriter.Tags(), null, false) } finally { runCatching { m.release() } }
@@ -202,6 +202,7 @@ fun AudioTagsScreen() {
     val guessJob = remember { AudioJobs.state("audiotags.guess") }
     val job = remember { AudioJobs.state("audiotags") }
     var file by remember { mutableStateOf<Pair<Uri, String>?>(null) }
+    var many by remember { mutableStateOf<List<Pair<Uri, String>>>(emptyList()) }
     var title by remember { mutableStateOf("") }
     var artist by remember { mutableStateOf("") }
     var album by remember { mutableStateOf("") }
@@ -210,6 +211,7 @@ fun AudioTagsScreen() {
     var filled by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     DisposableEffect(Unit) { onDispose { job.clear(); guessJob.clear() } }
+    // One only: a song has one cover.
     val photo = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { u ->
         if (u != null) scope.launch { withContext(Dispatchers.IO) { AudioNamer.coverFromPhoto(ctx, u) }?.let { cover = it; job.clear() } }
     }
@@ -236,20 +238,22 @@ fun AudioTagsScreen() {
         AudioJobs.start(ctx, "audiotags", t("Saving the name into the file…"), "Name My Audio") { report, _ ->
             val isVideo = AudioCore.info(ctx, f.first)?.isVideo == true
             val out = AudioNamer.write(ctx, f.first, tags, isVideo, report)
-            AudioJobs.Result(listOf(out), mimeFor(out), "Saved into the file. Play it, then keep or share it.", listOfNotNull(tags.title, tags.artist.ifBlank { null }))
+            AudioJobs.Result(listOf(out), mimeFor(out), "Saved into the file. Play it, then keep or share it.", listOfNotNull(tags.title, tags.artist.ifBlank { null }), used = listOf(AudioCore.Piece(f.first)))
         }
     }
 
-    PowerToolPage("audiotags", compactHeader = file != null || job.result != null) {
+    PowerToolPage("audiotags", compactHeader = file != null || many.isNotEmpty() || job.result != null) {
+        com.handytools.app.tools.AskForWork(if (file == null || job.result != null || job.running || title.isBlank() && artist.isBlank() && album.isBlank()) null else listOf(title, artist, album))
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             val res = job.result
             val cur = file
             when {
+                many.isNotEmpty() -> AudioNameMany(many) { many = emptyList() }
                 res != null -> ResultCard(res, "Pick another file") { job.clear(); guessJob.clear(); file = null }
                 cur == null -> {
                     SoundPickCard("Pick a song, voice note or recording. Tenzy listens to it, then fills in the name, artist and cover for you.",
-                        note = "Named from what's said in it, on your phone. Nothing is uploaded.") { file = it.first(); listen(it.first()) }
-                    ExampleCard("AUD-20261203-WA0004.m4a", "No name, no cover", "Plumber quote for kitchen sink")
+                        note = "Named from what's said in it, on your phone. Nothing is uploaded.", multiple = true) { if (it.size > 1) many = it else { file = it.first(); listen(it.first()) } }
+                    ExampleCard("Voice 004.m4a", "No name, no cover", "Plumber quote for kitchen sink")
                 }
                 else -> {
                     FileRow(cur.second, "") { file = null; guessJob.cancel(); guessJob.clear(); job.clear() }

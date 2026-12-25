@@ -18,11 +18,11 @@ class ColorToolsTest {
     }
 
     @Test fun doTheseMatchInWords() {
-        assertEquals("Same colour", ColorTools.matchWords(floatArrayOf(0.3f, 0.6f, 0.2f), floatArrayOf(0.3f, 0.6f, 0.2f)))
-        assertEquals("Different colours", ColorTools.matchWords(floatArrayOf(0f, 0f, 0f), floatArrayOf(1f, 1f, 1f)))
+        assertEquals("Same color", ColorTools.matchWords(floatArrayOf(0.3f, 0.6f, 0.2f), floatArrayOf(0.3f, 0.6f, 0.2f)))
+        assertEquals("Different colors", ColorTools.matchWords(floatArrayOf(0f, 0f, 0f), floatArrayOf(1f, 1f, 1f)))
         // A near-identical pair reads as very close, not identical.
         val w = ColorTools.matchWords(floatArrayOf(0.30f, 0.60f, 0.20f), floatArrayOf(0.33f, 0.60f, 0.20f))
-        assertTrue(w, w.startsWith("Very close") || w == "Same colour")
+        assertTrue(w, w.startsWith("Very close") || w == "Same color")
     }
 
     @Test fun aConfusablePairLooksSameToThatTypeButDiffersForEveryoneElse() {

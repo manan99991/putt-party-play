@@ -97,27 +97,30 @@ fun PdfSignScreen() {
         val p = Mark.Picture(System.nanoTime(), bmp, 0.5f, minOf(0.85f, 0.7f + n * 0.06f), w)
         stamps[page] = here + p; selected = p.id
     }
-    fun update(id: Long, f: (Mark.Picture) -> Mark.Picture) { stamps[page] = here.map { if (it.id == id) f(it) else it } }
+    // The signature put on the page for you when it was drawn, until you move or size it: "Sign where it asks" takes it away again.
+    var waiting by remember { mutableStateOf<Long?>(null) }
+    fun update(id: Long, f: (Mark.Picture) -> Mark.Picture) { if (id == waiting) waiting = null; stamps[page] = here.map { if (it.id == id) f(it) else it } }
 
-    PowerToolPage("pdfsign") {
+    PowerToolPage("pdfsign", compactHeader = src != null) {
+        com.handytools.app.tools.AskBeforeLeaving(result == null && stamps.values.any { it.isNotEmpty() })
         val r = result; val s = src; val pg = shown
         when {
             r != null -> {
                 Text(I18n.t("Signed — check it below, then save or share."), fontSize = 13.sp, color = Color(0xFF22C55E))
                 Spacer(Modifier.height(8.dp))
-                ResultCard(r, "application/pdf", preview, "$total " + I18n.t("placed") + " · " + r.name) { result = null; preview = null }
+                ResultCard(r, "application/pdf", preview, "$total " + I18n.t("placed") + " · " + r.name) { result = null; preview = null; src = null; stamps.clear(); shown = null; note = null }
                 HTextButton(I18n.t("Keep editing")) { result = null; preview = null }
             }
             s == null -> {
                 PdfPicker("Choose a PDF, then drop your signature where it needs to go.") { uri ->
                     scope.launch {
-                        val f = withContext(Dispatchers.IO) { PdfCore.copy(ctx, uri) }
+                        val f = withContext(Dispatchers.IO) { PdfCore.copyDrawn(ctx, uri) }
                         val n = f?.let { withContext(Dispatchers.IO) { PdfCore.pageCount(it) } } ?: 0
                         if (f == null || n == 0) { note = I18n.t("That PDF couldn't be opened. It may be damaged or locked with a password."); return@launch }
                         src = f; count = n; page = 0; stamps.clear(); name = PdfCore.name(ctx, uri); note = null
                     }
                 }
-                note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = Color(0xFFE53935), modifier = Modifier.padding(top = 8.dp)) }
+                note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = com.handytools.app.ui.HandyColors.Danger, modifier = Modifier.padding(top = 8.dp)) }
                 ExampleCard("Your signature and the date, placed on the line — the page stays sharp.") { SignExample() }
             }
             else -> {
@@ -147,20 +150,20 @@ fun PdfSignScreen() {
                             }?.id
                         }
                     }) { PicturesLayer(here, size, selected) }
-                } else Box(Modifier.fillMaxWidth().height(380.dp))
+                } else Box(Modifier.fillMaxWidth().height(380.dp), contentAlignment = Alignment.Center) { com.handytools.app.ui.Coming("Opening the page…", Modifier.testTag("pdf-coming")) }
                 Text(I18n.t("Drag to move. Tap one to pick it, then resize or remove it."), fontSize = 12.sp, color = Handy.palette.textSecondary)
                 val sel = here.firstOrNull { it.id == selected }
                 if (sel != null) Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(I18n.t("Size"), fontSize = 13.sp, color = Handy.palette.textSecondary)
                     Spacer(Modifier.width(8.dp))
-                    Slider(sel.w, { v -> update(sel.id) { it.copy(w = v) } }, valueRange = 0.06f..0.8f, modifier = Modifier.weight(1f))
+                    com.handytools.app.ui.HSlider(sel.w, { v -> update(sel.id) { it.copy(w = v) } }, valueRange = 0.06f..0.8f, modifier = Modifier.weight(1f))
                     IconButton(onClick = { stamps[page] = here.filter { it.id != sel.id }; selected = null }) { Icon(Icons.Outlined.Delete, I18n.t("Remove")) }
                 }
                 Spacer(Modifier.height(8.dp))
                 HCard(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(12.dp)) {
                         val sig = signature
-                        if (pad) SignaturePad(onDone = { b -> SavedSignature.save(ctx, b); signature = b; pad = false; add(b, 0.35f) }, onCancel = { pad = false })
+                        if (pad) SignaturePad(onDone = { b -> SavedSignature.save(ctx, b); signature = b; pad = false; add(b, 0.35f); waiting = selected }, onCancel = { pad = false })
                         else if (sig != null) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Image(remember(sig) { sig.asImageBitmap() }, I18n.t("Your signature"),
@@ -189,6 +192,8 @@ fun PdfSignScreen() {
                                         }
                                     }
                                     finding = false
+                                    val spare = waiting
+                                    if (signs > 0 && spare != null) { stamps.keys.toList().forEach { k -> stamps[k] = stamps[k].orEmpty().filter { it.id != spare } }; selected = null; waiting = null }
                                     if (first >= 0) page = first
                                     note = if (signs + dates == 0) I18n.t("No signature or date lines found — tap Add signature and drag it into place.")
                                     else I18n.f("Signed %@ places and dated %@. Check each page — drag anything that's off.", signs, dates)
@@ -242,9 +247,9 @@ internal fun SignExample() {
             for (i in 0 until 4) drawRect(grey, androidx.compose.ui.geometry.Offset(0f, i * 14f), androidx.compose.ui.geometry.Size(size.width * (if (i == 3) 0.6f else 0.95f), 6f))
             drawLine(Color(0xFF334155), androidx.compose.ui.geometry.Offset(0f, size.height - 8f), androidx.compose.ui.geometry.Offset(size.width * 0.5f, size.height - 8f), 2f)
         }
-        Text("Alex Sample", fontFamily = FontFamily.Cursive, fontStyle = FontStyle.Italic, fontSize = 26.sp, color = Color(PEN_INK),
+        Text("Alex Sample", fontFamily = FontFamily.Cursive, fontStyle = FontStyle.Italic, fontSize = with(androidx.compose.ui.platform.LocalDensity.current) { 26.dp.toSp() }, color = Color(PEN_INK),
             modifier = Modifier.align(Alignment.BottomStart).padding(start = 22.dp, bottom = 18.dp))
-        Text(DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date()), fontSize = 12.sp, color = Color(PEN_INK),
+        Text(DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date()), fontSize = with(androidx.compose.ui.platform.LocalDensity.current) { 12.dp.toSp() }, color = Color(PEN_INK),
             modifier = Modifier.align(Alignment.BottomEnd).padding(end = 18.dp, bottom = 22.dp))
     }
 }

@@ -28,6 +28,8 @@
     <uses-permission android:name="android.permission.READ_CONTACTS" />
     <uses-permission android:name="android.permission.WRITE_CONTACTS" />
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <!-- Without it Android hides where a photo was taken, and a smaller copy would lose the place without a word. Only ever copied from the original to its copy, on the phone. -->
+    <uses-permission android:name="android.permission.ACCESS_MEDIA_LOCATION" />
     <!-- Storage Map and Space Cleaner size up videos too (videos are usually the biggest space user). -->
     <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
@@ -68,6 +70,7 @@
         android:name=".HandyApp"
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:supportsRtl="true"
         android:theme="@style/Theme.HandyTools">
@@ -101,14 +104,21 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <!-- Universal File Viewer: Tenzy appears in "Open with" for ANY file another app hands off,
-                 and in the share sheet. This is the Android-native capability iOS can't offer. -->
+            <!-- Universal File Viewer: Tenzy appears in "Open with" for any FILE another app hands off, and in the share sheet.
+                 Real file types, never "*/*": that also took a tapped date, contact or folder (vnd.android.*). -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:scheme="content" />
                 <data android:scheme="file" />
-                <data android:mimeType="*/*" />
+                <data android:mimeType="application/*" />
+                <data android:mimeType="audio/*" />
+                <data android:mimeType="font/*" />
+                <data android:mimeType="image/*" />
+                <data android:mimeType="message/*" />
+                <data android:mimeType="model/*" />
+                <data android:mimeType="text/*" />
+                <data android:mimeType="video/*" />
             </intent-filter>
             <!-- A shared tool link: the link page hands the tool to the app as tenzy://import?d=... -->
             <intent-filter>
@@ -135,11 +145,11 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="*/*" />
             </intent-filter>
-            <!-- A file opened with no type at all (some file managers send only the content:// or file:// address). -->
+            <!-- A file opened with no type at all (some file managers send only the file:// address). A content:// address with no
+                 type can be anything on the phone, so it isn't taken. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
-                <data android:scheme="content" />
                 <data android:scheme="file" />
             </intent-filter>
         </activity>
@@ -148,6 +158,41 @@
         <receiver
             android:name=".tools.sorted.LetterReceiver"
             android:exported="false" />
+
+        <!-- Tenzy on the phone's Home screen. -->
+        <receiver
+            android:name=".NextUpWidget"
+            android:exported="false"
+            android:label="@string/widget_next_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_next_info" />
+        </receiver>
+        <receiver
+            android:name=".QuickToolsWidget"
+            android:exported="false"
+            android:label="@string/widget_quick_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_quick_info" />
+        </receiver>
+        <receiver
+            android:name=".MyToolsWidget"
+            android:exported="false"
+            android:label="@string/widget_mine_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_mine_info" />
+        </receiver>
 
         <receiver
             android:name=".tools.builder.OwnReminderReceiver"
@@ -210,6 +255,10 @@
 
         <!-- Measure: ARCore is optional, so the app installs on every phone; Measure checks for it and falls back to the
              on-screen ruler and measuring from a photo. No required uses-feature for AR. -->
+        <!-- Play fetches the cut-out for stickers and scenes along with the app, so it's there before anyone asks. -->
+        <meta-data
+            android:name="com.google.mlkit.vision.DEPENDENCIES"
+            android:value="subject_segment" />
         <meta-data
             android:name="com.google.ar.core"
             android:value="optional" />

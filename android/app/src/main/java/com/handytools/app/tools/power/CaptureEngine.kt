@@ -46,8 +46,15 @@ data class CaptureResult(
     val startMs: Long? = null,
     val endMs: Long? = null,
     val venue: String = "",
+    /** A day is told by counting, but not which one is meant: nothing is guessed. */
+    val unsureDay: Boolean = false,
     // document / sign
     val words: Int = 0,
+    /** A bill (something still to pay) and the day it's due. */
+    val bill: Boolean = false,
+    val dueMs: Long? = null,
+    /** Nothing else on the receipt agrees with its total: "Check this total" stands beside it. */
+    val check: Boolean = false,
 ) {
     /** One short sentence for read-aloud, like the prototype's speak() lines. */
     fun spoken(): String = when (kind) {
@@ -55,7 +62,7 @@ data class CaptureResult(
             .filterNotNull().filter { it.isNotBlank() }.joinToString(", ").ifBlank { text }
         CaptureKind.CARD -> listOf(name, title, company).filter { it.isNotBlank() }.joinToString(", ").ifBlank { text }
         CaptureKind.FLYER -> listOf(event, startMs?.let { CaptureClassifier.whenFmt.format(Date(it)) }, venue).filterNotNull().filter { it.isNotBlank() }.joinToString(", ").ifBlank { text }
-        CaptureKind.DOCUMENT, CaptureKind.SIGN -> text
+        CaptureKind.DOCUMENT, CaptureKind.SIGN -> if (bill) listOf(merchant, total, dueMs?.let { com.handytools.app.I18n.t("Due date") + " " + CaptureClassifier.dayFmt.format(Date(it)) }).filterNotNull().filter { it.isNotBlank() }.joinToString(", ").ifBlank { text } else text
     }
 }
 
@@ -86,9 +93,12 @@ object CaptureClassifier {
     private val flyerWords = listOf("join us", "free entry", "tickets", "admission", "live music", "doors open", "rsvp", "party", "festival", "concert", "show", "market", "fair", "fundraiser", "workshop", "meetup", "open house", "sale", "grand opening", "all welcome", "everyone welcome", "food trucks", "performance", "gig", "event", "celebrat", "invite")
     private val venueWords = listOf("park", "hall", "center", "centre", "street", " st", " ave", "avenue", "road", " rd", "blvd", "boulevard", "plaza", "square", "arena", "stadium", "theater", "theatre", "church", "school", "library", "club", "bar", "cafe", "restaurant", "hotel", "room", "field", "garden", "gallery", "museum", "campus", "lane", " dr", "drive", "downtown", "suite", "floor")
 
-    fun classify(text: String): CaptureResult {
+    fun classify(read: String): CaptureResult {
+        val text = com.handytools.app.tools.receipts.PaperDates.mended(com.handytools.app.tools.Emails.mended(read))
         val lines = text.lines().map { it.trim() }.filter { it.isNotBlank() }
         val lower = text.lowercase()
+        // A bill is full of amounts and dates too, but nothing was bought and nothing can go back: it has a sum to pay and a day to pay it by.
+        com.handytools.app.tools.receipts.BillRules.read(text)?.let { b -> return billResult(text, b) }
         val words = text.split(Regex("\\s+")).filter { it.isNotBlank() }.size
         val money = moneyRe.findAll(text).toList()
         val emails = emailRe.findAll(text).map { it.value }.toList()
@@ -104,6 +114,8 @@ object CaptureClassifier {
         receipt += minOf(money.size, 6) * 2
         if (Regex("""(?i)\btotal\b""").containsMatchIn(text) && money.isNotEmpty()) receipt += 6
         if (lines.count { lineItem(it) != null } >= 2) receipt += 4
+        // "SUMME EUR 16,55 … davon MwSt", "合計 ¥2,937", "कुल राशि": a sum, more than one amount, and a till's words in any of the app's languages.
+        if (receipt < 20 && com.handytools.app.tools.receipts.ReceiptMoney.let { m -> m.totalWord(text) && m.tillWords(text) >= 1 && com.handytools.app.tools.receipts.ReceiptRules.amounts(m.plain(text)) >= 2 }) receipt += 12
 
         var card = 0
         if (emails.isNotEmpty()) card += 5
@@ -125,7 +137,9 @@ object CaptureClassifier {
         val sign = lines.size <= 3 && words <= 8 && text.count { it.isUpperCase() } >= (text.count { it.isLetter() } * 0.6).toInt() && money.isEmpty() && emails.isEmpty()
 
         val kind = when {
-            receipt >= 8 && receipt >= card && receipt >= flyer -> CaptureKind.RECEIPT
+            receipt >= 8 && receipt >= card && receipt >= flyer && !com.handytools.app.tools.scancsv.DataGrab.headedTable(lines) -> CaptureKind.RECEIPT
+            // An appointment letter has a phone, an email, a date and a time, and is neither a card nor a poster.
+            Regex("""(?im)^\s*dear\b[^\n]{1,40},?\s*$""").containsMatchIn(text) || Regex("""(?i)\b(kind regards|yours sincerely|yours faithfully|sincerely yours)\b""").containsMatchIn(text) -> CaptureKind.DOCUMENT
             card >= 9 && card >= flyer -> CaptureKind.CARD
             flyer >= 9 -> CaptureKind.FLYER
             sign -> CaptureKind.SIGN
@@ -143,8 +157,17 @@ object CaptureClassifier {
         }
     }
 
+    private fun billResult(text: String, b: com.handytools.app.tools.receipts.BillRules.Bill): CaptureResult {
+        val sign = Regex("[$€£₹¥]").find(text)?.value.orEmpty()
+        val sum = b.amount?.let { String.format(Locale.US, "%.2f", it) }.orEmpty(); val due = b.due?.atStartOfDay(java.time.ZoneId.systemDefault())?.toInstant()?.toEpochMilli()
+        val fields = listOfNotNull("Type" to "Bill", b.from.takeIf { it.isNotEmpty() }?.let { "From" to it }, "Amount due" to (if (sum.isEmpty()) "—" else sign + sum),
+            "Due date" to (due?.let { dayFmt.format(Date(it)) } ?: "—"), b.account.takeIf { it.isNotEmpty() }?.let { "Account" to it })
+        return CaptureResult(CaptureKind.DOCUMENT, text, fields, merchant = b.from, total = sum, words = text.split(Regex("\\s+")).count { it.isNotBlank() }, bill = true, dueMs = due)
+    }
+
     /** The text read as an event (title, start and end, venue), whatever else it looks like — Data Grabber's Event view. */
-    fun asEvent(text: String): CaptureResult {
+    fun asEvent(read: String): CaptureResult {
+        val text = com.handytools.app.tools.receipts.PaperDates.mended(com.handytools.app.tools.Emails.mended(read))
         val lines = text.lines().map { it.trim() }.filter { it.isNotBlank() }
         return flyerResult(text, lines, dateRe.findAll(text).toList())
     }
@@ -179,7 +202,7 @@ object CaptureClassifier {
         val form = lines.indexOfFirst { com.handytools.app.tools.receipts.ExpenseCheck.isBlankName(it) }
         val head = if (form < 0) lines else lines.drop(form + 1).take(1)
         val merchant = head.firstOrNull { l ->
-            l.length in 3..40 && l.any { it.isLetter() } && !com.handytools.app.tools.receipts.ExpenseCheck.isPlaceholder(l) && !moneyRe.containsMatchIn(l) && !dateRe.containsMatchIn(l) &&
+            l.length in 3..40 && l.any { it.isLetter() } && !com.handytools.app.tools.receipts.ExpenseCheck.isPlaceholder(l) && !moneyRe.containsMatchIn(l) && !dateRe.containsMatchIn(l) && !com.handytools.app.tools.receipts.ReceiptRules.notShop(l) &&
                 !Regex("""(?i)^(receipt|invoice|tel|phone|www|http|\d)""").containsMatchIn(l)
         } ?: (if (form < 0) lines.firstOrNull()?.takeUnless { com.handytools.app.tools.receipts.ExpenseCheck.isPlaceholder(it) } else null).orEmpty()
         // The receipt rules shared with the iPhone (labels and amounts in two columns, rounded totals, cash minus change);
@@ -187,55 +210,46 @@ object CaptureClassifier {
         val rules = com.handytools.app.tools.receipts.ReceiptRules.read(text); val ruled = rules.total
         val totalLine = lines.lastOrNull { Regex("""(?i)\btotal\b""").containsMatchIn(it) && !Regex("""(?i)sub""").containsMatchIn(it) && moneyRe.containsMatchIn(it) }
         val total = ruled?.let { String.format(java.util.Locale.US, "%.2f", it) }
-            ?: totalLine?.let { moneyRe.findAll(it).lastOrNull()?.value?.trim() }
-            ?: money.maxByOrNull { numeric(it.value) }?.value?.trim().orEmpty()
-        val date = dates.firstNotNullOfOrNull { parseDate(it.value) }
+            ?: totalLine?.takeIf { !rules.check }?.let { moneyRe.findAll(it).lastOrNull()?.value?.trim() }
+            ?: ""
+        // By where the receipt is from: 05/12 on a rupee receipt is the 5th of December. A day still to come is a last day to return it, not the day it was bought.
+        val late = java.time.LocalDate.now().plusDays(1); val days = com.handytools.app.tools.receipts.PaperPlace.days(text)
+        val date = days.firstOrNull { it <= late }?.atStartOfDay(java.time.ZoneId.systemDefault())?.toInstant()?.toEpochMilli() ?: dates.firstNotNullOfOrNull { parseDate(it.value) }?.takeIf { days.isEmpty() && it < System.currentTimeMillis() + 86_400_000L }
         val card = Regex("""(?i)\b(visa|mastercard|master card|amex|american express|discover|debit|credit)\b[^\d\n]*(\*{2,}|x{2,}|•{2,})?\s?(\d{4})""").find(text)
             ?.let { "${it.groupValues[1].replaceFirstChar { c -> c.uppercase() }} ••${it.groupValues[3]}" }
             ?: Regex("""(?i)\b(visa|mastercard|amex|discover|cash)\b""").find(text)?.value?.replaceFirstChar { it.uppercase() }.orEmpty()
-        val items = lines.mapNotNull { lineItem(it) }
+        val items = rules.items.map { it.first to String.format(java.util.Locale.US, "%.2f", it.second) }.ifEmpty { lines.mapNotNull { lineItem(it) } }
         val fields = ArrayList<Pair<String, String>>()
         fields.add("Merchant" to merchant.ifBlank { "—" })
         fields.add("Date" to (date?.let { dayFmt.format(Date(it)) } ?: "—"))
         fields.add("Total" to total.ifBlank { "—" })
         if (card.isNotBlank()) fields.add("Card" to card)
         if (items.isNotEmpty()) fields.add("Items" to "${items.size}")
-        return CaptureResult(CaptureKind.RECEIPT, text, fields, merchant = merchant, total = total, purchaseMs = date, items = items, tax = rules.tax?.let { String.format(java.util.Locale.US, "%.2f", it) }.orEmpty())
+        return CaptureResult(CaptureKind.RECEIPT, text, fields, merchant = merchant, total = total, purchaseMs = date, items = items, tax = rules.tax?.let { String.format(java.util.Locale.US, "%.2f", it) }.orEmpty(), check = rules.check)
     }
 
     private fun numeric(s: String): Double = s.filter { it.isDigit() || it == '.' }.toDoubleOrNull() ?: 0.0
 
     // ---- business card ----
 
-    private fun cardResult(text: String, lines: List<String>, emails: List<String>, phones: List<String>): CaptureResult {
-        val email = emails.firstOrNull().orEmpty()
-        val phone = phones.firstOrNull().orEmpty()
+    /** A card's or an e-mail signature's person, with every number and address: what the Capture page shows and what the build steps save. */
+    fun contact(read: String): com.handytools.app.tools.cards.CardReader.Card {
+        val lines = com.handytools.app.tools.Emails.mended(read).lines().map { it.trim() }.filter { it.isNotBlank() }
         // An email signature's sign-offs ("Sent from my phone", "Get Outlook for…", a confidentiality line) are never a name or a company.
         val boiler = Regex("""(?i)^(sent from my|sent from|get outlook for|this (e-?mail|message)|confidential|disclaimer|please consider the environment|--+$|__+$)""")
-        val plain = lines.map { it.trim() }.filter { l ->
-            !emailRe.containsMatchIn(l) && !phoneRe.containsMatchIn(l) && !urlRe.containsMatchIn(l) && !boiler.containsMatchIn(l) &&
-                !Regex("""(?i)^(tel|phone|mobile|cell|fax|email|e-mail|www|office)\b""").containsMatchIn(l) && l.any { it.isLetter() }
-        }
-        val titleIdx = plain.indexOfFirst { l -> cardWords.any { w -> Regex("""(?i)\b${Regex.escape(w)}\b""").containsMatchIn(l) } && l.split(" ").size <= 6 }
+        // One reader for every page that reads a card (Business Cards, Data Grabber, here).
+        val c = com.handytools.app.tools.cards.CardReader.card(lines.filter { !boiler.containsMatchIn(it) }.joinToString("\n")); val email = c.emails.firstOrNull().orEmpty()
         // "Design Lead, Studio Nine" or "Design Lead at Studio Nine": the title, then the company on the same line.
-        val titleLine = if (titleIdx >= 0) plain[titleIdx] else ""
-        val joined = Regex("""^(.+?)(?:,\s+|\s+at\s+|\s+[|·–—-]\s+)(.+)$""").find(titleLine)
-        val split = joined?.takeIf { m -> cardWords.any { w -> Regex("""(?i)\b${Regex.escape(w)}\b""").containsMatchIn(m.groupValues[1]) } &&
+        val split = if (c.company.isNotBlank()) null else Regex("""^(.+?)(?:,\s+|\s+at\s+|\s+[|·–—-]\s+)(.+)$""").find(c.title)?.takeIf { m -> cardWords.any { w -> Regex("""(?i)\b${Regex.escape(w)}\b""").containsMatchIn(m.groupValues[1]) } &&
             cardWords.none { w -> Regex("""(?i)\b${Regex.escape(w)}\b""").containsMatchIn(m.groupValues[2]) } }
-        val title = split?.groupValues?.get(1)?.trim() ?: titleLine
-        val companyOnTitleLine = split?.groupValues?.get(2)?.trim()
-        // Name: a 2–4 word line of capitalised words, ideally right above the title.
-        fun looksLikeName(l: String): Boolean {
-            val w = l.split(Regex("\\s+")).filter { it.isNotBlank() }
-            return w.size in 2..4 && w.all { it.first().isUpperCase() || it.first() == '(' } && !l.any { it.isDigit() } &&
-                !Regex("""(?i)\b(inc|llc|ltd|corp|co|gmbh|group|labs|studio|solutions|partners|associates|company|agency)\b""").containsMatchIn(l)
-        }
-        val name = (if (titleIdx > 0) plain.subList(0, titleIdx).lastOrNull { looksLikeName(it) } else null)
-            ?: plain.firstOrNull { looksLikeName(it) } ?: plain.firstOrNull().orEmpty()
-        val company = companyOnTitleLine
-            ?: plain.firstOrNull { it != name && it != titleLine && (Regex("""(?i)\b(inc|llc|ltd|corp|co\.|gmbh|group|labs|studio|solutions|partners|associates|company|agency|technologies|consulting)\b""").containsMatchIn(it)) }
-            ?: plain.firstOrNull { it != name && it != titleLine && it.length in 2..40 }
-            ?: email.substringAfter('@').substringBefore('.').replaceFirstChar { it.uppercase() }
+        val name = c.name; val title = split?.groupValues?.get(1)?.trim() ?: c.title
+        val generic = setOf("gmail", "yahoo", "outlook", "hotmail", "icloud", "aol", "proton", "protonmail", "live", "msn", "me", "mac", "gmx", "mail")
+        val company = split?.groupValues?.get(2)?.trim() ?: c.company.ifBlank { email.substringAfter('@', "").substringBefore('.').takeIf { it.isNotEmpty() && it.lowercase() !in generic && !name.lowercase().filter { x -> x.isLetter() }.contains(it.lowercase()) }?.replaceFirstChar { it.uppercase() }.orEmpty() }
+        return c.copy(title = title, company = company)
+    }
+    private fun cardResult(text: String, lines: List<String>, emails: List<String>, phones: List<String>): CaptureResult {
+        val email = emails.firstOrNull().orEmpty(); val phone = phones.firstOrNull().orEmpty()
+        val c = contact(lines.joinToString("\n")); val name = c.name; val title = c.title; val company = c.company
         val fields = ArrayList<Pair<String, String>>()
         fields.add("Name" to name.ifBlank { "—" })
         if (title.isNotBlank()) fields.add("Title" to title)
@@ -247,14 +261,33 @@ object CaptureClassifier {
 
     // ---- flyer ----
 
-    private fun flyerResult(text: String, lines: List<String>, dates: List<MatchResult>): CaptureResult {
-        val event = lines.firstOrNull { l ->
+    private val BULLET = Regex("""^\s*(?:[-*•‣▪◦☐☑✓]|\d{1,2}[.)]|\[[ xX]?])\s+""")
+    /** The day something is due is not the day something happens. */
+    private val DEADLINE = Regex("""(?i)\b(?:due|deadline|by|before|until|expires?|return(?:s|ed)?|pay|renew|cancel)\b""")
+    /** A line to act on or to reach somebody by is no place: "call Dr. Alvarez's office (630) 555-0188". */
+    private val NOT_PLACE = Regex("""(?i)^(?:please )?(?:call|ring|phone|tel|text|e-?mail|fax|buy|get|pay|pick up|return|send|ask|book|bring|contact|rsvp|tickets?)\b|\(?\d{3}\)?[ .-]?\d{3}[ .-]\d{4}|\+\d[\d ()-]{7,}|\S+@\S+|\bwww\.|https?:""")
+    private val PLACE by lazy { Regex("""(?i)\b(?:${venueWords.map { it.trim() }.filter { it.length > 3 || it == "bar" }.joinToString("|") { Regex.escape(it) }})\b|\d+ [\p{L} .']*\b(?:st|ave|rd|dr|ln)\b""") }
+    /** A to-do list isn't one event: the line with the day (one that happens before one that's only due) gives its own title, time and place. */
+    private fun oneOfList(lines: List<String>): String? {
+        val bullets = lines.filter { BULLET.containsMatchIn(it) }; if (bullets.size < 2 || bullets.size * 2 < lines.size) return null
+        val dated = bullets.filter { l -> dateRe.findAll(l).any { parseDate(it.value) != null } }
+        return (dated.firstOrNull { !DEADLINE.containsMatchIn(it) } ?: dated.firstOrNull())?.replace(BULLET, "")?.trim()
+    }
+
+    private fun flyerResult(text0: String, lines0: List<String>, dates0: List<MatchResult>): CaptureResult {
+        val single0 = oneOfList(lines0); val text = single0 ?: text0; val lines = if (single0 != null) listOf(single0) else lines0; val dates = if (single0 != null) dateRe.findAll(single0).toList() else dates0
+        val event = single0?.let { l0 -> val l = com.handytools.app.tools.CountedDays.find(l0)?.let { l0.replaceRange(it.range, " ") } ?: l0; timeRe.replace(timeRangeRe.replace(dateRe.replace(l, " "), " "), " ").replace(Regex("""(?i)\b(?:on|at|by|due|from|before|until)\s*(?=[,;.]|\s*$|\s{2,})"""), " ").replace(Regex("""\s+"""), " ").trim(' ', ',', ';', '-', '–', '.', ':').ifBlank { l } } ?: lines.firstOrNull { l ->
             l.length in 4..60 && l.any { it.isLetter() } && !dateRe.containsMatchIn(l) && !timeRe.containsMatchIn(l) &&
                 !venueWords.any { v -> l.lowercase().contains(v.trim()) && v.trim().length > 3 }
         } ?: lines.firstOrNull().orEmpty()
-        val dayMs = dates.firstNotNullOfOrNull { parseDate(it.value) }
+        // A day named outright first; then one told by counting from another ("14 days from Nov 28"), which is never that other day.
+        val counted = com.handytools.app.tools.CountedDays.find(text)
+        val dayMs = dates.filter { d -> counted == null || d.range.first !in counted.range && (counted.day != null || counted.maybe.isEmpty() || '\n' in text.substring(minOf(d.range.last, counted.range.last), maxOf(d.range.first, counted.range.first).coerceAtLeast(minOf(d.range.last, counted.range.last)))) }.firstNotNullOfOrNull { parseDate(it.value) }
+            ?: counted?.day?.atTime(9, 0)?.atZone(java.time.ZoneId.systemDefault())?.toInstant()?.toEpochMilli()
         val range = timeRangeRe.find(text)
         val single = timeRe.find(text)
+        // "At noon", "9:30", "19:00": a time without am or pm is a time too.
+        val plain = if (range != null || single != null) null else { val left = if (counted == null) text else text.replaceRange(counted.range, " "); if (Regex("(?i)\\b(?:noon|midday|12 o'?clock)\\b").containsMatchIn(left)) java.time.LocalTime.NOON else com.handytools.app.tools.receipts.PaperDates.timeIn(left) }
         var startMs: Long? = null
         var endMs: Long? = null
         if (dayMs != null) {
@@ -267,21 +300,23 @@ object CaptureClassifier {
             } else if (single != null) {
                 startMs = at(cal, single.groupValues[1].toInt(), single.groupValues[2].toIntOrNull() ?: 0, single.groupValues[3])
                 endMs = startMs + 2 * 3_600_000L
+            } else if (plain != null) {
+                startMs = at(cal, plain.hour, plain.minute, if (plain.hour >= 12) "p" else "a"); endMs = startMs + 2 * 3_600_000L
             } else {
                 startMs = dayMs; endMs = dayMs + 24 * 3_600_000L
             }
         }
-        val venue = lines.firstOrNull { l -> l != event && venueWords.any { v -> l.lowercase().contains(v) } && !timeRe.containsMatchIn(l) }
-            ?: lines.firstOrNull { l -> l != event && Regex("""^\d{1,5}\s+\w+""").containsMatchIn(l) }.orEmpty()
+        val venue = if (single0 != null) "" else (lines.firstOrNull { l -> l != event && PLACE.containsMatchIn(l) && !timeRe.containsMatchIn(l) && !NOT_PLACE.containsMatchIn(l.replace(BULLET, "")) }
+            ?: lines.firstOrNull { l -> l != event && Regex("""^\d{1,5}\s+[^\d\s]\w+""").containsMatchIn(l) && !NOT_PLACE.containsMatchIn(l) && !dateRe.containsMatchIn(l) }).orEmpty()
         val whenText = when {
             startMs != null && range != null -> dayFmt.format(Date(startMs)) + " · " + range.value.trim()
-            startMs != null && single != null -> whenFmt.format(Date(startMs))
+            startMs != null && (single != null || plain != null) -> whenFmt.format(Date(startMs))
             dayMs != null -> dayFmt.format(Date(dayMs))
             single != null -> single.value.trim()
             else -> "—"
         }
         val fields = listOf("Event" to event.ifBlank { "—" }, "When" to whenText, "Where" to venue.ifBlank { "—" })
-        return CaptureResult(CaptureKind.FLYER, text, fields, event = event, startMs = startMs, endMs = endMs, venue = venue)
+        return CaptureResult(CaptureKind.FLYER, text, fields, event = event, startMs = startMs, endMs = endMs, venue = venue, unsureDay = dayMs == null && counted != null)
     }
 
     private fun at(day: Calendar, hour12: Int, minute: Int, ap: String): Long {
@@ -295,6 +330,11 @@ object CaptureClassifier {
     /** Best-effort date parse of one matched token. Year defaults to this year (next, if that day has passed). */
     fun parseDate(raw: String): Long? {
         val s = raw.trim()
+        // Numbers first, by hand: the formats below take "12/14/26" for the year 26.
+        Regex("""^(\d{1,2})[/.\-](\d{1,2})[/.\-](\d{4}|\d{2})$""").find(s)?.let { n ->
+            val a = n.groupValues[1].toInt(); val b = n.groupValues[2].toInt(); val y = n.groupValues[3].toInt().let { if (it < 100) it + 2000 else it }
+            return runCatching { (if (a <= 12 && !(b <= 12 && com.handytools.app.tools.receipts.PaperPlace.dayFirstHere())) java.time.LocalDate.of(y, a, b) else java.time.LocalDate.of(y, b, a)).atStartOfDay(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli() }.getOrNull()
+        }
         val fmts = listOf("yyyy-M-d", "M/d/yyyy", "d/M/yyyy", "M/d/yy", "d-M-yyyy", "M-d-yyyy", "d.M.yyyy", "d MMM yyyy", "d MMMM yyyy", "MMM d yyyy", "MMMM d yyyy", "MMM d, yyyy", "MMMM d, yyyy", "EEE d MMM yyyy", "EEEE d MMMM yyyy", "EEE, MMM d, yyyy", "EEE MMM d yyyy")
         val cleaned = s.replace(Regex("""(\d)(st|nd|rd|th)"""), "$1").replace(Regex("""(?i)\bsept\b"""), "Sep").replace(",", "")
         for (f in fmts) {
@@ -319,8 +359,9 @@ object CaptureClassifier {
     fun csv(r: CaptureResult): String {
         val sb = StringBuilder("Item,Price\n")
         r.items.forEach { (n, p) -> sb.append('"').append(n.replace("\"", "\"\"")).append("\",").append(p).append('\n') }
-        if (r.items.isEmpty()) r.text.lines().filter { it.isNotBlank() }.forEach { sb.append('"').append(it.trim().replace("\"", "\"\"")).append("\",\n") }
-        if (r.total.isNotBlank()) sb.append("Total,").append(r.total.filter { it.isDigit() || it == '.' }).append('\n')
+        // A receipt with no goods read has its total; the shop's address and card number aren't things bought.
+        if (r.items.isEmpty() && r.kind != CaptureKind.RECEIPT) r.text.lines().filter { it.isNotBlank() }.forEach { sb.append('"').append(it.trim().replace("\"", "\"\"")).append("\",\n") }
+        if (r.total.isNotBlank() && !r.check) sb.append("Total,").append(r.total.filter { it.isDigit() || it == '.' }).append('\n')
         return sb.toString()
     }
 

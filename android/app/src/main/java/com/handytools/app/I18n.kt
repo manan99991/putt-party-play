@@ -12,12 +12,25 @@ import java.util.Locale
  * Loaded once in HandyApp.onCreate(); usage: `Text(I18n.t("Add to Reminders"))`, `Text(I18n.t(tool.name))`.
  */
 object I18n {
-    private var lang: String = "en"
+    var lang: String = "en"; private set
     private var table: Map<String, Map<String, String>> = emptyMap()
+
+    /** What a person can pick in Settings: each language by its own name. "" follows the phone. */
+    val choices = listOf("" to "Phone language", "en" to "English", "es" to "Español", "fr" to "Français", "de" to "Deutsch",
+        "it" to "Italiano", "pt" to "Português", "hi" to "हिन्दी", "ja" to "日本語", "zh" to "中文")
+    private var phone: Locale? = null
+    fun chosen(ctx: Context): String = ctx.getSharedPreferences("language", 0).getString("code", "").orEmpty().let { c -> if (choices.any { it.first == c }) c else "" }
+    fun choose(ctx: Context, code: String) { ctx.getSharedPreferences("language", 0).edit().putString("code", code).apply(); load(ctx) }
 
     /** Load the table and resolve the device language. Safe to call before any UI; failures leave English. */
     fun load(ctx: Context) {
-        lang = Locale.getDefault().language.lowercase()
+        // The phone's own language is read from the system, since picking one here also sets dates and numbers to it.
+        val own = runCatching { android.content.res.Resources.getSystem().configuration.locales[0] }.getOrNull() ?: phone ?: Locale.getDefault()
+        phone = own
+        val pick = runCatching { chosen(ctx) }.getOrDefault("")
+        val use = if (pick.isEmpty() || pick == own.language.lowercase()) own else Locale(pick, own.country)
+        if (pick.isNotEmpty() || Locale.getDefault().language != own.language) Locale.setDefault(use)
+        lang = use.language.lowercase()
         if (lang == "en") return
         runCatching {
             val out = HashMap<String, Map<String, String>>()
@@ -38,7 +51,11 @@ object I18n {
         }
     }
 
+    /** For the tests: everything that comes through here is put between ‹ and ›, so what is still plain on a page never came through. */
+    internal var marked = false
+
     fun t(english: String): String {
+        if (marked) return if (english.startsWith("‹")) english else "‹$english›"
         if (lang == "en") return english
         return table[english]?.get(lang) ?: english
     }
@@ -53,8 +70,9 @@ object I18n {
             .getOrElse { String.format(Locale.getDefault(), javaPlaceholders(english), *args) }
 
     /** A translated phrase with its %@ / %d filled in order, written the way the iPhone app writes them ("%%" is a %). */
-    fun f(english: String, vararg args: Any): String {
+    fun f(english: String, vararg args: Any?): String {
         var s = t(english)
+        if (s.contains("%1\$@")) { args.forEachIndexed { i, a -> s = s.replace("%${i + 1}\$@", a.toString()) }; return s.replace("%%", "%") }
         for (a in args) { val m = Regex("%[@d]").find(s) ?: break; s = s.replaceRange(m.range, a.toString()) }
         return s.replace("%%", "%")
     }

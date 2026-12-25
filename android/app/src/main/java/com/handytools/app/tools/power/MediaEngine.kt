@@ -159,7 +159,7 @@ internal object MediaEngine {
         var work = src
         var bytes = jpeg(work, q)
         var n = 0
-        while (bytes.size > limitBytes && n < 14) {
+        while (bytes.size > limitBytes && n < 34 && minOf(work.width, work.height) > 32) {
             if (q > 50) q -= 8 else {
                 scale *= 0.85f
                 val w = (src.width * scale).roundToInt().coerceAtLeast(16)
@@ -315,6 +315,7 @@ internal object MediaEngine {
 
     /** Lossless copy of the audio track into an .m4a (AAC stays AAC). Throws if the track can't be muxed. */
     fun extractAudio(ctx: Context, uri: Uri, out: File) {
+        val shown = if (VideoJob.asBefore) null else Hidden.of(ctx, uri)
         val extractor = MediaExtractor()
         extractor.setDataSource(ctx, uri, null)
         var track = -1
@@ -334,10 +335,15 @@ internal object MediaEngine {
             while (true) {
                 val n = extractor.readSampleData(buffer, 0)
                 if (n < 0) break
-                info.offset = 0; info.size = n
-                info.presentationTimeUs = extractor.sampleTime
-                info.flags = extractor.sampleFlags
-                muxer.writeSampleData(outTrack, buffer, info)
+                // What a trim hid, before the start or behind the end, isn't in the sound either.
+                val at = extractor.sampleTime
+                if (shown != null && at >= shown.us) break
+                if (shown == null || at > -30_000) {
+                    info.offset = 0; info.size = n
+                    info.presentationTimeUs = if (shown == null) at else at + 30_000
+                    info.flags = extractor.sampleFlags
+                    muxer.writeSampleData(outTrack, buffer, info)
+                }
                 if (!extractor.advance()) break
             }
         } finally {
@@ -348,20 +354,20 @@ internal object MediaEngine {
     }
 
     /** First ~4 s of the clip sampled into a looping GIF (same recipe as GIF Maker). Returns file + first frame. */
-    fun videoToGif(ctx: Context, uri: Uri, targetW: Int, maxSpanMs: Long = 4000L, frames: Int = 20, speed: Double = 1.0): Pair<File, Bitmap>? {
+    fun videoToGif(ctx: Context, uri: Uri, targetW: Int, maxSpanMs: Long = 4000L, frames: Int = 20, speed: Double = 1.0, fromMs: Long = 0L, step: () -> Unit = {}): Pair<File, Bitmap>? {
         val mmr = MediaMetadataRetriever()
         try {
             mmr.setDataSource(ctx, uri)
             val durMs = mmr.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: 0L
             if (durMs <= 0L) return null
-            val spanMs = minOf(durMs, maxSpanMs)
+            val from = fromMs.coerceIn(0L, maxOf(0L, durMs - 300L)); val spanMs = minOf(durMs - from, maxSpanMs)
             val count = frames
             val stepMs = (spanMs / count).coerceAtLeast(60L)
             val frames = ArrayList<Bitmap>()
             var t = 0L
             var tw = 0; var th = 0
             while (t < spanMs && frames.size < count) {
-                val raw = mmr.getFrameAtTime(t * 1000, MediaMetadataRetriever.OPTION_CLOSEST_SYNC)
+                val raw = mmr.getFrameAtTime((from + t) * 1000, MediaMetadataRetriever.OPTION_CLOSEST)
                 if (raw != null) {
                     if (tw == 0) {
                         tw = (targetW / 2) * 2
@@ -371,7 +377,7 @@ internal object MediaEngine {
                     if (scaled != raw) raw.recycle()
                     frames.add(scaled)
                 }
-                t += stepMs
+                t += stepMs; step()
             }
             if (frames.isEmpty()) return null
             val delayCs = (stepMs / 10 / speed).toInt().coerceIn(2, 50)
@@ -528,12 +534,5 @@ internal object MediaEngine {
         return f
     }
 
-    fun human(bytes: Long): String {
-        if (bytes <= 0) return "—"
-        val kb = bytes / 1024.0
-        if (kb < 1024) return "%.0f KB".format(kb)
-        val mb = kb / 1024.0
-        if (mb < 1024) return "%.1f MB".format(mb)
-        return "%.2f GB".format(mb / 1024.0)
-    }
+    fun human(bytes: Long): String = if (bytes <= 0) "—" else com.handytools.app.tools.Bytes.said(bytes)
 }

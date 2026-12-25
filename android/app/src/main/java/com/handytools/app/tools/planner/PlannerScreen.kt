@@ -120,6 +120,15 @@ object PlannerStore {
         val fresh = new.filter { n -> entries.none { it.text == n.text && it.list == n.list && it.due == n.due } }
         entries = entries + fresh; save(ctx); return fresh.size
     }
+    /** Sets a reminder for each of [items] with a time still to come. How many were new, and whether some had no room. */
+    fun remind(ctx: Context, items: List<Entry>): Pair<Int, Boolean> {
+        val own = com.handytools.app.tools.builder.OwnReminders; val have = own.load(ctx); val zone = ZoneId.systemDefault()
+        val new = PlannerLogic.toRemind(items, LocalDateTime.now()).map { (e, at) -> e to at.atZone(zone).toInstant().toEpochMilli() }.filter { (e, ms) -> have.none { it.text == e.text && it.onceAtMs == ms } }
+        val room = (own.LIMIT - have.size).coerceAtLeast(0)
+        new.take(room).forEach { (e, ms) -> val t = java.time.Instant.ofEpochMilli(ms).atZone(zone)
+            own.add(ctx, com.handytools.app.tools.builder.OwnReminders.Reminder(UUID.randomUUID().toString(), e.text, true, ms, com.handytools.app.tools.builder.Schedule(t.hour, t.minute), "planner")) }
+        return minOf(room, new.size) to (new.size > room)
+    }
     fun toggle(ctx: Context, e: Entry) { entries = entries.map { if (it.id == e.id) it.copy(done = !it.done) else it }; save(ctx) }
     fun remove(ctx: Context, e: Entry) {
         // Kept in Recently deleted for 30 days, like everything deleted inside Tenzy.
@@ -205,7 +214,7 @@ fun PlannerScreen() {
             else board = b.copy(notes = b.notes + "Read by text recognition. Handwriting can be misread — tap any item to fix it.")
         }
     }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { u -> if (u != null) read(u) }
+    val picker = com.handytools.app.tools.rememberLinePhotos(busy = { reading }) { u -> if (u != null) read(u) }
     val camera = rememberCamera { read(it) }
 
     PowerToolPage("planner", compactHeader = s.entries.isNotEmpty()) {
@@ -229,7 +238,7 @@ fun PlannerScreen() {
                 }
                 return@Column
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf("Today", "This week", "Lists").forEachIndexed { i, n -> HChip(n, tab == i) { tab = i } }
             }
             val now = LocalDateTime.now()
@@ -292,6 +301,19 @@ private fun EntryRow(e: Entry, showDate: Boolean = false) {
 @Composable
 private fun SendRow(items: List<Entry>) {
     val ctx = LocalContext.current
+    var said by remember(items) { mutableStateOf<String?>(null) }
+    fun remind() {
+        val (n, full) = PlannerStore.remind(ctx, items)
+        said = if (n == 0 && full) "You have 30 reminders, the most Tenzy keeps. Remove one in My stuff first." else if (n == 0) "These are already in your reminders." else I18n.f(if (full) "%@ reminders set. There is no room for the others." else "%@ reminders set. They are in My stuff.", n)
+    }
+    val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok -> if (ok) remind() else said = "Notifications are off for Tenzy — open Settings" }
+    // A reminder of its own for each thing with a day still to come (the iPhone puts them in Apple's Reminders, which Android doesn't have).
+    if (PlannerLogic.toRemind(items, LocalDateTime.now()).isNotEmpty()) {
+        HSecondaryButton("Remind me of each one", Modifier.fillMaxWidth().testTag("planner-remind")) {
+            if (Permissions.canPostNotifications(ctx)) remind() else if (Build.VERSION.SDK_INT >= 33) ask.launch(Manifest.permission.POST_NOTIFICATIONS) else said = "Notifications are off for Tenzy — open Settings"
+        }
+        said?.let { Text(t(it), fontSize = 12.sp, color = HandyColors.Accent) }
+    }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         if (items.any { !it.isEvent && !it.done }) HSecondaryButton("Share as a checklist", Modifier.weight(1f)) { Share.text(ctx, PlannerStore.checklist(items)) }
         if (items.any { it.isEvent }) HSecondaryButton("To Calendar", Modifier.weight(1f)) {
@@ -319,8 +341,12 @@ private fun MorningCard() {
             if (notifOff) TextButton({ runCatching { ctx.startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, ctx.packageName).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }) {
                 Text(t("Notifications are off for Tenzy — open Settings"), color = HandyColors.Accent)
             }
-            if (on) {
-                HSecondaryButton("Test run", Modifier.fillMaxWidth().testTag("planner-test")) { PlannerStore.morning(ctx, test = true); tested = true }
+            // The test is there before it's switched on: hear and see it first.
+            run {
+                HSecondaryButton("Test run", Modifier.fillMaxWidth().testTag("planner-test")) {
+                    if (Permissions.canPostNotifications(ctx)) { PlannerStore.morning(ctx, test = true); tested = true }
+                    else if (Build.VERSION.SDK_INT >= 33) ask.launch(Manifest.permission.POST_NOTIFICATIONS) else notifOff = true
+                }
                 if (tested) Text(t("Test sent — it's in your notifications now."), fontSize = 12.sp, color = HandyColors.Accent)
             }
         }
@@ -333,7 +359,9 @@ private fun BoardReview(start: BoardReader.Board, onClose: () -> Unit, onAdd: (B
     var b by remember { mutableStateOf(start) }
     var editing by remember { mutableStateOf<Pair<String, Int>?>(null) }
     var value by remember { mutableStateOf("") }
-    AlertDialog(onDismissRequest = onClose, title = { Text(t("From your photo")) },
+    var asking by remember { mutableStateOf(false) }
+    if (asking) com.handytools.app.tools.LeaveQuestion({ asking = false }, onClose)
+    else AlertDialog(onDismissRequest = { asking = true }, title = { Text(t("From your photo")) },
         text = {
             // Hold a line and slide over the others to tick or untick them together.
             val drag = com.handytools.app.ui.rememberDragSelect(
@@ -350,14 +378,18 @@ private fun BoardReview(start: BoardReader.Board, onClose: () -> Unit, onAdd: (B
                     if (task.section != last) { last = task.section; if (task.section.isNotEmpty()) Text(task.section, fontWeight = FontWeight.SemiBold) }
                     Row(Modifier.dragSelectRow(drag, "t$i"), verticalAlignment = Alignment.CenterVertically) {
                         Checkbox(task.include, { v -> b = b.copy(tasks = b.tasks.toMutableList().also { l -> l[i] = l[i].copy(include = v) }) })
-                        Text((if (task.done) "✓ " else "") + task.text, Modifier.weight(1f).clickable { editing = "task" to i; value = task.text })
+                        // Ticked on the paper: it goes in as done, and looks done here.
+                        Column(Modifier.weight(1f).clickable { editing = "task" to i; value = task.text }) {
+                            Text(task.text, textDecoration = if (task.done) TextDecoration.LineThrough else null, color = if (task.done) Handy.palette.textSecondary else MaterialTheme.colorScheme.onSurface)
+                            if (task.done) Text(t("Already done"), Modifier.testTag("board-done"), fontSize = 12.sp, color = HandyColors.Accent)
+                        }
                     }
                 }
                 if (b.events.isNotEmpty()) Text(t("Events"), fontWeight = FontWeight.SemiBold)
                 b.events.forEachIndexed { i, e ->
                     Row(Modifier.dragSelectRow(drag, "e$i"), verticalAlignment = Alignment.CenterVertically) {
                         Checkbox(e.include, { v -> b = b.copy(events = b.events.toMutableList().also { l -> l[i] = l[i].copy(include = v) }) })
-                        Text(e.title + (e.date?.let { " · " + DateTimeFormatter.ofPattern("EEE d MMM HH:mm").format(it) } ?: ""), Modifier.weight(1f).clickable { editing = "event" to i; value = e.title })
+                        Text(e.title + (e.date?.let { " · " + DateTimeFormatter.ofPattern("EEE d MMM").format(it) + if (e.hasTime) " " + DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).format(it) else "" } ?: ""), Modifier.weight(1f).clickable { editing = "event" to i; value = e.title })
                     }
                 }
                 if (b.people.isNotEmpty()) Text(t("Who does what"), fontWeight = FontWeight.SemiBold)

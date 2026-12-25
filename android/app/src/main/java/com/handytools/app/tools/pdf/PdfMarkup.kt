@@ -48,14 +48,14 @@ sealed class Mark {
 object PdfMarkup {
     class Locked : Exception()
 
-    private fun open(ctx: Context, src: File): PDDocument {
+    internal fun open(ctx: Context, src: File): PDDocument {
         PdfCore.init(ctx)
         val doc = try { PDDocument.load(src) } catch (e: com.tom_roush.pdfbox.pdmodel.encryption.InvalidPasswordException) { throw Locked() }
         if (doc.isEncrypted) doc.isAllSecurityToBeRemoved = true   // opened without a password: save a plain copy
         return doc
     }
 
-    private fun shown(page: PDPage): Triple<Float, Float, FloatArray> {
+    internal fun shown(page: PDPage): Triple<Float, Float, FloatArray> {
         val b: PDRectangle = page.cropBox ?: page.mediaBox
         val (w, h) = PageMath.shownSize(b.width, b.height, page.rotation)
         return Triple(w, h, PageMath.shownToUser(b.lowerLeftX, b.lowerLeftY, b.upperRightX, b.upperRightY, page.rotation))
@@ -152,7 +152,8 @@ object PdfMarkup {
             val w = bmp.width.toFloat(); val h = bmp.height.toFloat()
             t.textBlocks.flatMap { it.lines }.mapNotNull { l ->
                 val b = l.boundingBox ?: return@mapNotNull null
-                OcrLine(l.text, NRect(b.left / w, b.top / h, b.right / w, b.bottom / h).clamp())
+                OcrLine(l.text, NRect(b.left / w, b.top / h, b.right / w, b.bottom / h).clamp(),
+                    l.elements.mapNotNull { e -> e.boundingBox?.let { r -> e.text to NRect(r.left / w, r.top / h, r.right / w, r.bottom / h).clamp() } })
             }
         } catch (_: Throwable) { emptyList() } finally { runCatching { rec.close() } }
     }
@@ -203,7 +204,7 @@ object PdfMarkup {
     }.getOrNull()
 
     /** Only the letters the built-in font can write (the reader's alphabet), so one odd sign never loses a line. */
-    private fun encodable(font: PDType1Font, s: String): String = buildString {
+    internal fun encodable(font: PDType1Font, s: String): String = buildString {
         for (ch in s) if (runCatching { font.encode(ch.toString()) }.isSuccess) append(ch) else append(' ')
     }.trim()
 
@@ -227,6 +228,7 @@ object PdfMarkup {
             val name = (f.alternateFieldName ?: f.partialName ?: "").trim().ifEmpty { FormField.fallbackName(kind, out.size + 1) }
             val value = when (f) {
                 is PDCheckBox -> if (f.isChecked) "1" else ""
+                is PDChoice -> runCatching { f.value.joinToString(", ") }.getOrNull().orEmpty()        // its own text is "[Monthly]"
                 else -> runCatching { f.valueAsString }.getOrNull().orEmpty()
             }
             val options = when (f) {
@@ -245,6 +247,19 @@ object PdfMarkup {
         for (i in 0 until doc.numberOfPages) if (runCatching { doc.getPage(i).annotations.any { it.cosObject == w.cosObject } }.getOrDefault(false)) return i
         return 0
     }
+
+    /**
+     * The file with its form's answers drawn into the pages. Android's own PDF drawing leaves form answers out, so a filled form
+     * looked empty in the preview, in pictures made from it and under a signature. The same file when it has no form.
+     */
+    fun drawn(ctx: Context, src: File): File = runCatching {
+        open(ctx, src).use { doc ->
+            val form = doc.documentCatalog.acroForm
+            if (form == null || form.fields.isEmpty()) return@runCatching src
+            form.flatten()
+            File.createTempFile("drawn_", ".pdf", ctx.cacheDir).also { doc.save(it) }
+        }
+    }.getOrDefault(src)
 
     /** Writes [values] (field id → value; "1"/"" for a checkbox) into the form. Returns how many fields now hold an answer, or null. */
     fun fill(ctx: Context, src: File, out: File, values: Map<String, String>): Boolean = runCatching {

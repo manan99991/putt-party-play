@@ -50,21 +50,21 @@ fun TextToolsScreen() {
             modifier = Modifier.fillMaxWidth().heightIn(min = 180.dp)
         )
         Spacer(Modifier.size(8.dp))
-        Text("$words words · $chars characters · $lines lines", color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodySmall)
+        Text(com.handytools.app.I18n.f("%@ words · %@ characters · %@ lines", words, chars, lines), color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodySmall)
         Spacer(Modifier.size(12.dp))
 
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             HChip("UPPERCASE", false) { text = text.uppercase() }
             HChip("lowercase", false) { text = text.lowercase() }
             HChip("Title Case", false) { text = titleCase(text) }
         }
         Spacer(Modifier.size(8.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             HChip("Sentence case", false) { text = sentenceCase(text) }
             HChip("Trim spaces", false) { text = text.replace(Regex("[ \\t]+"), " ").replace(Regex(" *\\n *"), "\n").trim() }
         }
         Spacer(Modifier.size(8.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             HChip("No line breaks", false) { text = text.replace(Regex("\\s*\\n\\s*"), " ").trim() }
             HChip("Reverse", false) { text = text.reversed() }
             HChip("Clear", false) { text = "" }

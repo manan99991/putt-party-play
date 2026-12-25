@@ -45,7 +45,11 @@ open class ShrinkRun(private val route: String, private val title: String, priva
         var total by mutableIntStateOf(0); internal set
         var etaMs by mutableLongStateOf(0L); internal set
         var skipped by mutableIntStateOf(0); internal set
+        /** Of the skipped, those this phone couldn't make or check: nothing to do with how they'd look. */
+        var couldnt by mutableIntStateOf(0); internal set
         val made = mutableStateListOf<Pair<ShrinkEngine.Made, Boolean>>()
+        /** Left alone because a copy would lose something: the name and why. Counted in the skipped too. */
+        val left = mutableStateListOf<Pair<String, String>>()
         internal var job: Job? = null
         internal var startedAt = 0L
         fun cancel() { job?.cancel(); running = false }
@@ -53,7 +57,7 @@ open class ShrinkRun(private val route: String, private val title: String, priva
         fun reset() {
             if (running) return
             made.forEach { it.first.file.delete() }
-            made.clear(); skipped = 0; progress = 0f; current = 0; total = 0; etaMs = 0; finished = false
+            made.clear(); left.clear(); skipped = 0; couldnt = 0; progress = 0f; current = 0; total = 0; etaMs = 0; finished = false
         }
     }
 
@@ -66,7 +70,7 @@ open class ShrinkRun(private val route: String, private val title: String, priva
         if (s.running) return
         val app = ctx.applicationContext
         s.made.forEach { it.first.file.delete() }
-        s.made.clear(); s.skipped = 0; s.progress = 0f; s.current = 0; s.total = picks.size
+        s.made.clear(); s.left.clear(); s.skipped = 0; s.couldnt = 0; s.progress = 0f; s.current = 0; s.total = picks.size
         s.etaMs = 0L; s.finished = false; s.running = true; s.startedAt = System.currentTimeMillis()
         val n = picks.size
         com.handytools.app.tools.KeepGoing.begin(app, route)
@@ -81,10 +85,11 @@ open class ShrinkRun(private val route: String, private val title: String, priva
                     val el = System.currentTimeMillis() - s.startedAt
                     if (share > 0.02f && el > 3_000) s.etaMs = (el / share * (1f - share)).toLong()
                 }
-                val r = if (pair.second) ShrinkEngine.video(app, pair.first) { p -> moved((i + p) / n) } else ShrinkEngine.photo(app, pair.first)
+                var couldnt = false; var why: String? = null
+                val r = if (pair.second) ShrinkEngine.video(app, pair.first, { couldnt = true }, { why = it }) { p -> moved((i + p) / n) } else ShrinkEngine.photo(app, pair.first) { why = it }
                 s.progress = (i + 1f) / n
                 moved(s.progress)
-                withContext(Dispatchers.Main) { if (r != null) s.made.add(r to pair.second) else s.skipped++ }
+                withContext(Dispatchers.Main) { if (r != null) s.made.add(r to pair.second) else { s.skipped++; if (why != null) s.left.add(pair.first.name to why!!) else if (couldnt) s.couldnt++ } }
             }
             withContext(Dispatchers.Main) {
                 s.running = false; s.finished = true

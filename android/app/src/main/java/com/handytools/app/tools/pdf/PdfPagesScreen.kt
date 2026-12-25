@@ -43,6 +43,8 @@ import com.handytools.app.ui.PowerToolPage
 import com.tom_roush.pdfbox.pdmodel.PDDocument
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
 import java.io.File
 
@@ -56,6 +58,8 @@ object PdfPages {
         if (to == from) return items
         return items.toMutableList().apply { add(to, removeAt(from)) }
     }
+    /** The page at [from] taken out and put in at [to]. */
+    fun place(items: List<PageItem>, from: Int, to: Int): List<PageItem> = if (from !in items.indices || to !in items.indices) items else items.toMutableList().apply { add(to, removeAt(from)) }
     fun turn(items: List<PageItem>, i: Int) = items.mapIndexed { j, p -> if (j == i) p.copy(turn = (p.turn + 90) % 360) else p }
     /** Turn every page a quarter clockwise — for a whole PDF scanned sideways. */
     fun turnAll(items: List<PageItem>) = items.map { it.copy(turn = (it.turn + 90) % 360) }
@@ -67,6 +71,25 @@ object PdfPages {
     fun moved(items: List<PageItem>, i: Int): Boolean { val p = items[i]; return p.source != 0 || p.page != i || p.turn != 0 }
 
     /** Builds the new PDF from [sources] in [items] order. Pages are copied, not redrawn, so text stays sharp. */
+    /** Which of [pages] stand on their heads: read as they are and turned round, the way that gives far more words is the right one. */
+    suspend fun upsideDown(sources: List<File>, pages: List<PageItem>, onPage: (Int) -> Unit = {}): Set<Pair<Int, Int>> {
+        val rec = com.google.mlkit.vision.text.TextRecognition.getClient(com.google.mlkit.vision.text.latin.TextRecognizerOptions.DEFAULT_OPTIONS); val out = HashSet<Pair<Int, Int>>()
+        try {
+            pages.forEachIndexed { k, p ->
+                onPage(k); val b = PdfCore.render(sources[p.source], p.page, 1200) ?: return@forEachIndexed
+                // The reader reads a page either way up, and says how each line stands in the picture.
+                val lines = runCatching { rec.process(com.google.mlkit.vision.common.InputImage.fromBitmap(b, 0)).await() }.getOrNull()?.textBlocks.orEmpty().flatMap { it.lines }; b.recycle()
+                var up = 0; var turned = 0
+                for (l in lines) { val n = l.elements.count { e -> e.text.count { it.isLetter() } >= 3 }; when (stands(l.angle, p.turn)) { 0 -> up += n; 180 -> turned += n } }
+                if (standsOnItsHead(up, turned)) out += p.source to p.page
+            }
+        } finally { rec.close() }
+        return out
+    }
+    fun standsOnItsHead(up: Int, turned: Int) = turned >= 4 && turned > up * 1.5
+    /** How a line stands once its page is turned by [turn]: 0 upright, 180 on its head, 90 or 270 on its side. */
+    fun stands(angle: Float, turn: Int): Int = (((Math.round((angle + turn) / 90f)) % 4 + 4) % 4) * 90
+
     fun build(ctx: Context, sources: List<File>, items: List<PageItem>, out: File): Boolean = runCatching {
         PdfCore.init(ctx)
         val docs = sources.map { PDDocument.load(it) }
@@ -100,32 +123,44 @@ fun PdfPagesScreen() {
     var result by remember { mutableStateOf<File?>(null) }
     var working by remember { mutableStateOf(false) }
     var note by remember { mutableStateOf<String?>(null) }
+    var moving by remember { mutableStateOf<Int?>(null) }
 
+    val inTurn = remember { kotlinx.coroutines.sync.Mutex() }      // several PDFs go in one after another, in order
     fun add(uri: android.net.Uri, first: Boolean) {
         working = true
-        scope.launch {
-            val f = withContext(Dispatchers.IO) { PdfCore.copy(ctx, uri) }
+        scope.launch { inTurn.withLock {
+            val f = withContext(Dispatchers.IO) { PdfCore.copyDrawn(ctx, uri) }
             val n = f?.let { PdfCore.pageCount(it) } ?: 0
-            if (f == null || n == 0) { note = I18n.t("That PDF couldn't be opened. It may be damaged or locked with a password."); working = false; return@launch }
+            if (f == null || n == 0) { note = I18n.t("That PDF couldn't be opened. It may be damaged or locked with a password."); working = false; return@withLock }
             val src = if (first) 0 else sources.size
             val t = withContext(Dispatchers.IO) { (0 until n).associate { (src to it) to PdfCore.render(f, it, 240) } }
             if (first) { sources = listOf(f); thumbs = t; items = PdfPages.start(n); name = PdfCore.name(ctx, uri) }
-            else { sources = sources + f; thumbs = thumbs + t; items = items + PdfPages.start(n, src); note = I18n.t("Added") + ": $n " + I18n.t("pages") }
+            else { sources = sources + f; thumbs = thumbs + t; items = items + PdfPages.start(n, src); note = I18n.t("Added") + ": $n " + I18n.t(if (n == 1) "page" else "pages") }
             working = false
-        }
+        } }
     }
-    val more = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { it?.let { u -> add(u, false) } }
+    val more = com.handytools.app.tools.rememberManyFiles(setOf(com.handytools.app.tools.builder.Kind.PDF)) { it.forEach { u -> add(u, false) } }
 
-    PowerToolPage("pdfpages") {
+    PowerToolPage("pdfpages", compactHeader = items.isNotEmpty()) {
+        com.handytools.app.tools.AskBeforeLeaving(result == null && items.isNotEmpty() && !working && items != PdfPages.original(thumbs.keys))
+        moving?.let { from ->
+            var to by remember(from) { mutableStateOf("") }
+            val n = to.trim().toIntOrNull()?.takeIf { it in 1..items.size }
+            androidx.compose.material3.AlertDialog(onDismissRequest = { moving = null }, title = { Text(I18n.f("Move page %@ to…", from + 1)) },
+                text = { androidx.compose.material3.OutlinedTextField(to, { to = it }, Modifier.fillMaxWidth().testTag("pdfpages-to"), singleLine = true, label = { Text(I18n.f("A place from 1 to %@", items.size)) },
+                    keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Number)) },
+                confirmButton = { androidx.compose.material3.TextButton({ items = PdfPages.place(items, from, n!! - 1); moving = null }, enabled = n != null) { Text(I18n.t("Move")) } },
+                dismissButton = { androidx.compose.material3.TextButton({ moving = null }) { Text(I18n.t("Cancel")) } })
+        }
         val r = result
         when {
             r != null -> ResultCard(r, "application/pdf", remember(r) { PdfCore.render(r, 0, 900) },
-                "${items.size} " + I18n.t("pages") + " · " + r.name) { result = null }
+                "${items.size} " + I18n.t(if (items.size == 1) "page" else "pages") + " · " + r.name) { result = null; sources = emptyList(); thumbs = emptyMap(); items = emptyList(); note = null }
             sources.isEmpty() -> PdfPicker("Choose a PDF, then move, turn or remove its pages.") { add(it, true) }
             else -> {
                 val original = remember(thumbs) { PdfPages.original(thumbs.keys) }
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    Text("${items.size} " + I18n.t("pages"), fontSize = 13.sp, color = Handy.palette.textSecondary, modifier = Modifier.weight(1f))
+                    Text("${items.size} " + I18n.t(if (items.size == 1) "page" else "pages"), fontSize = 13.sp, color = Handy.palette.textSecondary, modifier = Modifier.weight(1f))
                     if (items != original) Text(I18n.t("Undo all"), fontSize = 13.sp, color = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.clickable(onClickLabel = I18n.t("Undo all")) { items = original; note = null }.padding(4.dp).testTag("pdfpages-undo"))
                 }
@@ -143,6 +178,15 @@ fun PdfPagesScreen() {
                     HSecondaryButton("Reverse the order", modifier = Modifier.weight(1f)) { items = items.reversed() }
                     HSecondaryButton("Turn all", modifier = Modifier.weight(1f)) { items = PdfPages.turnAll(items) }
                 }
+                Spacer(Modifier.size(6.dp))
+                HSecondaryButton(if (working) "Checking which pages are upside down…" else "Fix upside-down pages", enabled = !working, modifier = Modifier.testTag("pdfpages-upside")) {
+                    working = true; note = null
+                    scope.launch {
+                        val now = items; val flips = withContext(Dispatchers.IO) { PdfPages.upsideDown(sources, now) }
+                        items = items.map { if (it.source to it.page in flips) it.copy(turn = (it.turn + 180) % 360) else it }; working = false
+                        note = if (flips.isEmpty()) "No upside-down pages found." else if (flips.size == 1) "Turned 1 page the right way up." else I18n.f("Turned %@ pages the right way up.", flips.size)
+                    }
+                }
                 note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(vertical = 6.dp)) }
                 items.forEachIndexed { i, p ->
                     Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -151,7 +195,8 @@ fun PdfPagesScreen() {
                             Modifier.width(64.dp).height(84.dp).clip(RoundedCornerShape(6.dp)).border(1.dp, Handy.palette.border, RoundedCornerShape(6.dp)).rotate(p.turn.toFloat()))
                         Spacer(Modifier.width(12.dp))
                         Column(Modifier.weight(1f)) {
-                            Text("${I18n.t("Page")} ${i + 1}", fontSize = 16.sp, color = MaterialTheme.colorScheme.onBackground)
+                            // Tap the number to send the page straight to another place: in a long file, one step at a time is no way to go.
+                            Text("${I18n.t("Page")} ${i + 1}" + if (items.size > 3) "  ⇅" else "", Modifier.clickable(items.size > 1, onClickLabel = I18n.t("Move to…")) { moving = i }.padding(vertical = 6.dp).testTag("pdfpages-place-$i"), fontSize = 16.sp, color = MaterialTheme.colorScheme.onBackground)
                             if (PdfPages.moved(items, i)) Text(
                                 I18n.t("was page") + " ${p.page + 1}" + if (p.turn != 0) " · ${p.turn}°" else "",
                                 fontSize = 12.sp, color = Handy.palette.textSecondary, modifier = Modifier.testTag("pdfpages-was-$i"))

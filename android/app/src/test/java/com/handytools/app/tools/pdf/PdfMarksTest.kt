@@ -67,6 +67,17 @@ class PdfMarksTest {
         assertTrue("a touch bigger than the words", boxes[0].l < 0.1f && boxes[0].r > 0.8f)
     }
 
+    /** 23 Dec: the rent clause went black and the tenant's name stayed. */
+    @Test fun onlyTheDetailIsBoxedNotTheSentence() {
+        fun worded(t: String, y: Float): OcrLine { var x = 0.1f; val ws = t.split(' ').map { w -> val b = NRect(x, y, x + w.length * 0.01f, y + 0.02f); x += (w.length + 1) * 0.01f; w to b }; return OcrLine(t, NRect(0.1f, y, x, y + 0.02f), ws) }
+        val page = listOf(worded("This agreement is made on December 1, 2026 between Sam Taylor (tenant) and Lakeview Homes LLC", 0.1f), worded("The monthly rent is $1201.00, payable on the first day of each month of 2026 and 2027", 0.2f),
+            worded("Tenant phone: (630) 555-0188 at any time", 0.3f), worded("Social security number 123-45-6789 is held on file", 0.4f), worded("Signed by Sam Taylor", 0.5f), worded("The policy applies within 30 days", 0.6f))
+        val b = RedactFinder.find(page); fun at(y: Float) = b.filter { kotlin.math.abs(it.cy - y - 0.01f) < 0.02f }
+        assertEquals("the name", 1, at(0.1f).size); assertTrue("not the sentence", at(0.1f)[0].width < 0.2f); assertEquals("the rent stays", 0, at(0.2f).size)
+        assertTrue(at(0.3f).single().width < 0.2f); assertTrue(at(0.4f).single().width < 0.2f); assertEquals("and wherever the name comes again", 1, at(0.5f).size); assertEquals(0, at(0.6f).size)
+        assertEquals(listOf("sam", "taylor"), RedactFinder.hiddenWords(page.take(1), b))
+    }
+
     @Test fun redactionIsProvedByTheFilesOwnWords() {
         val lines = listOf(line("Card 4111 1111 1111 1111", 0.1f, 0.2f, 0.6f, 0.22f), line("Visible footer", 0.1f, 0.9f, 0.4f, 0.92f))
         val hidden = RedactFinder.hiddenWords(lines, listOf(NRect(0.09f, 0.19f, 0.61f, 0.23f)))
@@ -117,5 +128,41 @@ class PdfMarksTest {
         assertEquals(45L, WorkClock.secondsLeft(1, 10, 5000))
         assertNull(WorkClock.secondsLeft(10, 10, 5000))
         assertEquals("1:05", WorkClock.clock(65))
+        assertEquals(7L, WorkClock.counted(10, 3_400)); assertNull("a guess that ran out", WorkClock.counted(10, 11_000))
+        assertNull("too early to say", WorkClock.soonLeft(50, 10_000, 9_000)); assertEquals(990L, WorkClock.soonLeft(100, 10_000, 10_000)); assertEquals(45L, WorkClock.soonLeft(1, 10, 5000))
+    }
+
+    /** A film looked through for [look] s and written for [write] s: what is shown as left, against what is. */
+    private fun shown(look: Double, write: Double, film: Double, pace: Float): Pair<List<Pair<Long, Long>>, Float?> {
+        var now = 1_000L; val c = com.handytools.app.ui.TwoParts(film, pace) { now }; val out = ArrayList<Pair<Long, Long>>(); val all = look + write
+        fun note(t: Double, p: Float) { WorkClock.soonLeft((p * 10_000).toInt(), 10_000, (t * 1000).toLong())?.let { out += it to (all - t).toLong() } }
+        for (i in 1..200) { val t = look * i / 200; now = 1_000 + (t * 1000).toLong(); note(t, c.looked(i / 200f)) }
+        // The ending stands still.
+        val moving = (write - 20).coerceAtLeast(write * 0.6); for (i in 0..99) { val t = look + moving * i / 100; now = 1_000 + (t * 1000).toLong(); note(t, c.written(i / 100f)) }
+        now = 1_000 + (all * 1000).toLong(); return out to c.learned()
+    }
+    @Test fun theTimeLeftForHidingFacesIsCloseAndNotTooShort() {
+        for ((n, x) in listOf("the emulator" to shown(1531.0, 130.0, 90.0, com.handytools.app.ui.TwoParts.UNKNOWN), "a quick phone" to shown(60.0, 50.0, 90.0, com.handytools.app.ui.TwoParts.UNKNOWN), "a quick phone, second time" to shown(60.0, 50.0, 90.0, 0.56f))) {
+            assertTrue(n, x.first.size > 250); assertTrue("$n: too short ${x.first.filter { it.first < it.second - 1 }.take(5)}", x.first.all { it.first >= it.second - 1 })
+        }
+        assertTrue("the emulator: near from the start", shown(1531.0, 130.0, 90.0, com.handytools.app.ui.TwoParts.UNKNOWN).first.take(200).all { it.first <= it.second * 1.2 })
+        // A phone slower than any tried is known after one film.
+        val slow = shown(300.0, 400.0, 90.0, com.handytools.app.ui.TwoParts.UNKNOWN); assertTrue(shown(300.0, 400.0, 90.0, slow.second!!).first.all { it.first >= it.second - 1 })
+    }
+    @Test fun damagedStretchesAreToldInAFewWords() {
+        assertEquals(listOf(0L to 3_000L), com.handytools.app.tools.Hollow.few(listOf(0L to 1_000L, 1_500L to 3_000L)))
+        val many = com.handytools.app.tools.Hollow.few((0 until 9).map { it * 10_000L to it * 10_000L + 2_000 }); assertEquals(4, many.size); assertEquals(0L, many[0].first); assertEquals(82_000L, many.last().second)
+    }
+
+    @Test fun aLongTextIsSplitAndNothingIsLeftOut() {
+        val text = (1..900).joinToString(" ") { "Sentence number $it is here." } + " " + "x".repeat(9_000)
+        val p = com.handytools.app.tools.LongSpeech.parts(text, 3_900); assertTrue(p.all { it.length <= 3_900 }); assertEquals(text.filter { !it.isWhitespace() }, p.joinToString("").filter { !it.isWhitespace() })
+        assertTrue("between sentences", p.first().endsWith(".")); assertEquals(listOf("Hello there."), com.handytools.app.tools.LongSpeech.parts("  Hello there. ", 3_900)); assertTrue(com.handytools.app.tools.LongSpeech.parts("  ", 3_900).isEmpty())
+    }
+    @Test fun aLongMeetingKeepsAllItsToDos() {
+        val said = "I'll call the supplier about the scratched doors. I'll send the budget to Priya. Sam will order twelve chairs. I'll book the hotel in Boston. We need to test the new website. Maria will pay the electrician. I'll write the press release. " +
+            "Tom will fix the garden gate. I'll invite the neighbours. Lena will sign the lease. We need to move the piano upstairs. I'll review the insurance papers."
+        val r = com.handytools.app.tools.audio.MeetingDigest.builtIn(said); assertTrue("${r.actions.size}: ${r.actions}", r.actions.size >= 10)
+        assertTrue(com.handytools.app.tools.audio.MeetingDigest.email(r, emptyList(), "x").second.lines().count { it.startsWith("• ") } >= r.actions.size)
     }
 }

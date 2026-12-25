@@ -4,7 +4,9 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -43,7 +45,6 @@ import com.handytools.app.tools.sorted.SortedScreen
 import com.handytools.app.tools.storage.StorageScreen
 import com.handytools.app.tools.myphone.MyPhoneScreen
 import com.handytools.app.tools.texttools.TextToolsScreen
-import com.handytools.app.tools.translate.TranslateScreen
 import com.handytools.app.tools.wallet.WalletScreen
 import com.handytools.app.tools.quick.QuickButtonsScreen
 import com.handytools.app.tools.shortcut.WebShortcutScreen
@@ -129,8 +130,11 @@ class MainActivity : ComponentActivity() {
         sharedText = extractSharedText(intent)
         sharedMime = sharedType(intent)
         // 14 Dec: every file that comes in (Open with, Share, Share of several, any type) lands on the file page.
+        // Coming back after the phone closed Tenzy to save memory: what was there before, kept on disk, not what first opened it.
         val arrived = com.handytools.app.tools.power.FileArrivals.from(intent)
-        if (arrived.isNotEmpty()) com.handytools.app.tools.power.FileArrivals.give(arrived, intent?.type)
+        if (savedInstanceState == null) { if (com.handytools.app.tools.power.FileArrivals.uris.isEmpty()) com.handytools.app.tools.power.ArrivalsKept.clear(this) }
+        else if (com.handytools.app.tools.power.FileArrivals.uris.isEmpty()) com.handytools.app.tools.power.FileArrivals.restore(this)
+        if (arrived.isNotEmpty() && (savedInstanceState == null || com.handytools.app.tools.power.FileArrivals.uris.isEmpty())) com.handytools.app.tools.power.FileArrivals.give(arrived, intent?.type)
         intent.getStringExtra("tool")?.let { id ->                                   // a tapped tool reminder or "run on this new photo"
             com.handytools.app.tools.builder.ToolReminders.pendingPhoto = intent.getStringExtra("photo")?.let { android.net.Uri.parse(it) }?.takeIf { it.scheme == "content" }
             com.handytools.app.tools.builder.ToolReminders.pending = id
@@ -154,25 +158,28 @@ class MainActivity : ComponentActivity() {
             // rebuilds its content under key(theme) to re-skin every surface, and if the controller lived
             // inside that block a theme change would recreate it and bounce you back to home (which made
             // theme switches look like they did nothing). Hoisted here, the back stack is preserved.
-            val nav = rememberNavController()
+            val nav = rememberNavController(); val full = remember { com.handytools.app.ui.FullPages() }
+            // An old shortcut or alert can name a page this version doesn't have: Home opens instead of the app closing.
+            fun go(r: String) { runCatching { nav.navigate(r) { launchSingleTop = true } }.onFailure { runCatching { nav.navigate("home") { launchSingleTop = true } } } }
             // iPhone-style payment wall: a Pro tool opened by a free user goes to its unlock screen
             // instead of the tool. One choke point so every path — grid, search, the Settings map,
             // group tiles and warm deep links — is covered.
             val openTool: (String) -> Unit = { r ->
                 com.handytools.app.tools.autoruns.ToolDays.note(this@MainActivity, r)   // which days each tool is used: the habit an autorun offer is built on
-                if (com.handytools.app.ui.ToolGate.locked(r)) nav.navigate("lock/$r") else nav.navigate(r)
+                go(if (com.handytools.app.ui.ToolGate.locked(r)) "lock/$r" else r)
             }
             HandyTheme {
                 androidx.compose.runtime.CompositionLocalProvider(
                     com.handytools.app.ui.LocalOpenPaywall provides { nav.navigate("paywall") },
-                    LocalOpenTool provides { r: String -> openTool(r) }
-                ) {
+                    LocalOpenTool provides { r: String -> openTool(r) },
+                    com.handytools.app.ui.LocalFullPages provides full
+                ) { com.handytools.app.ui.FullPageHost(full) {
                 // A warm deep link (route delivered via onNewIntent) navigates here. launchSingleTop
                 // avoids stacking duplicates when the same route is re-opened.
                 LaunchedEffect(pendingRoute) {
                     pendingRoute?.let { r ->
-                        if (com.handytools.app.ui.ToolGate.locked(r)) nav.navigate("lock/$r")
-                        else if (r !in GONE) nav.navigate(r) { launchSingleTop = true }
+                        com.handytools.app.tools.LookFirst.outside(this@MainActivity, samePage = nav.currentDestination?.route == r)
+                        if (com.handytools.app.ui.ToolGate.locked(r)) go("lock/$r") else if (r !in GONE) go(r)
                         pendingRoute = null
                     }
                 }
@@ -180,6 +187,18 @@ class MainActivity : ComponentActivity() {
                 // nothing else took (buttons, fields, lists keep theirs), so it never gets in the way.
                 val focus = androidx.compose.ui.platform.LocalFocusManager.current
                 val keyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
+                // Where the person is, told the moment it changes: files handed to a tool wait only for that tool, and
+                // "2 of 5 · Next one" shows only on the page the five were picked on.
+                androidx.compose.runtime.DisposableEffect(nav) {
+                    val l = androidx.navigation.NavController.OnDestinationChangedListener { c, d, _ ->
+                        com.handytools.app.tools.PickLine.page = c.currentBackStackEntry?.id; com.handytools.app.tools.LookFirst.here = c.currentBackStackEntry?.id; com.handytools.app.tools.ToolInbox.at(d.route)
+                    }
+                    nav.addOnDestinationChangedListener(l); onDispose { nav.removeOnDestinationChangedListener(l) }
+                }
+                androidx.compose.foundation.layout.Column(Modifier.fillMaxSize()) {
+                val line = com.handytools.app.tools.PickLine.showing != null
+                // With the strip up, it stands on the phone's bar, so the page above leaves no second gap for it.
+                androidx.compose.foundation.layout.Box(Modifier.weight(1f).then(if (line) Modifier.consumeWindowInsets(androidx.compose.foundation.layout.WindowInsets.navigationBars) else Modifier)) {
                 NavHost(
                     nav, startDestination = startRoute,
                     modifier = Modifier.pointerInput(Unit) {
@@ -214,8 +233,9 @@ class MainActivity : ComponentActivity() {
                     }
                     composable("onboarding") { OnboardingScreen(onDone = { Onboarding.markSeen(this@MainActivity); nav.navigate("home") { popUpTo("onboarding") { inclusive = true } } }, onSeePro = { nav.navigate("paywall") }) }
                     composable("settings") { SettingsScreen(onOpen = { openTool(it) }) }
-                    composable("alltools") { com.handytools.app.ui.AllToolsScreen(onOpen = { openTool(it) }) }
+                    composable("alltools") { com.handytools.app.ui.AllHelpersScreen(onOpen = { openTool(it) }, onBack = { if (!nav.popBackStack()) go("home") }) }
                     composable("privacy") { PrivacyScreen() }
+                    composable("ask") { com.handytools.app.tools.ask.AskStuffScreen { r -> if (r == "sheets" || r == "results") { com.handytools.app.ui.HomeAsk.list = r; com.handytools.app.ui.HomeAsk.tab = 1; go("home") } else openTool(r) } }
                     composable("recentlydeleted") { UnderClock { com.handytools.app.tools.bin.RecentlyDeletedScreen() } }
                     if (com.handytools.app.BuildConfig.DEBUG) composable("onboarding2") { OnboardingScreen(startPage = 1, onDone = { nav.navigate("home") }, onSeePro = { nav.navigate("paywall") }) }
                     if (com.handytools.app.BuildConfig.DEBUG) composable("onboarding3") { OnboardingScreen(startPage = 2, onDone = { nav.navigate("home") }, onSeePro = { nav.navigate("paywall") }) }
@@ -361,16 +381,15 @@ class MainActivity : ComponentActivity() {
                     composable("sharetool") { UnderClock {
                         // A shared file can still just be opened; a shared link can still become a home-screen shortcut, as before.
                         if (sharedFileUri != null) com.handytools.app.tools.builder.ShareToToolScreen(uri = sharedFileUri, mime = sharedMime, onOpenInstead = { nav.navigate("fileviewer") })
-                        else com.handytools.app.tools.builder.ShareToToolScreen(uri = null, text = sharedText, otherWay = if (sharedUrl != null) "Make a home-screen shortcut for this link" else "Go to Tenzy",
+                        else com.handytools.app.tools.builder.ShareToToolScreen(uri = null, text = sharedText, otherWay = if (sharedUrl != null) com.handytools.app.I18n.t("Make a home-screen shortcut for this link") else com.handytools.app.I18n.t("Go to Tenzy"),
                             onOpenInstead = { nav.navigate(if (sharedUrl != null) "shortcut" else "home") })
                     } }
                 }
+                }
+                com.handytools.app.tools.PickLineBar()
+                }
                 // Someone who had medicines saved is told once, before anything else, that the reminders have stopped.
                 com.handytools.app.tools.notice.OldMedicinesNotice { nav.navigate("oldmedicines") { launchSingleTop = true } }
-                // A video or other long job that finished while they were on another page.
-                androidx.compose.foundation.layout.Box(Modifier.fillMaxSize(), contentAlignment = androidx.compose.ui.Alignment.BottomCenter) {
-                    com.handytools.app.tools.ReadyLine { r -> nav.navigate(r) { launchSingleTop = true } }
-                }
                 // What a tool made, seen before it's saved or shared.
                 com.handytools.app.tools.LookFirstHost()
                 // After any delete: where it went and that it can come back (overlays every screen).
@@ -384,7 +403,9 @@ class MainActivity : ComponentActivity() {
                 com.handytools.app.tools.bin.DeletedNoticeHost()
                 // Offer to send a crash report saved from a previous run (overlays the start screen).
                 com.handytools.app.ui.CrashReportPrompt()
-                }
+                com.handytools.app.ui.OutsideHost()
+                com.handytools.app.tools.builder.ToolOffer { nav.navigate("builder") { launchSingleTop = true } }
+                } }
             }
         }
     }
@@ -399,8 +420,7 @@ class MainActivity : ComponentActivity() {
         }
         val link = i?.data?.takeIf { i.action == Intent.ACTION_VIEW && it.scheme == "tenzy" && it.host == "import" } ?: return
         val tool = runCatching { com.handytools.app.tools.builder.ToolLink.chain(link.toString()) }.getOrNull() ?: return
-        com.handytools.app.tools.builder.ChainStore.save(this, com.handytools.app.tools.builder.ChainStore.load(this) + tool)
-        i.putExtra("route", "builder")
+        com.handytools.app.tools.builder.ToolOffer.arrived = tool        // shown first, with Add and Not now
         i.data = null                 // so the same link is never read twice if the screen is rebuilt
     }
 
@@ -476,6 +496,7 @@ internal fun UnderClock(content: @androidx.compose.runtime.Composable () -> Unit
 private fun MainActivity.landing(route: String?): String? =
     (if (!com.handytools.app.tools.health.HealthTools.ON && route == com.handytools.app.tools.notice.OldMedicines.OLD_ROUTE && com.handytools.app.tools.notice.OldMedicines.saved(this)) "oldmedicines"
      else if (com.handytools.app.tools.health.HealthTools.ON && route == "oldmedicines") com.handytools.app.tools.notice.OldMedicines.OLD_ROUTE      // a notice left by a build without them
+     else if (route == "mystuff") "home".also { com.handytools.app.ui.HomeAsk.tab = 1 }
      else route)
         .also { if (it == "oldmedicines") com.handytools.app.tools.notice.OldMedicines.read(this) }      // that page is the notice
 

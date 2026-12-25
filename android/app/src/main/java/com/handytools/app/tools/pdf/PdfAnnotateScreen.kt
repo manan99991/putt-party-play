@@ -83,13 +83,14 @@ fun PdfAnnotateScreen() {
     val here = marks[page].orEmpty()
     val total = marks.values.sumOf { it.size }
 
-    PowerToolPage("pdfannotate") {
+    PowerToolPage("pdfannotate", compactHeader = src != null) {
+        com.handytools.app.tools.AskBeforeLeaving(result == null && marks.values.any { it.isNotEmpty() })
         val r = result; val s = src; val pg = shown
         when {
             r != null -> {
                 Text(I18n.t("Marked up — written into the page, and the words are still selectable."), fontSize = 13.sp, color = Color(0xFF22C55E))
                 Spacer(Modifier.height(8.dp))
-                ResultCard(r, "application/pdf", preview, countLine(total, "1 mark", "marks") + " · " + r.name) { result = null; preview = null }
+                ResultCard(r, "application/pdf", preview, countLine(total, "1 mark", "marks") + " · " + r.name) { result = null; preview = null; src = null; marks.clear(); shown = null; note = null }
                 if (summary.isNotEmpty()) {
                     Spacer(Modifier.height(10.dp))
                     HCard(Modifier.fillMaxWidth()) {
@@ -113,17 +114,17 @@ fun PdfAnnotateScreen() {
             s == null -> {
                 PdfPicker("Choose a PDF, then highlight lines or draw on the page.") { uri ->
                     scope.launch {
-                        val f = withContext(Dispatchers.IO) { PdfCore.copy(ctx, uri) }
+                        val f = withContext(Dispatchers.IO) { PdfCore.copyDrawn(ctx, uri) }
                         val n = f?.let { withContext(Dispatchers.IO) { PdfCore.pageCount(it) } } ?: 0
                         if (f == null || n == 0) { note = I18n.t("That PDF couldn't be opened. It may be damaged or locked with a password."); return@launch }
                         src = f; count = n; page = 0; marks.clear(); name = PdfCore.name(ctx, uri); note = null
                     }
                 }
-                note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = Color(0xFFE53935), modifier = Modifier.padding(top = 8.dp)) }
+                note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = com.handytools.app.ui.HandyColors.Danger, modifier = Modifier.padding(top = 8.dp)) }
                 ExampleCard("Highlights and pen marks written into the page — every PDF app shows them.") { AnnotateExample() }
             }
             else -> {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     HChip("Highlight", !draw) { draw = false }
                     HChip("Draw", draw) { draw = true }
                 }
@@ -153,7 +154,7 @@ fun PdfAnnotateScreen() {
                             },
                             onDragCancel = { live = null })
                     }) { MarksLayer(here, size, live) }
-                } else Box(Modifier.fillMaxWidth().height(380.dp))
+                } else Box(Modifier.fillMaxWidth().height(380.dp), contentAlignment = Alignment.Center) { com.handytools.app.ui.Coming("Opening the page…", Modifier.testTag("pdf-coming")) }
                 Text(I18n.t(if (draw) "Drag to draw." else "Drag across a line to highlight it."), fontSize = 12.sp, color = Handy.palette.textSecondary)
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     if (here.isNotEmpty()) {
@@ -163,7 +164,7 @@ fun PdfAnnotateScreen() {
                     Spacer(Modifier.weight(1f))
                     Text(countLine(total, "1 mark", "marks"), fontSize = 12.sp, color = Handy.palette.textSecondary)
                 }
-                note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = Color(0xFFE53935)) }
+                note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = com.handytools.app.ui.HandyColors.Danger) }
                 Spacer(Modifier.height(10.dp))
                 if (working) WorkProgress("Writing your marks into the PDF…")
                 HPrimaryButton(if (working) "Working…" else "Apply & preview", enabled = total > 0 && !working, modifier = Modifier.testTag("annotate-go")) {

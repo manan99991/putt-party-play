@@ -75,10 +75,10 @@ object MorningSummary {
     fun compose(f: Facts, day: Long, now: Long = day): Triple<String, String, List<String>> {
         val lines = mutableListOf<String>()
         lines += f.first
-        f.lateInvoices.take(3).forEach { (who, amount) -> lines += "📄 $who hasn't paid $amount yet" }
+        f.lateInvoices.take(3).forEach { (who, amount) -> lines += com.handytools.app.I18n.f("📄 %@ hasn't paid %@ yet", who, amount) }
         f.birthdays.take(3).forEach { (name, today) -> lines += "🎂 $name's birthday ${if (today) "is today" else "is tomorrow"}" }
-        f.parkedAt?.takeIf { now - it < 48 * 3_600_000L }?.let { lines += "🚗 Your car's spot is saved" }
-        f.freeGB?.takeIf { it < 5 }?.let { g -> lines += "🧹 Only ${if (g < 10) "%.1f".format(g) else g.toInt().toString()} GB free on your phone" }
+        f.parkedAt?.takeIf { now - it < 48 * 3_600_000L }?.let { lines += com.handytools.app.I18n.t("🚗 Your car's spot is saved") }
+        f.freeGB?.takeIf { it < 5 }?.let { g -> lines += com.handytools.app.I18n.f("🧹 Only %@ GB free on your phone", if (g < 10) "%.1f".format(g) else g.toInt().toString()) }
         val title = "Your day · " + SimpleDateFormat("EEEE d MMM", Locale.getDefault()).format(Date(day))
         val body = if (lines.isEmpty()) "Nothing pressing today. Enjoy it." else lines.take(4).joinToString("\n")
         return Triple(title, body, lines)
@@ -182,13 +182,16 @@ fun MorningSummaryScreen(onOpen: (String) -> Unit = {}) {
                 if (v && !Permissions.canPostNotifications(ctx) && Build.VERSION.SDK_INT >= 33) ask.launch(Manifest.permission.POST_NOTIFICATIONS)
             })
         }
-        if (on) {
+        // The time and the test are there before it's switched on: see what you get first.
+        run {
             Text(I18n.t("Every morning at") + " " + TimeOfDay(hour, minute).label(is24), color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.clickable {
                     TimePickerDialog(ctx, { _, h, m -> hour = h; minute = m; prefs.edit().putInt("hour", h).putInt("minute", m).apply(); MorningSummary.arm(ctx) }, hour, minute, is24).show()
                 }.padding(vertical = 10.dp))
             HSecondaryButton("Test run", modifier = Modifier.testTag("brief-test")) {
-                MorningSummary.post(ctx, test = true); note = I18n.t("Test sent — check your notifications. That's what each morning looks like.")
+                if (!Permissions.canPostNotifications(ctx)) { if (Build.VERSION.SDK_INT >= 33) ask.launch(Manifest.permission.POST_NOTIFICATIONS) else note = I18n.t("Notifications are off for Tenzy, so the summary can't arrive. Turn them on in Settings › Apps › Tenzy.") }
+                else { MorningSummary.post(ctx, test = true) }
+                if (Permissions.canPostNotifications(ctx)) note = I18n.t("Test sent — check your notifications. That's what each morning looks like.")
             }
         }
         note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = MaterialTheme.colorScheme.primary) }
@@ -205,7 +208,7 @@ fun MorningSummaryScreen(onOpen: (String) -> Unit = {}) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             HealthTools.summaryLink?.let { (title, route) -> HSecondaryButton(title) { onOpen(route) } }
             HSecondaryButton("Invoices") { onOpen("invoice") }
-            HSecondaryButton("Where I Parked") { onOpen("parked") }
+            HSecondaryButton("Find my car") { onOpen("parked") }
         }
     }
 }

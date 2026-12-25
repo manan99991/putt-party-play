@@ -107,7 +107,7 @@ class NewWorkOnDeviceTest {
         override val activityResultRegistry = object : ActivityResultRegistry() {
             override fun <I, O> onLaunch(requestCode: Int, contract: ActivityResultContract<I, O>, input: I, options: ActivityOptionsCompat?) {
                 val all = files.map(::address)
-                val many = contract.javaClass.simpleName.contains("Multiple")
+                val many = contract.javaClass.simpleName.let { it.contains("Multiple") || it == "UpTo" }
                 dispatchResult(requestCode, if (many) all else all.first())
             }
         }
@@ -130,10 +130,10 @@ class NewWorkOnDeviceTest {
         assertTrue("the job goes on without its page", KeptPages.going("converter"))
         assertTrue("and Android is asked to let it", KeepGoing.busy())
         rule.waitUntil(180_000) { !KeptPages.going("converter") }
-        rule.waitUntil(20_000) { rule.onAllNodesWithTag("ready-line").fetchSemanticsNodes().isNotEmpty() }
-        rule.onNodeWithTag("ready-line").performClick()
+        // A short job says nothing on Home (its line is only for long ones); coming back finds the result waiting.
+        if (rule.onAllNodesWithTag("ready-line").fetchSemanticsNodes().isNotEmpty()) { rule.onNodeWithTag("ready-line").performClick(); rule.waitForIdle(); assertEquals("the line opens that tool", "converter", went) }
+        else rule.runOnUiThread { open = true }
         rule.waitUntil(20_000) { rule.onAllNodesWithText("Save all 2").fetchSemanticsNodes().isNotEmpty() }
-        assertEquals("the line opens that tool", "converter", went)
         assertTrue("nothing is left holding the phone awake", !KeepGoing.busy())
         rule.onNodeWithText("Save all 2").performScrollTo()
         log("mixed photo + video converted with the page closed")

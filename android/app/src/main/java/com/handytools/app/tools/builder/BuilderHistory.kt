@@ -84,7 +84,7 @@ object RunHistory {
                 val to = File(home(ctx, id).also { it.mkdirs() }, src.name)
                 if (runCatching { src.copyTo(to, overwrite = true) }.isSuccess) { names.add(src.name); total += src.length() }
             }
-            val words = text?.trim()?.take(50_000)?.takeIf { it.isNotEmpty() }
+            val words = text?.trim()?.takeIf { it.isNotEmpty() }
             if (names.isEmpty() && words == null) return
             val before = all(ctx)
             val now = kept(before + HistoryItem(id, tool.ifBlank { "Tool" }, System.currentTimeMillis(), names, words))
@@ -132,7 +132,7 @@ fun HistoryScreen(onBack: () -> Unit) {
     androidx.activity.compose.BackHandler { onBack() }
 
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(HandyTokens.Gutter), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
-        ToolHeader("Recent results", "The last ${RunHistory.LIMIT} things your tools made. They stay on this phone until you clear them.")
+        ToolHeader("Recent results", com.handytools.app.I18n.f("The last %@ things your tools made. They stay on this phone until you clear them.", RunHistory.LIMIT))
         if (items.isEmpty()) Text(com.handytools.app.I18n.t("Nothing yet. Run a tool and its result appears here."), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
         items.forEach { item ->
             val found = remember(item.id) { RunHistory.files(ctx, item) }

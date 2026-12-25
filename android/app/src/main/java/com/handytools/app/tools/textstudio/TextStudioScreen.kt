@@ -9,6 +9,10 @@ import android.view.textservice.SuggestionsInfo
 import android.view.textservice.TextInfo
 import android.view.textservice.TextServicesManager
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -104,7 +108,10 @@ object PhoneSpelling {
 fun TextStudioScreen() {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
-    var text by remember { mutableStateOf("") }
+    // What was being written is there again after a call or a look at another app.
+    val kept = remember { ctx.getSharedPreferences("textstudio", 0) }
+    var text by remember { mutableStateOf(kept.getString("draft", "").orEmpty()) }
+    LaunchedEffect(text) { kotlinx.coroutines.delay(400); kept.edit().putString("draft", text).apply() }
     var output by remember { mutableStateOf("") }
     var note by remember { mutableStateOf("") }
     var action by remember { mutableStateOf(Action.FIX) }
@@ -118,12 +125,12 @@ fun TextStudioScreen() {
 
     fun fallback(input: String, a: Action) {
         when (a) {
-            Action.SHORTEN -> { val n = maxOf(1, TextWork.sentences(input).size / 2); output = TextWork.summarize(input, n).joinToString(" ")
-                note = t("Kept the most informative sentences.") }
+            Action.SHORTEN -> { output = TextWork.shorten(input)
+                note = t(if (output.trim() == input.trim()) "It's already short. Nothing could go without losing what it says." else "Kept what you ask for, every date, and the most informative sentences.") }
             Action.BULLETS -> output = TextWork.bullets(input)
             Action.SUMMARIZE -> { output = TextWork.summarize(input, 3).joinToString("\n") { "• $it" }; note = t("Key sentences, picked by what the text talks about most.") }
             // No on-device AI: the same jobs done by rules, so the button never dead-ends.
-            Action.REWRITE -> { output = TextRules.rewrite(input, tone); note = t("Rewritten by Tenzy's built-in rules (this phone has no on-device AI).") }
+            Action.REWRITE -> { output = TextRules.rewrite(input, tone); note = t(if (output.trim() == input.trim()) "It already reads that way, so nothing was changed." else "Rewritten by Tenzy's built-in rules (this phone has no on-device AI).") }
             Action.EXPAND -> { output = TextRules.expand(input); note = t("Short forms spelt out and full sentences made, with nothing added.") }
             Action.REPLY -> { output = TextRules.reply(input, tone, answer); note = t("A reply from your answer and their question. Check it before you send it.") }
             Action.SUBJECT -> { output = TextRules.subjects(input).joinToString("\n"); note = t("Made from what the email talks about most.") }
@@ -156,7 +163,7 @@ fun TextStudioScreen() {
 
     PowerToolPage("textstudio", compactHeader = output.isNotEmpty()) {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            OutlinedTextField(text, { text = it }, Modifier.fillMaxWidth().testTag("textstudio-input"), minLines = 6,
+            OutlinedTextField(text, { text = it }, Modifier.fillMaxWidth().heightIn(max = 260.dp).testTag("textstudio-input"), minLines = if (text.length > 1200) 3 else 6,
                 placeholder = { Text(t("Type or paste your text, email, or the message you're replying to…")) })
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 TextButton({
@@ -190,7 +197,8 @@ fun TextStudioScreen() {
 
             if (output.isNotEmpty()) HCard(Modifier.fillMaxWidth().testTag("textstudio-output")) {
                 Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(output, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.testTag("textstudio-output-text"))
+                    // In a box of its own, so Copy is in sight however long it is.
+                    Box(Modifier.heightIn(max = 300.dp).verticalScroll(rememberScrollState())) { Text(output, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.testTag("textstudio-output-text")) }
                     if (note.isNotEmpty()) Text(com.handytools.app.I18n.t(note), fontSize = 12.sp, color = Handy.palette.textSecondary)
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         HSecondaryButton("Copy", Modifier.weight(1f)) { ctx.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText("Text", output)) }

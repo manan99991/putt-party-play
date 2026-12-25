@@ -1,5 +1,6 @@
 package com.handytools.app.tools.inventory
 
+import androidx.compose.ui.platform.testTag
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.pdf.PdfRenderer
@@ -30,6 +31,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -82,6 +84,9 @@ fun HomeInventoryScreen() {
     var pdf by remember { mutableStateOf<File?>(null) }
     var preview by remember { mutableStateOf<Bitmap?>(null) }
     val (roomTotals, total) = HomeInventory.totals(items)
+    // One put back from Recently deleted is here again when this page is.
+    val binned by com.handytools.app.tools.bin.AppBin.changed.collectAsState()
+    androidx.compose.runtime.LaunchedEffect(binned) { val now = HomeInventory.load(ctx); if (now.map { it.id } != items.map { it.id }) { items.clear(); items.addAll(now) } }
 
     fun saveAll() { HomeInventory.save(ctx, items.toList()); pdf = null; preview = null }
     fun add(uris: List<Uri>) {
@@ -105,18 +110,18 @@ fun HomeInventoryScreen() {
         }
     }
     val camera = rememberCamera { add(listOf(it)) }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(30)) { add(it) }
+    val picker = com.handytools.app.tools.rememberManyPhotos(30) { add(it) }
 
     editing?.let { e -> ItemEditor(e, onDone = { saved ->
         val k = items.indexOfFirst { it.id == e.id }
-        if (k >= 0) { if (saved != null) items[k] = saved else items.removeAt(k) }
+        if (k >= 0) { if (saved != null) items[k] = saved else { HomeInventory.remove(ctx, items[k]); items.removeAt(k) } }
         saveAll(); editing = null
     }); return }
 
     PowerToolPage("inventory") {
         HCard { Column(Modifier.fillMaxWidth().padding(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Text(HomeInventory.money(total), fontSize = 32.sp, fontWeight = FontWeight.ExtraBold, color = HandyColors.Accent)
-            Text("${items.size} " + t("items") + " · ${roomTotals.size} " + t("rooms"), color = Handy.palette.textSecondary, fontSize = 13.sp)
+            Text(t(if (items.size == 1) "1 item" else "%d items").replace("%d", "${items.size}") + " · " + t(if (roomTotals.size == 1) "1 room" else "%d rooms").replace("%d", "${roomTotals.size}"), color = Handy.palette.textSecondary, fontSize = 13.sp)
         } }
         Text(t("Room"), fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 12.dp, bottom = 6.dp))
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -166,6 +171,13 @@ fun HomeInventoryScreen() {
             preview?.let {
                 Spacer(Modifier.height(8.dp))
                 Image(it.asImageBitmap(), null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxWidth().heightIn(max = 360.dp).clip(RoundedCornerShape(10.dp)))
+            }
+            Spacer(Modifier.height(8.dp))
+            HSecondaryButton("Share as a spreadsheet", modifier = Modifier.testTag("inventory-sheet")) {
+                com.handytools.app.tools.scancsv.DataGrab.workbook(HomeInventory.rows(items.toList()) { I18n.t(it) }, "Inventory")?.let { b ->
+                    val f = File(ctx.cacheDir, "Home inventory " + LocalDate.now() + ".xlsx"); f.writeBytes(b)
+                    com.handytools.app.tools.LookFirst.show(f, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+                }
             }
             pdf?.let { f -> Spacer(Modifier.height(8.dp)); HPrimaryButton("Share or save the PDF") { Share.file(ctx, f, "application/pdf") } }
         }

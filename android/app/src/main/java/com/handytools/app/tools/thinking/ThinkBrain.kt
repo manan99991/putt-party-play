@@ -13,10 +13,8 @@ import com.handytools.app.tools.untangle.ThinkKind
  * iPhone has three engines, best first: Apple's Private Cloud Compute model, Apple's on-device model, and a
  * built-in reader that needs no model. Android has no on-device language model that every phone can run, so it
  * ships the built-in reader — pure, deterministic and unit-tested — which gives a real, specific answer for the
- * kinds a reader can handle (worry, decision, to-dos, how a message comes across, places near you). Kinds that
- * truly need a language model to write new prose (a plain-English explanation, a reworded message, a brand-new
- * plan, a recipe, a time estimate) say so plainly rather than faking one — the same fallback the iPhone shows on
- * a phone without Apple Intelligence. This is the closest real alternative, never a dead end.
+ * kinds a reader can handle (worry, decision, to-dos, how a message comes across, places near you), and a general starting plan for a trip,
+ * a party, a dispute, getting ready or a message ([ThinkStarts]). A fact to look up opens the web search with the words filled in.
  */
 object ThinkBrain {
 
@@ -79,6 +77,7 @@ object ThinkBrain {
         val options: List<Option> = emptyList(),
         val places: List<String>? = null,
         val needsModel: Boolean = false,
+        /** What to search the web for, when the answer is a fact to look up. */ val web: String? = null,
     )
 
     /** The option the weights favour, and by how much — null when they tie. Twin of iOS `lean`. */
@@ -178,15 +177,17 @@ object ThinkBrain {
 
     /** One step, broken into smaller ones you can start right away — the no-model breakdown. */
     fun breakDown(step: Step, detail: Detail = Detail.BALANCED): List<Step> {
-        val parts = ThinkingEngine.split(step.text.replace(" and ", ", "))
+        val own = com.handytools.app.I18n.t(step.text)
+        // Split at its commas only in the words it was written in; a translated step is started from as a whole.
+        val parts = if (own != step.text) emptyList() else ThinkingEngine.split(step.text.replace(" and ", ", "))
         if (parts.size > 1) {
             return parts.map { Step(it.replaceFirstChar { c -> c.uppercase() }, step.minutes?.let { m -> maxOf(2, m / parts.size) }) }
         }
-        val what = step.text.replaceFirstChar { it.lowercase() }
+        val what = if (own != step.text) own else step.text.replaceFirstChar { it.lowercase() }
         val m = step.minutes ?: 20
         if (detail == Detail.TINY) {
             return listOf(
-                Step("Stand up and go to where you'll $what", 1),
+                Step(com.handytools.app.I18n.f("Stand up and go to where you'll %@", what), 1),
                 Step("Put out everything you need, where you can see it", 3),
                 Step("Do just the first small part — 5 minutes, then you can stop", 5),
                 Step("Take one breath, then do the next small part", 5),
@@ -196,9 +197,9 @@ object ThinkBrain {
             )
         }
         return listOf(
-            Step("Get out everything you need to $what", 3),
+            Step(com.handytools.app.I18n.f("Get out everything you need to %@", what), 3),
             Step("Set a 10-minute timer and just start", 10),
-            Step("Keep going until it's done — $what", maxOf(5, m - 14)),
+            Step(com.handytools.app.I18n.f("Keep going until it's done — %@", what), maxOf(5, m - 14)),
             Step("Tick it off and note what's next", 1),
         )
     }
@@ -228,8 +229,11 @@ object ThinkBrain {
 
     /** The choices in a decision, read from how it's asked: "A or B", "A vs B", or "should I X" (X, or stay). */
     fun decisionOptions(raw: String): List<Option> {
-        val t = raw.trim().trim('?', '.', '!', ' ', '\n', '\r', '\t')
-        val body = t.replace(Regex("(?i)^(should i|do i|which is better[:,]?|help me decide[:,]?|i can'?t decide (between|whether to)?)\\s*"), "")
+        // The question is one sentence; what follows ("My lease ends in March.") is about it, not part of a choice.
+        val asked = raw.trim().split(Regex("(?<=[?.!])\\s+|\\n+")).let { ss -> ss.firstOrNull { has(it, "\\bor\\b|\\bvs\\b|\\bversus\\b") } ?: ss.firstOrNull { has(it, "\\bshould i\\b") } ?: ss.first() }
+        val t = asked.trim().trim('?', '.', '!', ' ', '\n', '\r', '\t')
+        val lead = Regex("(?i)^(should i|do i|which is better[:,]?|help me decide[:,]?|i can'?t decide (between|whether to)?)\\s*(?:(move|go|travel|fly|switch) to\\s+)?")
+        val body = t.replace(lead, "")
         for (sep in listOf("""\s+vs\.?\s+""", """\s+versus\s+""", """\s+or\s+""")) {
             val parts = splitting(body, sep).map { it.trim() }.filter { it.isNotEmpty() }
             if (parts.size >= 2 && !parts.last().lowercase().startsWith("not")) {
@@ -237,6 +241,8 @@ object ThinkBrain {
             }
         }
         val what = body.replace(Regex("(?i)\\s+or not$"), "")
+        // A whole sentence is not a choice: then the person adds their own (the iPhone's rule).
+        if (what.contains(",") || what.split(" ").size > 14 || ThinkStarts.isHelpRequest(t)) return emptyList()
         return listOf(
             Option(capFirst(what), mutableListOf(), mutableListOf()),
             Option("Stay as you are", mutableListOf(), mutableListOf()),
@@ -293,14 +299,14 @@ object ThinkBrain {
                 val found = themesIn(text)
                 val sections = ArrayList<Section>()
                 if (found.isNotEmpty()) {
-                    sections.add(Section("What's weighing on you", found.map { "${it.first.name}: ${it.second.joinToString(", ")}" }))
+                    sections.add(Section("What's weighing on you", found.map { "${com.handytools.app.I18n.t(it.first.name)}: ${it.second.joinToString(", ")}" }))
                 }
                 for ((th, _) in found) {
                     val control = th.control.toMutableList()
                     if (th.name == "Money" && has(text, "\\bmargin")) {
                         control.add(1, "Margin debt can force sales at the worst moment: know your margin balance and how far prices can fall before a margin call.")
                     }
-                    sections.add(Section("${th.name} — what you can do", control))
+                    sections.add(Section(com.handytools.app.I18n.f("%@ — what you can do", com.handytools.app.I18n.t(th.name)), control))
                 }
                 if (found.isEmpty()) {
                     sections.add(Section("What you can do", listOf(
@@ -318,15 +324,15 @@ object ThinkBrain {
                 val money = found.any { it.first.name == "Money" }
                 Answer(
                     kind = Kind.WORRY,
-                    understood = if (found.size > 1) "A lot is landing at once — ${found.joinToString(", ") { it.first.name.lowercase() }} — and that's why it feels overwhelming."
+                    understood = if (found.size > 1) com.handytools.app.I18n.f("A lot is landing at once — %@ — and that's why it feels overwhelming.", found.joinToString(", ") { com.handytools.app.I18n.t(it.first.name).lowercase() })
                     else "That's a heavy load, and it makes sense that it feels overwhelming.",
                     headline = "Make it smaller, one piece at a time",
                     sections = sections,
                     steps = steps.take(4),
                     recommendation = if (money)
-                        "Start with the money picture on paper tonight — the debt with a deadline or the highest interest goes first. If it's more than you can sort alone, a free nonprofit credit counsellor can go through it with you."
+                        "Start with the money picture on paper tonight — the debt with a deadline or the highest interest goes first. If it's more than you can sort alone, a free nonprofit credit counselor can go through it with you."
                     else "Pick the smallest step above and do it today. Momentum beats a perfect plan.",
-                    followUps = if (money) listOf("How do I pay down debt with the highest interest first?", "What should I ask a credit counsellor?", "How do I stop panicking about losses?")
+                    followUps = if (money) listOf("How do I pay down debt with the highest interest first?", "What should I ask a credit counselor?", "How do I stop panicking about losses?")
                     else listOf("What should I do first?", "How do I stop overthinking this?"),
                     caution = if (money) "General guidance, not financial advice." else null
                 )
@@ -335,7 +341,7 @@ object ThinkBrain {
                 val tasks = ThinkingEngine.tasks(text, nowMs)
                 Answer(
                     kind = Kind.TASKS,
-                    understood = "${tasks.size} thing${if (tasks.size == 1) "" else "s"} to get done.",
+                    understood = if (tasks.size == 1) "1 thing to get done." else com.handytools.app.I18n.f("%@ things to get done.", tasks.size),
                     headline = "Your list, tidied",
                     steps = tasks.map { Step(it.text.replaceFirstChar { c -> c.uppercase() }, null) },
                     recommendation = if (tasks.size > 1) "Do the quickest one first — it gets you moving." else "Give it a time today, so it happens.",
@@ -367,27 +373,31 @@ object ThinkBrain {
                 )
             }
             Kind.DECISION -> {
-                val q = text.replace(Regex("(?i)^should i\\s+"), "").trim('?', '.', ' ')
+                val options = decisionOptions(text)
+                val asked = text.split(Regex("(?<=[?.!])\\s+|\\n+")).filter { it.isNotBlank() }
+                val main = asked.firstOrNull { has(it, "\\bshould i\\b|\\bor\\b|\\bvs\\b") } ?: asked.first()
+                val facts = asked.filter { it != main }.map { it.trim() }
                 Answer(
                     kind = Kind.DECISION,
-                    understood = "You're deciding whether to $q.",
+                    understood = if (options.size >= 2 && options[1].name != "Stay as you are") com.handytools.app.I18n.f("You're choosing between %@ and %@.", options.dropLast(1).joinToString(", ") { it.name }, options.last().name)
+                        else com.handytools.app.I18n.f("You're deciding whether to %@.", main.replace(Regex("(?i)^.*?\\bshould i\\s+"), "").trim('?', '.', ' ')),
                     headline = "Questions that settle it",
-                    sections = listOf(Section("Ask yourself", listOf(
+                    sections = (if (facts.isEmpty()) emptyList() else listOf(Section("Keep in mind", facts))) + listOf(Section("Ask yourself", listOf(
                         "A year from now, which would I regret more — doing it or not doing it?",
                         "Can I undo it if it goes wrong? Easy to undo means try it.",
                         "What does it cost — money, time, and what I'd give up?",
                         "If a friend asked me this, what would I tell them?"))),
                     recommendation = "Weigh each side below — tap a point to make it matter more or less, and add your own. The lean updates as you go.",
                     followUps = listOf("What are the pros and cons?", "What would change your answer?"),
-                    options = decisionOptions(text)
+                    options = options
                 )
             }
             Kind.PLACES -> {
                 val qs = placeQueries(text)
-                val names = qs.map { it.lowercase() }
+                val names = qs.map { com.handytools.app.I18n.t(it).lowercase() }
                 Answer(
                     kind = Kind.PLACES,
-                    understood = "You're looking for ${names.joinToString(", ")} near you.",
+                    understood = com.handytools.app.I18n.f("You're looking for %@ near you.", names.joinToString(", ")),
                     headline = "Near you right now",
                     sections = if (has(text, "\\b(live )?(games?|match(es)?|sports?)\\b")) listOf(Section("Today's games", listOf(
                         "Sports bars show the big games on their screens; a stadium or arena has its own schedule. Tap a place to see its hours, or check today's listings below."))) else emptyList(),
@@ -395,39 +405,29 @@ object ThinkBrain {
                     places = qs
                 )
             }
-            Kind.QUESTION, Kind.MESSAGE, Kind.PREP, Kind.IDEA, Kind.RECIPE, Kind.ESTIMATE -> {
-                val head = text.take(160)
-                Answer(
-                    kind = k,
-                    understood = "You asked: \u201C$head${if (text.length > 160) "…" else ""}\u201D",
-                    headline = "This one needs an AI model",
-                    sections = listOf(Section("Why", listOf(
-                        "Explaining, rewording and planning something new need a language model to write fresh prose. Tenzy answers worries, decisions, to-do lists, how a message comes across and places near you right here on your phone — this kind arrives on Android when an on-device model lands."))),
-                    recommendation = "For now, try rephrasing it as a decision (\"should I…\"), a worry, or a to-do list, and Tenzy will answer it on your phone.",
-                    needsModel = true
-                )
-            }
+            Kind.QUESTION, Kind.MESSAGE, Kind.PREP, Kind.IDEA, Kind.RECIPE, Kind.ESTIMATE -> ThinkStarts.answer(text, k)
         }
     }
 
     /** The answer as plain text, to share or keep. Twin of iOS `ThinkBoxView.plain`. */
     fun plain(a: Answer): String {
         val out = ArrayList<String>()
-        out.add(a.headline); out.add(a.understood); out.add("")
+        val say = { w: String -> com.handytools.app.I18n.t(w) }
+        out.add(say(a.headline)); out.add(say(a.understood)); out.add("")
         if (a.rewrite.isNotEmpty()) { out.add(a.rewrite); out.add("") }
-        for (s in a.sections) { out.add(s.title); out.addAll(s.bullets.map { "• $it" }); out.add("") }
+        for (s in a.sections) { out.add(say(s.title)); out.addAll(s.bullets.map { "• ${say(it)}" }); out.add("") }
         if (a.steps.isNotEmpty()) {
-            out.add("Next steps")
-            out.addAll(a.steps.mapIndexed { i, s -> "${i + 1}. ${s.text}" })
+            out.add(say("Next steps"))
+            out.addAll(a.steps.mapIndexed { i, s -> "${i + 1}. ${say(s.text)}" })
             out.add("")
         }
         for (o in a.options) {
-            out.add("${o.name} (${if (o.score >= 0) "+" else ""}${o.score})")
+            out.add("${say(o.name)} (${if (o.score >= 0) "+" else ""}${o.score})")
             out.addAll(o.pros.map { "  + ${it.text}" })
             out.addAll(o.cons.map { "  − ${it.text}" })
         }
         if (a.options.isNotEmpty()) out.add("")
-        if (a.recommendation.isNotEmpty()) out.add("What I'd do: ${a.recommendation}")
+        if (a.recommendation.isNotEmpty()) out.add(com.handytools.app.I18n.f("What I'd do: %@", say(a.recommendation)))
         return out.joinToString("\n").trim()
     }
 }

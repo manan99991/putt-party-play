@@ -76,10 +76,10 @@ fun WebShortcutScreen(initialUrl: String? = null) {
     LaunchedEffect(initialUrl) { if (initialUrl != null) load(initialUrl) }
 
     Column(Modifier.fillMaxSize().statusBarsPadding().padding(20.dp)) {
-        ToolHeader("Web → Home", "Paste a link. We pick a name and icon. Tap Add. Done.")
-        OutlinedTextField(url, { url = it }, label = { Text(com.handytools.app.I18n.t("URL")) }, singleLine = true, modifier = Modifier.fillMaxWidth())
+        ToolHeader("Web page on Home screen", "Paste a link, and it gets its own icon.", art = "ui_alltools")
+        OutlinedTextField(url, { url = it }, label = { Text(com.handytools.app.I18n.t("Link")) }, singleLine = true, modifier = Modifier.fillMaxWidth())
         Spacer(Modifier.height(8.dp))
-        HPrimaryButton("Fetch", enabled = url.isNotBlank() && !loading) { load(url) }
+        HPrimaryButton("Find the page", enabled = url.isNotBlank() && !loading) { load(url) }
         HTextButton("Paste from clipboard") {
             val t = (com.handytools.app.tools.Pasted.read(ctx) as? com.handytools.app.tools.Pasted.Words)?.text.orEmpty()
             Regex("https?://\\S+|[\\w.-]+\\.[a-z]{2,}\\S*").find(t)?.value?.let { url = it; load(it) }
@@ -151,6 +151,6 @@ private fun HomeIconMock(p: PagePreview, label: String) {
             }
         }
         Spacer(Modifier.height(6.dp))
-        Text(label, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurface)
+        Text(com.handytools.app.I18n.t(label), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurface)
     }
 }

@@ -184,19 +184,26 @@ internal object ScrubberEngine {
         return out
     }
 
-    /** Blocky mosaic: shrink with no filtering, blow back up with no filtering. Fully opaque. */
+    /** How many blocks (across, down) stand for a covered part, whatever the photo's size: [across] over its width, never by dots, or a big photo's face stays a face. */
+    fun blocks(w: Int, h: Int, across: Int): Pair<Int, Int> = minOf(across, w).coerceAtLeast(1) to Math.round(across.toFloat() * h / w.coerceAtLeast(1)).coerceIn(1, across * 2)
+
+    /** Twelve blocks across, each the average of what it covers (the iPhone's). Fully opaque. */
     private fun pixelate(region: Bitmap): Bitmap {
-        val dw = (region.width / 12).coerceAtLeast(1)
-        val dh = (region.height / 12).coerceAtLeast(1)
-        val small = Bitmap.createScaledBitmap(region, dw, dh, false)
+        val (dw, dh) = blocks(region.width, region.height, 12)
+        val small = average(region, dw, dh)
         return Bitmap.createScaledBitmap(small, region.width, region.height, false)
+    }
+
+    /** Halved again and again, so every dot counts in the average: one jump down keeps single dots of the original. */
+    private fun average(b: Bitmap, w: Int, h: Int): Bitmap {
+        var x = b; while (x.width / 2 > w && x.height / 2 > h) x = Bitmap.createScaledBitmap(x, x.width / 2, x.height / 2, true)
+        return Bitmap.createScaledBitmap(x, w, h, true)
     }
 
     /** Soft blur: shrink hard with bilinear filtering, blow back up filtered — detail is unrecoverable. */
     private fun blur(region: Bitmap): Bitmap {
-        val dw = (region.width / 14).coerceAtLeast(1)
-        val dh = (region.height / 14).coerceAtLeast(1)
-        val small = Bitmap.createScaledBitmap(region, dw, dh, true)
+        val (dw, dh) = blocks(region.width, region.height, 8)
+        val small = average(region, dw, dh)
         return Bitmap.createScaledBitmap(small, region.width, region.height, true)
     }
 
@@ -241,7 +248,7 @@ internal object ScrubberEngine {
     // ---------------------------------------------------------------- video (best-effort)
 
     /** Oriented pixel size of a video (width/height swapped for 90°/270° rotation). */
-    data class VideoInfo(val width: Int, val height: Int)
+    data class VideoInfo(val width: Int, val height: Int, val seconds: Double = 0.0)
 
     fun videoInfo(ctx: Context, uri: Uri): VideoInfo? {
         val r = MediaMetadataRetriever()
@@ -250,7 +257,8 @@ internal object ScrubberEngine {
             val w = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH)?.toIntOrNull() ?: return null
             val h = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT)?.toIntOrNull() ?: return null
             val rot = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_ROTATION)?.toIntOrNull() ?: 0
-            if (rot % 180 != 0) VideoInfo(h, w) else VideoInfo(w, h)
+            val long = (r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: 0L) / 1000.0
+            if (rot % 180 != 0) VideoInfo(h, w, long) else VideoInfo(w, h, long)
         } catch (_: Exception) {
             null
         } finally {
@@ -288,14 +296,16 @@ internal object ScrubberEngine {
             val a = looks.getOrNull(k)?.second.orEmpty(); val b = looks.getOrNull(k + 1)?.second.orEmpty()
             out += a; out += b
             for (x in a) for (y in b) if (x.near(y)) out += x.with(y)
+            // Lost from sight for a moment and there again (a turned head, a blurred word): it was there all along.
+            for ((t0, before) in looks) if (t0 <= t && t - t0 <= LOST) for ((t1, later) in looks) if (t1 > t && t1 - t0 <= LOST) for (x in before) for (y in later) if (x.near(y)) out += x.with(y)
             return out.toList()
         }
-        companion object { const val EVERY = 0.2; const val AROUND = 0.45 }
+        companion object { const val EVERY = 0.2; const val AROUND = 0.45; const val LOST = 2.0 }
     }
 
     /** Looks through the whole clip. Null when it couldn't be looked at properly: then nothing may be called clean. */
     private suspend fun look(ctx: Context, uri: Uri, info: VideoInfo, faces: Boolean, text: Boolean, progress: (Float) -> Unit): Seen? {
-        val r = MediaMetadataRetriever()
+        var r = MediaMetadataRetriever()
         val faceFinder = if (faces) FaceDetection.getClient(faceOptions) else null
         val reader = if (text) TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS) else null
         try {
@@ -307,23 +317,33 @@ internal object ScrubberEngine {
             for (i in 0 until n) {
                 currentCoroutineContext().ensureActive()
                 val t = i * Seen.EVERY; val us = (t * 1e6).toLong()
-                val frame = runCatching {
+                fun open() = runCatching {
                     if (Build.VERSION.SDK_INT >= 27) r.getScaledFrameAtTime(us, MediaMetadataRetriever.OPTION_CLOSEST, w, h) else r.getFrameAtTime(us, MediaMetadataRetriever.OPTION_CLOSEST)
                 }.getOrNull()
+                // Once the phone's frame reader has stumbled it gives nothing more for the rest of the clip: a fresh one carries on from here.
+                val frame = open() ?: run {
+                    val again = MediaMetadataRetriever()
+                    if (runCatching { again.setDataSource(ctx, uri) }.isSuccess) { runCatching { r.release() }; r = again; open() ?: runCatching { r.getFrameAtTime(us, MediaMetadataRetriever.OPTION_CLOSEST_SYNC) }.getOrNull()?.takeIf { i > 0 } }
+                    else { runCatching { again.release() }; null }
+                }
                 if (frame != null) {
                     val sx = info.width.toFloat() / frame.width; val sy = info.height.toFloat() / frame.height
                     val img = InputImage.fromBitmap(frame, 0); val boxes = ArrayList<Rect>()
-                    faceFinder?.process(img)?.await()?.forEach { boxes += pad(it.boundingBox, frame, 0.16f) }
-                    reader?.process(img)?.await()?.textBlocks?.forEach { b -> b.boundingBox?.let { boxes += pad(it, frame, 0.08f) } }
-                    looks += t to boxes.map { val q = scaleRect(it, sx, sy); Seen.Box(q.left, q.top, q.right, q.bottom) }
+                    // One frame the finder trips over is one frame not looked at, not the end of the whole video.
+                    val seen = try {
+                        faceFinder?.process(img)?.await()?.forEach { boxes += pad(it.boundingBox, frame, 0.16f) }
+                        reader?.process(img)?.await()?.textBlocks?.forEach { b -> b.boundingBox?.let { boxes += pad(it, frame, 0.08f) } }; true
+                    } catch (e: CancellationException) { throw e } catch (e: Exception) { android.util.Log.w("Scrubber", "frame at $t: ${e.message}"); false }
+                    if (seen) looks += t to boxes.map { val q = scaleRect(it, sx, sy); Seen.Box(q.left, q.top, q.right, q.bottom) }
                     frame.recycle()
                 }
                 progress((i + 1f) / n)
             }
             // A few frames may not open; half of them missing means nobody really looked.
+            if (looks.size * 2 < n) android.util.Log.w("Scrubber", "looked at ${looks.size} of $n")
             return if (looks.size * 2 >= n) Seen(looks) else null
         } catch (e: CancellationException) { throw e
-        } catch (_: Exception) { return null
+        } catch (e: Exception) { android.util.Log.w("Scrubber", e); return null
         } finally {
             runCatching { r.release() }; runCatching { faceFinder?.close() }; runCatching { reader?.close() }
         }
@@ -346,13 +366,16 @@ internal object ScrubberEngine {
     @androidx.annotation.OptIn(UnstableApi::class)
     suspend fun scrubVideo(ctx: Context, src: Uri, out: File, faces: Boolean, text: Boolean, progress: (Float) -> Unit = {}): Scrubbed {
         val info = withContext(Dispatchers.IO) { videoInfo(ctx, src) } ?: return Scrubbed("it couldn't be opened", false)
+        // How long the writing takes is known from the last film; the looking tells its own time as it goes.
+        val kept = ctx.getSharedPreferences("scrubber", 0); val film = info.seconds * maxOf(1.0, info.width.toDouble() * info.height / (1920 * 1080))
+        val clock = com.handytools.app.ui.TwoParts(film, kept.getFloat("writes", com.handytools.app.ui.TwoParts.UNKNOWN))
         val seen = if (!faces && !text) Seen(emptyList()) else
-            withContext(Dispatchers.IO) { look(ctx, src, info, faces, text) { progress(it * 0.6f) } } ?: return Scrubbed("it couldn't be looked through", false)
+            com.handytools.app.tools.Trouble.watch(ctx, listOf(src)) { step -> look(ctx, src, info, faces, text) { step(); progress(clock.looked(it)) } } ?: return Scrubbed("it couldn't be looked through", false)
         val effects = ArrayList<Effect>()
         if (seen.found) effects.add(OverlayEffect(ImmutableList.of<TextureOverlay>(Cover(seen, info.width, info.height))))
-        val edited = EditedMediaItem.Builder(MediaItem.fromUri(src)).setEffects(Effects(emptyList(), effects)).build()
-        val why = VideoJob.run({ progress(0.6f + it * 0.4f) }) { l -> Transformer.Builder(ctx).setMaxDelayBetweenMuxerSamplesMs(VideoJob.PATIENCE_MS).addListener(l).build().also { it.start(edited, out.absolutePath) } }
-        if (why != null) out.delete()
+        val edited = EditedMediaItem.Builder(com.handytools.app.tools.power.Hidden.film(ctx, src)).setEffects(Effects(emptyList(), effects)).build()
+        val why = VideoJob.run(ctx, listOf(src), out, { progress(clock.written(it)) }) { l -> com.handytools.app.tools.power.VideoJob.builder(ctx).addListener(l).build().also { it.start(edited, out.absolutePath) } }
+        if (why != null) out.delete() else clock.learned()?.let { kept.edit().putFloat("writes", it).apply() }
         return Scrubbed(why, seen.found)
     }
 

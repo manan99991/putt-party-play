@@ -19,6 +19,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
@@ -180,6 +181,7 @@ fun ContactsScreen() {
                     if (found.size > 1) TextButton({ finding = Finding(emptySet(), query) }) { Text(t("Work on all of them"), color = HandyColors.Accent) }
                 }
                 found.take(25).forEach { p -> PersonRow(p, tags[p.id] ?: emptySet(), null, onTap = { opened = p }, onInfo = { opened = p }) }
+                if (found.size > 25) Text(com.handytools.app.I18n.f("Showing the first %@ of %@.", 25, found.size), fontSize = 12.sp, color = Handy.palette.textSecondary)
                 if (found.isEmpty() && !loading) Text(t("No one matches. Try fewer letters, or part of their number."), fontSize = 13.sp, color = Handy.palette.textSecondary)
             } else {
                 // Every way to find people, on one screen, with how many each finds.
@@ -217,13 +219,14 @@ fun ContactsScreen() {
                 val sure = r.duplicateGroups.filter { ContactsEngine.sure(it) }
                 if (sure.size > 1) HSecondaryButton(t("Merge all") + " ${sure.size} " + t("duplicate groups"), Modifier.fillMaxWidth().testTag("contacts-merge-all"), enabled = !busy) { pendingMerge = sure }
                 if (sure.size < r.duplicateGroups.size) Text(t("Same name but different numbers: check those one by one."), fontSize = 12.sp, color = Handy.palette.textSecondary)
+                if (r.duplicateGroups.size > 20) Text(com.handytools.app.I18n.f("Showing the first %@ of %@.", 20, r.duplicateGroups.size), fontSize = 12.sp, color = Handy.palette.textSecondary)
                 r.duplicateGroups.take(20).forEach { g ->
                     HCard(Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             g.forEach { rec ->
                                 Text(if (rec.hasName) rec.name else t("(no name)"), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
                                 val sub = (rec.numbers + rec.emails).take(2).joinToString(" · ")
-                                if (sub.isNotEmpty()) Text(sub, fontSize = 12.sp, color = Handy.palette.textSecondary)
+                                if (sub.isNotEmpty()) Text(com.handytools.app.I18n.t(sub), fontSize = 12.sp, color = Handy.palette.textSecondary)
                             }
                             HSecondaryButton(t("Merge") + " ${g.size} " + t("into one"), Modifier.fillMaxWidth(), enabled = !busy) { pendingMerge = listOf(g) }
                         }
@@ -285,7 +288,7 @@ private fun groupNames(ctx: Context): Map<String, String> = runCatching {
 private fun FinderButton(f: Filter, count: Int, modifier: Modifier, onClick: () -> Unit) {
     Row(modifier.clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surface).border(1.dp, Handy.palette.border, RoundedCornerShape(12.dp))
         .clickable(onClick = onClick).padding(horizontal = 10.dp, vertical = 10.dp).testTag("finder-${f.name.lowercase()}"), verticalAlignment = Alignment.CenterVertically) {
-        Text(t(f.title), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+        com.handytools.app.ui.WholeWords(t(f.title), Modifier.weight(1f), MaterialTheme.typography.bodyMedium.copy(fontSize = 13.sp), MaterialTheme.colorScheme.onSurface, maxLines = 3)
         Text("$count", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = if (count > 0) HandyColors.Accent else Handy.palette.textSecondary)
     }
 }
@@ -316,7 +319,7 @@ private fun PersonRow(p: Person, marks: Set<Tag>, picked: Boolean?, modifier: Mo
             Text(p.name + (if (marks.contains(Tag.FAVORITE)) " ★" else "") + (if (marks.contains(Tag.EMERGENCY)) " ✚" else "") + (if (marks.contains(Tag.IMPORTANT)) " !" else ""),
                 fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis, color = MaterialTheme.colorScheme.onSurface)
             val sub = listOfNotNull(p.company.takeIf { it.isNotEmpty() }, p.phones.firstOrNull()?.value, p.emails.firstOrNull()?.value).take(2).joinToString(" · ")
-            if (sub.isNotEmpty()) Text(sub, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, color = Handy.palette.textSecondary)
+            if (sub.isNotEmpty()) Text(com.handytools.app.I18n.t(sub), fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, color = Handy.palette.textSecondary)
         }
         IconButton(onInfo, Modifier.size(40.dp)) { Icon(Icons.Outlined.Info, t("Open") + " " + p.name, tint = HandyColors.Accent) }
     }
@@ -360,7 +363,7 @@ private fun Results(start: Finding, people: List<Person>, tagsIn: Map<String, Se
         filters.sortedBy { it.ordinal }.forEach { f -> HChip("✕ " + t(f.title), true) { filters = filters - f } }
         Box {
             HChip("+ " + t("Narrow it down"), false) { narrow = true }
-            DropdownMenu(narrow, { narrow = false }) {
+            DropdownMenu(narrow, { narrow = false }, containerColor = com.handytools.app.tools.menuGround()) {
                 Filter.values().filter { f -> f !in filters && f.opposite?.let { it in filters } != true }.forEach { f ->
                     val n = shown.count { ContactBook.passes(it, f, tags[it.id] ?: emptySet()) }
                     DropdownMenuItem(text = { Text(t(f.title) + " · $n") }, onClick = { filters = filters + f; narrow = false })
@@ -390,7 +393,7 @@ private fun Results(start: Finding, people: List<Person>, tagsIn: Map<String, Se
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Box(Modifier.weight(1f)) {
                     Tile("Mark", "★", Modifier.fillMaxWidth(), chosen.isNotEmpty()) { markMenu = true }
-                    DropdownMenu(markMenu, { markMenu = false }) {
+                    DropdownMenu(markMenu, { markMenu = false }, containerColor = com.handytools.app.tools.menuGround()) {
                         Tag.values().forEach { tg ->
                             DropdownMenuItem(text = { Text(t("Mark as") + " " + t(tg.title)) }, onClick = {
                                 markMenu = false; ContactStore.mark(ctx, chosen.map { it.id }, tg, true); tags = ContactStore.tags(ctx); note = "${chosen.size} " + t("marked") + " " + t(tg.title)
@@ -403,7 +406,7 @@ private fun Results(start: Finding, people: List<Person>, tagsIn: Map<String, Se
                 }
                 Box(Modifier.weight(1f)) {
                     Tile("Fix", "✎", Modifier.fillMaxWidth(), chosen.isNotEmpty()) { fixMenu = true }
-                    DropdownMenu(fixMenu, { fixMenu = false }) {
+                    DropdownMenu(fixMenu, { fixMenu = false }, containerColor = com.handytools.app.tools.menuGround()) {
                         ContactBook.BulkField.values().forEach { bf ->
                             DropdownMenuItem(text = { Text(t(bf.title)) }, onClick = {
                                 fixMenu = false; editing = bf
@@ -477,11 +480,11 @@ private fun Results(start: Finding, people: List<Person>, tagsIn: Map<String, Se
 @Composable
 private fun Tile(title: String, icon: String, modifier: Modifier, enabled: Boolean, danger: Boolean = false, onClick: () -> Unit) {
     val ink = if (!enabled) Handy.palette.textSecondary.copy(alpha = 0.5f) else if (danger) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
-    Column(modifier.height(64.dp).clip(RoundedCornerShape(12.dp)).background(Handy.palette.accentSoft.copy(alpha = 0.4f))
+    Column(modifier.defaultMinSize(minHeight = 64.dp).clip(RoundedCornerShape(12.dp)).background(Handy.palette.accentSoft.copy(alpha = 0.4f))
         .clickable(enabled = enabled, onClick = onClick).padding(6.dp).testTag("results-" + title.lowercase().replace(' ', '-')),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
         Text(icon, fontSize = 18.sp, color = ink)
-        Text(t(title), fontSize = 11.sp, maxLines = 1, color = ink)
+        com.handytools.app.ui.WholeWords(t(title), style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp), color = ink, maxLines = 2, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
     }
 }
 
@@ -527,6 +530,7 @@ private fun PersonDialog(p: Person, groups: Map<String, String>, onClose: () -> 
             else photoNote = t("This contact's account doesn't allow photo changes.")
         }
     }
+    // One only: a contact has one photo.
     val pickPhoto = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { u ->
         if (u != null) scope.launch { kotlinx.coroutines.withContext(Dispatchers.IO) { com.handytools.app.SafeBitmap.decode(ctx, u, 1600) }?.let { setPhoto(it) } }
     }
@@ -542,7 +546,7 @@ private fun PersonDialog(p: Person, groups: Map<String, String>, onClose: () -> 
                         contentScale = androidx.compose.ui.layout.ContentScale.Crop)
                     else Box(Modifier.size(56.dp).clip(CircleShape).background(Handy.palette.accentSoft), contentAlignment = Alignment.Center) { Text(p.initials, fontWeight = FontWeight.Bold) }
                     Column {
-                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             HChip(t(if (hasPhoto) "Change photo" else "Add photo"), false) { pickPhoto.launch(androidx.activity.result.PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
                             HChip(t("Camera"), false) { runCatching { takePhoto.launch(null) } }
                         }
@@ -554,7 +558,7 @@ private fun PersonDialog(p: Person, groups: Map<String, String>, onClose: () -> 
                 if (p.company.isNotEmpty() || p.title.isNotEmpty()) Text(listOf(p.title, p.company).filter { it.isNotEmpty() }.joinToString(" · "), color = Handy.palette.textSecondary)
                 p.phones.forEach { ph ->
                     Text(t(ph.label) + ": " + ph.value, color = MaterialTheme.colorScheme.onSurface)
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         HChip("Call", false) { go(Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + ph.value.filter { it.isDigit() || it == '+' }))) }
                         HChip("Message", false) { go(Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:" + ph.value.filter { it.isDigit() || it == '+' }))) }
                         HChip("Copy", false) { copy(ph.value) }
@@ -562,7 +566,7 @@ private fun PersonDialog(p: Person, groups: Map<String, String>, onClose: () -> 
                 }
                 p.emails.forEach { e ->
                     Text(e.value, color = MaterialTheme.colorScheme.onSurface)
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         HChip("Email", false) { go(Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:" + e.value))) }
                         HChip("Copy", false) { copy(e.value) }
                     }
@@ -577,7 +581,7 @@ private fun PersonDialog(p: Person, groups: Map<String, String>, onClose: () -> 
                         (next?.let { n -> ContactBook.age(b, n)?.let { a -> " · " + t("turns") + " $a" } } ?: ""), color = MaterialTheme.colorScheme.onSurface)
                     val wish = ContactBook.birthdayWish(p, next ?: LocalDate.now())
                     Text(wish, fontSize = 12.sp, color = Handy.palette.textSecondary)
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         p.phones.firstOrNull()?.let { ph ->
                             HChip("Send the wish", false) { go(Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:" + ph.value.filter { it.isDigit() || it == '+' })).putExtra("sms_body", wish)) }
                         }
@@ -761,7 +765,7 @@ private fun PlanDialog(p: Person, onClose: (String?) -> Unit) {
     AlertDialog(onDismissRequest = { onClose(null) }, title = { Text(t("Plan with") + " " + p.given.ifEmpty { p.name }) },
         text = {
             Column(Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     ContactBook.PlanKind.values().forEach { k -> HChip(t(k.title), kind == k) {
                         kind = k; if (k != ContactBook.PlanKind.CALL && travel == null && address != null) askLocation.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
                     } }

@@ -153,7 +153,7 @@ class UntangleReceiver : BroadcastReceiver() {
 private suspend fun readText(ctx: Context, uri: Uri): String {
     val bmp = withContext(Dispatchers.IO) { SafeBitmap.decode(ctx, uri, 2600) } ?: return ""
     val r = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
-    return try { r.process(InputImage.fromBitmap(bmp, 0)).await().textBlocks.joinToString("\n") { it.text } } catch (_: Throwable) { "" } finally { r.close() }
+    return try { com.handytools.app.tools.ReadingOrder.of(r.process(InputImage.fromBitmap(bmp, 0)).await()) } catch (_: Throwable) { "" } finally { r.close() }
 }
 
 /**
@@ -175,6 +175,10 @@ fun UntangleScreen() {
     var card by remember { mutableStateOf<Bitmap?>(null) }
     var tick by remember { mutableStateOf(LocalDateTime.now()) }
     LaunchedEffect(Unit) { while (true) { delay(30_000); tick = LocalDateTime.now() } }
+    // Today's plan and what was typed are there again after the app has been closed.
+    val kept = remember { ctx.getSharedPreferences("untangle", 0) }
+    LaunchedEffect(Unit) { if (s.plan == null && s.input.isEmpty()) PlanKept.read(kept.getString("day", "").orEmpty()).let { (words, plan) -> s.input = words; s.plan = plan } }
+    LaunchedEffect(s.input, s.plan) { delay(400); kept.edit().putString("day", PlanKept.write(s.input, s.plan)).apply() }
     LaunchedEffect(Unit) { if (s.plan == null && DayPlan.isLate(LocalDateTime.now())) s.startIn = DayPlan.TOMORROW }
 
     val voice = remember { AskDictation(ctx) { words -> s.input = words } }
@@ -217,7 +221,7 @@ fun UntangleScreen() {
             else s.input = if (s.input.isEmpty()) text else s.input + "\n" + text
         }
     }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { u -> if (u != null) readShot(u) }
+    val picker = com.handytools.app.tools.rememberLinePhotos(busy = { reading }) { u -> if (u != null) readShot(u) }
 
     PowerToolPage("untangle", compactHeader = s.plan != null) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -390,7 +394,7 @@ private fun StepCard(st: DayPlan.Step, current: Boolean, expanded: Boolean, onTo
                     }
                 }
                 Text("✨ " + t(st.feel), fontSize = 12.sp, fontStyle = FontStyle.Italic, color = MaterialTheme.colorScheme.onSurface)
-                if (st.status != DayPlan.Status.DONE) Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                if (st.status != DayPlan.Status.DONE) com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                     HChip("Done", false, onClick = onDone)
                     HChip("+10 min", false, onClick = onMore)
                     TextButton(onSkip) { Text(t("Skip"), color = HandyColors.Accent) }

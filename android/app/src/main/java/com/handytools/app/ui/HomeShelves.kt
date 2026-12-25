@@ -97,12 +97,19 @@ object HomeShelves {
     data class Loved(val route: String, val title: String, val hint: String, val color: Long)
     val mostLoved = listOf(
         Loved("videofx", "Add effects to a video", "Funny faces, music", 0xFF8B5CF6),
-        Loved("findphone", "Whistle to find your phone", "Even on silent", 0xFF14B8A6),
+        Loved("findphone", "Find a lost phone", "Whistle, even on silent", 0xFF14B8A6),
         Loved("cleanup", "Free up space", "Duplicates, big videos", 0xFF3B82F6),
         Loved("safety", "Is this a scam?", "Spot fake links", 0xFFEF4444),
         Loved("fixit", "Fix a problem", "Photo of it → the fix", 0xFFF97316),
         Loved("collage", "Make a collage", "Many photos, one", 0xFFEC4899),
     )
+
+    /** Home's three tiles: what the person said they want help with first (two of its tools), then the most loved. */
+    fun lovedFor(tab: String?): List<Loved> {
+        val shelf = tabs(true).firstOrNull { it.id == tab } ?: return mostLoved.take(3)
+        val theirs = shelf.tools.filter { r -> r !in onHome }.take(2).map { r -> mostLoved.firstOrNull { it.route == r } ?: Loved(r, titleOn(shelf.id, r) ?: r, ALL_TOOLS.firstOrNull { it.route == r }?.blurb.orEmpty(), colors[shelf.id] ?: 0xFF8B5CF6) }
+        return (theirs + mostLoved.filter { m -> theirs.none { it.route == m.route } }).take(3)
+    }
 
     /** "Try something new" (Manan, 12 Dec: no greeting — show a tool they haven't used that would help them): helpful
      *  everyday tools, best first, with the one line that says why. Most loved ones aren't repeated here. */
@@ -127,8 +134,6 @@ object HomeShelves {
         return if (fresh.isEmpty()) null else fresh[Math.floorMod(day, fresh.size)]
     }
 
-    val business = Shelf("business", "Business", "Invoices, expenses, customers and QR codes", emptyList())
-
     /** One Business tile: a job that opens a tool. Every one says a job no other tile says. */
     data class BusinessJob(val id: String, val title: String, val route: String)
     val businessJobs: List<BusinessJob> = listOf(
@@ -141,6 +146,10 @@ object HomeShelves {
         BusinessJob("reviewqr", "Make a QR code", "codes"),
         BusinessJob("product", "Product photo to sell", "media"),
     )
+    /** The Business tab: its jobs' tools, the same ones and in the same order as the iPhone's. */
+    val business = Shelf("business", "Business", "Invoices, expenses, customers and QR codes", businessJobs.map { it.route })
+    /** What a tool is called on a shelf: on Business, the business job ("Log an expense", not "Keep receipts"). */
+    fun titleOn(shelf: String, route: String): String? = if (shelf == "business") businessJobs.firstOrNull { it.route == route }?.title else jobName(route)
     /** Tools whose only tile is on the Business tab. */
     val businessTools: Set<String> get() = businessJobs.map { it.route }.toSet() - all.flatMap { it.tools }.toSet()
 

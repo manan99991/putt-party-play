@@ -21,7 +21,7 @@ android {
         // Auto-incrementing versionCode from the CI run number so every uploaded bundle is unique
         // and strictly increasing (Play rejects reused codes; a stale code leaves old bundles active).
         versionCode = (System.getenv("VERSION_CODE")?.toIntOrNull() ?: 3)
-        versionName = "1.0.24"
+        versionName = "1.0.25"
 
         // INTERNAL TESTING ONLY: -PinternalUnlock=true makes every install behave as Tenzy Pro —
         // no ads, no quotas, no paywall — so testers exercise every tool at full. Defaults to
@@ -153,6 +153,7 @@ dependencies {
     implementation("androidx.media3:media3-transformer:1.5.1")
     implementation("androidx.media3:media3-effect:1.5.1")
     implementation("androidx.media3:media3-common:1.5.1")
+    implementation("androidx.media3:media3-muxer:1.5.1")   // comes with transformer; VideoJob counts what is written through it
     implementation("androidx.exifinterface:exifinterface:1.3.7")
     // Word Finder: PDF text extraction on-device
     implementation("com.tom-roush:pdfbox-android:2.0.27.0")

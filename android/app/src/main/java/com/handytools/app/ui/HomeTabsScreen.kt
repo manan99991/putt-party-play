@@ -1,5 +1,6 @@
 package com.handytools.app.ui
 
+import androidx.compose.foundation.layout.navigationBarsPadding
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -13,6 +14,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
@@ -164,15 +166,15 @@ object ForYouAndroid {
         first?.let { out += it }
         // The invoice a customer is most overdue on (Business, 23 Nov) comes before the car.
         invoices.filter { it.overdue(now) }.minByOrNull { it.due ?: now }?.let { d ->
-            out += Card("invoice-${d.id}", if (d.who.isEmpty()) "${d.number} isn't paid yet" else "${d.who} hasn't paid yet",
+            out += Card("invoice-${d.id}", if (d.who.isEmpty()) com.handytools.app.I18n.f("%@ isn't paid yet", d.number) else com.handytools.app.I18n.f("%@ hasn't paid yet", d.who),
                 "${d.currency}${"%,.2f".format(d.total)} · ${d.number}", "See unpaid", "invoice", "invoice")
         }
         if (parkedAt != null && parkedAt > 0 && now - parkedAt < 48L * 3600_000) {
             val mins = ((now - parkedAt) / 60_000).toInt()
             val ago = when {
                 mins < 1 -> "Parked just now"
-                mins < 60 -> "Parked $mins min ago"
-                mins < 24 * 60 -> "Parked ${mins / 60} h ago"
+                mins < 60 -> com.handytools.app.I18n.f("Parked %@ min ago", mins)
+                mins < 24 * 60 -> com.handytools.app.I18n.f("Parked %@ h ago", mins / 60)
                 else -> "Parked yesterday"
             }
             out += Card("car-$parkedAt", "Your car is saved", ago, "Find it", "parked", "car")
@@ -203,7 +205,7 @@ private fun tabIcon(id: String): ImageVector = when (id) {
 
 /** Icons for routes that aren't in the tool catalog (they open their own screens). */
 /** The 3D art for a tool, shared with the iPhone (ToolArt), when it has one. */
-private val ART = HealthTools.art + mapOf(
+internal val ART = HealthTools.art + mapOf(
     "videofx" to "celebrate", "funny" to "funny", "beatreel" to "beatreel", "trailer" to "trailer", "animate" to "animate", "gifmaker" to "video",
     "post" to "post", "findphone" to "findphone", "cleanup" to "cleaner", "safety" to "shield", "fixit" to "fixit", "collage" to "collage",
     "meme" to "meme", "comicstrip" to "comicstrip", "faceemoji" to "faceemoji", "media" to "studio", "scrubber" to "scrub", "stitch" to "stitch",
@@ -220,7 +222,7 @@ private val ART = HealthTools.art + mapOf(
 )
 
 @Composable
-private fun artRes(key: String?): Int {
+internal fun artRes(key: String?): Int {
     val ctx = LocalContext.current
     return remember(key) { if (key == null) 0 else ctx.resources.getIdentifier("art_" + key.replace('-', '_'), "drawable", ctx.packageName) }
 }
@@ -231,7 +233,7 @@ private fun routeTint(route: String, fallback: Color): Color =
         ?: if (fallback != Color.Unspecified) fallback else Color(0xFF7B5CFF)
 
 /** One icon set for every tile (12 Dec: Home mixed flat outlines, 3D pictures and a bare "P"). */
-private fun routeIcon(route: String): ImageVector? = when (route) {
+internal fun routeIcon(route: String): ImageVector? = when (route) {
     "fixit" -> Icons.Outlined.Build
     "parksign" -> Icons.Outlined.LocalParking
     "docs" -> Icons.Outlined.DocumentScanner
@@ -354,8 +356,8 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
         Spacer(Modifier.height(HandyTokens.Space8))
         // Tenzy's mark and name (the Figma design, 12 Dec; no greeting — Manan, 12 Dec).
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(30.dp).clip(RoundedCornerShape(9.dp)).background(Brush.linearGradient(listOf(Color(0xFFD2FF3A), Color(0xFF7B5CFF)))),
-                contentAlignment = Alignment.Center) { Icon(Icons.Outlined.AutoAwesome, null, tint = Color(0xFF14112B), modifier = Modifier.size(18.dp)) }
+            Box(Modifier.size(34.dp).clip(RoundedCornerShape(9.dp)).background(Color(0xFF12180F)), contentAlignment = Alignment.Center) {
+                androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(com.handytools.app.R.drawable.tenzy_mark), null, Modifier.size(32.dp)) }
             Spacer(Modifier.width(8.dp))
             Column {
                 Text("Tenzy", fontWeight = FontWeight.Bold, fontSize = 17.sp, color = MaterialTheme.colorScheme.onBackground, lineHeight = 18.sp)
@@ -372,8 +374,8 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
             val said = query.trim()
             if (said.isEmpty()) return
             if (NotYet.of(said) != null) return               // the card under the box already says it isn't here yet
-            ReminderWords.parse(said)?.let { r ->
-                val set = OwnReminders.from(r); OwnReminders.add(ctx, set); reminderSet = set; query = ""; return
+            ReminderWords.asked(said)?.let { r ->
+                OwnReminders.set(ctx, r) { reminderSet = it; query = "" }; return
             }
             onBuild(said)
         }
@@ -386,7 +388,7 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 TextField(
                     value = query, onValueChange = { query = it },
-                    placeholder = { Text(I18n.t("What do you need?"), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                    placeholder = { Text(I18n.t("What do you need?"), maxLines = 2, overflow = TextOverflow.Ellipsis) },
                     trailingIcon = { if (query.isNotEmpty()) IconButton(onClick = { query = "" }) { Icon(Icons.Outlined.Close, I18n.t("Clear")) } },
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Go), keyboardActions = KeyboardActions(onGo = { build() }),
                     singleLine = true,
@@ -409,8 +411,7 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
                 Box(Modifier.size(44.dp).clip(CircleShape).background(Color(0xFF7B5CFF)).clickable { onOpen("procam") }.testTag("home-camera"),
                     contentAlignment = Alignment.Center) { Icon(Icons.Outlined.CameraAlt, I18n.t("Camera"), tint = Color.White) }
             }
-            if (query.isEmpty()) Text(I18n.t("Fix a problem, find a photo, explain a bill, remind me…"), fontSize = 12.sp, color = Handy.palette.textSecondary,
-                maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 16.dp, end = 8.dp))
+            if (query.isEmpty()) Text(I18n.t("Fix a problem, find a photo, explain a bill"), fontSize = 12.sp, color = Handy.palette.textSecondary, modifier = Modifier.padding(start = 16.dp, end = 8.dp))
         }
         Spacer(Modifier.height(HandyTokens.Space8))
 
@@ -420,7 +421,7 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
             val results = remember(query) { HomeSearch.find(query, com.handytools.app.tools.builder.ChainStore.load(ctx)) }
             // Asked for something this version doesn't have: say so plainly, with a way to tell the developer.
             NotYet.of(query)?.let { NotYetCard(it, query); return@Column }
-            val remind = ReminderWords.parse(query) != null
+            val remind = ReminderWords.asked(query) != null
             // First, the whole sentence: set it as a reminder, or build a tool that does it.
             Row(
                 Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f))
@@ -434,7 +435,7 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
                 Icon(Icons.Outlined.ChevronRight, null, tint = Handy.palette.textSecondary)
             }
             Spacer(Modifier.height(HandyTokens.Space8))
-            if (results.isEmpty()) {
+            if (results.isEmpty() && remind) Unit else if (results.isEmpty()) {
                 Text(I18n.t("No tool does that yet."), color = Handy.palette.textSecondary, modifier = Modifier.padding(top = HandyTokens.Space12))
             } else {
                 // The keyboard is open here: the list ends above it, so the last match can be reached.
@@ -454,7 +455,7 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
         // so the whole page lands inside a normal phone; verticalScroll stays only as the fallback for genuinely small
         // screens (iPhone parity — FitSteps scales to fit and falls back to scrolling only when it can't), so every tool
         // stays reachable and nothing is clipped.
-        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(if (roomy()) 12.dp else 6.dp)) {
             HomeSection("Start with what you have")
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 HaveTile("Photo", Icons.Outlined.Image, Color(0xFFD9F99D), Color(0xFF3F6212), Modifier.weight(1f)) { pickPhotos.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
@@ -468,19 +469,28 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
             HomeSection("Today for you")
             var todayTick by remember { mutableStateOf(0) }
             val parkedAt = remember(todayTick) { ForYouAndroid.parkedAt(ctx) }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            // Side by side; one under the other once the text is large, so no word is ever broken.
+            val car: @Composable (Modifier) -> Unit = { m ->
                 TodayCard(
-                    art = "gpsdash", tint = Color(0xFF3B82F6), modifier = Modifier.weight(1.25f).testTag("today-car"),
+                    art = "gpsdash", tint = Color(0xFF3B82F6), modifier = m.testTag("today-car"),
                     title = if (parkedAt != null) I18n.t("Your car is parked") else I18n.t("Find my car"),
                     line = if (parkedAt != null) android.text.format.DateUtils.getRelativeTimeSpanString(parkedAt).toString() else I18n.t("Save where you parked"),
                     button = if (parkedAt != null) I18n.t("Show the way") else I18n.t("Save spot"),
                 ) { onOpen("parked") }
-                if (HealthTools.ON) HealthTools.HomeCard(todayTick, Modifier.weight(1f), { todayTick++ }, onOpen)
+            }
+            val second: @Composable (Modifier) -> Unit = { m ->
+                if (HealthTools.ON) HealthTools.HomeCard(todayTick, m, { todayTick++ }, onOpen)
                 else TodayCard(
-                    art = "untangle", tint = Color(0xFFF97316), modifier = Modifier.weight(1f).testTag("today-plan"),
-                    title = I18n.t("Plan my day"), line = I18n.t("Put today in order"), button = I18n.t("Start"),
+                    art = "untangle", tint = Color(0xFFF97316), modifier = m.testTag("today-plan"),
+                    title = I18n.t("Plan my day"), line = I18n.t("Put today in order"), button = I18n.t("Start"), route = "untangle",
                 ) { onOpen("untangle") }
             }
+            if (largeWords()) Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { car(Modifier.fillMaxWidth()); second(Modifier.fillMaxWidth()) }
+            else Row(Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                car(Modifier.weight(1.25f)); second(Modifier.weight(1f))
+            }
+            // A job that finished while its page was closed: a small line, under what's always here.
+            com.handytools.app.tools.ReadyLine { onOpen(it) }
             // One more card at most (iPhone parity): Home stays one screen without scrolling, so the extra "for you"
             // cards are capped to the single most useful one rather than stacking and pushing the grid off-screen.
             cards.filter { it.kind != "car" && it.kind !in HealthTools.cardLooks }.take(1).let { extra -> if (extra.isNotEmpty()) {
@@ -499,18 +509,20 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
                     color = MaterialTheme.colorScheme.onBackground, maxLines = 1)
                 Row(Modifier.clip(RoundedCornerShape(8.dp)).clickable(onClick = onSeeAll).heightIn(min = 40.dp).padding(horizontal = 6.dp).testTag("home-browse"),
                     verticalAlignment = Alignment.CenterVertically) {
-                    Text(I18n.t("All helpers"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary, maxLines = 1)
+                    Text(I18n.t("All helpers"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary, maxLines = 2)
                     Icon(Icons.Outlined.ChevronRight, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
                 }
             }
             val premium = com.handytools.app.ToolsOpen.watch()
+            val loved = remember(business) { HomeShelves.lovedFor(prefs.getString(HomeShelves.TAB_KEY, null)?.takeIf { it != "business" || business } ?: if (business) "business" else null) }
             // Three, one row (as on the iPhone since 21 Dec): Home stays on one screen. The rest are under All helpers.
-            HomeShelves.mostLoved.take(3).chunked(3).forEach { row ->
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            val across = if (largeWords()) 1 else 3
+            loved.chunked(across).forEach { row ->
+                Row(Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     row.forEach { m ->
                         LovedTile(m, locked = !premium && ToolGate.isPro(m.route), modifier = Modifier.weight(1f)) { onOpen(m.route) }
                     }
-                    repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
+                    repeat(across - row.size) { Spacer(Modifier.weight(1f)) }
                 }
             }
 
@@ -520,16 +532,16 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
                 Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp))
                     .background(Brush.linearGradient(listOf(Color(0xFF7B5CFF).copy(alpha = 0.35f), MaterialTheme.colorScheme.surface)))
                     .border(1.dp, Color(0xFF7B5CFF).copy(alpha = 0.45f), RoundedCornerShape(18.dp)).clickable { onOpen(t.route) }
-                    .padding(horizontal = 12.dp, vertical = 8.dp).testTag("home-try"), verticalAlignment = Alignment.CenterVertically) {
+                    .padding(horizontal = 12.dp, vertical = if (roomy()) 14.dp else 8.dp).testTag("home-try"), verticalAlignment = Alignment.CenterVertically) {
                     val res = artRes(t.art)
                     if (res != 0) Image(painterResource(res), null, Modifier.size(46.dp))
                     Spacer(Modifier.width(10.dp))
                     Column(Modifier.weight(1f)) {
-                        Text(I18n.t("Try something new"), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary, maxLines = 1)
-                        Text(I18n.t(t.title), fontSize = 15.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        Text(I18n.t(t.why), fontSize = 12.sp, color = Handy.palette.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(I18n.t("Try something new"), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+                        Text(I18n.t(t.title), fontSize = 15.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
+                        Text(I18n.t(t.why), fontSize = 12.sp, lineHeight = 15.sp, color = Handy.palette.textSecondary)
                     }
-                    Text(I18n.t("Try it"), fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = HandyColors.OnAccent, maxLines = 1,
+                    Text(I18n.t("Try it"), fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = HandyColors.OnAccent, maxLines = 2,
                         modifier = Modifier.clip(RoundedCornerShape(50)).background(MaterialTheme.colorScheme.primary).padding(horizontal = 14.dp, vertical = 8.dp))
                 }
             }
@@ -551,6 +563,7 @@ fun AllHelpersScreen(onOpen: (String) -> Unit, onBack: () -> Unit) {
     val tabs = HomeShelves.tabs(business)
     var query by remember { mutableStateOf("") }
     // 13 Dec, the Figma All helpers: the sections as cards first; a section's helpers show only once it is tapped.
+    var reminder by remember { mutableStateOf<OwnReminders.Reminder?>(null) }
     var open by remember { mutableStateOf<String?>(null) }
     val count = remember(tabs) { tabs.flatMap { it.tools }.toSet().size }
     Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = HandyTokens.Gutter)) {
@@ -573,7 +586,7 @@ fun AllHelpersScreen(onOpen: (String) -> Unit, onBack: () -> Unit) {
         Spacer(Modifier.height(HandyTokens.Space12))
         TextField(
             value = query, onValueChange = { query = it },
-            placeholder = { Text(I18n.t("Find a helper"), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            placeholder = { Text(I18n.t("Find a helper"), maxLines = 2, overflow = TextOverflow.Ellipsis) },
             leadingIcon = { Icon(Icons.Outlined.Search, null, tint = Handy.palette.textSecondary) },
             trailingIcon = { if (query.isNotEmpty()) IconButton(onClick = { query = "" }) { Icon(Icons.Outlined.Close, I18n.t("Clear")) } },
             singleLine = true, shape = RoundedCornerShape(50),
@@ -585,17 +598,20 @@ fun AllHelpersScreen(onOpen: (String) -> Unit, onBack: () -> Unit) {
         )
         Spacer(Modifier.height(HandyTokens.Space12))
         val shelf = tabs.firstOrNull { it.id == open }
-        LazyColumn(Modifier.fillMaxSize().imePadding(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        LazyColumn(Modifier.fillMaxSize().navigationBarsPadding().imePadding(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            reminder?.let { r -> item { ReminderSetCard(r) { reminder = null } } }
             if (query.isNotBlank()) {
                 val found = HomeSearch.find(query, com.handytools.app.tools.builder.ChainStore.load(ctx))
-                if (found.isEmpty()) item { Text(I18n.t("No tool does that yet."), color = Handy.palette.textSecondary, modifier = Modifier.padding(top = HandyTokens.Space12)) }
+                val said = ReminderWords.asked(query)
+                if (said != null) item { HPrimaryButton("Set this reminder", Modifier.testTag("allhelpers-remind")) { OwnReminders.set(ctx, said) { reminder = it; query = "" } } }
+                else if (found.isEmpty()) item { Text(I18n.t("No tool does that yet."), color = Handy.palette.textSecondary, modifier = Modifier.padding(top = HandyTokens.Space12)) }
                 items(found, key = { "q-" + it.key }) { h -> HitRow(h, onOpen) }
             } else if (shelf != null) {
                 item(key = "h-" + shelf.id) {
                     Text(I18n.t(shelf.title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold,
                         color = Color(HomeShelves.colors[shelf.id] ?: 0xFF7B5CFF))
                 }
-                items(shelf.tools.mapNotNull { id -> ALL_TOOLS.firstOrNull { it.route == id } }, key = { shelf.id + "-" + it.route }) { t -> ResultRow(t) { onOpen(t.route) } }
+                items(shelf.tools.mapNotNull { id -> ALL_TOOLS.firstOrNull { it.route == id } }, key = { shelf.id + "-" + it.route }) { t -> ResultRow(t, HomeShelves.titleOn(shelf.id, t.route)) { onOpen(t.route) } }
             } else {
                 items(tabs.chunked(2), key = { row -> row.joinToString { it.id } }) { row ->
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -614,7 +630,7 @@ fun AllHelpersScreen(onOpen: (String) -> Unit, onBack: () -> Unit) {
 private fun CategoryCard(sh: HomeShelves.Shelf, modifier: Modifier, onClick: () -> Unit) {
     val tint = Color(HomeShelves.colors[sh.id] ?: 0xFF7B5CFF)
     val art = artRes(categoryArt[sh.id])
-    Column(modifier.height(118.dp).glass(20.dp, tint = tint).clickable(onClick = onClick).testTag("tab-${sh.id}")
+    Column(modifier.heightIn(min = 118.dp).glass(20.dp, tint = tint).clickable(onClick = onClick).testTag("tab-${sh.id}")
         .semantics(mergeDescendants = true) { contentDescription = I18n.t(sh.title) + ", " + I18n.f("%d helpers", sh.tools.size) }
         .padding(12.dp), verticalArrangement = Arrangement.SpaceBetween) {
         if (art != 0) Image(painterResource(art), null, Modifier.size(58.dp))
@@ -623,7 +639,7 @@ private fun CategoryCard(sh: HomeShelves.Shelf, modifier: Modifier, onClick: () 
         }
         Row(verticalAlignment = Alignment.Bottom) {
             Column(Modifier.weight(1f)) {
-                Text(I18n.t(sh.title), fontSize = 16.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                WholeWords(I18n.t(sh.title), style = MaterialTheme.typography.bodyLarge.copy(fontSize = 16.sp, fontWeight = FontWeight.Bold), color = MaterialTheme.colorScheme.onBackground, maxLines = 2)
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.size(6.dp).clip(CircleShape).background(HandyColors.Accent))
                     Spacer(Modifier.width(4.dp))
@@ -672,7 +688,7 @@ private fun TabChip(s: HomeShelves.Shelf, selected: Boolean, modifier: Modifier,
             Icon(tabIcon(s.id), null, tint = if (selected) Color.White else tint, modifier = Modifier.size(18.dp))
         }
         Spacer(Modifier.height(4.dp))
-        Text(I18n.t(s.title), fontSize = 12.sp, lineHeight = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis,
+        Text(I18n.t(s.title), fontSize = 12.sp, lineHeight = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis,
             textAlign = TextAlign.Center, color = if (selected) Color.White else MaterialTheme.colorScheme.onSurface)
     }
 }
@@ -715,9 +731,9 @@ private fun ForYouCard(c: ForYouAndroid.Card, onAct: () -> Unit, onNotNow: () ->
         }
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
-            Text(I18n.t(c.title), fontWeight = FontWeight.SemiBold, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
+            Text(I18n.t(c.title), fontWeight = FontWeight.SemiBold, fontSize = 15.sp, maxLines = 2, overflow = TextOverflow.Ellipsis,
                 color = MaterialTheme.colorScheme.onSurface)
-            Text(I18n.t(c.why), fontSize = 12.sp, color = Handy.palette.textSecondary, maxLines = 1)
+            Text(I18n.t(c.why), fontSize = 12.sp, color = Handy.palette.textSecondary, maxLines = 2)
         }
         Text(I18n.t(c.button), fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = HandyColors.OnAccent, textAlign = TextAlign.Center,
             modifier = Modifier.clip(RoundedCornerShape(50)).background(MaterialTheme.colorScheme.primary).clickable(onClick = onAct)
@@ -751,7 +767,7 @@ private fun HitRow(h: HomeSearch.Hit, onOpen: (String) -> Unit) = when (h) {
 }
 
 @Composable
-private fun ResultRow(t: HTool, onClick: () -> Unit) {
+private fun ResultRow(t: HTool, title: String? = null, onClick: () -> Unit) {
     Row(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable(onClick = onClick).padding(vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -764,9 +780,10 @@ private fun ResultRow(t: HTool, onClick: () -> Unit) {
         }
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
-            Text(I18n.t(HomeShelves.jobName(t.route) ?: t.name), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground)
+            Text(I18n.t(title ?: HomeShelves.jobName(t.route) ?: t.name), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground)
             Text(I18n.t(t.blurb), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
         }
+        if (ToolGate.isPro(t.route)) ProMark()
         Icon(Icons.Outlined.ChevronRight, null, tint = Handy.palette.textSecondary)
     }
 }
@@ -776,23 +793,11 @@ private fun ResultRow(t: HTool, onClick: () -> Unit) {
 fun BusinessSwitchRow() {
     val ctx = LocalContext.current
     var on by remember { mutableStateOf(HomeShelves.businessOn(ctx)) }
-    Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable {
-            on = !on; HomeShelves.setBusiness(ctx, on)
-        }.testTag("settings-business").padding(vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Icon(Icons.Outlined.Work, null, tint = MaterialTheme.colorScheme.primary)
-        Spacer(Modifier.width(12.dp))
-        Column(Modifier.weight(1f)) {
-            Text(I18n.t("I run a small business"), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onBackground)
-            Text(I18n.t("Adds a Business tab to Home: invoices, expenses, customers and QR codes."),
-                style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
-        }
-        androidx.compose.material3.Switch(checked = on, onCheckedChange = { on = it; HomeShelves.setBusiness(ctx, it) })
-    }
+    fun set(v: Boolean) { on = v; HomeShelves.setBusiness(ctx, v) }
+    // The same tile, indent and size as the rows above it.
+    Row2(Icons.Outlined.Work, 0xFFF97316, I18n.t("I run a small business"), I18n.t("Invoices, expenses, customers"), modifier = Modifier.testTag("settings-business"),
+        trailing = { androidx.compose.material3.Switch(checked = on, onCheckedChange = { set(it) }) }) { set(!on) }
 }
-
 
 /** A picked file waiting for "What would you like to do?" (Home › Start with what you have). */
 object HomeHandoff {
@@ -805,38 +810,45 @@ object HomeHandoff {
 
 @Composable
 private fun HomeSection(title: String) {
-    Text(I18n.t(title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground, maxLines = 1)
+    Text(I18n.t(title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground, maxLines = 2)
 }
 
 /** One of the five "Start with what you have" tiles: a soft pastel square, its icon and a one-word name. */
 @Composable
 private fun HaveTile(label: String, icon: ImageVector, bg: Color, ink: Color, modifier: Modifier, onClick: () -> Unit) {
-    Column(modifier.height(56.dp).clip(RoundedCornerShape(16.dp)).background(bg).clickable(onClick = onClick)
+    Column(modifier.heightIn(min = 56.dp).clip(RoundedCornerShape(16.dp)).background(bg).clickable(onClick = onClick)
         .testTag("home-have-${label.lowercase()}").semantics { contentDescription = I18n.t(label) },
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
         Icon(icon, null, tint = ink, modifier = Modifier.size(24.dp))
         Spacer(Modifier.height(2.dp))
-        Text(I18n.t(label), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = ink, maxLines = 1)
+        WholeWords(I18n.t(label), Modifier.padding(horizontal = 2.dp), MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, fontWeight = FontWeight.SemiBold), ink, maxLines = 1)
     }
 }
+
+/** A tall phone has room under Home's rows: they grow to use it. */
+@Composable
+private fun largeWords(): Boolean = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.25f
+
+@Composable
+private fun roomy(): Boolean = androidx.compose.ui.platform.LocalConfiguration.current.let { it.screenHeightDp >= 760 && it.fontScale < 1.2f }
 
 /** A "Most loved" tile: a big colourful badge, the job in plain words, a one-line hint, and a lock for Pro. */
 @Composable
 private fun LovedTile(m: HomeShelves.Loved, locked: Boolean, modifier: Modifier, onClick: () -> Unit) {
     val tint = Color(m.color)
-    Box(modifier.height(104.dp).clip(RoundedCornerShape(18.dp))
+    Box(modifier.heightIn(min = if (roomy()) 138.dp else 104.dp).fillMaxHeight().clip(RoundedCornerShape(18.dp))
         .background(Brush.verticalGradient(listOf(tint.copy(alpha = 0.28f), MaterialTheme.colorScheme.surface)))
         .border(1.dp, tint.copy(alpha = 0.4f), RoundedCornerShape(18.dp)).clickable(onClick = onClick)
         .testTag("home-loved-${m.route}").semantics { contentDescription = I18n.t(m.title) }) {
-        Column(Modifier.fillMaxSize().padding(horizontal = 10.dp, vertical = 8.dp), verticalArrangement = Arrangement.SpaceBetween) {
+        Column(Modifier.fillMaxWidth().align(Alignment.BottomStart).padding(horizontal = 10.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             val art = artRes(ART[m.route])
-            if (art != 0) Image(painterResource(art), null, Modifier.size(42.dp))
+            if (art != 0) Image(painterResource(art), null, Modifier.size(if (roomy()) 58.dp else 42.dp))
             else Box(Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(Brush.linearGradient(listOf(tint, tint.copy(alpha = 0.7f)))),
                 contentAlignment = Alignment.Center) { Icon(routeIcon(m.route) ?: Icons.Outlined.AutoAwesome, null, tint = Color.White, modifier = Modifier.size(22.dp)) }
             Column {
-                Text(I18n.t(m.title), fontSize = 13.sp, fontWeight = FontWeight.Bold, lineHeight = 15.sp, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                Text(I18n.t(m.title), fontSize = 13.sp, fontWeight = FontWeight.Bold, lineHeight = 16.sp,
                     color = MaterialTheme.colorScheme.onSurface)
-                Text(I18n.t(m.hint), fontSize = 10.sp, lineHeight = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, color = Handy.palette.textSecondary)
+                Text(I18n.t(m.hint), fontSize = 11.sp, lineHeight = 13.sp, color = Handy.palette.textSecondary)
             }
         }
         // The Pro badge sits on the corner, over the card, so it is always one short pill.
@@ -850,8 +862,8 @@ private fun LovedTile(m: HomeShelves.Loved, locked: Boolean, modifier: Modifier,
 
 /** One "Today for you" card: the tool's 3D art, a title, one line and a lime action. */
 @Composable
-internal fun TodayCard(art: String, tint: Color, title: String, line: String, button: String, modifier: Modifier, onAct: () -> Unit) {
-    Column(modifier.height(96.dp).clip(RoundedCornerShape(18.dp))
+internal fun TodayCard(art: String, tint: Color, title: String, line: String, button: String, modifier: Modifier, /** The tool it opens, for its Pro mark. */ route: String? = null, onAct: () -> Unit) {
+    Column(modifier.heightIn(min = if (roomy()) 118.dp else 96.dp).fillMaxHeight().clip(RoundedCornerShape(18.dp))
         .background(Brush.linearGradient(listOf(tint.copy(alpha = 0.30f), MaterialTheme.colorScheme.surface)))
         .border(1.dp, tint.copy(alpha = 0.4f), RoundedCornerShape(18.dp)).clickable(onClick = onAct).padding(10.dp),
         verticalArrangement = Arrangement.SpaceBetween) {
@@ -860,11 +872,16 @@ internal fun TodayCard(art: String, tint: Color, title: String, line: String, bu
             if (res != 0) Image(painterResource(res), null, Modifier.size(40.dp))
             Spacer(Modifier.width(6.dp))
             Column(Modifier.weight(1f)) {
-                Text(title, fontWeight = FontWeight.Bold, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, color = MaterialTheme.colorScheme.onSurface)
-                Text(line, fontSize = 11.sp, maxLines = 2, overflow = TextOverflow.Ellipsis, color = Handy.palette.textSecondary, lineHeight = 13.sp)
+                WholeWords(title, style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold, fontSize = 14.sp), color = MaterialTheme.colorScheme.onSurface)
+                WholeWords(line, style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp), color = Handy.palette.textSecondary)
             }
         }
-        Text(button, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = HandyColors.OnAccent, maxLines = 1,
-            modifier = Modifier.clip(RoundedCornerShape(50)).background(MaterialTheme.colorScheme.primary).padding(horizontal = 14.dp, vertical = 6.dp))
+        // The Pro mark sits beside the button: beside the name it took its room, and "Medicines" broke in two.
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(button, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = HandyColors.OnAccent, maxLines = 1,
+                modifier = Modifier.clip(RoundedCornerShape(50)).background(MaterialTheme.colorScheme.primary).padding(horizontal = 14.dp, vertical = 6.dp))
+            Spacer(Modifier.weight(1f))
+            if (route != null && ToolGate.isPro(route)) ProMark()
+        }
     }
 }

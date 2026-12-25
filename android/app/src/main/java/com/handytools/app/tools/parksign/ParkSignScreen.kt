@@ -97,7 +97,7 @@ fun ParkSignScreen() {
         }
     }
     val camera = rememberCamera { run(it) }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { run(it) }
+    val picker = com.handytools.app.tools.rememberLinePhotos(busy = { busy }) { run(it) }
     val askNotes = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
 
     fun time(d: LocalDateTime): String =
@@ -126,7 +126,7 @@ fun ParkSignScreen() {
 
     PowerToolPage("parksign") {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            HPrimaryButton("Photograph the sign", modifier = Modifier.weight(1f)) { camera() }
+            HPrimaryButton("Take a photo", modifier = Modifier.weight(1f)) { camera() }
             HSecondaryButton("From Photos", modifier = Modifier.weight(1f)) { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
         }
         if (busy) Row(Modifier.padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically) {

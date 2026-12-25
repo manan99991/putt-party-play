@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -102,6 +103,8 @@ fun BulkShrinkScreen(kind: ShrinkKind, footer: @Composable () -> Unit = {}) {
     var reclaimed by remember { mutableStateOf(0L) }
     var note by remember { mutableStateOf<String?>(null) }
     var pendingKeep by remember { mutableStateOf<List<Pair<ShrinkEngine.Made, Boolean>>>(emptyList()) }
+    /** The copies saved for the question being asked. */
+    var added by remember { mutableStateOf<List<Uri>>(emptyList()) }
     var looking by remember { mutableStateOf<ShrinkEngine.Made?>(null) }; var lookingVideo by remember { mutableStateOf(false) }
     val drag = rememberDragSelect({ id -> picked.any { it.toString() == id } }) { id, on ->
         val u = Uri.parse(id); if (on) { if (u !in picked) picked.add(u) } else picked.remove(u)
@@ -118,9 +121,11 @@ fun BulkShrinkScreen(kind: ShrinkKind, footer: @Composable () -> Unit = {}) {
             pendingKeep.forEach { it.first.file.delete() }
             stage = "done"
         } else {
+            // They said no: the copies just added go again, or the phone would hold more than before. The choices stay, to try once more.
+            val back = added; added = emptyList()
+            scope.launch(Dispatchers.IO) { back.forEach { u -> runCatching { ctx.contentResolver.delete(u, null, null) } } }
             reclaimed = 0
-            note = I18n.t("Your originals were kept.") + " " + I18n.t("The smaller copies are in Photos too, next to them — delete either one in Photos.")
-            stage = "done"
+            note = I18n.t("Nothing was changed: your originals are as they were. Tap Keep to try again.")
         }
     }
 
@@ -141,8 +146,8 @@ fun BulkShrinkScreen(kind: ShrinkKind, footer: @Composable () -> Unit = {}) {
     }
     val perm = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { scan() }
     fun askAndScan() {
-        val p = if (Build.VERSION.SDK_INT >= 33) listOfNotNull(Manifest.permission.READ_MEDIA_IMAGES.takeIf { kind.photos }, Manifest.permission.READ_MEDIA_VIDEO.takeIf { kind.videos }).toTypedArray()
-                else arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE)
+        val p = if (Build.VERSION.SDK_INT >= 33) listOfNotNull(Manifest.permission.READ_MEDIA_IMAGES.takeIf { kind.photos }, Manifest.permission.READ_MEDIA_VIDEO.takeIf { kind.videos }, Manifest.permission.ACCESS_MEDIA_LOCATION).toTypedArray()
+                else listOfNotNull(Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.ACCESS_MEDIA_LOCATION.takeIf { Build.VERSION.SDK_INT >= 29 }).toTypedArray()
         perm.launch(p)
     }
 
@@ -158,7 +163,9 @@ fun BulkShrinkScreen(kind: ShrinkKind, footer: @Composable () -> Unit = {}) {
     fun keep() {
         val chosen = s.made.filter { it.first.keepNew }
         scope.launch {
-            val saved = withContext(Dispatchers.IO) { chosen.filter { ShrinkEngine.saveCopy(ctx, it.first, it.second) != null } }
+            note = null
+            val pairs = withContext(Dispatchers.IO) { chosen.mapNotNull { m -> ShrinkEngine.saveCopy(ctx, m.first, m.second)?.let { m to it } } }
+            val saved = pairs.map { it.first }; added = pairs.map { it.second }
             if (saved.isEmpty()) { note = I18n.t("Photos didn't take the new copies, so nothing changed. Try again."); return@launch }
             if (Build.VERSION.SDK_INT < 30) {
                 // Before Android 11 an app can't ask the phone to bin someone's photos: the new copies are saved and nothing is deleted.
@@ -176,13 +183,15 @@ fun BulkShrinkScreen(kind: ShrinkKind, footer: @Composable () -> Unit = {}) {
         when (stage) {
             "start" -> {
                 Text(I18n.t(when (kind) {
-                    ShrinkKind.BOTH -> "Scan your phone for the biggest photos and videos, shrink a whole batch at once, and get the space back. You see every before and after first, and the originals go to the bin for 30 days — nothing is deleted for good."
-                    ShrinkKind.VIDEOS -> "Each video is saved again about half the size, at its own picture size, then checked frame by frame. You see every one before you keep it."
-                    ShrinkKind.PHOTOS -> "JPEG photos are saved again with all their details (date, place, camera), then checked over the whole picture. Only copies that look the same and save real space are offered."
+                    ShrinkKind.BOTH -> "You see every before and after first. The originals stay in the trash for 30 days."
+                    ShrinkKind.VIDEOS -> "About half the size, checked frame by frame. You see each one before you keep it."
+                    ShrinkKind.PHOTOS -> "Smaller copies that look the same, with their date and place kept. You see each one before you keep it."
                 }),
                      color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodySmall)
+                Spacer(Modifier.height(14.dp))
                 HPrimaryButton(I18n.t(when (kind) { ShrinkKind.BOTH -> "Find the biggest photos & videos"; ShrinkKind.VIDEOS -> "Find big videos"; ShrinkKind.PHOTOS -> "Find big photos" }),
                     Modifier.fillMaxWidth().testTag("${kind.tag}-find")) { askAndScan() }
+                if (kind != ShrinkKind.BOTH) Spacer(Modifier.height(8.dp))
                 if (kind != ShrinkKind.BOTH) HSecondaryButton(I18n.t("Free up space in bulk (photos + videos)"), Modifier.fillMaxWidth()) { openTool?.invoke("reclaim") }
             }
             "picking" -> {
@@ -190,19 +199,20 @@ fun BulkShrinkScreen(kind: ShrinkKind, footer: @Composable () -> Unit = {}) {
                     Text(I18n.t("Nothing big enough to shrink — your photos and videos are already small."))
                     HSecondaryButton(I18n.t("Look again")) { scan() }
                 } else {
-                    Text("${found.size} ${I18n.t("items")} · ${Reclaim.human(found.sumOf { it.first.bytes })} ${I18n.t("in all")}", fontWeight = FontWeight.SemiBold)
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                        FilterChip(picked.size == minOf(20, found.size), { pickBiggest(20) }, { Text(I18n.t("Biggest 20")) }, modifier = Modifier.testTag("${kind.tag}-biggest20"))
-                        FilterChip(picked.size == minOf(50, found.size), { pickBiggest(50) }, { Text(I18n.t("Biggest 50")) })
+                    Text(I18n.t(if (found.size == 1) "1 photo or video" else "%@ photos and videos").replace("%@", "${found.size}") + " · ${Reclaim.human(found.sumOf { it.first.bytes })} ${I18n.t("in all")}", fontWeight = FontWeight.SemiBold)
+                    com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                        if (found.size > 20) FilterChip(picked.size == 20, { pickBiggest(20) }, { Text(I18n.t("Biggest 20")) }, modifier = Modifier.testTag("${kind.tag}-biggest20"))
+                        if (found.size > 50) FilterChip(picked.size == 50, { pickBiggest(50) }, { Text(I18n.t("Biggest 50")) })
                         TextButton({ if (picked.size == found.size) picked.clear() else { picked.clear(); picked.addAll(found.map { it.first.uri }) } }) {
                             Text(I18n.t(if (picked.size == found.size) "Pick none" else "Pick all"))
                         }
                     }
                     Column(Modifier.fillMaxWidth().dragSelectArea(drag)) { found.forEach { pair ->
                         val it = pair.first
-                        Row(Modifier.fillMaxWidth().dragSelectRow(drag, it.uri.toString()).clickable { if (it.uri in picked) picked.remove(it.uri) else picked.add(it.uri) }.testTag("${kind.tag}-pick"),
+                        Row(Modifier.fillMaxWidth().dragSelectRow(drag, it.uri.toString()).clickable { if (it.uri in picked) picked.remove(it.uri) else picked.add(it.uri) }.padding(vertical = 4.dp).testTag("${kind.tag}-pick"),
                             verticalAlignment = Alignment.CenterVertically) {
                             Checkbox(it.uri in picked, onCheckedChange = null)
+                            Spacer(Modifier.width(10.dp))
                             Thumb(it.uri)
                             Spacer(Modifier.width(10.dp))
                             Column {
@@ -211,12 +221,13 @@ fun BulkShrinkScreen(kind: ShrinkKind, footer: @Composable () -> Unit = {}) {
                             }
                         }
                     } }
+                    Spacer(Modifier.height(10.dp))
                     HPrimaryButton("${I18n.t("Shrink")} ${picked.size}", Modifier.fillMaxWidth().testTag("${kind.tag}-run"), enabled = picked.isNotEmpty()) { run() }
                 }
             }
             "working" -> {
                 Text("${I18n.t("Item")} ${s.current + 1} ${I18n.t("of")} ${s.total}", fontWeight = FontWeight.SemiBold)
-                LinearProgressIndicator(progress = { s.progress }, modifier = Modifier.fillMaxWidth())
+                com.handytools.app.ui.ThinBar(progress = { s.progress }, modifier = Modifier.fillMaxWidth())
                 Text("${(s.progress * 100).toInt()}%" + (if (s.etaMs > 0) " · " + timeLeft(s.etaMs) else ""), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                 Text(I18n.t("Keep going or leave — it carries on and tells you when it's done."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                 HSecondaryButton(I18n.t("Stop")) { s.cancel(); stage = "results"; note = I18n.t("Stopped. Here's what was finished.") }
@@ -225,11 +236,18 @@ fun BulkShrinkScreen(kind: ShrinkKind, footer: @Composable () -> Unit = {}) {
                 val total2 = Reclaim.summary(s.made.filter { it.first.keepNew }.map {
                     Reclaim.Outcome(it.first.item.uri.toString(), it.first.item.bytes, it.first.after, it.first.worstDb, it.second)
                 })
-                Text(if (s.made.isEmpty()) I18n.t("None of these could get smaller without a visible change, so they're left as they are.")
+                Text(if (s.made.isEmpty() && (s.couldnt > 0 || s.left.isNotEmpty())) I18n.t("Nothing was made smaller.") else if (s.made.isEmpty()) I18n.t("None of these could get smaller without a visible change, so they're left as they are.")
                      else I18n.t("You'll get back %@.").replace("%@", Reclaim.human(total2.reclaimed)), style = MaterialTheme.typography.titleMedium)
-                if (s.skipped > 0) Text("${s.skipped} ${I18n.t("left as they are — smaller copies would have looked different or saved too little.")}",
+                if (s.couldnt > 0) Text("${s.couldnt} ${I18n.t("left as they are — this phone couldn't make or check a smaller copy.")}",
                                       style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                if (s.skipped > s.couldnt + s.left.size) Text("${s.skipped - s.couldnt - s.left.size} ${I18n.t("left as they are — smaller copies would have looked different or saved too little.")}",
+                                      style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                // Each reason once, with the ones it's about.
+                s.left.groupBy({ it.second }, { it.first }).forEach { (why, names) ->
+                    Text(I18n.t(why) + " " + I18n.t("Left as it is:") + " " + names.take(4).joinToString(", ") + if (names.size > 4) " +${names.size - 4}" else "", Modifier.padding(top = 6.dp).testTag("${kind.tag}-left"), style = MaterialTheme.typography.bodyMedium)
+                }
                 s.made.forEachIndexed { i, m ->
+                    Spacer(Modifier.height(10.dp))
                     HCard(Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -251,22 +269,25 @@ fun BulkShrinkScreen(kind: ShrinkKind, footer: @Composable () -> Unit = {}) {
                     }
                 }
                 if (s.made.any { it.first.keepNew }) {
-                    HPrimaryButton("${I18n.t("Keep")} ${s.made.count { it.first.keepNew }} ${I18n.t("smaller copies")}", Modifier.fillMaxWidth().testTag("${kind.tag}-keep-all")) { keep() }
-                    Text(I18n.t("The new copies go next to the originals with the same date. Android then asks to move the originals to the bin — they stay there 30 days."),
+                    Spacer(Modifier.height(12.dp))
+                    HPrimaryButton(s.made.count { it.first.keepNew }.let { n -> if (n == 1) I18n.t("Keep the smaller copy") else "${I18n.t("Keep")} $n ${I18n.t("smaller copies")}" }, Modifier.fillMaxWidth().testTag("${kind.tag}-keep-all")) { keep() }
+                    Text(I18n.t("The new copies go next to the originals with the same date. Android then asks to move the originals to the trash — they stay there 30 days."),
                          style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                 }
+                Spacer(Modifier.height(10.dp))
                 HSecondaryButton(I18n.t("Start over")) { s.reset(); stage = "start" }
             }
             "done" -> {
                 if (reclaimed > 0) {
                     Text(I18n.t("Done — %@ reclaimed.").replace("%@", Reclaim.human(reclaimed)), style = MaterialTheme.typography.titleMedium, color = HandyColors.Accent)
-                    Text(I18n.t("The originals are in the phone's bin for 30 days, so you can get them back."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                    Text(I18n.t("The originals are in the phone's trash for 30 days, so you can get them back."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                 }
+                Spacer(Modifier.height(10.dp))
                 HSecondaryButton(I18n.t("Free up more")) { s.reset(); scan() }
             }
         }
         note?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
-        if (stage == "start" || stage == "done") footer()
+        if (stage == "start" || stage == "done") { Spacer(Modifier.height(10.dp)); footer() }
     }
     looking?.let { CompareSheet(it, lookingVideo) { looking = null } }
 }
@@ -295,7 +316,7 @@ private fun Thumb(uri: Uri, modifier: Modifier = Modifier) {
 fun CompareSheet(m: ShrinkEngine.Made, video: Boolean, onClose: () -> Unit) {
     val ctx = LocalContext.current
     var showNew by remember { mutableStateOf(true) }
-    androidx.compose.ui.window.Dialog(onClose, androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)) {
+    com.handytools.app.ui.SolidDialog(onClose, androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false), full = false) {
         androidx.compose.material3.Surface(Modifier.fillMaxWidth().padding(12.dp).testTag("shrink-compare"), shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surface) {
             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 WhichCopy(showNew) { showNew = it }

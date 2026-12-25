@@ -133,7 +133,7 @@ fun FindPhoneScreen() {
                 if (mode == FindPhoneService.Mode.RINGING) {
                     val thief = FindPhoneService.isThief(reason)
                     Text(if (thief) "🚨" else "📣", fontSize = 52.sp)
-                    Text(t(if (thief) (if (reason == "moved") "Someone picked up your phone." else "Someone unplugged your phone.") else "Here I am!"),
+                    Text(t(if (thief) (if (reason == "moved") com.handytools.app.I18n.t("Someone picked up your phone.") else com.handytools.app.I18n.t("Someone unplugged your phone.")) else com.handytools.app.I18n.t("Here I am!")),
                         style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
                     HPrimaryButton(if (thief) "Stop alarm" else "Found it") { found() }
                 } else {
@@ -153,7 +153,7 @@ fun FindPhoneScreen() {
             HCard { Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(t("Tenzy needs the microphone to hear you whistle."), fontWeight = FontWeight.SemiBold)
                 HSecondaryButton("Open Settings") {
-                    ctx.startActivity(android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", ctx.packageName, null)))
+                    com.handytools.app.ui.Outside.open(ctx, android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", ctx.packageName, null)))
                 }
             } }
         }
@@ -259,6 +259,7 @@ private fun LostScreenEditor(onClose: () -> Unit) {
     var photo by remember { mutableStateOf<Bitmap?>(null) }
     var done by remember { mutableStateOf<String?>(null) }
     val dm = ctx.resources.displayMetrics
+    // One only: it is the one picture behind the words on the lost-phone screen.
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri != null) photo = com.handytools.app.SafeBitmap.decode(ctx, uri, 2560)
         done = null

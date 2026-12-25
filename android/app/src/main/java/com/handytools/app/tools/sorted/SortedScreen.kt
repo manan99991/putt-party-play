@@ -75,17 +75,24 @@ fun SortedScreen() {
 
     fun usePhoto(uri: Uri?) {
         if (uri == null) return
-        val bmp = com.handytools.app.SafeBitmap.decode(ctx, uri) ?: return
         working = true; parsed = null; error = null
+        scope.launch {
+        val bmp = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { com.handytools.app.SafeBitmap.decode(ctx, uri) }
+        if (bmp == null) { working = false; error = "Couldn't open that image. Try another one."; return@launch }
         TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS).process(InputImage.fromBitmap(bmp, 0))
-            .addOnSuccessListener { working = false; text = TextFieldValue(it.text); if (it.text.isBlank()) error = "No readable text found in that image." else makeSense() }
+            .addOnSuccessListener { working = false; val words = com.handytools.app.tools.ReadingOrder.of(it); text = TextFieldValue(words); if (words.isBlank()) error = "No readable text found in that image." else makeSense() }
             .addOnFailureListener { working = false; error = "Couldn't read that document. Try another photo." }
+        }
     }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri -> usePhoto(uri) }
+    val picker = com.handytools.app.tools.rememberLinePhotos(busy = { working }) { uri -> usePhoto(uri) }
     val camera = com.handytools.app.ui.rememberCamera { usePhoto(it) }
 
-    PowerToolPage("sorted") {
-        HCard(Modifier.fillMaxWidth()) {
+    // Once it's read, the answer comes first and the words it came from fold away under one line.
+    var showWords by remember { mutableStateOf(false) }
+    PowerToolPage("sorted", compactHeader = parsed != null) {
+        com.handytools.app.tools.AskForWork(draft)
+        if (parsed != null) com.handytools.app.ui.HTextButton(com.handytools.app.I18n.t("Text that was read") + if (showWords) " ▲" else " ▼", Modifier.testTag("sorted-words")) { showWords = !showWords }
+        if (parsed == null || showWords) HCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp)) {
                 BasicTextField(value = text, onValueChange = { text = it }, modifier = Modifier.fillMaxWidth(),
                     textStyle = MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onSurface),
@@ -97,7 +104,7 @@ fun SortedScreen() {
         }
         Spacer(Modifier.size(8.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            HSecondaryButton("Photo", modifier = Modifier.weight(1f)) {
+            HPrimaryButton("Photo", modifier = Modifier.weight(1f)) {
                 picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
             }
             HSecondaryButton(com.handytools.app.I18n.t("Camera"), Modifier.weight(1f).testTag("tool-camera")) { camera() }
@@ -106,11 +113,10 @@ fun SortedScreen() {
             }
         }
 
-        if (text.text.trim().length >= 4) {
+        if (text.text.trim().length >= 4 && (parsed == null || showWords)) {
             Spacer(Modifier.size(8.dp))
-            HPrimaryButton("Make sense of it", enabled = !working, modifier = Modifier.fillMaxWidth()) {
-                makeSense()
-            }
+            if (parsed == null) HPrimaryButton("Make sense of it", enabled = !working, modifier = Modifier.fillMaxWidth()) { makeSense() }
+            else HSecondaryButton("Make sense of it", enabled = !working, modifier = Modifier.fillMaxWidth()) { makeSense() }
         }
         if (working) { Spacer(Modifier.size(12.dp)); Text(com.handytools.app.I18n.t("Reading it…"), color = Handy.palette.textSecondary) }
         error?.let { Spacer(Modifier.size(12.dp)); Text(com.handytools.app.I18n.t(it), color = com.handytools.app.ui.HandyColors.Danger, style = MaterialTheme.typography.bodySmall) }
@@ -174,7 +180,9 @@ fun SortedScreen() {
                 Spacer(Modifier.size(8.dp))
                 if (d.due != null) {
                     HSecondaryButton("Add to Calendar", modifier = Modifier.fillMaxWidth()) {
-                        val start = Calendar.getInstance().apply { set(d.due.year, d.due.monthValue - 1, d.due.dayOfMonth, 9, 0) }
+                        // The time the letter gives; nine in the morning when it gives none.
+                        val at = p.due?.toInstant()?.atZone(java.time.ZoneId.systemDefault())?.takeIf { it.toLocalDate() == d.due }?.toLocalTime()?.takeIf { it != java.time.LocalTime.MIDNIGHT } ?: java.time.LocalTime.of(9, 0)
+                        val start = Calendar.getInstance().apply { set(d.due.year, d.due.monthValue - 1, d.due.dayOfMonth, at.hour, at.minute, 0) }
                         val title = if (d.amount != null) "${d.title} — ${d.amount}" else d.title
                         val intent = Intent(Intent.ACTION_INSERT)
                             .setData(CalendarContract.Events.CONTENT_URI)
@@ -227,6 +235,6 @@ data class Parsed(val kind: String, val title: String, val amount: String?, val 
         val sb = StringBuilder("$kind: $title\n$summary")
         if (amount != null) sb.append("\nAmount: $amount")
         if (due != null) sb.append("\nDate: ${DateFormat.getDateInstance(DateFormat.FULL).format(due)}")
-        return sb.append("\n\n(Reading aid, not advice — Tenzy)").toString()
+        return sb.append(com.handytools.app.I18n.t("\n\n(Reading aid, not advice — Tenzy)")).toString()
     }
 }

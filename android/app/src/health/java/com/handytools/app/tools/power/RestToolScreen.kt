@@ -232,7 +232,7 @@ private fun MixCard() {
             }
             note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 12.sp, color = Color.White.copy(alpha = 0.85f)) }
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(t("Volume"), fontSize = 13.sp, color = Color.White.copy(alpha = 0.85f), modifier = Modifier.width(64.dp))
+                com.handytools.app.ui.WholeWords(t("Volume"), Modifier.width(64.dp), MaterialTheme.typography.bodyMedium.copy(fontSize = 13.sp), Color.White.copy(alpha = 0.85f), maxLines = 1)
                 Slider(value = volume, onValueChange = { RestAudio.setVolume(ctx, it) }, modifier = Modifier.weight(1f).semantics { contentDescription = t("Volume") },
                     colors = SliderDefaults.colors(thumbColor = Color.White, activeTrackColor = Color.White, inactiveTrackColor = Color.White.copy(alpha = 0.25f)))
             }
@@ -255,7 +255,7 @@ private fun TimerRow() {
             listOf(0, 15, 30, 45, 60, 90).forEach { m ->
                 val on = minutes == m
                 Box(Modifier.weight(1f).heightIn(min = 36.dp).clip(CircleShape).background(if (on) Color.White else Color.White.copy(alpha = 0.14f))
-                    .clickable { RestAudio.setTimer(ctx, m) }.semantics { contentDescription = (if (m == 0) t("Off") else "$m min") + if (on) ", " + t("selected") else "" }
+                    .clickable { RestAudio.setTimer(ctx, m) }.semantics { contentDescription = (if (m == 0) t("Off") else com.handytools.app.I18n.f("%@ min", m)) + if (on) ", " + t("selected") else "" }
                     .testTag("rest-timer-$m"), contentAlignment = Alignment.Center) {
                     Text(if (m == 0) t("Off") else "$m", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = if (on) Color(0xFF2A1F5C) else Color.White, maxLines = 1)
                 }
@@ -314,8 +314,8 @@ private fun MixTile(m: NoiseSynth.Mix) {
         .testTag("rest-mix-${m.id}").padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Icon(mixIcon(m.id), null, Modifier.size(20.dp), tint = Color.White)
         Spacer(Modifier.height(4.dp))
-        Text(t(m.title), fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 2)
-        Text(m.layers.joinToString(" · ") { t(it.first.title) }, fontSize = 10.sp, color = Color.White.copy(alpha = 0.82f), maxLines = 2)
+        com.handytools.app.ui.WholeWords(t(m.title), style = MaterialTheme.typography.bodyMedium.copy(fontSize = 13.sp, fontWeight = FontWeight.Bold), color = Color.White, maxLines = 2)
+        Text(m.layers.joinToString(" · ") { t(it.first.title) }, fontSize = 10.sp, lineHeight = 13.sp, color = Color.White.copy(alpha = 0.82f))
     }
 }
 

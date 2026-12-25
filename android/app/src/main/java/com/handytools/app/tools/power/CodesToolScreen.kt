@@ -83,9 +83,12 @@ import java.util.concurrent.Executors
  * records off an NFC tag when the phone has NFC. CREATE builds a QR for text, a link, Wi-Fi, a phone
  * number, an email or a contact, then saves or shares it. All on-device.
  */
+/** A network handed over from Share & Connect: its code is ready to make. Read once. */
+internal object CodesStart { var ssid: String? = null }
+
 @Composable
 fun CodesToolScreen() {
-    var tab by remember { mutableIntStateOf(0) }
+    var tab by remember { mutableIntStateOf(if (CodesStart.ssid != null) 1 else 0) }
     PowerToolPage("codes", tabs = listOf("Scan", "Create"), selected = tab, onTab = { tab = it }) {
         if (tab == 0) ScanTab() else CreateTab()
     }
@@ -109,7 +112,7 @@ private fun ScanTab() {
     androidx.lifecycle.compose.LifecycleEventEffect(androidx.lifecycle.Lifecycle.Event.ON_RESUME) {
         if (ContextCompat.checkSelfPermission(ctx, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) { granted = true; camDenied = false }
     }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { u ->
+    val picker = com.handytools.app.tools.rememberLineFiles(setOf(com.handytools.app.tools.builder.Kind.IMAGE), busy = { pickedUri != null && decoded == null && !imageError }) { u ->
         if (u != null) { pickedUri = u; imageError = false; decoded = null }
     }
 
@@ -155,9 +158,9 @@ private fun ScanTab() {
     } else {
         Spacer(Modifier.height(HandyTokens.Space12))
         if (camDenied) {
-            com.handytools.app.ui.PermissionCard("Camera", "Tenzy needs the camera to scan codes live. You can still scan a code from a picture below.", false,
+            com.handytools.app.ui.PermissionCard("Camera", com.handytools.app.I18n.t("Tenzy needs the camera to scan codes live. You can still scan a code from a picture below."), false,
                 android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.parse("package:${ctx.packageName}")),
-                "Open settings", "The camera is only used while you scan — nothing is recorded or uploaded.")
+                "Open settings", com.handytools.app.I18n.t("The camera is only used while you scan — nothing is recorded or uploaded."))
         } else {
             HPrimaryButton("Allow camera") { permLauncher.launch(Manifest.permission.CAMERA) }
             NoteText(com.handytools.app.I18n.t("Camera access lets you scan live. You can also scan a picture from your gallery without it."))
@@ -190,7 +193,7 @@ private fun ResultCard(d: CodesEngine.Decoded, onAgain: () -> Unit) {
                         Field("Security", if (w.security.equals("nopass", true)) "Open" else w.security)
                         if (w.password.isNotBlank()) Field("Password", w.password)
                         Spacer(Modifier.height(10.dp))
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             if (w.password.isNotBlank()) HChip("Copy password", false) { CodesEngine.copy(ctx, "Wi-Fi password", w.password); toast(ctx, "Password copied") }
                             HChip("Wi-Fi settings", false) { runCatching { ctx.startActivity(Intent(android.provider.Settings.Panel.ACTION_WIFI).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
                         }
@@ -203,7 +206,7 @@ private fun ResultCard(d: CodesEngine.Decoded, onAgain: () -> Unit) {
                     if (c.phone.isNotBlank()) Field("Phone", c.phone)
                     if (c.email.isNotBlank()) Field("Email", c.email)
                     Spacer(Modifier.height(10.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         HChip("Add contact", false) { runCatching { ctx.startActivity(CodesEngine.insertContactIntent(c).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
                         HChip("Copy", false) { CodesEngine.copy(ctx, "Contact", d.raw); toast(ctx, "Copied") }
                     }
@@ -221,13 +224,13 @@ private fun ResultCard(d: CodesEngine.Decoded, onAgain: () -> Unit) {
                         if (cleaned != norm) Text(com.handytools.app.I18n.t("Tracking removed — open the clean link below."),
                             style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                         Spacer(Modifier.height(10.dp))
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             HChip("Open link", false) { openUrl(ctx, cleaned) }
                             HChip("Copy clean link", false) { CodesEngine.copy(ctx, "Link", cleaned); toast(ctx, "Copied") }
                         }
                     } else {
                         Spacer(Modifier.height(10.dp))
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             when (d.kind) {
                                 CodesEngine.Kind.EMAIL -> HChip("Email", false) { val to = d.raw.removePrefix("mailto:").removePrefix("MAILTO:"); runCatching { ctx.startActivity(Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:$to")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
                                 CodesEngine.Kind.PHONE -> HChip("Call", false) { runCatching { ctx.startActivity(Intent(Intent.ACTION_DIAL, Uri.parse(if (d.raw.startsWith("tel:")) d.raw else "tel:${d.raw}")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
@@ -302,15 +305,16 @@ private fun NfcSection() {
 
 /* ------------------------------------------------------------------ CREATE ------------------------------------------------------------------ */
 
-private enum class MakeType(val label: String) { TEXT("Text"), URL("Link"), WIFI("Wi-Fi"), PHONE("Phone"), SMS("SMS"), EMAIL("Email"), CONTACT("Contact"), GEO("Location"), MANY("Many at once") }
+private enum class MakeType(val label: String) { TEXT("Text"), URL("Link"), WIFI("Wi-Fi"), PHONE("Phone"), SMS("SMS"), EMAIL("Email"), CONTACT("Contact"), GEO("Location"), MANY(com.handytools.app.I18n.t("Many at once")) }
 
 @Composable
 private fun CreateTab() {
     val ctx = LocalContext.current
-    var type by remember { mutableStateOf(MakeType.TEXT) }
+    val given = remember { CodesStart.ssid.also { CodesStart.ssid = null } }
+    var type by remember { mutableStateOf(if (given != null) MakeType.WIFI else MakeType.TEXT) }
 
     // One field set, reused across types.
-    var a by remember { mutableStateOf("") } // text / url / ssid / phone / email / name
+    var a by remember { mutableStateOf(given.orEmpty()) } // text / url / ssid / phone / email / name
     var b by remember { mutableStateOf("") } // wifi password / email subject / contact phone
     var c by remember { mutableStateOf("") } // email body / contact email
     var secWpa by remember { mutableStateOf(true) }
@@ -329,9 +333,9 @@ private fun CreateTab() {
         MakeType.WIFI -> {
             OutField(a, { a = it }, "Network name (SSID)")
             Spacer(Modifier.height(HandyTokens.Space8))
-            OutField(b, { b = it }, "Password (leave blank for open)")
+            OutField(b, { b = it }, com.handytools.app.I18n.t("Password (leave blank for open)"))
             Spacer(Modifier.height(HandyTokens.Space8))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 HChip("WPA/WPA2", secWpa) { secWpa = true }
                 HChip("WEP", !secWpa) { secWpa = false }
             }
@@ -344,7 +348,7 @@ private fun CreateTab() {
         MakeType.SMS -> {
             OutField(a, { a = it }, "Phone number")
             Spacer(Modifier.height(HandyTokens.Space8))
-            OutField(b, { b = it }, "Message (optional)")
+            OutField(b, { b = it }, com.handytools.app.I18n.t("Message (optional)"))
         }
         MakeType.GEO -> {
             OutField(a, { a = it }, "Latitude (e.g. 41.8781)")
@@ -354,16 +358,16 @@ private fun CreateTab() {
         MakeType.EMAIL -> {
             OutField(a, { a = it }, "Email address")
             Spacer(Modifier.height(HandyTokens.Space8))
-            OutField(b, { b = it }, "Subject (optional)")
+            OutField(b, { b = it }, com.handytools.app.I18n.t("Subject (optional)"))
             Spacer(Modifier.height(HandyTokens.Space8))
-            OutField(c, { c = it }, "Message (optional)")
+            OutField(c, { c = it }, com.handytools.app.I18n.t("Message (optional)"))
         }
         MakeType.CONTACT -> {
             OutField(a, { a = it }, "Full name")
             Spacer(Modifier.height(HandyTokens.Space8))
-            OutField(b, { b = it }, "Phone (optional)")
+            OutField(b, { b = it }, com.handytools.app.I18n.t("Phone (optional)"))
             Spacer(Modifier.height(HandyTokens.Space8))
-            OutField(c, { c = it }, "Email (optional)")
+            OutField(c, { c = it }, com.handytools.app.I18n.t("Email (optional)"))
         }
     }
 
@@ -413,7 +417,7 @@ private fun CreateTab() {
     HSecondaryButton("Share") {
         val b2 = bmp ?: return@HSecondaryButton
         val f = CodesEngine.cachePng(ctx, b2, "tenzy-qr")
-        if (f != null) Share.file(ctx, f, "image/png") else toast(ctx, "Couldn't prepare the image")
+        if (f != null) Share.file(ctx, f, "image/png") else toast(ctx, com.handytools.app.I18n.t("Couldn't prepare the image"))
     }
     if (type == MakeType.WIFI && payload.isNotBlank()) WifiCard(a.trim(), b, payload)
     NoteText(com.handytools.app.I18n.t("The code is generated on your phone. Wi-Fi codes carry the password in plain text — share them only with people you'd give the password to."))
@@ -463,13 +467,13 @@ private fun ManyCodes(raw: String, style: String) {
 
 @Composable
 private fun OutField(value: String, onChange: (String) -> Unit, label: String) {
-    OutlinedTextField(value, onChange, label = { Text(label) }, modifier = Modifier.fillMaxWidth(), singleLine = label != "Text" && label != "Message (optional)")
+    OutlinedTextField(value, onChange, label = { Text(com.handytools.app.I18n.t(label)) }, modifier = Modifier.fillMaxWidth(), singleLine = label != "Text" && label != "Message (optional)")
 }
 
 @Composable
 private fun Field(label: String, value: String) {
     Column(Modifier.padding(vertical = 4.dp)) {
-        Text(label, style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
+        Text(com.handytools.app.I18n.t(label), style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
         Text(value, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
     }
 }

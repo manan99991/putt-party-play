@@ -41,6 +41,18 @@ object TextWork {
 
     fun words(text: String): List<String> = text.lowercase().split(Regex("[^\\p{L}\\p{N}']+")).filter { it.length > 3 && it !in stop }
 
+    private val asks = Regex("(?i)\\b(please|can you|could you|would you|need you to|let me know|deadline|due|by (monday|tuesday|wednesday|thursday|friday|saturday|sunday|tomorrow|tonight|noon|end of))\\b|\\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|tomorrow|tonight)\\b|\\d{1,2}(:\\d{2})?\\s?[ap]\\.?m\\b|\\d{1,2}:\\d{2}")
+    /** About half as long, and never without what was asked: a question, a request, a date or a time always stays (the iPhone's rule). */
+    fun shorten(text: String): String {
+        val all = sentences(text); val n = max(1, all.size / 2)
+        if (all.size < 2) return text.trim()
+        val keep = all.indices.filter { i -> all[i].contains("?") || asks.containsMatchIn(all[i]) || com.handytools.app.tools.receipts.PaperDates.all(all[i]).isNotEmpty() }.toMutableSet()
+        if (keep.size < n) { val best = summarize(text, n).toSet(); for (i in all.indices) if (keep.size < n && all[i] in best) keep += i }
+        // "Hi Sam," goes with the first line that stays.
+        val hello = Regex("(?i)^\\s*((hi|hello|hey|dear)\\b[^,.!?\\n]{0,30}[,!])").find(text)?.groupValues?.get(1)?.takeIf { h -> keep.none { all[it].startsWith(h) } }
+        return (hello?.let { "$it\n\n" } ?: "") + keep.sorted().joinToString(" ") { all[it].trim() }
+    }
+
     /** Picks [count] real sentences by the distinct topic words each carries, never two that say the same thing. */
     fun summarize(text: String, count: Int = 3): List<String> {
         val sents = sentences(text)

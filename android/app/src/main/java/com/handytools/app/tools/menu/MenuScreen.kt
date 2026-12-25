@@ -84,39 +84,48 @@ object MenuSession {
     var sectionNames by mutableStateOf<Map<String, String>>(emptyMap())
     var translating by mutableStateOf(false)
     var lines: List<String> = emptyList()
+    private var job: kotlinx.coroutines.Job? = null
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
     fun reader(): String = Locale.getDefault().language.ifEmpty { "en" }
 
-    fun read(ctx: Context, pages: List<Bitmap>) {
-        if (reading || pages.isEmpty()) return
+    fun read(ctx: Context, pages: List<Bitmap>): Unit = read(ctx, pages.size) { pages[it] }
+    /** [count] pages, each fetched when its turn comes, so a long menu fits. */
+    fun read(ctx: Context, count: Int, page: (Int) -> Bitmap?) {
+        if (reading || count == 0) return
         val app = ctx.applicationContext
         reading = true; readStarted = System.currentTimeMillis(); error = null
         items = emptyList(); translated = emptyMap(); sectionNames = emptyMap()
-        scope.launch {
-            // A big menu gets a minute a page (two at most); after that the person is told, never left waiting.
-            val got = withTimeoutOrNull(minOf(120_000L, 60_000L * pages.size)) {
-                pages.take(6).flatMap { MenuReader.lines(MenuOcr.read(it)) }
+        job = scope.launch {
+            suspend fun dishes(got: List<String>): List<Item> {
+                // The phone's dictionary keeps real words as they are, so misreads up to two letters off can be put right.
+                val known = runCatching { PhoneDictionary.known(app, MenuReader.checkable(got)) }.getOrNull()
+                return MenuReader.parse(got, known).filter { it.note || it.price != null || it.detail.isNotEmpty() || it.name.count { c -> c.isLetter() } > 3 }
             }
-            if (got == null) {
-                withContext(Dispatchers.Main) { reading = false; error = t("Reading this menu is taking too long. Try one page or column at a time, in good light.") }
-                DoneNotice.finished(app, "menu", "Menu Assistant", "Didn't finish. Open it to see why.")
-                return@launch
+            fun priced(l: List<Item>) = l.count { !it.note && it.price != null }
+            fun show(got: List<String>, kept: List<Item>) { lines = got; items = kept; currency = MenuReader.currency(got) }
+            // One look at each page shows the dishes at once; then the small print is read closer up, half a minute a page at most, and
+            // the list is only replaced when that found at least as many dishes. What was read is never thrown away.
+            val some = ArrayList<String>(); var kept = emptyList<Item>(); var got = emptyList<String>()
+            val end = System.currentTimeMillis() + minOf(90_000L, 40_000L * count)
+            val all = withTimeoutOrNull(120_000L + 30_000L * count) {
+                (0 until count).flatMap { i -> val p = page(i) ?: return@flatMap emptyList<String>()
+                    MenuReader.lines(MenuOcr.read(p, until = end) { boxes ->
+                        some += MenuReader.lines(boxes); val d = dishes(some)
+                        if (priced(d) >= 2) { kept = d; got = some.toList(); withContext(Dispatchers.Main) { show(got, kept) } }
+                    })
+                }
             }
-            // The phone's dictionary keeps real words as they are, so misreads up to two letters off can be put right.
-            val known = runCatching { PhoneDictionary.known(app, MenuReader.checkable(got)) }.getOrNull()
-            val parsed = MenuReader.parse(got, known)
-            val kept = parsed.filter { it.note || it.price != null || it.detail.isNotEmpty() || it.name.count { c -> c.isLetter() } > 3 }
+            if (all != null) dishes(all).let { d -> if (priced(d) >= priced(kept)) { kept = d; got = all } }
             withContext(Dispatchers.Main) {
                 reading = false
-                if (kept.count { !it.note && it.price != null } < 2) {
-                    error = t("Tenzy couldn't read this menu clearly. Take the photo straight on, close enough to fill the screen, in good light — one page or column at a time works best.")
+                if (priced(kept) < 2) {
+                    error = t(if (all == null) "Reading this menu is taking too long. Try one page or column at a time, in good light."
+                        else "Tenzy couldn't read this menu clearly. Take the photo straight on, close enough to fill the screen, in good light — one page or column at a time works best.")
                     DoneNotice.finished(app, "menu", "Menu Assistant", "Didn't finish. Open it to see why.")
                     return@withContext
                 }
-                lines = got
-                items = kept
-                currency = MenuReader.currency(got)
+                show(got, kept)
                 DoneNotice.finished(app, "menu", "Menu Assistant", "Your menu is ready.")
                 if (MenuReader.needsTranslation(got, reader())) translate()
             }
@@ -170,7 +179,7 @@ object MenuSession {
             }
             // Any dish still in a script the person can't read goes to the phone's AI, one short ask each.
             val lang = Locale.forLanguageTag(reader()).getDisplayLanguage(Locale.ENGLISH).ifEmpty { "English" }
-            for (it in items.filter { d -> !d.note && map[d.id] == null && MenuReader.needsTranslation(listOf(d.name), reader()) }.take(40)) {
+            for (it in items.filter { d -> !d.note && map[d.id] == null && MenuReader.needsTranslation(listOf(d.name), reader()) }.take(200)) {
                 val one = OnDeviceAI.ask("Translate this restaurant dish name into $lang: short and plain, what the dish is and its main ingredients. Reply with the name only.", it.name, 20_000)
                 val tr = one?.lines()?.firstOrNull()?.trim(' ', '.', '"', '\'') ?: continue
                 if (tr.isNotEmpty() && tr.length < 80 && !MenuReader.needsTranslation(listOf(tr), reader())) map[it.id] = tr
@@ -187,7 +196,7 @@ object MenuSession {
         }
     }
 
-    fun clear() { if (!reading) { items = emptyList(); error = null; translated = emptyMap(); sectionNames = emptyMap() } }
+    fun clear() { job?.cancel(); job = null; reading = false; items = emptyList(); error = null; translated = emptyMap(); sectionNames = emptyMap() }
 }
 
 /** How a dish name sounds in Latin letters (pinyin, romaji…), for pointing at a dish nobody could translate. */
@@ -207,6 +216,7 @@ fun MenuScreen() {
     val scope = rememberCoroutineScope()
     val s = MenuSession
     val prefs = remember { ctx.getSharedPreferences("menu", 0) }
+    var choices by remember { mutableStateOf(false) }
     var diets by remember { mutableStateOf(prefs.getString("diets", "").orEmpty().split(',').mapNotNull { Diet.of(it) }.toSet()) }
     var onlyFits by remember { mutableStateOf(false) }
     val home = remember { runCatching { Currency.getInstance(Locale.getDefault()).currencyCode }.getOrDefault("USD") }
@@ -223,12 +233,12 @@ fun MenuScreen() {
             if (pages.isEmpty()) s.error = t("Couldn't open that photo.") else { picks = emptyList(); s.read(ctx, pages) }
         }
     }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(6)) { load(it) }
+    val picker = com.handytools.app.tools.rememberManyPhotos(6) { load(it) }
     val camera = rememberCamera { load(listOf(it)) }
-    val pdf = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { u ->
+    val pdf = com.handytools.app.tools.rememberLineFiles(setOf(com.handytools.app.tools.builder.Kind.PDF)) { u ->
         if (u != null) scope.launch {
-            val pages = withContext(Dispatchers.IO) { MenuOcr.pdfPages(ctx, u) }
-            if (pages.isEmpty()) s.error = t("Couldn't open that PDF.") else { picks = emptyList(); s.read(ctx, pages) }
+            val f = withContext(Dispatchers.IO) { com.handytools.app.tools.pdf.PdfCore.copy(ctx, u) }; val n = f?.let { withContext(Dispatchers.IO) { com.handytools.app.tools.pdf.PdfCore.pageCount(it) } } ?: 0
+            if (f == null || n == 0) s.error = t("Couldn't open that PDF.") else { picks = emptyList(); s.read(ctx, n) { i -> MenuOcr.pdfPages(ctx, Uri.fromFile(f), i).firstOrNull() } }
         }
     }
 
@@ -239,7 +249,7 @@ fun MenuScreen() {
         if (fitting.isEmpty()) { picks = listOf(t("Nothing on this menu clearly fits — ask the staff what they can adapt.")); return }
         picking = true
         scope.launch {
-            val list = fitting.take(40).joinToString("\n") { (s.translated[it.id]?.let { tr -> "$tr / " } ?: "") + it.name + (if (it.detail.isEmpty()) "" else " (${it.detail})") + " " + it.priceText }
+            val list = fitting.take(120).joinToString("\n") { (s.translated[it.id]?.let { tr -> "$tr / " } ?: "") + it.name + (if (it.detail.isEmpty()) "" else " (${it.detail})") + " " + it.priceText }
             val dietText = if (diets.isEmpty()) "no restrictions" else diets.joinToString(", ") { it.title }
             val out = OnDeviceAI.ask("You help a traveller choose from a restaurant menu. Reply with exactly 3 lines, each 'Dish — one short reason'. " +
                 "Name each dish by the words before the slash when there is one (the traveller's language). Only use dishes from the list. No preamble.",
@@ -257,7 +267,8 @@ fun MenuScreen() {
 
     PowerToolPage("menu", compactHeader = s.items.isNotEmpty()) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            // A menu that is read shows its dishes at once; what you eat and your money are one tap away.
+            if (s.items.isEmpty() || choices) Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(t("Your diet"), fontSize = 12.sp, color = Handy.palette.textSecondary)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Diet.values().forEach { d ->
@@ -270,12 +281,24 @@ fun MenuScreen() {
                 }
             }
 
+            if (choices && cur != null && cur != home) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("1 $cur =", fontSize = 13.sp, color = MaterialTheme.colorScheme.onBackground)
+                    OutlinedTextField(rateText, { v -> rateText = v; prefs.edit().putString("rate.$cur.$home", v).apply() }, Modifier.width(110.dp).testTag("menu-rate"),
+                        singleLine = true, placeholder = { Text("0.00") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
+                    Text(home, fontSize = 13.sp, color = MaterialTheme.colorScheme.onBackground)
+                }
+                Text(t("Type today's rate once (from your bank or a search) — prices then show in your money too."), fontSize = 12.sp, color = Handy.palette.textSecondary)
+            }
             if (s.items.isEmpty()) {
                 HCard(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         Text("🍽️", fontSize = 44.sp)
                         Text(t("Take or choose a photo of the menu. Hold it flat and fill the frame."), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
-                        if (s.reading) WorkProgress("Reading every line of the menu — small print takes a few seconds…", startedAt = s.readStarted)
+                        if (s.reading) {
+                            WorkProgress("Reading every line of the menu — small print takes a few seconds…", startedAt = s.readStarted)
+                            TextButton({ s.clear() }, Modifier.testTag("menu-stop")) { Text(t("Stop"), color = HandyColors.Accent) }
+                        }
                         else {
                             HPrimaryButton("Take a photo", Modifier.fillMaxWidth().testTag("tool-camera")) { camera() }
                             HSecondaryButton("Choose menu photos", Modifier.fillMaxWidth().testTag("menu-pick")) {
@@ -289,19 +312,12 @@ fun MenuScreen() {
                 return@Column
             }
 
-            if (cur != null && cur != home) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("1 $cur =", fontSize = 13.sp, color = MaterialTheme.colorScheme.onBackground)
-                    OutlinedTextField(rateText, { v -> rateText = v; prefs.edit().putString("rate.$cur.$home", v).apply() }, Modifier.width(110.dp).testTag("menu-rate"),
-                        singleLine = true, placeholder = { Text("0.00") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
-                    Text(home, fontSize = 13.sp, color = MaterialTheme.colorScheme.onBackground)
-                }
-                Text(t("Type today's rate once (from your bank or a search) — prices then show in your money too."), fontSize = 12.sp, color = Handy.palette.textSecondary)
-            }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                HSecondaryButton(if (s.translated.isEmpty()) "Translate dishes" else "Translate again", Modifier.weight(1f).testTag("menu-translate"), enabled = !s.translating) { s.translate() }
+                HSecondaryButton(if (s.translated.isEmpty()) "Translate dishes" else "Translate again", Modifier.weight(1f).testTag("menu-translate"), enabled = !s.translating && !s.reading) { s.translate() }
                 HSecondaryButton("What should I order?", Modifier.weight(1f).testTag("menu-picks"), enabled = !picking) { suggest() }
             }
+            TextButton({ choices = !choices }, Modifier.testTag("menu-choices")) { Text(t(if (choices) "Close" else "Your diet and your money"), color = HandyColors.Accent) }
+            if (s.reading) WorkProgress("Reading the small print for more dishes…", startedAt = s.readStarted)
             if (s.translating) WorkProgress("Translating the dishes on your phone…")
             if (picking) WorkProgress("Choosing for you…")
             if (picks.isNotEmpty()) HCard(Modifier.fillMaxWidth()) {
@@ -353,7 +369,7 @@ private fun DishRow(item: Item, diets: Set<Diet>, rate: Double?, home: String, t
                     if (foreign) Text(item.name, fontSize = 12.sp, color = Handy.palette.textSecondary)
                 }
                 Column(horizontalAlignment = Alignment.End) {
-                    if (item.priceText.isNotEmpty()) Text(t(item.priceText), color = MaterialTheme.colorScheme.onSurface)
+                    if (item.priceText.isNotEmpty()) Text(t(item.priceText), Modifier.padding(start = 10.dp), color = MaterialTheme.colorScheme.onSurface)
                     val p = item.price
                     if (p != null && rate != null) Text(runCatching {
                         java.text.NumberFormat.getCurrencyInstance().apply { currency = Currency.getInstance(home) }.format(p * rate)

@@ -189,7 +189,7 @@ fun FlashlightToolScreen() {
 
     val stateText = when {
         morseRunning -> "Flashing Morse"
-        on -> "On · ${PATTERNS[pattern]}"
+        on -> "${com.handytools.app.I18n.t("On")} · ${com.handytools.app.I18n.t(PATTERNS[pattern])}"
         else -> "Off"
     }
 
@@ -209,15 +209,15 @@ fun FlashlightToolScreen() {
             }
 
             Spacer(Modifier.height(8.dp))
-            HSecondaryButton("Emergency light", Modifier.fillMaxWidth().semantics { contentDescription = "Emergency light" }) {
+            HSecondaryButton("Emergency light", Modifier.fillMaxWidth().semantics { contentDescription = com.handytools.app.I18n.t("Emergency light") }) {
                 on = false; stopPattern(); morseJob?.cancel(); emergency = true
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(com.handytools.app.I18n.t("Sound a siren with it"), Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
-                androidx.compose.material3.Switch(siren, { siren = it }, Modifier.semantics { contentDescription = "Sound a siren with it" })
+                androidx.compose.material3.Switch(siren, { siren = it }, Modifier.semantics { contentDescription = com.handytools.app.I18n.t("Sound a siren with it") })
             }
             SectionLabel("Auto-off")
-            ChipRow { TorchExtras.autoOffChoices.forEach { m -> HChip(if (m == 0) "Never" else "$m min", autoOff == m) { autoOff = m } } }
+            ChipRow { TorchExtras.autoOffChoices.forEach { m -> HChip(if (m == 0) "Never" else com.handytools.app.I18n.f("%@ min", m), autoOff == m) { autoOff = m } } }
 
             SectionLabel("Pattern")
             ChipRow {
@@ -266,7 +266,7 @@ fun FlashlightToolScreen() {
             Spacer(Modifier.height(12.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 HSecondaryButton(if (mirror) "Close mirror" else "🪞 Mirror", Modifier.weight(1f)) { mirror = !mirror }
-                HSecondaryButton("🎨 Colour lamp", Modifier.weight(1f)) { colourIdx = 0; colourLamp = true }
+                HSecondaryButton("🎨 Color lamp", Modifier.weight(1f)) { colourIdx = 0; colourLamp = true }
             }
             if (mirror) MirrorView()
             Spacer(Modifier.height(12.dp))
@@ -307,7 +307,7 @@ private fun LampStage(level: Float, state: String) {
             }
             drawCircle(lerp(off, warm, level.coerceIn(0f, 1f)), r, center)
         }
-        Text(state, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, textAlign = TextAlign.Center)
+        Text(com.handytools.app.I18n.t(state), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, textAlign = TextAlign.Center)
     }
 }
 
@@ -349,7 +349,7 @@ private fun MirrorView() {
 
     Column(Modifier.fillMaxWidth().padding(top = 10.dp)) {
         if (denied) {
-            PermissionCard("Camera", "Needed for the mirror.", granted, instrAppSettingsIntent(ctx), "Open settings", privacy = "The preview is never saved.")
+            PermissionCard("Camera", com.handytools.app.I18n.t("Needed for the mirror."), granted, instrAppSettingsIntent(ctx), "Open settings", privacy = com.handytools.app.I18n.t("The preview is never saved."))
         }
         Box(Modifier.fillMaxWidth().aspectRatio(3f / 4f).clip(RoundedCornerShape(16.dp)).background(Color.Black)) {
             AndroidView(factory = { previewView }, modifier = Modifier.fillMaxSize())
@@ -364,9 +364,9 @@ private fun ScreenLightOverlay(alpha: Float, brightness: Float, onBrightness: (F
         Box(Modifier.fillMaxSize().background(Color.White.copy(alpha = alpha.coerceIn(0.05f, 1f))))
         Column(Modifier.fillMaxSize()) {
             // Tap-anywhere-to-close scrim: an empty interactive region needs a name for screen readers.
-            Box(Modifier.weight(1f).fillMaxWidth().clickable(onClick = onClose).semantics { contentDescription = "Close screen light" })
+            Box(Modifier.weight(1f).fillMaxWidth().clickable(onClick = onClose).semantics { contentDescription = com.handytools.app.I18n.t("Close screen light") })
             Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp).navigationBarsPadding().padding(bottom = 20.dp)) {
-                Slider(
+                com.handytools.app.ui.HSlider(
                     value = brightness, onValueChange = onBrightness, valueRange = 0.1f..1f,
                     colors = SliderDefaults.colors(thumbColor = Color(0xFF444444), activeTrackColor = Color(0xFF444444), inactiveTrackColor = Color(0x33000000))
                 )
@@ -387,7 +387,7 @@ private fun ColourLampOverlay(colour: Color, onTap: () -> Unit, onClose: () -> U
         }
     ) {
         Text(
-            com.handytools.app.I18n.t("tap to change colour · hold to close"), style = MaterialTheme.typography.bodySmall,
+            com.handytools.app.I18n.t("tap to change color · hold to close"), style = MaterialTheme.typography.bodySmall,
             color = Color(0x80000000), textAlign = TextAlign.Center,
             modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().navigationBarsPadding().padding(bottom = 30.dp)
         )
@@ -425,7 +425,7 @@ private fun EmergencyLight(torch: FlTorch, siren: Boolean, onStop: () -> Unit) {
         }.getOrNull()
         onDispose { runCatching { track?.stop(); track?.release() } }
     }
-    Box(Modifier.fillMaxSize().background(if (lit) Color.White else Color(0xFFB00020)).semantics { contentDescription = "Emergency light is on" }) {
+    Box(Modifier.fillMaxSize().background(if (lit) Color.White else Color(0xFFB00020)).semantics { contentDescription = com.handytools.app.I18n.t("Emergency light is on") }) {
         Column(Modifier.fillMaxSize().padding(24.dp).navigationBarsPadding(), verticalArrangement = Arrangement.Bottom, horizontalAlignment = Alignment.CenterHorizontally) {
             Text("SOS", fontSize = 64.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Black, color = if (lit) Color(0xFFB00020) else Color.White)
             Spacer(Modifier.height(24.dp))

@@ -26,6 +26,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -75,7 +76,7 @@ fun SubFinderScreen() {
                 withContext(Dispatchers.IO) {
                     runCatching {
                         val bmp = com.handytools.app.SafeBitmap.decode(ctx, u, 2560)
-                        if (bmp != null) text.append(rec.process(InputImage.fromBitmap(bmp, 0)).await().text).append('\n')
+                        if (bmp != null) text.append(com.handytools.app.tools.ReadingOrder.of(rec.process(InputImage.fromBitmap(bmp, 0)).await())).append('\n')
                     }
                 }
                 progress = (i + 1f) / uris.size
@@ -84,7 +85,7 @@ fun SubFinderScreen() {
             busy = false
         }
     }
-    val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(12)) { read(it) }
+    val pick = com.handytools.app.tools.rememberManyPhotos(12) { read(it) }
     val askNotes = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
         if (!ok) note = t("Notifications are off for Tenzy. Turn them on in Settings to get the reminder.")
     }
@@ -106,7 +107,7 @@ fun SubFinderScreen() {
         if (busy) {
             Spacer(Modifier.height(10.dp))
             Text(t("Reading your statement…"), color = Handy.palette.textSecondary, fontSize = 13.sp)
-            LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth().padding(top = 6.dp))
+            com.handytools.app.ui.ThinBar(progress = { progress }, modifier = Modifier.fillMaxWidth().padding(top = 6.dp))
         }
         note?.let { Text(com.handytools.app.I18n.t(it), color = HandyColors.Danger, fontSize = 13.sp, modifier = Modifier.padding(top = 8.dp)) }
         val list = subs
@@ -130,10 +131,10 @@ fun SubFinderScreen() {
                         if (next != null && next.isAfter(today)) Text(t("Next charge about") + " " + next.format(fmt), color = Handy.palette.textSecondary, fontSize = 12.sp)
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             HSecondaryButton("How to cancel", modifier = Modifier.weight(1f)) {
-                                ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(SubFinder.howToCancel(s))))
+                                com.handytools.app.ui.Outside.open(ctx, Intent(Intent.ACTION_VIEW, Uri.parse(SubFinder.howToCancel(s))))
                             }
-                            if (next != null && next.minusDays(2).isAfter(today)) {
-                                HSecondaryButton(if (s.name in reminded) "Reminder set" else "Remind me first", modifier = Modifier.weight(1f), enabled = s.name !in reminded) { remind(s, next) }
+                            if (next != null && !next.isBefore(today)) {
+                                HSecondaryButton(if (s.name in reminded) "Reminder set" else "Remind me first", modifier = Modifier.weight(1f).testTag("subfinder-remind"), enabled = s.name !in reminded) { remind(s, next) }
                             }
                         }
                     } }

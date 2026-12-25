@@ -1,7 +1,6 @@
 package com.handytools.app.tools.builder
 
 import android.content.Context
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -100,9 +99,9 @@ fun SheetsScreen(onBack: () -> Unit) {
     fun reload() { sheets = SheetStore.all(ctx) }
 
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(HandyTokens.Gutter), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
-        ToolHeader("My sheets", "Each sheet opens in Excel or Google Sheets. They stay on this phone until you send one.")
+        ToolHeader("My sheets", com.handytools.app.I18n.t("Each sheet opens in Excel or Google Sheets. They stay on this phone until you send one."))
         note?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary) }
-        if (sheets.isEmpty()) Text(com.handytools.app.I18n.t("No sheets yet. Run \"Receipt into this month's expense sheet\" and it appears here."), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
+        if (sheets.isEmpty()) Text(com.handytools.app.I18n.t("No sheets yet. Run \"Read a receipt into your expenses\" and it appears here."), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
         sheets.forEach { s ->
             val key = s.file.name
             HCard(Modifier.fillMaxWidth(), onClick = { open = if (open == key) null else key }) {
@@ -112,13 +111,8 @@ fun SheetsScreen(onBack: () -> Unit) {
                     if (open == key) {
                         val lines = remember(key, sheets) { runCatching { s.file.readLines() }.getOrDefault(emptyList()).filter { it.isNotBlank() } }
                         val shown = if (lines.size > 31) listOf(lines[0]) + lines.takeLast(30) else lines
-                        if (lines.size > 31) Text("Showing the last 30 of ${lines.size - 1} entries.", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
-                        Column(Modifier.horizontalScroll(rememberScrollState())) {
-                            shown.forEachIndexed { i, line ->
-                                Text(line.replace(",", "   "), style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace,
-                                    fontWeight = if (i == 0) FontWeight.SemiBold else FontWeight.Normal, maxLines = 1, softWrap = false)
-                            }
-                        }
+                        if (lines.size > 31) Text(com.handytools.app.I18n.f("Showing the last 30 of %@ entries.", lines.size - 1), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                        com.handytools.app.tools.power.TableView(remember(shown) { com.handytools.app.tools.power.FileViewer.table(shown.joinToString("\n")) })
                     }
                     if (open == key) {
                         val twice = remember(key, sheets) { SheetStore.repeats(s) }
@@ -149,7 +143,7 @@ fun SheetsScreen(onBack: () -> Unit) {
                         TextButton({ SheetStore.workbook(ctx, s)?.let { Share.file(ctx, it, SheetStore.XLSX) } ?: Share.file(ctx, s.file, "text/csv") }, Modifier.testTag("sheet-send")) { Text(com.handytools.app.I18n.t("Send")) }
                         TextButton({ Share.file(ctx, s.file, "text/csv") }, Modifier.testTag("sheet-send-csv")) { Text("CSV") }
                         TextButton({ newName = s.name; renaming = key }) { Text(com.handytools.app.I18n.t("Rename")) }
-                        if (s.rows > 0) TextButton({ if (SheetStore.removeLastRow(s)) { note = "Removed the last entry from ${s.name}."; reload() } }) { Text(com.handytools.app.I18n.t("Undo last")) }
+                        if (s.rows > 0) TextButton({ if (SheetStore.removeLastRow(s)) { note = com.handytools.app.I18n.f("Removed the last entry from %@.", s.name); reload() } }) { Text(com.handytools.app.I18n.t("Undo last")) }
                         TextButton({ deleting = key }) { Text(com.handytools.app.I18n.t("Delete")) }
                     }
                 }

@@ -348,6 +348,23 @@ fun ProCameraToolScreen() {
         }
     }
 
+    // Red on what is sharp, stripes on what is too bright, drawn over the picture a few times a second (the iPhone's Peaking and Zebras).
+    var peaking by remember { mutableStateOf(false) }
+    var zebras by remember { mutableStateOf(false) }
+    var marks by remember { mutableStateOf<Bitmap?>(null) }
+    LaunchedEffect(peaking, zebras, tab, panel, wantsCamera) {
+        marks = null
+        while (wantsCamera && tab == 0 && panel == 1 && (peaking || zebras)) {
+            val b = runCatching { previewView.bitmap }.getOrNull()
+            if (b != null) marks = withContext(Dispatchers.Default) {
+                val w = 270; val h = maxOf(2, w * b.height / b.width); val small = Bitmap.createScaledBitmap(b, w, h, true)
+                val px = IntArray(w * h).also { small.getPixels(it, 0, w, 0, 0, w, h) }
+                Bitmap.createBitmap(ProMarks.of(px, w, h, peaking, zebras), w, h, Bitmap.Config.ARGB_8888)
+            }
+            delay(150)
+        }
+    }
+
     fun takePhoto(onSaved: (File) -> Unit) {
         busy = true
         val f = File(File(ctx.cacheDir, "procam").apply { mkdirs() }, "Tenzy-${System.currentTimeMillis()}.jpg")
@@ -397,6 +414,7 @@ fun ProCameraToolScreen() {
 
     val tabs = listOf("Photo", "Video", "Guided shots")
     PowerToolPage("procam", tabs = tabs, selected = tab, onTab = { if (recording == null) { tab = it; message = null } }, compactHeader = shot != null || clip != null || report != null) {
+        com.handytools.app.tools.AskForWork(if (recording != null) "recording" else shot ?: clip ?: if (report == null) taken.toList().ifEmpty { null } else null)
         if (!granted) {
             Text(t("Pro Camera needs camera access. Nothing is uploaded — photos save to your gallery only."), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
             Spacer(Modifier.height(12.dp))
@@ -447,6 +465,7 @@ fun ProCameraToolScreen() {
         // ---------------- The viewfinder
         Box(Modifier.fillMaxWidth().aspectRatio(3f / 4f).clip(RoundedCornerShape(16.dp)).background(Color.Black)) {
             AndroidView(factory = { previewView }, modifier = Modifier.fillMaxSize())
+            marks?.let { androidx.compose.foundation.Image(it.asImageBitmap(), null, Modifier.fillMaxSize().testTag("procam-marks"), contentScale = androidx.compose.ui.layout.ContentScale.FillBounds) }
             if (tab == 0 && scene.showsLevel && panel != 2) {
                 val level = abs(tiltShown) < 1.5f
                 Box(Modifier.align(Alignment.Center).width(180.dp).height(2.dp).rotate(-tiltShown).background(if (level) Color.Green else Color.Yellow))
@@ -481,15 +500,21 @@ fun ProCameraToolScreen() {
                 }
                 if (panel == 1) {
                     val c = caps
+                    ChipRow {
+                        HChip("Show what's sharp", peaking) { peaking = !peaking }
+                        HChip("Show what's too bright", zebras) { zebras = !zebras }
+                    }
+                    if (peaking || zebras) Text(listOfNotNull(if (peaking) t("Red edges are sharp.") else null, if (zebras) t("Pink stripes are too bright: they'll come out plain white.") else null).joinToString(" "),
+                        fontSize = 12.sp, color = Handy.palette.textSecondary, modifier = Modifier.padding(vertical = 4.dp))
                     if (c.iso != null && c.exposure != null) {
                         Text("ISO ${ProCam.iso(c.iso, isoFrac)}", fontSize = 13.sp, fontWeight = FontWeight.Medium, color = HandyColors.Accent)
-                        Slider(isoFrac, { isoFrac = it }, Modifier.fillMaxWidth())
+                        com.handytools.app.ui.HSlider(isoFrac, { isoFrac = it }, Modifier.fillMaxWidth())
                         Text(t("Shutter") + " " + ProSense.shutterLabel(ProCam.exposure(c.exposure, expFrac) / 1e9), fontSize = 13.sp, fontWeight = FontWeight.Medium, color = HandyColors.Accent)
-                        Slider(expFrac, { expFrac = it }, Modifier.fillMaxWidth())
+                        com.handytools.app.ui.HSlider(expFrac, { expFrac = it }, Modifier.fillMaxWidth())
                     } else Text(t("This phone doesn't allow manual ISO and shutter, so exposure stays automatic."), fontSize = 12.sp, color = Handy.palette.textSecondary)
                     if (c.minFocus > 0f) {
                         Text(if (focusFrac < 0f) t("Focus: auto") else t("Focus") + " " + ProCam.focusLabel(focusFrac), fontSize = 13.sp, fontWeight = FontWeight.Medium, color = HandyColors.Accent)
-                        Slider(focusFrac.coerceAtLeast(0f), { focusFrac = it }, Modifier.fillMaxWidth())
+                        com.handytools.app.ui.HSlider(focusFrac.coerceAtLeast(0f), { focusFrac = it }, Modifier.fillMaxWidth())
                     }
                     Text(t("White balance"), fontSize = 13.sp, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onBackground)
                     ChipRow { ProSense.whiteBalance.forEachIndexed { i, (name, k) -> HChip(if (k > 0) "${t(name)} ${k}K" else t(name), wb == i) { wb = i } } }
@@ -609,7 +634,7 @@ private fun ClipReview(file: File, onDone: () -> Unit, onKeep: () -> Unit) {
     info?.first?.let { Image(it.asImageBitmap(), I18n.t("Preview"), contentScale = ContentScale.Fit, modifier = Modifier.fillMaxWidth().height(300.dp).clip(RoundedCornerShape(12.dp))) }
     val line = (info?.let { FilmingCoach.timeText(it.second / 1000.0) } ?: "") + " · " + android.text.format.Formatter.formatShortFileSize(ctx, file.length()) +
         (if (info?.third == false) " · " + I18n.t("no sound") else "")
-    Text(line, fontSize = 12.sp, color = Handy.palette.textSecondary, modifier = Modifier.testTag("procam-clip-info"))
+    Text(com.handytools.app.I18n.t(line), fontSize = 12.sp, color = Handy.palette.textSecondary, modifier = Modifier.testTag("procam-clip-info"))
     Spacer(Modifier.height(10.dp))
     HPrimaryButton("Save to Photos", Modifier.testTag("procam-clip-save")) { onKeep() }
     Spacer(Modifier.height(6.dp))

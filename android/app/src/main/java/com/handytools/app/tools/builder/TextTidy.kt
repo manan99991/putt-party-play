@@ -147,7 +147,7 @@ object TextTidy {
     }
 
     /** The watermark line: the tool's words (or a safe default) plus the day it was made. */
-    fun watermarkLine(words: String, day: java.util.Date): String =
+    fun watermarkLine(words: String, day: java.util.Date, dated: Boolean = true): String = if (!dated && words.isNotBlank()) words.trim() else
         (words.trim().ifEmpty { "For verification only" }) + " · " + java.text.SimpleDateFormat("d MMM yyyy", java.util.Locale.US).format(day)
 
     // MARK: file names for results (same rules as iOS ChainName)
@@ -155,11 +155,11 @@ object TextTidy {
     /** "{date}" becomes today's date and "{tool}" the tool's name; characters a file name can't hold are dropped; several results get -1, -2... */
     fun fileName(pattern: String?, tool: String, day: java.util.Date = java.util.Date(), index: Int? = null, ext: String): String {
         val ymd = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(day)
-        var base = (pattern ?: "").replace("{date}", ymd).replace("{tool}", tool).replace("{month}", ymd.take(7))
+        var base = (pattern ?: "").replace("{date}", ymd).replace("{day}", java.text.SimpleDateFormat("d MMM yyyy", java.util.Locale.getDefault()).format(day)).replace("{tool}", tool).replace("{month}", ymd.take(7))
             .filter { it !in "/\\:*?\"<>|" && !it.isISOControl() }
             .trim { it.isWhitespace() || it == '.' }
         if (base.length > 80) base = base.take(80).trim()
-        if (base.isEmpty()) base = if (index == null) "Tenzy-result" else "Tenzy"
+        if (base.isEmpty()) base = tool.filter { it !in "/\\:*?\"<>|" && !it.isISOControl() }.trim { it.isWhitespace() || it == '.' }.take(60).ifEmpty { if (index == null) "Tenzy-result" else "Tenzy" }
         return base + (index?.let { "-$it" } ?: "") + "." + ext
     }
 
@@ -209,7 +209,8 @@ object TextTidy {
     /** One row for an expense sheet from what the receipt reader found. */
     fun expenseRow(dateMs: Long?, merchant: String, total: String, tax: String = ""): String {
         val date = dateMs?.let { java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(java.util.Date(it)) } ?: ""
-        return "Date,Merchant,Total,Tax,Currency\n$date,${csv(merchant.trim())},${total.filter { it.isDigit() || it == '.' }},${tax.filter { it.isDigit() || it == '.' }},"
+        val x = com.handytools.app.tools.receipts.ExpenseCheck
+        return "Date,Merchant,Total,Tax,Currency\n${csv(x.dateCell(date))},${csv(merchant.trim())},${csv(x.totalCell(total.filter { it.isDigit() || it == '.' }))},${tax.filter { it.isDigit() || it == '.' }},"
     }
 
     // MARK: WhatsApp without saving a number (same rules as iOS ChainText.chatLink)
@@ -243,7 +244,7 @@ object TextTidy {
 
     /** Size limits a video tool can pick, in megabytes: chat apps, email, and upload forms. */
     val VIDEO_LIMITS = listOf(10, 16, 25, 50, 100)
-    fun videoLimit(setting: String?): Int = (setting?.toDoubleOrNull()?.toInt() ?: 25).coerceIn(1, 2000)
+    fun videoLimit(setting: String?): Double = (setting?.toDoubleOrNull() ?: 25.0).let { if (it <= 0) 1.0 else it }.coerceIn(0.1, 2000.0)
 
     /** The video bitrate that lands a clip of this length under the limit, leaving room for sound and the file's own overhead. */
     fun videoBitrate(targetBytes: Long, durationMs: Long): Int =
@@ -265,7 +266,7 @@ object TextTidy {
             set(java.util.Calendar.HOUR_OF_DAY, 9); set(java.util.Calendar.MINUTE, 0); set(java.util.Calendar.SECOND, 0); set(java.util.Calendar.MILLISECOND, 0)
         }.timeInMillis
 
-    fun returnTitle(merchant: String): String = merchant.trim().let { if (it.isEmpty()) "Last day to return" else "Last day to return: $it" }
+    fun returnTitle(merchant: String): String = merchant.trim().let { if (it.isEmpty()) "Last day to return" else com.handytools.app.I18n.f("Last day to return: %@", it) }
 
     // MARK: Wi-Fi details in text (same rules as iOS ChainText.wifi)
 
@@ -335,7 +336,7 @@ object TextTidy {
     val TRIM_LENGTHS = listOf(15, 30, 60, 90)
     /** The part of a video to keep, in milliseconds. [side] is "first" or "last"; a video shorter than the length is kept whole. */
     fun trimWindow(side: String?, secs: String?, durationMs: Long): Pair<Long, Long> {
-        val want = (secs?.toIntOrNull() ?: 30).coerceIn(1, 600) * 1000L
+        val want = (secs?.toIntOrNull() ?: 30).coerceIn(1, 86_400) * 1000L
         val d = durationMs.coerceAtLeast(0L)
         return if (d <= want) 0L to d else if (side == "last") (d - want) to d else 0L to want
     }
@@ -344,7 +345,7 @@ object TextTidy {
 
     /** Size limits a PDF tool can pick, in megabytes. */
     val PDF_LIMITS = listOf(1, 2, 5, 10, 20)
-    fun pdfLimit(setting: String?): Int = (setting?.toDoubleOrNull()?.toInt() ?: 5).coerceIn(1, 200)
+    fun pdfLimit(setting: String?): Double = (setting?.toDoubleOrNull() ?: 5.0).let { if (it <= 0) 1.0 else it }.coerceIn(0.05, 200.0)
 
     /**
      * "1-3, 5" as page positions counted from zero, in the order written, without repeats, only pages that exist.
@@ -373,6 +374,8 @@ object TextTidy {
         "ar" to "Arabic", "zh" to "Chinese", "ja" to "Japanese", "ko" to "Korean", "ru" to "Russian", "tr" to "Turkish", "nl" to "Dutch",
         "pl" to "Polish", "id" to "Indonesian", "vi" to "Vietnamese", "th" to "Thai", "uk" to "Ukrainian")
     fun languageName(code: String?): String = LANGUAGES.firstOrNull { it.first == code }?.second ?: "English"
+    /** The same name in the app's language, for showing: a Hindi page said "German". */
+    fun languageShown(code: String?, inLang: String = com.handytools.app.I18n.lang): String = if (inLang == "en") languageName(code) else java.util.Locale.forLanguageTag(languageCode(code)).getDisplayLanguage(java.util.Locale.forLanguageTag(inLang)).ifEmpty { languageName(code) }
     fun languageCode(setting: String?): String = LANGUAGES.firstOrNull { it.first == setting }?.first ?: "en"
 
     val REWRITE_STYLES = listOf("clear" to "Clearer", "short" to "Shorter", "friendly" to "Friendlier", "formal" to "More formal")
@@ -424,7 +427,7 @@ object TextTidy {
 
     // ------------------------------------------------------------------ "Try another look" under a result (as the iPhone)
 
-    val QR_STYLES = listOf("classic" to "Classic", "dots" to "Dots", "rounded" to "Rounded", "color" to "Colour", "card" to "Scan me card")
+    val QR_STYLES = listOf("classic" to "Classic", "dots" to "Dots", "rounded" to "Rounded", "color" to "Color", "card" to "Scan me card")
     val VIDEO_GIF_LOOKS = listOf("normal" to "Normal", "slow" to "Slow motion", "fast" to "Fast", "small" to "Small for chat", "sharp" to "Sharp for posting")
     /** How a video GIF look is made: how much of the video (ms), frames, playback speed and width. */
     data class VideoGifLook(val spanMs: Long, val frames: Int, val speed: Double, val width: Int)
@@ -435,8 +438,9 @@ object TextTidy {
         "sharp" -> VideoGifLook(6000, 60, 1.0, 720)
         else -> VideoGifLook(6000, 48, 1.0, 480)
     }
+    val HIDE_WHAT = listOf("all" to "Faces and all writing", "numbers" to "Faces and numbers", "faces" to "Only faces", "words" to "Only the writing")
     val HIDE_STYLES = listOf("block" to "Black bars", "pixelate" to "Pixelate", "emoji" to "Emoji")
-    val BACKDROPS = listOf("white" to "White", "grey" to "Soft grey", "studio" to "Studio fade", "shadow" to "White with shadow")
+    val BACKDROPS = listOf("white" to "White", "grey" to "Soft gray", "studio" to "Studio fade", "shadow" to "White with shadow")
     val TALL_FITS = listOf("crop" to "Fill the screen", "blur" to "Whole video, blurred edges")
     val SUMMARY_LENGTHS = listOf("1" to "1 sentence", "3" to "3 sentences", "5" to "5 sentences")
     val SUMMARY_FORMATS = listOf("text" to "Paragraph", "bullets" to "Bullet points")
@@ -542,7 +546,7 @@ object TextTidy {
     fun locationText(latitude: Double, longitude: Double, address: String): String {
         val link = "https://maps.google.com/?q=" + String.format(java.util.Locale.US, "%.5f,%.5f", latitude, longitude)
         val a = address.trim()
-        return (if (a.isEmpty()) "I'm here:" else "I'm here: $a") + "\n" + link
+        return (if (a.isEmpty()) "I'm here:" else com.handytools.app.I18n.f("I'm here: %@", a)) + "\n" + link
     }
 
     // ------------------------------------------------------------------ just for fun
@@ -554,9 +558,14 @@ object TextTidy {
     /** A line of meme text as it is drawn: capitals, one line's worth of spaces, at most 120 characters. */
     fun memeText(raw: String): String = raw.uppercase().split(Regex("\\s+")).filter { it.isNotEmpty() }.joinToString(" ").take(120)
 
-    /** Speeds "Slow it down or speed it up" offers: id, label, and how many times faster it plays. */
-    val SPEEDS = listOf(Triple("slow", "Slow motion", 0.5), Triple("fast", "2x faster", 2.0), Triple("faster", "4x faster", 4.0))
-    fun speedRate(setting: String?): Double = SPEEDS.firstOrNull { it.first == setting }?.third ?: 0.5
+    /** A speed as the step keeps it, the same as on the iPhone: "slow", "fast" and "faster" (what older tools say) or how many times as fast, "0.333333" for three times slower. */
+    private val SPOKEN = mapOf("slow" to 0.5, "fast" to 2.0, "faster" to 4.0)
+    fun speedRate(setting: String?): Double = SPOKEN[setting] ?: setting?.toDoubleOrNull()?.takeIf { it > 0 }?.coerceIn(com.handytools.app.tools.power.Speeds.LEAST, com.handytools.app.tools.power.Speeds.MOST) ?: 0.5
+    /** Null when it's no change, or more than there is. */
+    fun speedSetting(rate: Double): String? { val p = com.handytools.app.tools.power.Speeds; return SPOKEN.entries.firstOrNull { p.same(it.value, rate) }?.key ?: if (p.same(rate, 1.0) || !p.ok(rate)) null else String.format(java.util.Locale.US, "%.6f", rate).trimEnd('0').trimEnd('.') }
+    fun speedLabel(setting: String?): String = speedWords(speedRate(setting))
+    /** "3x slower", "1.5x faster". */
+    fun speedWords(rate: Double): String = if (com.handytools.app.tools.power.Speeds.same(rate, 1.0)) com.handytools.app.I18n.t("Normal speed") else com.handytools.app.I18n.f(if (rate > 1) "%@x faster" else "%@x slower", com.handytools.app.tools.power.Speeds.number(if (rate > 1) rate else 1 / rate))
 
     /**
      * The order a loop plays its frames in. "reverse" plays them backwards; anything else is a boomerang: forwards,
@@ -638,8 +647,8 @@ object TextTidy {
      * has a speech recogniser. The builder greys the step out and says this; every other step stays usable.
      */
     fun unavailable(block: Block, sdk: Int, speech: Boolean): String? = when (block) {
-        Block.SPEECH_TEXT -> if (sdk >= 33 && speech) null else "It can't turn a recording into text by itself (that needs Android 13 or newer with speech recognition), and Tenzy never sends a recording away to do it."
-        Block.VIDEO_CAPTIONS -> if (sdk >= 33 && speech) null else "It can't write captions by itself (that needs Android 13 or newer with speech recognition), and Tenzy never sends a video away to do it."
+        Block.SPEECH_TEXT -> if (sdk >= 33 && speech) null else com.handytools.app.I18n.t("It can't turn a recording into text by itself (that needs Android 13 or newer with speech recognition), and Tenzy never sends a recording away to do it.")
+        Block.VIDEO_CAPTIONS -> if (sdk >= 33 && speech) null else com.handytools.app.I18n.t("It can't write captions by itself (that needs Android 13 or newer with speech recognition), and Tenzy never sends a video away to do it.")
         else -> null
     }
 }

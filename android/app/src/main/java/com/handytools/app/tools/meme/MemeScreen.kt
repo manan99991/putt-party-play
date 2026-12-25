@@ -84,8 +84,8 @@ fun MemeScreen() {
             got.firstOrNull()?.let { top = it.top; bottom = it.bottom }
         }
     }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri: Uri? ->
-        if (uri == null) return@rememberLauncherForActivityResult
+    val picker = com.handytools.app.tools.rememberLinePhotos() { uri: Uri? ->
+        if (uri == null) return@rememberLinePhotos
         scope.launch {
             val b = withContext(Dispatchers.IO) { SafeBitmap.decode(ctx, uri, 1400) }
             if (b == null) { note = t("Couldn't open that photo — try another."); return@launch }
@@ -103,20 +103,20 @@ fun MemeScreen() {
         previews.clear(); previews.putAll(made)
     }
 
-    PowerToolPage("meme") {
+    PowerToolPage("meme", compactHeader = photo != null) {
+        com.handytools.app.tools.AskForWork(if (photo == null || top.isBlank() && bottom.isBlank()) null else listOf(photo, top, bottom, chosen))
         val p = photo
         if (p == null) {
             HCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text("😂", fontSize = 52.sp)
-                    Text(t("Pick a photo. Tenzy writes the jokes and shows it as six kinds of meme."), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
                     HPrimaryButton("Choose a photo", Modifier.fillMaxWidth().testTag("meme-pick")) { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
                     note?.let { Text(com.handytools.app.I18n.t(it), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
                 }
             }
             return@PowerToolPage
         }
-        previews[chosen]?.let { big ->
+        (previews[chosen] ?: p).let { big ->
             Image(big.asImageBitmap(), t("Your meme"), Modifier.fillMaxWidth().heightIn(max = 380.dp).clip(RoundedCornerShape(14.dp)).testTag("meme-preview"), contentScale = ContentScale.Fit)
         }
         // The six looks, three across, each already with these words.
@@ -127,9 +127,9 @@ fun MemeScreen() {
                         Box(Modifier.fillMaxWidth().height(92.dp).clip(RoundedCornerShape(10.dp)).background(MaterialTheme.colorScheme.surface)
                             .border(if (chosen == l.id) 2.dp else 1.dp, if (chosen == l.id) MaterialTheme.colorScheme.primary else Handy.palette.border, RoundedCornerShape(10.dp)),
                             contentAlignment = Alignment.Center) {
-                            previews[l.id]?.let { Image(it.asImageBitmap(), null, contentScale = ContentScale.Fit) }
+                            Image((previews[l.id] ?: p).asImageBitmap(), null, contentScale = ContentScale.Fit)
                         }
-                        Text(t(l.name), fontSize = 11.sp, maxLines = 1, color = if (chosen == l.id) MaterialTheme.colorScheme.primary else Handy.palette.textSecondary)
+                        Text(t(l.name), fontSize = 11.sp, maxLines = 2, color = if (chosen == l.id) MaterialTheme.colorScheme.primary else Handy.palette.textSecondary)
                     }
                 }
             }

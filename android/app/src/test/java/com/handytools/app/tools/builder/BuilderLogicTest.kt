@@ -171,8 +171,9 @@ class BuilderLogicTest {
         val ymd = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(day)
         assertEquals("Signed form $ymd.pdf", TextTidy.fileName("Signed form {date}", "x", day, ext = "pdf"))
         assertEquals("Rent receipt $ymd-2.jpg", TextTidy.fileName("{tool} {date}", "Rent receipt", day, 2, "jpg"))
-        assertEquals("Tenzy-result.pdf", TextTidy.fileName(null, "x", ext = "pdf"))
-        assertEquals("Tenzy-3.jpg", TextTidy.fileName("  ", "x", index = 3, ext = "jpg"))
+        assertEquals("Tenzy-result.pdf", TextTidy.fileName(null, " ", ext = "pdf"))
+        assertEquals("Make one PDF.pdf", TextTidy.fileName(null, "Make one PDF", ext = "pdf"))
+        assertEquals("x-3.jpg", TextTidy.fileName("  ", "x", index = 3, ext = "jpg"))
         assertEquals("abcdefghij.pdf", TextTidy.fileName("a/b\\c:d*e?f\"g<h>i|j", "x", ext = "pdf"))
         assertEquals("hidden.pdf", TextTidy.fileName("..hidden.", "x", ext = "pdf"))
         assertEquals(84, TextTidy.fileName("n".repeat(200), "x", ext = "pdf").length)
@@ -188,7 +189,7 @@ class BuilderLogicTest {
         assertEquals("", TextTidy.mergedList("", ""))
     }
     @Test fun expenseRowAndMonthToken() {
-        assertEquals("Date,Merchant,Total,Tax,Currency\n,\"Cafe, The\",7.75,,", TextTidy.expenseRow(null, "Cafe, The", "$7.75"))
+        assertEquals("Date,Merchant,Total,Tax,Currency\nCheck the date,\"Cafe, The\",7.75,,", TextTidy.expenseRow(null, "Cafe, The", "$7.75"))
         val day = java.util.Date(1_794_484_800_000L)
         val ym = java.text.SimpleDateFormat("yyyy-MM", java.util.Locale.US).format(day)
         assertEquals("Expenses $ym.csv", TextTidy.fileName("Expenses {month}", "List", day, ext = "csv"))
@@ -403,8 +404,8 @@ class BuilderLogicTest {
         assertEquals("mail", ChainTemplates.all.first { it.id == "video-email" }.finish?.kind)
     }
     @Test fun videoSizeMaths() {
-        assertEquals(25, TextTidy.videoLimit(null)); assertEquals(16, TextTidy.videoLimit("16")); assertEquals(16, TextTidy.videoLimit("16.0"))
-        assertEquals(1, TextTidy.videoLimit("0")); assertEquals(25, TextTidy.videoLimit("junk"))
+        assertEquals(25.0, TextTidy.videoLimit(null), 0.0); assertEquals(16.0, TextTidy.videoLimit("16"), 0.0); assertEquals(16.0, TextTidy.videoLimit("16.0"), 0.0)
+        assertEquals(1.0, TextTidy.videoLimit("0"), 0.0); assertEquals(25.0, TextTidy.videoLimit("junk"), 0.0)
         // One minute into 25 MB: about 2.9 million bits a second for the picture once sound and overhead are set aside.
         assertEquals(2_947_822, TextTidy.videoBitrate(25L * 1_048_576L, 60_000L))
         assertEquals(200_000, TextTidy.videoBitrate(10L * 1_048_576L, 3_600_000L))          // an hour into 10 MB: the floor
@@ -459,7 +460,7 @@ class BuilderLogicTest {
         assertEquals(listOf(0, 1, 2), TextTidy.pageList("7-9", 3))
         assertEquals(listOf(0, 1), TextTidy.pageList("1\u20132", 5))
         assertEquals(emptyList<Int>(), TextTidy.pageList("1", 0))
-        assertEquals(5, TextTidy.pdfLimit(null)); assertEquals(2, TextTidy.pdfLimit("2")); assertEquals(1, TextTidy.pdfLimit("0"))
+        assertEquals(5.0, TextTidy.pdfLimit(null), 0.0); assertEquals(2.0, TextTidy.pdfLimit("2"), 0.0); assertEquals(1.0, TextTidy.pdfLimit("0"), 0.0)
     }
     @Test fun trimKeepsTheStartOrTheEnd() {
         assertEquals(0L to 30_000L, TextTidy.trimWindow("first", "30", 100_000L))
@@ -575,7 +576,7 @@ class BuilderLogicTest {
     @Test fun itSaysWhenItIsOnlyAGuess() {
         assertEquals(true, ChainPlanner.guess("shrink a photo under 1 mb")?.second)
         assertEquals(false, ChainPlanner.guess("my photo")?.second)
-        assertEquals(false, ChainPlanner.guess("collage")?.second)
+        assertEquals(true, ChainPlanner.guess("collage")?.second)
         assertFalse(ChainPlanner.guess("collage")?.first?.id == "photo-collage")
     }
     @Test fun theEndingIsReadFromTheRequest() {

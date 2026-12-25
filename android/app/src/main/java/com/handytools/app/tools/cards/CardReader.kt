@@ -55,7 +55,28 @@ object CardReader {
     private val companyWord = Regex("""\b(inc|llc|llp|plc|ltd|limited|gmbh|ag|sa|corp|corporation|incorporated|co\.|company|group|studio|studios|labs|partners|agency|solutions|technologies|technology|consulting|robotics|systems|bank|university|college|school|academy|institute|hospital|clinic|dental|medical|health|healthcare|pharmacy|design|media|realty|properties|law|associates|& co|enterprises|holdings|industries|international|global|services|ventures|capital|foods|motors|builders|construction|restaurant|cafe|café|bakery|salon|spa|fitness|foundation|church|hotel|travel|insurance|logistics|electric|plumbing|auto|automotive|software|networks|analytics|digital|marketing|communications|productions|records|publishing|press|architects|engineering|energy|pharma|biotech|bio)\b""", RegexOption.IGNORE_CASE)
     private val personLike = Regex("""^(?:dr\.?\s+|mr\.?\s+|mrs\.?\s+|ms\.?\s+)?[A-Z][a-zA-Z'’.-]+(?: [A-Z][a-zA-Z'’.-]+){1,3}(?:,?\s+(?:phd|ph\.d\.|md|m\.d\.|dds|dmd|esq\.?|cpa|mba|rn|jr\.?|sr\.?|ii|iii|pe|pmp|cfa))*$""")
 
-    fun card(text: String): Card {
+    /** Words on a card that are nobody's name and no company: a social handle, a label, a template's own filler ("Company Name"), a slogan (the iPhone's rule). */
+    private enum class Noise { HANDLE, LABEL, FILLER, SLOGAN }
+    private val talk = setOf("your", "you", "we", "our", "us", "we're", "you're", "that", "is", "are", "every", "always", "where", "when", "because", "makes", "making", "it", "it's", "just", "never", "more", "than", "since", "with")
+    private fun noise(raw: String): Noise? {
+        val t = raw.trim(); fun has(p: String) = Regex(p, RegexOption.IGNORE_CASE).containsMatchIn(t)
+        val net = "(?:instagram|insta|ig|facebook|fb|twitter|tiktok|linkedin|snapchat|youtube|pinterest|behance|dribbble|whatsapp|wechat|telegram|skype|threads|github)"
+        if ((t.contains("@") && !t.contains(" ")) || has("^@\\s*\\S+") || has("^$net\\s*[:/@|-]") || has("^$net\\s+\\S+$") || has("^$net$")) return Noise.HANDLE
+        if (!t.contains(" ") && (has("^/?[a-z0-9.]*_[a-z0-9._]*$") || has("^/[a-z0-9._-]{3,}$") || Regex("^[a-z.]{4,}\\d{1,4}$").matches(t))) return Noise.HANDLE
+        if (has("^(?:tel|telephone|phone|mobile|mob|cell|office|direct|fax|e-?mail|web|website|address|addr|p|t|m|f|e|w|a|scan me|scan here|follow us|find us|visit us|call us|contact|contact us|hours|open)\\s*[:.]?$")) return Noise.LABEL
+        if (has("\\blorem\\b|\\bipsum\\b|\\b(?:goes|go) here\\b|^(?:insert|enter|add)\\s+(?:your|company|name|logo|text)") ||
+            (has("^(?:your|the|my)?\\s*(?:company|business|brand|studio|full|first|last|sur|sample|client|job|position|tag\\s*line|slogan|motto|logo|real|website|street|city|state|address)\\s*(?:name|title|tagline|slogan|logo|position|address|line\\s*\\d?|here|text|state|zip)?(?:\\s+(?:here|surname|tagline|slogan|text))?$") &&
+                has("name|title|slogan|tag\\s*line|motto|logo|here|position|address|\\btext\\b")) ||
+            has("^(?:your|name)\\s+(?:name|surname|here|last\\s*name|company|business|logo|slogan|tagline)(?:\\s+(?:here|name))?$")) return Noise.FILLER
+        val words = t.lowercase().split(Regex("[^\\p{L}'’]+")).filter { it.isNotEmpty() }
+        if (words.size < 3) return if (has("^(?:since|est\\.?|established)\\s+\\d{4}$")) Noise.SLOGAN else null
+        if (has("\\b(?:inc|llc|llp|ltd|limited|gmbh|corp|plc)\\b\\.?$")) return null
+        if (words.any { it in talk } || t.endsWith("!") || t.endsWith("?") || (t.endsWith(".") && words.size >= 4)) return Noise.SLOGAN
+        return if (t.startsWith("\"") || t.startsWith("“") || (t.startsWith("'") && t.endsWith("'"))) Noise.SLOGAN else null
+    }
+
+    fun card(read: String): Card {
+        val text = com.handytools.app.tools.Emails.mended(read)
         val cs = cells(text)
         val emails = emailRE.findAll(text).map { it.value }.toList().distinct()
         val phones = phoneNumbers(text)
@@ -64,7 +85,8 @@ object CardReader {
         val sites = siteRE.findAll(noEmails).map { it.value }.toList()
         val social = Regex("""(linkedin|facebook|instagram|twitter|x|tiktok|youtube)\.com""", RegexOption.IGNORE_CASE)
         val own = sites.filter { !social.containsMatchIn(it) }
-        val website = own.firstOrNull { it.lowercase().startsWith("www.") || it.lowercase().startsWith("http") } ?: own.firstOrNull() ?: sites.firstOrNull() ?: ""
+        // "www." makes it a site whatever comes after the last dot.
+        val website = own.firstOrNull { it.lowercase().startsWith("www.") || it.lowercase().startsWith("http") } ?: Regex("""(?i)\bwww\.[a-z0-9-]+(?:\.[a-z0-9-]+)+""").find(noEmails)?.value ?: own.firstOrNull() ?: sites.firstOrNull() ?: ""
         val used = (emails + phones + listOf(website)).filter { it.isNotEmpty() }.toSet()
         fun isContact(t: String) = used.any { t.contains(it) } || Regex("""^\+?[\d\s().-]{7,}$""").matches(t) || t.lowercase().startsWith("www.") || t.contains("@")
         // The address: the street cell, plus the city line under it in the same column.
@@ -80,7 +102,11 @@ object CardReader {
             val ci = cs.indexOfFirst { cityLine.containsMatchIn(it.text) }
             if (ci >= 0) { address = cs[ci].text; addressCells.add(ci) }
         }
-        val candidates = cs.indices.filter { it !in addressCells && !isContact(cs[it].text) && cs[it].text.count { c -> c.isLetter() } >= 2 }
+        // A slogan-shaped line is still the company when it spells the company's own web or email address.
+        fun bare(s: String) = s.lowercase().filter { it.isLetterOrDigit() }
+        val ownNames = (emails.map { it.substringAfterLast('@') } + website.lowercase().replace(Regex("^(?:https?://)?(?:www\\.)?"), "")).map { bare(it.substringBefore('.')) }.filter { it.length >= 4 }
+        fun noisy(t: String) = when (noise(t)) { null -> false; Noise.SLOGAN -> bare(t) !in ownNames; else -> true }
+        val candidates = cs.indices.filter { it !in addressCells && !isContact(cs[it].text) && cs[it].text.count { c -> c.isLetter() } >= 2 && !noisy(cs[it].text) }
         fun cell(i: Int) = cs[i].text
         fun person(t: String) = personLike.containsMatchIn(t)
         // The company usually matches the email address: sarah@brightpath.co → "BrightPath".
@@ -97,7 +123,9 @@ object CardReader {
                     if (len > 1 && cs[idx].row != cs[candidates[start + len - 2]].row + 1) break
                     joined += squash(cell(idx))
                     val looksLikeAPerson = person(cell(idx)) && !companyWord.containsMatchIn(cell(idx))
-                    if (looksLikeAPerson && len == 1) continue
+                    // …unless someone else is named on the card: "Brightwave Solar" over "Maria Lopez" at brightwave.com.
+                    val someoneElse = candidates.any { it != idx && person(cell(it)) && !titleWords.containsMatchIn(cell(it)) && !companyWord.containsMatchIn(cell(it)) }
+                    if (looksLikeAPerson && len == 1 && !((joined == domain || (domain.length >= 5 && joined.startsWith(domain))) && someoneElse)) continue
                     if (joined == domain || (len == 1 && domain.length >= 5 && joined.startsWith(domain))) {
                         domainCompany = candidates.subList(start, start + len); break@search
                     }
@@ -122,9 +150,18 @@ object CardReader {
             company = name
         }
         val rest = candidates.filter { it != ti && it !in companyParts }
-        val name = rest.firstOrNull { person(cell(it)) }?.let { cell(it) }
-            ?: rest.firstOrNull { Regex("""^[A-Za-z][A-Za-z'’.-]*(?: [A-Za-z][A-Za-z'’.-]*){1,3}$""").containsMatchIn(cell(it)) }?.let { cell(it) }
-            ?: rest.firstOrNull()?.let { cell(it) } ?: ""
+        // The person: the line that agrees with their email address (sarah.oconnor@…) before any other name-shaped line.
+        val mailbox = emails.firstOrNull()?.substringBefore('@')?.lowercase().orEmpty(); val letters = mailbox.filter { it.isLetter() }
+        fun agrees(i: Int) = letters.length >= 3 && cell(i).lowercase().split(' ').map { w -> w.filter { it.isLetter() } }.any { it.length >= 3 && it in letters }
+        val people = rest.filter { person(cell(it)) }; val plainName = Regex("^\\p{L}[\\p{L}'’.-]*(?: \\p{L}[\\p{L}'’.-]*){1,3}$"); val ordinary = Regex("(?i)\\b(?:the|of|and|to|in|for|a|an|on|at|by)\\b")
+        var name = (people.firstOrNull(::agrees) ?: people.firstOrNull() ?: rest.firstOrNull { plainName.containsMatchIn(cell(it)) && !ordinary.containsMatchIn(cell(it)) }
+            ?: rest.firstOrNull { cell(it).split(' ').size <= 5 && agrees(it) })?.let { cell(it) }.orEmpty()
+        if (name.isEmpty()) {
+            // No readable name printed: first.last@ spells it, unless it's a shared mailbox.
+            val parts = mailbox.split('.', '_').filter { it.isNotEmpty() }
+            val shared = setOf("info", "hello", "contact", "sales", "support", "office", "admin", "team", "mail", "hi", "help", "billing", "service", "your", "name", "first", "last")
+            if (parts.size == 2 && parts.all { p -> p.length >= 2 && p.all { it.isLetter() } && p !in shared }) name = parts.joinToString(" ") { it.replaceFirstChar { c -> c.uppercase() } }
+        }
         return Card(name, title, company, phones, emails, website, address)
     }
 
@@ -134,6 +171,15 @@ object CardReader {
         val lines = text.lines().filter { it.isNotBlank() }
         val sentences = lines.count { it.trim().split(' ').size >= 7 }
         return (c.phones.isNotEmpty() || c.emails.isNotEmpty()) && lines.size <= 18 && sentences <= 2
+    }
+
+    /** Several cards laid out in one photo: which lines are whose. Each side must be a card of its own, with its own person and its own phone or email. */
+    fun apart(spots: List<com.handytools.app.tools.receipts.ReceiptRows.Spot>): List<List<com.handytools.app.tools.receipts.ReceiptRows.Spot>> {
+        fun own(l: List<com.handytools.app.tools.receipts.ReceiptRows.Spot>): Card? = card(l.sortedBy { it.top }.joinToString("\n") { it.text }).takeIf { c -> l.size >= 3 && (c.emails.isNotEmpty() || c.phones.isNotEmpty()) && personLike.containsMatchIn(c.name) }
+        return com.handytools.app.tools.receipts.ReceiptRows.split(spots, 6) { a, b, _ ->
+            val x = own(a); val y = own(b)
+            x != null && y != null && x.name != y.name && x.emails.none { it in y.emails } && x.phones.none { p -> y.phones.any { digits(it) == digits(p) } }
+        }
     }
 
     fun digits(s: String) = s.filter { it.isDigit() }
@@ -149,7 +195,7 @@ object CardReader {
     fun metNote(place: String, on: Date = Date()): String {
         val whenS = DateFormat.getDateInstance(DateFormat.MEDIUM).format(on)
         val p = place.trim()
-        return if (p.isEmpty()) "Met $whenS (card scanned with Tenzy)" else "Met at $p · $whenS"
+        return if (p.isEmpty()) com.handytools.app.I18n.f("Met %@ (card scanned with Tenzy)", whenS) else com.handytools.app.I18n.f("Met at %@ · %@", p, whenS)
     }
 
     fun linkedIn(c: Card): String? {
@@ -161,9 +207,6 @@ object CardReader {
     fun vcard(c: Card, note: String = ""): String = com.handytools.app.tools.VCard.of(c.name, c.company, c.title, c.phones, c.emails,
         if (c.website.isEmpty() || c.website.startsWith("http")) c.website else "https://" + c.website, c.address, note, ";TYPE=WORK,VOICE", ";TYPE=WORK", "\r\n")
 
-    /** Given and family name for a new contact ("JANE R. DOE" → "JANE", "R. DOE"). */
-    fun nameParts(name: String): Pair<String, String> {
-        val p = name.split(' ').filter { it.isNotEmpty() }
-        return (p.firstOrNull() ?: "") to p.drop(1).joinToString(" ")
-    }
+    /** Given and family name for a new contact ("JANE R. DOE" → "JANE R.", "DOE"). */
+    fun nameParts(name: String): Pair<String, String> = com.handytools.app.tools.VCard.name(name).let { it.given.ifEmpty { it.family } to if (it.given.isEmpty()) "" else it.family }
 }

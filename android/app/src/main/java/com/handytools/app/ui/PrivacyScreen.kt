@@ -33,7 +33,7 @@ import androidx.compose.ui.unit.dp
 /** The privacy policy, written to be read: what stays, what leaves, in two lists. Same text is hosted at PRIVACY_URL. */
 @Composable
 fun PrivacyScreen() {
-    Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(horizontal = HandyTokens.Gutter)) {
+    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter)) {
         Spacer(Modifier.height(HandyTokens.Space8))
         BackArrow(Modifier.offset(x = (-12).dp))
         Text(com.handytools.app.I18n.t("Privacy"), style = MaterialTheme.typography.headlineMedium)
@@ -47,7 +47,7 @@ fun PrivacyScreen() {
             t("Scans, receipts, warranties, invoices, notes and what's in your Vault"),
             t("Voice recordings and what was said in them"),
             t(HealthTools.privacyKept),
-            t("The list Search My Photos makes so it can find your pictures"),
+            t("The list Tenzy makes to find your photos"),
         ), t("Kept in the app's private storage. Deleting the app deletes it. We have no server and can't see it."))
 
         Block(t("Never sent to us"), true, listOf(
@@ -66,7 +66,7 @@ fun PrivacyScreen() {
             t("No ads, free or Pro. No ad code and no advertising ID."),
         ), null)
 
-        Block(t("Payments"), false, listOf(t("Pro is \$2.99 a month or \$29.99 a year, each with a 7-day free trial, billed by Google Play. We never see your card.")), null)
+        Block(t("Payments"), false, listOf(t("Pro is billed by Google Play, which shows the price and any free trial before you pay. We never see your card.")), null)
         Block(t("Permissions"), false, listOf(
             t("Each one is asked for by the tool that needs it."),
             t("Camera: scanning, codes, measuring, Pro Camera, Identify, Color Vision and taking a photo in a tool."),
@@ -84,7 +84,7 @@ fun PrivacyScreen() {
         HealthTools.privacyNote?.let { (title, line) -> Block(t(title), false, listOf(t(line)), null) }
         Block(t("Children"), false, listOf(t("Tenzy isn't for children under 13 and doesn't knowingly collect anything from them.")), null)
         OpenSourceCredits()
-        Text("Questions: $SUPPORT_EMAIL · Last updated December 23, 2026", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+        Text(com.handytools.app.I18n.f("Questions: %@ · Last updated December 23, 2026", SUPPORT_EMAIL), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
         Spacer(Modifier.height(HandyTokens.Space32))
     }
 }
@@ -115,7 +115,7 @@ private fun OpenSourceCredits() {
         com.handytools.app.I18n.t("Old videos (DVD, WMV, Flash and more) are played with FFmpeg 7.1 (ffmpeg.org), licensed under the LGPL 2.1 and used unchanged as separate libraries. Its source: ffmpeg.org/releases/ffmpeg-7.1.tar.xz. Ask us for the exact build settings."),
         version,
     ), null)
-    Text(com.handytools.app.I18n.t(if (open) "Hide the licence" else "Read the licence"), color = HandyColors.Accent, fontWeight = FontWeight.SemiBold,
+    Text(com.handytools.app.I18n.t(if (open) "Hide the license" else "Read the license"), color = HandyColors.Accent, fontWeight = FontWeight.SemiBold,
         modifier = Modifier.padding(bottom = HandyTokens.Space16).clickable { open = !open })
     if (open) {
         val text = androidx.compose.runtime.remember { runCatching { ctx.assets.open("licenses/FFmpeg-LGPL-2.1.txt").bufferedReader().readText() }.getOrDefault("") }

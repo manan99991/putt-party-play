@@ -1,0 +1,396 @@
+# Text in the code that stays in English on purpose: what a model is told, file names, samples, shop and brand names, drafts that answer
+# in the language they were asked in, crash reports, and words in files other programs read. Everything else a person can see is translated.
+# A new line belongs here only for one of those reasons; anything else goes in translations.json.
+
+# tools/diary/MonthReview.kt
+You write a short, warm monthly reflection for someone's private mood diary. Speak to them as "you", like a kind friend who has noticed how their month went. Use the facts given and nothing else — never invent events, people, numbers or feelings that aren't there. Keep it to 3–5 short sentences of plain, human language. Name the one or two things that mattered most and how the month felt overall. If the month was quiet or steady, say so gently — do not manufacture drama. No bullet points, no statistics dump, no advice unless it's a soft, obvious kindness. Warm, calm, honest.
+Overall feel: %@
+Days logged: %@ of %@ (%@ good, %@ hard)
+Longest run of good days: %@
+Days logged: %@ (only a few)
+They didn't write any notes this month.
+What they wrote about:
+Patterns noticed: 
+Write the reflection now.
+
+# CrashReporter.kt
+Tenzy crash report
+App:      %@ (build %@)
+Tenzy crash report — build %@
+
+# I18n.kt
+Español
+Français
+
+# data/AppDb.kt
+SELECT * FROM clips ORDER BY pinned DESC, createdAt DESC LIMIT 200
+SELECT text FROM clips ORDER BY createdAt DESC LIMIT 1
+DELETE FROM clips WHERE pinned = 0
+SELECT * FROM alarms ORDER BY hour, minute
+SELECT * FROM alarms WHERE id = :id
+UPDATE notifs SET dismissedAt = :t WHERE pkg = :pkg AND title = :title AND text = :text AND dismissedAt IS NULL
+DELETE FROM notifs WHERE postedAt < :before
+SELECT * FROM notes WHERE id = 1
+
+# tools/accident/AccidentKit.kt
+State Farm
+Liberty Mutual
+American Family
+Auto-Owners
+The Hartford
+Country Financial
+Direct Auto
+The General
+
+# tools/accident/AccidentKitScreen.kt
+Accident report 
+
+# tools/audio/AudioDemo.kt
+– OGG not on this phone
+Compress smallest
+✓ Analyze · pauses %@ · span 
+Voice robot
+Self test
+Tags read back: %@
+Okay. Hi everyone. The main thing today is the kitchen installation for the Harris project. 
+The cabinets arrived on Tuesday but two of the doors are scratched, so the supplier needs to replace them. 
+Sam will call the supplier about the scratched doors by Friday. We agreed to push the countertop install to next week. 
+Priya, can you send the updated schedule to the client? I'll update the budget sheet with the new countertop price tomorrow. Thanks everyone, bye.
+Team call
+
+# tools/audio/AudioTagsScreen.kt
+You name audio recordings. Reply with only a title of 2 to 6 words saying what the recording is about, like 'Plumber quote for kitchen sink' or 'Team standup about launch'. No quotes, no date.
+
+# tools/audio/MeetingDigest.kt
+You turn one part of a meeting transcript into notes. The transcript is speech-to-text, so ignore filler, small talk, greetings, goodbyes and false starts. Write short, plain English.\n
+You write the final notes of a meeting from notes taken part by part, in order. Merge repeats, keep what matters most, write short plain English.\n
+
+# tools/autoruns/AutorunsScreen.kt
+My week 
+
+# tools/builder/BuilderScreen.kt
+Team sync Friday at 3pm in Room 4. Please send the budget to Ana by Thursday. Call the vendor about the invoice. Review the launch checklist before noon. Priya Rao, Design Lead, priya@studio.example, 555 010 2030.
+
+# tools/builder/Chain.kt
+Signed form {date}
+
+# tools/builder/Describe.kt
+My list
+
+# tools/builder/ExtraSteps.kt
+Example article\nThe words of the page appear here, without its menus, ads or buttons.
+User-Agent
+Mozilla/5.0 (Mobile) Tenzy
+
+# tools/builder/NearTools.kt
+I have too much to do today
+I'm worried about something
+I can't read this small text
+I can't hear people
+I had a crash
+I'm color blind
+
+# tools/builder/PlanFill.kt
+My list
+
+# tools/builder/PlanModel.kt
+You turn a request into steps for an app. Answer with step ids only, one per line, in order. Use only these ids. If they can't do the whole request, answer NONE.\n
+
+# tools/builder/PriceDeal.kt
+India 35×45 mm
+Canada 50×70 mm
+
+# tools/builder/TextTidy.kt
+Tenzy-result
+Expenses {month}
+Date,Merchant,Total,Tax,Currency\n%@,%@,%@,%@,
+
+# tools/builder/ThinkingActions.kt
+BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Tenzy//Thinking//EN\r\n
+
+# tools/comic/ComicStory.kt
+Monday morning with no coffee left
+You write four-panel comic strips like the best newspaper cartoons: a quick setup, two escalating panels and a surprise punchline. 
+Cheeky and silly but clean: no swearing, nothing sexual, nothing mean about anyone's looks, race, religion or body. The main character 
+Write a brand-new four-panel comic about %@.
+
+# tools/contacts/ContactStore.kt
+Deleted contacts %@
+
+# tools/cutout/Cutout.kt
+Tenzy's person finder
+
+# tools/health/NotYet.kt
+Tenzy Android %@: please add this
+
+# tools/inventory/HomeInventoryScreen.kt
+Home inventory 
+
+# tools/lens/LensScreen.kt
+Rewrite this in short everyday words. Keep every number, dose, date and warning exactly.
+
+# tools/meme/MemeWriter.kt
+You write internet memes for a photo: a short set-up line on top and a short punchline at the bottom, in classic 
+ME AT 9 AM MEETINGS | TECHNICALLY PRESENT. Answer with exactly three lines, each as SET-UP | PUNCHLINE, nothing else.
+Write three very different memes for %@.
+
+# tools/memory/MemoryExtras.kt
+Answer the question in one short line using only the words found in these photos. If they don't hold the answer, reply NONE.
+
+# tools/menu/MenuScreen.kt
+For each numbered restaurant dish, list the ingredients it is usually made with that matter for diets and 
+Translate this restaurant dish name into %@: short and plain, what the dish is and its main ingredients. Reply with the name only.
+Any-Latin
+You help a traveller choose from a restaurant menu. Reply with exactly 3 lines, each 'Dish — one short reason'. 
+Name each dish by the words before the slash when there is one (the traveller's language). Only use dishes from the list. No preamble.
+Diet: %@\nMenu:\n%@
+
+# tools/menu/MenuWords.kt
+Sichuan-style
+Hunan-style
+West Hunan
+North Sichuan
+French-style
+
+# tools/myphone/MyPhoneScreen.kt
+Wi-Fi
+
+# tools/pdf/PdfFormScreen.kt
+Alex Sample
+
+# tools/pdf/PdfSearchableScreen.kt
+Invoice 2041 · Total due $412.50
+
+# tools/pdf/PdfSignScreen.kt
+Alex Sample
+
+# tools/planner/PlannerLogic.kt
+BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Tenzy//Planner//EN\r\n
+
+# tools/power/CaptureEngine.kt
+Item,Price\n
+
+# tools/power/CaptureToolScreen.kt
+Organic bananas      3.49
+Oat milk             4.99
+Coffee beans        14.99
+  Priya Natarajan
+  Head of Partnerships
+  Northwind Labs
+   Sat 18 Jul 2026 · 4–9 PM
+   Riverside Park, Naperville
+   Live music · Food trucks
+   Free entry
+This agreement is made between
+Northwind Labs ("Provider") and
+1. Scope. Provider will deliver…
+2. Term. Twelve (12) months.
+3. Fees. As set out in Schedule A.
+
+# tools/power/CodesEngine.kt
+Pictures/Tenzy
+
+# tools/power/CodesToolScreen.kt
+Wi-Fi
+
+# tools/power/DocumentsEngine.kt
+Tenzy-scan
+Tenzy-signed
+Tenzy-merged
+Tenzy-pages
+Tenzy-small
+Tenzy-rotated
+
+# tools/power/FileViewerEngine.kt
+SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name
+
+# tools/power/FileViewerToolScreen.kt
+Please support 
+
+# tools/power/InstrumentsEngine.kt
+Pictures/Tenzy
+
+# tools/power/ManyFiles.kt
+NEWWORK|reading %@ files took %%.1f s, %%.1f s each
+
+# tools/power/NetworkToolScreen.kt
+Wi-Fi
+
+# tools/power/SafetyToolScreen.kt
+Hi grandma it's me, I lost my phone this is my new number. I'm in trouble and need $800 for bail, please don't tell mom.
+USPS: your package is held. Confirm your details to reschedule delivery: usps-redelivery.info/track
+Hey, running 10 min late, order me a flat white? Thanks!
+Message received:\n
+
+# tools/power/ShareEngine.kt
+Pictures/Tenzy
+
+# tools/power/ShareToolScreen.kt
+Wi-Fi
+
+# tools/power/TranslateToolScreen.kt
+How much does this cost?
+I have a reservation.
+Can you help me?
+Thank you very much.
+Where is the nearest pharmacy?
+
+# tools/pricewatch/PageWatcher.kt
+User-Agent
+Mozilla/5.0 (Linux; Android) Tenzy PriceWatch
+If-None-Match
+
+# tools/pricewatch/PriceWatch.kt
+Product price $%@ · %@
+
+# tools/receipts/ReceiptExtras.kt
+Date,Merchant,Total,Tax,Currency,Payment,Category,Receipt #,From
+
+# tools/scancsv/DataGrab.kt
+[Content_Types].xml
+
+# tools/scancsv/ScanCsvScreen.kt
+This text was read from a photo of a table and may be jumbled. Return only the table, one row per line, cells separated by a tab. Keep every word and number exactly.
+
+# tools/seeread/SeeLogic.kt
+You narrate a phone camera view for a blind or low-vision person. From the detections, write ONE or TWO short plain sentences: what the place or object is, people or animals, and any text worth reading. Be concrete and calm. Never mention confidence numbers, never guess beyond the facts, never give safety or navigation advice.
+
+# tools/sendany/LocalFileServer.kt
+Content-Type: 
+Content-Length: 
+Content-Disposition: attachment; filename="
+Accept-Ranges: none\r\nConnection: close\r\n\r\n
+HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: %@\r\nConnection: close\r\n\r\n
+
+# tools/shortcut/WebShortcut.kt
+User-Agent
+Mozilla/5.0 (Android) Tenzy
+
+# tools/shrink/ShrinkEngine.kt
+ AND %@ = 'image/jpeg'
+
+# tools/studio/Reels.kt
+STUDIO| export failed: %@ %@: %@
+
+# tools/studio/VideoEffects.kt
+Tenzy video 
+
+# tools/subfinder/SubFinder.kt
+Apple (App Store, iCloud, Apple Music, TV+)
+Amazon Prime
+Nintendo Switch Online
+Google One
+Planet Fitness
+The New York Times
+Uber One
+Google Play
+Thank You
+
+# tools/terms/TermsExplainer.kt
+You explain terms of service, privacy policies, account agreements and "we've updated our terms" emails to ordinary people. 
+Use short, warm, plain sentences anyone can follow. Explain what each point means in real life (money, privacy, rights). 
+Say only what the text says; never invent fees, dates or rules. If the text doesn't say what changed, say that plainly. 
+Don't tell people what to decide and don't give legal advice.
+Answer in exactly this layout, nothing else:\n
+WHAT: two or three short sentences on what this is and who it's from\n
+AGREE:\n- one short sentence per point you're agreeing to or that changes (up to 6)\n
+YOU:\n- one short sentence per way it affects you, starting with 'You' (up to 4)\n
+DO:\n- practical things to do now, or nothing (up to 3)
+New or changed parts:\n
+\n\nThe rest:\n
+This is only an email announcing terms; it links to them but doesn't include them.\n
+Important clauses found:\n%@\n\n
+%@ Write your answer in %@.
+
+# tools/textstudio/TextRules.kt
+I just wanted to
+I was just wondering if
+I was wondering if
+I think that
+I feel like
+I'm not sure but
+I don't know
+Could you 
+%@\n\nThanks so much!
+I want to
+I would like to
+I would like
+I am I apologize
+I hope you had
+I hope you are
+I hope to
+I'll try to
+I will try to
+I'm sorry for the trouble. %@
+%@\n\nThank you for your patience.
+I'm sorry, but I can't this time. Happy to help another way if I can.
+Before I answer “%@”, could you tell me a bit more: when do you need it, and is there anything I should know first?
+Thanks for this. Could you tell me a bit more, such as when you need it and what matters most, so I can answer properly?
+Thank you for your message. I appreciate it.
+Thanks so much for this!
+Thank you so much for your message. I really appreciate it.
+Thank you for your message. I will get back to you shortly.
+Thanks for the message! I'll get back to you soon.
+Thanks for your message! I'll get back to you soon.
+Kind regards
+Sorry again, and thank you
+Your message
+Question about 
+Update on 
+Follow-up: 
+Quick note on 
+
+# tools/textstudio/TextWork.kt
+Correct spelling, grammar and punctuation. Keep the author's words, tone and formatting. Return only the corrected text.
+Rewrite the text to be %@ while keeping its meaning and the author's voice. Return only the rewritten text.
+Cut the text to about half its length without losing any fact, name, number or request. Return only the shorter text.
+Expand the text into a fuller, well-structured version with natural transitions — no filler, no invented facts. Return only the text.
+Turn the text into concise bullet points, one idea each, in the original order. Return only the bullets.
+Summarize in 3–5 tight bullet points: key facts, decisions, dates and action items. No preamble.
+ The answer is yes: agree to what was asked.
+ The answer is yes, but it will take longer than asked: agree, say it needs a little more time and offer a realistic new time without inventing a specific date.
+ The answer is a polite no: decline kindly, briefly say it isn't possible, and offer an alternative only in general terms.
+ Don't commit yet: ask the one or two questions needed to answer well.
+ Simply thank them warmly for the message.
+The user pastes a message they received. Draft a %@ reply they could send as-is: matches the sender's formality, answers every question asked, under 120 words unless the message demands more.%@ Return only the reply.
+Suggest 5 subject lines for this email, each under 8 words, from most to least formal. One per line, no numbering.
+
+# tools/thinking/ThinkBrain.kt
+Thanks for letting me know — I'm on it.
+Thanks for the heads-up! I'll sort it out and get back to you.
+On it — will update you soon.
+Just checking — is everything all right? Happy to talk it through.
+
+# tools/thinking/ThinkStarts.kt
+Hello, I'm writing about [what is broken] at [address]. It has been like this since [date], and I first told you on [date]. Please have it repaired by [date], and tell me when someone will come. Thank you.
+Hello, I bought [what] on [date], order [number], for [amount]. The problem is [problem]. I would like [a refund / a repair / a replacement] by [date]. The receipt and photos are attached. Thank you.
+Hi, %@. Does that work for you?
+Hi! %@. Let me know if that works for you. Thank you!
+Hello,\n\n%@.\n\nPlease let me know if you have any questions.\n\nKind regards,
+
+# tools/untangle/DayPlan.kt
+BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Tenzy//Plan My Day//EN\r\n
+
+# tools/wallet/WalletScreen.kt
+Corner Coffee
+
+# ui/HomeTabsScreen.kt
+Tenzy for my business: an idea
+
+# ui/SettingsScreen.kt
+Tenzy %@ (build %@)
+Tenzy %@\n%@ %@ · Android %@
+
+# tools/power/Pace.kt, for the log only
+%@: %@, so nothing is made
+%@: made, but %@
+%@ of %@ moments don't open
+%@, and it's HDR: copied as it was, and said
+
+# tools/shrink/Keepsake.kt, for the log only
+%@ pictures of %@
+%@ ms of %@
+%@ ms of sound, not %@
+
+# tools/builder/PlanNumbers.kt, a request Tenzy reads itself
+%@, keep only the %@ %@ seconds of the video

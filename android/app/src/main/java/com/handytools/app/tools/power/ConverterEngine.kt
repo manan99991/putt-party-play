@@ -110,11 +110,15 @@ object ConverterEngine {
         return Bitmap.createScaledBitmap(src, (src.width * ratio).toInt().coerceAtLeast(1), (src.height * ratio).toInt().coerceAtLeast(1), true)
     }
 
+    /** A new file under the original's own name. Each in a folder of its own, so the same name twice is two files. */
+    fun fresh(ctx: Context, base: String, ext: String): File =
+        File(File(File(ctx.cacheDir, "converted"), "${System.nanoTime()}").also { it.mkdirs() }, base.replace(Regex("[/\\\\:*?\"<>|]"), "-").trim().ifEmpty { "File" }.take(80) + "." + ext)
+
     /** Convert one image to [fmt]. Quality is ignored for PNG (lossless). Returns a cache file. */
     fun convertImage(ctx: Context, uri: Uri, fmt: ImageFormat, quality: Int): File? {
         val decoded = decodeBitmap(ctx, uri) ?: return null
         val bmp = flattenIfNeeded(decoded, fmt)
-        val out = File(ctx.cacheDir, "Converted-${System.currentTimeMillis()}.${fmt.ext}")
+        val out = fresh(ctx, baseName(MediaEngine.displayName(ctx, uri)), fmt.ext)
         return try {
             out.outputStream().use { bmp.compress(compressFormat(fmt), quality.coerceIn(1, 100), it) }
             out
@@ -136,7 +140,7 @@ object ConverterEngine {
                 PDPageContentStream(doc, page).use { it.drawImage(img, 0f, 0f, bmp.width.toFloat(), bmp.height.toFloat()) }
             }
             if (doc.numberOfPages == 0) return null
-            val out = File(ctx.cacheDir, "Converted-${System.currentTimeMillis()}.pdf")
+            val out = fresh(ctx, if (uris.size == 1) baseName(MediaEngine.displayName(ctx, uris[0])) else "Photos", "pdf")
             doc.save(out)
             out
         } catch (_: Throwable) { null } finally { runCatching { doc.close() } }
@@ -159,7 +163,7 @@ object ConverterEngine {
                             val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
                             bmp.eraseColor(Color.WHITE)
                             page.render(bmp, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
-                            val f = File(ctx.cacheDir, "Page-${i + 1}-${System.currentTimeMillis()}.${fmt.ext}")
+                            val f = fresh(ctx, baseName(MediaEngine.displayName(ctx, uri)) + " - page ${i + 1}", fmt.ext)
                             f.outputStream().use { bmp.compress(compressFormat(fmt), quality.coerceIn(1, 100), it) }
                             bmp.recycle()
                             out.add(f)
@@ -179,8 +183,8 @@ object ConverterEngine {
      */
     @UnstableApi
     fun startAudioExport(ctx: Context, uri: Uri, out: File, listener: Transformer.Listener, bitrate: Int = 0): Transformer {
-        val edited = EditedMediaItem.Builder(MediaItem.fromUri(uri)).setRemoveVideo(true).build()
-        val b = Transformer.Builder(ctx).setMaxDelayBetweenMuxerSamplesMs(com.handytools.app.tools.power.VideoJob.PATIENCE_MS).setAudioMimeType(MimeTypes.AUDIO_AAC).addListener(listener)
+        val edited = EditedMediaItem.Builder(com.handytools.app.tools.power.Hidden.film(ctx, uri)).setRemoveVideo(true).build()
+        val b = com.handytools.app.tools.power.VideoJob.builder(ctx).setAudioMimeType(MimeTypes.AUDIO_AAC).addListener(listener)
         // 0 = the encoder's own default; otherwise ask for a specific AAC bitrate (bits per second).
         if (bitrate > 0) b.setEncoderFactory(
             androidx.media3.transformer.DefaultEncoderFactory.Builder(ctx)
@@ -200,8 +204,8 @@ object ConverterEngine {
     fun startVideoExport(ctx: Context, uri: Uri, height: Int?, out: File, listener: Transformer.Listener, removeAudio: Boolean = false): Transformer {
         val effects = if (height != null && height > 0) Effects(emptyList(), listOf(Presentation.createForHeight(height)))
         else Effects(emptyList(), emptyList())
-        val edited = EditedMediaItem.Builder(MediaItem.fromUri(uri)).setEffects(effects).setRemoveAudio(removeAudio).build()
-        val transformer = Transformer.Builder(ctx).setMaxDelayBetweenMuxerSamplesMs(com.handytools.app.tools.power.VideoJob.PATIENCE_MS).setVideoMimeType(MimeTypes.VIDEO_H264).addListener(listener).build()
+        val edited = EditedMediaItem.Builder(com.handytools.app.tools.power.Hidden.film(ctx, uri)).setEffects(effects).setRemoveAudio(removeAudio).build()
+        val transformer = com.handytools.app.tools.power.VideoJob.builder(ctx).setVideoMimeType(MimeTypes.VIDEO_H264).addListener(listener).build()
         transformer.start(edited, out.absolutePath)
         return transformer
     }

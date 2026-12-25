@@ -23,6 +23,7 @@ import com.handytools.app.I18n
 import com.handytools.app.tools.Share
 import com.handytools.app.tools.animate.AnimatePlan.Settings
 import com.handytools.app.tools.autoruns.ReadyToPost
+import com.handytools.app.tools.comeIntoView
 import com.handytools.app.tools.studio.ResultPlayer
 import com.handytools.app.ui.*
 import kotlinx.coroutines.Dispatchers
@@ -53,6 +54,7 @@ fun AnimateScreen() {
     var gif by page.keep("gif") { mutableStateOf<File?>(null) }
     var makingGif by page.keep("makingGif") { mutableStateOf(false) }
     var flipbook by page.keep("flipbook") { mutableStateOf<File?>(null) }
+    page.hold { com.handytools.app.tools.KeptPage.Made(listOfNotNull(video, gif, flipbook)) }
     var flipPreview by page.keep("flipPreview") { mutableStateOf<Bitmap?>(null) }
     var makingFlip by page.keep("makingFlip") { mutableStateOf(false) }
     var song by page.keep("song") { mutableStateOf<BeatSync.Song?>(null) }
@@ -60,6 +62,7 @@ fun AnimateScreen() {
     var analyzingMusic by page.keep("analyzingMusic") { mutableStateOf(false) }
     var syncBeat by page.keep("syncBeat") { mutableStateOf(true) }
 
+    // One only: one song plays under the whole video.
     val musicPicker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
         if (uri == null) return@rememberLauncherForActivityResult
         analyzingMusic = true; status = null; video = null
@@ -72,7 +75,7 @@ fun AnimateScreen() {
         }
     }
 
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(80)) { uris: List<Uri> ->
+    val picker = com.handytools.app.tools.rememberManyPhotos(80) { uris: List<Uri> ->
         if (uris.isNotEmpty()) scope.launch {
             status = null; video = null
             val loaded = withContext(Dispatchers.IO) { AnimateRender.load(ctx, uris) }
@@ -96,7 +99,7 @@ fun AnimateScreen() {
             val silent = withContext(Dispatchers.Default) {
                 AnimateRender.render(photos, settings, dir, cancelled = { cancel }) { p -> progress = p }
             }
-            if (silent == null) { progress = null; status = if (cancel) null else "Couldn't make the video on this phone. Try fewer photos or a smaller shape."; return@long }
+            if (silent == null) { progress = null; status = if (cancel) null else com.handytools.app.tools.PhoneRoom.why(ctx, "Couldn't make the video on this phone. Try fewer photos or a smaller shape."); return@long }
             val s = song
             if (s != null) {
                 progress = null; status = "Adding your music…"
@@ -111,8 +114,6 @@ fun AnimateScreen() {
 
     PowerToolPage("animate") {
         if (photos.isEmpty()) {
-            Text(I18n.t("Pick photos — any number — and Tenzy turns them into a video: a real 3D cube, a flipbook on a table, cards flipping over, and more."),
-                color = Handy.palette.textSecondary, fontSize = 14.sp)
             Spacer(Modifier.size(14.dp))
             HPrimaryButton(I18n.t("Choose photos"), Modifier.fillMaxWidth().testTag("animate-pick")) {
                 picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
@@ -153,12 +154,12 @@ fun AnimateScreen() {
         Spacer(Modifier.size(12.dp))
         Text(I18n.t("Pace"), color = Handy.palette.textSecondary, fontSize = 13.sp)
         Spacer(Modifier.size(6.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             AnimatePlan.Pace.entries.forEach { p -> HChip(I18n.t(p.title), p == settings.pace) { settings = settings.copy(pace = p); video = null } }
         }
         if (!settings.style.is3D) {
             Spacer(Modifier.size(12.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 AnimatePlan.Framing.entries.forEach { f -> HChip(I18n.t(f.title), f == settings.framing) { settings = settings.copy(framing = f); video = null } }
             }
         }
@@ -175,7 +176,7 @@ fun AnimateScreen() {
         } else {
             Text("♪ ${songName ?: I18n.t("Your song")} · ${sng.bpm} ${I18n.t("BPM")}", color = Handy.palette.textSecondary, fontSize = 12.sp, modifier = Modifier.testTag("animate-music-info"))
             Spacer(Modifier.size(6.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 HChip(I18n.t("Sync cuts to the beat"), syncBeat) {
                     syncBeat = !syncBeat; settings = settings.copy(beatPeriod = if (syncBeat) sng.periodSec else null); video = null
                 }
@@ -187,9 +188,7 @@ fun AnimateScreen() {
         Spacer(Modifier.size(16.dp))
         val p = progress
         if (p != null) {
-            LinearProgressIndicator(progress = { p.toFloat() }, modifier = Modifier.fillMaxWidth())
-            Spacer(Modifier.size(8.dp))
-            HSecondaryButton(I18n.t("Stop")) { cancel = true }
+            com.handytools.app.tools.studio.MakingVideo("Making your video…", p) { cancel = true }
         } else {
             HPrimaryButton(I18n.t("Make the video"), Modifier.fillMaxWidth().testTag("animate-make")) { make() }
             Spacer(Modifier.size(8.dp))
@@ -198,12 +197,12 @@ fun AnimateScreen() {
         status?.let { Spacer(Modifier.size(10.dp)); Text(I18n.t(it), color = Handy.palette.textSecondary, fontSize = 13.sp) }
 
         video?.let { f ->
-            Spacer(Modifier.size(16.dp))
+            Spacer(Modifier.fillMaxWidth().comeIntoView(f.path, 420).size(16.dp))
             ResultPlayer(f, "animate-result")
             Spacer(Modifier.size(10.dp))
             HPrimaryButton(I18n.t("Save to Photos"), Modifier.fillMaxWidth().testTag("animate-save")) {
                 val ok = ReadyToPost.saveVideo(ctx, f, "Tenzy ${settings.style.title} ${System.currentTimeMillis() / 1000}.mp4", System.currentTimeMillis()) != null
-                status = if (ok) "Saved to your videos (Movies/Tenzy)." else "Couldn't save it. Try Share instead."
+                if (ok) page.saved(); status = if (ok) "Saved to your videos (Movies/Tenzy)." else "Couldn't save it. Try Share instead."
                 if (ok) HandyHaptics.success(ctx)
             }
             Spacer(Modifier.size(8.dp))
@@ -211,6 +210,8 @@ fun AnimateScreen() {
             Spacer(Modifier.size(8.dp))
             val g = gif
             if (g != null && g.exists()) {
+                com.handytools.app.tools.builder.GifView(remember(g.path) { g.readBytes() }, Modifier.fillMaxWidth().heightIn(max = 300.dp).testTag("animate-gif-moving"))
+                Spacer(Modifier.size(8.dp))
                 HSecondaryButton(I18n.t("Share the GIF"), Modifier.testTag("animate-gif-share")) { Share.file(ctx, g, "image/gif") }
             } else {
                 HSecondaryButton(I18n.t(if (makingGif) "Making GIF…" else "Also make a GIF (for chats)"), Modifier.testTag("animate-gif"), enabled = !makingGif) {

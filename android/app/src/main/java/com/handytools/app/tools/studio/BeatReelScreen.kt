@@ -51,6 +51,7 @@ fun BeatReelScreen() {
     var working by page.keep("working") { mutableStateOf<Job?>(null) }
     var progress by page.keep("progress") { mutableStateOf(0.0) }
     var result by page.keep("result") { mutableStateOf<File?>(null) }
+    page.hold { com.handytools.app.tools.KeptPage.Made(listOfNotNull(result)) }
     var error by page.keep("error") { mutableStateOf<String?>(null) }
 
     fun make() {
@@ -59,7 +60,7 @@ fun BeatReelScreen() {
         working = page.long {
             val out = Reels.make(ctx, uris, style, length) { p -> progress = p }
             working = null
-            if (out == null) error = "Couldn't make the reel — try other clips." else result = out
+            if (out == null) error = com.handytools.app.tools.PhoneRoom.why(ctx, "Couldn't make the reel — try other clips.") else result = out
         }
     }
 
@@ -68,7 +69,7 @@ fun BeatReelScreen() {
         if (done != null) {
             ResultPlayer(done, "reel-result")
             Spacer(Modifier.height(HandyTokens.Space12))
-            HPrimaryButton(I18n.t("Share"), Modifier.testTag("reel-share")) { Share.file(ctx, done, "video/mp4") }
+            VideoDone(done, "reel", "reel") { page.saved() }
             HTextButton(I18n.t("Change the music or length"), Modifier.fillMaxWidth()) { result = null }
             return@PowerToolPage
         }
@@ -93,12 +94,9 @@ fun BeatReelScreen() {
                 }
             }
             Spacer(Modifier.height(HandyTokens.Space16))
-            HPrimaryButton(I18n.t("Make my reel"), Modifier.testTag("reel-make"), enabled = working == null) { make() }
+            if (working == null) HPrimaryButton(I18n.t("Make my reel"), Modifier.testTag("reel-make"), enabled = working == null) { make() }
             if (working != null) {
-                Spacer(Modifier.height(HandyTokens.Space8))
-                LinearProgressIndicator(progress = { progress.toFloat().coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
-                Text(I18n.t("Cutting to the beat…"), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
-                HTextButton(I18n.t("Stop"), Modifier.fillMaxWidth()) { working?.cancel(); working = null }
+                MakingVideo("Cutting to the beat…", progress) { working?.cancel(); working = null }
             }
         }
         error?.let { Spacer(Modifier.height(HandyTokens.Space8)); Text(I18n.t(it), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }

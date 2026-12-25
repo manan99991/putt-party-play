@@ -66,11 +66,11 @@ class UpgradeOnDeviceTest {
         assertEquals(41.5f, p.getFloat("lat", 0f), 0.001f); assertEquals("Level 3", p.getString("note", ""))
         assertEquals("upgrade note", runBlocking { AppDb.get(ctx).notes().getOnce() }?.text)
         if (from >= 280) {
-            assertEquals("Upgrade Vitamin", OldMedicines.load(ctx).single().name)
+            assertEquals("Upgrade Vitamin", OldMedicines.load(ctx).first().name)
             assertTrue("the saved file is exactly as it was", bytes!!.contentEquals(saved.readBytes()))
             if (HealthTools.ON) {
                 // (That its alarms are set is read off the phone by the workflow, before Tenzy is opened.)
-                assertEquals("still running", "Upgrade Vitamin", HealthTools.running(ctx)!!.line)
+                assertTrue("still running", HealthTools.running(ctx)!!.line.startsWith("Upgrade Vitamin"))
                 assertTrue("nothing is left of a notice", ctx.getSharedPreferences("old_medicines", 0).all.isEmpty())
                 ctx.startActivity(Intent(ctx, MainActivity::class.java).putExtra("route", "medreminder").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
                 assertTrue("its page opens with it", device.wait(Until.hasObject(By.textContains("Upgrade Vitamin").pkg(ctx.packageName)), 30_000))

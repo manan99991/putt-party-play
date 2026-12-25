@@ -51,6 +51,7 @@ import com.handytools.app.ui.HandyColors
 import com.handytools.app.ui.HandyHaptics
 import com.handytools.app.ui.HPrimaryButton
 import com.handytools.app.ui.HSecondaryButton
+import com.handytools.app.ui.HTextButton
 import com.handytools.app.ui.PowerToolPage
 import java.io.File
 import java.io.FileOutputStream
@@ -103,6 +104,15 @@ fun QuickInvoiceScreen(onUpgrade: () -> Unit = {}) {
         items.clear(); items.addAll(d.lines.map { ItemState(it.what, com.handytools.app.tools.Amount.typed(it.qty), com.handytools.app.tools.Amount.typed(it.price)) })
     }
     var ready by remember { mutableStateOf<Pair<InvoiceLogic.Doc, File>?>(null) }
+    var logo by remember { mutableStateOf(InvoiceStore.logo(ctx)) }
+    var logoNote by remember { mutableStateOf<String?>(null) }
+    // One only: the logo at the top of every invoice is one picture.
+    val pickLogo = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia()) { u ->
+        if (u != null) {
+            val b = com.handytools.app.SafeBitmap.decode(ctx, u, 900)
+            if (b != null) { InvoiceStore.setLogo(ctx, b); logo = b; logoNote = null } else logoNote = "Couldn't open that photo."
+        }
+    }
 
     fun draft(): InvoiceLogic.Doc {
         val now = System.currentTimeMillis()
@@ -136,7 +146,7 @@ fun QuickInvoiceScreen(onUpgrade: () -> Unit = {}) {
                         Text(u.who.ifEmpty { u.number }, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground, maxLines = 1)
                         val dueText = u.due?.let { SimpleDateFormat("d MMM", Locale.getDefault()).format(Date(it)) } ?: ""
                         Text("${u.number} · ${I18n.t(if (late) "Overdue since" else "Due")} $dueText", fontSize = 12.sp,
-                            color = if (late) Color(0xFFE53935) else Handy.palette.textSecondary)
+                            color = if (late) com.handytools.app.ui.HandyColors.Danger else Handy.palette.textSecondary)
                     }
                     Text(money(u.total, u.currency), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground)
                     Spacer(Modifier.width(8.dp))
@@ -160,7 +170,7 @@ fun QuickInvoiceScreen(onUpgrade: () -> Unit = {}) {
                     }
                     Text(money(e.total, e.currency), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground)
                     androidx.compose.foundation.layout.Box {
-                        androidx.compose.material3.DropdownMenu(menu, { menu = false }) {
+                        androidx.compose.material3.DropdownMenu(menu, { menu = false }, containerColor = com.handytools.app.tools.menuGround()) {
                             @Composable fun act(label: String, tag: String, todo: () -> Unit) = androidx.compose.material3.DropdownMenuItem(text = { Text(I18n.t(label)) }, onClick = { menu = false; todo() }, modifier = Modifier.testTag(tag))
                             act("Send again", "invoice-again") { show(e) }
                             if (e.kind == InvoiceLogic.Kind.QUOTE) act("Turn into an invoice", "invoice-accept") { fill(InvoiceLogic.accepted(e, docs)); openList = false }
@@ -205,6 +215,13 @@ fun QuickInvoiceScreen(onUpgrade: () -> Unit = {}) {
         Spacer(Modifier.size(10.dp))
         OutlinedTextField(from, { from = it; InvoiceStore.setFrom(ctx, it) }, modifier = Modifier.fillMaxWidth(), minLines = 2,
             label = { Text(I18n.t("From — your name or business, phone, email")) })
+        Row(Modifier.fillMaxWidth().padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            logo?.let { Image(it.asImageBitmap(), I18n.t("Your logo"), contentScale = ContentScale.Fit, modifier = Modifier.size(90.dp, 40.dp).testTag("invoice-logo")) }
+            HTextButton(I18n.t(if (logo == null) "Add your logo" else "Change logo"), Modifier.testTag("invoice-logo-pick")) {
+                pickLogo.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+            if (logo != null) HTextButton(I18n.t("Remove"), Modifier.testTag("invoice-logo-remove")) { logo = null; InvoiceStore.setLogo(ctx, null) }
+        }
+        logoNote?.let { Text(I18n.t(it), fontSize = 12.sp, color = HandyColors.Danger) }
         Spacer(Modifier.size(10.dp))
         OutlinedTextField(billTo, { billTo = it }, modifier = Modifier.fillMaxWidth(), minLines = 2,
             label = { Text(I18n.t(if (kind == InvoiceLogic.Kind.QUOTE) "For — customer name and address" else "Bill to — customer name and address")) })
@@ -213,7 +230,7 @@ fun QuickInvoiceScreen(onUpgrade: () -> Unit = {}) {
         if (before.isNotEmpty()) androidx.compose.foundation.layout.Box {
             var who by remember { mutableStateOf(false) }
             androidx.compose.material3.TextButton({ who = true }, Modifier.testTag("invoice-customers")) { Text(I18n.t("Someone you've billed before")) }
-            androidx.compose.material3.DropdownMenu(who, { who = false }) { before.forEach { b -> androidx.compose.material3.DropdownMenuItem(text = { Text(b.lineSequence().first()) }, onClick = { billTo = b; who = false }) } }
+            androidx.compose.material3.DropdownMenu(who, { who = false }, containerColor = com.handytools.app.tools.menuGround()) { before.forEach { b -> androidx.compose.material3.DropdownMenuItem(text = { Text(b.lineSequence().first()) }, onClick = { billTo = b; who = false }) } }
         }
 
         Spacer(Modifier.size(16.dp))
@@ -239,7 +256,7 @@ fun QuickInvoiceScreen(onUpgrade: () -> Unit = {}) {
             Spacer(Modifier.size(6.dp))
             androidx.compose.foundation.layout.Box {
                 HSecondaryButton("From price list", modifier = Modifier.fillMaxWidth()) { pick = true }
-                androidx.compose.material3.DropdownMenu(pick, { pick = false }) {
+                androidx.compose.material3.DropdownMenu(pick, { pick = false }, containerColor = com.handytools.app.tools.menuGround()) {
                     priced.forEach { pi ->
                         androidx.compose.material3.DropdownMenuItem(text = { Text(pi.label + " · " + com.handytools.app.tools.business.PriceList.money(pi.price, currency)) }, onClick = {
                             pick = false
@@ -254,7 +271,7 @@ fun QuickInvoiceScreen(onUpgrade: () -> Unit = {}) {
 
         Spacer(Modifier.size(12.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedTextField(currency, { currency = it.take(3) }, modifier = Modifier.width(80.dp), label = { Text(I18n.t("Symbol")) })
+            OutlinedTextField(currency, { currency = it.take(3) }, modifier = Modifier.weight(1f), label = { com.handytools.app.ui.WholeWords(I18n.t("Symbol"), style = androidx.compose.material3.LocalTextStyle.current, maxLines = 1) })
             OutlinedTextField(taxPct, { taxPct = it }, modifier = Modifier.weight(1f), label = { Text(I18n.t("Tax %")) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
             OutlinedTextField(offPct, { offPct = it }, modifier = Modifier.weight(1f).testTag("invoice-discount"), label = { Text(I18n.t("% off")) },
@@ -344,8 +361,11 @@ internal fun wrapped(s: String, width: Float, p: Paint): List<String> {
     return out.ifEmpty { listOf("") }
 }
 
+/** Where the name before an amount ends: in its column, or further left when the amount needs the room. */
+internal fun invoiceLabelEnd(column: Float, right: Float, amount: Float): Float = minOf(column, right - amount - 14f)
+
 /** US Letter where people use it, A4 elsewhere; long lists continue on more pages with the column heads repeated. */
-internal fun buildInvoicePdf(ctx: Context, d: InvoiceLogic.Doc): File {
+internal fun buildInvoicePdf(ctx: Context, d: InvoiceLogic.Doc, logo: Bitmap? = InvoiceStore.logo(ctx)): File {
     val letter = Locale.getDefault().country in setOf("US", "CA", "MX", "PH", "CL", "CO", "VE")
     val w = if (letter) 612 else 595; val h = if (letter) 792 else 842; val margin = 48f
     val doc = PdfDocument()
@@ -362,7 +382,12 @@ internal fun buildInvoicePdf(ctx: Context, d: InvoiceLogic.Doc): File {
     val accent = Paint().apply { color = AndroidColor.rgb(13, 148, 136) }
 
     val colAmt = w - margin; val colUnit = colAmt - 96f; val colQty = colUnit - 92f
-    fun right(c: android.graphics.Canvas, s: String, x: Float, y: Float, p: Paint) = c.drawText(s, x - p.measureText(s), y, p)
+    fun right(c: android.graphics.Canvas, s: String, x: Float, y: Float, p: Paint, width: Float = Float.MAX_VALUE) {
+        val was = p.textSize; while (p.measureText(s) > width && p.textSize > 6f) p.textSize -= 0.5f
+        c.drawText(s, x - p.measureText(s), y, p); p.textSize = was
+    }
+    /** A line of the sum: its name stands clear of a long amount. */
+    fun sum(c: android.graphics.Canvas, name: String, value: String, y: Float, np: Paint, vp: Paint) { right(c, value, colAmt, y, vp); right(c, name, invoiceLabelEnd(colUnit, colAmt, vp.measureText(value)), y, np) }
 
     var pageNo = 1
     var page = doc.startPage(PdfDocument.PageInfo.Builder(w, h, pageNo).create())
@@ -374,6 +399,10 @@ internal fun buildInvoicePdf(ctx: Context, d: InvoiceLogic.Doc): File {
         y += 8f; c.drawLine(margin, y, w - margin, y, rule); y += 18f
     }
 
+    if (logo != null && logo.width > 0 && logo.height > 0) {
+        val k = minOf(150f / logo.width, 64f / logo.height)
+        c.drawBitmap(logo, null, android.graphics.RectF(w - margin - logo.width * k, margin, w - margin, margin + logo.height * k), Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG))
+    }
     c.drawRect(margin, y, margin + 36f, y + 4f, accent); y += 34f
     c.drawText(I18n.t(if (quote) "QUOTE" else "INVOICE"), margin, y, title); y += 20f
     val dueLabel = d.due?.let { "  ·  " + I18n.t(if (quote) "Valid until" else "Due") + " " + df.format(Date(it)) } ?: ""
@@ -397,16 +426,16 @@ internal fun buildInvoicePdf(ctx: Context, d: InvoiceLogic.Doc): File {
             heads()
         }
         desc.forEachIndexed { i, s -> c.drawText(s, margin, y + i * 14f, body) }
-        right(c, InvoiceLogic.qty(l.qty), colQty, y, body); right(c, money(l.price), colUnit, y, body); right(c, money(l.amount), colAmt, y, body)
+        right(c, InvoiceLogic.qty(l.qty), colQty, y, body); right(c, money(l.price), colUnit, y, body, colUnit - colQty - 8f); right(c, money(l.amount), colAmt, y, body, colAmt - colUnit - 8f)
         y += 20f + (desc.size - 1) * 14f
     }
 
     if (y > h - margin - 110f) { doc.finishPage(page); pageNo += 1; page = doc.startPage(PdfDocument.PageInfo.Builder(w, h, pageNo).create()); c = page.canvas; y = margin + 10f }
     y += 4f; c.drawLine(colQty - 40f, y, w - margin, y, rule); y += 18f
-    right(c, I18n.t("Subtotal"), colUnit, y, meta); right(c, money(d.subtotal), colAmt, y, body); y += 17f
-    if (d.off > 0) { right(c, "${I18n.t("Discount")} (${InvoiceLogic.qty(d.discount)}%)", colUnit, y, meta); right(c, "−" + money(d.off), colAmt, y, body); y += 17f }
-    if (d.taxPercent > 0) { right(c, "${I18n.t("Tax")} (${InvoiceLogic.qty(d.taxPercent)}%)", colUnit, y, meta); right(c, money(d.tax), colAmt, y, body); y += 17f }
-    right(c, I18n.t("Total"), colUnit, y, bold); right(c, money(d.total), colAmt, y, bold); y += 34f
+    sum(c, I18n.t("Subtotal"), money(d.subtotal), y, meta, body); y += 17f
+    if (d.off > 0) { sum(c, "${I18n.t("Discount")} (${InvoiceLogic.qty(d.discount)}%)", "−" + money(d.off), y, meta, body); y += 17f }
+    if (d.taxPercent > 0) { sum(c, "${I18n.t("Tax")} (${InvoiceLogic.qty(d.taxPercent)}%)", money(d.tax), y, meta, body); y += 17f }
+    sum(c, I18n.t("Total"), money(d.total), y, bold, bold); y += 34f
 
     if (d.notes.isNotBlank()) {
         c.drawText(I18n.t("NOTES"), margin, y, label); y += 15f

@@ -41,6 +41,12 @@ object HomeInventory {
         return rooms to items.sumOf { it.value ?: 0.0 }
     }
 
+    /** The list as rows for a spreadsheet, which is what most insurers' claim forms ask for. */
+    fun rows(items: List<Item>, tr: (String) -> String): List<List<String>> = listOf(listOf("Room", "Item", "Value", "Serial", "Added").map(tr)) +
+        items.sortedWith(compareBy<Item> { it.room }.thenBy { it.name }).map { i -> listOf(tr(i.room), i.name,
+            i.value?.let { if (it == Math.rint(it)) it.toLong().toString() else String.format(java.util.Locale.US, "%.2f", it) } ?: "", i.serial,
+            java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(Date(i.added))) }
+
     fun money(v: Double): String = NumberFormat.getCurrencyInstance().apply { maximumFractionDigits = 2 }.format(v)
 
     fun folder(ctx: Context) = File(ctx.filesDir, "inventory").apply { mkdirs() }
@@ -70,7 +76,11 @@ object HomeInventory {
 
     fun image(ctx: Context, name: String): Bitmap? = runCatching { BitmapFactory.decodeFile(File(folder(ctx), name).path) }.getOrNull()
 
-    fun deletePhoto(ctx: Context, name: String) { runCatching { File(folder(ctx), name).delete() } }
+    /** Off the list and into Recently deleted with its photo, where it stays 30 days. */
+    fun remove(ctx: Context, i: Item) {
+        com.handytools.app.tools.bin.AppBin.keep(ctx, "item", i.name, list(ctx), "id", i.id, listOf(File(folder(ctx), i.photo)))
+        save(ctx, load(ctx).filter { it.id != i.id })
+    }
 
     /** The insurance PDF: a summary page, then every item with its photo, three to a page. `tr` translates fixed words. */
     fun pdf(ctx: Context, items: List<Item>, out: File, tr: (String) -> String) {
@@ -108,7 +118,7 @@ object HomeInventory {
             text(tr("Added") + " " + DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(i.added)), 284f, top + 92f, 11f, grey = true, c = c)
         }
         doc.finishPage(page)
-        out.outputStream().use { doc.writeTo(it) }
+        out.outputStream().use { doc.writeTo(it) }; com.handytools.app.tools.fitit.PdfShrink.light(out)
         doc.close()
     }
 }

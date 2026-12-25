@@ -68,6 +68,7 @@ import com.handytools.app.tools.sticker.StickerLogic.EdgeColor
 import com.handytools.app.tools.sticker.StickerLogic.Look
 import com.handytools.app.tools.sticker.StickerLogic.Motion
 import com.handytools.app.tools.sticker.StickerLogic.Style
+import com.handytools.app.tools.cutout.Cutout
 import com.handytools.app.ui.BigToggle
 import com.handytools.app.ui.DoneNotice
 import com.handytools.app.ui.HCard
@@ -101,54 +102,84 @@ object StickerSession {
     var note by mutableStateOf<String?>(null)
     var ideas by mutableStateOf<List<String>>(emptyList())
     var labels by mutableStateOf<List<String>>(emptyList())
+    /** Google's cut-out is being fetched (once): rough ones are shown meanwhile and swapped when it's here. */
+    var coming by mutableStateOf(false)
+    /** The rough ones, to go back to after the better ones came. */
+    var before by mutableStateOf<List<Bitmap>?>(null)
+    /** What to cut again when it stopped: tapping Try again needs no new choice. */
+    var again by mutableStateOf<List<Uri>>(emptyList())
+    /** Its page is on the screen. */
+    internal var seen = 0
+    private var turn = 0
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
     fun cut(ctx: Context, uris: List<Uri>) {
         if (cutting || uris.isEmpty()) return
-        val app = ctx.applicationContext
-        cutting = true; cutDone = 0; cutTotal = uris.size; cutStarted = System.currentTimeMillis(); error = null; note = null
+        val app = ctx.applicationContext; val me = ++turn
+        cutting = true; coming = false; before = null; cutDone = 0; cutTotal = uris.size; cutStarted = System.currentTimeMillis(); error = null; note = null; again = emptyList()
         scope.launch {
-            if (!StickerCut.ready(app)) {
-                withContext(Dispatchers.Main) {
-                    cutting = false
-                    error = t("Cutting out needs a one-time download from Google that couldn't finish. Connect to the internet and try again.")
-                }
-                return@launch
-            }
-            val found = ArrayList<Bitmap>()
-            var unreadable = 0
+            val found = arrayOfNulls<Bitmap>(uris.size); val later = ArrayList<Int>()
+            var unreadable = 0; var rough = false
+            var worst: Cutout.Result? = null
             var first: Bitmap? = null
-            for (u in uris) {
+            for ((i, u) in uris.withIndex()) {
                 val photo = SafeBitmap.decode(app, u, 2000)
                 if (photo == null) unreadable++
                 else {
                     if (first == null) first = photo
-                    when (val r = StickerCut.cut(photo)) {
-                        is StickerCut.Result.Cut -> found.add(r.bitmap)
-                        else -> {}
+                    when (val r = Cutout.first(app, photo)) {
+                        null -> later += i
+                        is Cutout.Result.Cut -> { found[i] = r.bitmap; if (r.rough) { rough = true; later += i } }
+                        else -> if (worst == null || r != Cutout.Result.Nothing) worst = r
                     }
                 }
                 withContext(Dispatchers.Main) { cutDone += 1 }
             }
-            val seen = first?.let { StickerCut.look(it) } ?: (emptyList<String>() to 0)
+            val look = first?.let { StickerCut.look(it) } ?: (emptyList<String>() to 0)
+            fun skipped(): String? = (uris.size - found.count { it != null }).takeIf { it > 0 }?.let { "$it " + t("photo(s) skipped — no clear subject found.") }
             withContext(Dispatchers.Main) {
                 cutting = false
-                if (found.isEmpty()) {
-                    error = t("Couldn't find a person, pet or thing to cut out. Try a photo where it stands clear of the background.")
-                    DoneNotice.finished(app, "sticker", "Sticker Maker", "Didn't finish. Open it to see why.")
-                    return@withContext
+                labels = look.first; ideas = StickerLogic.ideas(look.first, look.second)
+                val now = found.filterNotNull()
+                if (now.isNotEmpty()) { subjects = now; if (later.isEmpty()) note = skipped(); if (!rough) tell(app, "Your stickers are ready.") }
+                coming = later.isNotEmpty()
+                if (now.isEmpty() && later.isEmpty()) {
+                    error = t(if (unreadable == uris.size) "That photo couldn't be opened." else Cutout.message(worst ?: Cutout.Result.Nothing) ?: Cutout.NOTHING)
+                    if (worst == Cutout.Result.Failed) again = uris
+                    tell(app, "Didn't finish. Open it to see why.")
                 }
-                val skipped = uris.size - found.size
-                if (skipped > 0) note = "$skipped " + t("photo(s) skipped — no clear subject found.")
-                labels = seen.first
-                ideas = StickerLogic.ideas(seen.first, seen.second)
-                subjects = found
-                DoneNotice.finished(app, "sticker", "Sticker Maker", "Your stickers are ready.")
+            }
+            if (later.isEmpty()) return@launch
+            val here = Cutout.wait(app)
+            var better = 0
+            if (here && me == turn) for (i in later) {
+                val photo = SafeBitmap.decode(app, uris[i], 2000) ?: continue
+                val r = Cutout.of(app, photo)
+                if (r is Cutout.Result.Cut) { if (!r.rough) { found[i] = r.bitmap; better++ } } else if (worst == null || r != Cutout.Result.Nothing) worst = r
+            }
+            withContext(Dispatchers.Main) {
+                if (me != turn) return@withContext          // another photo was picked meanwhile
+                coming = false
+                val now = found.filterNotNull()
+                if (now.isEmpty()) {
+                    error = t(Cutout.message(if (here) worst ?: Cutout.Result.Nothing else Cutout.Result.NotDownloaded)!!); if (!here || worst == Cutout.Result.Failed) again = uris
+                    tell(app, "Didn't finish. Open it to see why.")
+                } else if (better > 0) {
+                    before = subjects.takeIf { rough && it.size == now.size }; subjects = now
+                    note = skipped()
+                    tell(app, if (rough) "The better cut-out is here." else "Your stickers are ready.")
+                } else note = listOfNotNull(skipped(), if (rough) t(Cutout.ROUGH) else null).joinToString(" ").ifEmpty { null }
             }
         }
     }
 
-    fun reset() { if (!cutting) { subjects = emptyList(); error = null; note = null; ideas = emptyList() } }
+    /** Away from Tenzy: a notification that opens this page. On another page of it: the line at the bottom. */
+    private fun tell(app: Context, text: String) {
+        DoneNotice.finished(app, "sticker", "Sticker Maker", text)
+        if (!DoneNotice.away() && seen == 0) { com.handytools.app.tools.KeptPages.readyAt = System.currentTimeMillis(); com.handytools.app.tools.KeptPages.ready = "sticker" }
+    }
+
+    fun reset() { if (!cutting) { turn++; coming = false; before = null; subjects = emptyList(); error = null; note = null; again = emptyList(); ideas = emptyList() } }
 }
 
 /** A see-through checkerboard, so the sticker's clear background reads as clear. */
@@ -214,7 +245,7 @@ fun StickerMakerScreen() {
     var waResult by remember { mutableStateOf<String?>(null) }
 
     fun resetActions() { saved = false; copied = false; message = null; waResult = null }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(12)) { uris: List<Uri> ->
+    val picker = com.handytools.app.tools.rememberManyPhotos(12) { uris: List<Uri> ->
         if (uris.isNotEmpty()) { current = 0; preview = null; resetActions(); s.cut(ctx, uris.take(12)) }
     }
     val camera = rememberCamera { u -> current = 0; preview = null; resetActions(); s.cut(ctx, listOf(u)) }
@@ -225,8 +256,13 @@ fun StickerMakerScreen() {
     }
 
     val subjects = s.subjects
+    androidx.compose.runtime.DisposableEffect(Unit) {
+        s.seen++; if (com.handytools.app.tools.KeptPages.ready == "sticker") com.handytools.app.tools.KeptPages.ready = null
+        onDispose { s.seen-- }
+    }
     if (current >= subjects.size) current = 0
 
+    LaunchedEffect(s.before) { if (s.before != null) resetActions() }          // "Saved" was about the rough one
     // The big preview (after a short pause while fine-tuning), and the ten styles drawn on this photo.
     LaunchedEffect(subjects, current, style) {
         val subj = subjects.getOrNull(current) ?: return@LaunchedEffect
@@ -289,15 +325,15 @@ fun StickerMakerScreen() {
                 HCard(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         Text("✂️", fontSize = 52.sp)
-                        Text(t("Pick one photo or a few — people, pets, food, anything. Tenzy cuts them out and shows you ten sticker styles to choose from."),
-                            style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
+                        if (s.coming) com.handytools.app.tools.cutout.CutoutComingCard(rough = false)
                         if (s.cutting) WorkProgress("Cutting out your stickers…", s.cutDone, s.cutTotal, s.cutStarted)
                         else {
                             HPrimaryButton("Choose photos", Modifier.fillMaxWidth().testTag("sticker-pick")) { pick() }
                             HSecondaryButton("Take a photo", Modifier.fillMaxWidth().testTag("tool-camera")) { camera() }
                         }
                         s.note?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
-                        s.error?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
+                        s.error?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error, modifier = Modifier.testTag("sticker-error")) }
+                        if (s.again.isNotEmpty() && !s.cutting) HSecondaryButton("Try again", Modifier.fillMaxWidth().testTag("sticker-again")) { s.cut(ctx, s.again) }
                     }
                 }
                 return@Column
@@ -309,11 +345,17 @@ fun StickerMakerScreen() {
                 when {
                     animated && moving.isNotEmpty() -> Playing(moving, Modifier.fillMaxSize().padding(8.dp).testTag("sticker-preview"), t("Animated sticker") + ": " + t(motion.title))
                     !animated && preview != null -> Image(preview!!.asImageBitmap(), t("Your sticker"), Modifier.fillMaxSize().padding(12.dp).testTag("sticker-preview"), contentScale = ContentScale.Fit)
-                    else -> CircularProgressIndicator(color = HandyColors.Accent)
+                    // The cut-out itself, while its style is being drawn.
+                    else -> Image(subjects.first().asImageBitmap(), t("Your sticker"), Modifier.fillMaxSize().padding(12.dp), contentScale = ContentScale.Fit)
                 }
             }
 
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (s.coming) com.handytools.app.tools.cutout.CutoutComingCard(rough = true)
+            s.before?.let { was -> Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(t("The better cut-out is here."), Modifier.weight(1f), fontSize = 13.sp, color = MaterialTheme.colorScheme.onBackground)
+                com.handytools.app.ui.HTextButton("Use the first one", Modifier.testTag("sticker-first")) { s.subjects = was; s.before = null }
+            } }
+            com.handytools.app.ui.ChipFlow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 HChip("Still", !animated) { animated = false; resetActions() }
                 HChip("Animated", animated) { animated = true; resetActions() }
             }
@@ -369,7 +411,7 @@ fun StickerMakerScreen() {
                                 if (th != null) Image(th.asImageBitmap(), null, Modifier.fillMaxSize().padding(6.dp), contentScale = ContentScale.Fit)
                                 else CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
                             }
-                            Text(t(p.name), fontSize = 12.sp, maxLines = 1, color = if (on) HandyColors.Accent else MaterialTheme.colorScheme.onBackground)
+                            com.handytools.app.ui.WholeWords(t(p.name), style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp), maxLines = 2, color = if (on) HandyColors.Accent else MaterialTheme.colorScheme.onBackground)
                         }
                     }
                     repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
@@ -536,9 +578,9 @@ private fun FineTune(style: Style, set: (Style) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Group("Look") { Look.values().forEach { v -> HChip(v.title, style.look == v) { set(style.copy(look = v)) } } }
         Group("Edge") { Edge.values().forEach { v -> HChip(v.title, style.edge == v) { set(style.copy(edge = v)) } } }
-        Swatches("Edge colour", style.edgeColor, true) { set(style.copy(edgeColor = it)) }
+        Swatches("Edge color", style.edgeColor, true) { set(style.copy(edgeColor = it)) }
         Group("Behind it") { Backdrop.values().forEach { v -> HChip(v.title, style.backdrop == v) { set(style.copy(backdrop = v)) } } }
-        if (style.backdrop != Backdrop.NONE) Swatches("Backdrop colour", style.backdropColor, false) { set(style.copy(backdropColor = it)) }
+        if (style.backdrop != Backdrop.NONE) Swatches("Backdrop color", style.backdropColor, false) { set(style.copy(backdropColor = it)) }
         BigToggle(t("Comic outline"), style.outline) { set(style.copy(outline = it)) }
         BigToggle(t("Neon glow"), style.glow) { set(style.copy(glow = it)) }
         BigToggle(t("Drop shadow"), style.shadow) { set(style.copy(shadow = it)) }

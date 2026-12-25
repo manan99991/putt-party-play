@@ -299,7 +299,7 @@ object LegacyVideo {
         while (true) {
             val i = enc.dequeueOutputBuffer(bi, if (toEnd) 10_000 else 0)
             when {
-                i == MediaCodec.INFO_TRY_AGAIN_LATER -> { if (!toEnd || ++idle > 500) return }
+                i == MediaCodec.INFO_TRY_AGAIN_LATER -> { if (!toEnd || ++idle > 3_000) return }
                 i == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED -> mux.format(kind, enc.outputFormat)
                 i >= 0 -> {
                     idle = 0
@@ -314,9 +314,11 @@ object LegacyVideo {
     }
 
     private fun inputIndex(enc: MediaCodec, kind: Int, mux: Mux, other: MediaCodec?, cancelled: () -> Boolean = { false }): Int {
+        val still = com.handytools.app.tools.StillMoving()
         while (true) {
             val i = enc.dequeueInputBuffer(10_000)
             if (i >= 0) return i
+            if (still.stuck(0)) throw IOException("the encoder stands still")
             if (cancelled()) throw IOException("cancelled")
             drain(enc, kind, mux, false)
             other?.let { drain(it, 1 - kind, mux, false) }

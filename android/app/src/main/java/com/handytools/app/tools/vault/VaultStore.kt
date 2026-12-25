@@ -53,6 +53,8 @@ object VaultStore {
     }
 
     @Volatile private var dataKey: SecretKey? = null
+    /** For the tests: as after Tenzy was closed, the key is read from its file again. */
+    internal fun forget() { dataKey = null }
 
     /** The data key that seals each item (fast for big videos), itself kept only wrapped by the Keystore key. */
     private fun key(ctx: Context): SecretKey {
@@ -110,10 +112,47 @@ object VaultStore {
     fun add(ctx: Context, kind: Kind, title: String, text: String = "", data: ByteArray? = null, ext: String = ""): Item {
         val id = UUID.randomUUID().toString()
         if (data != null) blob(ctx, id).writeBytes(seal(ctx, data))
+        if (full) throw java.io.IOException("a test's full phone")
         return Item(id, kind, title, text, ext = ext, bytes = data?.size?.toLong() ?: text.length.toLong()).also { save(ctx, it) }
     }
 
     fun data(ctx: Context, item: Item): ByteArray? = blob(ctx, item.id).takeIf { it.exists() }?.let { open(ctx, it.readBytes()) }
+
+    /** For the tests: the phone is full once the first half of an item is written. */
+    @Volatile internal var full = false
+    /** For the tests: done to an item's file right after it was written. */
+    @Volatile internal var spoil: ((File) -> Unit)? = null
+    /** [data] locked in, and opened again before it counts: the one in the gallery may go after this. Null when it didn't get in whole, and then nothing of it stays. */
+    fun lock(ctx: Context, kind: Kind, title: String, data: ByteArray, ext: String): Item? {
+        val before = dir(ctx).list().orEmpty().toSet()
+        val item = runCatching { add(ctx, kind, title, data = data, ext = ext) }.getOrElse { android.util.Log.w("Vault", "not locked: $it"); null }
+        if (item != null) { spoil?.invoke(blob(ctx, item.id)); if (holds(ctx, item, data)) return item; drop(ctx, item) }
+        else dir(ctx).listFiles().orEmpty().filter { it.name !in before && (it.name.endsWith(".item") || it.name.endsWith(".blob")) }.forEach { it.delete() }        // never the key, which may be new too
+        return null
+    }
+    /** Photos and videos locked in: which of them are safe in here, and how many aren't. [each] is told of a safe one, with what it holds. */
+    class Taken(val safe: List<android.net.Uri>, val failed: Int)
+    suspend fun take(ctx: Context, uris: List<android.net.Uri>, progress: (Int) -> Unit, each: (Item, ByteArray) -> Unit): Taken {
+        var failed = 0; val safe = ArrayList<android.net.Uri>(); val io = kotlinx.coroutines.Dispatchers.IO
+        uris.forEachIndexed { i, u ->
+            val type = ctx.contentResolver.getType(u) ?: ""; val video = type.startsWith("video")
+            val item = kotlinx.coroutines.withContext(io) {
+                val size = runCatching { ctx.contentResolver.openAssetFileDescriptor(u, "r")?.use { it.length } }.getOrNull() ?: 0L
+                val data = if (size > MAX_BYTES) null else runCatching { ctx.contentResolver.openInputStream(u)?.use { it.readBytes() } }.getOrNull()
+                val ext = android.webkit.MimeTypeMap.getSingleton().getExtensionFromMimeType(type) ?: if (video) "mp4" else "jpg"
+                val now = java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.MEDIUM, java.text.DateFormat.SHORT).format(java.util.Date())
+                data?.let { d -> lock(ctx, if (video) Kind.VIDEO else Kind.PHOTO, I18n.t(if (video) "Video" else "Photo") + " · " + now, d, ext)?.let { it to d } }
+            }
+            if (item == null) failed++ else { each(item.first, item.second); safe += u }
+            progress(i + 1)
+        }
+        return Taken(safe, failed)
+    }
+
+    /** Whether [item] opens again as exactly [plain]: only then may the one in the gallery go. */
+    fun holds(ctx: Context, item: Item, plain: ByteArray): Boolean = runCatching { data(ctx, item)?.contentEquals(plain) == true }.getOrDefault(false)
+    /** One that didn't get in whole. */
+    fun drop(ctx: Context, item: Item) { meta(ctx, item.id).delete(); blob(ctx, item.id).delete() }
 
     /** A readable copy for the phone's viewer; removed when the Vault locks. */
     fun tempFile(ctx: Context, item: Item): File? {

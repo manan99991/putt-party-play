@@ -82,11 +82,13 @@ fun FitItScreen() {
     var target by page.keep("target") { mutableLongStateOf(2_000_000L) }
     var custom by page.keep("custom") { mutableStateOf("") }
     var mb by page.keep("mb") { mutableStateOf(true) }
+    var job by page.keep("job") { mutableStateOf<kotlinx.coroutines.Job?>(null) }
     var working by page.keep("working") { mutableStateOf(false) }
     var progress by page.keep("progress") { mutableFloatStateOf(0f) }
     var started by page.keep("started") { mutableLongStateOf(0L) }
     var note by page.keep("note") { mutableStateOf<String?>(null) }
     var outFile by page.keep("outFile") { mutableStateOf<File?>(null) }
+    page.hold { com.handytools.app.tools.KeptPage.Made(listOfNotNull(outFile)) }
     var outPreview by page.keep("outPreview") { mutableStateOf<Bitmap?>(null) }
     var info by page.keep("info") { mutableStateOf<String?>(null) }
     var fits by page.keep("fits") { mutableStateOf(true) }
@@ -98,12 +100,12 @@ fun FitItScreen() {
         if (k == FitKind.VIDEO && target < 1_000_000L) target = 16_000_000L
     }
     val camera = rememberCamera { take(it, FitKind.PHOTO) }
-    val media = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { u ->
+    val media = com.handytools.app.tools.rememberLinePhotos(setOf(com.handytools.app.tools.builder.Kind.IMAGE, com.handytools.app.tools.builder.Kind.VIDEO), busy = { working }) { u ->
         if (u != null) take(u, if ((ctx.contentResolver.getType(u) ?: "").startsWith("video")) FitKind.VIDEO else FitKind.PHOTO)
     }
-    val pickPdf = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { u ->
+    val pickPdf = com.handytools.app.tools.rememberLineFiles(setOf(com.handytools.app.tools.builder.Kind.PDF), busy = { working }) { u ->
         if (u != null) {
-            reset(); kind = FitKind.PDF; uri = u; srcName = PdfCore.name(ctx, u) + ".pdf"
+            reset(); kind = FitKind.PDF; uri = u; srcName = PdfCore.name(ctx, u) + ".pdf"; srcBytes = 0L   // not the last file's size while this one is read
             scope.launch { pdf = withContext(Dispatchers.IO) { PdfCore.copy(ctx, u) }; srcBytes = pdf?.length() ?: 0L
                 if (pdf == null) { note = I18n.t("Couldn't read that PDF."); kind = null } }
         }
@@ -111,21 +113,20 @@ fun FitItScreen() {
 
     val saveDoc = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/pdf")) { d ->
         val f = outFile
+        if (d != null && f != null) page.saved()
         if (d != null && f != null) runCatching { ctx.contentResolver.openOutputStream(d)?.use { o -> f.inputStream().use { i -> i.copyTo(o) } } }
     }
 
-    PowerToolPage("fitit") {
-        val openReclaim = com.handytools.app.LocalOpenTool.current
-        HSecondaryButton(com.handytools.app.I18n.t("Free up space in bulk (photos + videos)")) { openReclaim?.invoke("reclaim") }
+    PowerToolPage("fitit", compactHeader = uri != null) {
         val k = kind
         if (k == null) {
+            HPrimaryButton("From Photos") { media.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo)) }
+            Spacer(Modifier.height(8.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 HSecondaryButton("Take a photo", Modifier.weight(1f).testTag("tool-camera")) { camera() }
-                HSecondaryButton("From Photos", Modifier.weight(1f)) { media.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo)) }
+                HSecondaryButton("Choose a PDF", Modifier.weight(1f).testTag("fitit-pdf")) { pickPdf.launch(arrayOf("application/pdf")) }
             }
-            Spacer(Modifier.height(8.dp))
-            HPrimaryButton("Choose a PDF", modifier = Modifier.testTag("fitit-pdf")) { pickPdf.launch(arrayOf("application/pdf")) }
-            note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = Color(0xFFE53935), modifier = Modifier.padding(top = 6.dp)) }
+            note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = com.handytools.app.ui.HandyColors.Danger, modifier = Modifier.padding(top = 6.dp)) }
             Text(I18n.t("Typical limits: email 25 MB, most portals 2 MB, government photo uploads 50–200 KB."),
                 fontSize = 12.sp, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = 8.dp))
             ExampleCard("A 4.8 MB phone photo for a 240 KB visa form: full size kept, 236 KB, still sharp.") {
@@ -139,7 +140,7 @@ fun FitItScreen() {
         HCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(12.dp)) {
                 Text(srcName, fontWeight = FontWeight.SemiBold, maxLines = 1, color = MaterialTheme.colorScheme.onBackground)
-                Text(I18n.t("Now") + " " + FitPlan.format(srcBytes), fontSize = 13.sp, color = Handy.palette.textSecondary)
+                Text(if (srcBytes > 0) I18n.t("Now") + " " + FitPlan.format(srcBytes) else I18n.t("Reading it…"), fontSize = 13.sp, color = Handy.palette.textSecondary)
             }
         }
         Spacer(Modifier.height(10.dp))
@@ -155,23 +156,26 @@ fun FitItScreen() {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedTextField(custom, { custom = it; FitPlan.custom(it, mb)?.let { v -> target = v }; reset() }, singleLine = true, label = { Text(I18n.t("Custom")) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), modifier = Modifier.weight(1f))
-            Row(Modifier.width(130.dp).padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            com.handytools.app.ui.ChipFlow(Modifier.width(130.dp).padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 HChip("MB", mb) { mb = true; FitPlan.custom(custom, true)?.let { target = it } }
                 HChip("KB", !mb) { mb = false; FitPlan.custom(custom, false)?.let { target = it } }
             }
         }
-        note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = Color(0xFFE53935), modifier = Modifier.padding(top = 6.dp)) }
+        note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = com.handytools.app.ui.HandyColors.Danger, modifier = Modifier.padding(top = 6.dp)) }
         Spacer(Modifier.height(12.dp))
-        if (working) WorkProgress(if (k == FitKind.VIDEO) "Fitting your video…" else "Fitting…", if (k == FitKind.VIDEO) (progress * 100).toInt() else 0, if (k == FitKind.VIDEO) 100 else 0, started)
+        if (working) {
+            WorkProgress(if (k == FitKind.VIDEO) "Fitting your video…" else "Fitting…", (progress * 10_000).toInt(), if (progress > 0f) 10_000 else 0, started)
+            HTextButton(I18n.t("Stop"), Modifier.fillMaxWidth().testTag("fitit-stop")) { job?.cancel(); job = null; working = false }
+        }
         val out = outFile
         if (out == null) HPrimaryButton(if (working) "Working…" else I18n.t("Fit under") + " " + FitPlan.format(target), enabled = !working && target > 0, modifier = Modifier.testTag("fitit-go")) {
             working = true; progress = 0f; started = System.currentTimeMillis(); reset()
             val t = target; val u = uri
-            page.long {
+            job = page.long {
                 when (k) {
                     FitKind.PHOTO -> {
                         val img = withContext(Dispatchers.IO) { u?.let { MediaEngine.loadImage(ctx, it, 6000) } }
-                        val r = img?.let { withContext(Dispatchers.Default) { FitEngine.photo(it.bitmap, t) } }
+                        val r = img?.let { withContext(Dispatchers.Default) { FitEngine.photo(it.bitmap, if (srcBytes > 0) minOf(t, srcBytes) else t) { p -> progress = p } } }
                         if (r == null) note = I18n.f("Couldn't get this photo under %@ without ruining it. Try a slightly larger limit.", FitPlan.format(t))
                         else {
                             val f = File(File(ctx.cacheDir, "fitit").also { it.mkdirs() }, MediaEngine.baseName(srcName) + " (fitted).jpg").also { it.writeBytes(r.bytes) }
@@ -184,13 +188,18 @@ fun FitItScreen() {
                     FitKind.PDF -> {
                         val src = pdf
                         val f = File(File(ctx.cacheDir, "fitit").also { it.mkdirs() }, MediaEngine.baseName(srcName) + " (fitted).pdf")
-                        val ok = src != null && withContext(Dispatchers.IO) { FitEngine.pdf(ctx, src, t, f) { d, n -> progress = d.toFloat() / n } }
-                        if (!ok) note = I18n.f("Couldn't get this PDF under %@. Try a larger limit or fewer pages.", FitPlan.format(t))
-                        else { outPreview = withContext(Dispatchers.IO) { PdfCore.render(f, 0, 900) }; info = I18n.t("Pages are flattened to reach the size, so text won't be selectable in the copy."); outFile = f }
+                        val how = src?.let { s -> withContext(Dispatchers.IO) { PdfShrink.fit(ctx, s, t, f) { d, n -> progress = d.toFloat() / n } } }
+                        if (how == null) note = I18n.f("Couldn't get this PDF under %@. Try a larger limit or fewer pages.", FitPlan.format(t))
+                        else { outPreview = withContext(Dispatchers.IO) { PdfCore.render(f, 0, 900) }; info = when (how) {
+                                PdfShrink.How.AS_IT_WAS -> I18n.t("It was already under the limit, so nothing was changed.")
+                                PdfShrink.How.PICTURES -> I18n.t("Only the pictures inside were made smaller. The words are as they were.")
+                                PdfShrink.How.DRAWN_WITH_WORDS -> I18n.t("To reach this size the pages became pictures. Their words can still be searched and copied.")
+                                PdfShrink.How.DRAWN -> I18n.t("Pages are flattened to reach the size, so text won't be selectable in the copy.")
+                            }; outFile = f }
                     }
                     FitKind.VIDEO -> {
                         val r = u?.let { FitEngine.video(ctx, it, t) { p -> progress = p } }
-                        if (r == null) note = I18n.t("Couldn't process this video — it may be protected or damaged.")
+                        if (r == null) note = I18n.t(com.handytools.app.tools.PhoneRoom.why(ctx, "Couldn't process this video — it may be protected or damaged."))
                         else {
                             fits = r.fits; outFile = r.file
                             if (!r.fits) info = I18n.f("Smallest without wrecking it. To get under %@, trim it shorter first.", FitPlan.format(t))
@@ -217,15 +226,15 @@ fun FitItScreen() {
                 if (k == FitKind.PDF) saveDoc.launch(out.name)
                 else {
                     val ok = MediaEngine.saveToGallery(ctx, out.name, mime, if (k == FitKind.VIDEO) MediaEngine.Kind.VIDEO else MediaEngine.Kind.IMAGE, file = out) != null
-                    note = I18n.t(if (ok) "Saved to Photos." else "Couldn't save it. Try Share instead.")
+                    if (ok) page.saved(); note = I18n.t(if (ok) "Saved to Photos." else "Couldn't save it. Try Share instead.")
                 }
             }
             HTextButton(I18n.t("Try another limit")) { reset() }
         }
         Spacer(Modifier.height(4.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            HSecondaryButton("Different photo/video", Modifier.weight(1f)) { media.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo)) }
-            HSecondaryButton("Different PDF", Modifier.weight(1f)) { pickPdf.launch(arrayOf("application/pdf")) }
+            HSecondaryButton("Another photo", Modifier.weight(1f)) { media.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo)) }
+            HSecondaryButton("Another PDF", Modifier.weight(1f)) { pickPdf.launch(arrayOf("application/pdf")) }
         }
     }
 }

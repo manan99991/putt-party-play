@@ -10,7 +10,7 @@ import org.junit.Test
 class ReceiptsWaitingTest {
     private val day = 86_400_000L
     private val now = 1_798_000_000_000L
-    private fun r(photo: String, shop: String = "Hotel", total: String = "100.45", at: Long = now, dated: Boolean = true, looks: Long = 0L, tax: String = "") = Receipt(photo, shop, total, at, tax, dated = dated, looks = looks)
+    private fun r(photo: String, shop: String = "Hotel", total: String = "100.45", at: Long = now, dated: Boolean = true, looks: Long = 0L, tax: String = "") = Receipt(photo, shop, total, if (dated) at else null, tax, dated = dated, looks = looks, taken = at)
 
     @Test fun itWaitsForDaysAndIsStillThere() {
         var s = ReceiptsWaiting.State().started(now).offered(r("a"))

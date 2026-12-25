@@ -49,7 +49,7 @@ private fun ReminderCard() {
     var limit by remember { mutableStateOf(ShrinkReminder.limit(ctx)) }
     var custom by remember { mutableStateOf("") }
     val notifPerm = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
-    HCard(Modifier.fillMaxWidth()) {
+    HCard(Modifier.padding(top = 10.dp).fillMaxWidth()) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(I18n.t("When I have lots of videos over 1 GB"), fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
@@ -60,7 +60,7 @@ private fun ReminderCard() {
             }
             if (on) {
                 Text("${I18n.t("Tell me when I have")} $limit ${I18n.t("videos over 1 GB")}.")
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                     listOf(10, 20, 50).forEach { v -> FilterChip(limit == v, { limit = v; custom = ""; ShrinkReminder.set(ctx, true, v) }, { Text("$v") }) }
                     OutlinedTextField(custom, { t -> custom = t.filter(Char::isDigit).take(4); custom.toIntOrNull()?.takeIf { it > 0 }?.let { limit = it; ShrinkReminder.set(ctx, true, it) } },
                         label = { Text(I18n.t("Other")) }, singleLine = true, modifier = Modifier.width(96.dp))

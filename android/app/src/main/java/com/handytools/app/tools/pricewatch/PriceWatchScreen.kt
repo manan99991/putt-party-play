@@ -73,6 +73,7 @@ fun PriceWatchScreen() {
     var watch by remember { mutableStateOf(Watch(Condition.BELOW, 0.0, "")) }
     var valueText by remember { mutableStateOf("") }
     var testing by remember { mutableStateOf(false) }
+    var starting by remember { mutableStateOf(false) }
     var found by remember { mutableStateOf<String?>(null) }
     var choices by remember { mutableStateOf<List<Pair<Double, String>>>(emptyList()) }
     var checking by remember { mutableStateOf(false) }
@@ -108,6 +109,7 @@ fun PriceWatchScreen() {
     }
 
     PowerToolPage("pricewatch") {
+        com.handytools.app.tools.AskForWork(if (!adding || url.isBlank()) null else listOf(url, name, valueText))
         if (notifOff) HCard(Modifier.fillMaxWidth().padding(bottom = 10.dp)) {
             Column(Modifier.padding(12.dp)) {
                 Text(I18n.t("Notifications are off for Tenzy, so a price drop can't reach you."), fontSize = 13.sp, color = MaterialTheme.colorScheme.onBackground)
@@ -116,7 +118,7 @@ fun PriceWatchScreen() {
                 }
             }
         }
-        if (pages.isEmpty() && !adding) ExampleCard("Running shoes · drops below 90 — checked a few times a day; you hear once when it does.") {
+        if (pages.isEmpty() && !adding) ExampleCard("Checked a few times a day. You hear once, when it drops.") {
             Column {
                 Row { Text(I18n.t("Running shoes"), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground, modifier = Modifier.weight(1f)); Text("$104.99", fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground) }
                 Text(I18n.t("Tells you when it drops below 90"), fontSize = 12.sp, color = Handy.palette.textSecondary)
@@ -131,7 +133,7 @@ fun PriceWatchScreen() {
                     }
                     Text(if (p.watch.condition == Condition.CHANGES) I18n.t("Tells you when it changes") else I18n.t("Tells you when it") + " " + I18n.t(p.watch.condition.label) + " " + NumberReader.plain(p.watch.value),
                         fontSize = 12.sp, color = Handy.palette.textSecondary)
-                    if (p.problem != null) Text(I18n.t(p.problem), fontSize = 12.sp, color = Color(0xFFE53935))
+                    if (p.problem != null) Text(I18n.t(p.problem), fontSize = 12.sp, color = com.handytools.app.ui.HandyColors.Danger)
                     else p.lastChecked?.let { Text(I18n.t("Checked") + " " + android.text.format.DateUtils.getRelativeTimeSpanString(it), fontSize = 11.sp, color = Handy.palette.textSecondary) }
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         HTextButton(I18n.t("Open page")) { runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(p.url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
@@ -173,12 +175,16 @@ fun PriceWatchScreen() {
                     }
                 }
                 Spacer(Modifier.height(8.dp))
-                HPrimaryButton("Start watching", enabled = pageUrl != null && (watch.condition == Condition.CHANGES || valueText.isNotEmpty()), modifier = Modifier.testTag("pricewatch-save")) {
+                HPrimaryButton(if (starting) "Checking…" else "Start watching", enabled = !starting && pageUrl != null && (watch.condition == Condition.CHANGES || (NumberReader.number(valueText) ?: 0.0) > 0), modifier = Modifier.testTag("pricewatch-save")) {
                     val u = pageUrl ?: return@HPrimaryButton
                     if (!Permissions.canPostNotifications(ctx) && Build.VERSION.SDK_INT >= 33) ask.launch(Manifest.permission.POST_NOTIFICATIONS)
                     val p0 = PageWatch(PageWatcher.newId(), name.trim().ifEmpty { PageReader.host(u) }, u, watch)
                     scope.launch {
+                        starting = true
                         val (p, line) = withContext(Dispatchers.IO) { PageWatcher.check(p0) }
+                        starting = false
+                        // Nothing to watch: it says so and stays here, instead of watching a number that isn't there.
+                        if (p.lastValue == null) { found = I18n.t(p.problem ?: "No number found on the page."); return@launch }
                         pages = pages + p; PageWatcher.save(ctx, pages)
                         if (line != null) PageWatcher.post(ctx, p, line)
                         adding = false
@@ -186,7 +192,7 @@ fun PriceWatchScreen() {
                 }
                 HTextButton(I18n.t("Cancel")) { adding = false }
             }
-        } else if (pages.size < PageWatcher.LIMIT) HPrimaryButton("Watch a page", modifier = Modifier.testTag("pricewatch-add")) { startAdding() }
+        } else if (pages.size < PageWatcher.LIMIT) HPrimaryButton("Watch a page", modifier = Modifier.padding(top = 14.dp).testTag("pricewatch-add")) { startAdding() }
         else Text(I18n.t("Up to 10 pages, to keep it light on your battery."), fontSize = 12.sp, color = Handy.palette.textSecondary)
         if (pages.isNotEmpty() && !adding) {
             Spacer(Modifier.height(8.dp))
@@ -198,14 +204,14 @@ fun PriceWatchScreen() {
                 HSecondaryButton("Test run", Modifier.weight(1f).testTag("pricewatch-testrun")) {
                     if (!Permissions.canPostNotifications(ctx)) { notifOff = true; if (Build.VERSION.SDK_INT >= 33) ask.launch(Manifest.permission.POST_NOTIFICATIONS); return@HSecondaryButton }
                     val p = pages.first()
-                    val sample = if (p.watch.condition == Condition.ABOVE) p.watch.value + 1 else (p.watch.value - 1).coerceAtLeast(0.0)
+                    val sample = NumberReader.sample(p.watch, p.lastValue)
                     PageWatcher.post(ctx, p, NumberReader.message(p.watch, sample, p.lastValue, p.name), test = true)
                     note = I18n.t("Test sent — check your notifications. That's what you'll see when it crosses.")
                 }
             }
         }
         note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 6.dp)) }
-        Text(I18n.t("Reads the page the way a browser first gets it. A few shops only show prices after running scripts — Check now tells you straight away if a page won't work. Nothing about you is sent anywhere."),
+        Text(I18n.t("Tap Check now to see if this shop's page works. A few shops hide their prices. Nothing about you is sent."),
             fontSize = 12.sp, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = 10.dp))
     }
 }

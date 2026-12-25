@@ -61,7 +61,7 @@ object VideoEffects {
     )
     val lights = listOf(
         Choice("none", "None", "⚪️"), Choice("glow", "Glow", "✨"), Choice("leak", "Light leaks", "🔥"), Choice("sun", "Golden sun", "☀️"),
-        Choice("flare", "Flare sweep", "💫"), Choice("edges", "Neon edges", "⚡️"), Choice("vignette", "Vignette", "🔦"),
+        Choice("flare", "Flare sweep", "💫"), Choice("edges", com.handytools.app.I18n.t("Neon edges"), "⚡️"), Choice("vignette", "Vignette", "🔦"),
     )
     val motions = listOf(
         Choice("none", "Still", "⚪️"), Choice("zoom", "Slow zoom", "🔍"), Choice("pulse", "Beat punch", "🥁"),
@@ -71,7 +71,7 @@ object VideoEffects {
     val wordStyles = listOf(Choice("pop", "Pop", "💥"), Choice("slide", "Slide up", "⬆️"), Choice("fade", "Fade", "🌫️"), Choice("bounce", "Bounce", "🏀"))
     /** What goes behind the person (the iPhone's list): the person stays, the rest is swapped. */
     val backgrounds = listOf(
-        Choice("none", "As filmed", "⚪️"), Choice("blur", "Portrait blur", "🌫️"), Choice("colorpop", "Colour pop", "🎨"), Choice("studio", "Studio", "🤍"),
+        Choice("none", "As filmed", "⚪️"), Choice("blur", "Portrait blur", "🌫️"), Choice("colorpop", "Color pop", "🎨"), Choice("studio", "Studio", "🤍"),
         Choice("sunset", "Sunset", "🌇"), Choice("night", "Night city", "🌃"), Choice("ai_tokyo", "Tokyo nights", "🏙️"), Choice("ai_beach", "Beach day", "🏖️"), Choice("pastel", "Pastel", "🩵"), Choice("photo", "Your photo", "🖼️"),
     )
     /** Every face and body effect (FaceFun), with "Off" first. */
@@ -106,7 +106,7 @@ object VideoEffects {
     val vibes = listOf(
         Vibe("cinematic", "Cinematic", "🎬", Recipe(look = "cinema", light = "vignette", motion = "zoom", texture = "bars")),
         Vibe("golden", "Golden hour", "🌅", Recipe(look = "golden", light = "leak", motion = "drift", texture = "grain")),
-        Vibe("party", "Party", "🪩", Recipe(look = "neon", light = "flare", motion = "pulse", sparkle = "confetti")),
+        Vibe("party", "Party", "🎉", Recipe(look = "neon", light = "flare", motion = "pulse", sparkle = "confetti")),
         Vibe("dreamy", "Dreamy", "☁️", Recipe(look = "dream", light = "glow", motion = "zoom", sparkle = "sparkles")),
         Vibe("love", "Love", "💖", Recipe(look = "dream", light = "leak", motion = "drift", sparkle = "hearts")),
         Vibe("retro", "Retro VHS", "📼", Recipe(look = "retro", motion = "shake", texture = "vhs")),

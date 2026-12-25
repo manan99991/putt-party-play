@@ -44,6 +44,7 @@ object HealthTools {
 
     data class Running(val title: String, val line: String, val route: String)
     @Suppress("UNUSED_PARAMETER") fun running(ctx: Context): Running? = null
+    @Suppress("UNUSED_PARAMETER") fun kept(ctx: Context): List<Pair<String, String>> = emptyList()
     @Suppress("UNUSED_PARAMETER") fun summaryLines(ctx: Context, day: Long, is24: Boolean): List<String> = emptyList()
 
     val priceTabs: List<String> = emptyList()

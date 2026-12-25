@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -33,6 +34,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
@@ -64,6 +66,8 @@ import com.handytools.app.ui.HTextButton
 import com.handytools.app.ui.Handy
 import com.handytools.app.ui.HandyTokens
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.launch
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
@@ -78,16 +82,16 @@ import java.util.Locale
 fun AutorunsScreen() {
     val ctx = LocalContext.current
     var open by remember { mutableStateOf<SmartRuns.Kind?>(null) }
-    var running by remember { mutableStateOf<SmartRuns.Kind?>(null) }
+    var running by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<SmartRuns.Kind?>(null) }
     val tapped = Autoruns.pending
     LaunchedEffect(tapped) { tapped?.let { id -> SmartRuns.Kind.of(id)?.let { running = it }; Autoruns.pending = null } }
     val r = running
     if (r != null) { AutorunRun(r) { running = null }; return }
 
-    Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter)) {
+    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter)) {
         BackArrow(Modifier.padding(top = HandyTokens.Space4))
         Text(I18n.t("Smart autoruns"), style = MaterialTheme.typography.headlineMedium)
-        Text(I18n.t("Jobs Tenzy does for you at the end of the day"),
+        Text(I18n.t("Small jobs done for you each day"),
             style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
         Spacer(Modifier.height(HandyTokens.Space12))
         SmartRuns.Section.entries.forEach { section ->
@@ -119,7 +123,7 @@ private fun AutorunCard(k: SmartRuns.Kind, expanded: Boolean, onToggle: () -> Un
                 Box(Modifier.size(12.dp).background(Color(k.color), CircleShape))
                 Spacer(Modifier.width(HandyTokens.Space8))
                 Column(Modifier.weight(1f)) {
-                    Text(I18n.t(k.title), style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(I18n.t(k.title), style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     val times = plan.times.joinToString(" · ") { (h, m) -> timeLabel(ctx, h, m) }
                     Text(if (plan.on) times else I18n.t("Off"), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, maxLines = 1)
                 }
@@ -174,62 +178,40 @@ private fun canReadVideos(ctx: Context): Boolean = ContextCompat.checkSelfPermis
 @Composable
 private fun HeavyVideosRun(onClose: () -> Unit) {
     val ctx = LocalContext.current
-    val scope = rememberCoroutineScope()
-    val k = SmartRuns.Kind.HEAVY_VIDEOS
     var allowed by remember { mutableStateOf(canReadVideos(ctx)) }
     val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok -> allowed = ok }
-    var stage by remember { mutableStateOf("") }
-    var progress by remember { mutableStateOf(0.0) }
-    var finished by remember { mutableStateOf(false) }
-    val ready = remember { mutableStateListOf<HeavyVideos.Smaller>() }
-    val left = remember { mutableStateListOf<Pair<HeavyVideos.Item, String>>() }
-    val savedUris = remember { mutableStateListOf<android.net.Uri>() }
-    var done by remember { mutableStateOf<String?>(null) }
-    var job by remember { mutableStateOf<Job?>(null) }
+    val run = SmallerRun; val ready = run.ready; val safe = run.safe; val left = run.left
     val delete = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { res ->
-        done = if (res.resultCode == android.app.Activity.RESULT_OK) I18n.t("The originals are in the phone's bin for 30 days.") else I18n.t("The originals were kept.")
+        run.answered(res.resultCode == android.app.Activity.RESULT_OK)
     }
 
     LaunchedEffect(allowed) {
         if (!allowed) { ask.launch(if (Build.VERSION.SDK_INT >= 33) Manifest.permission.READ_MEDIA_VIDEO else Manifest.permission.READ_EXTERNAL_STORAGE); return@LaunchedEffect }
-        job = scope.launch {
-            val now = System.currentTimeMillis()
-            val window = Autoruns.windowFor(ctx, k, now)
-            stage = I18n.t("Looking at your new videos…")
-            val found = HeavyVideos.find(ctx, window)
-            found.forEachIndexed { i, item ->
-                stage = "${I18n.t("Making it smaller")} · ${i + 1} / ${found.size}"
-                var why = ""
-                val s = HeavyVideos.prepare(ctx, item, { p -> progress = (i + p) / found.size }) { why = it }
-                if (s != null) ready += s else left += item to why
-            }
-            Autoruns.markRun(ctx, k, now); Autoruns.clearReady(ctx, k)
-            finished = true
-        }
+        run.begin(ctx)
     }
+    DisposableEffect(Unit) { onDispose { if (com.handytools.app.tools.hostActivity(ctx)?.isChangingConfigurations != true) run.leave() } }
 
-    Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter),
+    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter),
         verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
-        HTextButton(I18n.t("‹ Back")) { job?.cancel(); onClose() }
+        HTextButton(I18n.t("‹ Back")) { onClose() }
         Text(I18n.t("Smaller videos"), style = MaterialTheme.typography.headlineMedium)
         if (!allowed) { Text(I18n.t("Tenzy needs to see your videos to find the heavy ones."), color = Handy.palette.textSecondary); return@Column }
-        if (!finished) {
-            Text(stage, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            RunBar(progress) { job?.cancel(); onClose() }
+        if (!run.finished) {
+            Text(run.stage, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            RunBar(run.progress) { onClose() }
             return@Column
         }
         if (ready.isNotEmpty()) {
             Text("${I18n.t("Saves")} ${HeavyVideos.human(ready.sumOf { it.saving })} — ${I18n.t("same picture size, same frame rate, checked frame by frame.")}",
                 style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary, modifier = Modifier.testTag("smartvideos-total"))
         }
-        done?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary) }
-        if (ready.isEmpty() && left.isEmpty()) Text(I18n.t("Nothing heavy — every new video is already a sensible size."), color = Handy.palette.textSecondary)
+        if (ready.isEmpty() && left.isEmpty() && run.answer == null) Text(I18n.t("Nothing heavy — every new video is already a sensible size."), color = Handy.palette.textSecondary)
         ready.forEach { s ->
             HCard(Modifier.fillMaxWidth().testTag("smartvideo-row")) {
                 Column(Modifier.padding(HandyTokens.Space12), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(s.item.name, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Text("${HeavyVideos.human(s.item.bytes)} → ${HeavyVideos.human(s.bytes)}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                    Text(I18n.t(if (com.handytools.app.tools.shrink.ShrinkEngine.looksTheSame(s.worstDb)) "Looks the same — 7 frames checked" else "A touch softer — look before you keep"),
+                    Text(I18n.t(if (com.handytools.app.tools.shrink.ShrinkEngine.looksTheSame(s.worstDb)) com.handytools.app.I18n.t("Looks the same — 7 frames checked") else com.handytools.app.I18n.t("A touch softer — look before you keep")),
                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
                     var look by remember(s.file) { mutableStateOf(false) }
                     HTextButton(I18n.t("Preview the new copy"), Modifier.testTag("smartvideo-preview")) { look = true }
@@ -242,20 +224,21 @@ private fun HeavyVideosRun(onClose: () -> Unit) {
         left.forEach { (item, why) ->
             Text("${item.name}: ${I18n.t(why)}", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
-        if (ready.isNotEmpty() && savedUris.isEmpty()) {
-            HPrimaryButton("${I18n.t("Save")} ${ready.size} ${I18n.t(if (ready.size == 1) "smaller copy" else "smaller copies")}", Modifier.fillMaxWidth().testTag("smartvideos-save")) {
-                ready.forEach { s -> HeavyVideos.save(ctx, s)?.let { savedUris += it } }
-                done = "${savedUris.size} ${I18n.t(if (savedUris.size == 1) "smaller copy saved to your videos, with its original date." else "smaller copies saved to your videos, with their original dates.")}"
-            }
-        }
-        if (savedUris.isNotEmpty() && Build.VERSION.SDK_INT >= 30) {
-            HSecondaryButton("${I18n.t("Delete the")} ${ready.size} ${I18n.t(if (ready.size == 1) "original" else "originals")} · ${I18n.t("frees")} ${HeavyVideos.human(ready.sumOf { it.saving })}",
+        if (safe.isNotEmpty() && !run.saving) Text("${safe.size} ${I18n.t(if (safe.size == 1) "smaller copy saved to your videos, with its original date." else "smaller copies saved to your videos, with their original dates.")}",
+            style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary, modifier = Modifier.testTag("smartvideos-saved"))
+        run.missed.forEach { s -> Text(I18n.f("Couldn't save the smaller copy of “%@”. The original was kept.", s.item.name), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("smartvideos-missed")) }
+        run.answer?.let { Text(it, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary) }
+        val rest = ready.size - safe.size
+        if (rest > 0) HPrimaryButton(if (run.saving) I18n.t("Saving…") else if (run.missed.isNotEmpty()) I18n.t("Try again") else "${I18n.t("Save")} $rest ${I18n.t(if (rest == 1) "smaller copy" else "smaller copies")}",
+            Modifier.fillMaxWidth().testTag("smartvideos-save"), enabled = !run.saving) { run.save(ctx) }
+        if (safe.isNotEmpty() && !run.saving && run.answer == null && Build.VERSION.SDK_INT >= 30) {
+            HSecondaryButton("${I18n.t("Delete the")} ${safe.size} ${I18n.t(if (safe.size == 1) "original" else "originals")} · ${I18n.t("frees")} ${HeavyVideos.human(safe.sumOf { it.saving })}",
                 Modifier.fillMaxWidth().testTag("smartvideos-delete")) {
-                runCatching { MediaStore.createTrashRequest(ctx.contentResolver, ready.map { it.item.uri }, true) }.getOrNull()?.let { pi ->
+                runCatching { MediaStore.createTrashRequest(ctx.contentResolver, run.originals(), true) }.getOrNull()?.let { pi ->
                     delete.launch(IntentSenderRequest.Builder(pi.intentSender).build())
                 }
             }
-            Text(I18n.t("Your phone asks first. Originals stay in its bin for 30 days."), style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
+            Text(I18n.t("Your phone asks first. Originals stay in its trash for 30 days."), style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
         }
         Spacer(Modifier.height(HandyTokens.Space24))
     }
@@ -270,7 +253,7 @@ private fun OverdueInvoicesRun(onClose: () -> Unit) {
     var docs by remember { mutableStateOf(OverdueInvoices.overdue(com.handytools.app.tools.invoice.InvoiceStore.load(ctx), now)) }
     var showing by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(Unit) { Autoruns.markRun(ctx, k, now); Autoruns.clearReady(ctx, k) }
-    Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter),
+    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter),
         verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
         HTextButton(I18n.t("‹ Back")) { onClose() }
         Text(I18n.t(k.title), style = MaterialTheme.typography.headlineSmall)
@@ -333,7 +316,7 @@ private fun ContactsBackupRun(onClose: () -> Unit) {
         runCatching { ctx.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW).setDataAndType(uri, "text/x-vcard")
             .addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION or android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }
     }
-    Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter),
+    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter),
         verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
         HTextButton(I18n.t("‹ Back")) { onClose() }
         Text(I18n.t("My contacts backup"), style = MaterialTheme.typography.headlineSmall)
@@ -396,7 +379,7 @@ private fun ReadyToPostRun(onClose: () -> Unit) {
             finished = true
         }
     }
-    Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter),
+    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter),
         verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
         HTextButton(I18n.t("‹ Back")) { job?.cancel(); onClose() }
         Text(I18n.t("Ready to post"), style = MaterialTheme.typography.headlineSmall)
@@ -430,7 +413,7 @@ private fun RunBar(progress: Double, onStop: () -> Unit) {
     LaunchedEffect(Unit) { while (true) { kotlinx.coroutines.delay(1000); seconds++ } }
     val p = progress.toFloat().coerceIn(0f, 1f)
     if (p <= 0f) LinearProgressIndicator(modifier = Modifier.fillMaxWidth().testTag("autorun-progress"))     // moving, not an empty bar, until there's something to show
-    else LinearProgressIndicator(progress = { p }, modifier = Modifier.fillMaxWidth().testTag("autorun-progress"))
+    else com.handytools.app.ui.ThinBar(progress = { p }, modifier = Modifier.fillMaxWidth().testTag("autorun-progress"))
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text("%d:%02d".format(seconds / 60, seconds % 60), Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
         HTextButton(I18n.t("Stop"), Modifier.testTag("autorun-stop")) { onStop() }
@@ -475,7 +458,7 @@ internal fun ReceiptsRun(onClose: () -> Unit, gather: suspend (Context, (Int, In
     }
     fun settle(s: ReceiptsWaiting.State) { state = s; if (s.waiting.isEmpty()) Autoruns.quiet(ctx, k) }
     val day = remember { java.text.SimpleDateFormat("d MMM yyyy", Locale.getDefault()) }
-    Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter),
+    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter),
         verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
         HTextButton(I18n.t("‹ Back")) { job?.cancel(); onClose() }
         Text(I18n.t("Receipts waiting"), style = MaterialTheme.typography.headlineSmall)
@@ -508,10 +491,21 @@ internal fun ReceiptsRun(onClose: () -> Unit, gather: suspend (Context, (Int, In
                         androidx.compose.material3.Checkbox(id !in left, { on -> if (on) left.remove(id) else left.add(id) }, Modifier.testTag("receipt-tick"))
                     }
                     // Why an older one is here.
-                    if (r.saved > 0) Text(I18n.fmt("Saved to your phone %@", day.format(java.util.Date(r.saved))), Modifier.testTag("receipt-saved"), style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary, maxLines = 1)
-                    if (!r.dated) Text(I18n.t("No day could be read, so it's the photo's."), style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
+                    if (r.saved > 0) Text(I18n.fmt("Saved to your phone %@", day.format(java.util.Date(r.saved))), Modifier.testTag("receipt-saved"), style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary, maxLines = 2)
+                    com.handytools.app.tools.receipts.CheckDate(r.dateMs == null) { d -> state = ReceiptsWaiting.update(ctx) { it.changed(r.copy(dateMs = com.handytools.app.tools.receipts.ReceiptVault.ms(d), dated = true)) } }
                     if (r.taxOdd) Text(I18n.t("The tax is too big for this total. One of the two was read wrong: check them against the receipt."), Modifier.testTag("receipt-tax-odd"),
                         style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
+                    // Held back until the total is put in, or said to be right.
+                    if (r.check || r.total.isBlank()) {
+                        com.handytools.app.tools.receipts.CheckTotal(true, false, if (r.total.isBlank()) null else { on -> if (on) state = ReceiptsWaiting.update(ctx) { it.changed(r.copy(check = false)) } })
+                        var sum by remember(id) { mutableStateOf(r.total) }
+                        fun keep() { com.handytools.app.tools.Amount.parse(sum)?.takeIf { it > 0 }?.let { v -> state = ReceiptsWaiting.update(ctx) { it.changed(r.copy(total = String.format(java.util.Locale.US, "%.2f", v), check = false, taxOdd = false)) } } }
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            androidx.compose.material3.OutlinedTextField(sum, { sum = it }, Modifier.weight(1f).testTag("receipt-sum"), singleLine = true, label = { Text(I18n.t("Total")) }, keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { keep() }),
+                                keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Decimal, imeAction = androidx.compose.ui.text.input.ImeAction.Done))
+                            HTextButton(I18n.t("Done"), Modifier.testTag("receipt-sum-done")) { keep() }
+                        }
+                    }
                     if (r.merchant.isBlank()) {
                         var shop by remember(id) { mutableStateOf("") }
                         androidx.compose.material3.OutlinedTextField(shop, { shop = it }, Modifier.fillMaxWidth().testTag("receipt-shop"), singleLine = true, label = { Text(I18n.t("Which shop?")) },
@@ -525,7 +519,7 @@ internal fun ReceiptsRun(onClose: () -> Unit, gather: suspend (Context, (Int, In
                 }
             }
         }
-        val chosen = list.filter { it.photo !in left }
+        val chosen = list.filter { it.photo !in left && !it.check && it.total.isNotBlank() && it.dateMs != null }
         if (chosen.isNotEmpty()) HPrimaryButton(I18n.fmt("Add %d to my expense sheet", chosen.size), Modifier.fillMaxWidth().testTag("receipts-add")) {
             val r = PaperFinds.addToSheet(ctx, chosen)
             settle(ReceiptsWaiting.update(ctx) { it.dealt(chosen) }); skipped = null
@@ -567,7 +561,7 @@ private fun DayCollageRun(onClose: () -> Unit) {
             finished = true
         }
     }
-    Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter),
+    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter),
         verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
         HTextButton(I18n.t("‹ Back")) { job?.cancel(); onClose() }
         Text(I18n.t(k.title), style = MaterialTheme.typography.headlineSmall)
@@ -616,7 +610,7 @@ private fun WeekFilmRun(onClose: () -> Unit) {
             finished = true
         }
     }
-    Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter),
+    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter),
         verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
         HTextButton(I18n.t("‹ Back")) { job?.cancel(); onClose() }
         Text(I18n.t(k.title), style = MaterialTheme.typography.headlineSmall)
@@ -655,7 +649,7 @@ private fun TidyPhotosRun(onClose: () -> Unit) {
     var job by remember { mutableStateOf<Job?>(null) }
     val bin = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { res ->
         if (res.resultCode == android.app.Activity.RESULT_OK) {
-            done = I18n.t("Moved to the bin — you can bring them back from there for 30 days.")
+            done = I18n.t("Moved to the trash — you can bring them back from there for 30 days.")
             groups = groups?.filterNot { it.id in picked }; picked.clear()
         }
     }
@@ -668,7 +662,7 @@ private fun TidyPhotosRun(onClose: () -> Unit) {
             Autoruns.markRun(ctx, k, now); Autoruns.clearReady(ctx, k)
         }
     }
-    Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter),
+    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter),
         verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
         HTextButton(I18n.t("‹ Back")) { job?.cancel(); onClose() }
         Text(I18n.t("Tidy up"), style = MaterialTheme.typography.headlineSmall)
@@ -687,7 +681,7 @@ private fun TidyPhotosRun(onClose: () -> Unit) {
             HCard(Modifier.fillMaxWidth().dragSelectRow(drag, grp.id).testTag("tidy-${grp.id}"), onClick = { if (grp.id in picked) picked.remove(grp.id) else picked.add(grp.id); sure = false }) {
                 Row(Modifier.padding(HandyTokens.Space12), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Text(I18n.fmt(grp.title, grp.remove.size), style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(I18n.fmt(grp.title, grp.remove.size), style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
                         Text("${HeavyVideos.human(grp.bytes)} · ${I18n.t(grp.why)}", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, maxLines = 2)
                     }
                     androidx.compose.material3.Checkbox(grp.id in picked, { on -> if (on) picked.add(grp.id) else picked.remove(grp.id); sure = false })
@@ -697,15 +691,15 @@ private fun TidyPhotosRun(onClose: () -> Unit) {
         val chosen = g.filter { it.id in picked }
         if (chosen.isNotEmpty()) {
             val uris = chosen.flatMap { it.remove }
-            val label = I18n.fmt("Move %d to the bin · frees %@", uris.size, HeavyVideos.human(chosen.sumOf { it.bytes }))
+            val label = I18n.fmt("Move %d to the trash · frees %@", uris.size, HeavyVideos.human(chosen.sumOf { it.bytes }))
             HPrimaryButton(label, Modifier.fillMaxWidth().testTag("tidy-delete")) {
                 val sender = com.handytools.app.tools.spaceclean.SpaceCleanerEngine.trashRequest(ctx, uris)
                 if (sender != null) bin.launch(IntentSenderRequest.Builder(sender).build())
                 else if (!sure) sure = true
                 else { com.handytools.app.tools.spaceclean.SpaceCleanerEngine.deleteLegacy(ctx, uris); done = I18n.t("Deleted."); groups = g.filterNot { it.id in picked }; picked.clear(); sure = false }
             }
-            if (sure) Text(I18n.t("This phone has no bin: tap again to delete them for good."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
-            Text(I18n.t("Your phone asks first. Originals stay in its bin for 30 days."), style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
+            if (sure) Text(I18n.t("This phone has no trash: tap again to delete them for good."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+            Text(I18n.t("Your phone asks first. Originals stay in its trash for 30 days."), style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
         }
         Spacer(Modifier.height(HandyTokens.Space24))
     }
@@ -734,7 +728,7 @@ private fun PaperRun(k: SmartRuns.Kind, onClose: () -> Unit) {
             Autoruns.markRun(ctx, k, now); Autoruns.clearReady(ctx, k)
         }
     }
-    Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter),
+    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter),
         verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
         HTextButton(I18n.t("‹ Back")) { job?.cancel(); onClose() }
         Text(I18n.t(k.title), style = MaterialTheme.typography.headlineSmall)
@@ -792,7 +786,7 @@ private fun PaperPdfsRun(onClose: () -> Unit) {
             Autoruns.markRun(ctx, k, now); Autoruns.clearReady(ctx, k)
         }
     }
-    Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter),
+    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter),
         verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
         HTextButton(I18n.t("‹ Back")) { job?.cancel(); onClose() }
         Text(I18n.t(k.title), style = MaterialTheme.typography.headlineSmall)
@@ -808,7 +802,7 @@ private fun PaperPdfsRun(onClose: () -> Unit) {
             HCard(Modifier.fillMaxWidth().testTag("paper-row")) {
                 Column(Modifier.padding(HandyTokens.Space12), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space4)) {
                     Text(doc.title, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Text(I18n.fmt("%d pages · words you can search", doc.pages.size), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, maxLines = 1)
+                    Text(I18n.fmt("%d pages · words you can search", doc.pages.size), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, maxLines = 2)
                     Row(horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
                         HSecondaryButton(I18n.t("Open"), Modifier.weight(1f)) {
                             val uri = androidx.core.content.FileProvider.getUriForFile(ctx, ctx.packageName + ".fileprovider",
@@ -846,7 +840,7 @@ private fun VoiceNotesRun(onClose: () -> Unit) {
             Autoruns.markRun(ctx, k, now); Autoruns.clearReady(ctx, k)
         }
     }
-    Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter),
+    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter),
         verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
         HTextButton(I18n.t("‹ Back")) { job?.cancel(); onClose() }
         Text(I18n.t(k.title), style = MaterialTheme.typography.headlineSmall)

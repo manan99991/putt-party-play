@@ -54,19 +54,21 @@ import java.io.File
 @Composable
 fun PdfSearchableScreen() {
     val ctx = LocalContext.current
-    val scope = rememberCoroutineScope()
-    var src by remember { mutableStateOf<File?>(null) }
-    var name by remember { mutableStateOf("Document") }
-    var count by remember { mutableStateOf(0) }
-    var already by remember { mutableStateOf(false) }
-    var first by remember { mutableStateOf<Bitmap?>(null) }
-    var done by remember { mutableStateOf(0) }
-    var started by remember { mutableLongStateOf(0L) }
-    var working by remember { mutableStateOf(false) }
-    var result by remember { mutableStateOf<File?>(null) }
-    var found by remember { mutableStateOf("") }
-    var words by remember { mutableStateOf(0) }
-    var note by remember { mutableStateOf<String?>(null) }
+    val page = com.handytools.app.tools.rememberKeptPage("pdfsearchable"); val scope = page.scope
+    var src by page.keep("src") { mutableStateOf<File?>(null) }
+    var name by page.keep("name") { mutableStateOf("Document") }
+    var count by page.keep("count") { mutableStateOf(0) }
+    var already by page.keep("already") { mutableStateOf(false) }
+    var first by page.keep("first") { mutableStateOf<Bitmap?>(null) }
+    var done by page.keep("done") { mutableStateOf(0) }
+    var started by page.keep("started") { mutableLongStateOf(0L) }
+    var working by page.keep("working") { mutableStateOf(false) }
+    var result by page.keep("result") { mutableStateOf<File?>(null) }
+    var found by page.keep("found") { mutableStateOf("") }
+    var words by page.keep("words") { mutableStateOf(0) }
+    var note by page.keep("note") { mutableStateOf<String?>(null) }
+
+    page.hold { com.handytools.app.tools.KeptPage.Made(listOfNotNull(result)) }
 
     PowerToolPage("pdfsearchable") {
         val r = result; val s = src
@@ -83,12 +85,12 @@ fun PdfSearchableScreen() {
                     }
                 }
                 Spacer(Modifier.height(10.dp))
-                ResultCard(r, "application/pdf", null, "$count " + I18n.t(if (count == 1) "page" else "pages") + " · " + r.name) { result = null; src = null }
+                ResultCard(r, "application/pdf", null, "$count " + I18n.t(if (count == 1) "page" else "pages") + " · " + r.name, stays = true) { result = null; src = null }
             }
             s == null -> {
                 PdfPicker("Choose a scanned PDF and Tenzy will read every page so you can search and copy its text.") { uri ->
                     scope.launch {
-                        val f = withContext(Dispatchers.IO) { PdfCore.copy(ctx, uri) }
+                        val f = withContext(Dispatchers.IO) { PdfCore.copyDrawn(ctx, uri) }
                         val n = f?.let { withContext(Dispatchers.IO) { PdfCore.pageCount(it) } } ?: 0
                         if (f == null || n == 0) { note = I18n.t("That PDF couldn't be opened. It may be damaged or locked with a password."); return@launch }
                         already = withContext(Dispatchers.IO) { Searchable.hasText(PdfMarkup.text(ctx, f)) }
@@ -96,7 +98,7 @@ fun PdfSearchableScreen() {
                         src = f; count = n; name = PdfCore.name(ctx, uri); note = null
                     }
                 }
-                note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = Color(0xFFE53935), modifier = Modifier.padding(top = 8.dp)) }
+                note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = com.handytools.app.ui.HandyColors.Danger, modifier = Modifier.padding(top = 8.dp)) }
                 ExampleCard("A scan that used to be just a picture — now Find and copy work on its words.") {
                     Column {
                         Text("Invoice 2041 · Total due $412.50", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground)
@@ -110,20 +112,19 @@ fun PdfSearchableScreen() {
                 Text("$count " + I18n.t(if (count == 1) "page" else "pages"), fontSize = 12.sp, color = Handy.palette.textSecondary)
                 if (already) Text(I18n.t("This PDF already has searchable text. Pages that have words are left as they are; only picture pages are read."),
                     fontSize = 13.sp, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = 6.dp))
-                note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = Color(0xFFE53935)) }
+                note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = com.handytools.app.ui.HandyColors.Danger) }
                 Spacer(Modifier.height(12.dp))
                 if (working) WorkProgress(I18n.f("Reading page %@ of %@…", minOf(count, done + 1), count), done, count, started)
                 HPrimaryButton(if (working) "Working…" else "Make it searchable", enabled = !working, modifier = Modifier.testTag("search-go")) {
                     working = true; done = 0; started = System.currentTimeMillis(); note = null
-                    scope.launch {
+                    page.long {
                         val out = PdfCore.out(ctx, safeBase(name) + " (searchable).pdf")
                         val added = withContext(Dispatchers.IO) { PdfMarkup.searchable(ctx, s, out) { d, _ -> done = d } }
-                        if (added == null) { working = false; note = I18n.t("Couldn't read that PDF — try again."); return@launch }
+                        if (added == null) { working = false; note = I18n.t("Couldn't read that PDF — try again."); return@long }
                         // Preview what the REAL output can now find.
                         val text = withContext(Dispatchers.IO) { PdfMarkup.text(ctx, out) }
-                        found = text.take(4000); words = Searchable.words(text)
+                        found = text.take(4000) + if (text.length > 4000) "…" else ""; words = Searchable.words(text)
                         working = false; result = out
-                        com.handytools.app.ui.DoneNotice.finished(ctx, "pdfsearchable", "Make Searchable", "Your PDF is searchable now. Tap to see it.")
                     }
                 }
                 HTextButton(I18n.t("Choose a different PDF")) { src = null; first = null; note = null }

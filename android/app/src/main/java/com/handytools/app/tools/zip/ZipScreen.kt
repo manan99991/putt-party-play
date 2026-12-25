@@ -142,8 +142,8 @@ fun ZipScreen() {
     var progress by remember { mutableFloatStateOf(0f) }
     var error by remember { mutableStateOf<String?>(null) }
     fun add(list: List<Uri>) { list.forEach { u -> if (items.none { it.uri == u }) items += Zipper.Item(u, Zipper.name(ctx, u), Zipper.bytes(ctx, u)) } }
-    val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { add(it) }
-    val photos = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(100)) { add(it) }
+    val pick = com.handytools.app.tools.rememberManyFiles() { add(it) }
+    val photos = com.handytools.app.tools.rememberManyPhotos(100, setOf(com.handytools.app.tools.builder.Kind.FILE)) { add(it) }
     val total = items.sumOf { it.bytes }
     val photoCount = items.count { Zipper.isPhoto(it.name) }
 
@@ -164,15 +164,14 @@ fun ZipScreen() {
             return@PowerToolPage
         }
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            if (items.isEmpty()) Text(I18n.t("Add files or photos. Tenzy packs them into one .zip that opens on any phone or computer."), color = Handy.palette.textSecondary)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                HSecondaryButton("Add files", Modifier.weight(1f).testTag("zip-pick")) { pick.launch(arrayOf("*/*")) }
+                HPrimaryButton("Add files", modifier = Modifier.weight(1f).testTag("zip-pick")) { pick.launch(arrayOf("*/*")) }
                 HSecondaryButton("Add photos", Modifier.weight(1f)) { photos.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo)) }
             }
             items.forEachIndexed { i, it ->
                 HCard(Modifier.fillMaxWidth().testTag("zip-item")) {
                     Row(Modifier.padding(horizontal = 10.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text(if (Zipper.isPhoto(it.name)) "🖼" else "📄", fontSize = 18.sp)
+                        Text(if (Zipper.isPhoto(it.name)) "🖼" else if (it.name.substringAfterLast('.', "").lowercase() in setOf("mp4", "mov", "m4v", "mkv", "webm", "3gp", "avi")) "🎬" else "📄", fontSize = 18.sp)
                         Column(Modifier.weight(1f).padding(horizontal = 8.dp)) {
                             OutlinedTextField(it.name, { v -> items[i] = it.copy(name = v) }, Modifier.fillMaxWidth(), singleLine = true, textStyle = MaterialTheme.typography.bodyMedium)
                             Text(Zipper.size(it.bytes), fontSize = 11.sp, color = Handy.palette.textSecondary)
@@ -195,7 +194,7 @@ fun ZipScreen() {
                 if (!shrink) Zipper.emailNote(total, hasPhotos = photoCount > 0)?.let { Text("✉ " + I18n.t(it), fontSize = 11.sp, color = Color(0xFFF5A623)) }
                 OutlinedTextField(zipName, { zipName = it }, Modifier.fillMaxWidth().testTag("zip-name"), singleLine = true, label = { Text(I18n.t("Zip name")) })
                 error?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = MaterialTheme.colorScheme.error) }
-                if (working) LinearProgressIndicator(progress = { progress }, Modifier.fillMaxWidth())
+                if (working) com.handytools.app.ui.ThinBar(progress = { progress }, Modifier.fillMaxWidth())
                 HPrimaryButton(if (working) "Packing…" else "Make zip", enabled = !working, modifier = Modifier.testTag("zip-make")) {
                     working = true; error = null; progress = 0f
                     val name = zipName.replace(Regex("[/\\\\:]"), "-").trim().take(60).ifBlank { "Files" }

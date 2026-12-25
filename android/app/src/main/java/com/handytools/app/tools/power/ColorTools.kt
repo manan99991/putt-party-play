@@ -117,15 +117,15 @@ object ColorTools {
 
     /** The result from which rounds were missed. First = the likely type (null = typical), second = the line. */
     fun result(missed: List<Deficiency>): Pair<Deficiency?, String> {
-        if (missed.isEmpty()) return null to "You spotted every odd one out — your colour vision looks typical on this check."
+        if (missed.isEmpty()) return null to "You spotted every odd one out — your color vision looks typical on this check."
         val count = HashMap<Deficiency, Int>()
         for (d in missed) count[d] = (count[d] ?: 0) + 1
         val top = count.maxWith(compareBy({ it.value }, { -it.key.ordinal }))
         val tied = count.values.count { it == top.value } > 1
         return if (tied || missed.size >= 5)
-            top.key to "Several colours were hard to tell apart. Try ${top.key.short} first, and compare with the others."
+            top.key to com.handytools.app.I18n.f("Several colors were hard to tell apart. Try %@ first, and compare with the others.", top.key.short)
         else
-            top.key to "The pairs you missed are the ones ${top.key.short.lowercase()} eyes mix up. Tap Use this to set Color Vision to ${top.key.short}."
+            top.key to com.handytools.app.I18n.f("The pairs you missed are the ones %@ eyes mix up. Tap Use this to set Color Vision to %@.", top.key.short.lowercase(), top.key.short)
     }
 
     // --- Do these match? ---
@@ -146,18 +146,18 @@ object ColorTools {
     fun matchWords(a: FloatArray, b: FloatArray): String {
         val d = difference(a, b)
         return when {
-            d < 5f -> "Same colour"
+            d < 5f -> "Same color"
             d < 12f -> "Very close — most people would call them the same"
             d < 25f -> "Similar, but you can see the difference side by side"
-            else -> "Different colours"
+            else -> "Different colors"
         }
     }
 
     // --- naming ---
 
     private val names: List<Pair<String, FloatArray>> = listOf(
-        "Black" to floatArrayOf(0f, 0f, 0f), "Dark grey" to floatArrayOf(.25f, .25f, .25f), "Grey" to floatArrayOf(.5f, .5f, .5f),
-        "Light grey" to floatArrayOf(.75f, .75f, .75f), "White" to floatArrayOf(1f, 1f, 1f),
+        "Black" to floatArrayOf(0f, 0f, 0f), "Dark gray" to floatArrayOf(.25f, .25f, .25f), "Gray" to floatArrayOf(.5f, .5f, .5f),
+        "Light gray" to floatArrayOf(.75f, .75f, .75f), "White" to floatArrayOf(1f, 1f, 1f),
         "Red" to floatArrayOf(.9f, .1f, .1f), "Dark red" to floatArrayOf(.5f, .05f, .05f), "Pink" to floatArrayOf(1f, .6f, .75f),
         "Hot pink" to floatArrayOf(1f, .3f, .6f), "Coral" to floatArrayOf(1f, .5f, .4f),
         "Orange" to floatArrayOf(1f, .55f, .1f), "Brown" to floatArrayOf(.45f, .28f, .12f), "Tan" to floatArrayOf(.8f, .65f, .45f),

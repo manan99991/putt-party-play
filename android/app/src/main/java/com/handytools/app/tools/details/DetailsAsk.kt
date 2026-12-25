@@ -15,7 +15,7 @@ import java.util.Base64
  */
 object DetailsAsk {
     const val PAGE = "https://manan99991.github.io/tenzy/d.html"
-    val fields = listOf("birthday" to "Birthday", "phone" to "Phone", "email" to "Email", "address" to "Address", "work" to "Work")
+    val fields = listOf("birthday" to "Birthday", "phone" to "Phone", "email" to "Email", "address" to "Address", "work" to "Company or job")
 
     data class Ask(val id: String, val from: String, val to: String?, val work: Boolean, val f: List<String>)
 
@@ -62,7 +62,7 @@ object DetailsAsk {
         val hi = if (!a.to.isNullOrBlank()) "Hi ${a.to}! " else "Hi! "
         val what = a.f.mapNotNull { k -> fields.firstOrNull { it.first == k }?.second?.lowercase() }
         val list = if (what.size > 1) what.dropLast(1).joinToString(", ") + " and " + what.last() else what.firstOrNull() ?: "details"
-        return hi + "Could you share your $list so I have them right? Fill in only what you're happy to — it takes a minute and nothing is stored online: $link"
+        return hi + com.handytools.app.I18n.f("Could you share your %@ so I have them right? Fill in only what you're happy to — it takes a minute and nothing is stored online: %@", list, link)
     }
 
     /** A flat JSON object of strings and numbers (what the web page sends back). Arrays and nesting are skipped. */

@@ -23,7 +23,7 @@ object ReceiptsWaiting {
         private fun row(r: PaperFinds.Receipt) = ExpenseCheck.Row(if (r.dated) r.dateMs?.let { day(it) }.orEmpty() else "", r.merchant, r.total.toDoubleOrNull(), r.tax.toDoubleOrNull())
         private fun same(a: PaperFinds.Receipt, b: PaperFinds.Receipt) = a.photo == b.photo || (ExpenseCheck.alike(a.looks, b.looks) && a.total == b.total) ||
             // No day printed on either, photographed on different days: two receipts, unless the pictures say otherwise.
-            (ExpenseCheck.same(row(a), row(b)) && (a.dated || b.dated || a.dateMs == null || b.dateMs == null || day(a.dateMs) == day(b.dateMs)))
+            (ExpenseCheck.same(row(a), row(b)) && (a.dated || b.dated || a.taken <= 0 || b.taken <= 0 || day(a.taken) == day(b.taken)))
         fun knows(r: PaperFinds.Receipt) = r.photo in dealtIds || dealtLooks.any { ExpenseCheck.alike(it.looks, r.looks) && it.total == r.total }
 
         /** [r] joins the ones waiting, unless it was dealt with before; a better reading of one already here takes its place. */
@@ -49,14 +49,17 @@ object ReceiptsWaiting {
 
     fun toJson(s: State): String = JSONObject().put("from", s.from).put("ids", JSONArray(s.dealtIds.toList())).put("read", JSONArray(s.read.toList()))
         .put("looks", JSONArray().apply { s.dealtLooks.forEach { put(JSONObject().put("l", it.looks.toString()).put("t", it.total)) } })
-        .put("waiting", JSONArray().apply { s.waiting.forEach { r -> put(JSONObject().put("photo", r.photo).put("merchant", r.merchant).put("total", r.total).put("tax", r.tax).put("taxOdd", r.taxOdd)
+        .put("waiting", JSONArray().apply { s.waiting.forEach { r -> put(JSONObject().put("photo", r.photo).put("merchant", r.merchant).put("total", r.total).put("tax", r.tax).put("taxOdd", r.taxOdd).put("check", r.check).put("taken", r.taken)
             .put("dated", r.dated).put("saved", r.saved).put("looks", r.looks.toString()).apply { r.dateMs?.let { put("date", it) } }) } }).toString()
     fun fromJson(t: String): State {
         val o = JSONObject(t)
         fun strings(k: String) = o.optJSONArray(k)?.let { a -> (0 until a.length()).map { a.getString(it) } }.orEmpty()
         fun objects(k: String) = o.optJSONArray(k)?.let { a -> (0 until a.length()).map { a.getJSONObject(it) } }.orEmpty()
-        return State(objects("waiting").map { r -> PaperFinds.Receipt(r.getString("photo"), r.optString("merchant"), r.optString("total"), if (r.has("date")) r.getLong("date") else null,
-            r.optString("tax"), r.optBoolean("taxOdd"), r.optBoolean("dated"), r.optLong("saved"), r.optString("looks").toLongOrNull() ?: 0L) },
+        return State(objects("waiting").map { r ->
+                // One kept before 24 Dec carries the photo's day as its own when none was read.
+                val day = if (r.has("date")) r.getLong("date") else null; val dated = r.optBoolean("dated")
+                PaperFinds.Receipt(r.getString("photo"), r.optString("merchant"), r.optString("total"), day.takeIf { dated }, r.optString("tax"), r.optBoolean("taxOdd"), dated, r.optLong("saved"), r.optString("looks").toLongOrNull() ?: 0L,
+                    r.optLong("taken", if (dated) 0L else day ?: 0L), r.optBoolean("check")) },
             strings("ids").toSet(), objects("looks").map { Look(it.getString("l").toLong(), it.getString("t")) }, strings("read").toSet(), o.optLong("from"))
     }
 

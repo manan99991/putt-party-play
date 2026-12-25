@@ -36,4 +36,11 @@ class BillSplitTest {
         assertEquals(0.0, BillSplit.adjustment(listOf(20.0, 30.0), 4.0, 0.0, null), 0.0); assertEquals("an item is missing: nothing made up", 0.0, BillSplit.adjustment(listOf(20.0), 4.0, 0.0, 120.0), 0.0)
         org.junit.Assert.assertTrue(BillSplit.looksIncomplete(listOf(20.0), 4.0, 0.0, 120.0)); org.junit.Assert.assertFalse(BillSplit.looksIncomplete(listOf(20.0, 30.0), 4.0, 0.0, 54.0))
     }
+    @Test fun theWholeSplitGoesInOneMessageAndSomeoneCanLeave() {
+        val items = listOf(12.0, 8.5, 20.0); val who = listOf(setOf(0), setOf(1, 2), setOf(2)); val shares = BillSplit.shares(items, who, 3, 3.24, 7.0)
+        val text = BillSplit.group(listOf("Ana", "Ben", "Cleo"), shares, "Lou's", "The bill, split:", "The bill at %@, split:", "Total")
+        assertEquals(5, text.lines().size); assertEquals("The bill at Lou's, split:", text.lines()[0]); assertTrue(text, text.endsWith("Total: " + BillSplit.money(50.74)))
+        val left = BillSplit.without(1, who); assertEquals("Cleo's things stay Cleo's", listOf(setOf(0), setOf(1), setOf(1)), left)
+        assertEquals(50.74, BillSplit.shares(items, left, 2, 3.24, 7.0).sum(), 0.001)
+    }
 }

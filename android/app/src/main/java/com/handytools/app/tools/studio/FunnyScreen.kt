@@ -67,6 +67,7 @@ fun FunnyScreen() {
     var working by page.keep("working") { mutableStateOf<Job?>(null) }
     var progress by page.keep("progress") { mutableStateOf(0.0) }
     var result by page.keep("result") { mutableStateOf<File?>(null) }
+    page.hold { com.handytools.app.tools.KeptPage.Made(listOfNotNull(result)) }
     var error by page.keep("error") { mutableStateOf<String?>(null) }
     val k = FunnyPlan.kind(kind)
 
@@ -80,7 +81,7 @@ fun FunnyScreen() {
         }
     }
     val openRoute = com.handytools.app.LocalOpenTool.current
-    val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { it?.let { u -> if (!com.handytools.app.tools.power.LegacyVideo.sendIfOld(ctx, u, openRoute)) use(u) } }
+    val pick = com.handytools.app.tools.rememberLinePhotos(setOf(com.handytools.app.tools.builder.Kind.VIDEO), busy = { loading || working != null }) { it?.let { u -> if (!com.handytools.app.tools.power.LegacyVideo.sendIfOld(ctx, u, openRoute)) use(u) } }
     val record = rememberCamera(video = true) { use(it) }
 
     fun make() {
@@ -90,7 +91,7 @@ fun FunnyScreen() {
         working = page.long {
             val out = FunnyMaker.make(ctx, u, kind, at, words) { p -> progress = p }
             working = null
-            if (out == null) error = "Couldn't make it — try another moment or video." else result = out
+            if (out == null) error = com.handytools.app.tools.PhoneRoom.why(ctx, "Couldn't make it — try another moment or video.") else result = out
         }
     }
 
@@ -100,15 +101,13 @@ fun FunnyScreen() {
             done != null -> {
                 ResultPlayer(done, "funny-result")
                 Spacer(Modifier.height(HandyTokens.Space12))
-                HPrimaryButton(I18n.t("Share"), Modifier.testTag("funny-share")) { Share.file(ctx, done, "video/mp4") }
+                VideoDone(done, "funny", "funny") { page.saved() }
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
                     HSecondaryButton(I18n.t("Try another joke"), Modifier.weight(1f)) { result = null }
                     HSecondaryButton(I18n.t("Another video"), Modifier.weight(1f)) { result = null; source = null }
                 }
             }
             source == null -> {
-                Text(I18n.t("Pick a video with a moment worth a laugh. Tenzy finds it for you."), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
-                Spacer(Modifier.height(HandyTokens.Space12))
                 HPrimaryButton(I18n.t("Choose a video"), Modifier.testTag("funny-pick"), enabled = !loading) {
                     pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly))
                 }
@@ -129,7 +128,7 @@ fun FunnyScreen() {
                                 onClick = { kind = c.id; words = c.words; if (c.id == "rimshot") moment = null }) {
                                 Column(Modifier.padding(10.dp)) {
                                     Text(c.emoji, fontSize = 26.sp)
-                                    Text(I18n.t(c.name), style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                    Text(I18n.t(c.name), style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
                                     Text(I18n.t(c.line), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, maxLines = 2)
                                 }
                             }
@@ -145,7 +144,7 @@ fun FunnyScreen() {
                                 Text(I18n.t("The moment"), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
                                 Text("%d:%04.1f".format((now / 60).toInt(), now % 60), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.accent)
                             }
-                            Slider(now.toFloat(), { moment = it.toDouble() }, Modifier.fillMaxWidth().testTag("funny-moment"), valueRange = 0f..(duration - 0.1).toFloat().coerceAtLeast(0.1f))
+                            com.handytools.app.ui.HSlider(now.toFloat(), { moment = it.toDouble() }, Modifier.fillMaxWidth().testTag("funny-moment"), valueRange = 0f..(duration - 0.1).toFloat().coerceAtLeast(0.1f))
                             Text(I18n.t(if (moment == null) "Found for you: the loudest moment. Slide to move it." else "Your moment."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                         }
                     }
@@ -156,12 +155,9 @@ fun FunnyScreen() {
                         label = { Text(I18n.t("Words on the freeze (optional)")) })
                     Spacer(Modifier.height(HandyTokens.Space8))
                 }
-                HPrimaryButton(I18n.t("Make it"), Modifier.testTag("funny-make"), enabled = working == null) { make() }
+                if (working == null) HPrimaryButton(I18n.t("Make it"), Modifier.testTag("funny-make"), enabled = working == null) { make() }
                 if (working != null) {
-                    Spacer(Modifier.height(HandyTokens.Space8))
-                    LinearProgressIndicator(progress = { progress.toFloat().coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
-                    Text(I18n.t("Putting the joke in…"), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
-                    HTextButton(I18n.t("Stop"), Modifier.fillMaxWidth()) { working?.cancel(); working = null }
+                    MakingVideo("Putting the joke in…", progress) { working?.cancel(); working = null }
                 }
                 HTextButton(I18n.t("Choose another video"), Modifier.fillMaxWidth()) { source = null; result = null }
             }

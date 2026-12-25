@@ -72,6 +72,7 @@ import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import com.handytools.app.tools.Share
+import com.handytools.app.tools.comeIntoView
 import com.handytools.app.tools.shield.ScamAnalyzer
 import com.handytools.app.ui.EmptyState
 import com.handytools.app.ui.HCard
@@ -97,9 +98,9 @@ import java.util.concurrent.Executors
 private val SAFETY_TABS = listOf("Message", "Link", "Phone", "QR code", "History")
 
 private val MESSAGE_SAMPLES = listOf(
-    "Family emergency" to "Hi grandma it's me, I lost my phone this is my new number. I'm in trouble and need \$800 for bail, please don't tell mom.",
+    com.handytools.app.I18n.t("Family emergency") to "Hi grandma it's me, I lost my phone this is my new number. I'm in trouble and need \$800 for bail, please don't tell mom.",
     "Package" to "USPS: your package is held. Confirm your details to reschedule delivery: usps-redelivery.info/track",
-    "Normal text" to "Hey, running 10 min late, order me a flat white? Thanks!",
+    com.handytools.app.I18n.t("Normal text") to "Hey, running 10 min late, order me a flat white? Thanks!",
 )
 
 private fun verdictColor(v: ScamAnalyzer.Verdict): Color = when (v) {
@@ -144,8 +145,9 @@ fun SafetyToolScreen() {
     var msgBusy by remember { mutableStateOf(false) }
     var msgNote by remember { mutableStateOf<String?>(null) }
 
+    var checks by remember { mutableStateOf(0) }
     fun show(c: SafetyEngine.Check, lbl: String? = null) {
-        current = c; label = lbl; blockHint = null
+        current = c; label = lbl; blockHint = null; checks++
         history = SafetyEngine.remember(ctx, c)
         HandyHaptics.light(ctx)
     }
@@ -155,8 +157,8 @@ fun SafetyToolScreen() {
         show(SafetyEngine.checkQr(v), "QR: " + v.take(40))
     }
 
-    val library = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri: Uri? ->
-        if (uri == null) return@rememberLauncherForActivityResult
+    val library = com.handytools.app.tools.rememberLinePhotos(setOf(com.handytools.app.tools.builder.Kind.FILE), busy = { qrBusy }) { uri: Uri? ->
+        if (uri == null) return@rememberLinePhotos
         qrBusy = true; qrStatus = null; scanning = false
         scope.launch {
             val pair = withContext(Dispatchers.IO) {
@@ -170,19 +172,19 @@ fun SafetyToolScreen() {
             if (pair == null) { qrStatus = "Couldn't open that image. Try another one."; return@launch }
             qrImage = pair.first
             val code = pair.second
-            if (code.isNullOrBlank()) qrStatus = "No QR code found in that image — try a clearer, closer shot."
+            if (code.isNullOrBlank()) qrStatus = com.handytools.app.I18n.t("No QR code found in that image — try a clearer, closer shot.")
             else onQrPayload(code)
         }
     }
     // Read a suspicious message straight out of a screenshot (OCR on-device), so you don't have to
     // retype it — then check it automatically.
-    val msgPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri: Uri? ->
-        if (uri == null) return@rememberLauncherForActivityResult
+    val msgPicker = com.handytools.app.tools.rememberLinePhotos(busy = { msgBusy }) { uri: Uri? ->
+        if (uri == null) return@rememberLinePhotos
         msgBusy = true; msgNote = null
         scope.launch {
             val text = withContext(Dispatchers.IO) {
                 val bmp = CaptureImages.load(ctx, uri, 1600) ?: return@withContext null
-                runCatching { TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS).process(InputImage.fromBitmap(bmp, 0)).await().text }.getOrNull()
+                com.handytools.app.tools.ReadingOrder.of(bmp)
             }
             msgBusy = false
             if (text.isNullOrBlank()) msgNote = "Couldn't read any text in that screenshot. Try a clearer image, or paste the text."
@@ -198,7 +200,7 @@ fun SafetyToolScreen() {
         scope.launch {
             val text = withContext(Dispatchers.IO) {
                 val bmp = CaptureImages.load(ctx, uri, 1600) ?: return@withContext null
-                runCatching { TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS).process(InputImage.fromBitmap(bmp, 0)).await().text }.getOrNull()
+                com.handytools.app.tools.ReadingOrder.of(bmp)
             }
             msgBusy = false
             if (text.isNullOrBlank()) msgNote = com.handytools.app.I18n.t("Couldn't read any text in that screenshot. Try a clearer image, or paste the text.")
@@ -225,21 +227,9 @@ fun SafetyToolScreen() {
         if (ok) checkNewest() else msgNote = com.handytools.app.I18n.t("Tenzy needs Photos access to find your newest screenshot — or tap Scan a screenshot.")
     }
 
-    PowerToolPage(route = "safety", tabs = SAFETY_TABS, selected = tab, onTab = { tab = it; if (it != 3) scanning = false }) {
-        when (tab) {
-            0 -> {
-                OutlinedTextField(
-                    value = message, onValueChange = { message = it }, modifier = Modifier.fillMaxWidth(), minLines = 5,
-                    placeholder = { Text(com.handytools.app.I18n.t("Paste a suspicious text, email, link or number…")) },
-                )
-                Spacer(Modifier.height(HandyTokens.Space8))
-                com.handytools.app.ui.ChipRow {
-                    MESSAGE_SAMPLES.forEach { (name, text) -> HChip(name, selected = false) { message = text; show(SafetyEngine.checkMessage(text)) } }
-                }
-                Spacer(Modifier.height(HandyTokens.Space8))
-                HSecondaryButton(if (msgBusy) "Reading…" else "📋 Paste", modifier = Modifier.fillMaxWidth().testTag("safety-paste"), enabled = !msgBusy) { pasteAndCheck() }
-                Spacer(Modifier.height(HandyTokens.Space12))
-                HPrimaryButton("Check it", enabled = message.isNotBlank()) { show(SafetyEngine.checkMessage(message)) }
+    // Once there is an answer it stands right under what was checked; the other ways to check come after it.
+    val moreWays: @Composable () -> Unit = {
+        Column {
                 Spacer(Modifier.height(HandyTokens.Space8))
                 HSecondaryButton(if (msgBusy) "Reading…" else "🖼 Scan a screenshot", modifier = Modifier.fillMaxWidth(), enabled = !msgBusy) {
                     msgPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
@@ -249,6 +239,26 @@ fun SafetyToolScreen() {
                     if (!hasPhotos(ctx)) askPhotos.launch(if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_IMAGES else android.Manifest.permission.READ_EXTERNAL_STORAGE)
                     else checkNewest()
                 }
+        }
+    }
+    PowerToolPage(route = "safety", tabs = SAFETY_TABS, selected = tab, compactHeader = current != null, onTab = { tab = it; if (it != 3) scanning = false }) {
+        when (tab) {
+            0 -> {
+                OutlinedTextField(
+                    value = message, onValueChange = { message = it }, modifier = Modifier.fillMaxWidth(), minLines = 5,
+                    placeholder = { Text(com.handytools.app.I18n.t("Paste a suspicious text, email, link or number…")) },
+                )
+                if (current == null) {
+                Spacer(Modifier.height(HandyTokens.Space8))
+                com.handytools.app.ui.ChipRow {
+                    MESSAGE_SAMPLES.forEach { (name, text) -> HChip(name, selected = false) { message = text; show(SafetyEngine.checkMessage(text)) } }
+                }
+                Spacer(Modifier.height(HandyTokens.Space8))
+                HSecondaryButton(if (msgBusy) "Reading…" else "📋 Paste", modifier = Modifier.fillMaxWidth().testTag("safety-paste"), enabled = !msgBusy) { pasteAndCheck() }
+                }
+                Spacer(Modifier.height(HandyTokens.Space12))
+                HPrimaryButton("Check it", enabled = message.isNotBlank()) { show(SafetyEngine.checkMessage(message)) }
+                if (current == null) moreWays()
                 msgNote?.let { Text(com.handytools.app.I18n.t(it), color = HandyColors.Amber, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 6.dp)) }
             }
             1 -> {
@@ -289,7 +299,7 @@ fun SafetyToolScreen() {
                 qrStatus?.let { Spacer(Modifier.height(HandyTokens.Space12)); Pill(it, HandyColors.Amber) }
             }
             else -> {
-                if (history.isEmpty()) EmptyState(Icons.Outlined.Shield, "Checks you run appear here.", "Message, link, phone and QR checks — last 20 are kept on this phone.")
+                if (history.isEmpty()) EmptyState(Icons.Outlined.Shield, com.handytools.app.I18n.t("Checks you run appear here."), com.handytools.app.I18n.t("Message, link, phone and QR checks — last 20 are kept on this phone."))
                 else {
                     history.forEach { h ->
                         HistoryRow(h) { show(SafetyEngine.rerun(h), h.kind.label.lowercase()) }
@@ -301,7 +311,8 @@ fun SafetyToolScreen() {
         }
 
         current?.let { c ->
-            Spacer(Modifier.height(HandyTokens.Space16))
+            // The answer is what was asked for: it comes up to where it can be read, not under three more buttons.
+            Spacer(Modifier.fillMaxWidth().height(HandyTokens.Space16).comeIntoView(checks, 420))
             ResultCard(
                 c, label,
                 onReport = { Share.text(ctx, SafetyEngine.shareText(c)) },
@@ -316,6 +327,10 @@ fun SafetyToolScreen() {
                 },
             )
             blockHint?.let { NoteText(it) }
+            if (tab == 0) { Column {
+                Spacer(Modifier.height(HandyTokens.Space8))
+                HSecondaryButton(if (msgBusy) "Reading…" else "📋 Paste", modifier = Modifier.fillMaxWidth().testTag("safety-paste"), enabled = !msgBusy) { pasteAndCheck() }
+            }; moreWays() }
         }
 
         NoteText(com.handytools.app.I18n.t("Runs entirely on the phone — nothing is uploaded, and links are never opened. A clean result isn't a guarantee: when money or codes are involved, verify through an official channel."))
@@ -334,7 +349,8 @@ private fun ResultCard(c: SafetyEngine.Check, label: String?, onReport: () -> Un
     androidx.compose.runtime.LaunchedEffect(c.input) {
         if (c.kind == SafetyEngine.Kind.MESSAGE && c.input.isNotBlank() && com.handytools.app.tools.ai.OnDeviceAI.isAvailable()) {
             aiBusy = true
-            val reply = com.handytools.app.tools.ai.OnDeviceAI.ask(com.handytools.app.tools.shield.ScamAI.INSTRUCTIONS, "Message received:\n" + c.input.take(4000))
+            // A long message is read to its end, a part at a time; the most worrying answer counts.
+            val reply = com.handytools.app.tools.LongSpeech.parts(c.input, 4000).mapNotNull { com.handytools.app.tools.ai.OnDeviceAI.ask(com.handytools.app.tools.shield.ScamAI.INSTRUCTIONS, "Message received:\n" + it) }.let { l -> l.maxByOrNull { r -> com.handytools.app.tools.shield.ScamAI.verdict(r)?.let { v -> com.handytools.app.tools.shield.ScamAI.score(0, v) } ?: -1 } }
             aiBusy = false
             val v = reply?.let { com.handytools.app.tools.shield.ScamAI.verdict(it) }
             if (reply != null && v != null) { aiVerdict = v; aiText = com.handytools.app.tools.shield.ScamAI.readable(reply) }
@@ -355,7 +371,7 @@ private fun ResultCard(c: SafetyEngine.Check, label: String?, onReport: () -> Un
                 Column {
                     Text(verdict.label, fontWeight = FontWeight.ExtraBold, fontSize = 20.sp, color = color)
                     Text(
-                        (if (raised) "On-device AI flagged this — see the note below" else "${c.findings.size} warning sign${if (c.findings.size == 1) "" else "s"}") + (label?.let { " · $it" } ?: ""),
+                        (if (raised) com.handytools.app.I18n.t("The AI on this phone flagged this. See the note below.") else if (c.findings.size == 1) com.handytools.app.I18n.t("1 warning sign") else com.handytools.app.I18n.f("%@ warning signs", c.findings.size)) + (label?.let { " · $it" } ?: ""),
                         color = Handy.palette.textSecondary, fontSize = 12.sp,
                     )
                 }
@@ -378,8 +394,8 @@ private fun ResultCard(c: SafetyEngine.Check, label: String?, onReport: () -> Un
                 Row {
                     Text(if (f.weight >= 3) "⚠️" else "•", fontSize = 15.sp, modifier = Modifier.padding(end = 10.dp), color = if (f.weight >= 3) HandyColors.Danger else Handy.palette.textSecondary)
                     Column {
-                        Text(f.title, fontWeight = FontWeight.SemiBold)
-                        Text(f.why, color = Handy.palette.textSecondary, fontSize = 13.sp)
+                        Text(com.handytools.app.I18n.t(f.title), fontWeight = FontWeight.SemiBold)
+                        Text(com.handytools.app.I18n.t(f.why), color = Handy.palette.textSecondary, fontSize = 13.sp)
                     }
                 }
             }
@@ -393,7 +409,7 @@ private fun ResultCard(c: SafetyEngine.Check, label: String?, onReport: () -> Un
             }
             if (aiBusy || aiText.isNotEmpty()) {
                 Spacer(Modifier.height(HandyTokens.Space12))
-                Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Handy.palette.border.copy(alpha = 0.35f)).padding(12.dp)) {
+                Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Handy.palette.border).padding(12.dp)) {
                     Text(com.handytools.app.I18n.t("On-device AI"), fontWeight = FontWeight.SemiBold, fontSize = 12.sp, color = HandyColors.Accent)
                     Text(if (aiBusy) com.handytools.app.I18n.t("On-device AI is reading it too…") else "${aiVerdict?.label ?: ""}. $aiText", fontSize = 14.sp)
                 }
@@ -407,7 +423,7 @@ private fun ResultCard(c: SafetyEngine.Check, label: String?, onReport: () -> Un
                 Spacer(Modifier.height(HandyTokens.Space8))
                 val ctx2 = androidx.compose.ui.platform.LocalContext.current
                 HSecondaryButton("Warn my family — they may get the same one", Modifier.fillMaxWidth().testTag("safety-warn")) {
-                    Share.text(ctx2, SafetyEngine.familyWarning(c.input, c.findings.map { it.title }))
+                    Share.text(ctx2, SafetyEngine.familyWarning(c.input, c.findings.map { com.handytools.app.I18n.t(it.title) }))
                 }
             }
         }

@@ -1,5 +1,11 @@
 package com.handytools.app.ui
 
+import androidx.compose.ui.unit.constrainHeight
+import androidx.compose.ui.unit.constrainWidth
+import androidx.compose.ui.semantics.getTextLayoutResult
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.drawText
+import androidx.compose.ui.draw.drawBehind
 import android.content.Context
 import android.content.Intent
 import androidx.compose.animation.core.tween
@@ -53,6 +59,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
@@ -62,6 +69,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.Font
@@ -70,6 +78,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import com.handytools.app.R
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.ui.draw.shadow
@@ -97,8 +106,9 @@ object HandyColors {
     val AccentGradient = listOf(Color(0xFF2B68FF), Color(0xFF1F5EFF), Color(0xFF1649D6))
     val AccentSoftLight = Color(0xFFE8EEFF)
     val AccentSoftDark = Color(0xFF16224A)
-    val Danger = Color(0xFFE53935)
-    val Success = Color(0xFF2E7D32)
+    // Red and green for words: lighter on the dark themes, where the deep ones were about 3 to 1 against the page. Set by HandyTheme.
+    var Danger = Color(0xFFD32F2F)
+    var Success = Color(0xFF2E7D32)
     val Amber = Color(0xFFB26A00)
     val WarningSoftLight = Color(0xFFFFF4E5)
     val WarningSoftDark = Color(0xFF2A2214)
@@ -214,19 +224,20 @@ private fun Typography.withFont(f: FontFamily) = Typography(
 )
 
 private val base = Typography()
+// Line heights in em: a page that sets its own bigger or smaller letters keeps lines that don't run into each other.
 private val HandyTypography = Typography(
-    displayLarge = base.displayLarge.copy(fontSize = 34.sp, lineHeight = 40.sp, fontWeight = FontWeight.Bold, letterSpacing = (-0.5).sp),
-    headlineMedium = base.headlineMedium.copy(fontSize = 34.sp, lineHeight = 40.sp, fontWeight = FontWeight.Bold, letterSpacing = (-0.5).sp),
-    headlineLarge = base.headlineLarge.copy(fontSize = 34.sp, lineHeight = 40.sp, fontWeight = FontWeight.Bold, letterSpacing = (-0.5).sp),
-    headlineSmall = base.headlineSmall.copy(fontSize = 22.sp, lineHeight = 28.sp, fontWeight = FontWeight.SemiBold),
-    titleLarge = base.titleLarge.copy(fontSize = 22.sp, lineHeight = 28.sp, fontWeight = FontWeight.SemiBold),
-    titleMedium = base.titleMedium.copy(fontSize = 17.sp, lineHeight = 23.sp, fontWeight = FontWeight.SemiBold),
-    bodyLarge = base.bodyLarge.copy(fontSize = 16.sp, lineHeight = 23.sp),
-    bodyMedium = base.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
-    bodySmall = base.bodySmall.copy(fontSize = 13.sp, lineHeight = 18.sp),
-    labelLarge = base.labelLarge.copy(fontSize = 16.sp, lineHeight = 23.sp, fontWeight = FontWeight.SemiBold),
-    labelMedium = base.labelMedium.copy(fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.Medium),
-    labelSmall = base.labelSmall.copy(fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.6.sp)
+    displayLarge = base.displayLarge.copy(fontSize = 34.sp, lineHeight = 1.176.em, fontWeight = FontWeight.Bold, letterSpacing = (-0.5).sp),
+    headlineMedium = base.headlineMedium.copy(fontSize = 34.sp, lineHeight = 1.176.em, fontWeight = FontWeight.Bold, letterSpacing = (-0.5).sp),
+    headlineLarge = base.headlineLarge.copy(fontSize = 34.sp, lineHeight = 1.176.em, fontWeight = FontWeight.Bold, letterSpacing = (-0.5).sp),
+    headlineSmall = base.headlineSmall.copy(fontSize = 22.sp, lineHeight = 1.273.em, fontWeight = FontWeight.SemiBold),
+    titleLarge = base.titleLarge.copy(fontSize = 22.sp, lineHeight = 1.273.em, fontWeight = FontWeight.SemiBold),
+    titleMedium = base.titleMedium.copy(fontSize = 17.sp, lineHeight = 1.353.em, fontWeight = FontWeight.SemiBold),
+    bodyLarge = base.bodyLarge.copy(fontSize = 16.sp, lineHeight = 1.438.em),
+    bodyMedium = base.bodyMedium.copy(fontSize = 15.sp, lineHeight = 1.467.em),
+    bodySmall = base.bodySmall.copy(fontSize = 13.sp, lineHeight = 1.385.em),
+    labelLarge = base.labelLarge.copy(fontSize = 16.sp, lineHeight = 1.438.em, fontWeight = FontWeight.SemiBold),
+    labelMedium = base.labelMedium.copy(fontSize = 13.sp, lineHeight = 1.385.em, fontWeight = FontWeight.Medium),
+    labelSmall = base.labelSmall.copy(fontSize = 12.sp, lineHeight = 1.333.em, fontWeight = FontWeight.Medium, letterSpacing = 0.6.sp)
 ).withFont(Nunito)
 
 // ---------------------------------------------------------------------------------------------
@@ -267,7 +278,7 @@ enum class TenzyTheme(val title: String, val blurb: String, val isPro: Boolean, 
             Color(0xFF1F5EFF), Color(0xFF1649D6), HandyColors.AccentSoftLight,
             HandyColors.BackgroundLight, HandyColors.SurfaceLight, HandyColors.SurfaceLight,
             HandyColors.TextPrimaryLight, HandyColors.TextSecondaryLight, HandyColors.BorderLight, false)
-        MIDNIGHT -> fixed(0xFF3DE1FF, 0xFF16B6D6, 0xFF0B0E14, 0xFF141925, 0xFF1C2230, 0xFFEAF2FF, true)
+        MIDNIGHT -> fixed(0xFF3DE1FF, 0xFF16B6D6, 0xFF0B0E14, 0xFF141925, 0xFF1C2230, 0xFFEAF2FF, true, 0xFF06141C)
         WARM_PAPER -> fixed(0xFFC2502E, 0xFF9E3F22, 0xFFF6F1E7, 0xFFEFE8D8, 0xFFFFFFFF, 0xFF1C1A17, false)
         NEO_POP -> fixed(0xFFFF2D87, 0xFFD81B6C, 0xFFFBF7F2, 0xFFFFFFFF, 0xFFFFFFFF, 0xFF141414, false)
         MONO -> fixed(0xFFFF5A1F, 0xFFE04715, 0xFFFFFFFF, 0xFFF2F2F2, 0xFFFFFFFF, 0xFF0A0A0A, false)
@@ -313,9 +324,9 @@ private fun schemeFor(t: ResolvedTokens) =
         background = t.bg, onBackground = t.textPrimary,
         surface = t.surface, onSurface = t.textPrimary,
         surfaceVariant = t.surfaceRaised, onSurfaceVariant = t.textSecondary,
-        surfaceContainer = t.surface, surfaceContainerHigh = t.surfaceRaised,
-        surfaceContainerLow = t.surface, surfaceContainerHighest = t.surfaceRaised,
-        error = HandyColors.Danger, onError = Color.White,
+        surfaceContainer = t.surface.compositeOver(t.bg), surfaceContainerHigh = t.surfaceRaised,
+        surfaceContainerLow = t.surface.compositeOver(t.bg), surfaceContainerHighest = t.surfaceRaised,
+        error = if (t.isDark) Color(0xFFFF8A80) else Color(0xFFD32F2F), onError = if (t.isDark) Color(0xFF2A0A08) else Color.White,
         errorContainer = if (t.isDark) HandyColors.WarningSoftDark else HandyColors.WarningSoftLight,
         onErrorContainer = t.textPrimary,
         outline = t.border, outlineVariant = t.border
@@ -336,11 +347,15 @@ fun HandyTheme(content: @Composable () -> Unit) {
     HandyColors.Accent = t.accent
     HandyColors.AccentPressed = t.accentPressed
     HandyColors.OnAccent = t.onAccent
+    HandyColors.Danger = if (t.isDark) Color(0xFFFF8A80) else Color(0xFFD32F2F)
+    HandyColors.Success = if (t.isDark) Color(0xFF7BE495) else Color(0xFF2E7D32)
 
     // The clock and battery at the top must be readable on this theme, whatever the phone's own light or dark setting is.
     val view = androidx.compose.ui.platform.LocalView.current
     androidx.compose.runtime.SideEffect {
         com.handytools.app.tools.hostActivity(view.context)?.window?.let { w ->
+            // The phone's own buttons too: light on a dark theme, whatever the phone's light or dark setting is.
+            if (android.os.Build.VERSION.SDK_INT >= 29) w.isNavigationBarContrastEnforced = false
             androidx.core.view.WindowCompat.getInsetsController(w, view).run { isAppearanceLightStatusBars = !t.isDark; isAppearanceLightNavigationBars = !t.isDark }
         }
     }
@@ -380,6 +395,64 @@ fun HandyTheme(content: @Composable () -> Unit) {
 // Components. Three button styles, one card, one permission card, rows, chips.
 // ---------------------------------------------------------------------------------------------
 
+/** The words in a button: centred, and as many lines as they need. A button grows with them, so nothing is ever cut in half. */
+@Composable
+private fun ButtonWords(text: String, style: androidx.compose.ui.text.TextStyle = MaterialTheme.typography.labelLarge) =
+    WholeWords(OldEmoji.words(com.handytools.app.I18n.t(text)), style = style, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+
+/** True when a line ends in the middle of a word ("Camer / a"). Writing without spaces between words may end anywhere. */
+fun splitsAWord(l: androidx.compose.ui.text.TextLayoutResult): Boolean {
+    val t = l.layoutInput.text.text
+    return (0 until l.lineCount - 1).any { i -> val e = l.getLineEnd(i); e in 1 until t.length && t[e - 1].isLetterOrDigit() && t[e].isLetterOrDigit() && t[e - 1] < '\u0E00' && t[e] < '\u0E00' }
+}
+
+/** Words that get a little smaller, down to 60%, rather than being split in the middle or losing their end. The size is settled
+ *  while the page is laid out, so what is drawn is always what was measured. (Shrinking after the fact, from onTextLayout, left
+ *  "Camer / a" on the page.) */
+@Composable
+fun WholeWords(text: String, modifier: Modifier = Modifier, style: androidx.compose.ui.text.TextStyle = MaterialTheme.typography.bodyLarge, color: Color = Color.Unspecified,
+               maxLines: Int = Int.MAX_VALUE, textAlign: androidx.compose.ui.text.style.TextAlign? = null) {
+    val ink = if (color != Color.Unspecified) color else if (style.color != Color.Unspecified) style.color else androidx.compose.material3.LocalContentColor.current
+    val full = style.copy(color = ink, lineHeight = 1.2.em, textAlign = textAlign ?: style.textAlign)
+    val pen = androidx.compose.ui.text.rememberTextMeasurer(16)
+    val policy = remember(text, full, pen, maxLines) { WholeWordsPolicy(text, full, pen, maxLines) }
+    androidx.compose.ui.layout.Layout(modifier.semantics {
+        this.text = androidx.compose.ui.text.AnnotatedString(text)
+        getTextLayoutResult { out -> policy.laid?.let { out.add(it) } ?: false }
+    }.drawBehind { policy.laid?.let { l -> drawText(l) } }, policy)
+}
+
+private class WholeWordsPolicy(val text: String, val full: androidx.compose.ui.text.TextStyle, val pen: androidx.compose.ui.text.TextMeasurer, val maxLines: Int) : androidx.compose.ui.layout.MeasurePolicy {
+    var laid by mutableStateOf<androidx.compose.ui.text.TextLayoutResult?>(null)
+
+    fun at(k: Float, room: androidx.compose.ui.unit.Constraints, d: androidx.compose.ui.unit.Density, dir: androidx.compose.ui.unit.LayoutDirection) =
+        pen.measure(text, full.copy(fontSize = full.fontSize * k), overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, maxLines = maxLines, constraints = room, layoutDirection = dir, density = d)
+
+    fun best(room: androidx.compose.ui.unit.Constraints, d: androidx.compose.ui.unit.Density, dir: androidx.compose.ui.unit.LayoutDirection): androidx.compose.ui.text.TextLayoutResult {
+        var k = 1f
+        while (true) {
+            val l = at(k, room, d, dir)
+            val whole = !splitsAWord(l) && !l.multiParagraph.didExceedMaxLines && (0 until l.lineCount).none { l.isLineEllipsized(it) }
+            if (whole || k <= 0.6f) return l
+            k -= 0.05f
+        }
+    }
+
+    override fun androidx.compose.ui.layout.MeasureScope.measure(measurables: List<androidx.compose.ui.layout.Measurable>, constraints: androidx.compose.ui.unit.Constraints): androidx.compose.ui.layout.MeasureResult {
+        val l = best(constraints.copy(minHeight = 0, maxHeight = androidx.compose.ui.unit.Constraints.Infinity), this, layoutDirection); laid = l
+        return layout(constraints.constrainWidth(l.size.width), constraints.constrainHeight(l.size.height), mapOf(androidx.compose.ui.layout.FirstBaseline to l.firstBaseline.toInt(), androidx.compose.ui.layout.LastBaseline to l.lastBaseline.toInt())) {}
+    }
+    override fun androidx.compose.ui.layout.IntrinsicMeasureScope.maxIntrinsicWidth(measurables: List<androidx.compose.ui.layout.IntrinsicMeasurable>, height: Int) =
+        at(1f, androidx.compose.ui.unit.Constraints(), this, layoutDirection).size.width
+    override fun androidx.compose.ui.layout.IntrinsicMeasureScope.minIntrinsicWidth(measurables: List<androidx.compose.ui.layout.IntrinsicMeasurable>, height: Int) =
+        kotlin.math.ceil(at(1f, androidx.compose.ui.unit.Constraints(), this, layoutDirection).multiParagraph.minIntrinsicWidth).toInt()
+    private fun androidx.compose.ui.layout.IntrinsicMeasureScope.tall(width: Int) =
+        best(androidx.compose.ui.unit.Constraints(maxWidth = width), this, layoutDirection).size.height
+    override fun androidx.compose.ui.layout.IntrinsicMeasureScope.maxIntrinsicHeight(measurables: List<androidx.compose.ui.layout.IntrinsicMeasurable>, width: Int) = tall(width)
+    override fun androidx.compose.ui.layout.IntrinsicMeasureScope.minIntrinsicHeight(measurables: List<androidx.compose.ui.layout.IntrinsicMeasurable>, width: Int) = tall(width)
+}
+private val ButtonRoom = androidx.compose.foundation.layout.PaddingValues(horizontal = 14.dp, vertical = 8.dp)
+
 /** Primary: pill, accent, 52dp, full width. Scales 0.98 while pressed. */
 @Composable
 fun HPrimaryButton(text: String, modifier: Modifier = Modifier, enabled: Boolean = true, icon: ImageVector? = null, onClick: () -> Unit) {
@@ -387,16 +460,16 @@ fun HPrimaryButton(text: String, modifier: Modifier = Modifier, enabled: Boolean
     val pressed by src.collectIsPressedAsState()
     Button(
         onClick = onClick, enabled = enabled, interactionSource = src,
-        modifier = modifier.fillMaxWidth().height(HandyTokens.PrimaryButtonHeight).scale(if (pressed) 0.98f else 1f)
+        modifier = modifier.fillMaxWidth().heightIn(min = HandyTokens.PrimaryButtonHeight).scale(if (pressed) 0.98f else 1f)
             .then(if (isAurora() && enabled) Modifier.shadow(12.dp, CircleShape, ambientColor = HandyColors.Accent, spotColor = HandyColors.Accent) else Modifier)
-            .semantics { contentDescription = text },
+            .semantics { contentDescription = com.handytools.app.I18n.t(text) },
         colors = ButtonDefaults.buttonColors(
             containerColor = if (pressed) HandyColors.AccentPressed else HandyColors.Accent, contentColor = HandyColors.OnAccent,
-            disabledContainerColor = Handy.palette.accentSoft, disabledContentColor = HandyColors.Accent.copy(alpha = 0.5f)
-        )
+            disabledContainerColor = MaterialTheme.colorScheme.surfaceVariant, disabledContentColor = Handy.palette.textSecondary
+        ), contentPadding = ButtonRoom
     ) {
         if (icon != null) { Icon(icon, null, Modifier.size(20.dp)); Spacer(Modifier.width(HandyTokens.Space8)) }
-        Text(com.handytools.app.I18n.t(text), style = MaterialTheme.typography.labelLarge)
+        ButtonWords(text)
     }
 }
 
@@ -405,24 +478,25 @@ fun HPrimaryButton(text: String, modifier: Modifier = Modifier, enabled: Boolean
 fun HSecondaryButton(text: String, modifier: Modifier = Modifier, enabled: Boolean = true, onClick: () -> Unit) {
     OutlinedButton(
         onClick = onClick, enabled = enabled,
-        modifier = modifier.fillMaxWidth().height(HandyTokens.PrimaryButtonHeight).semantics { contentDescription = text },
+        modifier = modifier.fillMaxWidth().heightIn(min = HandyTokens.PrimaryButtonHeight).semantics { contentDescription = com.handytools.app.I18n.t(text) },
         // Aurora: an outlined pill lit violet-to-blue on glass, like "Shrink another" in the concepts.
         border = if (isAurora()) BorderStroke(1.5.dp, Brush.horizontalGradient(listOf(Look.Violet, Look.Blue, Look.Violet.copy(alpha = 0.7f)))) else BorderStroke(1.5.dp, Handy.palette.border),
         colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onSurface,
-            containerColor = if (isAurora()) Look.GlassFill.copy(alpha = 0.55f) else Color.Transparent)
-    ) { Text(com.handytools.app.I18n.t(text), style = MaterialTheme.typography.labelLarge) }
+            disabledContentColor = Handy.palette.textSecondary.copy(alpha = 0.75f),
+            containerColor = if (isAurora()) Look.GlassFill.copy(alpha = 0.55f) else Color.Transparent), contentPadding = ButtonRoom
+    ) { ButtonWords(text) }
 }
 
 /** Text: no chrome, accent label, 44dp. */
 @Composable
 fun HTextButton(text: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    TextButton(onClick = onClick, modifier = modifier.height(44.dp).semantics { contentDescription = text }) { Text(com.handytools.app.I18n.t(text), style = MaterialTheme.typography.labelLarge, color = HandyColors.Accent) }
+    TextButton(onClick = onClick, modifier = modifier.heightIn(min = 44.dp).semantics { contentDescription = com.handytools.app.I18n.t(text) }) { Text(com.handytools.app.I18n.t(text), style = MaterialTheme.typography.labelLarge, color = HandyColors.Accent) }
 }
 
 /** Compact primary used inside cards (40dp). */
 @Composable
 fun HCompactButton(text: String, onClick: () -> Unit) {
-    Button(onClick = onClick, modifier = Modifier.height(HandyTokens.CompactButtonHeight).semantics { contentDescription = text },
+    Button(onClick = onClick, modifier = Modifier.heightIn(min = HandyTokens.CompactButtonHeight).semantics { contentDescription = com.handytools.app.I18n.t(text) },
         contentPadding = ButtonDefaults.ButtonWithIconContentPadding) { Text(com.handytools.app.I18n.t(text), style = MaterialTheme.typography.labelMedium.copy(fontSize = 14.sp)) }
 }
 
@@ -500,7 +574,7 @@ fun PermissionCard(title: String, why: String, granted: Boolean, intent: Intent,
                         Text(privacy, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                     }
                     Spacer(Modifier.height(HandyTokens.Space12))
-                    HCompactButton(buttonText) { ctx.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+                    HCompactButton(buttonText) { com.handytools.app.ui.Outside.open(ctx, intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
                 }
             }
         }
@@ -508,27 +582,21 @@ fun PermissionCard(title: String, why: String, granted: Boolean, intent: Intent,
 }
 
 @Composable
-fun ToolHeader(title: String, subtitle: String) {
-    if (isAurora()) {
-        Column(Modifier.padding(bottom = HandyTokens.Space16)) {
-            BackArrow()
-            Spacer(Modifier.height(HandyTokens.Space8))
-            Column(Modifier.fillMaxWidth().glass(26.dp, hero = true).padding(horizontal = 16.dp, vertical = 18.dp),
-                horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(title, fontSize = 28.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground,
-                    textAlign = androidx.compose.ui.text.style.TextAlign.Center)
-                Spacer(Modifier.height(HandyTokens.Space4))
-                Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary,
-                    textAlign = androidx.compose.ui.text.style.TextAlign.Center)
-            }
-        }
-        return
-    }
-    Column(Modifier.padding(bottom = HandyTokens.Space16)) {
-        BackArrow(Modifier.offset(x = (-12).dp))
-        Text(title, style = MaterialTheme.typography.headlineMedium)
+fun ToolHeader(title: String, subtitle: String, /** Its 3D picture, by name (art_…). */ art: String? = null) {
+    // The X stands where it does on the tools' own pages; these pages start with a margin of their own.
+    Column(Modifier.offset(y = (-11).dp).padding(bottom = 5.dp)) {
+        BackArrow()
         Spacer(Modifier.height(HandyTokens.Space4))
-        Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
+        val picture = artRes(art)
+        Column(Modifier.fillMaxWidth().glass(26.dp, hero = true).padding(horizontal = 16.dp, vertical = 14.dp),
+            horizontalAlignment = Alignment.CenterHorizontally) {
+            if (picture != 0 && androidx.compose.ui.platform.LocalDensity.current.fontScale <= 1.25f) { androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(picture), null, Modifier.size(76.dp)); Spacer(Modifier.height(4.dp)) }
+            Text(com.handytools.app.I18n.t(title), fontSize = 28.sp, lineHeight = 34.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground,
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+            Spacer(Modifier.height(HandyTokens.Space4))
+            Text(com.handytools.app.I18n.t(subtitle), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary,
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+        }
     }
 }
 
@@ -537,18 +605,11 @@ fun ToolHeader(title: String, subtitle: String) {
 @Composable
 fun BackArrow(modifier: Modifier = Modifier) {
     val back = LocalOnBackPressedDispatcherOwner.current
-    if (isAurora()) {
-        // The concepts' round glass X at the top-left of every page — spec §4: 44×44, glass r=22.
-        Box(modifier.padding(2.dp).size(44.dp).glass(22.dp).clickable { back?.onBackPressedDispatcher?.onBackPressed() }
-            .semantics { contentDescription = "Back" }, contentAlignment = Alignment.Center) {
-            Icon(Icons.Outlined.Close, null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onBackground)
-        }
-        return
+    // The round X at the top left of every page, in every look.
+    Box(modifier.padding(2.dp).size(44.dp).glass(22.dp).clickable { back?.onBackPressedDispatcher?.onBackPressed() }
+        .semantics { contentDescription = com.handytools.app.I18n.t("Back") }, contentAlignment = Alignment.Center) {
+        Icon(Icons.Outlined.Close, null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onBackground)
     }
-    IconButton(
-        onClick = { back?.onBackPressedDispatcher?.onBackPressed() },
-        modifier = modifier.size(44.dp).semantics { contentDescription = "Back" }
-    ) { Icon(Icons.AutoMirrored.Outlined.ArrowBack, "Back", tint = MaterialTheme.colorScheme.onBackground) }
 }
 
 /** 56dp toggle row with a hairline below. Light haptic on toggle. */
@@ -557,10 +618,10 @@ fun BigToggle(label: String, on: Boolean, onToggle: (Boolean) -> Unit) {
     val ctx: Context = LocalContext.current
     Column {
         Row(
-            Modifier.fillMaxWidth().height(56.dp),
-            horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically
+            Modifier.fillMaxWidth().heightIn(min = 56.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(com.handytools.app.I18n.t(label), style = MaterialTheme.typography.bodyLarge)
+            Text(com.handytools.app.I18n.t(label), Modifier.weight(1f).padding(vertical = 6.dp), style = MaterialTheme.typography.bodyLarge)
             Switch(checked = on, onCheckedChange = { v -> HandyHaptics.light(ctx); onToggle(v) },
                 modifier = Modifier.semantics { contentDescription = label },
                 colors = SwitchDefaults.colors(checkedTrackColor = HandyColors.Accent, checkedThumbColor = Color.White))
@@ -574,10 +635,10 @@ fun BigToggle(label: String, on: Boolean, onToggle: (Boolean) -> Unit) {
 fun SliderRow(label: String, valueText: String, value: Float, onChange: (Float) -> Unit, range: ClosedFloatingPointRange<Float>, steps: Int = 0, onFinished: (() -> Unit)? = null) {
     Column(Modifier.fillMaxWidth().padding(vertical = HandyTokens.Space8)) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text(label, style = MaterialTheme.typography.bodyLarge)
+            Text(com.handytools.app.I18n.t(label), style = MaterialTheme.typography.bodyLarge)
             Text(valueText, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum"))
         }
-        Slider(value = value, onValueChange = onChange, valueRange = range, steps = steps, onValueChangeFinished = onFinished)
+        com.handytools.app.ui.HSlider(value = value, onValueChange = onChange, valueRange = range, steps = steps, onValueChangeFinished = onFinished)
     }
 }
 
@@ -588,13 +649,13 @@ fun HChip(text: String, selected: Boolean, leading: ImageVector? = null, onClick
     val ctx: Context = LocalContext.current
     FilterChip(
         selected = selected, onClick = { HandyHaptics.light(ctx); onClick() },
-        label = { Text(com.handytools.app.I18n.t(text), style = MaterialTheme.typography.labelMedium.copy(fontSize = 14.sp), maxLines = 1, softWrap = false) },
+        label = { Text(OldEmoji.words(com.handytools.app.I18n.t(text)), style = MaterialTheme.typography.labelMedium.copy(fontSize = 14.sp), maxLines = 1, softWrap = false) },
         leadingIcon = leading?.let { { Icon(it, null, Modifier.size(17.dp)) } },
         // clearAndSetSemantics collapses the chip to one node that actually carries the name + selected
         // state in the accessibility tree (a child-level contentDescription wasn't surfacing, so screen
         // readers — and the QA a11y check — saw an unlabeled checkable control). The icon is decorative,
         // so the label still fully describes the chip.
-        shape = CircleShape, modifier = Modifier.height(HandyTokens.ChipHeight).clearAndSetSemantics { contentDescription = if (selected) "$text, selected" else text },
+        shape = CircleShape, modifier = Modifier.heightIn(min = HandyTokens.ChipHeight).clearAndSetSemantics { contentDescription = com.handytools.app.I18n.t(text).let { if (selected) "$it, " + com.handytools.app.I18n.t("selected") else it } },
         // Aurora: the picked choice is a lime pill (the concepts' "Under 2 MB").
         colors = FilterChipDefaults.filterChipColors(
             selectedContainerColor = if (isAurora()) HandyColors.Accent else Handy.palette.accentSoft,
@@ -617,10 +678,29 @@ fun ChipRow(content: @Composable RowScope.() -> Unit) {
     ) { content() }
 }
 
+/** A row of choices that goes on to a second line when the words are large, instead of cutting the last one. */
+@Composable
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+fun ChipFlow(modifier: Modifier = Modifier, horizontalArrangement: Arrangement.Horizontal = Arrangement.spacedBy(HandyTokens.Space8),
+             verticalAlignment: Alignment.Vertical = Alignment.CenterVertically, content: @Composable RowScope.() -> Unit) {
+    androidx.compose.foundation.layout.FlowRow(modifier, horizontalArrangement = horizontalArrangement,
+        verticalArrangement = Arrangement.spacedBy(HandyTokens.Space4, verticalAlignment)) { content() }
+}
+
+/** The slider everywhere: the phone's own, without the stray dot at its far end. */
+@Composable
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+fun HSlider(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true,
+            valueRange: ClosedFloatingPointRange<Float> = 0f..1f, steps: Int = 0, onValueChangeFinished: (() -> Unit)? = null,
+            colors: androidx.compose.material3.SliderColors = androidx.compose.material3.SliderDefaults.colors()) {
+    Slider(value, onValueChange, modifier, enabled, onValueChangeFinished, colors, steps = steps, valueRange = valueRange,
+        track = { androidx.compose.material3.SliderDefaults.Track(it, enabled = enabled, colors = colors, drawStopIndicator = null) })
+}
+
 /** Secondary text line under a control: the honest-limit note. */
 @Composable
 fun LimitNote(text: String) {
-    Text(text, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = HandyTokens.Space8))
+    Text(com.handytools.app.I18n.t(text), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = HandyTokens.Space8))
 }
 
 /** Empty state: icon in accentSoft circle, one line, optional second line. */

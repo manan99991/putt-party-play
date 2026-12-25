@@ -63,7 +63,7 @@ import java.io.File
 import java.io.FileOutputStream
 
 private val TYPES = listOf("Red (protan)", "Green (deutan)", "Blue (tritan)")
-private val MODES = listOfNotNull("See clearer", "Simulate", "Sample a colour", if (HealthTools.ON) "Which type?" else null)
+private val MODES = listOfNotNull("See clearer", "Simulate", "Sample a color", if (HealthTools.ON) "Which type?" else null)
 
 /**
  * Color Vision — the twin of the iPhone's tool, in four jobs: See clearer (daltonise a photo so confusable
@@ -84,6 +84,8 @@ fun ColorVisionToolScreen() {
     var showOriginal by remember { mutableStateOf(false) }
     var samples by remember { mutableStateOf<List<Int>>(emptyList()) }
 
+    var live by remember { mutableStateOf(false) }
+
     // Which type? check state.
     var rounds by remember { mutableStateOf<List<ColorTools.Round>>(emptyList()) }
     var roundIdx by remember { mutableIntStateOf(0) }
@@ -102,8 +104,8 @@ fun ColorVisionToolScreen() {
         scope.launch { val out = withContext(Dispatchers.IO) { ColorVisionEngine.simulate(s, type) }; simulated = out; working = false }
     }
 
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri: Uri? ->
-        if (uri == null) return@rememberLauncherForActivityResult
+    val picker = com.handytools.app.tools.rememberLinePhotos(busy = { working }) { uri: Uri? ->
+        if (uri == null) return@rememberLinePhotos
         working = true; corrected = null; simulated = null; samples = emptyList(); showOriginal = false
         scope.launch {
             val bmp = withContext(Dispatchers.IO) { SafeBitmap.decode(ctx, uri, 1200) }
@@ -136,12 +138,17 @@ fun ColorVisionToolScreen() {
     PowerToolPage("colorvision") {
         ChipRow { MODES.forEachIndexed { i, m -> HChip(I18n.t(m), mode == i) { mode = i } } }
         Spacer(Modifier.height(12.dp))
+        if (mode < 2 && !live) { HSecondaryButton("See through the camera", Modifier.fillMaxWidth().testTag("cv-camera")) { live = true }; Spacer(Modifier.height(10.dp)) }
 
-        when (mode) {
+        if (live && mode < 2) {
+            ColorVisionLive(type, simulate = mode == 1) { live = false }
+            Spacer(Modifier.height(10.dp)); SectionLabel(I18n.t(if (HealthTools.ON) "Color-blindness type" else "Colors that look alike"))
+            ChipRow { TYPES.forEachIndexed { i, t -> HChip(I18n.t(t), type == i) { type = i; recomputeCorrected(); recomputeSimulated() } } }
+        } else when (mode) {
             0 -> PhotoJob(ctx, src, if (showOriginal) src else (corrected ?: src), working,
                 pick = { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }) {
                 Spacer(Modifier.height(6.dp)); Text(I18n.t(if (showOriginal) "Showing: original" else "Showing: corrected"), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
-                Spacer(Modifier.height(10.dp)); SectionLabel(I18n.t(if (HealthTools.ON) "Colour-blindness type" else "Colours that look alike"))
+                Spacer(Modifier.height(10.dp)); SectionLabel(I18n.t(if (HealthTools.ON) "Color-blindness type" else "Colors that look alike"))
                 ChipRow { TYPES.forEachIndexed { i, t -> HChip(I18n.t(t), type == i) { type = i; recomputeCorrected(); recomputeSimulated() } } }
                 Spacer(Modifier.height(10.dp))
                 HSecondaryButton(I18n.t(if (showOriginal) "Show corrected" else "Compare with original"), Modifier.fillMaxWidth()) { showOriginal = !showOriginal }
@@ -150,7 +157,7 @@ fun ColorVisionToolScreen() {
             1 -> PhotoJob(ctx, src, simulated ?: src, working,
                 pick = { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }) {
                 Spacer(Modifier.height(6.dp)); Text("${I18n.t("How")} ${I18n.t(TYPES[type])} ${I18n.t("sees it")}", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
-                Spacer(Modifier.height(10.dp)); SectionLabel(I18n.t(if (HealthTools.ON) "Colour-blindness type" else "Colours that look alike"))
+                Spacer(Modifier.height(10.dp)); SectionLabel(I18n.t(if (HealthTools.ON) "Color-blindness type" else "Colors that look alike"))
                 ChipRow { TYPES.forEachIndexed { i, t -> HChip(I18n.t(t), type == i) { type = i; recomputeSimulated() } } }
                 if (simulated != null) { Spacer(Modifier.height(8.dp)); HPrimaryButton(I18n.t("Save & share"), Modifier.fillMaxWidth()) { save(simulated) } }
             }
@@ -163,7 +170,7 @@ fun ColorVisionToolScreen() {
                 useType = { d -> type = d.ordinal; mode = 0; if (src != null) recomputeCorrected() })
         }
 
-        NoteText(I18n.t(if (HealthTools.ON) "All on your phone. Daltonisation and the simulation help you tell colours apart or see how others see them; the check is a helper, not a medical test." else "All on your phone. It shifts colours that look alike so you can tell them apart, or shows a photo the way others see it."))
+        NoteText(I18n.t(if (HealthTools.ON) "Helps you tell colors apart, or see a photo the way others do. The check is only a guide." else "All on your phone. It shifts colors that look alike so you can tell them apart, or shows a photo the way others see it."))
     }
 }
 
@@ -178,7 +185,8 @@ private fun PhotoJob(
         else Text(I18n.t(if (working) "Working…" else "Pick a photo to begin."), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary, modifier = Modifier.padding(horizontal = 20.dp))
     }
     Spacer(Modifier.height(12.dp))
-    HSecondaryButton(I18n.t(if (src == null) "Choose a photo" else "Choose a different photo"), Modifier.fillMaxWidth().testTag("cv-pick"), enabled = !working) { pick() }
+    if (src == null) HPrimaryButton(I18n.t("Choose a photo"), Modifier.fillMaxWidth().testTag("cv-pick"), enabled = !working) { pick() }
+    else HSecondaryButton(I18n.t("Choose a different photo"), Modifier.fillMaxWidth().testTag("cv-pick"), enabled = !working) { pick() }
     if (src != null) extra()
 }
 
@@ -200,13 +208,14 @@ private fun SampleJob(src: Bitmap?, samples: List<Int>, working: Boolean, pick: 
                     }
                 }.testTag("cv-photo"),
             contentScale = ContentScale.FillWidth
-        ) else Text(I18n.t(if (working) "Working…" else "Pick a photo, then tap it to name a colour."), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary, modifier = Modifier.padding(horizontal = 20.dp))
+        ) else Text(I18n.t(if (working) "Working…" else "Pick a photo, then tap it to name a color."), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary, modifier = Modifier.padding(horizontal = 20.dp))
     }
     Spacer(Modifier.height(12.dp))
-    HSecondaryButton(I18n.t(if (src == null) "Choose a photo" else "Choose a different photo"), Modifier.fillMaxWidth(), enabled = !working) { pick() }
+    if (src == null) HPrimaryButton(I18n.t("Choose a photo"), Modifier.fillMaxWidth(), enabled = !working) { pick() }
+    else HSecondaryButton(I18n.t("Choose a different photo"), Modifier.fillMaxWidth(), enabled = !working) { pick() }
     if (src != null) {
         Spacer(Modifier.height(10.dp))
-        Text(I18n.t("Tap the photo to pick a colour. Tap a second spot to compare two."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+        Text(I18n.t("Tap the photo to pick a color. Tap a second spot to compare two."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
         for (c in samples) {
             val r = ((c shr 16) and 0xFF) / 255f; val g = ((c shr 8) and 0xFF) / 255f; val b = (c and 0xFF) / 255f
             val (nm, hex) = ColorTools.name(r, g, b)

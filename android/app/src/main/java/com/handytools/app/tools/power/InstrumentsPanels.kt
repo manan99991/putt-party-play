@@ -139,29 +139,29 @@ internal fun AltitudePanel() {
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         if (denied) {
             PermissionCard(
-                "Location", "Needed to read altitude from GPS.", granted, instrAppSettingsIntent(ctx),
-                "Open settings", privacy = "Used only on this screen. Nothing is stored or uploaded."
+                "Location", com.handytools.app.I18n.t("Needed to read altitude from GPS."), granted, instrAppSettingsIntent(ctx),
+                "Open settings", privacy = com.handytools.app.I18n.t("Used only on this screen. Nothing is stored or uploaded.")
             )
         }
         InstrBigReadout(if (best != null) "${best.roundToInt()} m" else "—")
         InstrSubLine(
             when {
                 best == null && searching -> "Getting fix…"
-                best == null && !hasBaro -> "metres above sea level · tap Get altitude"
-                baroAlt != null -> "metres above sea level · barometer"
-                else -> "metres above sea level · GPS"
+                best == null && !hasBaro -> "meters above sea level · tap Get altitude"
+                baroAlt != null -> "meters above sea level · barometer"
+                else -> "meters above sea level · GPS"
             }
         )
         if (!ref.isNaN() && best != null) {
             val gain = best - ref
             Spacer(Modifier.height(6.dp))
-            Pill("${if (gain >= 0) "+" else ""}${gain.roundToInt()} m since reference", if (gain >= 0) HandyColors.Success else HandyColors.Amber)
+            Pill(com.handytools.app.I18n.f("%@%@ m since reference", if (gain >= 0) "+" else "", gain.roundToInt()), if (gain >= 0) HandyColors.Success else HandyColors.Amber)
         }
         Row(Modifier.fillMaxWidth().padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             InstrTile(
                 Modifier.weight(1f), "Barometer",
                 if (baroAlt != null) "${baroAlt.roundToInt()} m" else "—",
-                if (!hasBaro) "No barometer on this phone" else if (baroAlt == null) "Reading…" else "± ~5 m · %.1f hPa".format(pressure)
+                if (!hasBaro) com.handytools.app.I18n.t("No barometer on this phone") else if (baroAlt == null) "Reading…" else "± ~5 m · %.1f hPa".format(pressure)
             )
             InstrTile(
                 Modifier.weight(1f), "GPS",
@@ -177,7 +177,7 @@ internal fun AltitudePanel() {
         if (locationOff) {
             Spacer(Modifier.height(8.dp))
             Pill("Location is off on this phone", HandyColors.Amber)
-            HTextButton("Turn on location") { ctx.startActivity(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+            HTextButton("Turn on location") { com.handytools.app.ui.Outside.open(ctx, Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
         }
         Spacer(Modifier.height(12.dp))
         HPrimaryButton(if (searching) "Getting fix…" else "📍 Get altitude") {
@@ -243,7 +243,7 @@ internal fun MetalPanel() {
                 !present -> "This phone has no magnetometer, so it can't sense metal."
                 baseline.isNaN() -> "Hold still a moment to set the baseline…"
                 hot -> "Metal nearby"
-                else -> "${if (mag - baseline >= 0) "+" else "−"}${delta.roundToInt()} µT from baseline"
+                else -> com.handytools.app.I18n.f("%@%@ µT from baseline", if (mag - baseline >= 0) "+" else "−", delta.roundToInt())
             }, if (hot) HandyColors.Danger else Handy.palette.textSecondary
         )
         // Needle: a half-dial that swings with the change from baseline.
@@ -267,7 +267,7 @@ internal fun MetalPanel() {
             HChip("Calibrate here", false) {
                 baseline = mag
                 HandyHaptics.light(ctx)
-                Toast.makeText(ctx, "Baseline set to ${mag.roundToInt()} µT", Toast.LENGTH_SHORT).show()
+                Toast.makeText(ctx, com.handytools.app.I18n.f("Baseline set to %@ µT", mag.roundToInt()), Toast.LENGTH_SHORT).show()
             }
         }
         if (present && (accuracy == SensorManager.SENSOR_STATUS_ACCURACY_LOW || accuracy == SensorManager.SENSOR_STATUS_UNRELIABLE)) {
@@ -359,8 +359,8 @@ internal fun RulerPanel() {
         }
         val spanCm = if (widthPx > 0) widthPx / pxPerCm else 0f
         NoteText(
-            (if (factor == 1f) "Calibrated to this screen's pixel density." else "Calibrated with a card (${(factor * 100).roundToInt()}% of the screen's stated density).") +
-                if (spanCm > 0f) " The ruler spans %.1f cm (%.2f in) edge to edge.".format(spanCm, spanCm / 2.54f) else ""
+            (if (factor == 1f) com.handytools.app.I18n.t("Calibrated to this screen's pixel density.") else com.handytools.app.I18n.f("Calibrated with a card (%@%% of the screen's stated density).", (factor * 100).roundToInt())) +
+                if (spanCm > 0f) com.handytools.app.I18n.t(" The ruler spans %.1f cm (%.2f in) edge to edge.").format(spanCm, spanCm / 2.54f) else ""
         )
     }
 }
@@ -411,7 +411,7 @@ internal fun MagnifierPanel() {
 
     Column(Modifier.fillMaxWidth()) {
         if (denied) {
-            PermissionCard("Camera", "Needed to magnify what the camera sees.", granted, instrAppSettingsIntent(ctx), "Open settings", privacy = "Frames stay on your phone unless you tap Save.")
+            PermissionCard("Camera", com.handytools.app.I18n.t("Needed to magnify what the camera sees."), granted, instrAppSettingsIntent(ctx), "Open settings", privacy = com.handytools.app.I18n.t("Frames stay on your phone unless you tap Save."))
         }
         if (!started) {
             PreviewBox(minHeight = 240.dp) {

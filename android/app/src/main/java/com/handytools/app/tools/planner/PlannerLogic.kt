@@ -11,10 +11,16 @@ object PlannerLogic {
                      val due: LocalDateTime? = null, val hasTime: Boolean = false, val person: String? = null, val place: String = "",
                      val isEvent: Boolean = false, val source: String = "")
 
+    /** What can still be reminded of, and when: at its time, or at nine that morning when only the day is known. Today with no time and nine gone by: an hour from now. */
+    fun toRemind(items: List<Entry>, now: LocalDateTime): List<Pair<Entry, LocalDateTime>> = items.filter { !it.done && it.due != null }.mapNotNull { e ->
+        val d = e.due!!; val at = if (e.hasTime) d else d.toLocalDate().atTime(9, 0).let { if (it <= now && d.toLocalDate() == now.toLocalDate()) now.plusHours(1).withMinute(0).withSecond(0).withNano(0) else it }
+        if (at > now) e to at else null
+    }
+
     /** Everything included on a board, as planner entries; each person's day is an entry named for them. Pure. */
     fun fromBoard(b: BoardReader.Board, source: String, today: LocalDate): List<Entry> {
         val out = ArrayList<Entry>()
-        b.tasks.filter { it.include && it.text.isNotEmpty() }.forEach { out.add(Entry(text = it.text, list = it.section.ifEmpty { source }, done = it.done, due = it.due, person = it.person, source = source)) }
+        b.tasks.filter { it.include && it.text.isNotEmpty() }.forEach { out.add(Entry(text = it.text, list = it.section.ifEmpty { source }, done = it.done, due = it.due, hasTime = it.hasTime, person = it.person, source = source)) }
         b.events.filter { it.include }.forEach { out.add(Entry(text = it.title, list = "Events", due = it.date, hasTime = it.hasTime, place = it.place, isEvent = true, source = source)) }
         b.people.forEach { p -> out.add(Entry(text = "${p.person}: ${p.what}", list = p.person, due = BoardReader.nextDay(p.day, today)?.atStartOfDay(), person = p.person, source = source)) }
         return out

@@ -79,4 +79,16 @@ class TextRulesTest {
         assertTrue(s.toString(), s.any { it.contains("Friday") })
         assertTrue(s.toString(), s.none { it.contains("moved") })
     }
+
+    // 23 Dec: "Make it shorter" kept the background and dropped the request.
+    @Test fun shorterNeverDropsTheRequest() {
+        val t = "Hi Sam, hope you had a good weekend. The team has been working on the new layout and it is coming along nicely. Can you send me the budget file by Friday? I also wanted to say the photos from the trip look great."
+        val s = TextWork.shorten(t); assertTrue(s, s.contains("budget file by Friday?") && s.startsWith("Hi Sam,")); assertTrue(s, s.length < t.length)
+        assertTrue(TextWork.shorten("We talked about the lake house for a long while. The weather was lovely all week. Dinner is on January 12 at the usual place. Everyone sends their love to you.").contains("January 12"))
+        assertTrue(TextRules.rewrite(t, "short").contains("budget file"))
+    }
+    @Test fun moreFormalReallyIs() {
+        val s = TextRules.rewrite("Hi Sam, can you send me the budget file by Friday? I want to finish the plan.", "More formal")
+        assertTrue(s, s.contains("ould you please send me the budget file by Friday?") && s.contains("I would like to finish the plan."))
+    }
 }

@@ -80,17 +80,19 @@ fun PriceListScreen() {
     fun changed(list: List<PriceList.Item>) { PriceListStore.save(ctx, list); items = list; pdf = null; page = null }
 
     PowerToolPage("pricelist") {
+        com.handytools.app.tools.AskForWork(listOf(name, price).takeIf { l -> l.any { it.isNotBlank() } })
+        PriceReadCard(items, symbol) { changed(it) }
         HCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(12.dp)) {
                 Text(I18n.t(if (editing == null) "Add an item" else "Change this item"), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground)
                 OutlinedTextField(name, { name = it }, singleLine = true, label = { Text(I18n.t("What — e.g. Faucet repair, Logo design")) }, modifier = Modifier.fillMaxWidth().testTag("price-name"))
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedTextField(symbol, { symbol = it.take(3); PriceListStore.setSymbol(ctx, symbol) }, singleLine = true, label = { Text(I18n.t("Symbol"), maxLines = 1) }, modifier = Modifier.width(96.dp))
+                    OutlinedTextField(symbol, { symbol = it.take(3); PriceListStore.setSymbol(ctx, symbol) }, singleLine = true, label = { com.handytools.app.ui.WholeWords(I18n.t("Symbol"), style = androidx.compose.material3.LocalTextStyle.current, maxLines = 1) }, modifier = Modifier.width(96.dp))
                     OutlinedTextField(price, { price = it }, singleLine = true, label = { Text(I18n.t("Price")) }, modifier = Modifier.width(104.dp).testTag("price-price"),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
                     Column(Modifier.weight(1f)) {
-                        HTextButton(if (unit.isBlank()) I18n.t("Unit (optional)") else I18n.t(unit)) { unitsOpen = true }
-                        DropdownMenu(unitsOpen, { unitsOpen = false }) {
+                        HTextButton(if (unit.isBlank()) I18n.t("Unit") else I18n.t(unit)) { unitsOpen = true }
+                        DropdownMenu(unitsOpen, { unitsOpen = false }, containerColor = com.handytools.app.tools.menuGround()) {
                             DropdownMenuItem(text = { Text(I18n.t("No unit")) }, onClick = { unit = ""; unitsOpen = false })
                             PriceList.units.forEach { u -> DropdownMenuItem(text = { Text(I18n.t(u)) }, onClick = { unit = u; unitsOpen = false }) }
                         }
@@ -111,7 +113,7 @@ fun PriceListScreen() {
                 fontSize = 13.sp, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = 12.dp))
             com.handytools.app.ui.ExampleCard("A clean one-page price list with your business name — and each item a tap away on an invoice.") {
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    listOf("Faucet repair (each)" to 120.0, "Call-out (per visit)" to 65.0, "Labour (per hour)" to 85.0).forEach { (n, p) ->
+                    listOf("Faucet repair (each)" to 120.0, "Call-out (per visit)" to 65.0, "Labor (per hour)" to 85.0).forEach { (n, p) ->
                         Row { Text(I18n.t(n), fontSize = 13.sp, color = MaterialTheme.colorScheme.onBackground, modifier = Modifier.weight(1f)); Text(PriceList.money(p, symbol), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground) }
                     }
                 }

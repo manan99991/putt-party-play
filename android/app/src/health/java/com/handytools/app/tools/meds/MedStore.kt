@@ -66,6 +66,7 @@ object MedStore {
         for (back in 6 downTo 0) {
             val day = now - back * MedLogic.DAY
             meds.forEach { m -> MedLogic.doses(m, day).filter { it <= now }.forEach { at ->
+                if (!MedLogic.counts(m, at) && !isTaken(log, m, at)) return@forEach
                 due++
                 if (isTaken(log, m, at)) taken++ else if (at <= now - 3_600_000) missed += "${m.name} ${fmt.format(java.util.Date(at))}"
             } }
@@ -111,7 +112,7 @@ object MedCodec {
             start = if (o.has("start")) fromApple(o.getDouble("start")) else MedLogic.startOfDay(System.currentTimeMillis()),
             end = if (o.has("end")) fromApple(o.getDouble("end")) else null,
             followUp = if (o.has("followUp")) fromApple(o.getDouble("followUp")) else null,
-            followUpNote = o.optString("followUpNote", "Refill or check in with your doctor"), paused = o.optBoolean("paused"),
+            followUpNote = o.optString("followUpNote", com.handytools.app.I18n.t("Refill or check in with your doctor")), paused = o.optBoolean("paused"),
             supply = if (o.has("supply")) o.getInt("supply") else null, perDose = if (o.has("perDose")) o.getInt("perDose") else null,
             refillAt = if (o.has("refillAt")) o.getInt("refillAt") else null,
         )
@@ -121,8 +122,8 @@ object MedCodec {
         PREFIX + Base64.encodeToString(toJson(meds, keepIds = false).toString().toByteArray(), Base64.NO_WRAP)
 
     fun shareMessage(meds: List<Med>): String =
-        "Your medicine reminders:\n" + meds.joinToString("\n") { "• ${it.name} — ${MedLogic.summary(it)}" } +
-            "\n\nTo set them up: open Tenzy → Medicine Reminders → Family & caregiver → Paste a list, after copying this whole message.\n\n" + shareText(meds)
+        com.handytools.app.I18n.t("Your medicine reminders:\n") + meds.joinToString("\n") { "• ${it.name} — ${MedLogic.summary(it)}" } +
+            com.handytools.app.I18n.t("\n\nTo set them up: open Tenzy → Medicine Reminders → Family & caregiver → Paste a list, after copying this whole message.\n\n") + shareText(meds)
 
     /** Medicines from a message someone sent, or null if it isn't a Tenzy medicine list. */
     fun imported(text: String): List<Med>? = runCatching {
@@ -136,7 +137,7 @@ object MedCodec {
 /**
  * The dose alerts. Android lets only alarm-clock apps ring at the exact minute, so these use the battery-friendly
  * window alarms Android gives every app: each arrives within a few minutes of its time, even when the phone is idle.
- * The next three days are armed and topped up whenever an alert fires, the app opens, or the phone restarts.
+ * The next three days are armed, and every medicine's next dose however far off; topped up whenever an alert fires, the page opens, or the phone restarts.
  */
 object MedAlarms {
     const val CHANNEL = "medicine"
@@ -145,31 +146,57 @@ object MedAlarms {
     const val ACTION_TAKEN = "com.tenzy.med.TAKEN"
     const val ACTION_SNOOZE = "com.tenzy.med.SNOOZE"
     const val ACTION_FOLLOW = "com.tenzy.med.FOLLOW"
+    const val ACTION_AGAIN = "com.tenzy.med.AGAIN"
+    /** The twin of each of these alarms, that may ring on a phone lying still. */
+    const val ACTION_STILL = "com.tenzy.med.STILL"
 
     fun followUpMinutes(ctx: Context) = ctx.getSharedPreferences("medcare", 0).getInt("followup", 0)
 
-    fun sync(ctx: Context) {
-        val am = ctx.getSystemService(AlarmManager::class.java) ?: return
-        val prefs = ctx.getSharedPreferences(PREFS, 0)
-        (prefs.getStringSet("armed", emptySet()) ?: emptySet()).forEach { key ->
-            val (kind, med, at) = key.split("|").let { Triple(it[0], it[1], it[2].toLong()) }
-            am.cancel(pending(ctx, kind, med, at))
-        }
-        val (meds, log) = MedStore.load(ctx)
-        val now = System.currentTimeMillis()
-        val armed = mutableSetOf<String>()
-        MedLogic.upcoming(meds, now).forEach { (m, at) ->
-            am.setWindow(AlarmManager.RTC_WAKEUP, at, 5 * 60_000L, pending(ctx, ACTION_DOSE, m.id, at)); armed += "$ACTION_DOSE|${m.id}|$at"
-        }
-        MedLogic.followUps(meds, { m, at -> MedStore.isTaken(log, m, at) }, followUpMinutes(ctx), now).forEach { (m, dose, at) ->
-            am.setWindow(AlarmManager.RTC_WAKEUP, at, 5 * 60_000L, pending(ctx, ACTION_FOLLOW, m.id, dose)); armed += "$ACTION_FOLLOW|${m.id}|$dose"
-        }
-        prefs.edit().putStringSet("armed", armed).apply()
+    private fun key(a: MedLogic.Alarm) = "${a.kind}|${a.med}|${a.dose}"
+    private fun again(ctx: Context) = ctx.getSharedPreferences("medagain", 0)
+    private fun armed(ctx: Context): List<MedLogic.Alarm> = ctx.getSharedPreferences(PREFS, 0).getStringSet("armed", emptySet()).orEmpty().mapNotNull { k -> runCatching {
+        val (kind, med, at) = k.split("|"); val dose = at.toLong()
+        MedLogic.Alarm(kind, med, dose, when (kind) { ACTION_FOLLOW -> dose + followUpMinutes(ctx) * 60_000L; ACTION_AGAIN -> again(ctx).getLong("$med|$at", dose); else -> dose }) }.getOrNull() }
+    private fun cancel(ctx: Context, am: AlarmManager, a: MedLogic.Alarm) { am.cancel(pending(ctx, a.kind, a.med, a.dose)); am.cancel(pending(ctx, a.kind, a.med, a.dose, idle = true)) }
+
+    /** Each one twice, and the first to come is the one that counts: the window alarm is within minutes, but waits while a phone
+     *  has lain still for long; the other may ring then too. */
+    private fun set(ctx: Context, am: AlarmManager, a: MedLogic.Alarm) {
+        am.setWindow(AlarmManager.RTC_WAKEUP, a.due, if (a.kind == ACTION_AGAIN) 60_000L else 5 * 60_000L, pending(ctx, a.kind, a.med, a.dose))
+        am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, a.due, pending(ctx, a.kind, a.med, a.dose, idle = true))
     }
 
-    private fun pending(ctx: Context, action: String, medId: String, at: Long): PendingIntent = PendingIntent.getBroadcast(
+    /** Sets the coming alerts, and tells of a dose whose time passed without one. [gone]: after a restart or an update, when the old alarms no longer come. */
+    @Synchronized fun sync(ctx: Context, gone: Boolean = false, told: MedLogic.Alarm? = null) {
+        val am = ctx.getSystemService(AlarmManager::class.java) ?: return
+        val now = System.currentTimeMillis()
+        val (meds, log) = MedStore.load(ctx)
+        val old = armed(ctx).filter { told == null || key(it) != key(told) }
+        val (wait, late) = MedLogic.passed(old, now, gone) { a -> meds.firstOrNull { it.id == a.med }?.let { a.dose in MedLogic.doses(it, a.dose) && !MedStore.isTaken(log, it, a.dose) } == true }
+        val snoozed = old.filter { a -> a.kind == ACTION_AGAIN && a.due > now && meds.any { it.id == a.med && !it.paused && !MedStore.isTaken(log, it, a.dose) } }
+        (old - wait.toSet()).forEach { cancel(ctx, am, it) }
+        val next = snoozed + MedLogic.upcoming(meds, now).map { (m, at) -> MedLogic.Alarm(ACTION_DOSE, m.id, at, at) } +
+            MedLogic.followUps(meds, { m, at -> MedStore.isTaken(log, m, at) }, followUpMinutes(ctx), now).map { (m, dose, at) -> MedLogic.Alarm(ACTION_FOLLOW, m.id, dose, at) }
+        next.forEach { set(ctx, am, it) }
+        ctx.getSharedPreferences(PREFS, 0).edit().putStringSet("armed", (wait + next).mapTo(mutableSetOf(), ::key)).commit()
+        // Long past its time it only asks whether it was taken: it never tells anyone to take a dose hours late.
+        if (late.isNotEmpty()) again(ctx).edit().apply { late.forEach { putLong("told|${key(it)}", now) } }.commit()
+        late.forEach { a -> meds.firstOrNull { it.id == a.med }?.let { postDose(ctx, it, a.dose, followUp = a.kind == ACTION_FOLLOW || now - a.dose > 15 * 60_000L) } }
+    }
+
+    /** An alarm rang. True if it's the first word about it (each is set twice). */
+    @Synchronized fun rang(ctx: Context, kind: String, med: String, dose: Long): Boolean {
+        val a = MedLogic.Alarm(kind, med, dose, dose); val p = again(ctx); val said = "told|${key(a)}"; val now = System.currentTimeMillis()
+        ctx.getSystemService(AlarmManager::class.java)?.let { cancel(ctx, it, a) }
+        // Only what was surely told already is kept quiet: an alarm nobody knows of rings.
+        val first = p.getLong(said, 0L) == 0L
+        p.edit().apply { p.all.forEach { (k, v) -> if (k.startsWith("told|") && now - (v as? Long ?: 0L) > 3 * MedLogic.DAY) remove(k) }; if (kind == ACTION_AGAIN) remove("$med|$dose"); putLong(said, now) }.commit()
+        sync(ctx, told = a); return first
+    }
+
+    private fun pending(ctx: Context, action: String, medId: String, at: Long, idle: Boolean = false): PendingIntent = PendingIntent.getBroadcast(
         ctx, "$action$medId$at".hashCode(),
-        Intent(ctx, MedReceiver::class.java).setAction(action).putExtra("med", medId).putExtra("at", at),
+        Intent(ctx, MedReceiver::class.java).setAction(if (idle) ACTION_STILL else action).putExtra("med", medId).putExtra("at", at).putExtra("kind", action),
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
 
     private fun channel(ctx: Context): NotificationManager? {
@@ -181,18 +208,18 @@ object MedAlarms {
     fun notifId(medId: String, at: Long) = "$medId$at".hashCode()
 
     /** One dose alert with Taken and Snooze 10 min, opening Medicine Reminders when tapped. */
-    fun postDose(ctx: Context, m: Med, at: Long, followUp: Boolean = false) {
+    fun postDose(ctx: Context, m: Med, at: Long, followUp: Boolean = false, test: Boolean = false) {
         if (!Permissions.canPostNotifications(ctx)) return
         val nm = channel(ctx) ?: return
         val open = PendingIntent.getActivity(ctx, notifId(m.id, at),
             Intent(ctx, MainActivity::class.java).putExtra("route", "medreminder").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         val whenText = java.text.DateFormat.getTimeInstance(java.text.DateFormat.SHORT).format(java.util.Date(at))
-        val title = if (followUp) "Did you take your ${m.name}?" else "Time for ${m.name}"
-        val body = if (followUp) "It was due at $whenText. Tap Taken if you have."
-            else listOf(m.dose, m.note).filter { it.isNotBlank() }.joinToString(" · ").ifEmpty { "Due at $whenText" }
+        val title = if (followUp) com.handytools.app.I18n.f("Did you take your %@?", m.name) else com.handytools.app.I18n.f("Time for %@", m.name)
+        val body = if (followUp) com.handytools.app.I18n.f("It was due at %@. Tap Taken if you have.", whenText)
+            else listOf(m.dose, m.note).filter { it.isNotBlank() }.joinToString(" · ").ifEmpty { com.handytools.app.I18n.f("Due at %@", whenText) }
         val n = NotificationCompat.Builder(ctx, CHANNEL)
-            .setSmallIcon(R.drawable.ic_notif).setContentTitle(title).setContentText(body)
+            .setSmallIcon(R.drawable.ic_notif).setContentTitle(if (test) com.handytools.app.I18n.t("Test") + " · " + title else title).setContentText(body)
             .setContentIntent(open).setAutoCancel(true).setCategory(NotificationCompat.CATEGORY_REMINDER)
             .addAction(0, "Taken ✓", pending(ctx, ACTION_TAKEN, m.id, at))
             .addAction(0, "Snooze 10 min", pending(ctx, ACTION_SNOOZE, m.id, at))
@@ -215,10 +242,13 @@ object MedAlarms {
         ctx.getSystemService(NotificationManager::class.java)?.cancel(notifId(medId, at))
     }
 
-    fun snooze(ctx: Context, medId: String, at: Long, minutes: Int = 10) {
+    @Synchronized fun snooze(ctx: Context, medId: String, at: Long, minutes: Int = 10) {
         val am = ctx.getSystemService(AlarmManager::class.java) ?: return
         dismiss(ctx, medId, at)
-        am.setWindow(AlarmManager.RTC_WAKEUP, System.currentTimeMillis() + minutes * 60_000L, 60_000L, pending(ctx, ACTION_DOSE, medId, at))
+        // Kept with the others, so a restart or an update in these minutes doesn't lose it.
+        val a = MedLogic.Alarm(ACTION_AGAIN, medId, at, System.currentTimeMillis() + minutes * 60_000L)
+        again(ctx).edit().putLong("$medId|$at", a.due).remove("told|${key(a)}").commit(); set(ctx, am, a)
+        val p = ctx.getSharedPreferences(PREFS, 0); p.edit().putStringSet("armed", p.getStringSet("armed", emptySet()).orEmpty() + key(a)).commit()
     }
 }
 
@@ -230,10 +260,10 @@ class MedReceiver : BroadcastReceiver() {
             val at = intent.getLongExtra("at", 0L)
             val (meds, log) = MedStore.load(ctx)
             val m = meds.firstOrNull { it.id == medId } ?: return
-            // Top up first, so a snooze armed below isn't cancelled by the top-up.
-            MedAlarms.sync(ctx)
-            when (intent.action) {
-                MedAlarms.ACTION_DOSE -> if (!MedStore.isTaken(log, m, at)) MedAlarms.postDose(ctx, m, at)
+            val kind = if (intent.action == MedAlarms.ACTION_STILL) intent.getStringExtra("kind").orEmpty() else intent.action.orEmpty()
+            if (kind == MedAlarms.ACTION_DOSE || kind == MedAlarms.ACTION_FOLLOW || kind == MedAlarms.ACTION_AGAIN) { if (!MedAlarms.rang(ctx, kind, medId, at)) return } else MedAlarms.sync(ctx)
+            when (kind) {
+                MedAlarms.ACTION_DOSE, MedAlarms.ACTION_AGAIN -> if (!MedStore.isTaken(log, m, at)) MedAlarms.postDose(ctx, m, at)
                 MedAlarms.ACTION_FOLLOW -> if (!MedStore.isTaken(log, m, at)) MedAlarms.postDose(ctx, m, at, followUp = true)
                 MedAlarms.ACTION_TAKEN -> MedStore.setTaken(ctx, medId, at, true)
                 MedAlarms.ACTION_SNOOZE -> MedAlarms.snooze(ctx, medId, at)

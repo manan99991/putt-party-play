@@ -1,5 +1,6 @@
 package com.handytools.app.ui
 
+import androidx.compose.ui.platform.testTag
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
@@ -9,6 +10,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -53,30 +55,31 @@ fun PaywallScreen(onBack: () -> Unit) {
     ModalBottomSheet(
         onDismissRequest = onBack, sheetState = state,
         containerColor = Handy.palette.surfaceRaised, shape = MaterialTheme.shapes.large
-    ) { PaywallContent(onBack) }
+    ) { SheetBars(); PaywallContent(onBack) }
 }
 
 @Composable
 fun PaywallContent(onBack: () -> Unit) {
     val billing = HandyApp.instance.billing
     val premium by billing.isPremium.collectAsState()
-    billing.yearly.collectAsState()   // recompose when the prices load
-    billing.monthly.collectAsState()
+    billing.yearly.collectAsState().value   // recompose when the prices load
+    billing.monthly.collectAsState().value
+    billing.previewTrial.collectAsState().value
     var pickYearly by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(true) }
     val activity = LocalContext.current.findActivity()
 
-    Column(Modifier.fillMaxWidth().padding(horizontal = HandyTokens.Space24).padding(bottom = HandyTokens.Space24).navigationBarsPadding(),
+    Column(Modifier.fillMaxWidth().verticalScroll(androidx.compose.foundation.rememberScrollState()).padding(horizontal = HandyTokens.Space24).padding(bottom = HandyTokens.Space24).navigationBarsPadding(),
         horizontalAlignment = Alignment.CenterHorizontally) {
         Box(Modifier.size(64.dp).background(Handy.palette.accentSoft, CircleShape), contentAlignment = Alignment.Center) {
             Icon(Icons.Outlined.WorkspacePremium, null, Modifier.size(32.dp), tint = HandyColors.Accent)
         }
         Spacer(Modifier.height(HandyTokens.Space16))
-        Text(com.handytools.app.I18n.t("Tenzy Pro"), style = MaterialTheme.typography.headlineSmall.copy(fontSize = 28.sp))
+        Text(com.handytools.app.I18n.t("Tenzy Pro"), style = MaterialTheme.typography.headlineSmall.copy(fontSize = 28.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold), color = MaterialTheme.colorScheme.onBackground)
         Spacer(Modifier.height(HandyTokens.Space4))
         Text(com.handytools.app.I18n.t("Every helper and every builder step, no limits."), style = MaterialTheme.typography.bodyLarge, color = Handy.palette.textSecondary)
         Spacer(Modifier.height(HandyTokens.Space24))
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
-            listOf("Unlock every tool", "Every Build-your-own step, unlimited saved tools", "Every theme", "No daily limits — build and run freely").forEach {
+            listOf("Unlock every tool", com.handytools.app.I18n.t("Every Build-your-own step, unlimited saved tools"), com.handytools.app.I18n.t("Every theme"), "No daily limits — build and run freely").forEach {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Outlined.CheckCircle, null, Modifier.size(22.dp), tint = HandyColors.Accent)
                     Spacer(Modifier.width(HandyTokens.Space12))
@@ -109,14 +112,24 @@ fun PaywallContent(onBack: () -> Unit) {
                            else I.f(if (pickYearly) "Go Pro · %@ a year" else "Go Pro · %@ a month", if (pickYearly) billing.yearlyPriceShown else billing.monthlyPriceShown)) {
                 billing.launchPurchase(activity, yearlyPlan = pickYearly)
             }
+            // The day the first charge comes, said before the button is pressed.
+            if (trial != null) {
+                Spacer(Modifier.height(HandyTokens.Space12))
+                Text(I.f("Your first payment is on %@. Nothing is charged before then.", firstCharge(trial)), Modifier.testTag("first-charge"), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onBackground, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+            }
             Spacer(Modifier.height(HandyTokens.Space8))
             Text(com.handytools.app.I18n.t(if (trial != null) "Renews automatically until you cancel in Google Play › Subscriptions. Cancel before the trial ends and you aren't charged." else "Renews automatically until you cancel in Google Play › Subscriptions."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary,
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center)
         }
         Spacer(Modifier.height(HandyTokens.Space8))
-        HTextButton("Not now", onClick = onBack)
+        HTextButton(if (premium) "Close" else "Not now", onClick = onBack)
     }
 }
+
+/** The day a trial of [days] begun today turns into the first payment. */
+internal fun firstCharge(days: Int, today: java.time.LocalDate = java.time.LocalDate.now()): String =
+    today.plusDays(days.toLong()).format(java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.LONG))
 
 @Composable
 private fun PlanRow(title: String, price: String, caption: String, badge: String?, selected: Boolean, onTap: () -> Unit) {
@@ -142,6 +155,7 @@ private fun PlanRow(title: String, price: String, caption: String, badge: String
             }
             Text(caption, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
         }
+        Spacer(Modifier.width(HandyTokens.Space8))
         Text(price, style = MaterialTheme.typography.titleMedium)
     }
 }

@@ -22,7 +22,7 @@ class VaultLogicTest {
 
     @Test fun americanCardsPutTheMonthFirst() {
         val (name, exp) = VaultLogic.read("USA DRIVER LICENSE\nDL 12345678\nEXP 05/06/2028", now)
-        assertEquals("Driving licence", name)
+        assertEquals("Driving license", name)
         assertEquals(Triple(2028, 5, 6), ymd(exp!!))
         assertEquals(Triple(2028, 6, 5), ymd(VaultLogic.read("Residence permit\nValid until 05/06/2028", now).second!!))
     }

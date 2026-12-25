@@ -13,7 +13,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -31,6 +33,7 @@ import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material.icons.outlined.NotificationsActive
 import androidx.compose.material.icons.outlined.Restore
 import androidx.compose.material.icons.outlined.Schedule
+import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -74,11 +77,13 @@ import com.handytools.app.tools.health.HealthTools
  * yours in one place. A hero with your counts (each one opens its list), Build a helper and Set an autorun,
  * Recently deleted, then reminders: make your own in one sentence, and everything set, each with a Test run.
  */
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
 fun MyStuffScreen(onOpen: (String) -> Unit) {
     val ctx = LocalContext.current
     var refresh by remember { mutableIntStateOf(0) }
     var page by remember { mutableStateOf<String?>(null) }   // "sheets" | "results": shown in place, Back returns here
+    LaunchedEffect(HomeAsk.list) { HomeAsk.list?.let { page = it; HomeAsk.list = null } }
     when (page) {
         "sheets" -> { androidx.activity.compose.BackHandler { page = null }; Box(Modifier.fillMaxSize().statusBarsPadding()) { SheetsScreen { page = null } }; return }
         "results" -> { androidx.activity.compose.BackHandler { page = null }; Box(Modifier.fillMaxSize().statusBarsPadding()) { HistoryScreen { page = null } }; return }
@@ -94,6 +99,7 @@ fun MyStuffScreen(onOpen: (String) -> Unit) {
     val askNotify = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok -> allowed = ok }
 
     var said by remember { mutableStateOf("") }
+    val typing = androidx.compose.ui.platform.LocalFocusManager.current
     var justSet by remember { mutableStateOf<OwnReminders.Reminder?>(null) }
     var note by remember { mutableStateOf<String?>(null) }
     var tested by remember { mutableStateOf<String?>(null) }
@@ -122,7 +128,7 @@ fun MyStuffScreen(onOpen: (String) -> Unit) {
             ) {
                 CountChip(counts.helpers, if (counts.helpers == 1) "helper" else "helpers", Modifier.weight(1f)) { com.handytools.app.tools.builder.BuilderHandoff.openMine = true; onOpen("builder") }
                 ChipDivider()
-                CountChip(counts.on, if (counts.on == 1) "autorun on" else "autoruns on", Modifier.weight(1f)) { onOpen("autoruns") }
+                CountChip(counts.on, "running", Modifier.weight(1f)) { onOpen("autoruns") }
                 ChipDivider()
                 CountChip(counts.results, if (counts.results == 1) "result kept" else "results kept", Modifier.weight(1f)) { page = "results" }
                 ChipDivider()
@@ -130,8 +136,21 @@ fun MyStuffScreen(onOpen: (String) -> Unit) {
             }
         }
 
+        // A question in your own words, answered from what's kept here.
+        HCard(Modifier.fillMaxWidth().testTag("mine-ask"), onClick = { onOpen("ask") }) {
+            Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = HandyTokens.Space12), verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
+                Icon(Icons.Outlined.Search, null, tint = MaterialTheme.colorScheme.primary)
+                Column(Modifier.weight(1f)) {
+                    Text(I18n.t("Ask your stuff"), style = MaterialTheme.typography.titleSmall)
+                    Text(I18n.t("What did the drill cost?"), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                }
+                Icon(Icons.Outlined.ChevronRight, null, tint = Handy.palette.textSecondary)
+            }
+        }
+
         // 2. Make something new.
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
+        Row(Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
             BigTile("Build a helper", "Start from one of ours or say what you need", Icons.Outlined.AutoAwesome, Color(0xFF7B5CFF),
                 Modifier.weight(1f).testTag("mine-buildhelper")) { onOpen("builder") }
             BigTile("Set an autorun", "Jobs Tenzy does for you each day, or a nudge at a time", Icons.Outlined.Schedule, Color(0xFFF97316),
@@ -143,7 +162,7 @@ fun MyStuffScreen(onOpen: (String) -> Unit) {
             Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(horizontal = HandyTokens.Space12), verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
                 Icon(Icons.Outlined.Restore, null, tint = MaterialTheme.colorScheme.primary)
-                Text(I18n.t("Recently deleted"), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, maxLines = 1)
+                Text(I18n.t("Recently deleted"), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, maxLines = 2)
                 if (binCount > 0) Text("$binCount", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                 Icon(Icons.Outlined.ChevronRight, null, tint = Handy.palette.textSecondary)
             }
@@ -163,24 +182,27 @@ fun MyStuffScreen(onOpen: (String) -> Unit) {
             Text(I18n.t("Say what and when — it reminds you, and can open the tool you need."), color = Color.White.copy(alpha = 0.9f),
                 style = MaterialTheme.typography.bodySmall)
             OutlinedTextField(said, { said = it; note = null; notYet = null }, Modifier.fillMaxWidth().testTag("reminder-input"),
-                placeholder = { Text(I18n.t("e.g. remind me to call Mum every Sunday at 6pm")) }, singleLine = true,
+                placeholder = { Text(I18n.t("e.g. remind me to call Mom every Sunday at 6pm")) }, singleLine = true,
                 colors = androidx.compose.material3.OutlinedTextFieldDefaults.colors(
                     focusedContainerColor = MaterialTheme.colorScheme.surface, unfocusedContainerColor = MaterialTheme.colorScheme.surface))
             HPrimaryButton("Set reminder", Modifier.fillMaxWidth().testTag("reminder-set-button"), enabled = said.isNotBlank()) {
-                val parsed = ReminderWords.parse(said)
+                val parsed = ReminderWords.inItsOwnBox(said)
                 val absent = com.handytools.app.tools.health.NotYet.of(said)
                 if (absent != null) { notYet = absent to said; note = null }
                 else if (parsed == null) note = I18n.t("Say what and when, like “water the plants every Saturday at 9am”.")
                 else {
-                    val r = OwnReminders.from(parsed)
-                    OwnReminders.add(ctx, r)
-                    justSet = r; said = ""; note = null; refresh++
+                    OwnReminders.set(ctx, parsed) { justSet = it; said = ""; note = null; refresh++; typing.clearFocus() }
                 }
             }
             note?.let { Text(com.handytools.app.I18n.t(it), color = Color.White, style = MaterialTheme.typography.bodySmall) }
         }
         notYet?.let { (n, words) -> com.handytools.app.tools.health.NotYetCard(n, words) }
-        justSet?.let { r -> ReminderSetCard(r) { justSet = null; refresh++ } }
+        justSet?.let { r ->
+            // The answer comes into view: it was under the fold, and nothing seemed to happen.
+            val here = remember(r.id) { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+            androidx.compose.runtime.LaunchedEffect(r.id) { kotlinx.coroutines.delay(350); here.bringIntoView() }
+            Box(Modifier.bringIntoViewRequester(here)) { ReminderSetCard(r) { justSet = null; refresh++ } }
+        }
 
         if (!allowed) {
             HCard(Modifier.fillMaxWidth()) {
@@ -189,7 +211,7 @@ fun MyStuffScreen(onOpen: (String) -> Unit) {
                     Text(I18n.t("Nothing below can reach you until they're on."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                     HSecondaryButton("Turn on notifications", Modifier.fillMaxWidth()) {
                         if (Build.VERSION.SDK_INT >= 33) askNotify.launch(Manifest.permission.POST_NOTIFICATIONS)
-                        else ctx.startActivity(android.content.Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, ctx.packageName).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+                        else com.handytools.app.ui.Outside.open(ctx, android.content.Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, ctx.packageName).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
                     }
                 }
             }
@@ -209,7 +231,7 @@ fun MyStuffScreen(onOpen: (String) -> Unit) {
                 tag = "reminder-${r.id}",
                 onTest = { OwnReminders.show(ctx, r); tested = r.id },
                 secondLabel = "Remove", onSecond = {
-                    OwnReminders.remove(ctx, r.id); refresh++
+                    OwnReminders.toBin(ctx, r); refresh++
                 })
         }
         health?.let { h -> RunningRow(I18n.t(h.title), h.line, testLabel = "Open", tag = "running-${h.route}", onTest = { onOpen(h.route) }) }
@@ -249,7 +271,7 @@ private fun CountChip(n: Int, label: String, modifier: Modifier, onClick: () -> 
     Column(modifier.heightIn(min = 48.dp).clickable(onClick = onClick).testTag("mine-count-$label"), horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center) {
         Text("$n", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-        Text(I18n.t(label), color = Color.White.copy(alpha = 0.9f), fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(I18n.t(label), color = Color.White.copy(alpha = 0.9f), fontSize = 11.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -259,15 +281,15 @@ private fun ChipDivider() = Box(Modifier.width(1.dp).height(28.dp).background(Co
 @Composable
 private fun BigTile(title: String, sub: String, icon: ImageVector, tint: Color, modifier: Modifier, onClick: () -> Unit) {
     Column(
-        modifier.heightIn(min = 150.dp).clip(RoundedCornerShape(18.dp)).background(MaterialTheme.colorScheme.surface)
+        modifier.heightIn(min = 150.dp).fillMaxHeight().clip(RoundedCornerShape(18.dp)).background(MaterialTheme.colorScheme.surface)
             .border(1.dp, tint.copy(alpha = 0.5f), RoundedCornerShape(18.dp)).clickable(onClick = onClick).padding(HandyTokens.Space12),
         verticalArrangement = Arrangement.spacedBy(HandyTokens.Space8)
     ) {
         Box(Modifier.size(44.dp).clip(RoundedCornerShape(13.dp)).background(tint), contentAlignment = Alignment.Center) {
             Icon(icon, null, tint = Color.White)
         }
-        Text(I18n.t(title), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, maxLines = 1)
-        Text(I18n.t(sub), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, maxLines = 3)
+        Text(I18n.t(title), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, maxLines = 2)
+        Text(I18n.t(sub), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
     }
 }
 
@@ -277,7 +299,7 @@ private fun RunningRow(title: String, sub: String, testLabel: String, tag: Strin
     HCard(Modifier.fillMaxWidth().testTag(tag)) {
         Column(Modifier.padding(HandyTokens.Space12), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space4)) {
             Text(title, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(sub, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(com.handytools.app.I18n.t(sub), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Row(horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
                 TextButton(onTest) { Text(I18n.t(testLabel)) }
                 if (secondLabel != null && onSecond != null) TextButton(onSecond) { Text(I18n.t(secondLabel)) }

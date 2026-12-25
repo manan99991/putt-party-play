@@ -1,6 +1,8 @@
 package com.handytools.app
 
+import android.content.ContentValues
 import android.content.Context
+import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
@@ -8,156 +10,150 @@ import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.Shader
-import androidx.activity.ComponentActivity
-import androidx.activity.compose.LocalActivityResultRegistryOwner
+import android.net.Uri
+import android.provider.MediaStore
 import androidx.activity.enableEdgeToEdge
-import androidx.activity.result.ActivityResultRegistry
-import androidx.activity.result.ActivityResultRegistryOwner
-import androidx.activity.result.contract.ActivityResultContract
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.hasSetTextAction
-import androidx.compose.ui.test.junit4.createAndroidComposeRule
-import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onFirst
-import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
-import androidx.core.app.ActivityOptionsCompat
+import androidx.compose.ui.test.click
+import androidx.compose.ui.test.performTouchInput
+import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.UiDevice
+import com.handytools.app.tools.LookFirst
 import com.handytools.app.tools.Share
-import com.handytools.app.tools.untangle.DayPlan
-import com.handytools.app.tools.untangle.UntangleSession
-import com.handytools.app.ui.HandyTheme
+import com.handytools.app.tools.ToolInbox
+import com.handytools.app.tools.builder.Block
+import com.handytools.app.tools.builder.Chain
+import com.handytools.app.tools.builder.ChainRunScreen
+import com.handytools.app.tools.builder.Step
+import org.junit.After
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.File
-import java.time.LocalDate
-import java.time.format.DateTimeFormatter
-import java.util.Locale
 
 /**
- * The Play Store pictures: the app's own pages, used the way a person uses them, with made-up names, letters and drawn
- * pictures. Only the screenshot job runs this (never the device check), at the store's phone size.
+ * The eight Play Store pictures: real results the app makes, each with things that are ours — made-up shops and letters, drawn
+ * landscapes, and a face that belongs to nobody (made by a picture model). Run on its own with classes=StoreShotsTest; the
+ * headlines are put above them afterwards by tools/store_slides.py. Nothing here uploads anything.
  */
 @RunWith(AndroidJUnit4::class)
 class StoreShotsTest {
-    @get:Rule val rule = createAndroidComposeRule<ComponentActivity>()
-    private val ctx: Context get() = InstrumentationRegistry.getInstrumentation().targetContext
-    private val device get() = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
+    @get:Rule val rule = createEmptyComposeRule()
+    private val inst = InstrumentationRegistry.getInstrumentation(); private val ctx: Context get() = inst.targetContext
+    private val ui get() = UiDevice.getInstance(inst)
+    private var open: ActivityScenario<*>? = null
+    private val put = ArrayList<Uri>()
 
-    private fun open(vararg files: File, page: @Composable () -> Unit) {
-        val owner = object : ActivityResultRegistryOwner {
-            override val activityResultRegistry = object : ActivityResultRegistry() {
-                override fun <I, O> onLaunch(requestCode: Int, contract: ActivityResultContract<I, O>, input: I, options: ActivityOptionsCompat?) {
-                    if (files.isEmpty()) return
-                    val all = files.map { Share.address(ctx, it) }
-                    dispatchResult(requestCode, if (contract.javaClass.simpleName.contains("Multiple")) all else all.first())
-                }
-            }
-        }
-        rule.runOnUiThread { rule.activity.enableEdgeToEdge() }
-        rule.setContent { HandyTheme { CompositionLocalProvider(LocalActivityResultRegistryOwner provides owner) { Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) { page() } } } }
-        rule.waitForIdle()
+    @Before fun tidy() {
+        com.handytools.app.ui.Onboarding.markSeen(ctx); LookFirst.files = emptyList(); File(ctx.filesDir, "lists").deleteRecursively()
+        for (p in listOf("READ_MEDIA_IMAGES", "READ_MEDIA_VIDEO", "POST_NOTIFICATIONS", "CAMERA", "RECORD_AUDIO", "READ_EXTERNAL_STORAGE")) runCatching { inst.uiAutomation.grantRuntimePermission(ctx.packageName, "android.permission.$p") }
+        ui.executeShellCommand("settings put global sysui_demo_allowed 1")
+        for (c in listOf("enter", "clock -e hhmm 0941", "battery -e level 100 -e plugged false", "network -e wifi show -e level 4 -e fully true -e mobile hide", "notifications -e visible false"))
+            ui.executeShellCommand("am broadcast -a com.android.systemui.demo -e command $c")
     }
-    private fun shoot(name: String) {
-        rule.runOnUiThread { rule.activity.currentFocus?.clearFocus(); androidx.core.view.WindowCompat.getInsetsController(rule.activity.window, rule.activity.window.decorView).hide(androidx.core.view.WindowInsetsCompat.Type.ime()) }
-        rule.waitForIdle(); Thread.sleep(2_500)
-        val dir = File(ctx.filesDir, "storeshots").also { it.mkdirs() }
-        check(device.takeScreenshot(File(dir, "$name.png"))) { "no screenshot" }
+    @After fun away() { runCatching { open?.close() }; LookFirst.files = emptyList(); put.forEach { runCatching { ctx.contentResolver.delete(it, null, null) } }; ui.executeShellCommand("am broadcast -a com.android.systemui.demo -e command exit") }
+
+    private fun asset(path: String): File = File(File(ctx.cacheDir, "several").also { it.mkdirs() }, path.substringAfterLast('/')).also { f -> inst.context.assets.open(path).use { i -> f.outputStream().use { i.copyTo(it) } } }
+    private fun there(t: String) = rule.onAllNodes(hasTestTag(t), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+    private fun says(t: String) = rule.onAllNodes(hasText(t, substring = true), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+    private fun until(ms: Long = 60_000, what: () -> Boolean) = try { rule.waitUntil(ms) { runCatching(what).getOrDefault(false) } } catch (e: Throwable) { shoot("missed-" + System.currentTimeMillis() % 100_000); throw e }
+    private fun tap(tag: String) { until { there(tag) }; rule.onAllNodes(hasTestTag(tag)).onFirst().let { n -> runCatching { n.performScrollTo() }; n.performClick() }; rule.waitForIdle() }
+    private fun page(route: String, vararg files: File) {
+        if (files.isNotEmpty()) inst.runOnMainSync { ToolInbox.give(ctx, route, files.map { Share.address(ctx, it) }) }
+        open = ActivityScenario.launch<MainActivity>(Intent(ctx, MainActivity::class.java).putExtra("route", route)); rule.waitForIdle()
     }
+    /** Pages are drawn while the test lets them, so it keeps nudging. */
+    private fun live(ms: Long) { val t = System.currentTimeMillis() + ms; while (System.currentTimeMillis() < t) { runCatching { rule.waitForIdle() }; Thread.sleep(150) } }
+    /** Full size: Google wants at least 1080 across. */
+    private fun shoot(name: String, /** The page's last line in the picture. */ last: String? = null) { runCatching { ui.pressBackIfKeyboard() }; live(1_500); val b = inst.uiAutomation.takeScreenshot()
+        File(File(ctx.filesDir, "shots").also { it.mkdirs() }, "store-$name.png").outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        wholeRows(last)?.let { File(File(ctx.filesDir, "shots"), "store-$name.txt").writeText(it) } }
+    /** Where the last whole row ends and the phone's bar begins, so the finished picture never stops in the middle of one: "2010 2274". */
+    private fun wholeRows(last: String?): String? = runCatching {
+        val root = rule.onAllNodes(androidx.compose.ui.test.isRoot(), useUnmergedTree = true).fetchSemanticsNodes().first(); val h = root.size.height
+        val bar = androidx.core.view.ViewCompat.getRootWindowInsets((root.root as androidx.compose.ui.platform.ViewRootForTest).view)!!.getInsets(androidx.core.view.WindowInsetsCompat.Type.navigationBars()).bottom; val end = h - bar
+        val rows = ArrayList<Pair<Int, Int>>()
+        fun walk(n: androidx.compose.ui.semantics.SemanticsNode) { val y = n.positionInRoot.y.toInt(); val mine = n.config.contains(androidx.compose.ui.semantics.SemanticsProperties.Text) || n.config.contains(androidx.compose.ui.semantics.SemanticsActions.OnClick) || n.children.isEmpty()
+            if (mine && n.size.height in 1 until h / 2) rows += y to y + n.size.height; n.children.forEach { walk(it) } }
+        // Read where the page is drawn, not beside it.
+        inst.runOnMainSync { walk(root) }
+        // Up from the bar until no row is crossed; a tappable row is kept or left out whole.
+        var cut = end; while (true) { val crossed = rows.filter { it.first < cut - 2 && it.second > cut + 2 }; if (crossed.isEmpty()) break; cut = crossed.minOf { it.first } - 8 }
+        last?.let { t -> rule.onAllNodes(hasText(t, substring = true), useUnmergedTree = true).fetchSemanticsNodes().firstOrNull()?.let { val mid = it.positionInRoot.y + it.size.height / 2; cut = minOf(cut, rows.filter { r -> r.first < mid && r.second > mid }.maxOf { r -> r.second } + 24) } }
+        if (cut < h * 0.6) null else "$cut $end"
+    }.getOrNull()
+    private fun UiDevice.pressBackIfKeyboard() { if (executeShellCommand("dumpsys input_method").contains("mInputShown=true")) pressBack() }
 
-    private fun save(b: Bitmap, name: String): File = File(ctx.cacheDir, "$name.png").also { f -> f.outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) } }
-
-    /** A drawn landscape: sky, sun, hills and water. */
-    private fun scene(i: Int): File {
-        val sky = listOf(0xFFFF9A5A to 0xFFFFD9A0, 0xFF4A90E2 to 0xFFCDE9FF, 0xFF3B2A6B to 0xFFE07A9B, 0xFF1FA2A6 to 0xFFD8F5E3)[i % 4]
-        val hill = listOf(0xFF7A3E48, 0xFF2F7D4F, 0xFF241A45, 0xFF14595B)[i % 4].toInt()
-        val b = Bitmap.createBitmap(1200, 1200, Bitmap.Config.ARGB_8888); val c = Canvas(b); val p = Paint(Paint.ANTI_ALIAS_FLAG)
-        p.shader = LinearGradient(0f, 0f, 0f, 900f, sky.first.toInt(), sky.second.toInt(), Shader.TileMode.CLAMP); c.drawRect(0f, 0f, 1200f, 1200f, p); p.shader = null
-        p.color = Color.argb(235, 255, 247, 220); c.drawCircle(300f + i * 190f, 380f, 95f, p)
-        for (k in 0..2) {
-            val y = 640f + k * 130f
-            p.color = Color.rgb((Color.red(hill) * (1.5f - k * 0.3f)).toInt().coerceAtMost(255), (Color.green(hill) * (1.5f - k * 0.3f)).toInt().coerceAtMost(255), (Color.blue(hill) * (1.5f - k * 0.3f)).toInt().coerceAtMost(255))
-            c.drawPath(Path().apply { moveTo(0f, 1200f); lineTo(0f, y); cubicTo(250f + k * 60, y - 230, 420f, y + 120, 640f + i * 30, y - 60); cubicTo(860f, y - 240, 1000f, y + 60, 1200f, y - 120); lineTo(1200f, 1200f); close() }, p)
-        }
-        return save(b, "scene$i")
+    /** A drawn landscape with fine grain, as heavy as a phone's own photo. */
+    private fun landscape(i: Int): Bitmap {
+        val sky = listOf(0xFFFF9A5A to 0xFFFFD9A0, 0xFF4A90E2 to 0xFFCDE9FF, 0xFF3B2A6B to 0xFFE07A9B, 0xFF1FA2A6 to 0xFFD8F5E3)[i % 4]; val hill = listOf(0xFF7A3E48, 0xFF2F7D4F, 0xFF241A45, 0xFF14595B)[i % 4].toInt()
+        val w = 3000; val h = 2250; val b = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888); val c = Canvas(b); val p = Paint(Paint.ANTI_ALIAS_FLAG)
+        p.shader = LinearGradient(0f, 0f, 0f, h * .75f, sky.first.toInt(), sky.second.toInt(), Shader.TileMode.CLAMP); c.drawRect(0f, 0f, w.toFloat(), h.toFloat(), p); p.shader = null
+        p.color = Color.argb(235, 255, 247, 220); c.drawCircle(700f + i * 420f, 700f, 190f, p)
+        for (k in 0..2) { val y = 1200f + k * 260f; val part = { v: Int -> (v * (1.5f - k * 0.3f)).toInt().coerceAtMost(255) }; p.color = Color.rgb(part(Color.red(hill)), part(Color.green(hill)), part(Color.blue(hill)))
+            c.drawPath(Path().apply { moveTo(0f, h.toFloat()); lineTo(0f, y); cubicTo(620f + k * 150, y - 430, 1050f, y + 220, 1600f + i * 70, y - 110); cubicTo(2150f, y - 450, 2500f, y + 110, w.toFloat(), y - 220); lineTo(w.toFloat(), h.toFloat()); close() }, p) }
+        val r = java.util.Random(i.toLong()); val row = IntArray(w); for (y in 0 until h) { b.getPixels(row, 0, w, 0, y, w, 1); for (x in 0 until w) { val n = r.nextInt(7) - 3; val q = row[x]
+            row[x] = Color.rgb((Color.red(q) + n).coerceIn(0, 255), (Color.green(q) + n).coerceIn(0, 255), (Color.blue(q) + n).coerceIn(0, 255)) }; b.setPixels(row, 0, w, 0, y, w, 1) }
+        return b
     }
-    private fun letter(): File {
-        val b = Bitmap.createBitmap(1000, 1100, Bitmap.Config.ARGB_8888); val c = Canvas(b); c.drawColor(Color.rgb(252, 251, 247)); val p = Paint(Paint.ANTI_ALIAS_FLAG)
-        listOf("Lakeside Swim Club" to 62f, "" to 40f, "Member: Alex Morgan" to 46f, "Phone: 415 555 0132" to 46f, "Email: alex@example.com" to 46f, "Card: 4111 1111 1111 1111" to 46f, "" to 40f, "Your lessons start on Monday." to 46f, "Bring a towel and goggles." to 46f)
-            .forEachIndexed { i, (s, size) -> p.textSize = size; p.isFakeBoldText = i == 0; p.color = Color.rgb(35, 38, 52); c.drawText(s, 80f, 150f + i * 105f, p) }
-        return save(b, "letter")
+    private fun gallery(b: Bitmap, name: String) { val u = ctx.contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, ContentValues().apply { put(MediaStore.Images.Media.DISPLAY_NAME, name); put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg") })!!
+        ctx.contentResolver.openOutputStream(u)!!.use { b.compress(Bitmap.CompressFormat.JPEG, 100, it) }; put += u }
+
+    @Test fun s1FourReceiptsToExcel() {
+        val u = ArrayList(listOf("store/harbor-cafe.jpg", "receipts/pine-hardware.png", "receipts/lakeside-books.webp", "receipts/corner-market.webp").map { Share.address(ctx, asset(it)) })
+        open = ActivityScenario.launch<MainActivity>(Intent(Intent.ACTION_SEND_MULTIPLE).setClass(ctx, MainActivity::class.java).setType("image/*").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK).putParcelableArrayListExtra(Intent.EXTRA_STREAM, u))
+        until(120_000) { (0..3).all { there("receipt-row-$it") } && !there("pile-reading") }; shoot("1-found"); tap("receipts-to-excel"); until { there("table-view") && says("HARBOR CAFE") }; shoot("1-receipts")
     }
-
-    @Test fun s1Home() { open { com.handytools.app.ui.HomeScreen(onOpen = {}) }; Thread.sleep(3_000); shoot("01_home") }
-
-    @Test fun s2PlanMyDay() {
-        UntangleSession.plan = null; UntangleSession.input = "Shower\ngroceries: milk, eggs, bread\nemail the school\npick up the parcel\nwater the plants"
-        UntangleSession.startIn = 0; UntangleSession.energy = null; UntangleSession.detail = DayPlan.Detail.BALANCED
-        open { com.handytools.app.tools.untangle.UntangleScreen() }
-        rule.onNodeWithTag("untangle-make").performScrollTo().performClick(); rule.waitForIdle()
-        rule.onAllNodesWithTag("untangle-step")[2].performScrollTo()
-        shoot("02_plan_my_day")
+    /** The face is AI-made (Hugging Face Space Z-Image Turbo), nobody real. */
+    @Test fun s2FaceEffect() {
+        page("videofx", asset("store/selfie.mp4")); until { there("fx-preview-make") }; tap("fx-tab-faces"); tap("fx-funny-sunglasses"); tap("fx-preview-make"); live(3_000)
+        until(180_000) { there("fx-preview") }; live(3_000)
+        repeat(2) { ui.swipe(540, 700, 540, 1900, 20) }; live(1_500); shoot("2-face")
     }
-
-    @Test fun s3HidePrivateDetails() {
-        open(letter()) { com.handytools.app.tools.power.ScrubberToolScreen() }
-        rule.onNodeWithText("Pick photos").performClick()
-        rule.waitUntil(90_000) { rule.onAllNodesWithTag("scrub-photo").fetchSemanticsNodes().isNotEmpty() }
-        Thread.sleep(8_000); rule.onNodeWithTag("scrub-photo").performScrollTo()
-        shoot("03_hide_private_details")
+    @Test fun s3SpaceFreed() {
+        for (i in 0 until 4) landscape(i).let { gallery(it, "IMG_20260${i + 5}14_1${i}3205.jpg"); it.recycle() }
+        page("shrinkphotos"); tap("shrink-find"); until(60_000) { there("shrink-run") }; tap("shrink-run"); until(240_000) { says("You'll get back") }; shoot("3-space")
     }
-
-    @Test fun s4BillsAndLetters() {
-        open { com.handytools.app.tools.sorted.SortedScreen() }
-        val due = LocalDate.now().plusDays(20).format(DateTimeFormatter.ofPattern("MMMM d, yyyy", Locale.US))
-        rule.onAllNodes(hasSetTextAction()).onFirst().performTextInput("City Water Company\nAmount due: \$42.10\nPayment due by $due\nQuestions? Call 415 555 0132")
-        rule.onNodeWithText("Make sense of it").performScrollTo().performClick()
-        rule.waitUntil(30_000) { rule.onAllNodesWithTag("letter-keep").fetchSemanticsNodes().isNotEmpty() }
-        rule.onNodeWithTag("letter-keep").performScrollTo()
-        shoot("04_bills_and_letters")
+    /** At the same size as the others, so with a short message and the first warnings. */
+    @Test fun s4Scam() = scam()
+    private fun scam() {
+        page("safety"); until { says("Check it") }
+        rule.onAllNodes(hasSetTextAction()).onFirst().performTextInput("Mom, this is my new number. Can you send \$850 in gift cards today?")
+        shoot("4-typed"); rule.onAllNodes(androidx.compose.ui.test.hasContentDescription("Check it")).onFirst().performScrollTo().performClick(); live(4_000); shoot("4-scam")
     }
-
-    @Test fun s5Collage() {
-        open(scene(0), scene(1), scene(2), scene(3)) { com.handytools.app.tools.collage.CollageScreen() }
-        rule.onNodeWithTag("collage-pick").performClick()
-        rule.waitUntil(30_000) { rule.onAllNodesWithTag("collage-caption").fetchSemanticsNodes().isNotEmpty() }
-        rule.onNodeWithTag("collage-caption").performTextInput("Our summer")
-        shoot("05_collage")
+    @Test fun s5CleanScan() { inst.runOnMainSync { com.handytools.app.tools.power.DocsOpenTab.tab = 1 }; page("docs", asset("tools-a/bill.jpg")); until { says("Save PDF") || says("Save as PDF") || says("Add page") }; live(8_000); shoot("5-scan") }
+/** A lease that's ours, signed where it asks, shown as the finished page. (Find my phone isn't advertised: the owner's decision of 14 December.) */
+    @Test fun s6SignedPdf() {
+        val f = File(File(ctx.cacheDir, "several").also { it.mkdirs() }, "Room rental agreement.pdf"); val doc = android.graphics.pdf.PdfDocument(); val pg = doc.startPage(android.graphics.pdf.PdfDocument.PageInfo.Builder(595, 760, 1).create())
+        val big = Paint(Paint.ANTI_ALIAS_FLAG).apply { textSize = 25f; isFakeBoldText = true; color = Color.BLACK }; val t = Paint(Paint.ANTI_ALIAS_FLAG).apply { textSize = 14.5f; color = Color.rgb(40, 40, 48) }; var y = 78f
+        pg.canvas.drawColor(Color.WHITE); pg.canvas.drawText("Room rental agreement", 52f, y, big); y += 40
+        for (l in listOf("Between Lakeside Rooms and Sam Taylor", "", "The room: 12 Harbour Street, second floor, front", "From 1 February 2027 for twelve months", "Rent: 640.00 a month, on the first of each month", "Deposit: 640.00, given back within 14 days of leaving", "", "Heating, water and internet are included.", "Either side can end this with one month's notice, in writing.", "The room is handed back clean and with both keys.", "", "Both sides have read this and agree to it.")) { pg.canvas.drawText(l, 52f, y, t); y += 27 }
+        pg.canvas.drawText("Signature: ______________________________        Date: ______________", 52f, y + 70, t); doc.finishPage(pg); f.outputStream().use { doc.writeTo(it) }; doc.close()
+        val ink = Bitmap.createBitmap(900, 300, Bitmap.Config.ARGB_8888); Canvas(ink).drawText("Sam Taylor", 40f, 200f, Paint(Paint.ANTI_ALIAS_FLAG).apply { textSize = 170f; color = Color.rgb(24, 40, 130); typeface = android.graphics.Typeface.create("cursive", android.graphics.Typeface.NORMAL) })
+        com.handytools.app.tools.pdf.SavedSignature.save(ctx, ink)
+        try { page("pdfsign", f); tap("sign-auto"); until { says("Signed 1") }; tap("sign-go"); until { says("placed") && !there("sign-go") }; live(2_500); shoot("6-sign") } finally { File(ctx.filesDir, "signature.png").delete() }
     }
-
-    @Test fun s6WifiCard() {
-        open { com.handytools.app.tools.power.CodesToolScreen() }
-        rule.onNodeWithText("Create", useUnmergedTree = true).performClick()
-        rule.onNodeWithText("Wi-Fi", useUnmergedTree = true).performScrollTo().performClick()
-        rule.onAllNodes(hasSetTextAction())[0].performTextInput("Sunny Cottage")
-        rule.onAllNodes(hasSetTextAction())[1].performTextInput("breakfast-at-nine")
-        rule.waitUntil(20_000) { rule.onAllNodesWithTag("codes-wifi-card").fetchSemanticsNodes().isNotEmpty() }
-        rule.onNodeWithTag("codes-wifi-card").performScrollTo()
-        shoot("06_wifi_card")
+    /** What was asked for, as the numbered plan to agree to: the whole page fits. */
+    @Test fun s7BuiltTool() {
+        inst.runOnMainSync { com.handytools.app.tools.builder.BuilderHandoff.ask = "hide the faces in my photo, make it smaller than 2 MB and turn it into a pdf" }
+        page("builder"); until { there("plan-page") }; live(2_000); shoot("7-built", "No, something else")
     }
-
-    @Test fun s7FaceToFace() {
-        open { com.handytools.app.tools.power.FaceToFace("en", "es", "Straight on, then turn left.", "¿Dónde está la estación?", null, null, {}) {} }
-        shoot("07_face_to_face")
-    }
-
-    @Test fun s8MakeYourOwnTool() {
-        open { UnderClock { com.handytools.app.tools.builder.BuilderScreen() } }
-        rule.onNodeWithTag("describe-field").performTextInput("Take a photo, read the words, translate them to Spanish and share it")
-        rule.onNodeWithText("Build it for me", useUnmergedTree = true).performClick()
-        Thread.sleep(6_000)
-        shoot("08_make_your_own_tool")
+/** A made-up delivery pass that holds a place: the face, the name, the address and the account number are covered, the rest is tapped back so it can be read. */
+    @Test fun s8HidePrivate() {
+        val f = asset("store/pass.jpg"); androidx.exifinterface.media.ExifInterface(f).apply { setLatLong(43.6150, -116.2023); saveAttributes() }
+        page("scrubber", f); until(90_000) { says("Hiding") && says("This photo contains your location") }; live(6_000)
+        val at = listOf(175, 255, 880, 972, 1062, 1202, 1430)
+        for (y in at) { rule.onNode(hasTestTag("scrub-photo")).performTouchInput { click(androidx.compose.ui.geometry.Offset(width * (330 / 1500f), height * (y / 1640f))) }; rule.waitForIdle() }
+        live(6_000); shoot("8-private", "Share")
     }
 }

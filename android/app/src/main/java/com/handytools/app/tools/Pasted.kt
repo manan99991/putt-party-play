@@ -54,7 +54,7 @@ sealed class Pasted {
         suspend fun wordsIn(ctx: Context, picture: Uri): String = withContext(Dispatchers.IO) {
             val bmp = SafeBitmap.decode(ctx, picture, 2560) ?: return@withContext ""
             val reader = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
-            try { reader.process(InputImage.fromBitmap(bmp, 0)).await().text.trim() } catch (_: Throwable) { "" } finally { reader.close(); bmp.recycle() }
+            try { ReadingOrder.of(reader.process(InputImage.fromBitmap(bmp, 0)).await()).trim() } catch (_: Throwable) { "" } finally { reader.close(); bmp.recycle() }
         }
 
         /** Everything a Paste button needs: the words, whatever was copied. Null when nothing was copied; "" when a copied picture has no words. */
