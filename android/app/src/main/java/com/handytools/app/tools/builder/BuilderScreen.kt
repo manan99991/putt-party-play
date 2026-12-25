@@ -257,7 +257,9 @@ fun BuilderScreen() {
         remindOffer = ReminderWords.offered(ask); offer = null; near = emptyList()
         if (remindOffer != null) { note = null; return }
         plan = null; question = null; maybe = null
-        show(Describe.read(ask, answered, without))
+        // The same understanding as search (Ask): the rules, with Ask's first tool in front when it put a tool first. An answer to the page's own
+        // question is read by the rules as it was.
+        show(if (answered || without != null) Describe.read(ask, answered, without) else Ask.understand(ask).shown)
     }
     // Said on Home's ask box: built here straight away.
     val openMineNow = BuilderHandoff.openMine

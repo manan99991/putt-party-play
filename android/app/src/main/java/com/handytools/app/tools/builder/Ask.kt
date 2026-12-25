@@ -14,6 +14,19 @@ object Ask {
     data class Pick(val id: String, val kind: Kind, val score: Double)
     class Answer(val best: Pick?, val others: List<Pick>, val said: Describe.Said) {
         val topTool: String? get() = (listOfNotNull(best) + others).firstOrNull { it.kind == Kind.TOOL }?.id
+        /** What the Describe page shows: what the rules read, with Ask's first tool in front where Ask put a tool first, so the page and search
+         *  name the same tool. Steps the rules lined up stay one tap away. Same as the iPhone. */
+        val shown: Describe.Said get() {
+            val b = best ?: return said
+            if (b.kind != Kind.TOOL) return said
+            val rest = others.filter { it.kind == Kind.TOOL && it.id != b.id }.map { it.id }
+            return when (said) {
+                is Describe.Said.Own -> if (said.route == b.id) said else Describe.Said.Own(b.id, emptyList(), (listOf(said.route) + rest).take(3), said.steps)
+                is Describe.Said.Plan -> Describe.Said.Own(b.id, emptyList(), rest.take(2), said)
+                is Describe.Said.None -> Describe.Said.None(said.cannot, (listOf(b.id) + rest).take(3), said.maybe)
+                is Describe.Said.Ask -> said
+            }
+        }
     }
     private const val W_RULES = 3.0; private const val W_NEAR = 1.6; private const val W_WORDS = 1.0; private const val K = 2.0; private const val SPOT = 0.8
 
@@ -70,7 +83,7 @@ object Ask {
 
     // MARK: words in every language
 
-    private class Word(val lang: String, val rx: Regex, val en: String)
+    private class Word(val lang: String, val rx: Regex, val en: String) { val ci by lazy { Regex(rx.pattern, RegexOption.IGNORE_CASE) } }
     private val lexicon: List<Word> by lazy {
         (Ask::class.java.getResourceAsStream("/tenzy/ask-words.tsv")?.bufferedReader()?.use { it.readText() } ?: "").lines().mapNotNull { l ->
             val f = l.split("\t"); if (f.size < 3 || f[1].isEmpty()) null
@@ -84,6 +97,13 @@ object Ask {
         for (w in lexicon) if (w.lang == "polite") t = w.rx.replace(t, " ")
         t = t.replace(Regex("^[\\s,.!?、，]+"), " ").trim()
         if (t.isEmpty()) return request
+        // English keeps its own letters (a password or the words to write are exactly as typed): only the fillers go.
+        if (concepts(request).isEmpty()) {
+            var o = " $request "
+            for (w in lexicon) if (w.lang == "polite") o = w.ci.replace(o, " ")
+            val kept = o.trim(' ', ',', '.', '!', '?', '、', '，', '\n', '\t')
+            return if (kept.isEmpty()) request else if (PlanReader.english(t) == t) kept else PlanReader.english(t)
+        }
         val base = PlanReader.english(t)
         return (base + " " + concepts(request)).trim()
     }
