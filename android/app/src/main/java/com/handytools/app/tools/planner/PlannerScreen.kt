@@ -354,6 +354,16 @@ private fun EntryEdit(start: Entry, onClose: () -> Unit) {
         Column(Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedTextField(e.text, { e = e.copy(text = it) }, Modifier.fillMaxWidth().testTag("planner-text"), label = { Text(t("What to do")) })
             if (!e.isEvent) OutlinedTextField(e.list, { e = e.copy(list = it) }, Modifier.fillMaxWidth(), label = { Text(t("List")) }, singleLine = true)
+            BigToggle(t("On a day"), e.due != null) { on -> e = if (on) e.copy(due = e.due ?: LocalDate.now().atStartOfDay()) else e.copy(due = null, hasTime = false, repeats = null, reminds = null) }
+            e.due?.let { d ->
+                HSecondaryButton(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).format(d), Modifier.fillMaxWidth().testTag("planner-day")) {
+                    android.app.DatePickerDialog(ctx, { _, y, m, dd -> e = e.copy(due = d.withYear(y).withMonth(m + 1).withDayOfMonth(dd), dayOfMonth = null) }, d.year, d.monthValue - 1, d.dayOfMonth).show()
+                }
+                BigToggle(t("At a time"), e.hasTime) { on -> e = if (on) e.copy(hasTime = true, due = d.withHour(minOf(23, LocalDateTime.now().hour + 1)).withMinute(0), reminds = true) else e.copy(hasTime = false, due = d.toLocalDate().atStartOfDay(), reminds = null) }
+                if (e.hasTime) HSecondaryButton(DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).format(d), Modifier.fillMaxWidth().testTag("planner-time")) {
+                    android.app.TimePickerDialog(ctx, { _, h, mi -> e = e.copy(due = d.withHour(h).withMinute(mi)) }, d.hour, d.minute, android.text.format.DateFormat.is24HourFormat(ctx)).show()
+                }
+            }
             if (e.due != null) {
                 Text(t("Repeats"), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
                 com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
