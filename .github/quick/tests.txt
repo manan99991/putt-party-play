@@ -1,1 +1,1 @@
-HandyToolsTests/MedicineAlertTests HandyToolsTests/EngineTests HandyToolsTests/AlertWordsTests
+HandyToolsTests/MedicineAlertTests HandyToolsTests/EngineTests/testMedicineScheduleRules HandyToolsTests/AlertWordsTests
