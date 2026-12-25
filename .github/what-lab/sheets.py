@@ -2,7 +2,8 @@
 import json, os, sys
 from PIL import Image, ImageDraw, ImageFont
 src, out = sys.argv[1], sys.argv[2]; os.makedirs(out, exist_ok=True)
-L = sorted(json.load(open(os.path.join(src, 'list.json'))), key=lambda d: (d['ok'][0], d['id']))
+seen = set(open(sys.argv[3]).read().split()) if len(sys.argv) > 3 else set()
+L = sorted([d for d in json.load(open(os.path.join(src, 'list.json'))) if d['id'] not in seen], key=lambda d: (d['ok'][0], d['id']))
 T, C = 230, 6; f = ImageFont.load_default()
 for s in range(0, len(L), 30):
     part = L[s:s + 30]; im = Image.new('RGB', (C * T, ((len(part) + C - 1) // C) * (T + 18)), 'white'); d = ImageDraw.Draw(im)

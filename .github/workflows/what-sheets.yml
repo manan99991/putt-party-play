@@ -14,7 +14,7 @@ jobs:
         with: { sparse-checkout: .github, fetch-depth: 1 }
       - env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: gh run download "$(cat .github/what-lab/sheets/from)" -R "$GITHUB_REPOSITORY" -n commons -D cm
-      - run: pip -q install pillow && python3 .github/what-lab/sheets.py cm sh
+      - run: pip -q install pillow && python3 .github/what-lab/sheets.py cm sh .github/what-lab/sheets/seen.txt
       - uses: actions/checkout@v4
         with: { ref: understand-testset, path: ts, fetch-depth: 1 }
       - run: |
