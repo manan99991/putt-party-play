@@ -10,3 +10,12 @@ keep the first 3 pages of my pdf	pdfPages	0
 rotate my video, don't change anything else	videoRotate	0
 shrink my photo without making it blurry	shrinkImage	0
 protect my pdf, no copying	pdfLock	0
+# blocked() names every planned step though the plan is right (phones show a neutral page). Patterns: "keep the first/last N" = trim, "keep a log" = make, "without gps" = remove gps
+keep the first 3 pages of my pdf	pdfPages	0
+keep the last 20 seconds of my clip	videoTrim	0
+keep the last 5 seconds of my clip	videoTrim	0
+keep a log of my business expenses from receipt photos	expenseRow	0
+pictures without gps please	stripLocation	0
+don't hide the faces, only take out where it was taken	stripLocation	0
+blur the plates in my photo but keep the location	hideSensitive	0
+shrink my photo under 1 MB but don't take out the location	shrinkImage	0
