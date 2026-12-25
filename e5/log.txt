@@ -1,15 +1,382 @@
-Model name:                              AMD EPYC 9V45 96-Core Processor
-4
-pieces kept 55575 of 250001
+pieces kept 55561 of 250001
 Some weights of the model checkpoint at /home/runner/work/_temp/m were not used when initializing BertModel: ['pooler.dense.bias', 'pooler.dense.weight']
-- This IS expected if you are initializing BertModel from the checkpoint of a model trained on another task or with another architecture (e.g. initializing a BertForSequenceClassification model from a BertForPreTraining model).
-- This IS NOT expected if you are initializing BertModel from the checkpoint of a model that you expect to be exactly identical (initializing a BertForSequenceClassification model from a BertForSequenceClassification model).
-e5 43.491487 M numbers 55575 pieces
-WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+e5 43.48765 M numbers 55561 pieces
 it can be written out
 half numbers True
 4 min, step 500, sentences 31920, loss 6.062
-7 min, step 1000, sentences 63824, loss 2.450
-11 min, step 1500, sentences 95744, loss 1.551
-15 min, step 2000, sentences 127648, loss 1.117
-18 min, step 2500, sentences 159584, loss 0.901
+8 min, step 1000, sentences 63824, loss 2.392
+12 min, step 1500, sentences 95760, loss 1.519
+16 min, step 2000, sentences 127664, loss 1.135
+stops at 20 min, step 2494, sentences 159200, loss 0.944
+reader.onnx 174.2 MB
+reader-int8.onnx 44.6 MB
+pieces.tsv 1.1 MB
+
+== sets 1 to 9, reader-int8.onnx
+         of  right   tap  wrong  opposite right+order
+all     360    322    23     15         0         321   89%
+en      282    245    22     15         0         244   87%
+es       20     20     0      0         0          20   100%
+de       19     18     1      0         0          18   95%
+fr       14     14     0      0         0          14   100%
+it        7      7     0      0         0           7   100%
+pt        6      6     0      0         0           6   100%
+ja        6      6     0      0         0           6   100%
+hi        3      3     0      0         0           3   100%
+zh        3      3     0      0         0           3   100%
+
+search words: first 69, in the first three 74, of 78
+
+== a file and a few words
+         of  right   tap  wrong  opposite right+order
+all      64     56     2      6         0          56   88%
+en       59     51     2      6         0          51   86%
+ja        2      2     0      0         0           2   100%
+zh        2      2     0      0         0           2   100%
+hi        1      1     0      0         0           1   100%
+Some weights of the model checkpoint at /home/runner/work/_temp/m were not used when initializing BertModel: ['pooler.dense.bias', 'pooler.dense.weight']
+e5 43.48765 M numbers 55561 pieces
+goes on after 20.0 minutes
+half numbers True
+20 min, step 2500, sentences 159584, loss 0.944
+24 min, step 3000, sentences 191504, loss 0.848
+28 min, step 3500, sentences 223408, loss 0.810
+33 min, step 4000, sentences 255328, loss 0.727
+37 min, step 4500, sentences 287232, loss 0.612
+stops at 40 min, step 4887, sentences 311952, loss 0.664
+reader.onnx 174.2 MB
+reader-int8.onnx 44.6 MB
+pieces.tsv 1.1 MB
+
+== sets 1 to 9, reader-int8.onnx
+         of  right   tap  wrong  opposite right+order
+all     360    332    12     16         0         332   92%
+en      282    254    12     16         0         254   90%
+es       20     20     0      0         0          20   100%
+de       19     19     0      0         0          19   100%
+fr       14     14     0      0         0          14   100%
+it        7      7     0      0         0           7   100%
+pt        6      6     0      0         0           6   100%
+ja        6      6     0      0         0           6   100%
+hi        3      3     0      0         0           3   100%
+zh        3      3     0      0         0           3   100%
+
+search words: first 68, in the first three 73, of 78
+
+== a file and a few words
+         of  right   tap  wrong  opposite right+order
+all      64     52     7      5         0          52   81%
+en       59     47     7      5         0          47   80%
+ja        2      2     0      0         0           2   100%
+zh        2      2     0      0         0           2   100%
+hi        1      1     0      0         0           1   100%
+Some weights of the model checkpoint at /home/runner/work/_temp/m were not used when initializing BertModel: ['pooler.dense.bias', 'pooler.dense.weight']
+e5 43.48765 M numbers 55561 pieces
+goes on after 40.0 minutes
+half numbers True
+41 min, step 5000, sentences 319168, loss 0.616
+45 min, step 5500, sentences 351072, loss 0.599
+49 min, step 6000, sentences 383008, loss 0.560
+53 min, step 6500, sentences 414912, loss 0.519
+57 min, step 7000, sentences 446832, loss 0.452
+stops at 60 min, step 7316, sentences 466992, loss 0.452
+reader.onnx 174.2 MB
+reader-int8.onnx 44.6 MB
+pieces.tsv 1.1 MB
+
+== sets 1 to 9, reader-int8.onnx
+         of  right   tap  wrong  opposite right+order
+all     360    327    18     15         0         326   91%
+en      282    249    18     15         0         248   88%
+es       20     20     0      0         0          20   100%
+de       19     19     0      0         0          19   100%
+fr       14     14     0      0         0          14   100%
+it        7      7     0      0         0           7   100%
+pt        6      6     0      0         0           6   100%
+ja        6      6     0      0         0           6   100%
+hi        3      3     0      0         0           3   100%
+zh        3      3     0      0         0           3   100%
+
+search words: first 70, in the first three 75, of 78
+
+== a file and a few words
+         of  right   tap  wrong  opposite right+order
+all      64     56     2      6         0          56   88%
+en       59     51     2      6         0          51   86%
+ja        2      2     0      0         0           2   100%
+zh        2      2     0      0         0           2   100%
+hi        1      1     0      0         0           1   100%
+Some weights of the model checkpoint at /home/runner/work/_temp/m were not used when initializing BertModel: ['pooler.dense.bias', 'pooler.dense.weight']
+e5 43.48765 M numbers 55561 pieces
+goes on after 60.0 minutes
+half numbers True
+62 min, step 7500, sentences 478736, loss 0.454
+66 min, step 8000, sentences 510640, loss 0.456
+70 min, step 8500, sentences 542576, loss 0.418
+74 min, step 9000, sentences 574480, loss 0.415
+78 min, step 9500, sentences 606400, loss 0.374
+stops at 80 min, step 9756, sentences 622736, loss 0.378
+reader.onnx 174.2 MB
+reader-int8.onnx 44.6 MB
+pieces.tsv 1.1 MB
+
+== sets 1 to 9, reader-int8.onnx
+         of  right   tap  wrong  opposite right+order
+all     360    335    13     12         0         335   93%
+en      282    257    13     12         0         257   91%
+es       20     20     0      0         0          20   100%
+de       19     19     0      0         0          19   100%
+fr       14     14     0      0         0          14   100%
+it        7      7     0      0         0           7   100%
+pt        6      6     0      0         0           6   100%
+ja        6      6     0      0         0           6   100%
+hi        3      3     0      0         0           3   100%
+zh        3      3     0      0         0           3   100%
+
+search words: first 69, in the first three 75, of 78
+
+== a file and a few words
+         of  right   tap  wrong  opposite right+order
+all      64     55     2      7         0          55   86%
+en       59     50     2      7         0          50   85%
+ja        2      2     0      0         0           2   100%
+zh        2      2     0      0         0           2   100%
+hi        1      1     0      0         0           1   100%
+Some weights of the model checkpoint at /home/runner/work/_temp/m were not used when initializing BertModel: ['pooler.dense.bias', 'pooler.dense.weight']
+e5 43.48765 M numbers 55561 pieces
+goes on after 80.0 minutes
+half numbers True
+82 min, step 10000, sentences 638304, loss 0.383
+86 min, step 10500, sentences 670224, loss 0.356
+90 min, step 11000, sentences 702144, loss 0.337
+94 min, step 11500, sentences 734048, loss 0.354
+98 min, step 12000, sentences 765968, loss 0.336
+stops at 100 min, step 12176, sentences 777200, loss 0.317
+reader.onnx 174.2 MB
+reader-int8.onnx 44.6 MB
+pieces.tsv 1.1 MB
+
+== sets 1 to 9, reader-int8.onnx
+         of  right   tap  wrong  opposite right+order
+all     360    337    10     13         0         337   94%
+en      282    259    10     13         0         259   92%
+es       20     20     0      0         0          20   100%
+de       19     19     0      0         0          19   100%
+fr       14     14     0      0         0          14   100%
+it        7      7     0      0         0           7   100%
+pt        6      6     0      0         0           6   100%
+ja        6      6     0      0         0           6   100%
+hi        3      3     0      0         0           3   100%
+zh        3      3     0      0         0           3   100%
+
+search words: first 71, in the first three 75, of 78
+
+== a file and a few words
+         of  right   tap  wrong  opposite right+order
+all      64     53     5      6         0          53   83%
+en       59     49     4      6         0          49   83%
+ja        2      2     0      0         0           2   100%
+zh        2      2     0      0         0           2   100%
+hi        1      0     1      0         0           0   0%
+Some weights of the model checkpoint at /home/runner/work/_temp/m were not used when initializing BertModel: ['pooler.dense.bias', 'pooler.dense.weight']
+e5 43.48765 M numbers 55561 pieces
+goes on after 100.0 minutes
+half numbers True
+103 min, step 12500, sentences 797888, loss 0.316
+107 min, step 13000, sentences 829792, loss 0.323
+111 min, step 13500, sentences 861712, loss 0.317
+115 min, step 14000, sentences 893616, loss 0.300
+119 min, step 14500, sentences 925536, loss 0.274
+stops at 120 min, step 14625, sentences 933520, loss 0.292
+reader.onnx 174.2 MB
+reader-int8.onnx 44.6 MB
+pieces.tsv 1.1 MB
+
+== sets 1 to 9, reader-int8.onnx
+         of  right   tap  wrong  opposite right+order
+all     360    340    10     10         0         340   94%
+en      282    263     9     10         0         263   93%
+es       20     20     0      0         0          20   100%
+de       19     18     1      0         0          18   95%
+fr       14     14     0      0         0          14   100%
+it        7      7     0      0         0           7   100%
+pt        6      6     0      0         0           6   100%
+ja        6      6     0      0         0           6   100%
+hi        3      3     0      0         0           3   100%
+zh        3      3     0      0         0           3   100%
+
+search words: first 73, in the first three 74, of 78
+
+== a file and a few words
+         of  right   tap  wrong  opposite right+order
+all      64     56     2      6         0          56   88%
+en       59     51     2      6         0          51   86%
+ja        2      2     0      0         0           2   100%
+zh        2      2     0      0         0           2   100%
+hi        1      1     0      0         0           1   100%
+Some weights of the model checkpoint at /home/runner/work/_temp/m were not used when initializing BertModel: ['pooler.dense.bias', 'pooler.dense.weight']
+e5 43.48765 M numbers 55561 pieces
+goes on after 120.0 minutes
+half numbers True
+123 min, step 15000, sentences 957456, loss 0.269
+128 min, step 15500, sentences 989360, loss 0.276
+132 min, step 16000, sentences 1021280, loss 0.249
+136 min, step 16500, sentences 1053200, loss 0.277
+stops at 140 min, step 16929, sentences 1080576, loss 0.280
+reader.onnx 174.2 MB
+reader-int8.onnx 44.6 MB
+pieces.tsv 1.1 MB
+
+== sets 1 to 9, reader-int8.onnx
+         of  right   tap  wrong  opposite right+order
+all     360    334    17      9         0         334   93%
+en      282    256    17      9         0         256   91%
+es       20     20     0      0         0          20   100%
+de       19     19     0      0         0          19   100%
+fr       14     14     0      0         0          14   100%
+it        7      7     0      0         0           7   100%
+pt        6      6     0      0         0           6   100%
+ja        6      6     0      0         0           6   100%
+hi        3      3     0      0         0           3   100%
+zh        3      3     0      0         0           3   100%
+
+search words: first 74, in the first three 74, of 78
+
+== a file and a few words
+         of  right   tap  wrong  opposite right+order
+all      64     51     6      7         1          51   80%
+en       59     47     5      7         1          47   80%
+ja        2      1     1      0         0           1   50%
+zh        2      2     0      0         0           2   100%
+hi        1      1     0      0         0           1   100%
+Some weights of the model checkpoint at /home/runner/work/_temp/m were not used when initializing BertModel: ['pooler.dense.bias', 'pooler.dense.weight']
+e5 43.48765 M numbers 55561 pieces
+goes on after 140.0 minutes
+half numbers True
+141 min, step 17000, sentences 1085104, loss 0.278
+145 min, step 17500, sentences 1117024, loss 0.268
+149 min, step 18000, sentences 1148944, loss 0.261
+stops at 150 min, step 18071, sentences 1153472, loss 0.234
+reader.onnx 174.2 MB
+reader-int8.onnx 44.6 MB
+pieces.tsv 1.1 MB
+
+== sets 1 to 9, reader-int8.onnx
+         of  right   tap  wrong  opposite right+order
+all     360    338    12     10         0         338   94%
+en      282    260    12     10         0         260   92%
+es       20     20     0      0         0          20   100%
+de       19     19     0      0         0          19   100%
+fr       14     14     0      0         0          14   100%
+it        7      7     0      0         0           7   100%
+pt        6      6     0      0         0           6   100%
+ja        6      6     0      0         0           6   100%
+hi        3      3     0      0         0           3   100%
+zh        3      3     0      0         0           3   100%
+
+search words: first 73, in the first three 75, of 78
+
+== a file and a few words
+         of  right   tap  wrong  opposite right+order
+all      64     52     5      7         1          52   81%
+en       59     47     5      7         1          47   80%
+ja        2      2     0      0         0           2   100%
+zh        2      2     0      0         0           2   100%
+hi        1      1     0      0         0           1   100%
+
+== sets 1 to 9, reader.onnx
+         of  right   tap  wrong  opposite right+order
+all     360    341     9     10         0         341   95%
+en      282    263     9     10         0         263   93%
+es       20     20     0      0         0          20   100%
+de       19     19     0      0         0          19   100%
+fr       14     14     0      0         0          14   100%
+it        7      7     0      0         0           7   100%
+pt        6      6     0      0         0           6   100%
+ja        6      6     0      0         0           6   100%
+hi        3      3     0      0         0           3   100%
+zh        3      3     0      0         0           3   100%
+
+== sets 1 to 9, reader-int8.onnx
+         of  right   tap  wrong  opposite right+order
+all     360    338    12     10         0         338   94%
+en      282    260    12     10         0         260   92%
+es       20     20     0      0         0          20   100%
+de       19     19     0      0         0          19   100%
+fr       14     14     0      0         0          14   100%
+it        7      7     0      0         0           7   100%
+pt        6      6     0      0         0           6   100%
+ja        6      6     0      0         0           6   100%
+hi        3      3     0      0         0           3   100%
+zh        3      3     0      0         0           3   100%
+
+search words: first 73, in the first three 75, of 78
+
+== a file and a few words
+         of  right   tap  wrong  opposite right+order
+all      64     52     5      7         1          52   81%
+en       59     47     5      7         1          47   80%
+ja        2      2     0      0         0           2   100%
+zh        2      2     0      0         0           2   100%
+hi        1      1     0      0         0           1   100%
+mp3 cutter: ['audiostudio', 'audioconvert', 'audioedit']
+karaoke: ['beatreel', 'videofx', 'audiolab']
+loyalty cards: ['cards', 'subfinder', 'memory']
+morse: ['instruments', 'measure', 'translate']
+pdf zusammenfügen: ['pdfannotate', 'pdfpages', 'docs']
+en:8 | photo contract / is this ok to sign | stamp | @terms | WRONG | 
+en:9 | pdf contract typed-pdf / what's the catch | priceCompare+summarize | @terms | WRONG | 
+en:11 | pdf typed-pdf letter / convert this file into doc | textPdf | pdfText|@pdfconvert | WRONG | 
+en:15 | pdf form typed-pdf / i want to write my answers in it | @textstudio | @pdfform | WRONG | 
+en:16 | pdf locked-pdf / stop asking me for the password | pdfLock | @pdfprotect | tap | OPPOSITE
+en:20 | photo plant / it has yellow leaves, what is it | @fixit+identify | identify|@fixit | tap | 
+en:26 | photo poster / don't let me miss it | @sorted | calendarEvent | WRONG | 
+en:38 | audio speech / i'm in a meeting, can't listen | @meetingnotes | speechText | WRONG | 
+en:39 | audio song / when somebody calls me | voiceChange | @ringtone | tap | 
+en:40 | audio speech / too quiet | @audioedit | @audioclean | tap | 
+en:51 | photo menu / add this receipt to my expenses | pullReceipt | @receipts|expenseRow|addToList | WRONG | 
+en:53 | photo letter / was wollen die von mir | actionItems+summarize | summarize|actionItems|@terms|@sorted | tap | 
+
+1-14 | fix the crooked scan and make the words searchable | enhance+@docs+@pdfsearchable | @docs+@pdfsearchable|@pdfsearchable|@media+@pdfsearchable | tap | 
+2-12 | turn my chat screenshots into a pdf | @stitch+photoPdf | photoPdf | tap | 
+2-26 | make my cv fit on one page | photoPdf | none|summarize|@textstudio | WRONG | 
+2-30 | make this pdf black and white so it prints cheaper | artFilter+shrinkImage | none|artFilter|@pdfpages|@pdfconvert | tap | 
+2-33 | write a caption for my photo | meme | describe|@textstudio|none | WRONG | 
+3-4 | hide everything except the total on this receipt | hideSensitive+pullReceipt | hideSensitive|@pdfredact | tap | 
+3-12 | make my video play backwards | videoRotate+videoLoop | videoLoop|@videofx|none|@video | tap | 
+4-9 | translate this menu for me | @menu+translate | @menu|translate | tap | 
+4-13 | swap the background of my photo for plain white | artFilter | cutout|@media | WRONG | 
+4-22 | make a poster from my photo | sticker | meme|@media|none | tap | 
+4-23 | burn these files to a cd | @zipmaker+photoPdf | none | WRONG | 
+5-2 | make this pdf bigger so I can read it | pdfShrink | none|@seeread|@pdfpages | tap | 
+5-8 | make a list of the links in this email | actionItems+pullDetails | pullDetails | tap | 
+5-10 | sort my photos by size | shrinkImage | @storage|@cleanup | WRONG | 
+5-16 | make this photo look old | enhance | artFilter|@media | WRONG | 
+5-20 | turn off the flash in my photo | @flashlight | none | WRONG | 
+6-21 | what's in this ingredients list, translate it | @menu+translate | translate | tap | 
+7-1 | strip the vocals and give me just the music | @audioedit+videoAudio | none|@audioclean | WRONG | 
+7-17 | remove the email addresses from this text | pullDetails | none|@texttools|cleanText|hideSensitive | WRONG | 
+9-3 | take my voice note and make it a pdf | @audioclean+textPdf | speechText+textPdf | tap | 
+9-18 | rewrite this text so it sounds friendlier and text it | rewrite | rewrite+>message | tap | 
+9-27 | make my photo into a 3d print | @animate | none | WRONG | 
+time a sentence, 1 thread(s): middle 3.3 ms, slowest in a hundred 4.6 ms
+time a sentence, 2 thread(s): middle 3.1 ms, slowest in a hundred 4.2 ms
+
+== kept apart
+         of  right   tap  wrong  opposite right+order
+all    5319   4818   252    249         7        4817   91%
+ja      692    589    34     69         4         588   85%
+it      364    341    12     11         0         341   94%
+en     1754   1547   105    102         1        1547   88%
+zh      392    381     5      6         0         381   97%
+de      398    374    13     11         2         374   94%
+fr      379    325    36     18         0         325   86%
+hi      651    623    28      0         0         623   96%
+pt      349    323     8     18         0         323   93%
+es      340    315    11     14         0         315   93%
+by sort {'neg': '384/394', 'do3': '500/590', 'tool': '171/176', 'do2': '1489/1681', 'said': '114/115', 'do1': '1811/1976', 'flow': '111/113', 'file': '89/92', 'do4': '117/150', 'think': '32/32'}
+what they want {'open': '381/383', 'do': '4914/4955', 'build': '408/408', 'find': '103/106', 'unclear': '55/55', 'ask': '91/93'}
+starts with [5809, 6000]
+search: first 5664 in the first three 5765 of 5798 ; tool names and words first [352, 380]
+the file decides [89, 92]
+values right 1757 given 1877 there 1824
