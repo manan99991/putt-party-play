@@ -47,11 +47,19 @@ platform :ios do
     # that is what ends the "certificate revoked" email storm between the two apps.
     keychain_name = "tenzyci"
     keychain_pw = "tenzyci-pw"
-    create_keychain(
-      name: keychain_name, password: keychain_pw,
-      default_keychain: true, unlock: true, timeout: 3600, lock_when_sleeps: false
-    )
-    keychain_path = File.expand_path("~/Library/Keychains/#{keychain_name}-db")
+    if ENV["TENZY_MINI"] == "1"
+      # On Manan's Mac mini (25 Dec): the keychain lives in the job's temp folder, is never made his default, and the job
+      # puts his keychain list back and deletes this one afterwards.
+      keychain_path = File.join(ENV["RUNNER_TEMP"], "#{keychain_name}.keychain-db")
+      create_keychain(path: keychain_path, password: keychain_pw, default_keychain: false, add_to_search_list: true,
+                      unlock: true, timeout: 3600, lock_when_sleeps: false)
+    else
+      create_keychain(
+        name: keychain_name, password: keychain_pw,
+        default_keychain: true, unlock: true, timeout: 3600, lock_when_sleeps: false
+      )
+      keychain_path = File.expand_path("~/Library/Keychains/#{keychain_name}-db")
+    end
 
     # Anchor to the Fastfile's own location (ios/fastlane) so the path is correct no matter what
     # working directory fastlane evaluates from. CI also exports P12_PATH as an absolute override.
@@ -61,7 +69,7 @@ platform :ios do
     import_certificate(
       certificate_path: p12_path,
       certificate_password: ENV["P12_PASSWORD"] || "tenzyshared",
-      keychain_name: keychain_name,
+      keychain_path: keychain_path,
       keychain_password: keychain_pw
     )
     UI.message("Imported shared distribution certificate — no create, no revoke")
