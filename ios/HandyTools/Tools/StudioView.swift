@@ -10,10 +10,13 @@ struct StudioView: View {
     @EnvironmentObject var store: StoreManager
 
     private enum Job: Int, CaseIterable {
-        case listing, profile, fix, passport, cutout, smaller
-        var title: String { L(["Product photo for a listing", "Profile picture", "Fix a dark or dull photo", "Passport or ID photo", "Cut out the subject", "Smaller file or another format"][rawValue]) }
-        var icon: String { ["bag.fill", "person.crop.circle.fill", "sun.max.fill", "person.text.rectangle.fill", "scissors", "arrow.down.right.and.arrow.up.left"][rawValue] }
-        var line: String { L(["On pure white, centred, square — sized for Amazon, eBay, Etsy or Marketplace", "Your face centred for the round crop every app uses", "Brighter, clearer, sharper — see exactly what changed", "Measured to your country's rules, fixed, ready to print", "The background removed — see-through or a new colour", "Under a size limit, a pixel size, or JPG / PNG / HEIC"][rawValue]) }
+        case listing, profile, fix, passport, cutout, smaller, crop
+        /// In the order people need them; the numbers stay as they were.
+        static let shown: [Job] = [.fix, .crop, .cutout, .profile, .passport, .listing, .smaller]
+        var kind: StudioJob.Kind { StudioJob.Kind(rawValue: rawValue)! }
+        var title: String { L(["Product photo for a listing", "Profile picture", "Fix a dark or dull photo", "Passport or ID photo", "Cut out the subject", "Smaller file or another format", "Crop, turn or straighten"][rawValue]) }
+        var icon: String { ["bag.fill", "person.crop.circle.fill", "sun.max.fill", "person.text.rectangle.fill", "scissors", "arrow.down.right.and.arrow.up.left", "crop.rotate"][rawValue] }
+        var line: String { L(["On pure white, centred, square — sized for Amazon, eBay, Etsy or Marketplace", "Your face centred for the round crop every app uses", "Brighter, clearer, sharper — see exactly what changed", "Measured to your country's rules, fixed, ready to print", "The background removed — see-through or a new colour", "Under a size limit, a pixel size, or JPG / PNG / HEIC", "Level by itself, any shape, full quality"][rawValue]) }
     }
     /// One clear face in the photo (Vision, on the phone).
     private static func hasFace(_ img: UIImage) -> Bool {
@@ -47,6 +50,20 @@ struct StudioView: View {
     @Kept("StudioView.profileBG") private var profileBG: ImageStudio.ProfileBackground = .keep
     // fix
     @Kept("StudioView.enhanceUpscale") private var enhanceUpscale = false
+    @Kept("StudioView.amount") private var amount = 1.0
+    // crop
+    @Kept("StudioView.crop") private var crop = StudioCrop()
+    @State private var cropSmall: UIImage?
+    @State private var cropFrom: StudioCrop?
+    // the same for more photos
+    @Kept("StudioView.stamp") private var stamp: [CFString: Any] = [:]
+    @State private var more: [PhotosPickerItem] = []
+    @Kept("StudioView.batch") private var batch: [URL] = []
+    @Kept("StudioView.batchNo") private var batchNo: [String] = []
+    @Kept("StudioView.batchAt") private var batchAt: Double?
+    @Kept("StudioView.batchOf") private var batchOf = 0
+    @Kept("StudioView.batchTask") private var batchTask: Task<Void, Never>?
+    static let most = 30
     @Kept("StudioView.fixLook") private var fixLook: ImageStudio.Look = .natural
     // cut out
     @Kept("StudioView.bgIdx") private var bgIdx = 0
@@ -91,7 +108,9 @@ struct StudioView: View {
                                 .onAppear { if !passportCounted { passportCounted = true; _ = Usage.use("studio", limit: Limits.freeStudioPerDay) } }
                         }
                     } else {
-                        if let preview { CompareSlider(before: original, after: preview, circle: job == .profile) }
+                        if job == .crop, output == nil { cropBox(original) }
+                        else if job == .crop, let preview { Image(uiImage: preview).resizable().scaledToFit().frame(maxHeight: 320).frame(maxWidth: .infinity).opensFullSize(preview) }
+                        else if let preview { CompareSlider(before: original, after: preview, circle: job == .profile) }
                         else { Image(uiImage: original).resizable().scaledToFit().frame(maxHeight: 280).frame(maxWidth: .infinity)
                                 .clipShape(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous)) }
                         if !changed.isEmpty {
@@ -108,16 +127,16 @@ struct StudioView: View {
                                 HStack { if working { BusySpinner().tint(.white) }; Text(working ? L("Working…") : L(actionLabel(job))) }.frame(maxWidth: .infinity)
                             }.primaryButton().disabled(working || overQuota).accessibilityIdentifier("studio-run")
                         }
-                        if working { ToolProgressBar(label: "Working on your photo…") }
+                        if working, batchAt == nil { ToolProgressBar(label: "Working on your photo…") }
                         if let errorText { SayText(errorText).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
-                        if let output { landing(output).accessibilityElement(children: .contain).accessibilityIdentifier("studio-result") }
+                        if let output { landing(output).accessibilityElement(children: .contain).accessibilityIdentifier("studio-result"); moreCard(job) }
                     }
                 } else {
                     Image(uiImage: original).resizable().scaledToFit().frame(maxHeight: 200).frame(maxWidth: .infinity)
                         .clipShape(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
                     Text(L("What's it for?")).font(HandyFont.bodyStrong)
-                    ForEach(Job.allCases, id: \.rawValue) { j in
-                        Button { job = j; reset(); if j != .passport && j != .smaller { run(j) } } label: {
+                    ForEach(Job.shown, id: \.rawValue) { j in
+                        Button { job = j; reset(); if j == .crop { level() } else if j != .passport && j != .smaller { run(j) } } label: {
                             HStack(spacing: 12) {
                                 Image(systemName: j.icon).font(.nunito(size: 20)).foregroundStyle(HandyColor.accent).frame(width: 30)
                                 VStack(alignment: .leading, spacing: 2) {
@@ -144,7 +163,7 @@ struct StudioView: View {
             // 10 Dec, Manan's iPhone: a food photo handed over from "Send it" opened as a profile picture ("No face
             // found"). A face goes to the profile job; anything else is brightened and sharpened, before and after.
             if let img = ToolHandoff.image(p) {
-                original = img.normalizedUp(); originalBytes = 0; reset()
+                original = img.normalizedUp(); originalBytes = 0; stamp = [:]; reset()
                 let up = img.normalizedUp()
                 let j: Job = Self.hasFace(up) ? .profile : .fix
                 job = j; run(j)
@@ -153,23 +172,24 @@ struct StudioView: View {
         .onChange(of: pickedItem) { _, item in
             Task {
                 if let d = await item?.loadData(), let img = BigPhoto.open(d) {
-                    await MainActor.run { adopt(img, bytes: d.count) }
+                    let s = PhotoStamp.read(d)
+                    await MainActor.run { adopt(img, bytes: d.count, stamp: s) }
                 }
             }
         }
     }
 
     /// A photo, picked or just taken: it becomes the one being worked on, and the chosen job runs again on it.
-    private func adopt(_ img: UIImage, bytes: Int) {
-        original = img.normalizedUp(); originalBytes = bytes; reset(); passportCounted = false
-        if let job, job != .passport, job != .smaller { run(job) }
+    private func adopt(_ img: UIImage, bytes: Int, stamp s: [CFString: Any] = [:]) {
+        original = img.normalizedUp(); originalBytes = bytes; stamp = s; reset(); passportCounted = false
+        if let job, job == .crop { level() } else if let job, job != .passport, job != .smaller { run(job) }
     }
 
     private func tookPhoto(_ t: CameraTake) {
         if case .photo(let img) = t { adopt(img, bytes: img.jpegData(compressionQuality: 0.95)?.count ?? 0) }
     }
 
-    private func reset() { preview = nil; output = nil; changed = []; errorText = nil; saved = nil }
+    private func reset() { preview = nil; output = nil; changed = []; errorText = nil; saved = nil; batch = []; batchNo = [] }
 
     // MARK: controls (only what changes the result; each change re-runs)
 
@@ -201,6 +221,11 @@ struct StudioView: View {
                 HandyFlow(spacing: HandySpacing.s8) {
                     ForEach(ImageStudio.Look.allCases, id: \.self) { l in HChip(text: l.title, selected: fixLook == l) { fixLook = l; reset(); run(.fix) } }
                 }
+            }
+            HStack {
+                Text(L("How much")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                Slider(value: $amount, in: 0.2...1) { editing in if !editing { reset(); run(.fix) } }.tint(HandyColor.accent).accessibilityLabel(L("How much")).accessibilityIdentifier("studio-amount")
+                Text("\(Int((amount * 100).rounded()))%").font(HandyFont.caption).monospacedDigit().frame(width: 44, alignment: .trailing)
             }
             Toggle(L("Also make it bigger (2×)"), isOn: $enhanceUpscale).tint(HandyColor.accent).font(HandyFont.body)
                 .onChange(of: enhanceUpscale) { _, _ in reset(); run(.fix) }
@@ -257,12 +282,93 @@ struct StudioView: View {
                 Text("\(L("Now")) \(SizeTarget.format(originalBytes)). \(L("Location and camera details are left out of the copy."))").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
             }
         case .passport: EmptyView()
+        case .crop:
+            VStack(alignment: .leading, spacing: HandySpacing.s8) {
+                HandyFlow(spacing: HandySpacing.s8) { ForEach(StudioCrop.Shape.allCases) { p in HChip(text: p.title, selected: crop.shape == p) { crop.shape = p; reset() } } }
+                HStack(spacing: HandySpacing.s8) {
+                    Button { crop.turns = (crop.turns + 1) % 4; reset() } label: { Label(L("Turn"), systemImage: "rotate.right") }.compactButton().accessibilityIdentifier("studio-turn")
+                    Button { crop.mirrored.toggle(); reset() } label: { Label(L("Mirror"), systemImage: "arrow.left.and.right.righttriangle.left.righttriangle.right") }.compactButton()
+                    Spacer()
+                    Button { crop = StudioCrop(); reset() } label: { Label(L("Reset"), systemImage: "arrow.counterclockwise") }.compactButton().disabled(crop == StudioCrop())
+                }
+                HStack {
+                    Text(L("Straighten")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                    Slider(value: Binding(get: { crop.angle }, set: { crop.angle = $0; reset() }), in: -20...20).tint(HandyColor.accent).accessibilityLabel(L("Straighten")).accessibilityIdentifier("studio-angle")
+                    Text(String(format: "%.1f°", crop.angle)).font(HandyFont.caption).monospacedDigit().frame(width: 48, alignment: .trailing)
+                }
+            }
+        }
+    }
+
+    /// The picture as it will be saved: drag to move it, pinch to come closer.
+    private func cropBox(_ src: UIImage) -> some View {
+        GeometryReader { g in
+            Group { if let c = cropSmall { Image(uiImage: c).resizable().scaledToFit() } else { Image(uiImage: src).resizable().scaledToFit() } }
+                .frame(width: g.size.width, height: g.size.height)
+                .contentShape(Rectangle())
+                .gesture(DragGesture(minimumDistance: 4).onChanged { v in
+                    let start = cropFrom ?? crop; cropFrom = start
+                    let box = VideoFormat.fitRect(source: cropSmall?.size ?? src.size, target: g.size)
+                    crop.move(by: CGSize(width: v.translation.width / max(1, box.width), height: v.translation.height / max(1, box.height)), from: start, in: CGSize(width: src.size.width * src.scale, height: src.size.height * src.scale))
+                }.onEnded { _ in cropFrom = nil })
+                .simultaneousGesture(MagnifyGesture().onChanged { v in let start = cropFrom ?? crop; cropFrom = start; crop.zoom = max(1, min(8, start.zoom * v.magnification)) }.onEnded { _ in cropFrom = nil })
+        }
+        .frame(height: 320).accessibilityIdentifier("studio-crop").accessibilityLabel(L("Drag to move, pinch to come closer"))
+        .task(id: crop) { let c = crop, s = src; let made = await Task.detached(priority: .userInitiated) { c.render(s.resized(maxDimension: 1100)) }.value; if !Task.isCancelled { cropSmall = made } }
+    }
+    private func level() {
+        guard let src = original else { return }
+        crop = StudioCrop(); cropSmall = nil
+        Task { let a = await Task.detached(priority: .userInitiated) { StudioCrop.lean(src) }.value; if let a, crop == StudioCrop(), original === src { crop.angle = a } }
+    }
+
+    private var choices: StudioJob.Choices {
+        StudioJob.Choices(market: ImageStudio.markets[marketIdx], shadow: shadow, profile: profileBG, bigger: enhanceUpscale, look: fixLook, amount: amount, colour: backgrounds[bgIdx].1, behind: cutMode, backdrop: cutBackdrop,
+                          cutShadow: cutShadow, under: sizeLimitIdx.map { SizeTarget.presets[$0].bytes }, side: resizeOptions[resizeIdx].1, format: format, crop: crop)
+    }
+
+    /// The same job and choices on more photos: made one after another, shown, saved together.
+    @ViewBuilder private func moreCard(_ job: Job) -> some View {
+        VStack(alignment: .leading, spacing: HandySpacing.s8) {
+            if let at = batchAt {
+                ToolProgressBar(value: at, label: "\(L("Photo")) \(min(batchOf, Int(at * Double(batchOf)) + 1)) \(L("of")) \(batchOf)")
+                Button(L("Stop")) { batchTask?.cancel() }.compactButton()
+            } else {
+                PhotosPicker(selection: $more, maxSelectionCount: Self.most, selectionBehavior: .ordered, matching: .images, photoLibrary: .shared()) {
+                    Label(L("Do the same to more photos"), systemImage: "photo.stack").frame(maxWidth: .infinity)
+                }.secondaryButton().disabled(working).accessibilityIdentifier("studio-more")
+                PickUpTo(Self.most)
+            }
+            if !batch.isEmpty {
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 3), spacing: 6) { ForEach(batch, id: \.self) { FileThumb(url: $0) } }
+                if batchAt == nil { KeepShare(batch.map(KeepItem.file), tool: "Photo Studio") }
+            }
+            if !batchNo.isEmpty { Text("\(batchNo.count) \(L("couldn't be done")): \(L(batchNo[0]))").font(HandyFont.caption).foregroundStyle(HandyColor.amber).fixedSize(horizontal: false, vertical: true) }
+        }
+        .onChange(of: more) { _, items in guard !items.isEmpty else { return }; more = []; runMore(items, job) }
+    }
+    private func runMore(_ items: [PhotosPickerItem], _ job: Job) {
+        guard Usage.hasRoom("studio", limit: Limits.freeStudioPerDay) else { return }
+        var c = choices; c.level = job == .crop
+        batch = []; batchNo = []; batchOf = items.count; batchAt = 0; working = true
+        let kind = job.kind, ready = c
+        batchTask = Task { @MainActor in
+            for (i, item) in items.enumerated() {
+                if Task.isCancelled { break }
+                let name = "\(L("Photo")) \(i + 1)"
+                if let d = await item.loadData() {
+                    switch await offMain({ await StudioJob.file(kind, d, name: name, ready) }) { case .success(let u): batch.append(u); case .failure(let n): batchNo.append(n.why) }
+                } else { batchNo.append("Couldn't open that photo.") }
+                batchAt = Double(i + 1) / Double(items.count)
+            }
+            batchAt = nil; working = false
+            if !batch.isEmpty { _ = Usage.use("studio", limit: Limits.freeStudioPerDay); HandyHaptics.success() }
         }
     }
 
     private func actionLabel(_ j: Job) -> String {
         switch j { case .listing: return "Make the listing photo"; case .profile: return "Make the profile picture"; case .fix: return "Fix the photo"
-        case .passport: return "Make passport photo"; case .cutout: return "Cut out the subject"; case .smaller: return "Make the copy" }
+        case .passport: return "Make passport photo"; case .cutout: return "Cut out the subject"; case .smaller: return "Make the copy"; case .crop: return "Crop it" }
     }
 
     // MARK: where it lands
@@ -280,77 +386,32 @@ struct StudioView: View {
         guard Usage.hasRoom("studio", limit: Limits.freeStudioPerDay) else { return }
         runTurn += 1; let turn = runTurn     // the newest tap wins; an older job that ends later changes nothing
         working = true; errorText = nil; output = nil; changed = []
-        let market = ImageStudio.markets[marketIdx], sh = shadow, pbg = profileBG, up = enhanceUpscale, lk = fixLook, bg = backgrounds[bgIdx].1, cm = cutMode, backdrop = cutBackdrop, cs = cutShadow
-        let rIdx = resizeIdx, sIdx = sizeLimitIdx, fmt = format
+        let c = choices, kind = j.kind, bytes = originalBytes, st = stamp
         Task { @MainActor in
-            defer { if turn == runTurn { working = false } }
-            switch j {
-            case .listing:
-                guard let cut = await Task.detached(priority: .userInitiated) { ImageStudio.cutout(src) }.value,
-                      let img = await Task.detached(priority: .userInitiated) { ImageStudio.listing(cut, market: market, shadow: sh) }.value
-                else { if turn == runTurn { errorText = "Couldn't find the product. Try a photo with the item clearly in front." }; return }
-                guard turn == runTurn else { return }
-                preview = img
-                changed = ["Background removed and replaced with pure white", "Centred and filling \(Int(market.fill * 100))% of a square", "\(Int(market.side)) × \(Int(market.side)) px for \(market.name)"] + (sh ? ["Soft shadow so it sits on the surface"] : [])
-                if let d = await Task.detached(priority: .userInitiated) { img.jpegData(compressionQuality: 0.92) }.value, turn == runTurn { output = .jpg(d) }
-            case .profile:
-                guard let img = await Task.detached(priority: .userInitiated) { ImageStudio.profile(src, background: pbg) }.value
-                else { if turn == runTurn { errorText = "No face found. Try a photo where your face is clear and facing the camera." }; return }
-                guard turn == runTurn else { return }
-                let close = await Task.detached(priority: .userInitiated) { ImageStudio.takenTooClose(src) }.value
-                guard turn == runTurn else { return }
-                preview = img
-                changed = [close ? "This photo was taken very close, so there's little room around the face. Step back for more." : "Face centred with room above the head", "Square 1080 × 1080 — fits Instagram, LinkedIn, WhatsApp and Slack"] + (pbg == .blur ? ["Background softly blurred"] : pbg == .plain ? ["Background replaced with a plain colour"] : [])
-                if let d = await Task.detached(priority: .userInitiated) { img.jpegData(compressionQuality: 0.92) }.value, turn == runTurn { output = .jpg(d) }
-            case .fix:
-                guard let img = await Task.detached(priority: .userInitiated) { ImageStudio.enhance(src, upscale: up, look: lk) }.value
-                else { if turn == runTurn { errorText = "Couldn't fix this photo. Try another image." }; return }
-                guard turn == runTurn else { return }
-                preview = img
-                let c = await Task.detached(priority: .userInitiated) { ImageStudio.changes(from: src, to: img) }.value
-                changed = (c.isEmpty ? ["Light clean-up — this photo was already well exposed"] : c + ["Shadows opened up, noise smoothed, detail sharpened"]) + (lk == .natural ? [] : ["\(lk.title) look"])
-                if let d = await Task.detached(priority: .userInitiated) { img.jpegData(compressionQuality: 0.95) }.value, turn == runTurn { output = .jpg(d) }
-            case .cutout:
-                guard let cut = await Task.detached(priority: .userInitiated) { ImageStudio.cutout(src) }.value else { if turn == runTurn { errorText = "Couldn't find a clear subject. Try a photo with a distinct foreground." }; return }
-                if cm != 0, let back = cm == 2 ? backdrop : src {
-                    let img = await Task.detached(priority: .userInitiated) {
-                        ImageStudio.composite(cut, onImage: cm == 1 ? ImageStudio.blurred(back.resized(maxDimension: 1600), radius: 28) : back, shadow: cs)
-                    }.value
-                    guard turn == runTurn else { return }
-                    preview = img; changed = [cm == 1 ? "The scene softly blurred behind the subject" : "Placed on your own photo"] + (cs ? ["Soft shadow so it sits in the scene"] : [])
-                    if let d = await Task.detached(priority: .userInitiated) { img.jpegData(compressionQuality: 0.92) }.value, turn == runTurn { output = .jpg(d) }
-                } else if let bg {
-                    let img = await Task.detached(priority: .userInitiated) { ImageStudio.composite(cut, on: bg) }.value
-                    guard turn == runTurn else { return }
-                    preview = img; changed = ["Background replaced"]
-                    if let d = await Task.detached(priority: .userInitiated) { img.jpegData(compressionQuality: 0.92) }.value, turn == runTurn { output = .jpg(d) }
-                } else {
-                    guard turn == runTurn else { return }
-                    preview = cut; changed = ["Background removed — see-through"]
-                    if let d = await Task.detached(priority: .userInitiated) { cut.pngData() }.value, turn == runTurn { output = .png(d) }
-                }
-            case .smaller:
-                if let sIdx {
-                    guard let d = await SizeTarget.image(src, targetBytes: SizeTarget.presets[sIdx].bytes) else { if turn == runTurn { errorText = "Couldn't get under that size without ruining it. Try a larger limit." }; return }
-                    guard turn == runTurn else { return }
-                    preview = BigPhoto.open(d); output = .jpg(d)
-                    changed = ["\(SizeTarget.format(originalBytes)) → \(SizeTarget.format(d.count))"]
-                } else {
-                    let dim = resizeOptions[rIdx].1
-                    let r = await Task.detached(priority: .userInitiated) { () -> (UIImage, Data?) in
-                        let img = src.resized(maxDimension: dim)
-                        return (img, ImageStudio.encode(img, as: fmt, quality: 0.9))
-                    }.value
-                    guard let d = r.1 else { if turn == runTurn { errorText = "This phone can't write \(fmt.rawValue)." }; return }
-                    guard turn == runTurn else { return }
-                    preview = r.0
-                    switch fmt { case .jpg: output = .jpg(d); case .png: output = .png(d); case .heic: output = .heic(d) }
-                    changed = ["Longest side \(Int(dim)) px, \(fmt.rawValue)", "\(SizeTarget.format(originalBytes)) → \(SizeTarget.format(d.count))"]
-                }
-            case .passport: return
+            nonisolated(unsafe) let stampNow = st
+            let r = await offMain { await StudioJob.make(kind, src, bytes: bytes, stamp: stampNow, c) }
+            guard turn == runTurn else { return }
+            switch r {
+            case .failure(let n): errorText = n.why
+            case .success(let m):
+                preview = m.image; changed = m.changed
+                output = m.ext == "png" ? .png(m.data) : m.ext == "heic" ? .heic(m.data) : .jpg(m.data)
+                _ = Usage.use("studio", limit: Limits.freeStudioPerDay); HandyHaptics.success()
             }
-            if turn == runTurn, output != nil { _ = Usage.use("studio", limit: Limits.freeStudioPerDay); HandyHaptics.success() }
+            working = false
         }
+    }
+}
+
+/// A finished picture from its file, small, off the main thread; tap it to see it in full.
+struct FileThumb: View {
+    let url: URL
+    @State private var img: UIImage?
+    var body: some View {
+        Color.clear.aspectRatio(1, contentMode: .fit)
+            .overlay { if let img { Image(uiImage: img).resizable().scaledToFill() } else { HandyColor.surface } }
+            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous)).opensFullSize(img)
+            .task(id: url) { let u = url; img = await Task.detached(priority: .utility) { (try? Data(contentsOf: u)).flatMap { BigPhoto.open($0, limit: 4_000_000) } }.value }
     }
 }
 

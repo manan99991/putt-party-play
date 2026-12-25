@@ -150,6 +150,47 @@ enum Identifier {
         return .object
     }
 
+    /// A useful next step on the web or in Maps, chosen by what the thing is. The same ones wherever a thing is named.
+    struct Step: Identifiable, Equatable { let title: String; let icon: String; let url: URL; var id: String { title } }
+    static func steps(_ label: String, text: String? = nil, barcode: String? = nil) -> [Step] {
+        func web(_ q: String) -> URL? { q.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed).flatMap { URL(string: "https://www.google.com/search?q=\($0)") } }
+        func maps(_ q: String) -> URL? { q.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed).flatMap { URL(string: "https://maps.apple.com/?q=\($0)") } }
+        func step(_ t: String, _ i: String, _ u: URL?) -> [Step] { u.map { [Step(title: t, icon: i, url: $0)] } ?? [] }
+        switch categoryFor(label, animal: false, barcode: barcode != nil) {
+        case .plant:   return step("Care & is it pet-safe", "leaf", web("\(label) plant care toxic to pets"))
+        case .animal:  return step("About this breed", "pawprint", web("\(label) breed facts temperament"))
+        case .food:    return step("What it is & recipe", "fork.knife", web("\(label) recipe"))
+        case .product: return step("Where to buy", "cart", web([text, label].compactMap { $0 }.joined(separator: " ") + " buy price")) + (barcode.flatMap { $0.isEmpty ? nil : step("Look up barcode", "barcode", web($0)) } ?? [])
+        case .vehicle: return step("About this", "car", web([text, label].compactMap { $0 }.joined(separator: " ")))
+        case .place:   return step("Open in Maps", "map", maps(label)) + step("Facts", "info.circle", web(label))
+        case .money:   return step("Identify & value", "dollarsign.circle", web("\(label) value"))
+        case .art:     return step("About this work", "paintpalette", web(label))
+        case .object:  return []
+        }
+    }
+
+    /// The thing under a finger: the smallest thing found around that point, with a little room; else a square round it. Parts of the
+    /// picture, 0…1 from the top left.
+    static func area(at p: CGPoint, things: [CGRect]) -> CGRect {
+        let whole = CGRect(x: 0, y: 0, width: 1, height: 1)
+        if let t = things.filter({ $0.contains(p) && $0.width * $0.height >= 0.01 && $0.width * $0.height < 0.8 }).min(by: { $0.width * $0.height < $1.width * $1.height }) {
+            return t.insetBy(dx: -t.width * 0.08, dy: -t.height * 0.08).intersection(whole)
+        }
+        let s = 0.42; return CGRect(x: max(0, min(1 - s, p.x - s / 2)), y: max(0, min(1 - s, p.y - s / 2)), width: s, height: s)
+    }
+    static func things(_ cg: CGImage) -> [CGRect] {
+        let o = VNGenerateObjectnessBasedSaliencyImageRequest(), r = VNDetectRectanglesRequest(); r.maximumObservations = 8; r.minimumSize = 0.12
+        try? VNImageRequestHandler(cgImage: cg).look([o]); try? VNImageRequestHandler(cgImage: cg).look([r])
+        let boxes = ((o.results?.first as? VNSaliencyImageObservation)?.salientObjects ?? []).map(\.boundingBox) + (r.results ?? []).map(\.boundingBox)
+        return boxes.map { CGRect(x: $0.minX, y: 1 - $0.maxY, width: $0.width, height: $0.height) }
+    }
+    static func part(_ image: UIImage, at p: CGPoint) -> (image: UIImage, area: CGRect)? {
+        guard let cg = image.normalizedUp().cgImage else { return nil }
+        let a = area(at: p, things: things(cg)), W = CGFloat(cg.width), H = CGFloat(cg.height)
+        guard let c = cg.cropping(to: CGRect(x: a.minX * W, y: a.minY * H, width: a.width * W, height: a.height * H).integral) else { return nil }
+        return (UIImage(cgImage: c), a)
+    }
+
     // MARK: - Pieces
 
     /// A TV or monitor in the picture, found by its shape: the biggest wide rectangle that is TV-proportioned (about

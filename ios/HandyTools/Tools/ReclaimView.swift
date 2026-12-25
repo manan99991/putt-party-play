@@ -23,6 +23,9 @@ struct ReclaimView: View {
     @State private var stage: Stage = .start
     @State private var scanned = 0
     @State private var found: [Item] = []
+    @State private var only = 0          // 0 both, 1 videos, 2 photos
+    @State private var strength = VideoStrength.same
+    private var shown: [Item] { only == 0 ? found : found.filter { $0.isVideo == (only == 1) } }
     @State private var picked = Set<String>()
     @State private var made: [Shrinker.Made] = []
     @State private var skipped = 0
@@ -100,22 +103,27 @@ struct ReclaimView: View {
                 Button(L("Look again")) { find() }.compactButton()
             } else {
                 HStack {
-                    Text("\(found.count) \(L("items")) · \(Shrinker.size(found.reduce(0) { $0 + $1.bytes })) \(L("in all"))").font(HandyFont.bodyStrong)
+                    Text("\(shown.count) \(L("items")) · \(Shrinker.size(shown.reduce(0) { $0 + $1.bytes })) \(L("in all"))").font(HandyFont.bodyStrong)
                     Spacer()
+                }
+                if found.contains(where: \.isVideo), found.contains(where: { !$0.isVideo }) {
+                    Segments(L("Show"), selection: $only) { Text(L("All")).tag(0); Text(L("Videos")).tag(1); Text(L("Photos")).tag(2) }
+                        .accessibilityIdentifier("reclaim-only").onChange(of: only) { _, _ in pickBiggest(20) }
                 }
                 // The one-tap picks and the Shrink button sit right here, above the long list, so a 200-item scan never
                 // buries the controls (the lesson from Shrink Videos, 11 Dec).
                 HStack(spacing: HandySpacing.s8) {
                     chip("Biggest 20", on: isBiggest(20)) { pickBiggest(20) }.accessibilityIdentifier("reclaim-biggest20")
                     chip("Biggest 50", on: isBiggest(50)) { pickBiggest(50) }.accessibilityIdentifier("reclaim-biggest50")
-                    Button(L(picked.count == found.count ? "Pick none" : "Pick all")) { picked = picked.count == found.count ? [] : Set(found.map(\.id)) }
+                    Button(L(picked.count == shown.count ? "Pick none" : "Pick all")) { picked = picked.count == shown.count ? [] : Set(shown.map(\.id)) }
                         .font(HandyFont.caption.weight(.semibold)).frame(minHeight: 44)
                 }
-                Text("\(picked.count) \(L("picked")) · \(Shrinker.size(found.filter { picked.contains($0.id) }.reduce(0) { $0 + $1.bytes }))")
+                Text("\(picked.count) \(L("picked")) · \(Shrinker.size(shown.filter { picked.contains($0.id) }.reduce(0) { $0 + $1.bytes }))")
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                if shown.contains(where: { $0.isVideo && picked.contains($0.id) }) { StrengthPicker(strength: $strength, bytes: shown.filter { $0.isVideo && picked.contains($0.id) }.reduce(0) { $0 + $1.bytes }) }
                 shrinkButton
                 VStack(alignment: .leading, spacing: HandySpacing.s8) {
-                    ForEach(found) { it in
+                    ForEach(shown) { it in
                         Button { if picked.contains(it.id) { picked.remove(it.id) } else { picked.insert(it.id) } } label: {
                             HStack(spacing: HandySpacing.s12) {
                                 Image(systemName: picked.contains(it.id) ? "checkmark.circle.fill" : "circle").font(.title3).foregroundStyle(HandyColor.accent)
@@ -132,7 +140,7 @@ struct ReclaimView: View {
                         .swipeCell(it.id, in: "reclaim-list")
                     }
                 }
-                .swipeToSelect(found.map(\.id), selected: $picked, in: "reclaim-list")
+                .swipeToSelect(shown.map(\.id), selected: $picked, in: "reclaim-list")
                 Text(L("Tip: swipe across the list to pick several at once.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
             }
         }
@@ -182,9 +190,10 @@ struct ReclaimView: View {
                         .buttonStyle(.plain).accessibilityLabel(L("Preview the new copy")).accessibilityIdentifier("reclaim-preview")
                         VStack(alignment: .leading, spacing: 2) {
                             Text("\(Shrinker.size(m.before)) → \(Shrinker.size(m.after))").font(HandyFont.bodyStrong)
-                            Text(String(format: L("%@ smaller · looks the same"), Shrinker.size(m.saving))).font(HandyFont.caption).foregroundStyle(HandyColor.success)
+                            Text(m.savingLine).font(HandyFont.caption).foregroundStyle(HandyColor.success)
                         }
                         Spacer(minLength: 0)
+                        if isVid { PlayOriginal(id: m.id) { playing = $0 } }
                     }
                     Segments("", selection: $m.keepNew) {
                         Text(L("Keep new")).tag(true)
@@ -255,7 +264,7 @@ struct ReclaimView: View {
     }
 
     private func isBiggest(_ n: Int) -> Bool {
-        let want = Set(found.prefix(min(n, found.count)).map(\.id))
+        let want = Set(shown.prefix(n).map(\.id))
         return !want.isEmpty && picked == want
     }
 
@@ -292,11 +301,12 @@ struct ReclaimView: View {
         }
     }
 
-    private func pickBiggest(_ n: Int) { picked = Set(found.prefix(min(n, found.count)).map(\.id)) }
+    private func pickBiggest(_ n: Int) { picked = Set(shown.prefix(n).map(\.id)) }
 
     private func run() {
         let chosen = found.filter { picked.contains($0.id) }
         stage = .working; made = []; skipped = 0; current = 0; progress = 0
+        let how = strength
         job = Task {
             let out: [Shrinker.Made] = await Completion.run("Free up space",
                                                             ok: { !$0.isEmpty },
@@ -304,7 +314,7 @@ struct ReclaimView: View {
                                                             open: "reclaim") {
                 let out = await BatchRun.run(chosen, atOnce: BatchRun.comfortable, weight: { Double($0.bytes) },
                                              report: { p, n in Task { @MainActor in JobLive.report(p); progress = max(progress, p); current = min(chosen.count - 1, max(current, n)) } }) { it, part in
-                    if it.isVideo { return await Shrinker.video(it.candidate, progress: part) }
+                    if it.isVideo { return await Shrinker.video(it.candidate, strength: how, progress: part) }
                     return await Shrinker.photo(it.candidate)
                 }
                 return out.compactMap { $0 }
@@ -328,7 +338,7 @@ struct ReclaimView: View {
 
     private func reset() {
         for m in made { try? FileManager.default.removeItem(at: m.file) }
-        made = []; found = []; picked = []; freed = 0; keptBoth = 0; note = nil; stage = .start
+        made = []; found = []; picked = []; only = 0; freed = 0; keptBoth = 0; note = nil; stage = .start
     }
 }
 

@@ -24,6 +24,19 @@ import UniformTypeIdentifiers
     @Published private(set) var recordSeconds: Double = 0
     @Published private(set) var videoScene: VideoScene = .everyday
     @Published private(set) var micOff = false
+    // The row under the picture
+    @Published private(set) var lenses: [CamChoice.Lens] = []
+    @Published private(set) var lens = "wide"
+    @Published private(set) var hasFront = false
+    @Published private(set) var hasFlash = false
+    /// Megapixels of the biggest photo this lens takes.
+    @Published private(set) var fullSize = 0
+    @Published var everyPixel = false
+    @Published var flash = AVCaptureDevice.FlashMode.off
+    @Published private(set) var fourK = false
+    @Published private(set) var canFourK = false
+    /// The front camera shows you as a mirror does; what's saved is the right way round.
+    nonisolated(unsafe) private var mirrored = false
     nonisolated(unsafe) private var recorder: VideoRecorder?
     private let audioOut = AVCaptureAudioDataOutput()
     private var audioInput: AVCaptureDeviceInput?
@@ -61,7 +74,6 @@ import UniformTypeIdentifiers
         session.beginConfiguration()
         session.sessionPreset = .photo
         guard let dev = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back), let input = try? AVCaptureDeviceInput(device: dev), session.canAddInput(input) else { session.commitConfiguration(); return }
-        device = dev
         session.addInput(input)
         video.videoSettings = [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA]
         video.alwaysDiscardsLateVideoFrames = true
@@ -69,9 +81,53 @@ import UniformTypeIdentifiers
         if session.canAddOutput(video) { session.addOutput(video) }
         if session.canAddOutput(photo) { session.addOutput(photo) }
         photo.maxPhotoQualityPrioritization = .quality
-        if let c = video.connection(with: .video), c.isVideoRotationAngleSupported(90) { c.videoRotationAngle = 90 }
-        if let c = photo.connection(with: .video), c.isVideoRotationAngleSupported(90) { c.videoRotationAngle = 90 }
         session.commitConfiguration()
+        findLenses(main: dev)
+        adopt(dev)
+        DispatchQueue.global().async { s.startRunning() }
+    }
+
+    // MARK: lenses
+
+    /// The lenses this phone has, widest first, then the front camera. Each is used by itself: an iPhone's joined-up camera can't be set by hand.
+    private func findLenses(main: AVCaptureDevice) {
+        let wide = Double(main.activeFormat.videoFieldOfView)
+        var out: [CamChoice.Lens] = [CamChoice.Lens(id: "wide", label: "1×", zoom: 1)]
+        for (id, type) in [("ultra", AVCaptureDevice.DeviceType.builtInUltraWideCamera), ("tele", .builtInTelephotoCamera)] {
+            guard let d = AVCaptureDevice.default(type, for: .video, position: .back) else { continue }
+            let t = CamChoice.times(Double(d.activeFormat.videoFieldOfView), main: wide)
+            out.append(CamChoice.Lens(id: id, label: CamChoice.label(t), zoom: t))
+        }
+        if !out.contains(where: { $0.zoom == 2 }), main.activeFormat.videoMaxZoomFactor >= 2 { out.append(CamChoice.Lens(id: "wide2", label: "2×", zoom: 2)) }
+        lenses = out.sorted { $0.zoom < $1.zoom }
+        hasFront = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .front) != nil
+        lens = "wide"
+    }
+
+    /// Change to another lens. The one in use stays if the new one can't be opened.
+    func use(_ id: String) {
+        guard id != lens, !recording, !accumulating, !saving, let old = session.inputs.compactMap({ $0 as? AVCaptureDeviceInput }).first(where: { $0.device.hasMediaType(.video) }) else { return }
+        let (type, side): (AVCaptureDevice.DeviceType, AVCaptureDevice.Position) = id == "ultra" ? (.builtInUltraWideCamera, .back) : id == "tele" ? (.builtInTelephotoCamera, .back) : (.builtInWideAngleCamera, id == "front" ? .front : .back)
+        guard let dev = AVCaptureDevice.default(type, for: .video, position: side) else { return }
+        if dev.uniqueID != old.device.uniqueID {
+            guard let input = try? AVCaptureDeviceInput(device: dev) else { return }
+            session.beginConfiguration()
+            session.removeInput(old)
+            let ok = session.canAddInput(input)
+            session.addInput(ok ? input : old)
+            if videoMode { setPreset(for: dev) }
+            session.commitConfiguration()
+            guard ok else { lastMessage = "That lens couldn't be opened just now."; return }
+            adopt(dev)
+            if videoMode { applyVideoScene(videoScene) }
+        }
+        lens = id
+        zoom(id == "wide2" ? 2 : 1)
+    }
+
+    /// Everything that depends on the lens in use: turning with the phone, what it can be set to, its picture sizes.
+    private func adopt(_ dev: AVCaptureDevice) {
+        device = dev; mirrored = dev.position == .front
         // Follow how the phone is actually held: landscape in -> landscape preview and landscape photos out.
         let rc = AVCaptureDevice.RotationCoordinator(device: dev, previewLayer: nil)
         rotation = rc
@@ -87,8 +143,10 @@ import UniformTypeIdentifiers
         let hiISO = max(loISO + 1, f.maxISO)
         let minDur = f.minExposureDuration.seconds, maxDur = f.maxExposureDuration.seconds
         let loSh = max(1.0 / 8000, minDur.isFinite && minDur > 0 ? minDur : 1.0 / 8000)
-        let hiSh = max(loSh * 2, min(1.0 / 2, maxDur.isFinite && maxDur > loSh ? maxDur : 1.0 / 2))
+        let hiSh = max(loSh * 2, min(1, maxDur.isFinite && maxDur > loSh ? maxDur : 1.0 / 2))
         ranges = Ranges(minISO: loISO, maxISO: hiISO, minShutter: loSh, maxShutter: hiSh, minTemp: 2500, maxTemp: 8000)
+        fullSize = CamChoice.size(f.supportedMaxPhotoDimensions, full: true).map(CamChoice.megapixels) ?? 0
+        hasFlash = dev.hasFlash
         rawSupported = !photo.availableRawPhotoPixelFormatTypes.isEmpty
         let isoNow = dev.iso.isFinite ? dev.iso : loISO
         current.iso = max(loISO, min(isoNow, hiISO))
@@ -96,10 +154,10 @@ import UniformTypeIdentifiers
         current.shutter = shNow.isFinite && shNow > 0 ? min(max(shNow, loSh), hiSh) : loSh
         // Always start fully automatic: continuous focus, exposure and white balance.
         resetToAuto()
+        if let subjectObs { NotificationCenter.default.removeObserver(subjectObs) }
         subjectObs = NotificationCenter.default.addObserver(forName: AVCaptureDevice.subjectAreaDidChangeNotification, object: dev, queue: .main) { [weak self] _ in
             Task { @MainActor in self?.refocusIfAuto() }
         }
-        DispatchQueue.global().async { s.startRunning() }
     }
 
     /// Rotate the live frames and the photo output to match the phone. Held still during a long exposure.
@@ -159,7 +217,7 @@ import UniformTypeIdentifiers
     func focus(atFrame p: CGPoint) {
         guard let d = device, (0...1).contains(p.x), (0...1).contains(p.y) else { return }
         // The sensor's own coordinates are the un-rotated landscape frame; undo the rotation we applied.
-        let q: CGPoint
+        let q: CGPoint, p = mirrored ? CGPoint(x: 1 - p.x, y: p.y) : p
         switch Int(angle.rounded()) % 360 {
         case 90:  q = CGPoint(x: p.y, y: 1 - p.x)
         case 180: q = CGPoint(x: 1 - p.x, y: 1 - p.y)
@@ -248,7 +306,7 @@ import UniformTypeIdentifiers
     private func configureVideo(mic: Bool) {
         micOff = !mic
         session.beginConfiguration()
-        if session.canSetSessionPreset(.hd1920x1080) { session.sessionPreset = .hd1920x1080 } else { session.sessionPreset = .high }
+        if let device { setPreset(for: device) }
         if mic, audioInput == nil, let m = AVCaptureDevice.default(for: .audio), let inp = try? AVCaptureDeviceInput(device: m), session.canAddInput(inp) {
             session.addInput(inp); audioInput = inp
         }
@@ -259,11 +317,24 @@ import UniformTypeIdentifiers
         applyVideoScene(videoScene)
     }
 
+    /// 4K where the lens films it and the kind of filming allows it, else Full HD.
+    private func setPreset(for d: AVCaptureDevice) {
+        canFourK = d.supportsSessionPreset(.hd4K3840x2160)
+        let want: AVCaptureSession.Preset = fourK && canFourK && CamChoice.width(fourK: true, fps: videoScene.fps) == 3840 ? .hd4K3840x2160 : .hd1920x1080
+        session.sessionPreset = session.canSetSessionPreset(want) ? want : session.canSetSessionPreset(.hd1920x1080) ? .hd1920x1080 : .high
+    }
+    func setFourK(_ on: Bool) {
+        guard !recording else { return }
+        fourK = on
+        applyVideoScene(videoScene)
+    }
+
     /// Frame rate, shutter limit and steadiness for a kind of filming.
     func applyVideoScene(_ sc: VideoScene) {
         guard !recording else { return }
         videoScene = sc
         guard let d = device else { return }
+        if videoMode { session.beginConfiguration(); setPreset(for: d); session.commitConfiguration() }
         resetToAuto()
         try? d.lockForConfiguration()
         // Pick a 1080p (or the largest ≤1080p) format that can run this fast, if the current one can't.
@@ -335,6 +406,10 @@ import UniformTypeIdentifiers
         // RAW capture only supports .speed; asking for more throws an NSInvalidArgumentException (crash).
         // Clamp to what the output supports so no combination can crash.
         let want: AVCapturePhotoOutput.QualityPrioritization = isRAW ? .speed : .quality
+        if !isRAW, let sizes = device?.activeFormat.supportedMaxPhotoDimensions, let size = CamChoice.size(sizes, full: everyPixel) {
+            photo.maxPhotoDimensions = size; settings.maxPhotoDimensions = size
+        }
+        if photo.supportedFlashModes.contains(flash) { settings.flashMode = flash }
         settings.photoQualityPrioritization = want.rawValue <= photo.maxPhotoQualityPrioritization.rawValue ? want : photo.maxPhotoQualityPrioritization
         return await withCheckedContinuation { cont in  // waits: 15 seconds, below
             continuation = cont
@@ -410,8 +485,8 @@ import UniformTypeIdentifiers
     /// One more frame into a long exposure, when one is running.
     nonisolated func average(_ ci: CIImage) {
         if accTarget > 0, accCount < accTarget {
-            // running mean: acc = acc·(n/(n+1)) + frame·(1/(n+1)); rendered small to keep it real-time
-            let small = ci.transformed(by: CGAffineTransform(scaleX: 0.5, y: 0.5))
+            // running mean: acc = acc·(n/(n+1)) + frame·(1/(n+1)), at the size the camera sends (24 Dec: it was half of it), 2560 at most to keep it real-time
+            let k = min(1, 2560 / max(ci.extent.width, ci.extent.height, 1)), small = k < 1 ? ci.transformed(by: CGAffineTransform(scaleX: k, y: k)) : ci
             let n = Double(accCount)
             var next = small
             // 22 Dec: the two weighted halves were ADDED, and adding pictures adds how solid they are as well (1 + 1 + …), so
@@ -436,7 +511,7 @@ import UniformTypeIdentifiers
         guard let pb = CMSampleBufferGetImageBuffer(sampleBuffer) else { return }
         if let r = recorder { r.appendVideo(pb, at: CMSampleBufferGetPresentationTimeStamp(sampleBuffer)) }
         let ci = CIImage(cvPixelBuffer: pb)
-        nonisolated(unsafe) let frame = ci
+        nonisolated(unsafe) let frame = mirrored ? ci.oriented(.upMirrored) : ci
         average(ci)
         Task { @MainActor in self.latest = frame }
     }

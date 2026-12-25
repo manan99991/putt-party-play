@@ -147,6 +147,41 @@ enum Animate {
         /// Fade up from black at the start. Off when the first frame must show (a film's title card: it's the
         /// picture Photos shows for the whole video).
         var fadeIn = true
+        /// How long each photo stays, chosen by the person; nil lets the style and the number of photos decide.
+        var secondsEach: Double?
+        /// Words on each photo, by its place; missing or empty means none.
+        var words: [String] = []
+    }
+
+    /// Which of the person's photos is on at a frame, and how clear its words are (they come and go with it, never over a change).
+    static func wordsAt(frame i: Int, in tl: Timeline, settings s: Settings, photos: Int) -> (photo: Int, alpha: Double)? {
+        guard !s.words.isEmpty, photos > 0, s.style != .boomerang, case .hold(let k, let u) = phase(frame: i, in: tl) else { return nil }
+        let p = k % photos
+        guard s.words.indices.contains(p), !s.words[p].trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
+        let t = u * tl.hold, soft = min(0.35, tl.hold * 0.25)
+        return (p, k == tl.count - 1 ? min(1, t / soft) : min(1, t / soft, (tl.hold - t) / soft))
+    }
+    /// The words as a picture for a frame this size: white, bold, dark edge, low but above the apps' own buttons, up to three lines.
+    static func wordsImage(_ text: String, size: CGSize) -> UIImage {
+        let f = UIGraphicsImageRendererFormat(); f.scale = 1; f.opaque = false
+        return UIGraphicsImageRenderer(size: size, format: f).image { _ in
+            let room = CGSize(width: size.width * 0.84, height: size.height * 0.22), para = NSMutableParagraphStyle(); para.alignment = .center
+            var pt = min(size.width, size.height) * 0.075
+            func attrs(_ p: CGFloat) -> [NSAttributedString.Key: Any] { [.font: UIFont.systemFont(ofSize: p, weight: .heavy), .foregroundColor: UIColor.white, .strokeColor: UIColor.black.withAlphaComponent(0.85), .strokeWidth: -4, .paragraphStyle: para] }
+            func box(_ p: CGFloat) -> CGRect { (text as NSString).boundingRect(with: CGSize(width: room.width, height: 10_000), options: [.usesLineFragmentOrigin, .usesFontLeading], attributes: attrs(p), context: nil) }
+            while pt > 8, box(pt).height > room.height { pt *= 0.92 }
+            let b = box(pt)
+            (text as NSString).draw(with: CGRect(x: (size.width - room.width) / 2, y: size.height * 0.8 - b.height, width: room.width, height: b.height + 2), options: [.usesLineFragmentOrigin, .usesFontLeading], attributes: attrs(pt), context: nil)
+        }
+    }
+    private static func drawWords(_ pictures: [Int: CGImage], frame i: Int, _ tl: Timeline, _ s: Settings, photos: Int, size: CGSize, in ctx: CGContext) {
+        guard let w = wordsAt(frame: i, in: tl, settings: s, photos: photos), let cg = pictures[w.photo] else { return }
+        ctx.saveGState(); ctx.setAlpha(CGFloat(w.alpha)); ctx.draw(cg, in: CGRect(origin: .zero, size: size)); ctx.restoreGState()
+    }
+    private static func wordPictures(_ s: Settings, size: CGSize) -> [Int: CGImage] {
+        var out: [Int: CGImage] = [:]
+        for (i, t) in s.words.enumerated() where !t.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { out[i] = wordsImage(t, size: size).cgImage }
+        return out
     }
 
     /// Smart default for how many photos were picked.
@@ -182,8 +217,8 @@ enum Animate {
         }
         let baseHold: Double = n == 1 ? 5 : (n <= 3 ? 2.6 : (n <= 8 ? 2.0 : 1.3))
         // A flipbook riffles: short rests, quick curls (photos repeat to make a loop — see `sequence`).
-        let hold = (settings.style == .flipbook ? 0.35 : baseHold) * f
-        let trans: Double
+        var hold = (settings.style == .flipbook ? 0.35 : baseHold) * f
+        var trans: Double
         switch settings.style {
         case .zoomPulse, .glitch: trans = 0.3 * f
         case .flipbook, .whoosh: trans = 0.45 * f
@@ -193,6 +228,8 @@ enum Animate {
         case .dust: trans = 1.5 * f                                         // time to see it carried away
         default: trans = 0.5 * f
         }
+        // The person's own time a photo covers its rest and its change; a short one makes the change quicker too.
+        if let each = settings.secondsEach { trans = min(trans, each * 0.45); hold = max(0.1, each - (n > 1 ? trans : 0)) }
         // With music: every photo lasts a whole number of beats, so each one arrives exactly on a beat, and the
         // video ends on one.
         if let b = settings.beat, b >= 0.25, b <= 1.5 {
@@ -242,9 +279,10 @@ enum Animate {
     /// Render the video. `scale` < 1 makes a quick low-resolution draft for the live preview.
     static func render(_ images: [UIImage], settings: Settings, scale: CGFloat = 1, fps: Int = 30,
                        progress: ((Double) -> Void)? = nil) async -> URL? {
-        let images = sequence(images, settings: settings)
+        let own = images.count, images = sequence(images, settings: settings)
         guard !images.isEmpty else { return nil }
         let size = evenSize(CGSize(width: settings.format.size.width * scale, height: settings.format.size.height * scale))
+        let words = wordPictures(settings, size: size)
         let tl = timeline(count: images.count, settings: settings, fps: fps)
         let painter = Painter(images: images, size: size, framing: settings.framing)
         painter.fadesIn = settings.fadeIn
@@ -254,6 +292,7 @@ enum Animate {
         for attempt in 0..<2 {
             if let url = await encode(size: size, fps: fps, frameCount: tl.frameCount, bitRate: bitRate, progress: progress, draw: { i, ctx in
                 painter.draw(style: style, frame: i, timeline: tl, in: ctx)
+                drawWords(words, frame: i, tl, settings, photos: own, size: size, in: ctx)
             }) { return url }
             if Task.isCancelled || attempt == 1 { break }
         }
@@ -262,7 +301,7 @@ enum Animate {
 
     /// One still frame (for thumbnails and tests).
     static func still(_ images: [UIImage], settings: Settings, at fraction: Double, scale: CGFloat = 0.25) -> UIImage? {
-        let images = sequence(images, settings: settings)
+        let own = images.count, images = sequence(images, settings: settings)
         guard !images.isEmpty else { return nil }
         let size = evenSize(CGSize(width: settings.format.size.width * scale, height: settings.format.size.height * scale))
         let tl = timeline(count: images.count, settings: settings)
@@ -273,6 +312,7 @@ enum Animate {
             let ctx = c.cgContext
             ctx.translateBy(x: 0, y: size.height); ctx.scaleBy(x: 1, y: -1)     // match the encoder's y-up space
             painter.draw(style: settings.style, frame: i, timeline: tl, in: ctx)
+            drawWords(wordPictures(settings, size: size), frame: i, tl, settings, photos: own, size: size, in: ctx)
         }
     }
 

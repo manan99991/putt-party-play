@@ -1,0 +1,45 @@
+name: Wow A
+# Group A's own compile and tests, on GitHub's Mac. Starts only when .github/wow-a changes on this branch. An empty tests.txt = compile only.
+on:
+  push:
+    branches: [tenzy-wow-a]
+    paths: ['.github/wow-a/**']
+permissions: { contents: write }
+concurrency: { group: ios-wow-a, cancel-in-progress: true }
+jobs:
+  wow:
+    runs-on: xcode-27
+    timeout-minutes: 170
+    defaults: { run: { working-directory: ios } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - run: echo "DEVELOPER_DIR=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer" >> "$GITHUB_ENV"
+      - run: xcodebuild -downloadComponent MetalToolchain || true
+      - run: bash "$GITHUB_WORKSPACE/.github/tools/xcodegen.sh" generate && xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj -scheme HandyTools -derivedDataPath DD
+      - name: Which simulator
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c '
+          import json,sys
+          d=json.load(sys.stdin)["devices"]
+          c=[x for k,v in d.items() if "iOS" in k for x in v if x["name"].startswith("iPhone")]
+          c.sort(key=lambda x:(not x["name"].startswith("iPhone 17 Pro"), not x["name"].startswith("iPhone 16 Pro"), "Duo" in x["name"] or "Fold" in x["name"], x["name"])); print(c[0]["udid"])')
+          echo "SIM_UDID=$UDID" >> "$GITHUB_ENV"
+      - name: Compile
+        timeout-minutes: 40
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: bash ../.github/wow-a-loop.sh build
+      - name: Start the simulator
+        timeout-minutes: 25
+        run: bash ../.github/wow-a-loop.sh boot
+      - name: Tests, and the next fix
+        timeout-minutes: 140
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: bash ../.github/wow-a-loop.sh loop 130 1
+      - name: What was there at the end
+        if: always()
+        timeout-minutes: 4
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          mkdir -p end; for f in gen.txt build.log now.log pub.txt out/all.log; do [ -f "$f" ] && tail -60 "$f" | cut -c1-300 > "end/$(basename $f)"; done; ps -axo etime,pcpu,command | grep -iE "xcode|swift|HandyTools|publish|git " | cut -c1-200 | head -30 > end/ps.txt
+          bash ../.github/wow-a-pub.sh end end || true

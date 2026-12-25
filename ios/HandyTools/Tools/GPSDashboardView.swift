@@ -44,6 +44,7 @@ struct GPSDashboardView: View {
     @State private var parkedAt: Date? = ParkStore.date()
     @State private var parkNote = ParkStore.note()
     @State private var copied = false
+    @State private var trips: [SavedDrive] = []
     @State private var meterEnds: Date? = ParkingMeter.endsAt.flatMap { $0 > Date() ? $0 : nil }
     @State private var meterLead = ParkingMeter.lead
     @State private var customMeter = Date().addingTimeInterval(3600)
@@ -117,9 +118,10 @@ struct GPSDashboardView: View {
                 tile("GPS ±", gps.accuracy >= 0 ? (metric ? "\(Int(gps.accuracy)) m" : "\(Int(gps.accuracy * 3.28)) ft") : "—", "scope")
             }
             tripCard
+            if !trips.isEmpty { TripsCard(trips: trips, metric: metric) { trips = TripLog.all() } }
 
             if gps.denied { LimitNote("Location access is off. Allow it in Settings for parking, your location and speed.") }
-            Text(L("Speed comes from GPS, so it lags a second and reads low under trees or between tall buildings. Trip tracking pauses when you leave the app."))
+            Text(L("Speed comes from GPS, so it lags a second and reads low under trees or between tall buildings. The trip is paused while you're in another app, and kept when you finish."))
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         }
         .sheet(isPresented: $whyAlways) {
@@ -145,7 +147,8 @@ struct GPSDashboardView: View {
             if ParkFix.ready(fixTime: gps.fixTime, accuracy: gps.accuracy, since: savingSince, now: Date()) { autoPark() }
         }
         // The HUD is a full-screen cover, which can count as leaving this page — keep GPS running under it.
-        .onDisappear { if !hud { gps.stop() } }
+        .onDisappear { if !hud { gps.stop(); keepTrip(); gps.trip.reset() } }
+        .task { trips = await Task.detached { TripLog.all() }.value }
         .onChange(of: hud) { _, on in if !on { gps.start() } }
         .onChange(of: gps.speed) { _, mps in
             let v = mps * (metric ? 3.6 : 2.23694)
@@ -170,13 +173,16 @@ struct GPSDashboardView: View {
         }.cardStyle()
     }
 
+    /// A trip worth keeping is kept by itself, when it's finished or the page is left.
+    private func keepTrip() { if let d = gps.trip.saved() { TripLog.save(d); trips.insert(d, at: 0) } }
+
     private var tripCard: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
             HStack {
                 Text(L("Trip")).font(HandyFont.bodyStrong)
                 Spacer()
                 Button { gps.trip.running.toggle() } label: { Label(L(gps.trip.running ? "Pause" : "Resume"), systemImage: gps.trip.running ? "pause.fill" : "play.fill") }.compactButton()
-                Button { gps.trip.reset() } label: { Label(L("Reset"), systemImage: "arrow.counterclockwise") }.compactButton()
+                Button { keepTrip(); gps.trip.reset() } label: { Label(L(gps.trip.distance >= TripLog.least ? "Finish" : "Reset"), systemImage: gps.trip.distance >= TripLog.least ? "flag.checkered" : "arrow.counterclockwise") }.compactButton()
             }
             HStack(spacing: HandySpacing.s8) {
                 tile("Distance", GeoFormat.distance(gps.trip.distance, metric: metric), nil)
@@ -189,8 +195,8 @@ struct GPSDashboardView: View {
 
     private func sectionHeader(_ title: String, _ subtitle: String) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(title).font(HandyFont.cardTitle)
-            Text(subtitle).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+            Text(L(title)).font(HandyFont.cardTitle)
+            Text(L(subtitle)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.top, HandySpacing.s8)
@@ -390,7 +396,7 @@ struct GPSDashboardView: View {
         VStack(spacing: 4) {
             if let icon { Image(systemName: icon).font(.nunito(size: 14)).foregroundStyle(HandyColor.accent) }
             Text(v).font(HandyFont.bodyStrong).monospacedDigit().lineLimit(1).minimumScaleFactor(0.7)
-            Text(k).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
+            Text(L(k)).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
         }
         .frame(maxWidth: .infinity).padding(.vertical, HandySpacing.s8)
         .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
@@ -607,7 +613,7 @@ final class GPSFeed: NSObject, ObservableObject, CLLocationManagerDelegate {
         Task { @MainActor in
             self.speed = sp >= 0 ? sp : 0; self.course = co; self.accuracy = acc; self.coordinate = c; self.fixTime = t
             if va >= 0 { self.altitude = alt }
-            self.trip.add(coordinate: c, speed: max(0, sp), horizontalAccuracy: acc, timestamp: t)
+            self.trip.add(coordinate: c, speed: max(0, sp), horizontalAccuracy: acc, timestamp: t, altitude: va >= 0 && va < 20 ? alt : nil)
             AutoPark.shared.saw(locs)
         }
     }

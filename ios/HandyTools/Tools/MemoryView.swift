@@ -17,6 +17,11 @@ struct MemoryView: View {
     @State private var answering = false
     @State private var searched = false
     @State private var viewing: MemoryEngine.Entry?
+    @State private var shown = 8
+    @State private var choosing = false
+    @State private var picked = Set<String>()
+    @State private var note: String?
+    @State private var gathering = false
 
     var body: some View {
         ToolPage(title: "Search My Photos", subtitle: "Ask your own photos and videos anything — by what they say (a Wi-Fi password, a confirmation number, where you parked) or what they show (you in a red dress, your dog at the beach). Read on your phone, never uploaded.") {
@@ -58,7 +63,11 @@ struct MemoryView: View {
                 if searched && results.isEmpty && !answering {
                     Text(L("Nothing matched that. Try different words — what the photo shows (a colour, an object) or text that was on it — or re-index if it's recent.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 }
-                ForEach(results) { m in resultRow(m) }
+                if !results.isEmpty { foundBar }
+                if choosing { pickGrid } else {
+                    ForEach(results.prefix(shown)) { m in resultRow(m) }
+                    if results.count > shown { Button { shown += 24 } label: { Text(LF("Show more (%d)", results.count - shown)).frame(maxWidth: .infinity) }.secondaryButton().accessibilityIdentifier("memory-more") }
+                }
 
                 if !index.entries.isEmpty {
                     HStack {
@@ -74,6 +83,50 @@ struct MemoryView: View {
         .task { await checkAuth() }
         .onDisappear { index.leftTheTool() }
         .sheet(item: $viewing) { e in MemoryImageViewer(entry: e) }
+    }
+
+    // MARK: doing something with several
+
+    private var foundBar: some View {
+        VStack(alignment: .leading, spacing: HandySpacing.s8) {
+            HStack {
+                Text("\(results.count) \(L(results.count == 1 ? "photo" : "photos"))").font(HandyFont.bodyStrong).accessibilityIdentifier("memory-count")
+                Spacer()
+                if choosing { Button(L(picked.count == results.count ? "Pick none" : "Pick all")) { picked = picked.count == results.count ? [] : Set(results.map(\.id)) }.textButton() }
+                Button(L(choosing ? "Done" : "Select")) { choosing.toggle(); if !choosing { picked = [] } }.compactButton().accessibilityIdentifier("memory-select")
+            }
+            if choosing {
+                HStack(spacing: HandySpacing.s8) {
+                    Button { send() } label: { HStack { if gathering { BusySpinner() }; Label("\(L("Share")) \(picked.count)", systemImage: "square.and.arrow.up") }.frame(maxWidth: .infinity) }.primaryButton().disabled(picked.isEmpty || gathering)
+                    Button { album() } label: { Label(L("Into an album"), systemImage: "rectangle.stack.badge.plus").frame(maxWidth: .infinity) }.secondaryButton().disabled(picked.isEmpty || gathering).accessibilityIdentifier("memory-album")
+                }
+            }
+            if let note { SayText(note).font(HandyFont.caption).foregroundStyle(HandyColor.accent) }
+        }
+    }
+    private var pickGrid: some View {
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 3), spacing: 6) {
+            ForEach(results) { m in
+                let on = picked.contains(m.id)
+                Button { if on { picked.remove(m.id) } else { picked.insert(m.id) } } label: {
+                    MemorySquare(id: m.id).overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(on ? HandyColor.accent : .clear, lineWidth: 3))
+                        .overlay(alignment: .topTrailing) { Image(systemName: on ? "checkmark.circle.fill" : "circle").font(.title3).foregroundStyle(on ? HandyColor.accent : .white).shadow(radius: 2).padding(5) }
+                }.buttonStyle(.plain).swipeCell(m.id, in: "memory-grid").accessibilityValue(on ? L("Picked") : "")
+            }
+        }.swipeToSelect(results.map(\.id), selected: $picked, in: "memory-grid")
+    }
+    /// The originals, in the order found.
+    private func send() {
+        let ids = results.map(\.id).filter(picked.contains); gathering = true; note = nil
+        Task {
+            let (files, missing) = await PhotoGather.files(ids); gathering = false
+            if missing > 0 { note = LF("%d couldn't be loaded from iCloud.", missing) }
+            if !files.isEmpty { SharePresenter.present(files) }
+        }
+    }
+    private func album() {
+        let ids = results.map(\.id).filter(picked.contains), name = query.trimmingCharacters(in: .whitespacesAndNewlines).prefix(40)
+        Task { note = await PhotoGather.album(String(name), ids) ? LF("%d photos are in the album “%@”.", ids.count, String(name)) : "Photos didn't make the album. Try again."; if note != nil { HandyHaptics.success() } }
     }
 
     // MARK: states
@@ -178,18 +231,18 @@ struct MemoryView: View {
     private func runSearch() {
         let q = query.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !q.isEmpty else { return }
-        searched = true; aiAnswer = nil
+        searched = true; aiAnswer = nil; shown = 8; picked = []; note = nil
         // A ready-made search (in any language) finds that kind of photo by its look; anything else by its words.
         if let kind = Self.collections.first(where: { $0.lowercased() == q.lowercased() || L($0).lowercased() == q.lowercased() }) {
-            results = MemoryEngine.collection(kind, in: index.entries, top: 30)
-            if results.isEmpty { results = MemoryEngine.search(q, in: index.entries) }
+            results = MemoryEngine.collection(kind, in: index.entries, top: 200)
+            if results.isEmpty { results = MemoryEngine.find(q, in: index.entries) }
         } else {
-            results = MemoryEngine.search(q, in: index.entries)
+            results = MemoryEngine.find(q, in: index.entries)
         }
         // A one-line answer only for a question that asks for one value (10 Dec: "Recipe" got "FA8 0260 0 1538").
         guard AIEngine.isAvailable, !results.isEmpty, MemoryEngine.asksForAValue(q) else { return }
         answering = true
-        let entries = results.map { $0.entry }
+        let entries = results.prefix(8).map { $0.entry }
         Task { @MainActor in
             let a = await MemoryEngine.answer(question: q, from: entries)
             aiAnswer = (a?.lowercased().contains("couldn't find") ?? true) || (a?.lowercased().contains("could not find") ?? true) ? nil : a
@@ -210,6 +263,16 @@ private struct MemoryThumb: View {
         .frame(width: 54, height: 72)
         .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous)).contentShape(Rectangle())
         .task(id: id) { image = await MemoryEngine.thumbnail(id: id) }
+    }
+}
+
+private struct MemorySquare: View {
+    let id: String
+    @State private var image: UIImage?
+    var body: some View {
+        Color.clear.aspectRatio(1, contentMode: .fit).overlay { if let image { Image(uiImage: image).resizable().scaledToFill() } else { HandyColor.accentSoft } }
+            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous)).contentShape(Rectangle())
+            .task(id: id) { image = await MemoryEngine.thumbnail(id: id, size: 240) }
     }
 }
 

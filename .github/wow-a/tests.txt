@@ -1,0 +1,15 @@
+# one small run a line, each published as it ends
+HandyToolsTests/WowDailyTests
+HandyToolsTests/WowShowTests
+HandyToolsTests/WowVideoTests
+HandyToolsTests/WowPhotoTests
+HandyToolsTests/ShrinkKeepsTests/testAShrunkPhotoKeepsItsHDRAndDepth
+HandyToolsTests/ShrinkKeepsTests/testALivePhotoIsNeverOfferedAsAStill
+HandyToolsTests/BeatReelTests HandyToolsTests/SynthTests
+HandyToolsTests/TrailerTests
+HandyToolsTests/SeeSayShootOutputTests
+HandyToolsTests/SpeedTests
+HandyToolsTests/StudioTests HandyToolsTests/StickerMotionTests
+HandyToolsTests/CleanerPlanTests HandyToolsTests/CleanerDuplicatesTests HandyToolsTests/SpaceRecoverTests
+HandyToolsTests/SmartRunsTests HandyToolsTests/SocialPostTests HandyToolsTests/AppBinTests
+HandyToolsTests/NightListenTests HandyToolsTests/ToolGuideTests

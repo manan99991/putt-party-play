@@ -23,6 +23,7 @@ struct ClipsPicker: View {
     @State private var picks: [PhotosPickerItem] = []
     @State private var loading: Double?
     @State private var errorText: String?
+    @State private var chosen: UUID?
 
     private let grid = Array(repeating: GridItem(.flexible(), spacing: 6), count: 4)
 
@@ -37,13 +38,27 @@ struct ClipsPicker: View {
                                 .overlay { if let t = p.thumb { Image(uiImage: t).resizable().scaledToFill() } else { HandyColor.surface } }
                                 .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                                 .contentShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                            Button { pieces.removeAll { $0.id == p.id } } label: {
+                            Button { if chosen == p.id { chosen = nil }; pieces.removeAll { $0.id == p.id } } label: {
                                 Image(systemName: "xmark.circle.fill").font(.nunito(size: 20)).foregroundStyle(.white, .black.opacity(0.55))
                             }.buttonStyle(.plain).padding(4).accessibilityLabel(L("Remove"))
                         }
+                        .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(HandyColor.accent, lineWidth: chosen == p.id ? 3 : 0))
+                        .onTapGesture { chosen = chosen == p.id ? nil : p.id }
+                        .accessibilityAddTraits(chosen == p.id ? [.isButton, .isSelected] : .isButton)
                     }
                 }
                 .accessibilityIdentifier("\(prefix)-pieces").accessibilityValue("\(pieces.count)")
+            }
+            if pieces.count > 1 {
+                if let i = pieces.firstIndex(where: { $0.id == chosen }) {
+                    HStack(spacing: HandySpacing.s8) {
+                        Button { pieces.swapAt(i, i - 1) } label: { Image(systemName: "arrow.left").frame(width: 32, height: 32) }.compactButton().disabled(i == 0)
+                            .accessibilityLabel(L("Earlier")).accessibilityIdentifier("\(prefix)-earlier")
+                        Button { pieces.swapAt(i, i + 1) } label: { Image(systemName: "arrow.right").frame(width: 32, height: 32) }.compactButton().disabled(i == pieces.count - 1)
+                            .accessibilityLabel(L("Later")).accessibilityIdentifier("\(prefix)-later")
+                        Text(String(format: L("%d of %d"), i + 1, pieces.count)).font(HandyFont.caption.monospacedDigit()).foregroundStyle(HandyColor.textSecondary)
+                    }
+                } else { Text(L("They play in this order. Tap one to move it.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
             }
             HStack(spacing: HandySpacing.s8) {
                 PhotosPicker(selection: $picks, maxSelectionCount: 12, matching: .any(of: [.videos, .images])) {
