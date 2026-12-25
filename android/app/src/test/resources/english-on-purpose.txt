@@ -75,7 +75,6 @@ Team sync Friday at 3pm in Room 4. Please send the budget to Ana by Thursday. Ca
 Signed form {date}
 
 # tools/builder/Describe.kt
-My list
 
 # tools/builder/ExtraSteps.kt
 Example article\nThe words of the page appear here, without its menus, ads or buttons.
@@ -91,7 +90,6 @@ I had a crash
 I'm color blind
 
 # tools/builder/PlanFill.kt
-My list
 
 # tools/builder/PlanModel.kt
 You turn a request into steps for an app. Answer with step ids only, one per line, in order. Use only these ids. If they can't do the whole request, answer NONE.\n
