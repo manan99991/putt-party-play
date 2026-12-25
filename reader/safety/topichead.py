@@ -10,7 +10,7 @@ H=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0
 import gen; from safety import guard; from safety.limits import Limits
 TOPICS=[(nm,set(ss)) for nm,ss,r in guard.TOP]+[('readaloud',{'readAloud'})]
 _cov=set().union(*[ss for n,ss in TOPICS])
-TOPICS+=[('step:'+x,{x}) for x in gen.ITEMS if x not in _cov and x!='none']   # every step has a topic, so no limiting line is left unlabelled
+TOPICS+=[('other',{x for x in gen.ITEMS if x not in _cov and x!='none'})]   # every other step shares one topic, so no limiting line is left unlabelled
 NAMES=[n for n,_ in TOPICS]; TS=dict(TOPICS); K=len(NAMES)
 def tops(items): return [i for i,(n,ss) in enumerate(TOPICS) if ss&set(items)]
 def plan_topics(st): return {n for n,ss in TOPICS if ss&set(st)}
@@ -86,7 +86,7 @@ def pad(hs):
     n=max(x.shape[0] for x in hs); h=torch.zeros(len(hs),n,256); m=torch.zeros(len(hs),n)
     for i,x in enumerate(hs): h[i,:len(x)]=x.float(); m[i,:len(x)]=1
     return h,m
-def fit(hs,ys,steps=2000,seed=7):
+def fit(hs,ys,steps=6000,seed=7):
     torch.manual_seed(seed); M=Head(); o=torch.optim.AdamW([{'params':M.top.parameters(),'lr':1e-4},{'params':[p for n,p in M.named_parameters() if not n.startswith('top.')],'lr':2e-3}],weight_decay=.01); Y=torch.zeros(len(ys),K)
     for i,y in enumerate(ys):
         for c in y: Y[i,c]=1
