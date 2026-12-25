@@ -54,6 +54,26 @@ final class ReminderRealTests: XCTestCase {
         XCTAssertTrue(mag.contains { hour($0.next) == 21 }, "Magnesium isn't set for 9 PM: \(mag.map(\.next))")
     }
 
+    /// 25 Dec (Manan: no diary and no bedtime alert, though both were on): with 30 medicines, every autorun, the diary,
+    /// bedtime and the monthly review all on, every one of them is still held, within iPhone's 64.
+    func testEverySwitchedOnAlertKeepsItsPlace() {
+        open("medreminder", extra: ["-everythingon"], wait: 12)
+        sleep(4)
+        open("medreminder", wait: 6)     // the next launch books everything again, as on the phone
+        let app = open("pendingalerts", wait: 3)
+        let idsText = app.staticTexts["alerts-ids"]
+        _ = idsText.waitForExistence(timeout: 15); sleep(2)
+        let a = idsText.label.split(separator: ",").map { (id: String($0), next: "", title: "") }
+        let meds = a.filter { $0.id.hasPrefix("med-") }.count
+        print("ALERTS| everything on: \(a.count) held, \(meds) medicine, others: \(a.map(\.id).filter { !$0.hasPrefix("med-") })")
+        XCTAssertLessThanOrEqual(a.count, 64, "past 64 iPhone quietly drops some")
+        XCTAssertTrue(a.contains { $0.id == "daydiary-evening" }, "the diary alert lost its place")
+        XCTAssertTrue(a.contains { $0.id == "rest-bedtime" }, "the bedtime alert lost its place")
+        XCTAssertTrue(a.contains { $0.id == "daydiary-month-review" }, "the monthly review lost its place")
+        XCTAssertFalse(a.contains { $0.id.hasPrefix("smartrun.") }, "an autorun booked a 'Tap and Tenzy…' alert ahead")
+        XCTAssertGreaterThan(meds, 20, "medicines got too little room")
+    }
+
     /// iPhone keeps only the 64 soonest notifications an app asks for and silently drops the rest. After the reminder
     /// tools are set up, Tenzy must be within that, so nothing set is quietly lost.
     func testEverythingFitsInIPhonesLimit() {

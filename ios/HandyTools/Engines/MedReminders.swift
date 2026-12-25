@@ -440,6 +440,7 @@ final class MedStore: ObservableObject {
 
     func reschedule() {
         if file.locked { return }      // a list that can't be read yet isn't an empty one: its reminders stay
+        bookNow()   // straight away with the room last measured; booked again below if the other alerts need more
         UNUserNotificationCenter.current().getPendingNotificationRequests { pending in
             let ids = Set(pending.map(\.identifier))
             let others = ids.filter { !($0.hasPrefix("med-") && !$0.hasPrefix("med-snooze")) }
@@ -447,7 +448,7 @@ final class MedStore: ObservableObject {
             let coming = [("daydiary.remind", DayDiary.reminderID), (MonthReviewNotify.onKey, MonthReviewNotify.reminderID), ("rest.bedtime.on", RestNight.id)]
                 .filter { d.bool(forKey: $0.0) && !others.contains($0.1) }.count
             let room = MedSchedule.room(others: others.count, switchedOn: coming)
-            Task { @MainActor in MedSchedule.budget = room; self.bookNow() }
+            Task { @MainActor in if room != MedSchedule.budget { MedSchedule.budget = room; self.bookNow() } }
         }
     }
 
