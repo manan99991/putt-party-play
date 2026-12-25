@@ -39,6 +39,9 @@ enum ShotLook {
             return UInt8(t / ((y1 - y0) * (x1 - x0)))
         }
     }
+    /// How much of a picture its lines of text cover (each line's share of the picture, 0…1), counted at most once over.
+    static func textShare(_ boxes: [Double]) -> Double { min(1, boxes.reduce(0, +)) }
+
     /// How alike two small grey pictures (48 x 48) are, up to 1, at the best small move and zoom of the camera.
     static func alike(_ a: [UInt8], _ b: [UInt8]) -> Double {
         guard a.count == side * side, b.count == a.count else { return 0 }

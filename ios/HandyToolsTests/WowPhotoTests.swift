@@ -168,6 +168,7 @@ final class WowPhotoTests: XCTestCase {
         let beach = try scene("scene-beach-wide"), soft = try await add(ImageStudio.blurred(beach, radius: beach.size.width * beach.scale * 0.008), 900)
         let f = await ShotFinder.run([one, two] + papers + [soft]) { _ in }
         print("DIAG|shots looked \(f.looked) unread \(f.unread) papers \(f.papers) sets \(f.sets.count) blurry \(f.blurry.count)")
+        for (n, i) in [("street", street), ("beach", beach)] { if let cg = i.cgImage { print("DIAG|shots \(n) paper \(ShotFinder.isPaper(cg))") } }
         XCTAssertEqual(f.looked, 5); XCTAssertEqual(f.sets.map { Set($0.items.map(\.id)) }, [[one.localIdentifier, two.localIdentifier]]); XCTAssertEqual(f.blurry.map(\.id), [soft.localIdentifier])
     }
     func testAScreenRecordingIsKnownByItsName() { XCTAssertTrue(PhotoCleaner.isScreenRecording("RPReplay_Final1735000000.MP4")); XCTAssertFalse(PhotoCleaner.isScreenRecording("IMG_2210.MOV")) }
