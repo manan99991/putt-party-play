@@ -34,3 +34,4 @@ Each line: what failed, why, the rule now (and the check that enforces it).
 9. A test read the alarm list in the instant after an update and saw it empty · Android clears and Tenzy sets alarms again a moment later · the update check watches for a minute and counts what's still to come · in `android-device.yml` upgrade job.
 - iPhone 15. A `//` comment added in the middle of a one-line `let a = …, b = …` swallowed `b` and broke the full check's compile -> comments go on their own line above; a test-only edit is compiled in a short run before a full check is started.
 - iPhone 16. Trim tried three ways a minute each on a file that gives nothing (3.4 min) -> once a file has stood still, a tool doesn't try it again another way; the page names the file.
+- iPhone 17. The name finder sometimes takes the greeting with the name ("Hi Ana"), so Text Studio called "Hi" a lost fact -> names are compared without greeting words.

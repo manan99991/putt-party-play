@@ -49,7 +49,9 @@ enum TextCompare {
         take(#"\b\d{1,2}(?:[:.]\d{2})?\s?(?:am|pm|a\.m\.|p\.m\.|uhr|h)\b"#)
         take(#"[$£€₹¥]\s?\d[\d.,]*|\b\d[\d.,:/-]*%?"#)
         take(#"\b(?:mon|tues|wednes|thurs|fri|satur|sun)day\b|\b(?:january|february|march|april|june|july|august|september|october|november|december)\b(?:\s+\d{1,2})?"#)
-        PDFRedactor.names(in: [old]).forEach(add)
+        // A name as the name alone: the name finder sometimes takes the greeting with it ("Hi Ana"), and "Hi" was then called lost.
+        let greet: Set<String> = ["hi", "hello", "hey", "dear", "hola", "bonjour", "hallo", "ciao", "olá", "ola", "namaste"]
+        PDFRedactor.names(in: [old]).map { n in n.split(separator: " ").filter { !greet.contains($0.lowercased()) }.joined(separator: " ") }.filter { !$0.isEmpty }.forEach(add)
         return out
     }
 
