@@ -1,21 +1,21 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.StickerManyOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.LastPictureOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=1
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.StickerManyOnDeviceTest:
-INSTRUMENTATION_STATUS: test=tenTimesWithoutTheTestTool
+com.handytools.app.LastPictureOnDeviceTest:
+INSTRUMENTATION_STATUS: test=nothingIsLostAtTheEnd
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.StickerManyOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.LastPictureOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=1
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=tenTimesWithoutTheTestTool
+INSTRUMENTATION_STATUS: test=nothingIsLostAtTheEnd
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 51.65
+Time: 117.87
 
 OK (1 test)
 
