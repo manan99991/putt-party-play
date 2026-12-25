@@ -380,6 +380,20 @@ class JoinedFaultsOnDeviceTest {
         open?.close(); inst.runOnMainSync { com.handytools.app.tools.ToolInbox.give(ctx, "fileviewer", listOf(Share.address(ctx, none))) }; page("fileviewer"); until { says("This file is empty") }; assertFalse(says("Hex"))
     }
 
+    /** A file is what its first bytes say, not its name: an MP4 called .webm or .bin is a video, a JPEG called .pdf is a photo, an MP3 called .dat is sound. No hex on the page. */
+    @Test fun mislabelledFilesOpenAsWhatTheyAre() {
+        val room = File(ctx.cacheDir, "joined").also { it.mkdirs() }
+        fun copy(asset: String, to: String) = File(room, to).also { f -> inst.context.assets.open("tools-a/$asset").use { i -> f.outputStream().use { i.copyTo(it) } } }
+        val webm = copy("dated.mp4", "clip.webm"); val bin = copy("dated.mp4", "clip.bin"); val pdf = copy("menu.jpg", "menu.pdf")
+        val mp3 = File(room, "song.dat").also { it.writeBytes(byteArrayOf(0x49, 0x44, 0x33, 4, 0, 0, 0, 0, 0, 0) + ByteArray(64)) }
+        val said = listOf(webm, bin, pdf, mp3).map { f -> com.handytools.app.tools.power.FileArrivals.mimeOf(ctx, Share.address(ctx, f)) }
+        assertEquals("by content, not the name", listOf("video/mp4", "video/mp4", "image/jpeg", "audio/mpeg"), said)
+        inst.runOnMainSync { com.handytools.app.tools.ToolInbox.give(ctx, "fileviewer", listOf(Share.address(ctx, bin))) }; page("fileviewer"); until { says("MP4 video") }
+        assertFalse("no hex on the page", says("Hex") || tag("viewer-unknown")); Shots.save("joined-mislabelled-video")
+        open?.close(); inst.runOnMainSync { com.handytools.app.tools.ToolInbox.give(ctx, "fileviewer", listOf(Share.address(ctx, pdf))) }; page("fileviewer"); until { says("JPEG image") }; Shots.save("joined-mislabelled-photo")
+        open?.close(); send(webm, type = "video/webm"); until { says("Play it here") }; Shots.save("joined-mislabelled-share")
+    }
+
     /** Home as someone without Pro sees it: no word on it is broken in two, with the Pro mark on ("Medi / cines"). */
     @Test fun homeKeepsItsWordsWholeWithoutPro() {
         val b = HandyApp.instance.billing; val was = b.isPremium.value; b.setPreviewPremium(false)

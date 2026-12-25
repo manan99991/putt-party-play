@@ -860,41 +860,14 @@ private fun DocRenderer(uri: Uri) {
 
 @Composable
 private fun BinaryRenderer(uri: Uri, name: String) {
-    val ctx = LocalContext.current
-    var showStrings by remember(uri) { mutableStateOf(false) }
-    var hex by remember(uri) { mutableStateOf<String?>(null) }
-    var strings by remember(uri) { mutableStateOf<List<String>?>(null) }
-    var hashes by remember(uri) { mutableStateOf<Map<String, String>?>(null) }
-    var computing by remember(uri) { mutableStateOf(false) }
-    LaunchedEffect(uri) {
-        hex = withContext(Dispatchers.IO) { FileViewer.hexDump(ctx, uri) }
-        strings = withContext(Dispatchers.IO) { FileViewer.strings(ctx, uri) }
-    }
-    com.handytools.app.ui.ChipFlow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        HChip("Hex", !showStrings) { showStrings = false }
-        HChip("Strings", showStrings) { showStrings = true }
-    }
-    Spacer(Modifier.height(8.dp))
-    if (!showStrings) {
-        val h = hex
-        if (h == null) com.handytools.app.ui.Coming() else MonoPanel(h, fit = true)
-    } else {
-        val s = strings
-        if (s == null) com.handytools.app.ui.Coming()
-        else MonoPanel(if (s.isEmpty()) "(no printable strings found)" else s.joinToString("\n"))
-    }
+    // 25 Dec: no hex or byte strings on a page people see. Plain words, and the ways on: Open with (above) or ask for it.
+    HCard(Modifier.fillMaxWidth().testTag("viewer-unknown")) { Column(Modifier.padding(14.dp)) {
+        Text(com.handytools.app.I18n.t("Tenzy can't show this kind of file yet."), style = MaterialTheme.typography.bodyMedium, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold)
+        Spacer(Modifier.height(4.dp))
+        Text(com.handytools.app.I18n.t("Tap Open with to use another app on your phone."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+    } }
     Spacer(Modifier.height(10.dp))
     AskForType(name)
-    Spacer(Modifier.height(10.dp))
-    val hh = hashes
-    if (hh == null) {
-        HSecondaryButton(if (computing) "Computing…" else "Compute checksums", enabled = !computing) {
-            computing = true
-        }
-        if (computing) LaunchedEffect(Unit) { hashes = withContext(Dispatchers.IO) { FileViewer.hashes(ctx, uri) }; computing = false }
-    } else {
-        HCard(Modifier.fillMaxWidth()) { Column(Modifier.padding(14.dp)) { hh.forEach { kv(it.key, it.value) } } }
-    }
 }
 
 /* ---------------- tiny shared row ---------------- */

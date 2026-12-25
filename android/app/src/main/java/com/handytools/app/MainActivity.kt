@@ -461,6 +461,8 @@ class MainActivity : ComponentActivity() {
     /** The type of a shared file: what the sending app said, or what the phone knows about the file. */
     private fun sharedType(i: Intent?): String? {
         if (i?.action != Intent.ACTION_SEND) return null
+        // 25 Dec: what the file is comes from its first bytes, not its name or the sender's type (an MP4 called .webm is a video).
+        extractFileUri(i)?.let { u -> runCatching { com.handytools.app.tools.power.FileArrivals.mimeOf(this, u) }.getOrNull()?.takeIf { it != "application/octet-stream" }?.let { return it } }
         val said = i.type?.takeIf { !it.endsWith("/*") && it != "*/*" }
         return said ?: extractFileUri(i)?.let { runCatching { contentResolver.getType(it) }.getOrNull() } ?: i.type
     }

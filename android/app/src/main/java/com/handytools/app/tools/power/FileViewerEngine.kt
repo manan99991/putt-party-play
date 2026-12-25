@@ -106,6 +106,12 @@ object FileViewer {
                 return Meta(name, size, declared.takeIf { it.startsWith("video/") } ?: "video/*", Kind.VIDEO, LegacyVideo.kindName(ext), null)
         }
 
+        // 25 Dec: sound and video by their first bytes too (an MP4 called .webm or .bin, an MP3 called .dat), before the name is trusted.
+        FileSniff.corrected(declared, h).let { m ->
+            if (m.startsWith("video/") && (FileSniff.mime(h) != null || FileSniff.isMp4(h))) return Meta(name, size, m, Kind.VIDEO, videoLabel(m), null)
+            if (m.startsWith("audio/") && FileSniff.mime(h) != null) return Meta(name, size, m, Kind.AUDIO, audioLabel(m), null)
+            if (m.startsWith("image/") && FileSniff.mime(h) != null) return img(ctx, uri, name, size, m, m.substringAfter('/').uppercase() + " image")
+        }
         if (ext == "tar" || isTar(header(ctx, uri, 512))) return archive(ctx, uri, name, size, "application/x-tar", "TAR archive")
 
         // --- by declared MIME / extension ---
@@ -750,4 +756,7 @@ object FileViewer {
         "gitignore", "lua", "swift", "dart", "scala", "pl", "r", "ada", "ahk", "as", "aspx", "bas", "bicep",
         "coffee", "cs", "f", "for", "f90", "haml", "lisp", "m", "makefile", "mk", "nim", "nsi", "pas", "ps1",
         "tcl", "vb", "wat", "xq", "xquery")
+
+    private fun videoLabel(m: String) = when (m) { "video/mp4" -> "MP4 video"; "video/quicktime" -> "MOV video"; "video/webm" -> "WebM video"; "video/x-matroska" -> "MKV video"; "video/x-msvideo" -> "AVI video"; else -> "Video" }
+    private fun audioLabel(m: String) = when (m) { "audio/mpeg" -> "MP3 audio"; "audio/mp4" -> "M4A audio"; "audio/wav" -> "WAV audio"; "audio/flac" -> "FLAC audio"; "audio/ogg" -> "OGG audio"; "audio/amr" -> "AMR audio"; else -> "Audio" }
 }

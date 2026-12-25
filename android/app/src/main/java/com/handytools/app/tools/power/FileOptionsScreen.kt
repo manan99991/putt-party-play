@@ -120,9 +120,7 @@ object FileArrivals {
     fun mimeOf(ctx: Context, u: Uri): String = seen.getOrPut(u) { look(ctx, u) }
     private fun look(ctx: Context, u: Uri): String {
         val head = runCatching { ctx.contentResolver.openInputStream(u)?.use { s -> val b = ByteArray(48); var n = 0; while (n < b.size) { val r = s.read(b, n, b.size - n); if (r < 0) break; n += r }; b.copyOf(n) } }.getOrNull()
-        head?.let { FileSniff.mime(it) }?.let { return it }
-        val said = said(ctx, u)
-        return if (head != null && FileSniff.isMp4(head) && !said.startsWith("video/") && !said.startsWith("audio/")) "video/mp4" else said
+        return FileSniff.corrected(said(ctx, u), head)
     }
     private fun said(ctx: Context, u: Uri): String {
         mimes[u]?.let { return it }

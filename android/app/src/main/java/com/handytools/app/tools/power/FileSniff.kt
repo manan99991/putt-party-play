@@ -28,10 +28,23 @@ object FileSniff {
             }
             at(0, "ID3") || (b(0) == 0xFF && b(1) in setOf(0xFB, 0xF3, 0xF2)) -> "audio/mpeg"
             at(0, "fLaC") -> "audio/flac"
+            at(0, "OggS") -> "audio/ogg"
+            b(0) == 0x1A && b(1) == 0x45 && b(2) == 0xDF && b(3) == 0xA3 -> if (String(h, Charsets.ISO_8859_1).contains("webm")) "video/webm" else "video/x-matroska"
             at(0, "#!AMR") -> "audio/amr"
             else -> null
         }
     }
     /** An MP4 with no word from the sender or the phone is a video. */
+    /** The phone's or sender's word, put right by the first bytes: an MP4 called .webm (or video/webm) is an MP4. */
+    fun corrected(said: String, h: ByteArray?): String {
+        if (h == null) return said
+        mime(h)?.let { return it }
+        if (!isMp4(h)) return said
+        return when {
+            said.startsWith("audio/") -> if (said == "audio/mp4" || said == "audio/3gpp") said else "audio/mp4"
+            said in setOf("video/mp4", "video/3gpp", "video/3gpp2", "video/quicktime") -> said
+            else -> "video/mp4"
+        }
+    }
     fun isMp4(h: ByteArray): Boolean = h.size >= 8 && String(h, 4, 4, Charsets.ISO_8859_1) == "ftyp"
 }
