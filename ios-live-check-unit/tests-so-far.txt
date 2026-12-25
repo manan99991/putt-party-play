@@ -1,60 +1,60 @@
-Test Case '-[HandyToolsTests.StampAndNameTests testPlanRoundTripsAndStandardIsSignaturePlusDate]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.StampAndNameTests testPlanSkipsRubbishClampsToThePageAndCountsAMarkOnce]' started.
-Test Case '-[HandyToolsTests.StampAndNameTests testPlanSkipsRubbishClampsToThePageAndCountsAMarkOnce]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.StampAndNameTests testSignAndSendStarterIsWiredForPaperwork]' started.
-Test Case '-[HandyToolsTests.StampAndNameTests testSignAndSendStarterIsWiredForPaperwork]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.StampAndNameTests testStampWithNothingTurnedOnSaysSo]' started.
-Test Case '-[HandyToolsTests.StampAndNameTests testStampWithNothingTurnedOnSaysSo]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.StampAndNameTests testTurningMarksOnAndOffAndMoving]' started.
-Test Case '-[HandyToolsTests.StampAndNameTests testTurningMarksOnAndOffAndMoving]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.StepRuleTests testANameMatchesTheChoicesInside]' started.
-Test Case '-[HandyToolsTests.StepRuleTests testANameMatchesTheChoicesInside]' passed (0.007 seconds).
-Test Case '-[HandyToolsTests.StepRuleTests testAPhotoStepOnEveryPageOfAPDF]' started.
-Test Case '-[HandyToolsTests.StepRuleTests testAPhotoStepOnEveryPageOfAPDF]' passed (2.449 seconds).
-Test Case '-[HandyToolsTests.StepRuleTests testAStepRunsOnlyWhenItsRuleHolds]' started.
-Test Case '-[HandyToolsTests.StepRuleTests testAStepRunsOnlyWhenItsRuleHolds]' passed (3.746 seconds).
-Test Case '-[HandyToolsTests.StepRuleTests testAToolThatCouldGetStuckIsRefused]' started.
-Test Case '-[HandyToolsTests.StepRuleTests testAToolThatCouldGetStuckIsRefused]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.StepRuleTests testDescribedConditions]' started.
-Test Case '-[HandyToolsTests.StepRuleTests testDescribedConditions]' passed (1.629 seconds).
-Test Case '-[HandyToolsTests.StepRuleTests testLineByLineKeepsTheLines]' started.
-Test Case '-[HandyToolsTests.StepRuleTests testLineByLineKeepsTheLines]' passed (0.006 seconds).
-Test Case '-[HandyToolsTests.StepRuleTests testOldAndNewToolsBothOpen]' started.
-Test Case '-[HandyToolsTests.StepRuleTests testOldAndNewToolsBothOpen]' passed (0.005 seconds).
-Test Case '-[HandyToolsTests.StepRuleTests testSaysMeansTheWholeWordHoweverItIsWritten]' started.
-Test Case '-[HandyToolsTests.StepRuleTests testSaysMeansTheWholeWordHoweverItIsWritten]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.StepRuleTests testSaysReadsAPhotoAndAPDF]' started.
-Test Case '-[HandyToolsTests.StepRuleTests testSaysReadsAPhotoAndAPDF]' passed (5.794 seconds).
-Test Case '-[HandyToolsTests.StepRuleTests testStepsRulesAndNamesAreInEveryLanguage]' started.
-Test Case '-[HandyToolsTests.StepRuleTests testStepsRulesAndNamesAreInEveryLanguage]' passed (0.155 seconds).
-Test Case '-[HandyToolsTests.StickerMotionTests testEveryMoveLoopsWithNoSeam]' started.
-Test Case '-[HandyToolsTests.StickerMotionTests testEveryMoveLoopsWithNoSeam]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.StickerMotionTests testEveryMoveMovesStaysInsideAndKeepsCornersClear]' started.
-Test Case '-[HandyToolsTests.StickerMotionTests testEveryMoveMovesStaysInsideAndKeepsCornersClear]' passed (2.935 seconds).
-Test Case '-[HandyToolsTests.StickerMotionTests testFilesPlayAsLoops]' started.
-Test Case '-[HandyToolsTests.StickerMotionTests testFilesPlayAsLoops]' passed (0.143 seconds).
-Test Case '-[HandyToolsTests.StickerWordsTests testWordsFitWhatsInThePhoto]' started.
-Test Case '-[HandyToolsTests.StickerWordsTests testWordsFitWhatsInThePhoto]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.StopJobTests testASearchablePDFStops]' started.
-Test Case '-[HandyToolsTests.StopJobTests testASearchablePDFStops]' passed (4.790 seconds).
-Test Case '-[HandyToolsTests.StopJobTests testAZipStops]' started.
-Test Case '-[HandyToolsTests.StopJobTests testAZipStops]' passed (3.424 seconds).
-Test Case '-[HandyToolsTests.StopJobTests testLeftAloneTheyFinish]' started.
-Test Case '-[HandyToolsTests.StopJobTests testLeftAloneTheyFinish]' passed (7.110 seconds).
-Test Case '-[HandyToolsTests.StopJobTests testPagesToPicturesAndProtectingStop]' started.
-Test Case '-[HandyToolsTests.StopJobTests testPagesToPicturesAndProtectingStop]' passed (0.042 seconds).
-Test Case '-[HandyToolsTests.StrengthAudioTests testAQuietClipIsAsLoudAsTheOthersAndTheyFollowInOrder]' started.
-Test Case '-[HandyToolsTests.StrengthAudioTests testAQuietClipIsAsLoudAsTheOthersAndTheyFollowInOrder]' passed (0.498 seconds).
-Test Case '-[HandyToolsTests.StrengthAudioTests testARingtoneIsOneiPhoneTakes]' started.
-Test Case '-[HandyToolsTests.StrengthAudioTests testARingtoneIsOneiPhoneTakes]' passed (1.325 seconds).
-Test Case '-[HandyToolsTests.StrengthAudioTests testASongWithNoNoiseIsLeftAlone]' started.
-Test Case '-[HandyToolsTests.StrengthAudioTests testASongWithNoNoiseIsLeftAlone]' passed (0.684 seconds).
-Test Case '-[HandyToolsTests.StrengthAudioTests testAVeryLongRecordingFitsAnEmail]' started.
-Test Case '-[HandyToolsTests.StrengthAudioTests testAVeryLongRecordingFitsAnEmail]' passed (0.394 seconds).
-Test Case '-[HandyToolsTests.StrengthAudioTests testBlendedClipsOverlapWithoutAHoleOrABump]' started.
-Test Case '-[HandyToolsTests.StrengthAudioTests testBlendedClipsOverlapWithoutAHoleOrABump]' passed (0.377 seconds).
-Test Case '-[HandyToolsTests.StrengthAudioTests testFLACIsExactlyTheSameSoundAndSmaller]' started.
-Test Case '-[HandyToolsTests.StrengthAudioTests testFLACIsExactlyTheSameSoundAndSmaller]' passed (0.227 seconds).
-Test Case '-[HandyToolsTests.StrengthAudioTests testNoiseIsTakenOutFromUnderTheVoiceToo]' started.
-Test Case '-[HandyToolsTests.StrengthAudioTests testNoiseIsTakenOutFromUnderTheVoiceToo]' passed (1.513 seconds).
-Test Case '-[HandyToolsTests.StrengthAudioTests testTheMiddleCanBeCutOut]' started.
+Test Case '-[HandyToolsTests.WowEverydayTests testTheLetterItselfIsKept]' passed (0.008 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testTheMergedCardIsShownAsItWillBe]' started.
+Test Case '-[HandyToolsTests.WowEverydayTests testTheMergedCardIsShownAsItWillBe]' passed (0.014 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testThePlaceIsTakenOutAndThePicturesOwnBytesStay]' started.
+unrecognised property keyTest Case '-[HandyToolsTests.WowEverydayTests testThePlaceIsTakenOutAndThePicturesOwnBytesStay]' passed (0.190 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testTickingARepeatingBill]' started.
+Test Case '-[HandyToolsTests.WowEverydayTests testTickingARepeatingBill]' passed (0.007 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testTidyingARealContactAndPuttingItBack]' started.
+Test Case '-[HandyToolsTests.WowEverydayTests testTidyingARealContactAndPuttingItBack]' passed (0.192 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testTooBigForEmailBecomesSeveralZipsWithEveryFile]' started.
+Test Case '-[HandyToolsTests.WowEverydayTests testTooBigForEmailBecomesSeveralZipsWithEveryFile]' passed (0.112 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testWhatFixChangedIsShownAndCanBePutBack]' started.
+Test Case '-[HandyToolsTests.WowEverydayTests testWhatFixChangedIsShownAndCanBePutBack]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.WowFilesTests testARecordingKeepsItsLength]' started.
+Test Case '-[HandyToolsTests.WowFilesTests testARecordingKeepsItsLength]' passed (0.472 seconds).
+Test Case '-[HandyToolsTests.WowFilesTests testAScannedPDFKeepsEveryPageAndGetsSmaller]' started.
+Test Case '-[HandyToolsTests.WowFilesTests testAScannedPDFKeepsEveryPageAndGetsSmaller]' passed (0.343 seconds).
+Test Case '-[HandyToolsTests.WowFilesTests testAVideoWithSoundAndTheOriginalIsRecoverable]' started.
+Test Case '-[HandyToolsTests.WowFilesTests testAVideoWithSoundAndTheOriginalIsRecoverable]' passed (43.550 seconds).
+Test Case '-[HandyToolsTests.WowFilesTests testOnlyBigFilesAreFound]' started.
+Test Case '-[HandyToolsTests.WowFilesTests testOnlyBigFilesAreFound]' passed (0.014 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testADayKeepsItsShadeWordsAndDoings]' started.
+Test Case '-[HandyToolsTests.WowLifeTests testADayKeepsItsShadeWordsAndDoings]' passed (0.021 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testHowLongTheCarCanStay]' started.
+Test Case '-[HandyToolsTests.WowLifeTests testHowLongTheCarCanStay]' passed (0.006 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testMoreEnglishWording]' started.
+Test Case '-[HandyToolsTests.WowLifeTests testMoreEnglishWording]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testOnlyAClearPatternIsSaid]' started.
+Test Case '-[HandyToolsTests.WowLifeTests testOnlyAClearPatternIsSaid]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testPricesGoUpAndComeBackRounded]' started.
+Test Case '-[HandyToolsTests.WowLifeTests testPricesGoUpAndComeBackRounded]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testRhythmCurrencyAndARiseAreRead]' started.
+Test Case '-[HandyToolsTests.WowLifeTests testRhythmCurrencyAndARiseAreRead]' passed (0.017 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testRhythms]' started.
+Test Case '-[HandyToolsTests.WowLifeTests testRhythms]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testSignsInOtherLanguages]' started.
+Test Case '-[HandyToolsTests.WowLifeTests testSignsInOtherLanguages]' passed (0.006 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testTermsQuestionsAreAnsweredFromTheirOwnLines]' started.
+Test Case '-[HandyToolsTests.WowLifeTests testTermsQuestionsAreAnsweredFromTheirOwnLines]' passed (0.045 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testTheNewCodesAndTheStepsAreKept]' started.
+Test Case '-[HandyToolsTests.WowLifeTests testTheNewCodesAndTheStepsAreKept]' passed (0.006 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testThePDFShowsTheGroups]' started.
+Test Case '-[HandyToolsTests.WowLifeTests testThePDFShowsTheGroups]' passed (0.014 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testTheReportHasEveryCarTheDamageAndTheSketch]' started.
+Test Case '-[HandyToolsTests.WowLifeTests testTheReportHasEveryCarTheDamageAndTheSketch]' passed (0.036 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testTheRightLetterToTheRightAddress]' started.
+Test Case '-[HandyToolsTests.WowLifeTests testTheRightLetterToTheRightAddress]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testTheSpreadsheetGoesOutAndComesBackTheSame]' started.
+Test Case '-[HandyToolsTests.WowLifeTests testTheSpreadsheetGoesOutAndComesBackTheSame]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testTheWaiterCardIsWholeInEveryLanguage]' started.
+Test Case '-[HandyToolsTests.WowLifeTests testTheWaiterCardIsWholeInEveryLanguage]' passed (0.007 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testWhatWasTypedStaysAndANewStatementOnlyAdds]' started.
+Test Case '-[HandyToolsTests.WowLifeTests testWhatWasTypedStaysAndANewStatementOnlyAdds]' passed (0.005 seconds).
+Test Case '-[HandyToolsTests.WowPDFTests testAHighlightLiesOnTheLinesTheFingerWentOver]' started.
+Test Case '-[HandyToolsTests.WowPDFTests testAHighlightLiesOnTheLinesTheFingerWentOver]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.WowPDFTests testAllPagesInOneLongPictureWithNoneLeftOut]' started.
+Test Case '-[HandyToolsTests.WowPDFTests testAllPagesInOneLongPictureWithNoneLeftOut]' passed (1.926 seconds).
+Test Case '-[HandyToolsTests.WowPDFTests testANameLeftOnAnotherPageIsPointedOut]' started.
+Test Case '-[HandyToolsTests.WowPDFTests testANameLeftOnAnotherPageIsPointedOut]' passed (2.991 seconds).
+Test Case '-[HandyToolsTests.WowPDFTests testAnUntouchedPageCannotSmuggleTheNameAlong]' started.

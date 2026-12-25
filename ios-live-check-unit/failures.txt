@@ -1,1 +1,4 @@
-passed: 1434
+passed: 1723
+	 Executed 18 tests, with 1 failure (0 unexpected) in 1.673 (1.678) seconds
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/WowEverydayTests.swift:216: error: -[HandyToolsTests.WowEverydayTests testAFactLeftOutIsPointedOut] : XCTAssertTrue failed - ["Hi Ana"]
+Test Case '-[HandyToolsTests.WowEverydayTests testAFactLeftOutIsPointedOut]' failed (0.045 seconds).

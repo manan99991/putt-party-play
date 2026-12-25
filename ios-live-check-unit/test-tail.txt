@@ -1,40 +1,40 @@
-2026-12-25 11:44:41.019882-0600 HandyTools[63892:1360094] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 11:44:41.019941-0600 HandyTools[63892:1360094] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 11:44:41.020530-0600 HandyTools[63892:1360481] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 11:44:41.020559-0600 HandyTools[63892:1360481] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-Test Case '-[HandyToolsTests.StrengthAudioTests testFLACIsExactlyTheSameSoundAndSmaller]' passed (0.227 seconds).
-Test Case '-[HandyToolsTests.StrengthAudioTests testNoiseIsTakenOutFromUnderTheVoiceToo]' started.
-2026-12-25 11:44:41.354157-0600 HandyTools[63892:1359166] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-25 11:44:41.354190-0600 HandyTools[63892:1359166] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-25 11:44:41.354211-0600 HandyTools[63892:1359166] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-25 11:44:41.354226-0600 HandyTools[63892:1359166] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-25 11:44:41.354740-0600 HandyTools[63892:1359166] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 11:44:41.354790-0600 HandyTools[63892:1359166] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 11:44:41.355330-0600 HandyTools[63892:1360504] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 11:44:41.355356-0600 HandyTools[63892:1360504] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 11:44:41.626733-0600 HandyTools[63892:1360093] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-25 11:44:41.626760-0600 HandyTools[63892:1360093] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-25 11:44:41.626791-0600 HandyTools[63892:1360093] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-25 11:44:41.626813-0600 HandyTools[63892:1360093] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-25 11:44:41.627369-0600 HandyTools[63892:1360093] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 11:44:41.627425-0600 HandyTools[63892:1360093] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 11:44:41.627995-0600 HandyTools[63892:1360481] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 11:44:41.628037-0600 HandyTools[63892:1360481] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 11:44:42.488545-0600 HandyTools[63892:1359808] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-25 11:44:42.488582-0600 HandyTools[63892:1359808] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-25 11:44:42.488609-0600 HandyTools[63892:1359808] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-25 11:44:42.488627-0600 HandyTools[63892:1359808] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-25 11:44:42.489215-0600 HandyTools[63892:1359808] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 11:44:42.489269-0600 HandyTools[63892:1359808] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 11:44:42.489861-0600 HandyTools[63892:1360504] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 11:44:42.489888-0600 HandyTools[63892:1360504] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-Test Case '-[HandyToolsTests.StrengthAudioTests testNoiseIsTakenOutFromUnderTheVoiceToo]' passed (1.513 seconds).
-Test Case '-[HandyToolsTests.StrengthAudioTests testTheMiddleCanBeCutOut]' started.
-2026-12-25 11:44:42.692717-0600 HandyTools[63892:1359626] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-25 11:44:42.692757-0600 HandyTools[63892:1359626] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-25 11:44:42.692790-0600 HandyTools[63892:1359626] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-25 11:44:42.692813-0600 HandyTools[63892:1359626] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-25 11:44:42.693397-0600 HandyTools[63892:1359626] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 11:44:42.693451-0600 HandyTools[63892:1359626] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 11:44:42.694058-0600 HandyTools[63892:1360504] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 11:44:42.694117-0600 HandyTools[63892:1360504] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+Test Case '-[HandyToolsTests.WowLifeTests testRhythmCurrencyAndARiseAreRead]' started.
+Test Case '-[HandyToolsTests.WowLifeTests testRhythmCurrencyAndARiseAreRead]' passed (0.017 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testRhythms]' started.
+Test Case '-[HandyToolsTests.WowLifeTests testRhythms]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testSignsInOtherLanguages]' started.
+Test Case '-[HandyToolsTests.WowLifeTests testSignsInOtherLanguages]' passed (0.006 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testTermsQuestionsAreAnsweredFromTheirOwnLines]' started.
+Test Case '-[HandyToolsTests.WowLifeTests testTermsQuestionsAreAnsweredFromTheirOwnLines]' passed (0.045 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testTheNewCodesAndTheStepsAreKept]' started.
+Test Case '-[HandyToolsTests.WowLifeTests testTheNewCodesAndTheStepsAreKept]' passed (0.006 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testThePDFShowsTheGroups]' started.
+Test Case '-[HandyToolsTests.WowLifeTests testThePDFShowsTheGroups]' passed (0.014 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testTheReportHasEveryCarTheDamageAndTheSketch]' started.
+Test Case '-[HandyToolsTests.WowLifeTests testTheReportHasEveryCarTheDamageAndTheSketch]' passed (0.036 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testTheRightLetterToTheRightAddress]' started.
+Test Case '-[HandyToolsTests.WowLifeTests testTheRightLetterToTheRightAddress]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testTheSpreadsheetGoesOutAndComesBackTheSame]' started.
+Test Case '-[HandyToolsTests.WowLifeTests testTheSpreadsheetGoesOutAndComesBackTheSame]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testTheWaiterCardIsWholeInEveryLanguage]' started.
+Test Case '-[HandyToolsTests.WowLifeTests testTheWaiterCardIsWholeInEveryLanguage]' passed (0.007 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testWhatWasTypedStaysAndANewStatementOnlyAdds]' started.
+Test Case '-[HandyToolsTests.WowLifeTests testWhatWasTypedStaysAndANewStatementOnlyAdds]' passed (0.005 seconds).
+Test Suite 'WowLifeTests' passed at 2026-12-25 11:54:34.623.
+	 Executed 16 tests, with 0 failures (0 unexpected) in 0.175 (0.178) seconds
+Test Suite 'WowPDFTests' started at 2026-12-25 11:54:34.623.
+Test Case '-[HandyToolsTests.WowPDFTests testAHighlightLiesOnTheLinesTheFingerWentOver]' started.
+Test Case '-[HandyToolsTests.WowPDFTests testAHighlightLiesOnTheLinesTheFingerWentOver]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.WowPDFTests testAllPagesInOneLongPictureWithNoneLeftOut]' started.
+Test Case '-[HandyToolsTests.WowPDFTests testAllPagesInOneLongPictureWithNoneLeftOut]' passed (1.926 seconds).
+Test Case '-[HandyToolsTests.WowPDFTests testANameLeftOnAnotherPageIsPointedOut]' started.
+Test Case '-[HandyToolsTests.WowPDFTests testANameLeftOnAnotherPageIsPointedOut]' passed (2.991 seconds).
+Test Case '-[HandyToolsTests.WowPDFTests testAnUntouchedPageCannotSmuggleTheNameAlong]' started.
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
