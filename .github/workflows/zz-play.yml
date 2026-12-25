@@ -18,14 +18,14 @@ jobs:
         run: |
           W="$HOME/.local/dl/zz-play"; rm -rf "$W"; mkdir -p "$W"; LOG="$W/upload.log"
           export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
-          AAB=$(ls -t "$HOME/Documents/zzzwarm"/Zzzwarm-1.0-29969667-store.aab | head -1)
+          AAB=$(ls -t "$HOME/Documents/zzzwarm"/Zzzwarm-1.0-29969847-store.aab | head -1)
           umask 077; printf '%s' "$SA_JSON" > "$W/key.json"
           {
             echo "aab: $(basename "$AAB") ($(du -h "$AAB" | cut -f1))"
             echo "fastlane: $(command -v fastlane || echo missing)"
             if command -v fastlane >/dev/null; then
               FASTLANE_SKIP_UPDATE_CHECK=1 FASTLANE_HIDE_CHANGELOG=1 fastlane run upload_to_play_store package_name:com.zzzwarm.game \
-                aab:"$AAB" track:alpha release_status:draft json_key:"$W/key.json" skip_upload_metadata:true skip_upload_images:true \
+                aab:"$AAB" track:alpha release_status:completed json_key:"$W/key.json" skip_upload_metadata:true skip_upload_images:true \
                 skip_upload_screenshots:true skip_upload_changelogs:true skip_upload_apk:true 2>&1 | grep -v -i "private_key\|BEGIN" | tail -40
               echo "fastlane exit: ${PIPESTATUS[0]}"
             else
@@ -41,7 +41,7 @@ jobs:
           e = api.edits().insert(packageName=pkg, body={}).execute()["id"]
           b = api.edits().bundles().upload(packageName=pkg, editId=e, media_body=MediaFileUpload(aab, mimetype="application/octet-stream", resumable=True, chunksize=20*1024*1024)).execute()
           print("uploaded versionCode", b["versionCode"])
-          api.edits().tracks().update(packageName=pkg, editId=e, track="alpha", body={"track": "alpha", "releases": [{"name": "1.0", "versionCodes": [str(b["versionCode"])], "status": "draft"}]}).execute()
+          api.edits().tracks().update(packageName=pkg, editId=e, track="alpha", body={"track": "alpha", "releases": [{"name": "1.0", "versionCodes": [str(b["versionCode"])], "status": "completed", "releaseNotes": [{"language": "en-US", "text": "Backup ads added, fewer ad breaks."}]}]}).execute()
           api.edits().commit(packageName=pkg, editId=e).execute(); print("committed: closed (alpha) draft 1.0")
           PY
               echo "python exit: $?"
