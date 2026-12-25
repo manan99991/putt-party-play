@@ -625,8 +625,9 @@ jobs:
         run: |
           if [ "$RUNNER_ENVIRONMENT" = "self-hosted" ]; then
             echo "TENZY_MINI=1" >> "$GITHUB_ENV"
-            mkdir -p "$RUNNER_TEMP/bin"; printf '#!/bin/bash\nexec bash "%s/.github/tools/xcodegen.sh" "$@"\n' "$GITHUB_WORKSPACE" > "$RUNNER_TEMP/bin/xcodegen"; chmod +x "$RUNNER_TEMP/bin/xcodegen"
-            echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+            # XcodeGen as the other mini jobs have it (~/.local/xcodegen, put there by xcodegen.sh); never a wrapper that calls itself.
+            bash "$GITHUB_WORKSPACE/.github/tools/xcodegen.sh" --version >/dev/null
+            command -v xcodegen >/dev/null || echo "$HOME/.local/xcodegen/bin" >> "$GITHUB_PATH"
             security list-keychains -d user | tr -d '"' | xargs > "$RUNNER_TEMP/tz-oldkc.txt"; security default-keychain -d user | tr -d '" ' > "$RUNNER_TEMP/tz-olddefault.txt"
           else
             brew install xcodegen
