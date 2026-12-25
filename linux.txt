@@ -1,43 +1,40 @@
 Building for debugging...
+[Constructing description]
 [Pre-planning 1 / 95]
 [Planning deferred tasks]
-[27 / 49] Logic
 [32 / 54] Logic
-[41 / 58]
+[33 / 54] Logic
+[41 / 58] Logic
 [48 / 59] LogicTests-product
 [52 / 60] LogicTests-product
 [56 / 63] LogicTests-test-runner
 [60 / 63] LogicTests-test-runner
 [64 / 64] LogicTests-test-runner
-Build complete! (12.70 secs)
-Test Suite 'All tests' started at 2026-12-25 04:11:42.103
-Test Suite 'Debug-linux-x86_64.xctest' started at 2026-12-25 04:11:42.129
-Test Suite 'LogicTests' started at 2026-12-25 04:11:42.129
-Test Case 'LogicTests.testAlikeAndSets' started at 2026-12-25 04:11:42.129
-Test Case 'LogicTests.testAlikeAndSets' passed (0.108 seconds)
-Test Case 'LogicTests.testClimbIgnoresTheWobble' started at 2026-12-25 04:11:42.237
-Test Case 'LogicTests.testClimbIgnoresTheWobble' passed (0.107 seconds)
-Test Case 'LogicTests.testReadingGoesOnWhereItStopped' started at 2026-12-25 04:11:42.344
-Test Case 'LogicTests.testReadingGoesOnWhereItStopped' passed (0.002 seconds)
-Test Case 'LogicTests.testSharpIsNeverBlurryAndBlurredIs' started at 2026-12-25 04:11:42.345
-Test Case 'LogicTests.testSharpIsNeverBlurryAndBlurredIs' passed (0.526 seconds)
-Test Case 'LogicTests.testTheLastFilesComeBackAndTheOldestGo' started at 2026-12-25 04:11:42.871
-Test Case 'LogicTests.testTheLastFilesComeBackAndTheOldestGo' passed (0.393 seconds)
-Test Case 'LogicTests.testTheShapes' started at 2026-12-25 04:11:43.265
+Build complete! (10.03 secs)
+Test Suite 'All tests' started at 2026-12-25 04:15:55.086
+Test Suite 'Debug-linux-x86_64.xctest' started at 2026-12-25 04:15:55.145
+Test Suite 'LogicTests' started at 2026-12-25 04:15:55.145
+Test Case 'LogicTests.testAlikeAndSets' started at 2026-12-25 04:15:55.145
+Test Case 'LogicTests.testAlikeAndSets' passed (0.071 seconds)
+Test Case 'LogicTests.testClimbIgnoresTheWobble' started at 2026-12-25 04:15:55.215
+Test Case 'LogicTests.testClimbIgnoresTheWobble' passed (0.006 seconds)
+Test Case 'LogicTests.testReadingGoesOnWhereItStopped' started at 2026-12-25 04:15:55.221
+Test Case 'LogicTests.testReadingGoesOnWhereItStopped' passed (0.103 seconds)
+Test Case 'LogicTests.testSharpIsNeverBlurryAndBlurredIs' started at 2026-12-25 04:15:55.324
+Test Case 'LogicTests.testSharpIsNeverBlurryAndBlurredIs' passed (0.401 seconds)
+Test Case 'LogicTests.testTheLastFilesComeBackAndTheOldestGo' started at 2026-12-25 04:15:55.724
+Test Case 'LogicTests.testTheLastFilesComeBackAndTheOldestGo' passed (0.399 seconds)
+Test Case 'LogicTests.testTheShapes' started at 2026-12-25 04:15:56.124
 Test Case 'LogicTests.testTheShapes' passed (0.0 seconds)
-Test Case 'LogicTests.testTimesAreUnderstoodInNineLanguages' started at 2026-12-25 04:11:43.265
-/home/runner/work/putt-party-play/putt-party-play/.github/wow-a-linux/Tests/LogicTests/LogicTests.swift:26: error: LogicTests.testTimesAreUnderstoodInNineLanguages : XCTAssertEqual failed: ("Optional(2026-03-01 00:00:00 +0000)") is not equal to ("Optional(2024-03-01 00:00:00 +0000)") - 2024年3月 請求書
-/home/runner/work/putt-party-play/putt-party-play/.github/wow-a-linux/Tests/LogicTests/LogicTests.swift:26: error: LogicTests.testTimesAreUnderstoodInNineLanguages : XCTAssertEqual failed: ("Optional(2026-04-01 00:00:00 +0000)") is not equal to ("Optional(2024-04-01 00:00:00 +0000)") - 2024年3月 請求書
-Test Case 'LogicTests.testTimesAreUnderstoodInNineLanguages' failed (0.725 seconds)
-Test Suite 'LogicTests' failed at 2026-12-25 04:11:43.990
-	 Executed 7 tests, with 2 failures (0 unexpected) in 1.861 (1.861) seconds
-Test Suite 'Debug-linux-x86_64.xctest' failed at 2026-12-25 04:11:43.990
-	 Executed 7 tests, with 2 failures (0 unexpected) in 1.861 (1.861) seconds
-Test Suite 'All tests' failed at 2026-12-25 04:11:43.990
-	 Executed 7 tests, with 2 failures (0 unexpected) in 1.861 (1.861) seconds
+Test Case 'LogicTests.testTimesAreUnderstoodInNineLanguages' started at 2026-12-25 04:15:56.124
+Test Case 'LogicTests.testTimesAreUnderstoodInNineLanguages' passed (0.826 seconds)
+Test Suite 'LogicTests' passed at 2026-12-25 04:15:56.950
+	 Executed 7 tests, with 0 failures (0 unexpected) in 1.805 (1.805) seconds
+Test Suite 'Debug-linux-x86_64.xctest' passed at 2026-12-25 04:15:56.950
+	 Executed 7 tests, with 0 failures (0 unexpected) in 1.805 (1.805) seconds
+Test Suite 'All tests' passed at 2026-12-25 04:15:56.950
+	 Executed 7 tests, with 0 failures (0 unexpected) in 1.805 (1.805) seconds
 ◇ Test run started.
 ↳ Testing Library Version: 6.4.3 (ba0861fb203553c)
 ↳ Target Platform: x86_64-unknown-linux-gnu
 ✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
-Note: Some test targets reported failures:
-  - LogicTests (XCTest)
