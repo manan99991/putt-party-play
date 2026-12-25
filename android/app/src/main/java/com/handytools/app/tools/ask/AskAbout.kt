@@ -1,5 +1,6 @@
 package com.handytools.app.tools.ask
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -34,7 +35,7 @@ import com.handytools.app.ui.HandyColors
  * lines it comes from, or "I didn't find that in here."). One piece for every place that shows such lines, so they work the same everywhere.
  */
 @Composable
-fun NoteLinesCard(start: List<NoteLine>, onChange: (List<NoteLine>) -> Unit = {}) {
+fun NoteLinesCard(start: List<NoteLine>, onChange: (List<NoteLine>) -> Unit = {}, /** Tap a line's time to hear that moment (when the sound is kept). */ onHear: ((Double) -> Unit)? = null, /** The line being heard now. */ now: Int? = null) {
     var lines by remember(start) { mutableStateOf(start) }
     var find by remember { mutableStateOf("") }
     var naming by remember { mutableStateOf(false) }
@@ -63,8 +64,11 @@ fun NoteLinesCard(start: List<NoteLine>, onChange: (List<NoteLine>) -> Unit = {}
             }
             shown.forEach { i ->
                 val l = lines[i]
-                Row(Modifier.fillMaxWidth().clickable(enabled = naming) { picked = if (i in picked) picked - i else picked + i }, verticalAlignment = Alignment.Top) {
-                    Text((if (naming) (if (i in picked) "☑ " else "☐ ") else "") + (l.at?.let { NoteLine.clock(it) + "  " } ?: ""), fontSize = 12.sp, color = HandyColors.Accent)
+                val hear = if (!naming && onHear != null) l.at else null
+                Row(Modifier.fillMaxWidth().then(if (i == now) Modifier.background(HandyColors.Accent.copy(alpha = 0.12f)) else Modifier)
+                    .clickable(enabled = naming || hear != null) { if (naming) picked = if (i in picked) picked - i else picked + i else hear?.let { onHear?.invoke(it) } }
+                    .then(if (hear != null) Modifier.testTag("line-play-$i") else Modifier), verticalAlignment = Alignment.Top) {
+                    Text((if (naming) (if (i in picked) "☑ " else "☐ ") else if (hear != null) "▶ " else "") + (l.at?.let { NoteLine.clock(it) + "  " } ?: ""), fontSize = 12.sp, color = HandyColors.Accent)
                     Column(Modifier.weight(1f)) {
                         l.who?.let { Text(it, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface) }
                         Text(l.text, fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurface)

@@ -23,6 +23,19 @@ data class NoteLine(val at: Double?, val text: String, val who: String? = null) 
             return out
         }
 
+        /**
+         * Words without their moments (read from a file) as lines, one a sentence, each given the moment it is near in a recording of [seconds]:
+         * where it starts in the words, as a share of the whole. Without a length, no moments. Pure.
+         */
+        fun spread(text: String, seconds: Double): List<NoteLine> {
+            val parts = text.split(Regex("(?<=[.!?。！？])\\s+|\\n+")).map { it.trim() }.filter { it.isNotEmpty() }
+                // The phone's reader often writes no full stops: a long stretch is cut every 18 words, so a line is still a moment to tap.
+                .flatMap { p -> p.split(Regex("\\s+")).chunked(18).map { it.joinToString(" ") } }
+            if (parts.isEmpty()) return emptyList()
+            val total = parts.sumOf { it.length }.coerceAtLeast(1); var before = 0
+            return parts.map { p -> NoteLine(if (seconds > 0) Math.round(seconds * before / total * 10) / 10.0 else null, p).also { before += p.length } }
+        }
+
         /** The line being said at a moment. */
         fun playing(lines: List<NoteLine>, t: Double): Int? = lines.indexOfLast { (it.at ?: Double.POSITIVE_INFINITY) <= t + 0.05 }.takeIf { it >= 0 }
 

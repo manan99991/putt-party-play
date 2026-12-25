@@ -1,5 +1,12 @@
 package com.handytools.app
 
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import android.util.Log
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -45,7 +52,10 @@ import java.time.LocalDateTime
 /** The iPhone's Group B upgrades (docs/WOW-B.md) on Android, judged on what each one finishes with: the answer, the list, the file read back. */
 @RunWith(AndroidJUnit4::class)
 class WowBOnDeviceTest {
+    @get:org.junit.Rule val rule = androidx.compose.ui.test.junit4.createAndroidComposeRule<androidx.activity.ComponentActivity>()
     private val ctx = InstrumentationRegistry.getInstrumentation().targetContext
+    private fun asset(path: String): File = File(ctx.cacheDir, "wowb-" + path.substringAfterLast('/')).also { f ->
+        InstrumentationRegistry.getInstrumentation().context.assets.open(path).use { i -> f.outputStream().use { i.copyTo(it) } } }
     private fun log(s: String) = Log.i("WOWB", "WOWB|$s")
     private fun day(y: Int, m: Int, d: Int, h: Int = 9, min: Int = 0) = LocalDateTime.of(y, m, d, h, min)
     private fun parts(d: LocalDateTime?) = d?.let { listOf(it.year, it.monthValue, it.dayOfMonth, it.hour, it.minute) } ?: emptyList()
@@ -83,6 +93,77 @@ class WowBOnDeviceTest {
         val words = listOf(Triple("Hello", 0.0, 0.4), Triple("all", 0.5, 0.8), Triple("Thanks", 2.5, 2.9), Triple("Sam", 3.0, 3.3))
         val turns = NoteLine.turns(words); assertEquals(listOf("Hello all", "Thanks Sam"), turns.map { it.text }); assertEquals(listOf(0.0, 2.5), turns.map { it.at })
         assertEquals(listOf(null, "Priya"), NoteLine.named(turns, setOf(1), "Priya").map { it.who })
+    }
+
+    @Test fun wordsReadFromAFileGetMomentsInOrderAndALongStretchIsCut() {
+        val l = NoteLine.spread("Hello there. We start at nine! Bring the plans?", 30.0)
+        assertEquals(listOf("Hello there.", "We start at nine!", "Bring the plans?"), l.map { it.text })
+        assertEquals(0.0, l[0].at!!, 0.01); assertTrue(l.zipWithNext().all { (a, b) -> a.at!! < b.at!! }); assertTrue(l.last().at!! < 30.0)
+        val long = NoteLine.spread((1..40).joinToString(" ") { "word$it" }, 20.0)
+        assertEquals(listOf(18, 18, 4), long.map { it.text.split(" ").size }); assertEquals(listOf(0.0, 9.0, 18.0), long.map { it.at })
+        assertEquals(listOf(null), NoteLine.spread("No length here", 0.0).map { it.at })
+    }
+
+    /** A kept note: its sound, its timed lines and names come back after closing; the sound plays from a line at 2× and is sent as an .m4a. */
+    @Test fun aKeptNoteKeepsItsSoundLinesAndNamesAndPlaysFromALine() {
+        val src = asset("files/sound.m4a"); val ms = com.handytools.app.tools.power.VoiceAudio.durationMs(src); assertTrue("test sound has a length", ms > 1500)
+        val lines = listOf(NoteLine(0.0, "Call Anna today."), NoteLine(ms / 2000.0, "Then buy milk.", "Sam"))
+        val n = com.handytools.app.tools.power.VoiceNotes.add(ctx, src, "Call Anna today. Then buy milk.", ms, lines = lines)
+        try {
+            val back = com.handytools.app.tools.power.VoiceNotes.load(ctx).first { it.id == n.id }
+            assertEquals(lines, back.lines); assertEquals("voice", back.kind); assertTrue(back.file.exists() && back.file.extension == "m4a")
+            assertTrue(com.handytools.app.tools.power.VoiceNotes.of(ctx, "voice").any { it.id == n.id }); assertFalse(com.handytools.app.tools.power.VoiceNotes.of(ctx, "meeting").any { it.id == n.id })
+            com.handytools.app.tools.power.VoiceNotes.put(ctx, back.copy(title = "Shopping", lines = NoteLine.named(back.lines, setOf(0), "Priya")))
+            val again = com.handytools.app.tools.power.VoiceNotes.load(ctx).first { it.id == n.id }
+            assertEquals("Shopping", again.title); assertEquals(listOf("Priya", "Sam"), again.lines.map { it.who })
+
+            // Played from the second line at 2×: it starts there and runs about twice as fast.
+            val p = com.handytools.app.tools.audio.LinePlayer(); val from = lines[1].at!!
+            InstrumentationRegistry.getInstrumentation().runOnMainSync { p.load(again.file.absolutePath); p.pick(2f); p.play(from = from) }
+            assertTrue(p.length > 1.0); Thread.sleep(400)
+            InstrumentationRegistry.getInstrumentation().runOnMainSync { p.tick() }
+            val moved = p.now - from; log("played from $from at 2x: +$moved s in 0.4 s")
+            assertTrue("starts at the line, not the top: $moved", p.now >= from - 0.05); assertTrue("plays faster than 1×: $moved", moved > 0.45 || !p.playing)
+            InstrumentationRegistry.getInstrumentation().runOnMainSync { p.jump(-10.0); p.tick() }; assertTrue(p.now < from)
+            InstrumentationRegistry.getInstrumentation().runOnMainSync { p.close() }
+        } finally { com.handytools.app.tools.power.VoiceNotes.load(ctx).firstOrNull { it.id == n.id }?.let { com.handytools.app.tools.power.VoiceNotes.delete(ctx, it) } }
+        assertFalse(com.handytools.app.tools.power.VoiceNotes.load(ctx).any { it.id == n.id })
+    }
+
+    /** The note's page: tap a line to hear it, change the words (moments kept), and it's all there when the page is opened again. */
+    @Test fun theNotePageChangesTheWordsAndKeepsThem() {
+        val src = asset("files/sound.m4a"); val ms = com.handytools.app.tools.power.VoiceAudio.durationMs(src)
+        val n = com.handytools.app.tools.power.VoiceNotes.add(ctx, src, "We meet on friday at tree.\nBring the plans.", ms, "Team", kind = "meeting",
+            lines = listOf(NoteLine(0.0, "We meet on friday at tree.", "Sam"), NoteLine(1.0, "Bring the plans.")))
+        try {
+            var open by androidx.compose.runtime.mutableStateOf(true)
+            rule.setContent { com.handytools.app.ui.HandyTheme { if (open) com.handytools.app.tools.audio.NotePage(n) { open = false } } }
+            rule.waitUntil(10_000) { rule.onAllNodesWithTag("note-play", true).fetchSemanticsNodes().isNotEmpty() }
+            rule.onNodeWithTag("line-play-1", true).performScrollTo().performClick(); rule.waitForIdle()
+            rule.onNodeWithTag("note-edit", true).performScrollTo().performClick(); rule.waitForIdle()
+            rule.onNodeWithTag("note-editor", true).performTextReplacement("We meet on Friday at three.\nBring the plans.")
+            rule.onNodeWithTag("note-keep", true).performScrollTo().performClick(); rule.waitForIdle()
+            rule.onNodeWithTag("note-done", true).performClick(); rule.waitForIdle()
+            val kept = com.handytools.app.tools.power.VoiceNotes.load(ctx).first { it.id == n.id }
+            assertEquals(listOf("We meet on Friday at three.", "Bring the plans."), kept.lines.map { it.text }); assertEquals(listOf(0.0, 1.0), kept.lines.map { it.at })
+            assertEquals("Sam", kept.lines[0].who); assertEquals("meeting", kept.kind)
+            assertTrue(com.handytools.app.tools.power.VoiceNotes.of(ctx, null).take(5).any { it.id == n.id })
+        } finally { com.handytools.app.tools.power.VoiceNotes.load(ctx).firstOrNull { it.id == n.id }?.let { com.handytools.app.tools.power.VoiceNotes.delete(ctx, it) } }
+    }
+
+    /** A meeting from a video or any sound is kept in Past meetings with only its sound, as an .m4a, and its lines spread over it. */
+    @Test fun aMeetingIsKeptWithItsSound() {
+        val src = asset("files/sound.mp3"); val secs = com.handytools.app.tools.power.VoiceAudio.durationMs(src) / 1000.0
+        val text = "Welcome everyone. The budget is forty thousand. Priya books the venue by Friday."
+        val n = com.handytools.app.tools.audio.keepMeeting(ctx, android.net.Uri.fromFile(src), text, secs, "Launch meeting")
+        assertNotNull(n); n!!
+        try {
+            assertEquals("meeting", n.kind); assertEquals("m4a", n.file.extension); assertTrue(n.file.length() > 500)
+            val kept = com.handytools.app.tools.power.VoiceAudio.durationMs(n.file) / 1000.0; log("meeting sound $secs s -> kept $kept s")
+            assertEquals(secs, kept, 0.6)
+            assertEquals(3, n.lines.size); assertTrue(n.lines.zipWithNext().all { (a, b) -> a.at!! < b.at!! })
+            assertTrue(com.handytools.app.tools.power.VoiceNotes.of(ctx, "meeting").any { it.id == n.id })
+        } finally { com.handytools.app.tools.power.VoiceNotes.delete(ctx, n) }
     }
 
     // ---------------------------------------------------------------- Scam Check
@@ -171,6 +252,21 @@ class WowBOnDeviceTest {
         assertEquals("never under 5 minutes", 5, DayPlan.setLength(p, report.id, 1).steps.first { it.id == report.id }.minutes)
     }
 
+    /** Drag to order: a step moves the places it was dragged; one at its own time stays at that time. */
+    @Test fun stepsAreDraggedIntoOrderAndAFixedOneStays() {
+        val start = day(2026, 12, 23, 9)
+        val p = DayPlan.make("Write report 45 min\nStudy for 2 hours\nEmails 20 min\nDentist at 3pm", energyOverride = DayPlan.Energy.NORMAL, start = start)
+        val fixed = p.steps.first { it.fixedAt != null }
+        fun order(q: DayPlan.Plan) = q.steps.filter { !it.isRest && it.fixedAt == null }.map { it.title }
+        val first = p.steps.first { !it.isRest && it.fixedAt == null }
+        val down = DayPlan.drag(p, first.id, 2, start); log("drag: ${order(p)} -> ${order(down)}")
+        assertNotEquals(order(p).first(), order(down).first())
+        assertEquals(order(p).toSet(), order(down).toSet())
+        assertEquals(fixed.start, down.steps.first { it.id == fixed.id }.start)
+        assertEquals("the fixed one can't be dragged", down, DayPlan.drag(down, fixed.id, -1, start))
+        val up = DayPlan.drag(down, first.id, -2, start); assertEquals(order(p), order(up))
+    }
+
     @Test fun thePlanIsThereAgainUntilItsOver() {
         val now = day(2026, 12, 23, 9)
         var p = DayPlan.make("Laundry\nEmails", start = now); p = DayPlan.markDone(p, p.steps[0].id, now)
@@ -180,6 +276,21 @@ class WowBOnDeviceTest {
     }
 
     // ---------------------------------------------------------------- Receipts & Bills
+
+    /** The letter's photo is kept with the bill as a PDF, opens as a picture, and goes with it to Recently deleted. */
+    @Test fun theLettersPhotoIsKeptWithTheBill() {
+        val photo = android.graphics.BitmapFactory.decodeFile(asset("receipts/us_thermal.jpg").absolutePath); assertNotNull(photo)
+        val name = com.handytools.app.tools.sorted.LetterPages.keep(ctx, listOf(photo)); assertNotNull(name)
+        val file = com.handytools.app.tools.sorted.LetterPages.file(ctx, name!!); assertTrue(file.length() > 1000)
+        assertEquals("%PDF", file.readBytes().take(4).map { it.toInt().toChar() }.joinToString(""))
+        val pic = com.handytools.app.tools.sorted.LetterPages.picture(ctx, name, 700); assertNotNull(pic)
+        assertEquals(photo.height.toDouble() / photo.width, pic!!.height.toDouble() / pic.width, 0.02)
+        val l = Letter(kind = "Bill", title = "City Water", amount = "$40.00", due = LocalDate.now().plusDays(9), page = name)
+        LetterStore.save(ctx, l)
+        assertEquals(name, LetterStore.load(ctx).first { it.id == l.id }.page)
+        LetterStore.delete(ctx, l)
+        assertFalse(LetterStore.load(ctx).any { it.id == l.id })
+    }
 
     @Test fun moneyIsReadTheWayItsPrinted() {
         for ((t, s, v) in listOf(Triple("$84.20", "$", 84.2), Triple("1.234,56 €", "€", 1234.56), Triple("€ 1.234,56", "€", 1234.56), Triple("R$ 89,90", "R$", 89.9), Triple("CHF 1'250.00", "CHF", 1250.0),

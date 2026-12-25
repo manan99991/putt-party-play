@@ -86,7 +86,7 @@ object LetterStore {
     private fun write(ctx: Context, all: List<Letter>) { SavedList.write(file(ctx), JSONArray().also { a -> all.forEach { a.put(Letters.json(it)) } }, Letters::from) }
     @Synchronized fun save(ctx: Context, l: Letter) { com.handytools.app.tools.Handed.over(); val all = load(ctx); write(ctx, if (all.any { it.id == l.id }) all.map { if (it.id == l.id) l else it } else all + l); arm(ctx, l) }
     /** To Recently deleted, where it can be put back for 30 days. */
-    @Synchronized fun delete(ctx: Context, l: Letter) { AppBin.keep(ctx, "letter", l.title, file(ctx), "id", l.id); arm(ctx, l.copy(done = true)); write(ctx, load(ctx).filter { it.id != l.id }) }
+    @Synchronized fun delete(ctx: Context, l: Letter) { AppBin.keep(ctx, "letter", l.title, file(ctx), "id", l.id, listOfNotNull(l.page?.let { LetterPages.file(ctx, it) }.takeIf { it?.exists() == true })); arm(ctx, l.copy(done = true)); write(ctx, load(ctx).filter { it.id != l.id }) }
     /** Done, or back. A bill that comes back puts its next one in the list; ticked by mistake, that next one (untouched) goes again. */
     @Synchronized fun toggleDone(ctx: Context, l: Letter) {
         val all = load(ctx); val cur = all.firstOrNull { it.id == l.id } ?: return
@@ -129,4 +129,32 @@ class LetterReceiver : BroadcastReceiver() {
         val l = LetterStore.load(ctx).firstOrNull { it.id == intent.getStringExtra("id") } ?: return
         if (!l.done) LetterStore.post(ctx, l)
     }
+}
+
+/** The letter's own page, kept with it as a PDF on this phone (the iPhone's SortedLetters.keepPages). */
+object LetterPages {
+    fun folder(ctx: Context) = File(ctx.filesDir, "letters").apply { mkdirs() }
+    fun file(ctx: Context, name: String) = File(folder(ctx), name)
+    /** One page a picture, at most 2200 pixels wide. The file's name, or null when it couldn't be written. */
+    fun keep(ctx: Context, pages: List<android.graphics.Bitmap>): String? = runCatching {
+        if (pages.isEmpty()) return null
+        val doc = android.graphics.pdf.PdfDocument()
+        pages.forEachIndexed { i, b ->
+            val s = minOf(1f, 2200f / b.width); val w = (b.width * s).toInt().coerceAtLeast(1); val h = (b.height * s).toInt().coerceAtLeast(1)
+            val pg = doc.startPage(android.graphics.pdf.PdfDocument.PageInfo.Builder(w, h, i + 1).create())
+            pg.canvas.drawBitmap(b, null, android.graphics.Rect(0, 0, w, h), android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG))
+            doc.finishPage(pg)
+        }
+        val name = java.util.UUID.randomUUID().toString() + ".pdf"
+        file(ctx, name).outputStream().use { doc.writeTo(it) }; doc.close(); name
+    }.getOrNull()
+    /** The first page as a picture, to look at. */
+    fun picture(ctx: Context, name: String, width: Int = 1400): android.graphics.Bitmap? = runCatching {
+        android.os.ParcelFileDescriptor.open(file(ctx, name), android.os.ParcelFileDescriptor.MODE_READ_ONLY).use { fd ->
+            android.graphics.pdf.PdfRenderer(fd).use { r -> r.openPage(0).use { p ->
+                val h = (width.toFloat() * p.height / p.width).toInt().coerceAtLeast(1)
+                android.graphics.Bitmap.createBitmap(width, h, android.graphics.Bitmap.Config.ARGB_8888).also { it.eraseColor(android.graphics.Color.WHITE); p.render(it, null, null, android.graphics.pdf.PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY) }
+            } }
+        }
+    }.getOrNull()
 }

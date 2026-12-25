@@ -293,6 +293,19 @@ object DayPlan {
         return retime(p.copy(steps = l), now)
     }
 
+    /** Dragged [by] places (minus: up). A step at a fixed time stays where it is, and the others go round it. Pure. */
+    fun drag(p: Plan, id: String, by: Int, now: LocalDateTime): Plan {
+        var out = p; val dir = by > 0
+        repeat(kotlin.math.abs(by)) {
+            val l = out.steps; val i = l.indexOfFirst { it.id == id }; if (i < 0 || l[i].fixedAt != null) return out
+            var j = if (dir) i + 1 else i - 1
+            while (j in l.indices && l[j].fixedAt != null) j += if (dir) 1 else -1
+            if (j !in l.indices) return out
+            val m = l.toMutableList(); val x = m.removeAt(i); m.add(j, x); out = retime(out.copy(steps = m), now)
+        }
+        return out
+    }
+
     fun tidy(s: String): String {
         val t = s.trim { it.isWhitespace() || it in ".,;-•" }
         return if (t.isEmpty()) t else t[0].uppercaseChar() + t.substring(1)

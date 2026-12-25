@@ -1,5 +1,8 @@
 package com.handytools.app.tools.sorted
 
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.background
 import android.content.Intent
 import android.graphics.BitmapFactory
 import android.net.Uri
@@ -62,6 +65,9 @@ fun SortedScreen() {
     var draft by remember { mutableStateOf<Letter?>(null) }
     var letters by remember { mutableStateOf(LetterStore.load(ctx)) }
     var note by remember { mutableStateOf<String?>(null) }
+    // The photo just read: kept with the letter when it's kept.
+    var page by remember { mutableStateOf<android.graphics.Bitmap?>(null) }
+    var seeing by remember { mutableStateOf<Letter?>(null) }
     val askNotify = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok -> if (!ok) note = "Notifications are off for Tenzy, so reminders can't reach you. Turn them on in Settings." }
     fun wantNotify() { if (android.os.Build.VERSION.SDK_INT >= 33 && !com.handytools.app.Permissions.canPostNotifications(ctx)) askNotify.launch(android.Manifest.permission.POST_NOTIFICATIONS) }
     fun makeSense() {
@@ -79,6 +85,7 @@ fun SortedScreen() {
         scope.launch {
         val bmp = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { com.handytools.app.SafeBitmap.decode(ctx, uri) }
         if (bmp == null) { working = false; error = "Couldn't open that image. Try another one."; return@launch }
+        page = bmp
         TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS).process(InputImage.fromBitmap(bmp, 0))
             .addOnSuccessListener { working = false; val words = com.handytools.app.tools.ReadingOrder.of(it); text = TextFieldValue(words); if (words.isBlank()) error = "No readable text found in that image." else makeSense() }
             .addOnFailureListener { working = false; error = "Couldn't read that document. Try another photo." }
@@ -109,7 +116,7 @@ fun SortedScreen() {
             }
             HSecondaryButton(com.handytools.app.I18n.t("Camera"), Modifier.weight(1f).testTag("tool-camera")) { camera() }
             HSecondaryButton("Paste", Modifier.weight(1f).testTag("sorted-paste")) {
-                scope.launch { when (val w = com.handytools.app.tools.Pasted.words(ctx)) { null -> note = com.handytools.app.tools.Pasted.EMPTY; "" -> note = com.handytools.app.tools.Pasted.NO_WORDS; else -> { text = TextFieldValue(w); makeSense() } } }
+                scope.launch { when (val w = com.handytools.app.tools.Pasted.words(ctx)) { null -> note = com.handytools.app.tools.Pasted.EMPTY; "" -> note = com.handytools.app.tools.Pasted.NO_WORDS; else -> { text = TextFieldValue(w); page = null; makeSense() } } }
             }
         }
 
@@ -181,7 +188,8 @@ fun SortedScreen() {
                 }
                 Spacer(Modifier.size(8.dp))
                 HPrimaryButton("Keep it in My letters", modifier = Modifier.fillMaxWidth().testTag("letter-keep")) {
-                    LetterStore.save(ctx, d); letters = LetterStore.load(ctx); draft = null; parsed = null; text = TextFieldValue("")
+                    val kept = if (d.page == null) page?.let { b -> LetterPages.keep(ctx, listOf(b)) } else d.page
+                    LetterStore.save(ctx, d.copy(page = kept)); letters = LetterStore.load(ctx); draft = null; parsed = null; text = TextFieldValue(""); page = null
                     note = if (Letters.remindAt(d, java.time.LocalDateTime.now()).isNotEmpty()) "Kept, with your reminder set." else "Kept in My letters."
                 }
                 Spacer(Modifier.size(8.dp))
@@ -226,6 +234,8 @@ fun SortedScreen() {
                             val late = Letters.overdue(l, today)
                             Text(listOfNotNull(l.amount, l.due?.format(java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.MEDIUM)), if (late) com.handytools.app.I18n.t("overdue") else null).joinToString(" · "),
                                 style = MaterialTheme.typography.bodySmall, color = if (late) com.handytools.app.ui.HandyColors.Danger else Handy.palette.textSecondary)
+                            if (l.page != null && LetterPages.file(ctx, l.page).exists()) Text(com.handytools.app.I18n.t("See the letter"), style = MaterialTheme.typography.labelLarge, color = com.handytools.app.ui.HandyColors.Accent,
+                                modifier = Modifier.testTag("letter-see").clickable { seeing = l }.padding(vertical = 4.dp))
                         }
                         com.handytools.app.ui.HTextButton(com.handytools.app.I18n.t("Open")) { draft = l; parsed = Parsed(l.kind, l.title, l.amount, null, l.summary); note = null }
                         com.handytools.app.ui.HTextButton(com.handytools.app.I18n.t("Delete")) { LetterStore.delete(ctx, l); letters = LetterStore.load(ctx) }
@@ -234,6 +244,7 @@ fun SortedScreen() {
             }
             Text(com.handytools.app.I18n.t("Kept on this phone. Tick one when it's done and its reminder stops."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = 8.dp))
         }
+        seeing?.let { l -> LetterPageView(l) { seeing = null } }
     }
 }
 
@@ -243,5 +254,26 @@ data class Parsed(val kind: String, val title: String, val amount: String?, val 
         if (amount != null) sb.append("\nAmount: $amount")
         if (due != null) sb.append("\nDate: ${DateFormat.getDateInstance(DateFormat.FULL).format(due)}")
         return sb.append(com.handytools.app.I18n.t("\n\n(Reading aid, not advice — Tenzy)")).toString()
+    }
+}
+
+/** The letter's kept page: to look at, and to send. */
+@Composable
+private fun LetterPageView(l: Letter, close: () -> Unit) {
+    val ctx = LocalContext.current
+    val name = l.page ?: return
+    val pic = remember(name) { LetterPages.picture(ctx, name) }
+    com.handytools.app.ui.SolidDialog(close, androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+        Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).testTag("letter-page")) {
+            Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                Text(com.handytools.app.I18n.t("The letter"), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, maxLines = 1)
+                com.handytools.app.ui.HTextButton(com.handytools.app.I18n.t("Done"), Modifier.testTag("letter-page-done")) { close() }
+            }
+            Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(16.dp)) {
+                if (pic != null) androidx.compose.foundation.Image(pic.asImageBitmap(), l.title, Modifier.fillMaxWidth())
+                else Text(com.handytools.app.I18n.t("Couldn't open that image. Try another one."), color = Handy.palette.textSecondary)
+            }
+            HPrimaryButton("Share", Modifier.fillMaxWidth().padding(16.dp).testTag("letter-page-share")) { Share.file(ctx, LetterPages.file(ctx, name), "application/pdf") }
+        }
     }
 }

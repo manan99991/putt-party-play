@@ -26,8 +26,15 @@ data class VoiceNote(
     val durationMs: Long,
     val createdAt: Long,
     val transcript: String,
+    /** "voice" or "meeting": both are kept in one list, as on the iPhone. */
+    val kind: String = "voice",
+    /** The words line by line with the moment each began (seconds) and who said it; empty for an older note. */
+    val lines: List<com.handytools.app.tools.audio.NoteLine> = emptyList(),
 ) {
     val file: File get() = File(path)
+    /** The lines to show: the kept ones, else the words spread over the recording. */
+    val allLines: List<com.handytools.app.tools.audio.NoteLine> get() =
+        lines.ifEmpty { com.handytools.app.tools.audio.NoteLine.spread(transcript, durationMs / 1000.0) }
 }
 
 /** Persisted note library — plain JSON in filesDir, nothing leaves the phone. */
@@ -41,25 +48,28 @@ object VoiceNotes {
     private fun one(o: JSONObject) = VoiceNote(
                     id = o.getString("id"), title = o.optString("title", "Voice note"), path = o.getString("path"),
                     durationMs = o.optLong("durationMs", 0L), createdAt = o.optLong("createdAt", 0L),
-                    transcript = o.optString("transcript", "")
+                    transcript = o.optString("transcript", ""), kind = o.optString("kind", "voice"),
+                    lines = o.optJSONArray("lines")?.let { a -> (0 until a.length()).map { i -> a.getJSONObject(i).let { l ->
+                        com.handytools.app.tools.audio.NoteLine(if (l.has("at")) l.getDouble("at") else null, l.getString("text"), l.optString("who").ifEmpty { null }) } } } ?: emptyList()
                 )
 
     private fun save(ctx: Context, notes: List<VoiceNote>) {
         val arr = JSONArray()
         notes.forEach { n ->
             arr.put(JSONObject().put("id", n.id).put("title", n.title).put("path", n.path)
-                .put("durationMs", n.durationMs).put("createdAt", n.createdAt).put("transcript", n.transcript))
+                .put("durationMs", n.durationMs).put("createdAt", n.createdAt).put("transcript", n.transcript).put("kind", n.kind)
+                .put("lines", JSONArray().apply { n.lines.forEach { l -> put(JSONObject().put("text", l.text).apply { l.at?.let { put("at", it) }; l.who?.let { put("who", it) } }) } }))
         }
         SavedList.write(index(ctx), arr, this::one)
     }
 
     /** Copies [source] into the library and records it. Returns the new note. */
-    fun add(ctx: Context, source: File, transcript: String, durationMs: Long, titleHint: String? = null): VoiceNote {
+    fun add(ctx: Context, source: File, transcript: String, durationMs: Long, titleHint: String? = null, kind: String = "voice", lines: List<com.handytools.app.tools.audio.NoteLine> = emptyList()): VoiceNote {
         val id = System.currentTimeMillis().toString()
         val ext = source.extension.ifEmpty { "m4a" }
         val dest = File(dir(ctx), "note_$id.$ext")
         if (!source.renameTo(dest)) source.copyTo(dest, overwrite = true)
-        val note = VoiceNote(id, titleHint ?: titleFrom(transcript, "Voice note"), dest.absolutePath, durationMs, System.currentTimeMillis(), transcript)
+        val note = VoiceNote(id, titleHint ?: titleFrom(transcript, "Voice note"), dest.absolutePath, durationMs, System.currentTimeMillis(), transcript, kind, lines)
         save(ctx, listOf(note) + load(ctx))
         return note
     }
@@ -71,8 +81,14 @@ object VoiceNotes {
     }.getOrNull()
 
     /** The words found later for a note already kept; its title comes from them. */
-    fun words(ctx: Context, id: String, transcript: String) =
-        save(ctx, load(ctx).map { if (it.id == id) it.copy(transcript = transcript, title = titleFrom(transcript, it.title)) else it })
+    fun words(ctx: Context, id: String, transcript: String, lines: List<com.handytools.app.tools.audio.NoteLine> = emptyList()) =
+        save(ctx, load(ctx).map { if (it.id == id) it.copy(transcript = transcript, title = titleFrom(transcript, it.title), lines = lines) else it })
+
+    /** A kept note changed on its page (title, words, names): kept at once, so closing the page loses nothing. */
+    fun put(ctx: Context, note: VoiceNote) { val all = load(ctx); if (all.any { it.id == note.id }) save(ctx, all.map { if (it.id == note.id) note else it }) }
+
+    /** Of one kind ("voice", "meeting"), or both when null; newest first. */
+    fun of(ctx: Context, kind: String?): List<VoiceNote> = load(ctx).filter { kind == null || it.kind == kind }
 
     fun delete(ctx: Context, note: VoiceNote) {
         com.handytools.app.tools.bin.AppBin.keep(ctx, "voiceNote", note.title, index(ctx), "id", note.id, listOf(File(note.path)))

@@ -125,6 +125,8 @@ fun AudioHubScreen(hub: String, open: (String) -> Unit) {
                     }
                 }
             }
+            // Notes from Speech: the latest five from both, each opening on its own page.
+            if (hub == "speechnotes") SavedNotesList(null, most = 5)
         }
     }
 }

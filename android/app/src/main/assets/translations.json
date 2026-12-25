@@ -8638,5 +8638,19 @@
  "Weekdays": {"es": "Días laborables", "fr": "En semaine", "de": "Werktags", "it": "Giorni feriali", "pt": "Dias úteis", "hi": "सोमवार से शुक्रवार", "ja": "平日", "zh": "工作日"},
  "Add: call Sam Friday 3pm": {"de": "Hinzufügen: Sam Freitag 15 Uhr anrufen", "es": "Añadir: llamar a Sam el viernes a las 3pm", "fr": "Ajouter : appeler Sam vendredi 15h", "hi": "जोड़ें: शुक्रवार 3pm सैम को कॉल करें", "it": "Aggiungi: chiamare Sam venerdì alle 15", "ja": "追加：金曜15時にサムに電話", "pt": "Adicionar: ligar ao Sam sexta às 15h", "zh": "添加：周五下午3点给 Sam 打电话"},
  "On a day": {"es": "En un día", "fr": "Un jour précis", "de": "An einem Tag", "it": "In un giorno", "pt": "Em um dia", "hi": "किसी दिन", "ja": "日を決める", "zh": "指定日期"},
- "At a time": {"es": "A una hora", "fr": "À une heure", "de": "Zu einer Uhrzeit", "it": "A un'ora", "pt": "Em um horário", "hi": "किसी समय", "ja": "時刻を決める", "zh": "指定时间"}
+ "At a time": {"es": "A una hora", "fr": "À une heure", "de": "Zu einer Uhrzeit", "it": "A un'ora", "pt": "Em um horário", "hi": "किसी समय", "ja": "時刻を決める", "zh": "指定时间"},
+ "Back 10 seconds": {"de": "10 Sekunden zurück", "es": "10 segundos atrás", "fr": "Reculer de 10 secondes", "hi": "10 सेकंड पीछे", "it": "Indietro di 10 secondi", "ja": "10秒戻る", "pt": "Voltar 10 segundos", "zh": "后退 10 秒"},
+ "Forward 10 seconds": {"de": "10 Sekunden vor", "es": "10 segundos adelante", "fr": "Avancer de 10 secondes", "hi": "10 सेकंड आगे", "it": "Avanti di 10 secondi", "ja": "10秒進む", "pt": "Avançar 10 segundos", "zh": "前进 10 秒"},
+ "Past meetings": {"de": "Frühere Meetings", "es": "Reuniones anteriores", "fr": "Réunions passées", "hi": "पिछली मीटिंग", "it": "Riunioni passate", "ja": "過去の会議", "pt": "Reuniões anteriores", "zh": "过去的会议"},
+ "Latest notes": {"de": "Neueste Notizen", "es": "Últimas notas", "fr": "Dernières notes", "hi": "नए नोट", "it": "Ultime note", "ja": "最近のメモ", "pt": "Últimas notas", "zh": "最近的笔记"},
+ "Not found in your notes.": {"de": "Nicht in deinen Notizen gefunden.", "es": "No está en tus notas.", "fr": "Introuvable dans vos notes.", "hi": "आपके नोट में नहीं मिला।", "it": "Non trovato nelle tue note.", "ja": "メモに見つかりません。", "pt": "Não está nas suas notas.", "zh": "在你的笔记中未找到。"},
+ "Meeting": {"de": "Meeting", "es": "Reunión", "fr": "Réunion", "hi": "मीटिंग", "it": "Riunione", "ja": "会議", "pt": "Reunião", "zh": "会议"},
+ "Keep these words": {"de": "Diese Worte behalten", "es": "Guardar estas palabras", "fr": "Garder ces mots", "hi": "ये शब्द रखें", "it": "Conserva queste parole", "ja": "この言葉を残す", "pt": "Guardar estas palavras", "zh": "保留这些文字"},
+ "Leave it as it was": {"de": "So lassen, wie es war", "es": "Dejar como estaba", "fr": "Laisser comme avant", "hi": "जैसा था वैसा रहने दें", "it": "Lascia com'era", "ja": "元のままにする", "pt": "Deixar como estava", "zh": "保持原样"},
+ "Change the words": {"de": "Worte ändern", "es": "Cambiar las palabras", "fr": "Modifier les mots", "hi": "शब्द बदलें", "it": "Modifica le parole", "ja": "言葉を直す", "pt": "Mudar as palavras", "zh": "修改文字"},
+ "Share the words": {"de": "Worte teilen", "es": "Compartir las palabras", "fr": "Partager les mots", "hi": "शब्द शेयर करें", "it": "Condividi le parole", "ja": "言葉を共有", "pt": "Compartilhar as palavras", "zh": "分享文字"},
+ "Share the sound": {"de": "Ton teilen", "es": "Compartir el sonido", "fr": "Partager le son", "hi": "आवाज़ शेयर करें", "it": "Condividi l'audio", "ja": "音声を共有", "pt": "Compartilhar o som", "zh": "分享声音"},
+ "See the letter": {"de": "Brief ansehen", "es": "Ver la carta", "fr": "Voir le courrier", "hi": "पत्र देखें", "it": "Vedi la lettera", "ja": "書類を見る", "pt": "Ver a carta", "zh": "查看信件"},
+ "The letter": {"de": "Der Brief", "es": "La carta", "fr": "Le courrier", "hi": "पत्र", "it": "La lettera", "ja": "書類", "pt": "A carta", "zh": "信件"},
+ "Drag to order": {"de": "Zum Ordnen ziehen", "es": "Arrastra para ordenar", "fr": "Faites glisser pour ordonner", "hi": "क्रम बदलने के लिए खींचें", "it": "Trascina per ordinare", "ja": "ドラッグで並べ替え", "pt": "Arraste para ordenar", "zh": "拖动排序"}
 }
