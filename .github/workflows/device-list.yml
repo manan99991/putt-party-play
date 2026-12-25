@@ -1,0 +1,27 @@
+name: Real iPhone, listed
+# Reads only: is a real iPhone connected, paired, in Developer Mode, and on which iOS. Installs and changes nothing.
+on:
+  push:
+    branches: [tenzy-upgrades-21dec]
+    paths: ['.github/device/**']
+permissions: { contents: read }
+jobs:
+  list:
+    runs-on: [self-hosted, tenzy-mac]
+    timeout-minutes: 8
+    steps:
+      - run: |
+          DEV="$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer"; export DEVELOPER_DIR="$DEV"
+          xcrun devicectl list devices 2>&1 | sed 's/^/DEVICE| /' || true
+          xcrun devicectl list devices --json-output /tmp/tenzy-devs.json >/dev/null 2>&1 || true
+          python3 - <<'P' || true
+          import json
+          try: d=json.load(open('/tmp/tenzy-devs.json'))
+          except Exception as e: print('DEVICE| no list:', e); raise SystemExit
+          for x in d.get('result',{}).get('devices',[]):
+              h=x.get('hardwareProperties',{}); p=x.get('deviceProperties',{}); c=x.get('connectionProperties',{})
+              print('DEVICE|', h.get('marketingName'), h.get('platform'), 'iOS', p.get('osVersionNumber'), '| paired:', c.get('pairingState'), '| tunnel:', c.get('tunnelState'), '| transport:', c.get('transportType'), '| developer mode:', p.get('developerModeStatus'), '| ddi:', p.get('ddiServicesAvailable'))
+          P
+          rm -f /tmp/tenzy-devs.json
+          security find-identity -v -p codesigning 2>/dev/null | sed 's/"[^"]*"/"(an identity)"/; s/^/SIGN| /' | tail -3
+          ls ~/Library/MobileDevice/Provisioning\ Profiles 2>/dev/null | wc -l | sed 's/^/SIGN| profiles: /'
