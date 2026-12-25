@@ -1,0 +1,29 @@
+name: px
+on:
+  push:
+    branches: [pixels-25dec]
+    paths: ['.github/px/**']
+permissions: { contents: write }
+jobs:
+  look:
+    runs-on: macos-15-intel
+    timeout-minutes: 60
+    env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: .github, fetch-depth: 1 }
+      - run: |
+          swiftc -O .github/what-lab/look.swift -o look && ./look .github/px/in out.jsonl; wc -l out.jsonl
+          mkdir -p give && cp out.jsonl give/ && bash .github/publish-log.sh px-look give
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - run: |
+          python3 .github/what-lab/linux.py /tmp/lab && python3 .github/what-lab/wish.py /tmp/wish
+          docker run --rm -v /tmp:/tmp -v "$PWD":/w -w /tmp swift:6.0 bash -c "cd /tmp/lab && swift build -c release --static-swift-stdlib && cd /tmp/wish && swift build -c release --static-swift-stdlib"
+          mkdir -p give && cp /tmp/lab/.build/release/lab give/lab.bin && cp /tmp/wish/.build/release/lab give/wish.bin && sudo chown -R $USER give
+          bash .github/publish-log.sh px-bin give
