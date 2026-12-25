@@ -1,0 +1,82 @@
+STUCK Test Case '-[HandyToolsTests.WowPhotoTests testAnHDRVideoStaysHDR]' started
+Analysis of sampling HandyTools (pid 54815) every 1 millisecond
+Process:         HandyTools [54815]
+Path:            /Users/USER/Library/Developer/CoreSimulator/Devices/67A19394-84B0-410F-B0E3-A58B4380B622/data/Containers/Bundle/Application/96528888-5F9B-4D8A-85A8-180451590483/HandyTools.app/HandyTools
+    57 Thread_147167   DispatchQueue_1: com.apple.main-thread  (serial)
+    +     57 __debug_main_executable_dylib_entry_point  (in HandyTools.debug.dylib) + 12  [0x10a66ab9c]
+    +       57 static TenzyApp.$main()  (in HandyTools.debug.dylib) + 40  [0x10a600274]
+    +                                                                                                                                               57 +[XCTWaiter waitForExpectations:timeout:enforceOrder:]  (in XCTestCore) + 68  [0x1014a923c]
+    +                                                                                                                                                 57 -[XCTWaiter waitForExpectations:timeout:enforceOrder:]  (in XCTestCore) + 108  [0x1014a8ebc]
+    +                                                                                                                                                   57 -[XCTWaiter _waitForExpectations:timeout:enforceOrder:synchronously:completionHandler:]  (in XCTestCore) 
+    57 Thread_148146   DispatchQueue_23: tenzy.watchdog  (serial)
+    +                 57 thunk for @escaping @callee_guaranteed @Sendable () -> ()  (in HandyTools.debug.dylib) + 48  [0x10a502b38]
+    +                   57 closure #1 in Diagnostics.startHangMonitor()  (in HandyTools.debug.dylib) + 3040  [0x10bade8c0]
+    +                         57 __semwait_signal  (in libsystem_kernel.dylib) + 8  [0x10101fe54]
+    57 Thread_148147: Tenzy: Home · —
+    +     57 __NSThread__start__  (in Foundation) + 716  [0x1c05e452c]
+    +       57 thunk for @escaping @callee_guaranteed @Sendable () -> ()  (in HandyTools.debug.dylib) + 48  [0x10a502b38]
+    +         57 closure #1 in Diagnostics.startCrumbThread()  (in HandyTools.debug.dylib) + 796  [0x10bad85ac]
+    +           57 interposed_dispatch_semaphore_wait  (in libRPAC.dylib) + 124  [0x1004c04d4]
+    +             57 _dispatch_semaphore_wait_slow  (in libdispatch.dylib) + 128  [0x1e641d3bc]
+    +               57 _dispatch_sema4_wait  (in libdispatch.dylib) + 24  [0x1e641cd60]
+    +                 57 semaphore_wait_trap  (in libsystem_kernel.dylib) + 8  [0x10101cad8]
+    57 Thread_148152   DispatchQueue_9: com.apple.root.background-qos.cooperative  (concurrent)
+    +   57 partial apply for thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)  (in HandyTools.debug.dylib) + 1  [0x10a4adce5]
+    +     57 thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)  (in HandyTools.debug.dylib) + 1  [0x10a4ac165]
+    +       57 partial apply for closure #1 in MemoryIndex.run(quiet:)  (in HandyTools.debug.dylib) + 1  [0x10c528525]
+    +         57 closure #1 in MemoryIndex.run(quiet:)  (in HandyTools.debug.dylib) + 1  [0x10c5255d1]
+    +           57 static MemoryEngine.index(quiet:onBatch:onProgress:)  (in HandyTools.debug.dylib) + 1  [0x10c5181f1]
+    +             57 static MemoryEngine.readAsset(_:cloud:)  (in HandyTools.debug.dylib) + 256  [0x10c5124d0]
+    +               57 static MemoryEngine.persistThumb(_:id:)  (in HandyTools.debug.dylib) + 1468  [0x10c512f9c]
+    +                 50 static MemoryEngine.thumbURL(_:)  (in HandyTools.debug.dylib) + 1360  [0x10c515180]
+    +                 ! 50 static MemoryEngine.thumbDir.getter  (in HandyTools.debug.dylib) + 460  [0x10c514b38]
+    +                 7 static MemoryEngine.thumbURL(_:)  (in HandyTools.debug.dylib) + 776  [0x10c514f38]
+    57 Thread_148155
+    57 Thread_148322   DispatchQueue_209: PLAssetsdClient isolation queue  (serial)
+    +                                                     57 dispatch_mach_send_with_result_and_wait_for_reply  (in libdispatch.dylib) + 56  [0x1e6437bfc]
+    +                                                       57 _dispatch_mach_send_and_wait_for_reply  (in libdispatch.dylib) + 564  [0x1e6437860]
+    57 Thread_148323
+    57 Thread_148956
+    57 Thread_159003: com.apple.coremedia.videomediaconverter
+    +             57 _pthread_cond_wait  (in libsystem_pthread.dylib) + 972  [0x101092b44]
+    +               57 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x101020024]
+    57 Thread_159005: com.apple.coremedia.videomentor
+    +                   57 _pthread_cond_wait  (in libsystem_pthread.dylib) + 972  [0x101092b44]
+    +                     57 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x101020024]
+    57 Thread_159007   DispatchQueue_17707: com.apple.videotoolbox.compressionQueue  (serial)
+    +                                   !   :   45 std::condition_variable::wait(std::unique_lock<std::mutex>&)  (in libc++.1.dylib) + 28  [0x1d41cda1c]
+    +                                   !   :     45 _pthread_cond_wait  (in libsystem_pthread.dylib) + 972  [0x101092b44]
+    +                                   !   :       45 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x101020024]
+    +                                     :     6 std::condition_variable::wait(std::unique_lock<std::mutex>&)  (in libc++.1.dylib) + 28  [0x1d41cda1c]
+    +                                     :       6 _pthread_cond_wait  (in libsystem_pthread.dylib) + 972  [0x101092b44]
+    +                                     :         6 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x101020024]
+    57 Thread_159018: com.apple.coremedia.formatwriter.qtmovie
+    +             57 _pthread_cond_wait  (in libsystem_pthread.dylib) + 972  [0x101092b44]
+    +               57 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x101020024]
+    55 Thread_148159
+    54 Thread_148149
+    51 Thread_148161
+    51 Thread_162135: com.apple.coremedia.sharedRootQueue.47
+    +       51 _dispatch_semaphore_wait_slow  (in libdispatch.dylib) + 72  [0x1e641d384]
+    +         51 _dispatch_sema4_timedwait  (in libdispatch.dylib) + 60  [0x1e6450934]
+    +           51 semaphore_timedwait_trap  (in libsystem_kernel.dylib) + 8  [0x10101caf0]
+    51 Thread_162202: com.apple.SwiftUI.AsyncRenderer
+    +     51 __NSThread__start__  (in Foundation) + 716  [0x1c05e452c]
+    45 Thread_148150   DispatchQueue_10: com.apple.root.utility-qos  (concurrent)
+    12 Thread_148150
+    6 Thread_148161   DispatchQueue_10: com.apple.root.utility-qos  (concurrent)
+    6 Thread_162984: com.apple.SwiftUI.AsyncRenderer
+    +     6 __NSThread__start__  (in Foundation) + 716  [0x1c05e452c]
+    3 Thread_148149   DispatchQueue_10: com.apple.root.utility-qos  (concurrent)
+    2 Thread_148159   DispatchQueue_10: com.apple.root.utility-qos  (concurrent)
+        5       __psynch_cvwait  (in libsystem_kernel.dylib) + 0  [0x10102001c]
+        5       _pthread_cond_wait  (in libsystem_pthread.dylib) + 972  [0x101092b44]
+        __psynch_cvwait  (in libsystem_kernel.dylib)        222
+        __semwait_signal  (in libsystem_kernel.dylib)        57
+        semaphore_wait_trap  (in libsystem_kernel.dylib)        57
+        semaphore_timedwait_trap  (in libsystem_kernel.dylib)        51
+       0x100054000 -        0x10005747f +com.tenzy.toolkit (1.2.71 - 1) <934D828E-8409-3C70-98FA-58C084C30454> /Users/*/Library/Developer/CoreSimulator/Devices/67A19394-84B0-410F-B0E3-A58B4380B622/data/Containers/Bundle/Application/96528888-5F9B-4D8A-85A8-1804
+       0x10567c000 -        0x1061d6b23 +com.tenzy.HandyToolsTests (1.2.71 - 1) <5A05B516-6B48-34CB-BE32-F6CC9FDC4CF8> /Users/*/Library/Developer/CoreSimulator/Devices/67A19394-84B0-410F-B0E3-A58B4380B622/data/Containers/Bundle/Application/96528888-5F9B-4D8A-8
+       0x10a454000 -        0x10edb14ab +HandyTools.debug.dylib (0) <A2431D1E-D7EB-39A7-9F85-F0C9717B50E3> /Users/*/Library/Developer/CoreSimulator/Devices/67A19394-84B0-410F-B0E3-A58B4380B622/data/Containers/Bundle/Application/96528888-5F9B-4D8A-85A8-18045159
+       0x2032c3000 -        0x2033265c7 +NaturalLanguage (185) <D52A6F87-B920-3045-B278-00437735FF58> /Volumes/*/NaturalLanguage.framework/NaturalLanguage
+       0x25dbbe000 -        0x25dbc4c07 +libswiftNaturalLanguage.dylib (4.3) <E4609B4F-C737-30B5-976A-A700951C89DC> /Volumes/*/libswiftNaturalLanguage.dylib
