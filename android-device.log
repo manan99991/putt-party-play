@@ -1,65 +1,116 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.SafetyFixesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SocialVideoOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: numtests=6
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.SafetyFixesOnDeviceTest:
-INSTRUMENTATION_STATUS: test=aLongAccountIsWholeInTheReport
+com.handytools.app.SocialVideoOnDeviceTest:
+INSTRUMENTATION_STATUS: test=aWideClipTakesEveryShape
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SafetyFixesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SocialVideoOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: numtests=6
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aLongAccountIsWholeInTheReport
+INSTRUMENTATION_STATUS: test=aWideClipTakesEveryShape
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SafetyFixesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SocialVideoOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: numtests=6
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aNumberThatShowsForASecondIsNeverReadable
+INSTRUMENTATION_STATUS: test=theWholeWayByHand
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SafetyFixesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SocialVideoOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: numtests=6
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aNumberThatShowsForASecondIsNeverReadable
+INSTRUMENTATION_STATUS: test=theWholeWayByHand
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SafetyFixesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SocialVideoOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: numtests=6
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aFaceThatMovesIsCoveredAllTheWay
+INSTRUMENTATION_STATUS: test=aWideClipBecomesFullSizeAndTall
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SafetyFixesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SocialVideoOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: numtests=6
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aFaceThatMovesIsCoveredAllTheWay
+INSTRUMENTATION_STATUS: test=aWideClipBecomesFullSizeAndTall
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SafetyFixesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SocialVideoOnDeviceTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: numtests=6
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aVideoWithNothingPrivateSaysSo
+INSTRUMENTATION_STATUS: test=aTallClipThatNeedsNothingIsARealFile
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SafetyFixesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SocialVideoOnDeviceTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: numtests=6
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aVideoWithNothingPrivateSaysSo
+INSTRUMENTATION_STATUS: test=aTallClipThatNeedsNothingIsARealFile
 INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.ModernVideoOnDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=
+com.handytools.app.ModernVideoOnDeviceTest:
+INSTRUMENTATION_STATUS: test=aStandardMp4PlaysInAppAndReachesPlayingWithoutOpeningAnotherApp
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.ModernVideoOnDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aStandardMp4PlaysInAppAndReachesPlayingWithoutOpeningAnotherApp
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.VideosRefusedOnDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=
+com.handytools.app.VideosRefusedOnDeviceTest:
+INSTRUMENTATION_STATUS: test=itSaysVideosWerentCheckedAndHowToAllowThem
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.VideosRefusedOnDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: photos yes, videos no expected:<(true, false)> but was:<(false, false)>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.handytools.app.VideosRefusedOnDeviceTest.itSaysVideosWerentCheckedAndHowToAllowThem(VideosRefusedOnDeviceTest.kt:27)
+
+INSTRUMENTATION_STATUS: stream=
+Error in itSaysVideosWerentCheckedAndHowToAllowThem(com.handytools.app.VideosRefusedOnDeviceTest):
+java.lang.AssertionError: photos yes, videos no expected:<(true, false)> but was:<(false, false)>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.handytools.app.VideosRefusedOnDeviceTest.itSaysVideosWerentCheckedAndHowToAllowThem(VideosRefusedOnDeviceTest.kt:27)
+
+INSTRUMENTATION_STATUS: test=itSaysVideosWerentCheckedAndHowToAllowThem
+INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_RESULT: stream=
 
-Time: 1,064.022
+Time: 196.12
+There was 1 failure:
+1) itSaysVideosWerentCheckedAndHowToAllowThem(com.handytools.app.VideosRefusedOnDeviceTest)
+java.lang.AssertionError: photos yes, videos no expected:<(true, false)> but was:<(false, false)>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.handytools.app.VideosRefusedOnDeviceTest.itSaysVideosWerentCheckedAndHowToAllowThem(VideosRefusedOnDeviceTest.kt:27)
 
-OK (4 tests)
+FAILURES!!!
+Tests run: 6,  Failures: 1
 
 
 INSTRUMENTATION_CODE: -1
