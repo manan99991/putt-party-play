@@ -524,8 +524,8 @@ private fun Earlier(onPick: (TranslateHistory.Item) -> Unit) {
         HCard(Modifier.fillMaxWidth().padding(top = 6.dp).testTag("translate-earlier"), onClick = { onPick(i) }) {
             Row(Modifier.padding(start = 12.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    Text(i.text, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, maxLines = 2)
-                    Text(i.result, style = MaterialTheme.typography.bodyMedium, maxLines = 2)
+                    Text(i.text, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                    Text(i.result, style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
                     Text(TranslateEngine.name(i.from) + " → " + TranslateEngine.name(i.to), style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
                 }
                 Text(if (i.star) "★" else "☆", color = HandyColors.Accent, fontSize = 20.sp,
