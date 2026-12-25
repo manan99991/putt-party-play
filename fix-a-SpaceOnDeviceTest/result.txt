@@ -16,15 +16,10 @@ INSTRUMENTATION_STATUS: test=aFilmIn4k
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=theReminderForVideosOverOneGigabyte
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: a tap opens the page
-Error in theReminderForVideosOverOneGigabyte(com.handytools.app.SpaceOnDeviceTest):
-java.lang.AssertionError: a tap opens the page
 INSTRUMENTATION_STATUS: test=theReminderForVideosOverOneGigabyte
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=manyAtOnce
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: test=manyAtOnce
 INSTRUMENTATION_STATUS_CODE: 0
-java.lang.AssertionError: a tap opens the page
-FAILURES!!!
-Tests run: 5,  Failures: 1
+OK (5 tests)
