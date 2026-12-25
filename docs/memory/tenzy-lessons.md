@@ -36,3 +36,4 @@ Each line: what failed, why, the rule now (and the check that enforces it).
 - iPhone 16. Trim tried three ways a minute each on a file that gives nothing (3.4 min) -> once a file has stood still, a tool doesn't try it again another way; the page names the file.
 - iPhone 17. The name finder sometimes takes the greeting with the name ("Hi Ana"), so Text Studio called "Hi" a lost fact -> names are compared without greeting words.
 - iPhone 18. The Share sheet counted as dropped if it hadn't arrived within 60 ms, so on a busy phone a second one was put over the first and Close seemed dead -> a presentation is waited for up to a second before it's tried again.
+- iPhone 19. A PATH wrapper named xcodegen that ran xcodegen.sh, which calls xcodegen, called itself until the Mac mini ran out of processes -> a wrapper never shares the name of what it calls; on the mini XcodeGen comes from ~/.local/xcodegen/bin.
