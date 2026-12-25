@@ -88,7 +88,7 @@ class WowPortOnDeviceTest {
         val v = AnimateRender.render(photos, s, File(ctx.cacheDir, "wow-animate"), scale = 0.5f)
         assertNotNull("video made", v)
         val ms = MediaMetadataRetriever().run { try { setDataSource(v!!.path); extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)!!.toLong() } finally { release() } }
-        log("animate ${ms} ms"); assertTrue("about 4 s: $ms", ms in 3500..4500)
+        val want = (tl.seconds * 1000).toLong(); log("animate $ms ms of $want"); assertTrue("as long as the timeline: $ms of $want", kotlin.math.abs(ms - want) <= 300)
     }
 
     @Test fun aSmallerFrameKeepsItsSound() {
