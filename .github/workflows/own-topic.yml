@@ -1,0 +1,24 @@
+name: Safety topic head (train + held-out check)
+# The reader's topic output for the next-update safety gate. Linux only; never touches a sealed set.
+on:
+  push:
+    branches: [tenzy-safety-next]
+    paths: [".github/workflows/own-topic.yml", "reader/safety/topichead.py", "reader/safety/topics.tsv"]
+permissions: { contents: write }
+jobs:
+  topic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -o pipefail; mkdir -p out m
+          git fetch -q --depth 1 origin safety-topic-model; for f in aa ab ac; do git show FETCH_HEAD:state.pt.part-$f >> m/state.pt; done; git show FETCH_HEAD:pieces.tsv > m/pieces.tsv
+          pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu; pip install --quiet transformers numpy scikit-learn scipy
+          cd reader; export PYTHONDONTWRITEBYTECODE=1
+          python3 safety/topichead.py ../m cache 2>&1 | tail -3 | tee ../out/log.txt
+          python3 safety/topichead.py ../m cv 2>&1 | tee -a ../out/log.txt
+          python3 safety/topichead.py ../m write 0.3 2>&1 | tee -a ../out/log.txt; cp safety/topics.txt /tmp/th-cvP.npy ../out/
+      - if: always()
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}", PUBLISH_BRANCH: own-reader-out }
+        run: bash .github/publish-log.sh topic out
