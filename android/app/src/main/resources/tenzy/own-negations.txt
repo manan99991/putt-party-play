@@ -23,7 +23,10 @@
 @cleanup	don't need
 @cleanup	いらない
 @cleanup	りないで
-@collage	 रखो
+@collage	collage रखो
+@collage	saath रखो
+@collage	में रखो
+@collage	साथ-साथ रखो
 @contacts	without a number
 @findphone	keep losing
 @fixit	no painel
@@ -72,12 +75,13 @@
 @pricewatch	keep an eye
 @pricewatch	keep an rye
 @quick	no hotspot
-@receipts	 रखो
 @receipts	garde le ticket
 @receipts	keep this receipt
 @receipts	keep this revrript
-@reclaim	 बिना
+@receipts	रसीद रखो
 @reclaim	bina delete
+@reclaim	do: बिना
+@reclaim	mujhe बिना
 @reclaim	ohne was
 @reclaim	sans rien
 @reclaim	sem apaagr
@@ -86,7 +90,10 @@
 @reclaim	sin borrar
 @reclaim	without deleting
 @reclaim	without delteing
+@reclaim	कि बिना
 @reclaim	बिना
+@reclaim	मुझे बिना
+@reclaim	सुनो बिना
 @scancsv	no excel
 @scenes	ne la luna
 @seeread	no leo
@@ -103,7 +110,6 @@
 @video	keep from
 @video	のいらない
 @video	をいらない
-@wallet	 रखो
 @wallet	garde mes
 @wallet	keep my loyalty
 @wallet	tieni le ie
@@ -111,6 +117,7 @@
 @wallet	tieni le mie
 @wallet	tieni le miie
 @wallet	tieni lr
+@wallet	में रखो
 addToList	keep adding
 artFilter	deixa como
 artFilter	deixa em
@@ -123,7 +130,6 @@ calendarEvent	garde la date
 calendarEvent	garde ls
 calendarEvent	no calendario
 calendarEvent	no calendário
-chatLink	 बिना
 chatLink	bina number
 chatLink	don't add
 chatLink	don't want
@@ -143,6 +149,7 @@ chatLink	senza salvarlo
 chatLink	sin guardarlo
 chatLink	without saving
 chatLink	without storing
+chatLink	को बिना
 chatLink	しないで
 cleanLinks	not spy
 cleanLinks	ohne spionage
@@ -157,10 +164,9 @@ convertImage	no abre
 convertImage	non apre
 convertImage	não abre
 convertImage	pas le heic
-cutout	 नहीं
-cutout	 बिना
-cutout	 रखो
+cutout	bachcha रखो
 cutout	deja sin
+cutout	insaan रखो
 cutout	keep only
 cutout	not the garden
 cutout	ohne den hintergrund
@@ -175,12 +181,19 @@ cutout	senza il giardino
 cutout	senza sfondo
 cutout	sin el jardín
 cutout	sin fondo
+cutout	आदमी रखो
+cutout	इंसान रखो
+cutout	का नहीं
+cutout	तस्वीर बिना
 cutout	बिना
 cutout	け残
 cutout	はいらない
 describe	no veo
-emojiFaces	 रखो
+emojiFaces	emoji रखो
 emojiFaces	no rosto
+emojiFaces	smiley रखो
+emojiFaces	इमोजी रखो
+emojiFaces	स्माइली रखो
 emojiMosaic	garden with
 enhance	sem graça
 hideSensitive	deixa as pessoas
@@ -188,8 +201,10 @@ hideSensitive	keep the faces
 hideSensitive	keep the numbers
 hideSensitive	keep the people
 hideSensitive	keep the picture
+hideSensitive	keep the text
 hideSensitive	keep the writing
 hideSensitive	leave the numbers
+hideSensitive	leave the people
 hideSensitive	leave the picture
 hideSensitive	leave the text
 hideSensitive	leave the writing
@@ -204,6 +219,7 @@ hideSensitive	não quero
 hideSensitive	pas ma
 hideSensitive	visible in
 hideSensitive	without the names
+hideSensitive	नंबर मत
 hideSensitive	人看到
 hideSensitive	来别
 makeTable	no excel
@@ -227,7 +243,6 @@ pdfLock	senza codice
 pdfLock	sin clave
 pdfLock	without a code
 pdfLock	ドなし
-pdfPages	 रखो
 pdfPages	behalte nur
 pdfPages	garde la page
 pdfPages	garde les pages
@@ -235,6 +250,7 @@ pdfPages	keep just
 pdfPages	keep pages
 pdfPages	tieni la pagina
 pdfPages	tieni le pagine
+pdfPages	पेज रखो
 pdfPages	け残
 pdfShrink	deixa mais
 pdfShrink	ne scelgo
@@ -260,9 +276,9 @@ returnBy	dont let
 rewrite	deixa esse
 rewrite	deixa isso mais
 rewrite	deixa mais
-scamCheck	 नहीं
 scamCheck	nahi yaar
 scamCheck	nicht betrug
+scamCheck	तो नहीं
 shrinkImage	deixa com
 shrinkImage	deixa mais
 shrinkImage	deja en
@@ -274,7 +290,6 @@ shrinkImage	deja por
 shrinkImage	no more
 shrinkImage	no pase
 shrinkImage	pas plus
-speechText	 नहीं
 speechText	garden clip
 speechText	nahi pa
 speechText	nahi sakta
@@ -285,6 +300,7 @@ speechText	non posso
 speechText	não posso
 speechText	pas ecouter
 speechText	pas écouter
+speechText	सुन नहीं
 stamp	ne scelgo
 stamp	no formulário
 sticker	garden to a whatsapp
@@ -324,15 +340,15 @@ translate	no lo entiendo
 translate	non lo capisco
 translate	não entendo
 translate	pas mets
-videoAudio	 रखो
+translate	में मत
+videoAudio	audio रखो
 videoAudio	garde juste
 videoAudio	garde le son
 videoAudio	garde seulement
-videoAudio	keep just
 videoAudio	keep only
 videoAudio	keep the audio
-videoAudio	keep the music
 videoAudio	keep the sound
+videoAudio	keep the voice
 videoAudio	kein bild
 videoAudio	nahi chahiye
 videoAudio	no es urgente
@@ -340,6 +356,7 @@ videoAudio	no picture
 videoAudio	not the picture
 videoAudio	not the video
 videoAudio	pas l'image
+videoAudio	rakho se
 videoAudio	rakho इस
 videoAudio	rakho स
 videoAudio	tieni l'audio
@@ -347,6 +364,9 @@ videoAudio	tieni la musica
 videoAudio	tieni solo
 videoAudio	tieni soltanto
 videoAudio	without watching
+videoAudio	आवाज़ रखो
+videoAudio	ऑडियो रखो
+videoAudio	गाना रखो
 videoAudio	はいらない
 videoAudio	不要
 videoAudio	能不要
@@ -361,6 +381,9 @@ videoCaptions	without sound
 videoCaptions	音なし
 videoGif	garden clip
 videoGif	without sound
+videoMute	bina aawaz
+videoMute	bina awaaz
+videoMute	bina awaz
 videoMute	deixa isso mudo
 videoMute	deixa meu
 videoMute	deixa mudo
@@ -376,12 +399,14 @@ videoMute	no audio
 videoMute	no noise
 videoMute	no se oiga
 videoMute	no sound
+videoMute	ohne audio
 videoMute	ohne geräusch
 videoMute	ohne grausch
 videoMute	ohne sound
 videoMute	ohne ton
 videoMute	sans audio
 videoMute	sans son
+videoMute	sem audio
 videoMute	sem som
 videoMute	sem áudio
 videoMute	senza audio
@@ -392,6 +417,7 @@ videoMute	without any
 videoMute	without audio
 videoMute	without noise
 videoMute	without sound
+videoMute	आवाज़ बिना
 videoMute	बिना
 videoMute	不要
 videoMute	音なし
@@ -410,7 +436,6 @@ videoShrink	no me deja
 videoShrink	non prende
 videoShrink	não aceita
 videoSpeed	ne scelgo
-videoTrim	 रखो
 videoTrim	behalt nur
 videoTrim	behalte nur
 videoTrim	deixa só
@@ -418,6 +443,7 @@ videoTrim	deja a
 videoTrim	deja a los
 videoTrim	deja el video
 videoTrim	deja en
+videoTrim	deja en los
 videoTrim	deja solo
 videoTrim	garde au
 videoTrim	garde les de la
@@ -428,10 +454,11 @@ videoTrim	garde une
 videoTrim	keep just
 videoTrim	keep only
 videoTrim	keep the end
-videoTrim	keep the first
+videoTrim	keep the last
 videoTrim	lascia solo
 videoTrim	leave just
 videoTrim	leave only
+videoTrim	leave the last
 videoTrim	ne doit
 videoTrim	no puede
 videoTrim	non deve
@@ -440,6 +467,10 @@ videoTrim	pas dépasser
 videoTrim	rakho क
 videoTrim	tieni gli
 videoTrim	tieni solo
+videoTrim	आखिरी रखो
+videoTrim	के रखो
+videoTrim	पहले रखो
+videoTrim	ही रखो
 videoTrim	け残
 videoTrim	を残
 videoVertical	deixa em
