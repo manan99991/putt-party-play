@@ -1,1 +1,1 @@
-HandyToolsUITests/SendSheetTests/testFromMyTools
+HandyToolsTests/RedactBreakTests
