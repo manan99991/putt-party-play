@@ -37,4 +37,11 @@ class ShotLookTest {
         assertEquals("1" to "your favourite", ShotLook.best(listOf(shots[0].copy(favourite = true), shots[1])))
         assertTrue("exact copies stay under Duplicates", ShotLook.sets(shots, copies = setOf("2")).isEmpty())
     }
+
+    /** iPhone d92099c5a: a found page is paper only when it is a real part of the picture, not the whole frame, and has 2 lines or more. */
+    @Test fun aPageIsPaperOnlyWhenItIsPartOfThePictureWithWords() {
+        assertTrue(ShotLook.isPage(0.5, 3)); assertFalse("the whole frame (a beach, a street)", ShotLook.isPage(0.97, 6))
+        assertFalse("a scrap", ShotLook.isPage(0.1, 5)); assertFalse("no words", ShotLook.isPage(0.5, 1))
+        assertTrue(ShotLook.textShare(listOf(0.08, 0.06)) >= 0.12); assertFalse(ShotLook.textShare(listOf(0.01, 0.02, 0.01, 0.02)) >= 0.12)
+    }
 }
