@@ -1,4 +1,5 @@
 # what failed last first; the rest passed on 25 Dec (run 51728894524)
+HandyToolsTests/WowFilesTests
 HandyToolsTests/WowVideoTests
 HandyToolsTests/WowPhotoTests
 HandyToolsTests/ShrinkKeepsTests/testAShrunkPhotoKeepsItsHDRAndDepth
