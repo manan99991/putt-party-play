@@ -69,12 +69,23 @@ object PriceListStore {
     private fun prefs(ctx: Context) = ctx.getSharedPreferences("pricelist", 0)
 
     fun load(ctx: Context): List<PriceList.Item> = SavedList.read(file(ctx), this::one)
-    private fun one(o: JSONObject) = PriceList.Item(o.getString("id"), o.getString("name"), o.getDouble("price"), o.optString("unit"))
+    private fun one(o: JSONObject) = PriceList.Item(o.getString("id"), o.getString("name"), o.getDouble("price"), o.optString("unit"), o.optString("group").ifEmpty { null })
 
     fun save(ctx: Context, items: List<PriceList.Item>) {
         val a = JSONArray()
-        items.forEach { i -> a.put(JSONObject().put("id", i.id).put("name", i.name).put("price", i.price).put("unit", i.unit)) }
+        items.forEach { i -> a.put(JSONObject().put("id", i.id).put("name", i.name).put("price", i.price).put("unit", i.unit).apply { i.group?.let { put("group", it) } }) }
         SavedList.write(file(ctx), a, this::one)
+    }
+
+    /** From a spreadsheet: a known name gets the new price, unit and group, the rest is added. */
+    fun join(old: List<PriceList.Item>, new: List<PriceList.Item>): List<PriceList.Item> {
+        val out = old.toMutableList()
+        for (n in new) {
+            fun norm(s: String) = java.text.Normalizer.normalize(s.lowercase(), java.text.Normalizer.Form.NFD).replace(Regex("\\p{M}"), "")
+            val k = out.indexOfFirst { norm(it.name) == norm(n.name) && (it.unit == n.unit || n.unit.isEmpty() || it.unit.isEmpty()) }
+            if (k >= 0) out[k] = out[k].copy(price = n.price, unit = n.unit.ifEmpty { out[k].unit }, group = n.group ?: out[k].group) else out += n
+        }
+        return out
     }
 
     fun remove(ctx: Context, i: PriceList.Item) {
@@ -104,7 +115,14 @@ object PriceListStore {
         c.drawText(DateFormat.getDateInstance(DateFormat.LONG).format(Date()), m, y, grey); y += 20
         if (from.isNotBlank()) { ink.textSize = 11.5f; ink.typeface = Typeface.DEFAULT; from.lines().forEach { c.drawText(it, m, y, ink); y += 15 }; y += 12 }
         val sym = symbol(ctx)
-        items.filter { it.name.isNotBlank() }.forEach { item ->
+        val head = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFF0D9488.toInt(); textSize = 14f; typeface = Typeface.DEFAULT_BOLD }
+        for ((g, list) in PriceList.grouped(items.filter { it.name.isNotBlank() })) {
+          if (g.isNotEmpty()) {
+            // A heading never stands alone at the foot of a page.
+            if (y + 60 > h - m - 30) { doc.finishPage(page); n++; page = doc.startPage(PdfDocument.PageInfo.Builder(w, h, n).create()); c = page.canvas; y = m + 10 }
+            y += 8; c.drawText(g, m, y, head); y += 22
+          }
+          list.forEach { item ->
             if (y > h - m - 30) { doc.finishPage(page); n++; page = doc.startPage(PdfDocument.PageInfo.Builder(w, h, n).create()); c = page.canvas; y = m + 10 }
             ink.textSize = 12.5f; ink.typeface = Typeface.DEFAULT
             var label = item.label
@@ -114,6 +132,7 @@ object PriceListStore {
             val price = PriceList.money(item.price, sym)
             c.drawText(price, w - m - ink.measureText(price), y, ink)
             y += 12; c.drawLine(m, y, w - m, y, rule); y += 18
+          }
         }
         if (note.isNotBlank()) { y += 6; note.lines().forEach { c.drawText(it, m, y, grey); y += 14 } }
         doc.finishPage(page)

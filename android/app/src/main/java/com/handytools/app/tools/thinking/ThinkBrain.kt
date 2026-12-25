@@ -294,7 +294,11 @@ object ThinkBrain {
                 support = support(region)
             )
         }
-        return when (val k = kind(text)) {
+        // One right answer: worked out, never guessed.
+        ThinkExact.answer(text, nowMs)?.let { return it }
+        val k0 = kind(text)
+        ThinkExact.ready(text, k0)?.let { return it }
+        return when (val k = k0) {
             Kind.WORRY -> {
                 val found = themesIn(text)
                 val sections = ArrayList<Section>()

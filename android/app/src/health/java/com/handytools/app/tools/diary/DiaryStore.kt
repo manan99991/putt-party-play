@@ -36,7 +36,9 @@ import javax.crypto.spec.SecretKeySpec
  */
 object DiaryStore {
     data class Note(val id: String, val at: Long, val mood: DayDiary.Mood, val audio: String? = null, val seconds: Double = 0.0, val transcript: String? = null)
-    data class Day(val key: String, val mood: DayDiary.Mood, val notes: List<Note> = emptyList(), val updated: Long = System.currentTimeMillis())
+    data class Day(val key: String, val mood: DayDiary.Mood, val notes: List<Note> = emptyList(), val updated: Long = System.currentTimeMillis(),
+                   /** 1 very hard, 2 hard, 4 good, 5 great; null when only the one tap was made. */ val level: Int? = null,
+                   /** What was in the day: "Friends", "Work"… */ val did: List<String>? = null)
 
     private const val ALIAS = "tenzy.diary.key"
     @Volatile private var dataKey: SecretKey? = null
@@ -84,13 +86,13 @@ object DiaryStore {
     private fun toJson(d: Day) = JSONObject().put("key", d.key).put("mood", d.mood.name).put("updated", d.updated).put("notes", JSONArray().apply {
         d.notes.forEach { n -> put(JSONObject().put("id", n.id).put("at", n.at).put("mood", n.mood.name).put("seconds", n.seconds)
             .apply { n.audio?.let { put("audio", it) }; n.transcript?.let { put("transcript", it) } }) }
-    })
+    }).apply { d.level?.let { put("level", it) }; d.did?.let { put("did", JSONArray(it)) } }
 
     private fun fromJson(o: JSONObject): Day {
         val a = o.optJSONArray("notes") ?: JSONArray()
         return Day(o.getString("key"), DayDiary.Mood.valueOf(o.getString("mood")), (0 until a.length()).map { a.getJSONObject(it) }.map { n ->
             Note(n.getString("id"), n.getLong("at"), DayDiary.Mood.valueOf(n.getString("mood")), n.optString("audio").ifEmpty { null }, n.optDouble("seconds", 0.0), n.optString("transcript").ifEmpty { null })
-        }, o.optLong("updated"))
+        }, o.optLong("updated"), if (o.has("level")) o.getInt("level") else null, o.optJSONArray("did")?.let { w -> (0 until w.length()).map { w.getString(it) } })
     }
 
     fun day(ctx: Context, key: String): Day? = file(ctx, key).takeIf { it.exists() }?.let { f -> open(ctx, f.readBytes())?.let { runCatching { fromJson(JSONObject(String(it))) }.getOrNull() } }
@@ -107,10 +109,21 @@ object DiaryStore {
         val k = DayDiary.key(DayDiary.diaryDay(now))
         // A day that's there but can't be opened is put aside, never written over.
         file(ctx, k).let { f -> if (f.exists() && day(ctx, k) == null) check(f.renameTo(File(dir(ctx), "$k.unread-$now"))) }
-        val d = (day(ctx, k) ?: Day(k, mood)).let { it.copy(mood = mood, updated = now, notes = it.notes + listOfNotNull(note)) }
+        // A changed answer drops the shade of the old one.
+        val d = (day(ctx, k) ?: Day(k, mood)).let { it.copy(mood = mood, updated = now, notes = it.notes + listOfNotNull(note), level = if (it.mood != mood) null else it.level) }
         file(ctx, k).writeBytes(seal(ctx, toJson(d).toString().toByteArray()))
         d
     }.getOrNull()
+
+    /** More about a day that's already in: how strong it was, what was done, a few words. Null when it can't be opened or written. */
+    fun change(ctx: Context, key: String, how: (Day) -> Day): Day? = runCatching {
+        val d = how(day(ctx, key) ?: return null).copy(updated = System.currentTimeMillis())
+        file(ctx, key).writeBytes(seal(ctx, toJson(d).toString().toByteArray()))
+        day(ctx, key)?.takeIf { it == d }
+    }.getOrNull()
+
+    /** Every day kept, oldest first. */
+    fun allDays(ctx: Context): List<Day> = allKeys(ctx).sorted().mapNotNull { day(ctx, it) }
 
     /** A recording, sealed into the diary folder; the plain copy is deleted. Returns its stored name. */
     fun storeAudio(ctx: Context, src: File): String? = runCatching {

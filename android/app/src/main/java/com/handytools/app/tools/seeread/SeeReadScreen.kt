@@ -116,9 +116,9 @@ class Speaker(ctx: Context) {
             @Deprecated("Deprecated in Java") override fun onError(id: String?) { speaking = false }
         })
     }
-    fun say(s: String) {
+    fun say(s: String, lang: Locale = Locale.getDefault()) {
         if (s.isBlank()) return
-        tts.language = Locale.getDefault(); tts.setSpeechRate(rate)
+        tts.language = lang; tts.setSpeechRate(rate)
         speaking = tts.speak(s, TextToSpeech.QUEUE_FLUSH, null, "see") == TextToSpeech.SUCCESS
     }
     fun stop() { tts.stop(); speaking = false }

@@ -126,6 +126,7 @@ object AppBin {
             }.isSuccess
             if (!ok) return false
         }
+        if (e.kind == "subscription") com.handytools.app.tools.subfinder.SubStore.changed.value++
         dir.deleteRecursively()
         save(ctx, all(ctx, purge = false).filter { it.id != e.id })
         changed.value++
@@ -134,7 +135,7 @@ object AppBin {
 
     fun label(kind: String): String = when (kind) {
         "tool" -> "Helper"; "result" -> "Result"; "voiceNote" -> "Voice note"; "receipt" -> "Receipt"; "letter" -> "Letter"
-        "invoice" -> "Invoice"; "sheet" -> "Sheet"; "contacts" -> "Contacts"; "folderfile" -> "File"; "reminder" -> "Reminder"; "translation" -> "Translation"; else -> "Item"
+        "invoice" -> "Invoice"; "sheet" -> "Sheet"; "contacts" -> "Contacts"; "folderfile" -> "File"; "reminder" -> "Reminder"; "translation" -> "Translation"; "subscription" -> "Subscription"; else -> "Item"
     }
 
     private fun save(ctx: Context, list: List<Entry>) {
