@@ -1,0 +1,46 @@
+tiple times per frame.
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+Test Suite 'Selected tests' started at 2026-12-24 23:59:25.292.
+Test Suite 'HandyToolsTests.xctest' started at 2026-12-24 23:59:25.294.
+Test Suite 'WhatIsItPageTests' started at 2026-12-24 23:59:25.295.
+Test Case '-[HandyToolsTests.WhatIsItPageTests testWhatAMessageHasInIt]' started.
+Test Case '-[HandyToolsTests.WhatIsItPageTests testWhatAMessageHasInIt]' passed (0.183 seconds).
+Test Case '-[HandyToolsTests.WhatIsItPageTests testYesMakesItSureAtOnce]' started.
+Test Case '-[HandyToolsTests.WhatIsItPageTests testYesMakesItSureAtOnce]' passed (0.041 seconds).
+Test Case '-[HandyToolsTests.WhatIsItPageTests testZFiftyPhotosAsBefore]' started.
+2026-12-24 23:59:25.952991+0000 HandyTools[91471:230731] [General] Failed to connect to linkd to request update AppShortcut parameters, error: Couldn’t communicate with a helper application.
+2026-12-24 23:59:25.984520+0000 HandyTools[91471:229960] [Decompressor] Error -17102 decompressing image -- possibly corrupt
+2026-12-24 23:59:26.161660+0000 HandyTools[91471:229960] [unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: error = ((container_error_t)98) NOT_CODESIGNED
+2026-12-24 23:59:27.008586+0000 HandyTools[91471:228866] [Invalid Configuration] onChange(of: Int) action tried to update multiple times per frame.
+SHOW|fifty at 900|10 held|2 MB more
+SHOW|fifty at 900|20 held|2 MB more
+SHOW|fifty at 900|30 held|2 MB more
+SHOW|fifty at 900|40 held|2 MB more
+SHOW|fifty at 900|50 held|2 MB more
+SHOW|fifty at 2048|10 held|2 MB more
+SHOW|fifty at 2048|20 held|4 MB more
+SHOW|fifty at 2048|30 held|6 MB more
+SHOW|fifty at 2048|40 held|8 MB more
+SHOW|fifty at 2048|50 held|10 MB more
+Test Case '-[HandyToolsTests.WhatIsItPageTests testZFiftyPhotosAsBefore]' passed (24.231 seconds).
+Test Suite 'WhatIsItPageTests' passed at 2026-12-24 23:59:49.788.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 24.455 (24.493) seconds
+Test Suite 'HandyToolsTests.xctest' passed at 2026-12-24 23:59:49.789.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 24.455 (24.495) seconds
+Test Suite 'Selected tests' passed at 2026-12-24 23:59:49.790.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 24.455 (24.497) seconds
+2026-12-25 00:01:28.233 xcodebuild[53240:131846] [MT] IDETestOperationsObserverDebug: 1764.381 elapsed -- Testing started completed.
+2026-12-25 00:01:28.233 xcodebuild[53240:131846] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-25 00:01:28.233 xcodebuild[53240:131846] [MT] IDETestOperationsObserverDebug: 1764.381 sec, +1764.381 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-cpmaxmycfdqsqoassxqyzfcqcozq/Logs/Test/Test-HandyTools-2026.12.24_23-32-03-+0000.xcresult
+
+Failing tests:
+	WhatIsItPageTests.testPagePictures()
+
+** TEST EXECUTE FAILED **
+
+Testing started
