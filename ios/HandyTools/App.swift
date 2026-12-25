@@ -833,6 +833,7 @@ struct HomeView: View {
                 case "smartdrives": SmartDrivesReview()               // the drives an autorun found, waiting for a look
                 case "smartvideos": SmartVideosReview()               // smaller copies of heavy videos, waiting for a look
                 case "smartposts": SmartPostsReview()                 // today's best clips, ready to post
+                case "autorunresults": AutorunResultsView()          // several autoruns finished together: one tap to each
                 case "smartcollage": SmartCollageReview()             // the day's collage
                 case "smartcards": SmartCardsReview()                 // today's business cards, waiting for a look
                 case "smartpapers": SmartPapersReview()               // today's paper, made into searchable PDFs

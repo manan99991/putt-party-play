@@ -138,16 +138,12 @@ final class StallTests: XCTestCase {
 
     // MARK: 5. the reminder and the time left
 
-    func testOneReminderADayWhileReceiptsWait() {
+    func testNothingIsBookedAheadForAutoruns() {
         var p = SmartRuns.Plan(); p.on = true; p.twice = true
-        let waiting = SmartRunAlerts.requests(.receipts, p, waiting: 3), idle = SmartRunAlerts.requests(.receipts, p, waiting: 0)
-        XCTAssertEqual(waiting.count, 1, "said twice a day"); XCTAssertEqual(idle.count, 2, "with nothing waiting, both chosen times look again")
-        let t = waiting[0].trigger as? UNCalendarNotificationTrigger; XCTAssertEqual(t?.repeats, true); XCTAssertNil(t?.dateComponents.day); XCTAssertNil(t?.dateComponents.weekday); XCTAssertNotNil(t?.dateComponents.hour)
-        let first = t?.nextTriggerDate(); XCTAssertNotNil(first); XCTAssertLessThanOrEqual(first?.timeIntervalSinceNow ?? 1e9, 86_400 * 1.05)
-        XCTAssertTrue(waiting[0].content.body.hasPrefix("3 receipts waiting"), waiting[0].content.body); XCTAssertNil(waiting[0].content.body.range(of: "today|24 hours", options: [.regularExpression, .caseInsensitive]))
-        // The same name each time, so making it again replaces it instead of adding one more.
-        XCTAssertEqual(SmartRunAlerts.requests(.receipts, p, waiting: 4).map(\.identifier), waiting.map(\.identifier))
-        p.on = false; XCTAssertTrue(SmartRunAlerts.requests(.receipts, p, waiting: 3).isEmpty)
+        for k in SmartRuns.Kind.allCases {
+            XCTAssertTrue(SmartRunAlerts.requests(k, p, waiting: 3).isEmpty, "\(k) still books an alert ahead")
+            XCTAssertTrue(SmartRunAlerts.requests(k, p, waiting: 0).isEmpty, "\(k) still books a 'Tap and Tenzy…' alert")
+        }
     }
     func testTimeLeftIsTrue() {
         func run(_ pace: (Double) -> Double, check: (Double, Double) -> Void) {   // pace: share a second at a moment; told every 0.4 s
@@ -180,18 +176,20 @@ final class StallThenReadTests: XCTestCase {
     func testEveryPageOfAPDFKeepsItsWords() async throws { try await StepRuleTests().testAPhotoStepOnEveryPageOfAPDF() }
 }
 
-/// 24 Dec (Manan): autorun alerts opened the autoruns page and piled up one by one.
+/// 25 Dec (Manan): six autorun alerts at once, "Tap and Tenzy…" nudges, taps that opened the autoruns page.
 final class AutorunAlertTapTests: XCTestCase {
-    func testEveryAutorunOpensWhatItMadeAndStacksTogether() {
-        var p = SmartRuns.Plan(); p.on = true
+    func testOneAlertOpensWhatItMade() {
         for k in SmartRuns.Kind.allCases {
-            guard let c = SmartRunAlerts.requests(k, p, waiting: 2).first?.content else { XCTFail("\(k) sent nothing with 2 waiting"); continue }
-            XCTAssertEqual(c.userInfo["open"] as? String, SmartRunAlerts.page(k), "\(k) must open its result")
-            XCTAssertNotEqual(c.userInfo["open"] as? String, "smartruns", "\(k) opened the autoruns page")
-            XCTAssertEqual(c.threadIdentifier, "autoruns", "\(k) isn't stacked with the other autoruns")
+            let c = SmartRunAlerts.digest([(k, 2)])
+            XCTAssertEqual(c?.userInfo["open"] as? String, SmartRunAlerts.page(k), "\(k) must open its result")
+            XCTAssertNotEqual(c?.userInfo["open"] as? String, "smartruns")
+            XCTAssertEqual(c?.threadIdentifier, "autoruns")
+            XCTAssertNil(c?.body.range(of: "Tap and Tenzy"), "\(k): a result alert never asks for a tap to make it")
         }
+        XCTAssertNil(SmartRunAlerts.digest([(.receipts, 0), (.dayCollage, 0)]), "nothing made, nothing said")
+        let many = SmartRunAlerts.digest([(.heavyVideos, 2), (.tidyPhotos, 20), (.readyToPost, 6), (.receipts, 0)])
+        XCTAssertEqual(many?.body, "2 videos can be smaller · 20 photos to tidy · 6 clips ready to post")
+        XCTAssertEqual(many?.userInfo["open"] as? String, "autorunresults", "several results open the list of them")
         XCTAssertEqual(SmartRunAlerts.page(.dayCollage), "smartcollage")
-        XCTAssertEqual(SmartRunAlerts.page(.receipts), "smartreceipts")
-        XCTAssertEqual(SmartRunAlerts.page(.heavyVideos), "smartvideos")
     }
 }

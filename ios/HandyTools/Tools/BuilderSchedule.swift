@@ -114,8 +114,7 @@ final class ToolNotifications: NSObject, UNUserNotificationCenterDelegate {
             c.title = "Test alert"; c.body = "Opens \(Launch.args[i + 1])"; c.userInfo = ["open": Launch.args[i + 1]]
             // "autorun-dayCollage": the real alert an autorun sends once its result is made, so the tap is the real one.
             if Launch.args[i + 1].hasPrefix("autorun-"), let k = SmartRuns.Kind(rawValue: String(Launch.args[i + 1].dropFirst(8))) {
-                var p = SmartRuns.Plan(); p.on = true
-                if let real = SmartRunAlerts.requests(k, p, waiting: 1).first?.content {
+                if let real = SmartRunAlerts.digest([(k, 2)]) {
                     c.userInfo = real.userInfo; c.threadIdentifier = real.threadIdentifier; c.summaryArgument = real.summaryArgument
                 }
             }
@@ -125,7 +124,7 @@ final class ToolNotifications: NSObject, UNUserNotificationCenterDelegate {
             }
         }
         // The coming medicine alerts go in at every launch.
-        Task { @MainActor in MedStore.shared.wake() }
+        Task { @MainActor in MedStore.shared.wake(); AlertKeep.rebook() }
     }
 
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,

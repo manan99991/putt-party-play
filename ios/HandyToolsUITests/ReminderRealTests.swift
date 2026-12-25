@@ -67,7 +67,7 @@ final class ReminderRealTests: XCTestCase {
     /// Home. One page of each kind: a reminder, a finished job, a smart alert, a schedule.
     func testTappingAnAlertOpensItsOwnPage() {
         let sb = XCUIApplication(bundleIdentifier: "com.apple.springboard")
-        for page in ["medreminder", "planner", "results", "shrinkvideos", "sensors", "autorun-dayCollage", "autorun-receipts", "autorun-heavyVideos"] {
+        for page in ["medreminder", "planner", "results", "shrinkvideos", "sensors", "autorun-dayCollage", "autorun-receipts", "autorun-heavyVideos", "autorunresults"] {
             // The system starts Tenzy itself after a tap, which this test's own app object doesn't follow: stop whatever copy
             // is running through a fresh one, so the next alert fires while Tenzy is really closed.
             XCUIApplication(bundleIdentifier: "com.tenzy.toolkit").terminate(); sleep(1)
@@ -112,7 +112,7 @@ final class ReminderRealTests: XCTestCase {
             let heading = ["medreminder": "Medicine reminders", "planner": "Photo to checklist", "results": "Recent results",
                            "shrinkvideos": "Shrink big videos", "sensors": "Instruments",
                            // 24 Dec (Manan): an autorun's alert opens what it made, never the autoruns page.
-                           "autorun-dayCollage": "Your collage", "autorun-receipts": "Receipts waiting", "autorun-heavyVideos": "Smaller videos"][page] ?? page
+                           "autorun-dayCollage": "Your collage", "autorun-receipts": "Receipts waiting", "autorun-heavyVideos": "Smaller videos", "autorunresults": "Ready for you"][page] ?? page
             let onIt = live.staticTexts[heading].firstMatch
             let landed = onIt.waitForExistence(timeout: 25) || live.navigationBars[heading].firstMatch.exists
             print("ALERTS| \(page): opened on its page=\(landed)")

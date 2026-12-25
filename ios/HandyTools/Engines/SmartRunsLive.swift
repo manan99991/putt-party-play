@@ -1,5 +1,6 @@
 import Foundation
 import UIKit
+import SwiftUI
 import BackgroundTasks
 import UserNotifications
 import Photos
@@ -288,9 +289,13 @@ import Photos
 
     /// Runs whichever autoruns are due — on opening Tenzy and from the background task.
     func runDue() async {
+        // One alert for everything that finished together, sent once at the end (not one per autorun).
+        SmartRunAlerts.batching = true
         for k in Self.built where SmartRuns.isDue(plan(k), lastRun: lastRun(k), now: Date()) {
             await run(k)
         }
+        SmartRunAlerts.batching = false
+        await SmartRunAlerts.tell()
     }
 
     // MARK: receipts waiting for a look
@@ -551,9 +556,15 @@ enum SmartRunWorker {
     }
 }
 
-/// The notifications: one at each chosen time, saying how many are ready when the work was done ahead of time — or,
-/// when it couldn't be yet, that a tap finds and reads them. Never a count that isn't true.
+/// 25 Dec (Manan's Lock Screen: six separate autorun alerts at 8 PM, most "Tap and Tenzy finds…", and taps that
+/// didn't open what he pressed): an autorun now alerts only once its result exists, all the autoruns that finished
+/// together in ONE alert ("2 videos can be smaller · 20 photos to tidy"), and a tap opens that result — or, for
+/// several, the list of them with one tap to each. Nothing is booked ahead, so autoruns take none of iPhone's 64
+/// places (those are kept for medicines, the diary, bedtime and the person's own reminders). If iPhone gives the
+/// background work no time, nothing is said; the results show when Tenzy opens.
 enum SmartRunAlerts {
+    static let digestID = "autoruns-digest"
+    @MainActor static var batching = false
     static func id(_ k: SmartRuns.Kind, _ n: Int) -> String { "smartrun.\(k.rawValue).\(n)" }
     /// The page that shows what this autorun made.
     static func page(_ k: SmartRuns.Kind) -> String {
@@ -573,84 +584,95 @@ enum SmartRunAlerts {
         }
     }
 
-    /// 7 Dec (CI run 47831666763, promise3, three tries out of three): the main thread sat 30 s+ inside this function,
-    /// in a reply it was waiting for from the system's notification service (`UNUserNotificationCenter`), so Ready to
-    /// Post's test run never finished. What the notifications say is worked out here; talking to the notification
-    /// service happens off the main thread, and nothing waits for it — a slow notification service can delay an alert,
-    /// never the app.
-    @MainActor static func schedule(_ k: SmartRuns.Kind, _ p: SmartRuns.Plan, waiting: Int) async {
-        let tidyBytes = k == .tidyPhotos ? SmartRunStore.shared.tidy.reduce(Int64(0)) { $0 + $1.bytes } : 0
-        Task.detached(priority: .utility) { await post(k, p, waiting: waiting, tidyBytes: tidyBytes) }
-    }
-
-    private static func post(_ k: SmartRuns.Kind, _ p: SmartRuns.Plan, waiting: Int, tidyBytes: Int64) async {
-        let c = UNUserNotificationCenter.current()
-        c.removePendingNotificationRequests(withIdentifiers: (0..<2).map { id(k, $0) })
-        for r in requests(k, p, waiting: waiting, tidyBytes: tidyBytes) { try? await c.add(r) }
-    }
-    /// What will be shown and when. Apart from the sending, so it's tested.
-    static func requests(_ k: SmartRuns.Kind, _ p: SmartRuns.Plan, waiting: Int, tidyBytes: Int64 = 0) -> [UNNotificationRequest] {
-        var out: [UNNotificationRequest] = []
-        guard p.on else { return [] }
-        // Drives and invoices are known as they happen: nothing waiting, no notification.
-        if (k == .drives || k == .overdueInvoices || k == .contactsBackup) && waiting == 0 { return [] }
-        // Something is waiting: said once a day, not at every time chosen.
-        for (n, t) in p.times.enumerated().prefix(k == .receipts && waiting > 0 ? 1 : 2) {
-            let body = UNMutableNotificationContent()
-            body.title = L(k.title)
-            switch k {
-            case .tidyPhotos:
-                let bytes = tidyBytes
-                body.body = waiting > 0 ? "\(waiting) \(L("photos you won't miss could free")) \(PhotoCleaner.format(bytes)). \(L("Nothing goes until you say."))"
-                                        : L("Tap and Tenzy finds old screenshots, duplicates and extra burst frames you won't miss.")
-            case .overdueInvoices:
-                body.body = "\(waiting) \(L(waiting == 1 ? "invoice is overdue — a reminder is ready to send." : "invoices are overdue — reminders are ready to send."))"
-            case .businessCards:
-                body.body = waiting > 0 ? "\(waiting) \(L(waiting == 1 ? "business card read — save it to Contacts?" : "business cards read — save them to Contacts?"))"
-                                        : L("Tap and Tenzy reads new business cards into contacts.")
-            case .voiceNotes:
-                body.body = waiting > 0 ? "\(waiting) \(L(waiting == 1 ? "voice memo written up — key points and to-dos inside." : "voice memos written up — key points and to-dos inside."))"
-                                        : L("Tap and Tenzy writes up your new voice memos — on your phone.")
-            case .contactsBackup:
-                body.body = "\(waiting) \(L(waiting == 1 ? "contact is gone since the backup before — bring it back?" : "contacts are gone since the backup before — bring them back?"))"
-            case .weekFilm:
-                body.body = waiting > 0 ? L("Your week's film is ready — have a look.") : L("Tap and Tenzy cuts the best moments of your week into one short film.")
-            case .paperPDFs:
-                body.body = waiting > 0 ? "\(waiting) \(L(waiting == 1 ? "document made into a searchable PDF — have a look." : "documents made into searchable PDFs — have a look."))"
-                                        : L("Tap and Tenzy turns new photos of paper into clean, searchable PDFs.")
-            case .dayCollage:
-                body.body = waiting > 0 ? L("Your collage is ready — have a look.") : L("Tap and Tenzy makes one collage of your best new photos.")
-            case .readyToPost:
-                body.body = waiting > 0 ? "\(waiting) \(L(waiting == 1 ? "clip is ready to post — watch it first." : "clips are ready to post — watch them first."))"
-                                        : L("Tap and Tenzy picks the best of your new clips and gets them ready to post.")
-            case .heavyVideos:
-                body.body = waiting > 0 ? "\(waiting) \(L(waiting == 1 ? "video can be made smaller — it looks the same." : "videos can be made smaller — they look the same."))"
-                                        : L("Tap and Tenzy finds your new heavy videos and makes them smaller without losing quality.")
-            case .drives:
-                body.body = waiting > 0 ? "\(waiting) \(L(waiting == 1 ? "drive to sort — was it for work?" : "drives to sort — which were for work?"))"
-                                        : L("Tap to see your drives and log the ones for work.")
-            default:
-                body.body = waiting > 0 ? "\(waiting) \(L(waiting == 1 ? "receipt waiting to go into your expense sheet." : "receipts waiting to go into your expense sheet."))"
-                                        : L("Tap and Tenzy looks for receipts that aren't in your expense sheet yet.")
-            }
-            body.sound = .default
-            // A tap opens what was made, never the autoruns page (24 Dec, Manan: "taken to the runner screen").
-            // Nothing made yet: that autorun's own card, which runs it there and then.
-            body.userInfo = waiting > 0 ? ["open": SmartRunAlerts.page(k), "kind": k.rawValue] : ["open": "smartruns", "kind": k.rawValue]
-            // Like ones together: one stack for every autorun, with iPhone's own "and 2 more" summary.
-            body.threadIdentifier = "autoruns"
-            body.summaryArgument = L("Autoruns")
-            var when = DateComponents(hour: t.hour, minute: t.minute)
-            when.weekday = p.weekday
-            let trig = UNCalendarNotificationTrigger(dateMatching: when, repeats: true)
-            out.append(UNNotificationRequest(identifier: id(k, n), content: body, trigger: trig))
+    /// One short line for what an autorun made.
+    static func line(_ k: SmartRuns.Kind, _ n: Int) -> String {
+        func c(_ one: String, _ many: String) -> String { "\(n) \(L(n == 1 ? one : many))" }
+        switch k {
+        case .receipts: return c("receipt for your expense sheet", "receipts for your expense sheet")
+        case .drives: return c("drive to sort", "drives to sort")
+        case .overdueInvoices: return c("invoice overdue", "invoices overdue")
+        case .heavyVideos: return c("video can be smaller", "videos can be smaller")
+        case .tidyPhotos: return c("photo to tidy", "photos to tidy")
+        case .readyToPost: return c("clip ready to post", "clips ready to post")
+        case .dayCollage: return L("your collage is ready")
+        case .businessCards: return c("business card read", "business cards read")
+        case .paperPDFs: return c("document made into a PDF", "documents made into PDFs")
+        case .weekFilm: return L("your week's film is ready")
+        case .contactsBackup: return c("contact gone since the last backup", "contacts gone since the last backup")
+        case .voiceNotes: return c("voice memo written up", "voice memos written up")
         }
-        return out
     }
 
-    /// After a run: the next notification says what's waiting.
+    /// Nothing is booked ahead any more: this only clears what older versions booked.
+    static func requests(_ k: SmartRuns.Kind, _ p: SmartRuns.Plan, waiting: Int, tidyBytes: Int64 = 0) -> [UNNotificationRequest] { [] }
+
+    @MainActor static func schedule(_ k: SmartRuns.Kind, _ p: SmartRuns.Plan, waiting: Int) async {
+        let ids = (0..<2).map { id(k, $0) }
+        Task.detached(priority: .utility) { UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: ids) }
+    }
+
+    /// The one alert for what's ready, or nil when nothing is. Pure, so it's tested.
+    static func digest(_ ready: [(SmartRuns.Kind, Int)]) -> UNMutableNotificationContent? {
+        let r = ready.filter { $0.1 > 0 }
+        guard !r.isEmpty else { return nil }
+        let c = UNMutableNotificationContent()
+        c.title = r.count == 1 ? L(r[0].0.title) : L("Your autoruns are done")
+        c.body = r.map { line($0.0, $0.1) }.joined(separator: " · ")
+        c.sound = .default
+        c.threadIdentifier = "autoruns"
+        c.userInfo = ["open": r.count == 1 ? page(r[0].0) : "autorunresults"]
+        return c
+    }
+
+    /// After a run: says what's ready, in one alert — only when the person isn't in Tenzy.
     @MainActor static func ready(_ k: SmartRuns.Kind, count: Int) async {
         await schedule(k, SmartRunStore.shared.plan(k), waiting: count)
+        if !batching { await tell() }
+    }
+
+    @MainActor static func tell() async {
+        let store = SmartRunStore.shared
+        let ready = SmartRunStore.built.filter { store.plan($0).on }.map { ($0, store.waitingCount($0)) }
+        let away = UIApplication.shared.applicationState != .active
+        guard away, let c = digest(ready) else { return }
+        let fresh = ready.map { "\($0.0.rawValue)=\($0.1)" }.joined(separator: ",")
+        let d = UserDefaults.standard
+        guard d.string(forKey: "autoruns.told") != fresh else { return }   // the same results are never told twice
+        d.set(fresh, forKey: "autoruns.told")
+        let center = UNUserNotificationCenter.current()
+        center.removeDeliveredNotifications(withIdentifiers: [digestID])
+        try? await center.add(UNNotificationRequest(identifier: digestID, content: c, trigger: nil))
+    }
+}
+
+/// Several autoruns finished together: each result, one tap away.
+struct AutorunResultsView: View {
+    @ObservedObject private var store = SmartRunStore.shared
+    @Environment(\.dismiss) private var dismiss
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: HandySpacing.s12) {
+                HStack {
+                    Button { dismiss() } label: { Label(L("Back"), systemImage: "chevron.left").font(HandyFont.bodyStrong) }.accessibilityIdentifier("page-back")
+                    Spacer()
+                }
+                Text(L("Ready for you")).font(HandyFont.display).accessibilityAddTraits(.isHeader)
+                let ready = SmartRunStore.built.map { ($0, store.waitingCount($0)) }.filter { $0.1 > 0 }
+                if ready.isEmpty { Text(L("You've looked at everything your autoruns made.")).font(HandyFont.body).foregroundStyle(HandyColor.textSecondary) }
+                ForEach(ready, id: \.0) { k, n in
+                    NavigationLink(value: SmartRunAlerts.page(k)) {
+                        HStack {
+                            Image(systemName: k.icon).foregroundStyle(Color(hex: k.hex)).frame(width: 28)
+                            Text(SmartRunAlerts.line(k, n).prefix(1).capitalized + SmartRunAlerts.line(k, n).dropFirst()).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
+                            Spacer()
+                            Image(systemName: "chevron.right").foregroundStyle(HandyColor.textSecondary)
+                        }.padding(HandySpacing.s12).background(RoundedRectangle(cornerRadius: 14).fill(HandyColor.surface))
+                    }.accessibilityIdentifier("autorunresult-\(k.rawValue)")
+                }
+            }.padding(HandySpacing.s16)
+        }
+        .accessibilityIdentifier("autorunresults")
+        .toolbar(.hidden, for: .navigationBar)
     }
 }
 
