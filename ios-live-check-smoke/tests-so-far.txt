@@ -22,3 +22,16 @@ Test Case '-[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze]' 
 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:51: error: -[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze] : XCTAssertLessThan failed: ("3776") is not less than ("1800") - vault: the main thread was blocked 3776 ms (bar 1800 ms) — a freeze; stalls: 3776 ms at 3777, 289 ms at 4124, 1030 ms at 7609, 160 ms at 8298, 240 ms at 8578; Mac load 188.9, 248.8, 236.1
 Test Case '-[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze]' failed (89.024 seconds).
 Test Case '-[HandyToolsUITests.NoInstantTimerTests testOpeningAToolNeverShowsATimerOrStuckSpinner]' started.
+Test Case '-[HandyToolsUITests.NoInstantTimerTests testOpeningAToolNeverShowsATimerOrStuckSpinner]' passed (376.689 seconds).
+Test Case '-[HandyToolsUITests.SendSheetTests testDuplicateRowsGoAndComeBack]' started.
+Test Case '-[HandyToolsUITests.SendSheetTests testDuplicateRowsGoAndComeBack]' passed (18.902 seconds).
+Test Case '-[HandyToolsUITests.SendSheetTests testFromAReceiptJustAdded]' started.
+Test Case '-[HandyToolsUITests.SendSheetTests testFromAReceiptJustAdded]' passed (80.096 seconds).
+Test Case '-[HandyToolsUITests.SendSheetTests testFromItsOwnPage]' started.
+Test Case '-[HandyToolsUITests.SendSheetTests testFromItsOwnPage]' passed (40.188 seconds).
+Test Case '-[HandyToolsUITests.SendSheetTests testFromMyStuff]' started.
+Test Case '-[HandyToolsUITests.SendSheetTests testFromMyStuff]' passed (56.805 seconds).
+Test Case '-[HandyToolsUITests.SendSheetTests testFromMyTools]' started.
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/SendSheetTests.swift:31: error: -[HandyToolsUITests.SendSheetTests testFromMyTools] : XCTAssertTrue failed - it didn't close, or another one was under it (My tools)
+Test Case '-[HandyToolsUITests.SendSheetTests testFromMyTools]' failed (99.116 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart1]' started.
