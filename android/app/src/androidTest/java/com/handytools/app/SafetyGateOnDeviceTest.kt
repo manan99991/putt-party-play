@@ -19,7 +19,8 @@ class SafetyGateOnDeviceTest {
         for (l in lines) {
             val p = l.split('\t'); val steps = p[1].split('+').filter { it.isNotBlank() }
             val ask = if (SafetyGate.shouldAsk(p[0], steps)) "1" else "0"; val off = SafetyGate.blocked(p[0], steps).joinToString("+")
-            if (ask != p[2] || off != p.getOrElse(3) { "" }) wrong += "${p[0]}: ask $ask (want ${p[2]}), blocked '$off' (want '${p.getOrElse(3) { "" }}')"
+            val q = if (SafetyGate.quiet(p[0], steps)) "1" else "0"; val wq = p.getOrElse(4) { q }; val t = if (SafetyGate.touches(p[0], steps)) "1" else "0"; val wt = p.getOrElse(5) { t }
+            if (ask != p[2] || off != p.getOrElse(3) { "" } || q != wq || t != wt) wrong += "${p[0]}: ask $ask (want ${p[2]}), blocked '$off' (want '${p.getOrElse(3) { "" }}'), quiet $q (want $wq), touches $t (want $wt)"
         }
         Log.i("NEWWORK", "NEWWORK|parity on the phone|${lines.size - wrong.size} of ${lines.size}"); wrong.take(15).forEach { Log.i("NEWWORK", "NEWWORK|parity wrong|$it") }
         assertEquals(0, wrong.size)

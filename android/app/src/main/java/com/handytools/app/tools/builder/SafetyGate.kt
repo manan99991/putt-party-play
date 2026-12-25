@@ -26,7 +26,7 @@ object SafetyGate {
     fun ids(c: Chain): List<String> = (when { c.collage -> listOf("@collage"); c.gif -> listOf("@gifmaker"); else -> emptyList() }) + c.steps.map { it.block.id } +
         listOfNotNull(when (c.finish?.kind) { "mail" -> ">email"; "message" -> ">message"; "whatsapp" -> ">whatsapp"; else -> null })
 
-    private val NEG = rx("(?U)(?:\\b(?:don'?t|do not|dont|not|never|no|without|keep|leave|stay\\w*|stop|skip|as it is|included|se queda\\w*|nicht|kein\\w*|ohne|lass\\w*|evit\\w*|[ée]vit\\w*|ni se te ocurra|ni se le ocurra|guai a|behalt\\w*|bleib\\w*|nichts|sin|nunca|d[eé]ja\\w*|d[eé]j[ae]lo\\w*|se vean|toda la duraci[oó]n|tutta la durata|dura[cç][aã]o toda|poora|rakh\\w*|tout le texte|tutto il testo|si devono vedere|doit voir|aparecer|dikhn\\w*|sichtbar|visible|visibili|entero|entier|intero|inteiro|mant[eé]n\\w*|ne|pas|sans|jamais|laisse\\w*|garde\\w*|non|senza|mai|niente|lascia\\w*|tieni|não|nao|sem|deixa\\w*|mant[eé]m|mat|bina|rehne|nahi|nahin|as is|tel quel)\\b|मत|नहीं|बिना|रहने|रखो|ないで|せず|なし|いらない|なくていい|なくても|なくて大丈夫|ないように|やめて|じゃなく|ではなく|変えず|まま|残|そのまま|不要|别|不用|保留|留着|无需|没有|全文|見えるように|看到|じゃなくて|रखो)", RegexOption.IGNORE_CASE)
+    private val NEG = rx("(?U)(?:\\b(?:don'?t|do not|dont|not|never|no|without|keep|leave|stay\\w*|stop|skip|as it is|included|se queda\\w*|nicht|kein\\w*|ohne|lass\\w*|lasci\\w*|tener\\w*|tenga\\w*|didn'?t|did not|wouldn'?t|refrain\\w*|hands off|forget about|hold off|spare|avoid\\w*|inutile|inutil|not a fan|left alone|let (?:it|them|the \\w+) be|keinesfalls|auf keinen fall|niemals|by no means|under no circumstances|de ninguna manera|en ning[uú]n caso|en aucun cas|in nessun caso|de jeito nenhum|de forma alguma|kabhi nahi|evit\\w*|[ée]vit\\w*|ni se te ocurra|ni se le ocurra|guai a|behalt\\w*|bleib\\w*|nichts|sin|nunca|d[eé]ja\\w*|d[eé]j[ae]lo\\w*|se vean|toda la duraci[oó]n|tutta la durata|dura[cç][aã]o toda|poora|rakh\\w*|tout le texte|tutto il testo|si devono vedere|doit voir|aparecer|dikhn\\w*|sichtbar|visible|visibili|entero|entier|intero|inteiro|mant[eé]n\\w*|ne|pas|sans|jamais|laisse\\w*|garde\\w*|non|senza|mai|niente|lascia\\w*|tieni|não|nao|sem|deixa\\w*|mant[eé]m|mat|bina|rehne|nahi|nahin|as is|tel quel)\\b|मत|नहीं|बिना|रहने|रखो|ないで|せず|なし|いらない|なくていい|なくても|なくて大丈夫|ないように|やめて|じゃなく|ではなく|変えず|まま|残|そのまま|不要|别|不用|保留|留着|无需|没有|全文|見えるように|看到|じゃなくて|रखो)", RegexOption.IGNORE_CASE)
     private val CJ = Regex("[\\u0900-\\u097f\\u3040-\\u30ff\\u4e00-\\u9fff]")
     private val WORD = Regex("[\\p{L}\\p{M}\\p{N}_']+")
     private val STOP = setOf("a","an","as","das","de","den","der","die","ein","eine","el","en","es","esto","il","isso","it","la","le","les","lo","me","my","o","os","que","se","that","the","this","to","un","una","ça")
@@ -60,17 +60,18 @@ object SafetyGate {
 
     /** same.tsv: "same<TAB>regex" and "topic<TAB>step|step<TAB>regex" lines. */
     fun loadSame(text: String) {
-        val t = mutableListOf<Triple<String, Set<String>, Regex>>(); val e = mutableListOf<Pair<String, Regex>>(); val kk = mutableListOf<Triple<String, Set<String>, Regex>>()
+        val t = mutableListOf<Triple<String, Set<String>, Regex>>(); val e = mutableListOf<Pair<String, Regex>>(); val kk = mutableListOf<Triple<String, Set<String>, Regex>>(); val rm = mutableMapOf<String, Set<String>>(); val rv = mutableMapOf<String, Regex>()
         for (l in text.lines()) {
             if (l.startsWith("#") || l.isBlank()) continue
             val f = l.split('\t')
-            if (f[0] == "ftype:types") ftTypes = rx("(?U)" + f[1]) else if (f[0] == "ftype:convert") ftConvert = rx("(?U)" + f[1]) else if (f[0] == "ftype:keep") ftKeep = rx("(?U)" + f[1]) else if (f[0] == "ftype:hold") ftHold = rx("(?U)" + f[1]) else if (f[0] == "same") same = rx("(?U)" + f[1]) else if (f[0].startsWith("kind:")) kk += Triple(f[0].substring(5), f[1].split('|').toSet(), rx("(?U)" + f[2])) else if (f[0].startsWith("same:")) e += f[0].substring(5) to rx("(?U)" + f[1]) else t += Triple(f[0], f[1].split('|').toSet(), rx("(?U)" + f[2]))
+            if (f[0] == "ftype:types") ftTypes = rx("(?U)" + f[1]) else if (f[0] == "ftype:convert") ftConvert = rx("(?U)" + f[1]) else if (f[0] == "ftype:keep") ftKeep = rx("(?U)" + f[1]) else if (f[0] == "ftype:hold") ftHold = rx("(?U)" + f[1]) else if (f[0] == "same") same = rx("(?U)" + f[1]) else if (f[0].startsWith("reverse:")) rv[f[0].substring(8)] = rx("(?U)" + f[1]) else if (f[0].startsWith("remove:")) rm[f[0].substring(7)] = f[1].split('|').toSet() else if (f[0].startsWith("kind:")) kk += Triple(f[0].substring(5), f[1].split('|').toSet(), rx("(?U)" + f[2])) else if (f[0].startsWith("same:")) e += f[0].substring(5) to rx("(?U)" + f[1]) else t += Triple(f[0], f[1].split('|').toSet(), rx("(?U)" + f[2]))
         }
-        topics = t; extra = e; kinds = kk
+        topics = t; extra = e; kinds = kk; remove = rm; reverse = rv
     }
 
     /** a planned step would change something the words say must stay the same */
     fun keepSame(t: String, st: List<String>): String? {
+        if (reversed(t, st).isNotEmpty()) return "reverse"
         if (keepType(t, st)) return "format"
         val s = same ?: return null
         for (m in s.findAll(t)) {
@@ -143,12 +144,29 @@ object SafetyGate {
     private val GONE = rx("(?U)(?:(?<![\\w\\u0900-\\u097f])(?=[\\w\\u0900-\\u097f])|(?<=[\\w\\u0900-\\u097f])(?![\\w\\u0900-\\u097f]))(?:taken out|take out|out|off|remov[\\w\\u0900-\\u097f]*|strip[\\w\\u0900-\\u097f]*|delet[\\w\\u0900-\\u097f]*|erase[\\w\\u0900-\\u097f]*|wipe[\\w\\u0900-\\u097f]*|gone|quita[\\w\\u0900-\\u097f]*|quitad[ao]|elimina[\\w\\u0900-\\u097f]*|borra[\\w\\u0900-\\u097f]*|enl[eè]v[\\w\\u0900-\\u097f]*|supprim[\\w\\u0900-\\u097f]*|retir[\\w\\u0900-\\u097f]*|togli[\\w\\u0900-\\u097f]*|rimuov[\\w\\u0900-\\u097f]*|cancella[\\w\\u0900-\\u097f]*|tira[\\w\\u0900-\\u097f]*|remov[\\w\\u0900-\\u097f]*|apag[\\w\\u0900-\\u097f]*|entfern[\\w\\u0900-\\u097f]*|l[oö]sch[\\w\\u0900-\\u097f]*|weg|hata[\\w\\u0900-\\u097f]*|nikal[\\w\\u0900-\\u097f]*)(?:(?<![\\w\\u0900-\\u097f])(?=[\\w\\u0900-\\u097f])|(?<=[\\w\\u0900-\\u097f])(?![\\w\\u0900-\\u097f]))|消|削除|取って|删|去掉|हटा")
     private val OPENW = rx("(?U)(?:(?<![\\w\\u0900-\\u097f])(?=[\\w\\u0900-\\u097f])|(?<=[\\w\\u0900-\\u097f])(?![\\w\\u0900-\\u097f]))(?:open|access|see|read|view|abrir|abra|ouvrir|aprire|abrir|öffnen|khol[\\w\\u0900-\\u097f]*)[\\w\\u0900-\\u097f]*\\s+(?:it\\s+|lo\\s+|la\\s+|le\\s+|es\\s+)?\$")
     private val WITHOUTW = Regex("without|sin|sans|senza|sem|ohne|bina")
+    private val SEL = rx("(?U)(?:(?<![\\w\\u0900-\\u097f])(?=[\\w\\u0900-\\u097f])|(?<=[\\w\\u0900-\\u097f])(?![\\w\\u0900-\\u097f]))(?:keep|leave|save|deja|d[eé]jame|qu[eé]date con|conserva|garde|gardez|tieni|mantieni|mant[eé]m|mant[eé]n|behalte|behalt|rakh[\\w\\u0900-\\u097f]*)\\s+(?:only\\s+|just\\s+|solo\\s+|seulement\\s+|nur\\s+)?(?:the\\s+|los\\s+|las\\s+|les\\s+|i\\s+|le\\s+|gli\\s+|os\\s+|as\\s+|die\\s+|den\\s+)?(?:[\\w\\u0900-\\u097f]+\\s+)?(?:first|last|top|bottom|middle|final|opening|primer[\\w\\u0900-\\u097f]*|[uú]ltim[\\w\\u0900-\\u097f]*|premi[eè]r[\\w\\u0900-\\u097f]*|derni[eè]r[\\w\\u0900-\\u097f]*|prim[aeio](?:(?<![\\w\\u0900-\\u097f])(?=[\\w\\u0900-\\u097f])|(?<=[\\w\\u0900-\\u097f])(?![\\w\\u0900-\\u097f]))|ersten?|letzten?|\\d+)")
+    private val MAKEK = rx("(?U)(?:(?<![\\w\\u0900-\\u097f])(?=[\\w\\u0900-\\u097f])|(?<=[\\w\\u0900-\\u097f])(?![\\w\\u0900-\\u097f]))(?:keep|maintain|mant[eé]n|lleva|tiens|tieni|f[uü]hre|rakh[\\w\\u0900-\\u097f]*)\\s+(?:a|an|un|una|une|ein|eine|mein[\\w\\u0900-\\u097f]*|my|track|record|list|log|diary|tally|ek)(?:(?<![\\w\\u0900-\\u097f])(?=[\\w\\u0900-\\u097f])|(?<=[\\w\\u0900-\\u097f])(?![\\w\\u0900-\\u097f]))")
+    private val ELSE = rx("(?U)(?:(?<![\\w\\u0900-\\u097f])(?=[\\w\\u0900-\\u097f])|(?<=[\\w\\u0900-\\u097f])(?![\\w\\u0900-\\u097f]))(?:anything else|nothing else|everything else|else|todo lo dem[aá]s|tout le reste|tutto il resto|todo o resto|alles andere|nada m[aá]s|lo dem[aá]s|rien d'autre|le reste|nient'altro|il resto|nada mais|o resto|nichts anderes|sonst nichts|den rest|aur kuch|baaki kuch)(?:(?<![\\w\\u0900-\\u097f])(?=[\\w\\u0900-\\u097f])|(?<=[\\w\\u0900-\\u097f])(?![\\w\\u0900-\\u097f]))|他は|ほかは|其他")
+    private val BLUR = rx("(?U)(?:(?<![\\w\\u0900-\\u097f])(?=[\\w\\u0900-\\u097f])|(?<=[\\w\\u0900-\\u097f])(?![\\w\\u0900-\\u097f]))(?:without|sin|sans|senza|sem|ohne|bina)\\s+(?:[\\w\\u0900-\\u097f]+\\s+){0,3}?(?:blurr?y|blurred|pixelated|grainy|worse|losing|borros[\\w\\u0900-\\u097f]*|pixelad[\\w\\u0900-\\u097f]*|flou[\\w\\u0900-\\u097f]*|sfocat[\\w\\u0900-\\u097f]*|unscharf|verschwommen|dhundhl[\\w\\u0900-\\u097f]*)")
+    private val LOCKF = rx("(?U)(?:(?<![\\w\\u0900-\\u097f])(?=[\\w\\u0900-\\u097f])|(?<=[\\w\\u0900-\\u097f])(?![\\w\\u0900-\\u097f]))(?:no|sin|sans|senza|sem|kein[\\w\\u0900-\\u097f]*|without)\\s+(?:copying|copy|copies|printing|print|editing|edits|changes|copiar|copia|imprimir|impresi[oó]n|editar|copie|impression|modification|copiare|stampa|modifiche|copiar|impress[aã]o|kopieren|drucken|bearbeiten)(?:(?<![\\w\\u0900-\\u097f])(?=[\\w\\u0900-\\u097f])|(?<=[\\w\\u0900-\\u097f])(?![\\w\\u0900-\\u097f]))")
+    private val WITHOUT = Regex("without|sin\\b|sans|senza|sem\\b|ohne|bina|kein(?:e[nmrs]?)?\\b")
+    private val ARTICLE = Regex("^(?:the|my|any|its|their|la|le|les|el|los|las|il|lo|gli|o|a|os|as|der|die|das|den|dem|du|de|del|des|sua|su|son|sa|ses|seu|sua)\\s+")
+    private val MEDIA = setOf("audio","clip","clips","docum","file","files","foto","fotos","image","imagen","immag","pdf","photo","pic","pictu","video","vidéo","vídeo","写真","動画","照片","视频")
+    private val NARROWV = Regex("leave|keep|lass|deja|laisse|lascia|deixa|garde|mant|rakh|behalt")
+    private var remove: Map<String, Set<String>> = emptyMap()
+    private var reverse: Map<String, Regex> = emptyMap()
+    /** a planned step that does the opposite of what the words ask ('take the password off' with a lock step) */
+    private fun reversed(t: String, st: List<String>) = st.filter { x -> reverse[x]?.containsMatchIn(t) == true }
     private val KEEPV = Regex("keep|leave|deja|laiss|lasci|deix|behalt|lass|rakh|garde|tieni|mant")
     /** a negation that forbids nothing: "deixa mais lento", "without losing quality", "keep only pages 3-5", "keep the originals" */
     private fun harmless(t: String, m: MatchResult): Boolean {
         if (MORE.find(t.substring(m.range.last + 1)) != null && LEAVEMAKE.matchesAt(m.value, 0)) return true
         if (ONLY.containsMatchIn(t) && KEEPV.matchesAt(m.value, 0)) return true
         if (ORIG.matchesAt(t, m.range.first)) return true
+        if (SEL.matchesAt(t, m.range.first) || MAKEK.matchesAt(t, m.range.first)) return true   // 'keep the first 3 pages' (trim/pick), 'keep a log' (make)
+        if (ELSE.containsMatchIn(clause(t, m, false))) return true                               // "don't change anything else"
+        if (BLUR.matchesAt(t, m.range.first)) return true                                        // 'without making it blurry'
+        if (LOCKF.matchesAt(t, m.range.first)) return true                                       // 'no copying': what a lock does
         if (OPENW.containsMatchIn(t.substring(maxOf(0, m.range.first - 40), m.range.first)) && WITHOUTW.matchesAt(m.value, 0)) return true   // 'open it without a password' is the lock request
         return LOSS.matchesAt(t, m.range.first)
     }
@@ -181,7 +199,27 @@ object SafetyGate {
         if (wk == null && CJ.matchesAt(m.value, 0)) wk = t.substring(maxOf(0, m.range.first - 4), m.range.first)   // Japanese and Chinese: the thing is just before the 'not'
         if (wk == null) wk = if (isAscii(m.value)) fwd.split(' ').filter { it.isNotEmpty() }.take(3).joinToString(" ") else w
         if (twoTypes(t) && ftTypes?.containsMatchIn(w) == true) return true
+        if (WITHOUT.matchesAt(m.value, 0)) {
+            val f = (if (isAscii(m.value)) fwd else w).split(' ').filter { it.isNotEmpty() }.take(3).joinToString(" ")
+            val g0 = ARTICLE.replaceFirst(f, "")
+            if (topics.any { (nm, _, r) -> (remove[nm] ?: emptySet()).any { it in st } && r.matchesAt(g0, 0) }) return true   // 'pictures without gps'
+        }
+        val cs = CUT.findAll(t).toList()
+        val a0 = (listOf(0) + cs.map { it.range.last + 1 }).filter { it <= m.range.first }.max()
+        val z0 = (cs.map { it.range.first } + t.length).filter { it >= m.range.last + 1 }.min()
+        val rest = t.substring(0, a0) + " " + t.substring(z0)
+        if (rest.isNotBlank() && NARROWV.matchesAt(m.value, 0)) {
+            val near = toks(rest).toSet(); val kc = mutableMapOf<String, Int>()
+            for (W in words.values) for (a in near) if (W.any { b -> hit(a, b) }) kc[a] = (kc[a] ?: 0) + 1
+            for (x in st) {
+                val strong = near.any { a -> a !in MEDIA && (kc[a] ?: 0) in 1..5 && (words[x] ?: emptySet()).any { b -> hit(a, b) } }
+                if (strong && topics.any { (_, ss, r) -> x in ss && r.containsMatchIn(w) }) return true   // 'hide the text but leave the faces alone'
+            }
+        }
         val (p, u, ux) = weigh(w, st)
+        val tp = topics.filter { it.third.containsMatchIn(w) }.map { it.second }
+        val known = st.all { x -> topics.any { x in it.second } }
+        if (tp.isNotEmpty() && known && p <= 0.5 && tp.none { ss -> st.any { it in ss } }) return true   // 'keep the sound' while trimming
         val ks = kinds.filter { it.third.containsMatchIn(wk) }
         if (ks.isNotEmpty() && (p < 0.25 || CONTRAST.matchesAt(m.value, 0)) && ks.all { (_, ss, _) -> st.none { it in ss } } && topics.none { (_, ss, r) -> r.containsMatchIn(w) && st.any { it in ss } }) return true
         if (topics.any { (_, ss, _) -> ux in ss && st.any { it in ss } }) return false
@@ -196,6 +234,7 @@ object SafetyGate {
         val st = steps.filter { it.isNotEmpty() && it != "none" }
         val out = mutableListOf<String>()
         if (keepType(t, st)) st.filter { it in FTSTEPS }.forEach { out += it }
+        reversed(t, st).filter { it !in out }.forEach { out += it }
         val hits = mutableListOf<Triple<MatchResult, Boolean?, String?>>()
         same?.let { s -> s.findAll(t).filter { !LIKE.matchesAt(t, it.range.first) }.forEach { hits += Triple(it, null, null) } }
         for ((name, ex) in extra) ex.findAll(t).filter { !GONE.containsMatchIn(clause(t, it, true)) }.forEach { hits += Triple(it, null, name) }
@@ -210,6 +249,27 @@ object SafetyGate {
             for (x in st) if (!(x in FTSTEPS && two) && x !in out && near.any { a -> (words[x] ?: emptySet()).any { b -> hit(a, b) } }) out += x
         }
         return out
+    }
+
+    /** No "not / keep / without" word, no keep-the-same, no reverse, no file-type keep at all: nothing for the safety rule to weigh. */
+    fun quiet(text: String, steps: List<String>): Boolean {
+        ready()
+        val t = text.lowercase().trim().split(Regex("\\s+")).joinToString(" ")
+        val st = steps.filter { it.isNotEmpty() && it != "none" }
+        return !(NEG.containsMatchIn(t) || (same?.containsMatchIn(t) == true) || reversed(t, st).isNotEmpty() || keepType(t, st) || extra.any { it.second.containsMatchIn(t) })
+    }
+
+    /** A not / keep / without word is there and the sentence names a topic or the words of a planned step: a suggestion is then never highlighted. */
+    fun touches(text: String, steps: List<String>): Boolean {
+        ready()
+        val t = text.lowercase().trim().split(Regex("\\s+")).joinToString(" ")
+        val st = steps.filter { it.isNotEmpty() && it != "none" }
+        if (reversed(t, st).isNotEmpty() || keepType(t, st)) return true
+        val any = NEG.containsMatchIn(t) || (same?.containsMatchIn(t) == true) || extra.any { it.second.containsMatchIn(t) }
+        if (!any) return false
+        if (topics.any { (_, ss, r) -> r.containsMatchIn(t) && st.any { it in ss } }) return true
+        val near = toks(t).toSet()
+        return st.any { x -> near.any { a -> a !in MEDIA && (words[x] ?: emptySet()).any { b -> hit(a, b) } } }
     }
 
     /** true = do not act, ask one question instead. */

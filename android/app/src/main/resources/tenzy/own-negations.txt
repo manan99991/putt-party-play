@@ -342,6 +342,7 @@ stripLocation	without the location
 stripLocation	らないように
 stripLocation	レないように
 stripLocation	点别
+summarize	didn't read
 summarize	don't have
 translate	don't speak
 translate	dont speak
@@ -352,12 +353,12 @@ translate	non lo capisco
 translate	não entendo
 translate	pas mets
 translate	में मत
+videoAudio	audio रखो
 videoAudio	awaaz रखो
-videoAudio	garde juste
-videoAudio	garde l'audio
 videoAudio	garde la musique
 videoAudio	garde le son
 videoAudio	garde seulement
+videoAudio	keep just
 videoAudio	keep only
 videoAudio	keep the audio
 videoAudio	keep the song
@@ -369,14 +370,16 @@ videoAudio	no picture
 videoAudio	not the picture
 videoAudio	not the video
 videoAudio	pas l'image
-videoAudio	rakho se
 videoAudio	rakho इस
 videoAudio	rakho स
+videoAudio	tieni il suono
 videoAudio	tieni l'audio
+videoAudio	tieni la musica
 videoAudio	tieni solo
 videoAudio	tieni soltanto
 videoAudio	without watching
 videoAudio	आवाज़ रखो
+videoAudio	ऑडियो रखो
 videoAudio	गाना रखो
 videoAudio	はいらない
 videoAudio	不要
@@ -463,13 +466,13 @@ videoTrim	garde les premières
 videoTrim	garde les une
 videoTrim	garde une
 videoTrim	keep just
-videoTrim	keep of
 videoTrim	keep only
 videoTrim	keep the end
-videoTrim	keep the first
+videoTrim	keep the last
 videoTrim	lascia solo
-videoTrim	leave of
+videoTrim	leave just
 videoTrim	leave only
+videoTrim	leave the first
 videoTrim	ne doit
 videoTrim	no puede
 videoTrim	non deve
