@@ -195,3 +195,19 @@ Test Case '-[HandyToolsTests.SynthTests testTheMomentIsTheLaughAndTheLooksArrive
 	 Executed 7 tests, with 0 failures (0 unexpected) in 38.861 (38.879) seconds
 ** TEST EXECUTE SUCCEEDED **
 == line 9: HandyToolsTests/TrailerTests (7cf3e04444ec8bf09c385e8f8f8496ac1cc8cfa2) 06:05:19
+Test Case '-[HandyToolsTests.TrailerTests testATrailerIsReallyMade]' started.
+Test Case '-[HandyToolsTests.TrailerTests testATrailerIsReallyMade]' passed (107.740 seconds).
+Test Case '-[HandyToolsTests.TrailerTests testCardsFadeInGrowAndTheTitleFlashesHardest]' started.
+Test Case '-[HandyToolsTests.TrailerTests testCardsFadeInGrowAndTheTitleFlashesHardest]' passed (0.056 seconds).
+Test Case '-[HandyToolsTests.TrailerTests testTheCutsFillEveryMomentAndTheSlowShotsAreSlow]' started.
+Test Case '-[HandyToolsTests.TrailerTests testTheCutsFillEveryMomentAndTheSlowShotsAreSlow]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.TrailerTests testTheNarratorSpeaks]' started.
+Test Case '-[HandyToolsTests.TrailerTests testTheNarratorSpeaks]' passed (0.669 seconds).
+Test Case '-[HandyToolsTests.TrailerTests testTheScoreHoldsItsBreathThenHitsOnTheTitle]' started.
+Test Case '-[HandyToolsTests.TrailerTests testTheScoreHoldsItsBreathThenHitsOnTheTitle]' passed (4.450 seconds).
+Test Case '-[HandyToolsTests.TrailerTests testTheShapeIsWholeBarsWithItsCardsAndHits]' started.
+Test Case '-[HandyToolsTests.TrailerTests testTheShapeIsWholeBarsWithItsCardsAndHits]' passed (0.004 seconds).
+	 Executed 6 tests, with 0 failures (0 unexpected) in 112.922 (112.934) seconds
+	 Executed 6 tests, with 0 failures (0 unexpected) in 112.922 (112.934) seconds
+	 Executed 6 tests, with 0 failures (0 unexpected) in 112.922 (112.935) seconds
+** TEST EXECUTE SUCCEEDED **
