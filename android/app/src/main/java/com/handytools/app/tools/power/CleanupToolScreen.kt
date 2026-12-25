@@ -177,6 +177,8 @@ fun CleanupToolScreen() {
         com.handytools.app.tools.reclaim.Resume.read(memo.getString("cleanup", null), System.currentTimeMillis())?.takeIf { it.stage == "scanned" }?.let { w ->
             tab = w.tab; if (scan == null && hasMedia()) { comeBack = w; runScan() } }
     }
+    // Left on purpose (closed, back, another tool): nothing to bring back next time. Only Android ending the app keeps the note.
+    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { if (com.handytools.app.tools.hostActivity(ctx)?.isChangingConfigurations != true) memo.edit().remove("cleanup").apply() } }
     LaunchedEffect(scan != null, tab, reviewing, selected) {
         if (scan != null && !scanning) memo.edit().putString("cleanup", com.handytools.app.tools.reclaim.Resume.write(com.handytools.app.tools.reclaim.Resume.Was("scanned", tab,
             reviewing?.takeIf { it != "biggest" }, selected.map { it.toString() }, System.currentTimeMillis()))).apply()
