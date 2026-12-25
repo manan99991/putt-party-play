@@ -25,7 +25,6 @@ jobs:
           c=[x for k,v in d.items() if "iOS" in k for x in v if x["name"].startswith("iPhone")]
           c.sort(key=lambda x:(not x["name"].startswith("iPhone 17 Pro"), not x["name"].startswith("iPhone 16 Pro"), "Duo" in x["name"] or "Fold" in x["name"], x["name"])); print(c[0]["udid"])')
           echo "SIM_UDID=$UDID" >> "$GITHUB_ENV"
-          xcrun simctl erase "$UDID" || true
       - name: Compile
         timeout-minutes: 40
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }

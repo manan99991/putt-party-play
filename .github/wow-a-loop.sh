@@ -12,8 +12,9 @@ build(){ sha=$(git rev-parse HEAD); rm -f stopped.txt
   python3 ../.github/tools/compile-errors.py build.log > errors.txt
   if grep -q "TEST BUILD SUCCEEDED" build.log; then ok=0; echo "BUILD OK $sha" >> errors.txt; else ok=1; echo "BUILD FAILED $sha" >> errors.txt; fi
   cat errors.txt; pub ios-wow-a-build errors.txt; echo $ok > ok.txt; }
-boot(){ xcrun simctl boot "$SIM_UDID" 2>/dev/null; perl -e 'alarm 900; exec @ARGV' xcrun simctl bootstatus "$SIM_UDID" -b | tail -2
-  for p in camera microphone photos location contacts speech-recognition; do xcrun simctl privacy "$SIM_UDID" grant $p com.tenzy.toolkit 2>/dev/null; done
+boot(){ T(){ perl -e "alarm $1; exec @ARGV" "${@:2}"; }   # every simulator command has a time limit: one hung for good on 25 Dec
+  T 300 xcrun simctl shutdown "$SIM_UDID" 2>/dev/null; T 300 xcrun simctl erase "$SIM_UDID"; T 300 xcrun simctl boot "$SIM_UDID"; T 900 xcrun simctl bootstatus "$SIM_UDID" -b | tail -2
+  for p in camera microphone photos location contacts speech-recognition; do T 60 xcrun simctl privacy "$SIM_UDID" grant $p com.tenzy.toolkit 2>/dev/null; done
   bash ../.github/tools/settle.sh 300; }
 tests(){ sha=$(git rev-parse HEAD)
     grep -v '^\s*#' ../.github/wow-a/tests.txt | grep -v '^\s*$' > lines.txt; mkdir -p shots out; rm -rf shots/* out/*
