@@ -1,4 +1,5 @@
-PHONE| temporary certificate made: yes (exit 0), signing identities in the job's keychain: 0
+PHONE| certificate import exit 0 
+PHONE| temporary certificate made: yes (exit 0), signing identities in the job's keychain: 1
 PHONE| a paired iPhone is connected
 PHONE| build exit 65
     OTHER_CODE_SIGN_FLAGS = --keychain (path)
