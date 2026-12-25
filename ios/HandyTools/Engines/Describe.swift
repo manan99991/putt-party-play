@@ -64,6 +64,7 @@ enum Describe {
         return out
     }
     static func gate(_ said: String, _ plan: Plan) -> Said {
+        guard SafetyRules.on else { return .plan(plan) }
         SafetyRules.ready()
         let steps = ids(plan.chain)
         guard SafetyGate.shouldAsk(said, steps) else { return .plan(plan) }

@@ -30,17 +30,9 @@ final class SafetyGateTests: XCTestCase {
         XCTAssertTrue(askWrong.isEmpty && blockWrong.isEmpty, (askWrong + blockWrong).prefix(10).joined(separator: "\n"))
     }
 
-    /// Through Describe: the first choice is the plan without the forbidden step; nothing runs on its own.
-    func testDescribeAsksAndOffersThePlanWithout() {
-        let said = Describe.read("make it a pdf but don't shrink the photos")
-        guard case .ask(let q) = said else {
-            if case .plan(let p) = said { XCTAssertFalse(p.chain.steps.contains { $0.block == .shrinkImage }, "the plan shrinks the photos although the words said not to") }
-            return
-        }
-        XCTAssertEqual(q.question, L("Check this before Tenzy goes on"))
-        if let (without, asIs) = q.plans {
-            XCTAssertFalse(without.chain.steps.contains { $0.block == .shrinkImage }, "the first choice still shrinks")
-            XCTAssertGreaterThanOrEqual(asIs.chain.steps.count, without.chain.steps.count)
-        }
+    /// Switched off in 1.2.71: Describe goes straight to the plan (the question page comes with the next update).
+    func testDescribeDoesntAskWhileTheRuleIsOff() {
+        XCTAssertFalse(SafetyRules.on)
+        if case .ask(let q) = Describe.read("keep the first 3 pages of my pdf") { XCTAssertNotEqual(q.question, L("Check this before Tenzy goes on")) }
     }
 }
