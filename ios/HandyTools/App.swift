@@ -376,8 +376,12 @@ enum SearchSynonyms {
     let docs = TOOLS.map { t in
         MeaningSearch.Doc(id: t.id, kind: .tool, title: (HomeShelves.jobName(t.id) ?? t.name) + " " + t.name, body: t.blurb, keywords: t.keywords)
     }
-    let hits = MeaningSearch.rank(raw, docs: docs, synonyms: { SearchSynonyms.expand($0) }, related: { MeaningSearch.related($0) })
-    let letters = letterSearchTools(raw)
+    var hits = MeaningSearch.rank(raw, docs: docs, synonyms: { SearchSynonyms.expand($0) }, related: { MeaningSearch.related($0) })
+    // A whole sentence: only what answers it well is listed, not every tool sharing one word with it (1.2.71 listed "Watermark my ID" and "Hear the
+    // words in a photo" under Manan's receipts-to-Excel request). Half the best score or more. Same as Android.
+    let long = MeaningSearch.core(PlanReader.english(raw)).count >= 4
+    if long, let top = hits.first?.score { hits = hits.filter { $0.score >= top * 0.5 } }
+    let letters = long ? Array(letterSearchTools(raw).prefix(2)) : letterSearchTools(raw)
     // A sentence ("make my video smaller for whatsapp", "puedo traducir este menú"): the one understanding Describe uses leads (Ask),
     // so search and Describe name the same tool first. Plain words keep the tuned rankings below.
     if MeaningSearch.core(PlanReader.english(raw)).count >= 2 {

@@ -28,7 +28,7 @@ final class SafetyGateTests: XCTestCase {
         }
         print("SAFETY| parity: ask \(all.count - askWrong.count)/\(all.count), blocked \(all.count - blockWrong.count)/\(all.count)")
         for w in (askWrong + blockWrong).prefix(40) { print("SAFETY| \(w)") }
-        XCTAssertEqual(all.count, 4967, "the parity set didn't load whole")
+        XCTAssertEqual(all.count, 5000, "the parity set didn't load whole")
         XCTAssertTrue(askWrong.isEmpty && blockWrong.isEmpty, (askWrong + blockWrong).prefix(10).joined(separator: "\n"))
     }
 

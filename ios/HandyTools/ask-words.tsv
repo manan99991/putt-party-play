@@ -25,6 +25,12 @@ polite	\bkripya
 polite	कृपया	
 polite	お願い(?:します)?、?	
 polite	请	
+es	mi|mis|una|unos|del|el|los|las|hacer|haz|quiero|esta|este|por|para|con	
+fr	mon|ma|mes|une|du|le|la|les|faire|fais|je|ce|cette|pour|avec	
+de	mein|meine|ein|eine|der|die|das|und|ich|mir|mich|bitte|mit|f[uü]r	
+it	mio|mia|miei|una|il|della|dello|fare|fammi|che|questo|questa|per|con	
+pt	meu|minha|meus|uma|do|da|dos|fazer|faça|voc[eê]|n[aã]o|este|esta|para|com	
+es	recorda\w*|recu[eé]rda\w*	remember
 es	encend\w*|enciende	turn on
 es	v[ií]deos?|clips?	video
 es	fotos?|im[aá]gen(?:es)?|fotograf[ií]as?	photo
@@ -97,6 +103,7 @@ es	med\w* (?:esta|la) habitaci[oó]n|medir	measure
 es	gif	gif
 es	p[aá]gina	page
 es	borr\w*|elimin\w*|quit\w*	remove
+fr	rappel\w*|souvien\w*	remember
 fr	allum\w*	turn on
 fr	vid[eé]os?|clips?	video
 fr	photos?|images?	photo
@@ -120,7 +127,7 @@ fr	photo d'identit[eé]|passeport	passport photo
 fr	autocollants?|stickers?	sticker
 fr	m[eè]mes?	meme
 fr	collage	collage
-fr	cach\w*|flout\w*|masqu\w*	hide
+fr	cach(?:e|er|ez|é|ent)\w*|flout\w*|masqu\w*	hide
 fr	convert\w*	convert
 fr	tradui\w*	translate
 fr	menu|carte	menu
@@ -169,6 +176,7 @@ fr	choisir|options	help me decide weigh options
 fr	mesur\w*	measure
 fr	supprim\w*|enl[eè]v\w*	remove
 fr	page	page
+de	merk\w*|erinner\w*	remember
 de	einschalt\w*|anmachen|an machen	turn on
 de	videos?|clips?	video
 de	fotos?|bilder?|foto\w*	photo
@@ -242,6 +250,7 @@ de	ausmessen|messen	measure
 de	entfern\w*|l[oö]sch\w*	remove
 de	seite	page
 de	gif	gif
+it	ricord\w*	remember
 it	accend\w*	turn on
 it	video|clip	video
 it	foto|immagin\w*	photo
@@ -315,6 +324,7 @@ it	misur\w*	measure
 it	elimin\w*|togli\w*|rimuov\w*	remove
 it	pagina	page
 it	gif	gif
+pt	lembr\w*	remember
 pt	lig\w*|acend\w*	turn on
 pt	v[ií]deos?|clipes?	video
 pt	fotos?|imagens?	photo
@@ -387,6 +397,7 @@ pt	med\w*	measure
 pt	apag\w*|remov\w*|tir\w*	remove
 pt	p[aá]gina	page
 pt	gif	gif
+hi	याद	remember
 hi	जलाओ|चालू	turn on
 hi	वीडियो	video
 hi	फोटो|फ़ोटो|तस्वीर	photo
@@ -455,6 +466,7 @@ hi	नापो|मापो	measure
 hi	हटाओ	remove
 hi	पेज	page
 hi	gif	gif
+ja	覚えて	remember
 ja	つけて	turn on
 ja	動画|ビデオ	video
 ja	写真|画像	photo
@@ -526,6 +538,7 @@ ja	測って	measure
 ja	削除|消して	remove
 ja	ページ	page
 ja	gif	gif
+zh	记住	remember
 zh	打开	turn on
 zh	视频	video
 zh	照片|图片	photo

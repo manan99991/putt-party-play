@@ -133,7 +133,7 @@ enum Ask {
         for w in lexicon where w.lang == "polite" { t = w.rx.stringByReplacingMatches(in: t, range: NSRange(t.startIndex..., in: t), withTemplate: " ") }
         return t.trimmingCharacters(in: CharacterSet(charactersIn: " ,.!?、，\n\t"))
     }
-    static func english(_ request: String) -> String {
+    @MainActor static func english(_ request: String) -> String {
         let t = polite(request)
         if t.isEmpty { return request }
         // English keeps its own letters (a password or the words to write are exactly as typed): only the fillers go.
@@ -141,7 +141,7 @@ enum Ask {
             var o = " " + request + " "
             for w in lexicon where w.lang == "polite" { o = w.rx.stringByReplacingMatches(in: o, range: NSRange(o.startIndex..., in: o), withTemplate: " ") }
             let kept = o.trimmingCharacters(in: CharacterSet(charactersIn: " ,.!?、，\n\t"))
-            return kept.isEmpty ? request : PlanReader.english(t) == t ? kept : PlanReader.english(t)
+            return kept.isEmpty ? request : PlanReader.english(t) == t ? spell(kept) : spell(PlanReader.english(t))
         }
         return (PlanReader.english(t) + " " + concepts(request)).trimmingCharacters(in: .whitespaces)
     }
@@ -160,8 +160,27 @@ enum Ask {
         }
         guard let lang else { return "" }
         var seen = Set<String>(), add: [String] = []
-        for w in lexicon where w.lang == lang && has(w, padded) && seen.insert(w.en).inserted { add.append(w.en) }
+        for w in lexicon where w.lang == lang && !w.en.isEmpty && has(w, padded) && seen.insert(w.en).inserted { add.append(w.en) }
         return add.joined(separator: " ")
+    }
+
+    /// Every word Tenzy knows a job by: what people say for each tool, and the tools' names.
+    @MainActor private static let known: Set<String> = {
+        let all = NearTools.said.values.flatMap { $0 } + TOOLS.flatMap { [$0.name] + $0.keywords }
+        return Set(all.flatMap { $0.lowercased().split(whereSeparator: { !$0.isLetter && !$0.isNumber }).map(String.init) }.filter { $0.count >= 4 })
+    }()
+    /// A slip of the fingers in a word Tenzy knows ("troch", "rnigtone", "vidoe") is read as that word, when only one word is that close. Words it
+    /// doesn't know stay as they are (names, places, passwords); a word in the person's own casing is kept. Same as Android.
+    @MainActor static func spell(_ text: String) -> String {
+        return text.split(separator: " ", omittingEmptySubsequences: false).map { sub -> String in
+            let w = String(sub), low = w.lowercased()
+            if low.count < 4 || known.contains(low) || low.contains(where: { !$0.isLetter }) || w != low { return w }
+            let slips = low.count <= 5 ? 1 : 2
+            let near = known.filter { abs($0.count - low.count) <= slips }.map { ($0, MeaningSearch.distance($0, low)) }.filter { $0.1 <= slips }
+            guard let best = near.map(\.1).min() else { return w }
+            let at = near.filter { $0.1 == best }
+            return at.count == 1 ? at[0].0 : w
+        }.joined(separator: " ")
     }
 
     /// The tool ids in the order search shows them, best by meaning first.
