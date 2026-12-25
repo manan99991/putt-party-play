@@ -11,8 +11,10 @@ for p in logs:
     for l in lines:
         i = l.find("BUGHUNT|")
         if i < 0: continue
-        f = l[i:].split("|")
-        if len(f) >= 5 and f[1] == "FAIL": fails.append({"class": f[2], "where": f[3], "why": f[4], "shot": next((x[5:] for x in f[5:] if x.startswith("shot=")), "")})
+        row = l[i:].rstrip(); shot = ""
+        if "|shot=" in row: row, shot = row.rsplit("|shot=", 1)
+        f = row.split("|", 4)
+        if len(f) >= 5 and f[1] == "FAIL": fails.append({"class": f[2], "where": f[3], "why": f[4], "shot": shot})
         elif len(f) >= 4 and f[1] == "SUM": sums.append("|".join(f[2:]))
 seen, uniq = set(), []
 for x in fails:

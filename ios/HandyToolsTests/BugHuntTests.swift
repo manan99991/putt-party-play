@@ -126,7 +126,7 @@ final class BugHuntTests: XCTestCase {
             let off = list.filter { !relevant($0) }
             if !off.isEmpty {
                 irrelevant += 1
-                fail("request-irrelevant", "\(a.lang)/\(a.style): \(a.ask)", "top list shows " + off.map { "\($0.kind == .tool ? "tool" : "flow") \($0.id)" }.joined(separator: ", ")
+                fail(relevant(list[0]) ? "request-extra" : "request-wrong-first", "\(a.lang)/\(a.style): \(a.ask)", "top list shows " + off.map { "\($0.kind == .tool ? "tool" : "flow") \($0.id)" }.joined(separator: ", ")
                      + "; wanted " + (a.tools.sorted() + a.blocks.sorted().map { "+" + $0 }).joined(separator: "|"))
             }
             if list.isEmpty || !list.contains(where: relevant) { missed += 1; fail("request-miss", "\(a.lang)/\(a.style): \(a.ask)", "no right tool in the top list (\(list.count) shown)") }
