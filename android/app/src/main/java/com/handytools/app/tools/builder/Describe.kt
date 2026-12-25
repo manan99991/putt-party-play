@@ -34,14 +34,15 @@ object Describe {
             val rest = c.copy(steps = c.steps.filter { it.block.id !in off }, finish = c.finish?.takeIf { ends[it.kind] !in off },
                 collage = c.collage && "@collage" !in off, gif = c.gif && "@gifmaker" !in off)
             val gone = lines(c).map { it.text } - lines(rest).map { it.text }.toSet()
-            val plain = r.chain.name.ifBlank { I18n.t("show me the steps") }
             val choices = ArrayList<Pair<String, Said.Plan?>>()
-            if (off.isNotEmpty() && gone.isNotEmpty()) {
+            // Today's rules already left out what the words ruled out: the plan stands as it is, no question.
+            if (off.isEmpty() || gone.isEmpty()) return r
+            run {
                 // First, what the words asked for: the plan without what they ruled out. Nothing runs from here; the plan page comes next.
                 if (rest.steps.isEmpty() && rest.finish == null && !rest.collage && !rest.gif) choices += I18n.t("Keep it as it is") to null
                 else if (rest.problem() == null) choices += I18n.f("Leave out: %@", gone.joinToString(", ")) to Said.Plan(rest.copy(name = ChainPlanner.named(rest)), false, r.not, r.elsewhere, r.unlocks, r.near, r.more)
                 choices += I18n.f("Do it all, also: %@", gone.joinToString(", ")) to r
-            } else choices += I18n.f("Yes: %@", plain) to r
+            }
             return Said.Ask(I18n.t("Check this before Tenzy goes on"), choices.first().first to ask0, plans = choices)
         }
         return r
