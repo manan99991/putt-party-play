@@ -1,40 +1,40 @@
-AUDIT| MEASURE model 7 wrong: make this logo transparent → stopped
-AUDIT| MEASURE rules 7 wrong: check what's hidden in this photo before I post it → Take out where and when it was taken
-AUDIT| MEASURE rules 8 wrong: turn these receipts into a spreadsheet → Read the words in the photo, Make one row for each receipt: day, shop, total, tax, Add the rows to your expense sheet
-AUDIT| MEASURE rules 8 wrong: write the date on my photo → nothing
-AUDIT| MEASURE rules 8 wrong: Mach aus dem Rezept-Foto eine Einkaufsliste → nothing
-AUDIT| MEASURE rules 8 wrong: transforme ce texte en pdf et protège-le avec un mot de passe → Text to PDF | not: “le avec un password”; “protège-le avec un mot de passe”
-AUDIT| MEASURE rules 8 asks: corta o vídeo nos primeiros 15 segundos e tira o som
-AUDIT| MEASURE rules 8 wrong: इस फोटो से टेक्स्ट निकालो → nothing
-AUDIT| MEASURE rules 9 asks: open my pdf without the password from now on
-AUDIT| MEASURE rules 9 wrong: turn this list into a table and save it to my running list → Add it to your list in My sheets
-AUDIT| MEASURE rules 9 wrong: where does the qr code in this photo go, is it dodgy → Read a QR or barcode
-AUDIT| MEASURE rules 9 wrong: Nimm nur Seite 4 aus dem PDF → nothing
-AUDIT| MEASURE rules 9 wrong: leggi ad alta voce questo testo in inglese → Read it aloud
-AUDIT| MEASURE rules 9 wrong: converte este áudio em texto e faz um pdf → Write out what is said | not: “faz um pdf”
-AUDIT| MEASURE no answer 9 times: Error Domain=FoundationModels.LanguageModelError Code=-1 "The operation couldn’t be completed. (FoundationModels.LanguageModelError error -1.)" UserInfo={NSMultipleUnderlyingErrorsKey=(     "Error Domain=FoundationModels.LanguageModelError Code=-1 \"(null)\" UserInfo={NSMultipleUnderlyingErrorsKey=(\n    \"Error Domain=ModelManagerServices.ModelManagerError Code=1026 \\\"(null)\\\" UserInfo={NSMul
-AUDIT| MEASURE no answer 6 times: Error Domain=FoundationModels.LanguageModelError Code=-1 "The operation couldn’t be completed. (FoundationModels.LanguageModelError error -1.)" UserInfo={NSLocalizedDescription=The operation couldn’t be completed. (FoundationModels.LanguageModelError error -1.), NSMultipleUnderlyingErrorsKey=(     "Error Domain=FoundationModels.LanguageModelError Code=-1 \"(null)\" UserInfo={NSMultipleUnderlyingEr
-AUDIT| MEASURE rules: 103 of 120 right; by set 7: 35, 8: 34, 9: 34
-AUDIT| MEASURE model: 0 of 120 right; by set 7: 0, 8: 0, 9: 0
-AUDIT| MEASURE together: 11 of 120 right; by set 7: 11, 8: 0, 9: 0
-AUDIT| MEASURE sentences: English 84, other languages 36; right: rules, English 74; rules, other languages 29; together, English 11
-AUDIT| MEASURE time per answer: half within 0.3 s, nine in ten within 0.6 s, longest 0.6 s, 0 over 6 s; no answer 15, stopped by the checks 15, asked about 0
-Test Case '-[HandyToolsTests.DescribeMeasureTests testRulesAgainstTheModelSets7To9]' passed (8.850 seconds).
-Test Case '-[HandyToolsTests.DescribeMeasureTests testTheCheckIsOnlyInTestBuilds]' started.
-Test Case '-[HandyToolsTests.DescribeMeasureTests testTheCheckIsOnlyInTestBuilds]' passed (0.009 seconds).
-Test Suite 'DescribeMeasureTests' passed at 2026-12-24 19:26:05.156.
-	 Executed 4 tests, with 0 failures (0 unexpected) in 29.083 (29.101) seconds
-Test Suite 'DescribeScoreTests' started at 2026-12-24 19:26:05.164.
-Test Case '-[HandyToolsTests.DescribeScoreTests testWhatEachSentenceGets]' started.
-AUDIT| describe 1.1 get this video under 8 MB for discord and mute it → builds videoMute+videoShrink(mb=8) named “Remove the sound and shrink video to size under 8 MB”
-AUDIT| describe 1.2 mute this video and get it under 8 MB for discord → builds videoMute+videoShrink(mb=8) named “Remove the sound and shrink video to size under 8 MB”
-AUDIT| describe 1.3 keep the sound but drop the picture from my clip → builds videoAudio named “Keep only the sound” | CAN'T: starting from a photo
-AUDIT| describe 1.4 turn the sound of my clip into an mp3 and text it to my sister → builds videoAudio then message named “Keep only the sound — then text it” | CAN'T: an MP3 file (you get an M4A, which plays almost everywhere)
-AUDIT| describe 1.5 read this letter out loud to me in english, it's in german → builds readText+translate(to=en)+readAloud named “Read a foreign letter out loud in English”
-AUDIT| describe 1.6 write down what's in this voice memo and translate it to polish → builds speechText+translate(to=pl) named “Write out what is said and translate into Polish”
-AUDIT| describe 1.7 translate my voice memo to polish and give me a pdf → builds speechText+translate(to=pl)+textPdf named “Write out what is said, translate into Polish and text to PDF” | CAN'T: starting from a PDF
-AUDIT| describe 1.8 sign this pdf, then email it to the landlord → offers @pdfsign Sign a PDF
-AUDIT| describe 1.9 black out the account numbers on my bank statement and email it → builds hideSensitive(what=numbers) then mail named “Hide faces and numbers in a photo” | CAN'T: payments or bank accounts
-AUDIT| describe 1.10 take the pictures out of this pdf → offers @pdfconvert PDF to photos or text
-AUDIT| describe 1.11 turn my pdf pages into photos → offers @pdfconvert PDF to photos or text
-AUDIT| describe 1.12 turn these photos back into a pdf and lock it → builds photoPdf+pdfLock+ONE-PDF named “Make a PDF and lock with a password”
+ENTRY|pdfpages|pdf|good|PASS|0.157|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|pdfpages|pdf|damaged|PASS|0.005|Couldn't open that PDF.
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|pdfconvert|pdf|good|PASS|0.262|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|pdfconvert|pdf|damaged|PASS|0.005|Couldn't open that PDF.
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|pdfsearchable|pdf|good|PASS|0.187|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|pdfsearchable|pdf|damaged|PASS|0.005|Couldn't open that PDF.
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|pdfprotect|pdf|good|PASS|0.349|
+2026-12-24 19:35:56.451271-0600 HandyTools[96212:7105092] Unbalanced calls to begin/end appearance transitions for <_TtGC7SwiftUI19UIHostingControllerGVS_15ModifiedContentGS1_GVS_15NavigationStackVS_14NavigationPathV10HandyTools15ToolDestination_GVS_30_EnvironmentKeyWritingModifierGSqCS4_12StoreManager___GS6_GSqCS4_12ThemeManager____: 0x13fa80000>.
+2026-12-24 19:36:01.213151-0600 HandyTools[96212:7137464] [widget] WidgetCenter connection interrupted.
+2026-12-24 19:36:06.238362-0600 HandyTools[96212:7137464] [GatekeeperXPC] Connection to assetsd was interrupted - assetsd exited, died, or closed the photo library
+2026-12-24 19:36:06.238362-0600 HandyTools[96212:7137582] [GatekeeperXPC] Connection to assetsd was interrupted - assetsd exited, died, or closed the photo library
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|pdfprotect|pdf|damaged|PASS|0.005|Couldn't open that PDF.
