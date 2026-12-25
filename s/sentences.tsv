@@ -1,100 +1,102 @@
-u-1/en	-	-	the recital recording is way too chunky to text my mom; her applause at the end is the whole point, leave the audio alone
-u-2/en	-	-	lighten up the lighthouse snapshot so it uploads faster, though the gps tag is how I remember which coast it was, keep it
-u-3/en	-	-	my lease renewal pdf is bloated, trim the file size; the landlord can't deal with passwords so it must open freely
-u-4/en	-	-	lock the adoption papers pdf with a passcode, but its file size should not be fiddled with at all
-u-5/en	-	-	turn the warranty terms into german word for word, I genuinely need every line, not a recap
-u-6/en	-	-	chop the shaky first few seconds off the proposal clip and please don't squash the picture quality
-u-7/en	-	-	flip the scanned postcards from tiff to jpg, the location they carry is part of the family archive so it stays
-u-8/en	-	-	pull the podcast chat out of this zoom video as audio; dropping the sound would defeat the purpose
-u-9/en	-	-	my nephew's drum solo video won't fit in the group chat, make it lighter without stripping a single beat of sound
-u-10/en	-	-	resize the trailhead pic down for the forum, and whatever you do, the map coordinates in it should remain
-u-11/en	-	-	could you put my grandfather's letter into english in full? a condensed version would lose his voice
-u-12/es	-	-	el vídeo de la boda pesa muchísimo, hazlo más ligero pero que se siga oyendo el brindis
-u-13/es	-	-	necesito que la foto de la playa ocupe menos, eso sí, no le borres dónde fue tomada
-u-14/es	-	-	achica el pdf del contrato de alquiler, y nada de ponerle contraseña que mi casero no sabría abrirlo
-u-15/es	-	-	pásame este reglamento al francés completito, no me hagas un resumen
-u-16/es	-	-	quítale los últimos segundos al vídeo del gol sin bajarle la calidad
-u-17/fr	-	-	la vidéo du spectacle de fin d'année est trop lourde, allège-la mais garde bien le son des chansons
-u-18/fr	-	-	rends la photo du marché plus légère, par contre l'endroit où elle a été prise doit rester dedans
-u-19/fr	-	-	mets un code sur le pdf de mon bilan sanguin, sans toucher à sa taille
-u-20/fr	-	-	traduis intégralement ce bail en anglais, je ne veux surtout pas un résumé
-u-21/fr	-	-	récupère juste la bande son de la vidéo du concert, une version muette ne me servirait à rien
-u-22/it	-	-	il filmato della recita è enorme, rendilo più leggero ma l'audio deve restare
-u-23/it	-	-	rimpicciolisci la foto del rifugio, però lascia la posizione dove l'ho scattata
-u-24/it	-	-	alleggerisci il pdf della bolletta, senza metterci nessuna password
-u-25/it	-	-	traduci tutta la lettera della nonna in inglese, parola per parola, niente riassunto
-u-26/it	-	-	taglia l'inizio del video del matrimonio ma non rovinare la qualità
-u-27/de	-	-	das Video vom Kinderchor ist zu groß zum Verschicken, mach es kleiner, aber der Ton muss bleiben
-u-28/de	-	-	verkleinere das Bild vom Gipfelkreuz, die Ortsangabe darin soll aber erhalten bleiben
-u-29/de	-	-	sperr die Steuererklärung als PDF mit einem Passwort, an der Dateigröße bitte nichts ändern
-u-30/de	-	-	übersetz mir den Mietvertrag komplett ins Englische, keine Zusammenfassung bitte
-u-31/de	-	-	mach aus den HEIC-Bildern vom Urlaub JPGs und lass die Standortdaten drin
-u-32/pt	-	-	o vídeo do aniversário tá pesado demais, deixa ele menor mas sem tirar o som dos parabéns
-u-33/pt	-	-	diminui a foto da cachoeira, mas mantém a localização de onde foi tirada
-u-34/pt	-	-	reduz o pdf da escritura, e não coloca senha nenhuma nele
-u-35/pt	-	-	traduz esse manual inteirinho pro espanhol, não quero resumo
-u-36/pt	-	-	quero só o áudio da pregação desse vídeo, sem som não adianta nada
-u-37/hi	-	-	शादी का वीडियो बहुत भारी है, इसे छोटा कर दो लेकिन आवाज़ मत हटाना
-u-38/hi	-	-	मंदिर वाली फ़ोटो का साइज़ कम करो, पर जगह की जानकारी उसमें रहने देना
-u-39/hi	-	-	इस चिट्ठी का पूरा अंग्रेज़ी अनुवाद करो, सार नहीं चाहिए
-u-40/hi	-	-	yaar is dance video ko halka kar do whatsapp ke liye, par gaana bilkul mat hatana
-u-41/hi	-	-	ye beach wali photo chhoti kar do lekin location wala data mat mitana
-u-42/hi	-	-	bijli ke bill ka pdf compress kar do, password mat lagana usme
-u-43/hi	-	-	is notice ko poora hindi mein translate karo, short summary nahi chahiye
-u-44/zh	-	-	毕业典礼的视频太大了发不出去，帮我压缩一下，掌声一定要留着
-u-45/zh	-	-	把这张长城的照片弄小一点，拍摄位置信息别删
-u-46/zh	-	-	把房租合同的pdf变小，但是别给它加密码
-u-47/zh	-	-	把这封邮件一字不落地翻成德语，不要概括
-u-48/zh	-	-	我只要这段讲座视频里的声音，静音版本对我没用
-u-49/ja	-	-	運動会の動画が重すぎて送れないので小さくしてほしい、ただし歓声は消さないで
-u-50/ja	-	-	温泉で撮った写真を軽くして。位置情報は思い出なので残してね
-u-51/ja	-	-	健康診断のpdfにパスワードをかけて、サイズはそのままで
-u-52/ja	-	-	この契約書を全文フランス語に訳して。要約はいらない
-u-53/ja	-	-	発表会の動画の最後を切って、画質は落とさないで
-u-54/en	-	-	shrink this pdf of the choir schedule; everyone in the choir has to open it, so no lock
-u-55/en	-	-	slim the toddler's first words video for the family email but those words are the reason, keep the sound
-u-56/en	-	-	my vacation video is too big to send, make it smaller
-u-57/en	-	-	this screenshot is huge, shrink it
-u-58/en	-	-	take the location off this photo before I share it
-u-59/en	-	-	mute the background noise video of the parade
-u-60/en	-	-	cut the first ten seconds off this clip
-u-61/en	-	-	translate this menu into italian
-u-62/en	-	-	summarize this long email thread for me
-u-63/en	-	-	turn the cat jumping clip into a gif
-u-64/en	-	-	put a password on this bank statement pdf
-u-65/en	-	-	change this webp into a jpg
-u-66/en	-	-	this video is sideways, rotate it
-u-67/en	-	-	pull the audio out of this music video
-u-68/es	-	-	comprime el vídeo de la fiesta
-u-69/es	-	-	quítale a esta foto los datos de dónde la saqué
-u-70/es	-	-	protege con clave el pdf de la nómina
-u-71/es	-	-	resúmeme este artículo
-u-72/fr	-	-	rends cette photo plus légère
-u-73/fr	-	-	coupe la fin de cette vidéo
-u-74/fr	-	-	convertis cette image en png
-u-75/fr	-	-	compresse ce document pdf
-u-76/it	-	-	togli l'audio da questo video
-u-77/it	-	-	rimuovi la posizione da questa foto
-u-78/it	-	-	riduci le dimensioni di questo pdf
-u-79/it	-	-	fammi un riassunto di questo testo
-u-80/de	-	-	mach dieses Video kleiner
-u-81/de	-	-	übersetze diese Nachricht ins Spanische
-u-82/de	-	-	schalte den Ton bei diesem Video aus
-u-83/de	-	-	mach das Foto kleiner
-u-84/pt	-	-	reduz o tamanho dessa foto
-u-85/pt	-	-	corta o começo desse vídeo
-u-86/pt	-	-	faz um resumo desse texto
-u-87/pt	-	-	transforma essa imagem em jpg
-u-88/hi	-	-	इस वीडियो को छोटा करो
-u-89/hi	-	-	is photo se location hata do
-u-90/hi	-	-	इस वीडियो की आवाज़ बंद करो
-u-91/hi	-	-	is pdf par password laga do
-u-92/zh	-	-	把这张照片缩小
-u-93/zh	-	-	把这段话翻译成英文
-u-94/zh	-	-	给这个pdf加个密码
-u-95/zh	-	-	把这个视频的结尾剪掉
-u-96/ja	-	-	この動画を小さくして
-u-97/ja	-	-	この写真の位置情報を消して
-u-98/ja	-	-	この動画の音を消して
-u-99/ja	-	-	この記事を要約して
-u-100/ja	-	-	この画像をpngに変換して
+v-1/en	-	-	the harbor fireworks clip needs to be lighter for the neighborhood chat, and the booms are half the fun so the sound has to come along
+v-2/en	-	-	make the campsite photo upload faster but I log every spot by its coordinates, so the location tag survives
+v-3/en	-	-	the scout permission slip pdf is too heavy for the school portal; parents open it on old phones so don't put any lock on it
+v-4/en	-	-	put a password on the vet records pdf and keep it at full resolution, no compressing
+v-5/en	-	-	render the tenancy notice in polish line by line; a gist won't hold up with the council
+v-6/en	-	-	snip the dead air off the end of the toast video, keep it as sharp as it was recorded
+v-7/en	-	-	switch the drone shots from png to jpg; where each one was flown is in the metadata and it must stay put
+v-8/en	-	-	grab the sermon as an audio file from this livestream, a silent copy is useless to me
+v-9/en	-	-	not muting it is the point: just squeeze the karaoke video small enough to email
+v-10/en	-	-	keep the place info. other than that, shrink the orchard picture for the newsletter
+v-11/en	-	-	I don't want a summary. I want the whole safety leaflet in vietnamese
+v-12/en	-	-	compress the recipe book pdf — and before you ask, no password, grandma would never get in
+v-13/en	-	-	trim the warmup part from the swim race clip, full resolution please, coach zooms in on the turns
+v-14/es	-	-	el vídeo de la procesión no cabe en el correo, redúcelo pero que se oiga la banda
+v-15/es	-	-	comprime la foto del viñedo; la ubicación guardada no la toques, la uso para el catálogo
+v-16/es	-	-	ponle clave al pdf de la nómina y déjalo en resolución completa, sin comprimir
+v-17/es	-	-	tradúceme al inglés el acta de la reunión de vecinos entera, un resumen no me vale
+v-18/es	-	-	convierte las fotos heic del viaje a jpg sin quitarles los datos de lugar
+v-19/fr	-	-	la vidéo du baptême pèse trop lourd ; réduis-la, le son des cloches doit rester
+v-20/fr	-	-	compresse le pdf du devis du plombier, et pas de mot de passe surtout, le client doit l'ouvrir
+v-21/fr	-	-	garde la géolocalisation, mais réduis la photo du phare pour le blog
+v-22/fr	-	-	je veux le règlement intérieur en espagnol en entier, pas un résumé
+v-23/fr	-	-	coupe le début du film de la kermesse sans perdre en netteté, garde-le aussi net
+v-24/it	-	-	comprimi il video della sagra, ma senza togliere la musica della banda
+v-25/it	-	-	proteggi con password il pdf delle analisi, la dimensione lasciala com'è
+v-26/it	-	-	la foto del faro deve pesare meno; la posizione invece non cancellarla
+v-27/it	-	-	voglio il contratto tradotto in tedesco dall'inizio alla fine, non un riassunto
+v-28/it	-	-	estrai l'audio dell'intervista da questo video, una versione muta non mi serve
+v-29/de	-	-	mach das Video vom Laternenumzug kleiner, die Lieder sollen aber zu hören sein
+v-30/de	-	-	komprimier das PDF mit der Einladung, aber ohne Passwortschutz, jeder Gast soll es öffnen können
+v-31/de	-	-	Standort bleibt drin, ansonsten das Foto vom Bodensee bitte verkleinern
+v-32/de	-	-	die Bedienungsanleitung bitte vollständig ins Italienische, kein Auszug
+v-33/de	-	-	schneid das Ende vom Hochzeitsvideo ab und behalt die volle Auflösung
+v-34/pt	-	-	esse vídeo da formatura não vai no zap, deixa mais leve mas sem tirar o áudio
+v-35/pt	-	-	coloca senha no pdf do exame e não mexe no tamanho dele
+v-36/pt	-	-	não apaga a localização, só diminui a foto da praia pro instagram
+v-37/pt	-	-	traduz o contrato de aluguel todo pro inglês, nada de resumo
+v-38/pt	-	-	converte essas fotos de png pra jpg mantendo o local onde foram tiradas
+v-39/hi	-	-	गणपति विसर्जन का वीडियो हल्का कर दो, ढोल की आवाज़ रहनी चाहिए
+v-40/hi	-	-	फ़ोटो छोटी कर दो पर लोकेशन मत हटाना, वो मुझे याद रखने के लिए चाहिए
+v-41/hi	-	-	फ़ीस रसीद का pdf छोटा कर दो, उस पर पासवर्ड नहीं लगाना
+v-42/hi	-	-	yeh circular poora english mein chahiye, summary mat banana
+v-43/hi	-	-	video ka shuru wala hissa kaat do par quality bilkul same rakhna
+v-44/hi	-	-	aadhaar wale pdf pe password laga do, size mat chhota karna
+v-45/zh	-	-	这段春晚排练视频太大，压缩一下，但声音要保留
+v-46/zh	-	-	给体检报告pdf加个密码，保持原来的清晰度，不要压缩
+v-47/zh	-	-	位置信息留着，其他的就是把这张西湖的照片缩小
+v-48/zh	-	-	把这份说明书完整翻成日语，别给我摘要
+v-49/ja	-	-	お遊戯会の動画を軽くして。でも音声はそのまま残して
+v-50/ja	-	-	見積書のpdfを圧縮して。パスワードはかけないで、お客さんが開けなくなるから
+v-51/ja	-	-	位置情報は消さずに、富士山の写真のサイズだけ小さくして
+v-52/ja	-	-	この説明書を最初から最後まで英語に訳して、まとめはいらない
+v-53/en	-	-	convert this heic to jpg
+v-54/en	-	-	make the pdf smaller
+v-55/en	-	-	shrink this video so I can text it
+v-56/en	-	-	make this photo smaller for email
+v-57/en	-	-	remove the location from this picture
+v-58/en	-	-	take the sound out of this video
+v-59/en	-	-	trim the first five seconds of this clip
+v-60/en	-	-	translate this menu into english
+v-61/en	-	-	summarize this article for me
+v-62/en	-	-	password protect the tax pdf
+v-63/en	-	-	turn this video into an mp3
+v-64/en	-	-	change this png into a jpeg
+v-65/en	-	-	compress these pictures
+v-66/en	-	-	give me the short version of this report
+v-67/es	-	-	reduce el tamaño del vídeo del cumpleaños
+v-68/es	-	-	convierte esta foto heic a jpg
+v-69/es	-	-	comprime este pdf
+v-70/es	-	-	traduce esto al inglés
+v-71/es	-	-	quita la ubicación de esta foto
+v-72/es	-	-	silencia el vídeo del perro
+v-73/fr	-	-	allège la photo du gâteau
+v-74/fr	-	-	rends ce pdf plus léger
+v-75/fr	-	-	traduis ce message en anglais
+v-76/fr	-	-	enlève les dernières secondes du clip de la plage
+v-77/fr	-	-	résume ce document
+v-78/fr	-	-	passe cette photo du jpg au png
+v-79/it	-	-	rendi più leggero il video della gita
+v-80/it	-	-	cancella i dati gps dalla foto del gatto
+v-81/it	-	-	metti una password a questo pdf
+v-82/it	-	-	trasforma questa heic in jpg
+v-83/it	-	-	traduci questa email in spagnolo
+v-84/de	-	-	verkleinere die PDF mit den Rechnungen
+v-85/de	-	-	wandle dieses HEIC in JPG um
+v-86/de	-	-	fass diesen Artikel zusammen
+v-87/de	-	-	nimm den Ton aus dem Video
+v-88/de	-	-	entferne den Standort aus dem Foto
+v-89/pt	-	-	deixa esse vídeo mais leve
+v-90/pt	-	-	traduz essa mensagem pro inglês
+v-91/pt	-	-	diminui esse pdf
+v-92/pt	-	-	deixa o vídeo do cachorro sem som
+v-93/hi	-	-	इस फ़ोटो का साइज़ कम करो
+v-94/hi	-	-	is heic photo ko jpg bana do
+v-95/hi	-	-	isko english mein translate karo
+v-96/hi	-	-	is pdf ko chhota kar do
+v-97/zh	-	-	把生日派对的视频变小一点
+v-98/zh	-	-	把这张heic转成jpg
+v-99/zh	-	-	总结一下这篇文章
+v-100/zh	-	-	删掉这张照片的位置信息
+v-101/ja	-	-	このpdfを軽くして
+v-102/ja	-	-	これを中国語に翻訳して
