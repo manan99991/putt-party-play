@@ -33,9 +33,9 @@ jobs:
         timeout-minutes: 25
         run: bash ../.github/wow-a-loop.sh boot
       - name: Tests, and the next fix
-        timeout-minutes: 110
+        timeout-minutes: 140
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
-        run: bash ../.github/wow-a-loop.sh loop 100 1
+        run: bash ../.github/wow-a-loop.sh loop 130 1
       - name: What was there at the end
         if: always()
         timeout-minutes: 4
