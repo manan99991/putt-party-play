@@ -1,23 +1,38 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.PlainWordsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.ThreadsOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: numtests=2
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.PlainWordsOnDeviceTest:
-INSTRUMENTATION_STATUS: test=everyPageComesThroughTheTranslator
+com.handytools.app.ThreadsOnDeviceTest:
+INSTRUMENTATION_STATUS: test=withoutTheTestToolItGoesOnOnTheMainThread
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PlainWordsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.ThreadsOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: numtests=2
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=everyPageComesThroughTheTranslator
+INSTRUMENTATION_STATUS: test=withoutTheTestToolItGoesOnOnTheMainThread
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.ThreadsWithToolOnDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=
+com.handytools.app.ThreadsWithToolOnDeviceTest:
+INSTRUMENTATION_STATUS: test=withTheTestToolItGoesOnElsewhere
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.ThreadsWithToolOnDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=withTheTestToolItGoesOnElsewhere
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 678.155
+Time: 7.619
 
-OK (1 test)
+OK (2 tests)
 
 
 INSTRUMENTATION_CODE: -1
