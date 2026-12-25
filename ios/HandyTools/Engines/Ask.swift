@@ -30,7 +30,7 @@ enum Ask {
     }
 
     /// Rank-fusion weights: the rules engine knows a tool for sure, the sentences know meaning, the words know names.
-    private static let W_RULES = 3.0, W_NEAR = 1.6, W_WORDS = 1.0, K = 2.0
+    private static let W_RULES = 3.0, W_NEAR = 1.6, W_WORDS = 1.0, K = 2.0, SPOT = 0.8
 
     /// What Tenzy can do for `request`. `docs`: what search knows of each tool and flow; `related`: the phone's word model.
     /// `offered`: only these tools count (the jobs that suit a file in hand, for "What now?"); nil weighs every tool.
@@ -44,12 +44,15 @@ enum Ask {
         }
         // 1. the rules engine
         var planned = false
+        // Almost word for word what people say for one tool ("turn on the torch", "put text on a picture"): that beats a rule's guess about other words.
+        let close = Array(NearTools.ranked(request).prefix(3))
+        let spot = close.first.flatMap { $0.1 >= SPOT && tools.contains($0.0) ? $0.0 : nil }
         switch said {
         case .own(let id, _, let near, _):
-            if tools.contains(id) { add(id, .tool, 0, W_RULES * 2) }
+            if tools.contains(id) { add(id, .tool, 0, spot != nil && !close.contains { $0.0 == id } ? W_RULES * 0.5 : W_RULES * 2) }
             for (i, n) in near.enumerated() where tools.contains(n) { add(n, .tool, i + 1, W_RULES * 0.5) }
         case .plan(let p):
-            planned = !p.chain.steps.isEmpty
+            planned = !p.chain.steps.isEmpty && (spot.map { t in p.chain.steps.contains { NearTools.homes($0.block).contains(t) } } ?? true)
             for (i, n) in p.near.enumerated() where tools.contains(n) { add(n, .tool, i + 1, W_RULES * 0.4) }
         case .ask(let q):
             planned = (q.doubt ?? q.plans?.0).map { !$0.chain.steps.isEmpty } ?? false
@@ -103,6 +106,7 @@ enum Ask {
         }
     }()
     private final class BundleMark {}
+    private static let ENGLISH = ["the", "my", "this", "a", "to", "and", "of", "is", "it", "on", "in", "for", "from", "with", "me", "i"]
     private static func has(_ w: Word, _ t: String) -> Bool { w.rx.firstMatch(in: t, range: NSRange(t.startIndex..., in: t)) != nil }
     /// The request as the rules read it: "please" and its kind dropped, the other languages read in English (PlanReader), and the words that carry a
     /// job in that language (ask-words.tsv: video, background, shrink… in all nine) added in English, so nothing said is lost. Same as Android.
@@ -127,7 +131,7 @@ enum Ask {
             for w in lexicon where !SCRIPTS.contains(w.lang) && has(w, padded) { n[w.lang, default: 0] += 1 }
             // Ties go to the first in this order, as on Android.
             let top = n.values.max() ?? 0
-            if top >= 2 || top >= 1 && PlanReader.english(t) != t { lang = ["es", "fr", "de", "it", "pt"].first { n[$0] == top } }
+            if top >= 2 || top >= 1 && (PlanReader.english(t) != t || !ENGLISH.contains { padded.contains(" \($0) ") }) { lang = ["es", "fr", "de", "it", "pt"].first { n[$0] == top } }
         }
         guard let lang else { return "" }
         var seen = Set<String>(), add: [String] = []
