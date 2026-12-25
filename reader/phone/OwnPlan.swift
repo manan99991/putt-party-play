@@ -175,8 +175,11 @@ extension Wish {
     /// May the reader's plan go ahead by itself? Only when the words give the safety rule nothing to weigh and it is sure.
     /// What the learned check says is limited in this plan: empty unless it fired (limits >= limitsAt) and a limited step, or one sharing its topic, is planned.
     /// limits and limited come from OwnReader's Heard for the sentence alone (no file marks).
-    static func limitedIn(_ steps: [String], limits: Double, limitsAt: Double, limited: [String]) -> [String] {
-        if limits < limitsAt { return [] }; let hot = SafetyGate.siblings(limited); return steps.filter { hot.contains($0) }
+    static func limitedIn(_ words: String, _ steps: [String], limits: Double, limitsAt: Double, limited: [String]) -> [String] {
+        if limits < limitsAt { return [] }
+        // the reader can't name what is limited: the topics the sentence mentions name it instead; with none, the whole plan counts as touched
+        if limited.isEmpty { let tp = SafetyGate.topicSteps(words); return tp.isEmpty ? steps : steps.filter { tp.contains($0) } }
+        let hot = SafetyGate.siblings(limited); return steps.filter { hot.contains($0) }
     }
     /// limitsFired: limitedIn(...) is not empty.
     static func readerActs(_ words: String, _ steps: [String], chance: Double, limitsFired: Bool) -> Bool { !limitsFired && SafetyGate.quiet(words, steps) && chance >= act }

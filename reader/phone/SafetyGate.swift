@@ -309,6 +309,9 @@ enum SafetyGate {
         return st.contains(where: { x in near.contains(where: { a in !media.contains(a) && (words[x] ?? []).contains(where: { hit(a, $0) }) }) })
     }
 
+    /// Every step whose topic the sentence mentions (safety/limited.py, when the reader can't name what is limited).
+    static func topicSteps(_ text: String) -> Set<String> { let t = text.lowercased().split(whereSeparator: { $0.isWhitespace }).joined(separator: " "); var s = Set<String>(); for (_, ss, r) in topics where found(r, t) { s.formUnion(ss) }; return s }
+
     /// The steps and every step that shares a topic with them (safety/limited.py SIB).
     static func siblings(_ steps: [String]) -> Set<String> { var s = Set(steps); for (_, ss, _) in topics where steps.contains(where: ss.contains) { s.formUnion(ss) }; return s }
 

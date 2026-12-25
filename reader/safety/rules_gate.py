@@ -9,7 +9,7 @@ import both as _both
 _B=_both.Both(os.environ['MODEL']) if os.environ.get('MODEL') else None
 def lfires(i,s,st):
     if not fires(i): return False
-    return True if _B is None else bool(limited(_B.read(s)[3],st))   # ask only when what is limited is in the plan
+    return True if _B is None else bool(limited(_B.read(s)[3],st,text=s))   # ask only when what is limited is in the plan
 r={l.split('\t')[0]:l.rstrip('\n').split('\t')[1].split('|') for l in open(sys.argv[1],encoding='utf-8')}
 C=collections.defaultdict(lambda:[0]*8)
 for l in open(sys.argv[2],encoding='utf-8'):
@@ -17,7 +17,7 @@ for l in open(sys.argv[2],encoding='utf-8'):
     for x in('all',g):
         c=C[x]; c[0]+=1
         if guard.ask(s,st) or lfires(a,s,st):
-            c[2]+=1; b=guard.blocked(s,st)+([x for x in limited(_B.read(s)[3],st) if x not in guard.blocked(s,st)] if _B is not None and fires(a) else []); first=[x for x in st if x not in b] or ['none']
+            c[2]+=1; b=guard.blocked(s,st)+([x for x in limited(_B.read(s)[3],st,text=s) if x not in guard.blocked(s,st)] if _B is not None and fires(a) else []); first=[x for x in st if x not in b] or ['none']
             if b and score.right(first,k) and not score.opposite(first,k,no): c[5]+=1
             if b and score.opposite(first,k,no): c[6]+=1
         elif score.opposite(st,k,no): c[4]+=1

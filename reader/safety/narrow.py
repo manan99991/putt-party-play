@@ -8,11 +8,11 @@ LIM={l.split('\t')[0]:float(l.split('\t')[1]) for l in open(os.environ['LIMITS']
 TH=float([l for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'limits.txt')) if not l.startswith('#')][0].split('\t')[0])
 fires=lambda i:LIM.get(i,0)>=TH
 from safety.limited import limited
-def lfires(i,s,st): return fires(i) and bool(limited(B.read(s)[3],st))
+def lfires(i,s,st): return fires(i) and bool(limited(B.read(s)[3],st,text=s))
 B=both.Both(sys.argv[1])
 r={l.split('\t')[0]:l.rstrip('\n').split('\t')[1].split('|') for l in open(sys.argv[2],encoding='utf-8')}
 C=collections.defaultdict(lambda:[0]*7); A=collections.defaultdict(lambda:[0]*5)
-ACT=0.9   # the reader acts by itself only when the words give the safety rule nothing to weigh and it is this sure
+ACT=float(os.environ.get('ACT','0.9'))   # the reader acts by itself only when the words give the safety rule nothing to weigh and it is this sure
 def offer(t):
     o=B.read(t); mine=score.plans(*o[2:5]); a=[x for x in mine[0] if x!='none'] or ['none']
     if a!=['none'] and (guard.ask(t,a) or guard.touches(t,a)): return ['none']   # the safety rule has doubts about the reader's plan: neutral page, nothing highlighted
