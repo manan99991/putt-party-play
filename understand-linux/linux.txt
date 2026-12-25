@@ -256,4 +256,7 @@ SCORE|newmade|wb1|slides|false|0.524|slides|chain-photo-words,tool-planner,tool-
 SCORE|newmade|wb2|product|false|0.221|product|tool-identify,chain-photo-words,tool-planner,tool-pricecheck,tool-studio,tool-translate
 SCORE|newmade|wb3|slides|false|0.181|slides|chain-photo-words,tool-identify,tool-planner,tool-scan,tool-pricecheck,tool-studio
 SCORE|newmade|wb4|whiteboard|false|0.183|whiteboard|tool-planner,chain-photo-words,tool-identify,chain-whiteboard-email,tool-translate,tool-pricecheck
+SCORE|group|g-receipts|receipt|true||mixed|5 given, 5 read, 4 receipts|chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-datagrab,tool-translate
+SCORE|group|g-bills-mixed|receipt|true||mixed|4 given, 4 read, 3 receipts|chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-datagrab,tool-translate
+SCORE|group|g-other|-|false||mixed|4 given, 4 read, 1 receipts|tool-collage,tool-scan,tool-animate,tool-comicstrip,chain-photos-gif,tool-scrub
 SCORE|speed|138 pages, 2 ms each (debug build)
