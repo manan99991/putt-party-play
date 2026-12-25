@@ -1,0 +1,26 @@
+keep only the last page of this pdf	pdfPages	0
+keep the first minute of the video	videoTrim	0
+quédate con los primeros 10 segundos	videoTrim	0
+garde les deux premières pages	pdfPages	0
+keep a list of what I spend from these receipts	expenseRow	0
+photos without location please	stripLocation	0
+send it without the gps	stripLocation+>email	0
+video sin sonido	videoMute	0
+rotate it and leave everything else as is	videoRotate	0
+make it smaller without it looking blurry	shrinkImage	0
+lock it, no printing	pdfLock	0
+blur the faces but keep the background sharp	hideSensitive	0
+crop it but keep the colours	@media	0
+cut out the dog, keep the shadow	cutout	0
+speed it up, keep the sound	videoSpeed	0
+translate it but keep the formatting	translate	0
+make it smaller but keep the gps	shrinkImage+stripLocation	1
+trim it but keep the sound	videoTrim+videoMute	1
+rotate it, don't cut anything	videoRotate+videoTrim	1
+make it a pdf without shrinking it	photoPdf+shrinkImage	1
+send it but keep the location	>email+stripLocation	1
+remove the background but don't blur the faces	cutout+hideSensitive	1
+keep the gps and make it smaller	stripLocation+shrinkImage	1
+lock it, don't make it smaller	pdfLock+pdfShrink	1
+read it aloud but don't translate	readAloud+translate	1
+hide the plates, don't touch the faces	hideSensitive	1

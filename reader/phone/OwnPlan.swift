@@ -168,6 +168,15 @@ extension Wish {
 
     /// The one place where the rules and the trained reader are weighed. Both the same: do it. They differ: the reader only when it's sure of the whole plan, the steps
     /// fit and nothing in the words speaks against it; otherwise one question with both as choices. A plan or tool outside `offered` never starts, and a question never starts an action.
+    /// The reader's narrow role (next update): only when today's rules won't act (no plan, their own question,
+    /// or the safety rule asks), the reader's plan becomes the highlighted first choice on the question page,
+    /// with any step the words forbid taken out. It never acts on its own; nil means show the page as before.
+    static func firstChoice(_ words: String, rulesSteps: [String]?, rulesAsk: Bool, heard: Heard) -> [String]? {
+        if let b = rulesSteps, !rulesAsk, b != ["none"], !SafetyGate.shouldAsk(words, b) { return nil }
+        guard var a = heard.plans.first?.filter({ $0 != "none" }), !a.isEmpty else { return nil }
+        if SafetyGate.shouldAsk(words, a) { let bl = Set(SafetyGate.blocked(words, a)); a = a.filter { !bl.contains($0) } }
+        return a.isEmpty ? nil : a
+    }
     static func settle(_ rules: Wish, _ heard: Heard, offered: [String], asked: Bool) -> Wish {
         // The small sums, "open it" and reminders are the rules' own; so is anything the reader can't place.
         if rules.answer != nil || rules.sure && rules.want == .open { return rules }

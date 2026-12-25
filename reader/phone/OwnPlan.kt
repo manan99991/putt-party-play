@@ -89,6 +89,21 @@ class OwnPlan(private val reader: OwnReader, say: List<String>) {
         val second = if (b != null && b != NONE && (rulesSure || p < LOW) && b.none { it in no }) b else h.steps.drop(1).firstOrNull { fits(it) } ?: b
         return Settled(a, chain(a), false, second, second?.let(::chain))
     }
+    /**
+     * The reader's narrow role (next update): only when today's rules won't act (no plan, their own question,
+     * or the safety rule asks), the reader's plan becomes the highlighted first choice on the question page,
+     * with any step the words forbid taken out. It never acts on its own; null means show the page as before.
+     */
+    fun firstChoice(words: String, rules: List<List<String>>, kind: String? = null, count: String = "1", shows: List<String> = emptyList()): Settled? {
+        val b = rules.firstOrNull()
+        if (b != null && b != listOf("?") && b != NONE && !SafetyGate.shouldAsk(words, b)) return null
+        val h = reader.read(words.lowercase(java.util.Locale.ROOT).takeIf { it.length == words.length } ?: words, kind, count, shows)
+        var a = h.steps.first().filter { it != "none" }
+        if (a.isNotEmpty() && SafetyGate.shouldAsk(words, a)) { val bl = SafetyGate.blocked(words, a).toSet(); a = a.filter { it !in bl } }
+        if (a.isEmpty()) return null
+        val said = h.values.map { (k, s, e) -> k to words.substring(s, e) }
+        return Settled(a, chain(words, first(h.start, a), said), false)
+    }
     /** Each step can work with what the one before it hands on. */
     private fun fits(steps: List<String>): Boolean { var k: String? = null
         for (x in steps) { if (x.startsWith(">") || x == "none") continue; val t = reader.takes[x]; val have = k

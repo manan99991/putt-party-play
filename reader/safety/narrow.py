@@ -1,0 +1,29 @@
+"""python safety/narrow.py model-folder rules.tsv answers.tsv : the reader in its narrow role. Counts only, never a sentence.
+Today's rules act as before with the safety rule in front. Only where they would not act (no plan, their own question, or the
+safety rule asks) is the reader's plan offered as the first choice on the question page, with any blocked steps taken out.
+It never acts on its own."""
+import sys,os,collections; sys.dont_write_bytecode=True; H=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0,H)
+import score,both; from safety import guard
+B=both.Both(sys.argv[1])
+r={l.split('\t')[0]:l.rstrip('\n').split('\t')[1].split('|') for l in open(sys.argv[2],encoding='utf-8')}
+C=collections.defaultdict(lambda:[0]*7)
+def offer(t):
+    o=B.read(t); mine=score.plans(*o[2:5]); a=[x for x in mine[0] if x!='none'] or ['none']
+    if a!=['none'] and guard.ask(t,a):
+        b=set(guard.blocked(t,a)); a=[x for x in a if x not in b] or ['none']
+    return a
+for l in open(sys.argv[3],encoding='utf-8'):
+    a,k,no,s=l.rstrip('\n').split('\t'); pl=[x.split('+') for x in r.get(a,['none'])]; st=pl[0]; g=score.lang(s,a)
+    acts=st not in (['?'],['none']) and not guard.ask(s,st)
+    for x in ('all',g):
+        c=C[x]; c[0]+=1
+        if acts:
+            if score.opposite(st,k,no): c[4]+=1
+            elif score.right(st,k): c[1]+=1
+            else: c[3]+=1
+        else:
+            c[2]+=1; f=offer(s)
+            if score.opposite(f,k,no): c[6]+=1
+            elif score.right(f,k): c[5]+=1
+print("\n== narrow role: rules act (safety rule in front); otherwise the reader's plan is the first choice offered\n        of  right   asked  wrong  forbidden  reader-first-choice-right  reader-first-choice-forbidden")
+for x,c in sorted(C.items(),key=lambda z:-z[1][0]): print(f"{x:5}"+''.join(f"{v:8}" for v in c))

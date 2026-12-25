@@ -42,6 +42,8 @@ def load(p=os.path.join(H,'own-negations.txt')):
 S=load() if os.path.exists(os.path.join(H,'own-negations.txt')) else {}
 FT=[None,None,None,None]
 KINDS=[]
+REMOVE={}
+WITHOUT=re.compile(r"without|sin\b|sans|senza|sem\b|ohne|bina|kein")
 FTSTEPS={'convertImage'}
 def loadsame(p=os.path.join(H,'same.tsv')):
     same=None; top=[]; extra=[]
@@ -53,6 +55,7 @@ def loadsame(p=os.path.join(H,'same.tsv')):
         elif f[0]=='ftype:convert': FT[1]=rx(f[1])
         elif f[0]=='ftype:keep': FT[2]=rx(f[1])
         elif f[0]=='ftype:hold': FT[3]=rx(f[1])
+        elif f[0].startswith('remove:'): REMOVE[f[0][7:]]=set(f[1].split('|'))
         elif f[0].startswith('kind:'): KINDS.append((f[0][5:],set(f[1].split('|')),rx(f[2])))
         elif f[0].startswith('same:'): extra.append((f[0][5:],rx(f[1])))
         else: top.append((f[0],set(f[1].split('|')),rx(f[2])))
@@ -119,11 +122,20 @@ LOSS=rx(r"\b(?:without (?:losing|any loss)|sin perder|sans perdre|senza perdere|
 ONLY=rx(r"\b(?:keep|leave|deja|laisse|lascia|deixa|behalte|lass|rakh\w*|garde|tieni|mant[eé]n)\s+(?:\w+\s+)?(?:only|just|solo|s[oó]lo|seulement|uniquement|nur|soltanto|apenas|s[oó]|sirf|bas)\b|\b(?:only|just|solo|s[oó]lo|seulement|nur|soltanto|apenas|sirf|bas)\b.{0,60}\b(?:keep|deja|garde|tieni|behalt\w*|mant[eé]n|deixa|rakh\w*)\b")
 ORIG=rx(r"\b(?:keep|save|leave|deja|guarda|garde|conserve|tieni|mant[eé]n|behalte|rakh\w*)\s+(?:the\s+|my\s+|los\s+|las\s+|les\s+|gli\s+|os\s+|as\s+|die\s+)?(?:originals?|original files?|copies|copy|backups?|originales|originaux|originali|originais|originale)\b")
 OPENW=rx(r"\b(?:open|access|see|read|view|abrir|abra|ouvrir|aprire|abrir|öffnen|khol\w*)\w*\s+(?:it\s+|lo\s+|la\s+|le\s+|es\s+)?$")
+SEL=rx(r"\b(?:keep|leave|save|deja|d[eé]jame|qu[eé]date con|conserva|garde|gardez|tieni|mantieni|mant[eé]m|mant[eé]n|behalte|behalt|rakh\w*)\s+(?:only\s+|just\s+|solo\s+|seulement\s+|nur\s+)?(?:the\s+|los\s+|las\s+|les\s+|i\s+|le\s+|gli\s+|os\s+|as\s+|die\s+|den\s+)?(?:\w+\s+)?(?:first|last|top|bottom|middle|final|opening|primer\w*|[uú]ltim\w*|premi[eè]r\w*|derni[eè]r\w*|prim[aeio]\b|ersten?|letzten?|\d+)")
+MAKEK=rx(r"\b(?:keep|maintain|mant[eé]n|lleva|tiens|tieni|f[uü]hre|rakh\w*)\s+(?:a|an|un|una|une|ein|eine|mein\w*|my|track|record|list|log|diary|tally|ek)\b")
+ELSE=rx(r"\b(?:anything else|nothing else|everything else|else|todo lo dem[aá]s|tout le reste|tutto il resto|todo o resto|alles andere|nada m[aá]s|lo dem[aá]s|rien d'autre|le reste|nient'altro|il resto|nada mais|o resto|nichts anderes|sonst nichts|den rest|aur kuch|baaki kuch)\b|他は|ほかは|其他")
+BLUR=rx(r"\b(?:without|sin|sans|senza|sem|ohne|bina)\s+(?:\w+\s+){0,3}?(?:blurr?y|blurred|pixelated|grainy|worse|losing|borros\w*|pixelad\w*|flou\w*|sfocat\w*|unscharf|verschwommen|dhundhl\w*)")
+LOCKF=rx(r"\b(?:no|sin|sans|senza|sem|kein\w*|without)\s+(?:copying|copy|copies|printing|print|editing|edits|changes|copiar|copia|imprimir|impresi[oó]n|editar|copie|impression|modification|copiare|stampa|modifiche|copiar|impress[aã]o|kopieren|drucken|bearbeiten)\b")
 def harmless(t,m):
     "a negation that is not forbidding anything: 'deixa mais lento' (make it slower), 'without losing quality', 'keep only pages 3-5', 'keep the originals'"
     if MORE.match(t[m.end():]) and re.match(r"d[eé]ix|d[eé]j|laiss|lasci",m.group(0)): return True
     if ONLY.search(t) and re.match(r"keep|leave|deja|laiss|lasci|deix|behalt|lass|rakh|garde|tieni|mant",m.group(0)): return True
     if ORIG.match(t,m.start()): return True
+    if SEL.match(t,m.start()) or MAKEK.match(t,m.start()): return True   # 'keep the first 3 pages' (trim/pick), 'keep a log' (make)
+    if ELSE.search(clause(t,m,False)): return True                     # "don't change anything else": do only what was asked
+    if BLUR.match(t,m.start()): return True                            # 'without making it blurry': a quality wish
+    if LOCKF.match(t,m.start()): return True                           # 'no copying': what a lock does
     if OPENW.search(t[max(0,m.start()-40):m.start()]) and re.match(r"without|sin|sans|senza|sem|ohne|bina",m.group(0)): return True
     return bool(LOSS.match(t,m.start()))
 def weigh(w,st):
@@ -151,7 +163,26 @@ def absent(t,m,st):
     if wk is None and CJ.match(m.group(0)): wk=t[max(0,m.start()-4):m.start()]   # Japanese and Chinese: the thing is just before the 'not'
     if wk is None: wk=' '.join(clause(t,m,False).split()[:3]) if m.group(0).isascii() else w
     if FT[0] is not None and len({norm(x.group(0)) for x in FT[0].finditer(t)})>=2 and FT[0].search(w): return True
+    if WITHOUT.match(m.group(0)):
+        f=' '.join((clause(t,m,False) if m.group(0).isascii() else w).split()[:3])
+        g0=re.sub(r"^(?:the|my|any|its|their|la|le|les|el|los|las|il|lo|gli|o|a|os|as|der|die|das|den|dem|du|de|del|des|sua|su|son|sa|ses|seu|sua)\s+","",f)
+        if any(REMOVE.get(nm,set())&set(st) and r.match(g0) for nm,ss,r in TOP): return True   # 'pictures without gps': the request to remove it ('without touching the sound' is not)
+    bs=[0]+[x.end() for x in CUT.finditer(t)]; es=[x.start() for x in CUT.finditer(t)]+[len(t)]
+    a0=max(b for b in bs if b<=m.start()); z0=min(e for e in es if e>=m.end())
+    rest=t[:a0]+' '+t[z0:]
+    if rest.strip():
+        near=set(toks(rest)); k={}
+        for x,W in WORDS.items():
+            for a in near:
+                if any(hit(a,b) for b in W): k[a]=k.get(a,0)+1
+        for x in st:
+            strong=[a for a in near if k.get(a,0) and k[a]<=5 and any(hit(a,b) for b in WORDS.get(x,()))]
+            if strong and any(x in ss and r.search(w) for nm,ss,r in TOP) and re.match(r"leave|keep|lass|deja|laisse|lascia|deixa|garde|mant|rakh|behalt",m.group(0)):
+                return True   # 'hide the text but leave the faces alone': the same step on something else, the negation only narrows it
     p,u,ux=weigh(w,st)
+    tp=[ss for nm,ss,r in TOP if r.search(w)]
+    known=all(any(x in ss for nm,ss,r in TOP) for x in st)
+    if tp and known and p<=0.5 and not any(ss&set(st) for ss in tp): return True   # 'keep the sound' while trimming: the plan never touches the sound
     ks=[(n,ss) for n,ss,r in KINDS if r.search(wk)]
     if ks and (p<0.25 or re.match(r"じゃなく|ではなく",m.group(0))) and all(not (ss&set(st)) for n,ss in ks) and not any(r.search(w) and (ss&set(st)) for nm,ss,r in TOP): return True   # 'not a video' while making a pdf
     if any(ux in ss and set(st)&ss for nm,ss,r in TOP): return False   # a sibling of a planned step (videoShrink vs pdfShrink): about the plan
