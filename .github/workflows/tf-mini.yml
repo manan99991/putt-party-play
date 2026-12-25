@@ -50,13 +50,13 @@ jobs:
           # Private Cloud Compute: copied in only when the App Store profile grants it (as the fastlane lane did).
           security cms -D -i "$W/profiles/com.tenzy.toolkit.mobileprovision" > "$W/main.plist"
           PCC=$(grep -oiE "<key>[^<]*(cloud-compute|private-cloud|privatecloud|foundation-models)[^<]*</key>" "$W/main.plist" | sed 's/<[^>]*>//g' | sort -u)
-          XC=""
+          XC=()
           if [ -n "$PCC" ]; then
             for k in $PCC; do V=$(/usr/libexec/PlistBuddy -x -c "Print :Entitlements:$k" "$W/main.plist"); python3 - "$k" "$V" <<'PY'
           import plistlib,sys
           p="HandyTools/HandyTools.entitlements"; d=plistlib.load(open(p,"rb")); d[sys.argv[1]]=plistlib.loads(sys.argv[2].encode()); plistlib.dump(d,open(p,"wb"))
           PY
-            done; XC="SWIFT_ACTIVE_COMPILATION_CONDITIONS=\$(inherited) TENZY_PCC"
+            done; XC=('SWIFT_ACTIVE_COMPILATION_CONDITIONS=$(inherited) TENZY_PCC')
           fi
           say "Private Cloud Compute in the profile: $([ -n "$PCC" ] && echo yes || echo no)"
           # Each target signed by hand with its own App Store profile.
@@ -77,7 +77,7 @@ jobs:
           for p in HandyTools ShareExtension StickyWidget; do /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $BN" "$p/Info.plist" 2>/dev/null || /usr/libexec/PlistBuddy -c "Add :CFBundleVersion string $BN" "$p/Info.plist"; done
           say "version $(grep -m1 MARKETING_VERSION project.yml | tr -dc '0-9.') build $BN"
           AR="$W/Tenzy.xcarchive"
-          xcodebuild archive -project HandyTools.xcodeproj -scheme HandyTools -configuration Release -destination generic/platform=iOS -archivePath "$AR" OTHER_CODE_SIGN_FLAGS="--keychain $KC" $XC > "$W/archive.log" 2>&1
+          xcodebuild archive -project HandyTools.xcodeproj -scheme HandyTools -configuration Release -destination generic/platform=iOS -archivePath "$AR" OTHER_CODE_SIGN_FLAGS="--keychain $KC" "${XC[@]}" > "$W/archive.log" 2>&1
           A=$?; say "archive exit $A"; [ $A = 0 ] || { grep -aE "error:" "$W/archive.log" | sed -E 's/"[^"]*"/"(name)"/g; s#/Users/[^ ]*#(path)#g' | sort -u | head -15 | tee -a "$LOG"; exit 1; }
           NAMES="$NAMES" TEAM_ID="$TEAM_ID" python3 - "$W/export.plist" export <<'PY'
           import json,os,plistlib,sys
