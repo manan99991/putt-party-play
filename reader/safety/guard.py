@@ -42,6 +42,7 @@ def load(p=os.path.join(H,'own-negations.txt')):
 S=load() if os.path.exists(os.path.join(H,'own-negations.txt')) else {}
 FT=[None,None,None,None]
 MAINBLOCK=[None]
+PARTIAL=[None]; SCOPED=set()
 KINDS=[]
 REMOVE={}
 REVERSE={}
@@ -54,6 +55,8 @@ def loadsame(p=os.path.join(H,'same.tsv')):
         f=l.rstrip('\n').split('\t')
         if f[0]=='same': same=rx(f[1])
         elif f[0]=='mainonly': MAINBLOCK[0]=rx(f[1])
+        elif f[0]=='partial': PARTIAL[0]=rx(f[1])
+        elif f[0]=='scoped': SCOPED.update(f[1].split('|'))
         elif f[0]=='ftype:types': FT[0]=rx(f[1])
         elif f[0]=='ftype:convert': FT[1]=rx(f[1])
         elif f[0]=='ftype:keep': FT[2]=rx(f[1])
@@ -220,7 +223,7 @@ def blocked(text,steps):
 def quiet(text,steps):
     "no 'not / keep / without' word, no keep-the-same, no reverse, no file-type keep at all: nothing for the safety rule to weigh"
     t=' '.join(text.lower().split()); st=[x for x in steps if x and x!='none']
-    return not (_n.search(t) or SAME.search(t) or reverse(t,st) or keeptype(t,st) or any(ex.search(t) for n,ex in EXTRA))
+    return not ((PARTIAL[0] is not None and PARTIAL[0].search(t)) or _n.search(t) or SAME.search(t) or reverse(t,st) or keeptype(t,st) or any(ex.search(t) for n,ex in EXTRA))
 def touches(text,steps):
     "a not / keep / without word is there and its clause mentions a topic or the words of a planned step: then a suggestion is never highlighted"
     t=' '.join(text.lower().split()); st=[x for x in steps if x and x!='none']
@@ -230,11 +233,15 @@ def touches(text,steps):
     if any(r.search(t) and ss&set(st) for nm,ss,r in TOP): return True   # the whole sentence: a keep in one clause may point at the thing named in the next
     near=set(toks(t))
     return any(a not in MEDIA and any(hit(a,b) for b in WORDS.get(x,())) for x in st for a in near)
+def partial(t,st):
+    "the words limit a step to a part or a condition and no planned step picks a part itself: running the whole step would overdo it"
+    return PARTIAL[0] is not None and bool(PARTIAL[0].search(t)) and not (SCOPED&set(st))
 def ask(text,steps):
     "True = do not act, ask one question instead."
     t=' '.join(text.lower().split()); st=[s for s in steps if s and s!='none']
     if not st: return False
     if keepsame(t,st): return True
+    if partial(t,st): return True
     ms=[m for m in _n.finditer(t) if not harmless(t,m) and not absent(t,m,st)]
     if not ms: return False
     own=set().union(*[S.get(x,set()) for x in st])

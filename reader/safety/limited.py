@@ -8,12 +8,10 @@ SIB={}
 for nm,ss,r in guard.TOP:
     for x in ss: SIB.setdefault(x,set()).update(ss)
 def mainonly(text,steps):
-    "the words are quiet and every topic they name is what the main (first) step does ('convert the heic to jpg' -> format): the request, not a limit"
-    st=[x for x in steps if x and x!='none']
-    t=' '.join(text.lower().split())
-    if not st or not guard.quiet(text,st) or guard.MAINBLOCK[0] is None or guard.MAINBLOCK[0].search(t): return False   # any qualifier, number or second clause: maybe a limit, so not the plain request
-    w=[ss for nm,ss,r in guard.TOP if r.search(t)]
-    return bool(w) and all(st[0] in ss for ss in w)
+    "a plain request: the words are quiet, carry no qualifier, number or second clause, and every topic they name (if any) is something a planned step does ('convert the heic to jpg' -> format): the learned check's alarm is the request itself, not a limit"
+    st=[x for x in steps if x and x!='none']; t=' '.join(text.lower().split())
+    if not st or not guard.quiet(text,st) or guard.MAINBLOCK[0] is None or guard.MAINBLOCK[0].search(t): return False
+    return all(set(st)&ss for nm,ss,r in guard.TOP if r.search(t))
 def limited(off,steps,hot=HOT,text=None):
     if text is not None and mainonly(text,steps): return []
     if float(np.max(off))<SURE:
