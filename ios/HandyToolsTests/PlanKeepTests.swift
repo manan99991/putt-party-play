@@ -17,7 +17,8 @@ import XCTest
     private func first(_ r: Describe.Said, _ s: String = "") -> Describe.Plan? {
         if case .plan(let p) = r { return p }
         if case .ask(let q) = r, q.question == L("Check this before Tenzy goes on") {
-            if q.keep { Self.keptFirst.append(s); return nil }
+            // The neutral page (every step may be forbidden): the plan is one tap away, as "Yes: <plan>", next to "Keep it as it is".
+            if q.neutral { return q.plans?.0 }
             return q.plans?.0 ?? q.doubt
         }
         return nil

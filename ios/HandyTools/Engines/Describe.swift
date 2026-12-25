@@ -6,8 +6,9 @@ import Foundation
 enum Describe {
     /// One short question; each answer is what its button says and the request it makes.
     struct Ask { let question: String; let first: (String, String); let second: (String, String); var plans: (Plan, Plan)? = nil
-        /// The first choice is "Keep it as it is": nothing runs (every planned step was one the words forbid).
-        var keep = false
+        /// Every planned step is one the words may forbid: "Yes: <plan>" and "Keep it as it is" side by side, neither one
+        /// highlighted (main, 25 Dec). Nothing runs until one is tapped; "Keep it as it is" closes with nothing done.
+        var neutral = false
         /// The steps to look at when the person says they're fine: only a yes shows them.
         var doubt: Plan? = nil }
     /// Steps to look over. `not`: parts left out. `elsewhere`: the tool that does the first of those. `near`: other tools it may have been. `more`: steps
@@ -77,7 +78,7 @@ enum Describe {
         without.chain.steps.removeAll { bad.contains($0.block.rawValue) }
         if bad.contains(">email") || bad.contains(">message") { without.chain.finish = nil }
         if without.chain.steps.isEmpty {
-            return .ask(Ask(question: q, first: ("Keep it as it is", said), second: (LF("Do it all, also: %@", named), said), plans: (plan, plan), keep: true))
+            return .ask(Ask(question: q, first: (LF("Yes: %@", name), said), second: ("Keep it as it is", said), plans: (plan, plan), neutral: true))
         }
         without.chain.name = ChainPlanner.called(without.chain)
         return .ask(Ask(question: q, first: (LF("Leave out: %@", named), said), second: (LF("Do it all, also: %@", named), said), plans: (without, plan)))

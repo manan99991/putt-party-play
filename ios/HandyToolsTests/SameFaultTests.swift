@@ -201,7 +201,10 @@ import AVFoundation
         ]
         var bad: [String] = []
         for (ask, want) in jobs {
-            let b = PlanCheck.builtIn(ask), p = await ChainPlanner.plan(ask), steps = p?.chain.steps.map(\.block) ?? []
+            // The safety rule may ask first (main, 25 Dec): the plan it offers as it stands is what's checked.
+            var offered: [Block]? = nil
+            if case .ask(let q) = Describe.read(ask), q.question == L("Check this before Tenzy goes on") { offered = q.plans?.1.chain.steps.map(\.block) ?? q.doubt?.chain.steps.map(\.block) }
+            let b = PlanCheck.builtIn(ask), p = await ChainPlanner.plan(ask), steps = offered ?? p?.chain.steps.map(\.block) ?? []
             let right: Bool
             switch want {
             case .tool(let id): right = b?.id == id && b?.cannot == nil && b?.offerBuild == false
