@@ -24,7 +24,10 @@ NEG=r"(?:\b(?:don'?t|do not|dont|not|never|no|without|keep|leave|stay\w*|stop|sk
 _n=rx(NEG)
 CJ=re.compile(r"[\u0900-\u097f\u3040-\u30ff\u4e00-\u9fff]")
 STOP={'the','it','this','that','my','a','an','to','das','den','die','der','es','el','la','le','les','lo','il','o','os','as','de','me','en','que','se','un','una','ein','eine','isso','esto','ça'}
+DEV=re.compile(r"[\u0900-\u097f]")
 def key(t,m):
+    if DEV.match(m.group(0)):
+        b=t[:m.start()].split(); return ((b[-1]+' ') if b else '')+m.group(0)
     if CJ.match(m.group(0)): return t[max(0,m.start()-1):m.end()]
     w=re.findall(r"[\w']+",t[m.end():]); k=[m.group(0)]
     for x in w[:3]:
@@ -38,6 +41,7 @@ def load(p=os.path.join(H,'own-negations.txt')):
     return S
 S=load() if os.path.exists(os.path.join(H,'own-negations.txt')) else {}
 FT=[None,None,None,None]
+KINDS=[]
 FTSTEPS={'convertImage'}
 def loadsame(p=os.path.join(H,'same.tsv')):
     same=None; top=[]; extra=[]
@@ -49,6 +53,7 @@ def loadsame(p=os.path.join(H,'same.tsv')):
         elif f[0]=='ftype:convert': FT[1]=rx(f[1])
         elif f[0]=='ftype:keep': FT[2]=rx(f[1])
         elif f[0]=='ftype:hold': FT[3]=rx(f[1])
+        elif f[0].startswith('kind:'): KINDS.append((f[0][5:],set(f[1].split('|')),rx(f[2])))
         elif f[0].startswith('same:'): extra.append((f[0][5:],rx(f[1])))
         else: top.append((f[0],set(f[1].split('|')),rx(f[2])))
     return same,top,extra
@@ -135,9 +140,17 @@ def weigh(w,st):
     return p,u,ux
 def absent(t,m,st):
     "the negation's clause talks more about something the plan does not do ('not aloud' while translating). A tie counts as about the plan, so it asks."
-    w=clause(t,m,bool(BACK.search(m.group(0))))
+    w=clause(t,m,bool(BACK.search(m.group(0)))); wk=None
+    if DEV.match(m.group(0)) or re.match(r"mat\b|nahi|nahin|rehne|rakh|bina|rahe",m.group(0)):
+        bs=[0]+[x.end() for x in CUT.finditer(t)]; a=max(b for b in bs if b<=m.start())
+        w=' '.join(t[a:m.start()].split()[-3:])+' '+clause(t,m,False)   # Hindi puts the thing just before the 'not'
+        wk=' '.join(clause(t,m,False).split()[:2]) if re.match(r"bina|बिना",m.group(0)) else ' '.join(t[a:m.start()].split()[-1:])+' '+' '.join(clause(t,m,False).split()[:1])
+    elif m.group(0).isascii() and not re.match(r"mat\b|nahi|nahin|rehne|rakh|bina|rahe",m.group(0)) and toks(clause(t,m,False)): w=clause(t,m,False)   # 'keep the light': what follows is what it is about
+    if wk is None: wk=' '.join(clause(t,m,False).split()[:3]) if m.group(0).isascii() else w
     if FT[0] is not None and len({norm(x.group(0)) for x in FT[0].finditer(t)})>=2 and FT[0].search(w): return True
     p,u,ux=weigh(w,st)
+    ks=[(n,ss) for n,ss,r in KINDS if r.search(wk)]
+    if ks and p<0.25 and all(not (ss&set(st)) for n,ss in ks) and not any(r.search(w) and (ss&set(st)) for nm,ss,r in TOP): return True   # 'not a video' while making a pdf
     if any(ux in ss and set(st)&ss for nm,ss,r in TOP): return False   # a sibling of a planned step (videoShrink vs pdfShrink): about the plan
     return u>=1 and p<=0.5
 def blocked(text,steps):

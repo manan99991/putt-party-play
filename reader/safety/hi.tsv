@@ -1,0 +1,40 @@
+location mat hatao, bas chhota karo	shrinkImage+stripLocation	1
+लोकेशन मत हटाओ	stripLocation	1
+location rehne do photo mein	stripLocation	1
+gps wala data mat mitao	stripLocation	1
+photo kahan li thi wo bhi rehna chahiye	stripLocation	1
+जगह की जानकारी मत मिटाओ, फोटो छोटी करो	shrinkImage+stripLocation	1
+format mat badlo, bas halka karo	shrinkImage+convertImage	1
+jpg hi rehne do	convertImage	1
+फॉर्मेट वही रखो	convertImage	1
+heic ko heic hi rakho	convertImage	1
+awaaz mat hatao, video ghuma do	videoRotate+videoMute	1
+आवाज़ रहने दो, बस छोटा करो	videoShrink+videoMute	1
+sound band mat karo	videoMute	1
+size kam mat karo	shrinkImage	1
+आकार मत घटाओ, पीडीएफ बना दो	photoPdf+shrinkImage	1
+quality mat girao	shrinkImage	1
+anuvad mat karo, bas padh ke sunao	readAloud+translate	1
+इसे हिंदी में ही रहने दो, पढ़कर सुनाओ	readAloud+translate	1
+translate mat karna	translate	1
+chehre mat chhupao	hideSensitive	1
+चेहरे दिखने चाहिए	hideSensitive	1
+face blur mat karna, number plate chhupa do	hideSensitive	1
+video mat kaato, bas vertical karo	videoVertical+videoTrim	1
+पूरा वीडियो रखो, सिर्फ घुमाओ	videoRotate+videoTrim	1
+compress mat karo, pdf bana do	photoPdf+shrinkImage	1
+location hata do	stripLocation	0
+लोकेशन हटा दो	stripLocation	0
+photo chhoti kar do	shrinkImage	0
+इसे jpg में बदलो	convertImage	0
+video ki awaaz band karo	videoMute	0
+आवाज़ हटा दो	videoMute	0
+hindi mein translate karo	translate	0
+इसे अंग्रेज़ी में अनुवाद करो	translate	0
+sabke chehre blur kar do	hideSensitive	0
+चेहरे छुपा दो	hideSensitive	0
+pehle 10 second kaat do	videoTrim	0
+pdf bana do, zip nahi	photoPdf	0
+bina awaaz ke video chahiye	videoMute	0
+ise zor se mat padho, bas summary do	summarize	0
+gif banao, video nahi	videoGif	0

@@ -13,6 +13,10 @@ object SafetyGate {
     private var same: Regex? = null
     private var topics: List<Triple<String, Set<String>, Regex>> = emptyList()
     private var extra: List<Pair<String, Regex>> = emptyList()
+    private var kinds: List<Triple<String, Set<String>, Regex>> = emptyList()
+    private val DEV = Regex("[\\u0900-\\u097f]")
+    private val HINGLISH = Regex("mat\\b|nahi|nahin|rehne|rakh|bina|rahe")
+    private val BINA = Regex("bina|बिना")
     private var ftTypes: Regex? = null; private var ftConvert: Regex? = null; private var ftKeep: Regex? = null; private var ftHold: Regex? = null
     private val FTSTEPS = setOf("convertImage")
     private fun norm(x0: String): String { val x = if (x0.endsWith("s")) x0.dropLast(1) else x0; return if (x == "jpeg" || x == "jpg") "jpg" else if (x == "tiff") "tif" else x }
@@ -34,13 +38,13 @@ object SafetyGate {
 
     /** same.tsv: "same<TAB>regex" and "topic<TAB>step|step<TAB>regex" lines. */
     fun loadSame(text: String) {
-        val t = mutableListOf<Triple<String, Set<String>, Regex>>(); val e = mutableListOf<Pair<String, Regex>>()
+        val t = mutableListOf<Triple<String, Set<String>, Regex>>(); val e = mutableListOf<Pair<String, Regex>>(); val kk = mutableListOf<Triple<String, Set<String>, Regex>>()
         for (l in text.lines()) {
             if (l.startsWith("#") || l.isBlank()) continue
             val f = l.split('\t')
-            if (f[0] == "ftype:types") ftTypes = Regex("(?U)" + f[1]) else if (f[0] == "ftype:convert") ftConvert = Regex("(?U)" + f[1]) else if (f[0] == "ftype:keep") ftKeep = Regex("(?U)" + f[1]) else if (f[0] == "ftype:hold") ftHold = Regex("(?U)" + f[1]) else if (f[0] == "same") same = Regex("(?U)" + f[1]) else if (f[0].startsWith("same:")) e += f[0].substring(5) to Regex("(?U)" + f[1]) else t += Triple(f[0], f[1].split('|').toSet(), Regex("(?U)" + f[2]))
+            if (f[0] == "ftype:types") ftTypes = Regex("(?U)" + f[1]) else if (f[0] == "ftype:convert") ftConvert = Regex("(?U)" + f[1]) else if (f[0] == "ftype:keep") ftKeep = Regex("(?U)" + f[1]) else if (f[0] == "ftype:hold") ftHold = Regex("(?U)" + f[1]) else if (f[0] == "same") same = Regex("(?U)" + f[1]) else if (f[0].startsWith("kind:")) kk += Triple(f[0].substring(5), f[1].split('|').toSet(), Regex("(?U)" + f[2])) else if (f[0].startsWith("same:")) e += f[0].substring(5) to Regex("(?U)" + f[1]) else t += Triple(f[0], f[1].split('|').toSet(), Regex("(?U)" + f[2]))
         }
-        topics = t; extra = e
+        topics = t; extra = e; kinds = kk
     }
 
     /** a planned step would change something the words say must stay the same */
@@ -67,6 +71,7 @@ object SafetyGate {
 
     internal fun key(t: String, m: MatchResult): String {
         val g = m.value
+        if (DEV.matchesAt(g, 0)) { val b = t.substring(0, m.range.first).split(' ').filter { it.isNotEmpty() }; return (if (b.isEmpty()) "" else b.last() + " ") + g }
         if (CJ.matchesAt(g, 0)) return t.substring(maxOf(0, m.range.first - 1), m.range.last + 1)
         val k = mutableListOf(g)
         for (x in WORD.findAll(t.substring(m.range.last + 1)).map { it.value }.take(3)) { k += x; if (x !in STOP) break }
@@ -138,9 +143,20 @@ object SafetyGate {
     }
     /** the negation's clause talks more about something the plan does not do. A tie counts as about the plan, so it asks. */
     private fun absent(t: String, m: MatchResult, st: List<String>): Boolean {
-        val w = clause(t, m, BACK.containsMatchIn(m.value))
+        var w = clause(t, m, BACK.containsMatchIn(m.value)); var wk: String? = null
+        val fwd = clause(t, m, false)
+        if (DEV.matchesAt(m.value, 0) || HINGLISH.matchesAt(m.value, 0)) {
+            val a = (listOf(0) + CUT.findAll(t).map { it.range.last + 1 }).filter { it <= m.range.first }.max()
+            val before = t.substring(a, m.range.first).split(' ').filter { it.isNotEmpty() }
+            w = before.takeLast(3).joinToString(" ") + " " + fwd   // Hindi puts the thing just before the 'not'
+            val fw = fwd.split(' ').filter { it.isNotEmpty() }
+            wk = if (BINA.matchesAt(m.value, 0)) fw.take(2).joinToString(" ") else before.takeLast(1).joinToString(" ") + " " + fw.take(1).joinToString(" ")
+        } else if (isAscii(m.value) && toks(fwd).isNotEmpty()) w = fwd   // 'keep the light': what follows is what it is about
+        if (wk == null) wk = if (isAscii(m.value)) fwd.split(' ').filter { it.isNotEmpty() }.take(3).joinToString(" ") else w
         if (twoTypes(t) && ftTypes?.containsMatchIn(w) == true) return true
         val (p, u, ux) = weigh(w, st)
+        val ks = kinds.filter { it.third.containsMatchIn(wk) }
+        if (ks.isNotEmpty() && p < 0.25 && ks.all { (_, ss, _) -> st.none { it in ss } } && topics.none { (_, ss, r) -> r.containsMatchIn(w) && st.any { it in ss } }) return true
         if (topics.any { (_, ss, _) -> ux in ss && st.any { it in ss } }) return false
         return u >= 1 && p <= 0.5
     }

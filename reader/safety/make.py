@@ -17,5 +17,7 @@ for _ in range(60000):
     for m in guard._n.finditer(t): out.add((st[0],guard.key(t,m)))
 bad={(i,guard.key(w,m)) for g in gen.LANGS for i,ws in gen.L[g]['neg'].items() for w in ws for m in guard._n.finditer(w.lower())}
 out={x for x in out-bad if (' ' in x[1] and not guard.CJ.match(x[1])) or (guard.CJ.match(x[1]) and len(x[1])>=2)}
+for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'own-extra.tsv'),encoding='utf-8'):
+    a,b=l.rstrip('\n').split('\t'); out.add((a,b))
 open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'own-negations.txt'),'w',encoding='utf-8').write(''.join(f'{a}\t{b}\n' for a,b in sorted(out)))
 print(len(out))
