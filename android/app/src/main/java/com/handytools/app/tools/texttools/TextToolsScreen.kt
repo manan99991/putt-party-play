@@ -73,8 +73,7 @@ fun TextToolsScreen() {
         Spacer(Modifier.size(10.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             HSecondaryButton("Copy", modifier = Modifier.weight(1f)) {
-                val cb = ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                cb.setPrimaryClip(ClipData.newPlainText(com.handytools.app.I18n.t("text"), text))
+                com.handytools.app.tools.LongCopy.copy(ctx, com.handytools.app.I18n.t("text"), text)
                 Toast.makeText(ctx, com.handytools.app.I18n.t("Copied"), Toast.LENGTH_SHORT).show()
             }
             HSecondaryButton("Share", modifier = Modifier.weight(1f)) { Share.text(ctx, text) }

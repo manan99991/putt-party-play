@@ -255,7 +255,7 @@ object CodesEngine {
     // ------------------------------------------------------------------ clipboard / save / share
 
     fun copy(ctx: Context, label: String, text: String) {
-        (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText(label, text))
+        com.handytools.app.tools.LongCopy.copy(ctx, label, text)
         // Android 13+ shows its own "Copied" chip; below that, confirm the copy ourselves so it's never silent.
         if (Build.VERSION.SDK_INT < 33) android.widget.Toast.makeText(ctx, com.handytools.app.I18n.t("Copied"), android.widget.Toast.LENGTH_SHORT).show()
     }

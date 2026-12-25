@@ -201,7 +201,7 @@ fun TextStudioScreen() {
                     Box(Modifier.heightIn(max = 300.dp).verticalScroll(rememberScrollState())) { Text(output, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.testTag("textstudio-output-text")) }
                     if (note.isNotEmpty()) Text(com.handytools.app.I18n.t(note), fontSize = 12.sp, color = Handy.palette.textSecondary)
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        HSecondaryButton("Copy", Modifier.weight(1f)) { ctx.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText("Text", output)) }
+                        HSecondaryButton("Copy", Modifier.weight(1f)) { com.handytools.app.tools.LongCopy.copy(ctx, "Text", output) }
                         HSecondaryButton("Share", Modifier.weight(1f)) { Share.text(ctx, output) }
                     }
                     TextButton({ text = output; output = ""; note = "" }, Modifier.testTag("textstudio-keep")) { Text("↺ " + t("Keep working on this version"), color = HandyColors.Accent) }
