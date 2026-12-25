@@ -58,6 +58,9 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.runtime.collectAsState
+import androidx.compose.foundation.clickable
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
@@ -115,6 +118,8 @@ fun TranslateToolScreen() {
     var textJob by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
     var camJob by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
     var textError by remember { mutableStateOf<String?>(null) }
+    var foundNote by remember { mutableStateOf<String?>(null) }
+    var outLang by remember { mutableStateOf(to) }
 
     // Camera tab
     var camBitmap by remember { mutableStateOf<Bitmap?>(null) }
@@ -174,11 +179,15 @@ fun TranslateToolScreen() {
         if (q.isEmpty() || working) return
         if (from == to) { textError = "Pick two different languages to translate."; return }
         if (!hasRoom()) { textError = quotaLine; return }
-        working = true; textError = null; output = ""
+        working = true; textError = null; output = ""; foundNote = null
         textJob = scope.launch {
             try {
-                val res = TranslateEngine.translate(from, to, q) { downloading = true }
-                output = res; textError = TranslateEngine.kept()
+                // Which way, from the words themselves: written in the To language, it goes the other way round; in a third one, from that one.
+                val (src, tgt, found) = TranslateEngine.pick(TranslateEngine.language(q), from, to)
+                if (found != null) foundNote = com.handytools.app.I18n.f("This is in %@, so that's what Tenzy translated from.", TranslateEngine.name(found))
+                val res = TranslateEngine.translate(src, tgt, q) { downloading = true }
+                output = res; outLang = tgt; textError = TranslateEngine.kept()
+                TranslateHistory.add(ctx, src, tgt, q, res)
                 Usage.use(ctx, QUOTA, Limits.FREE_TRANSLATE_PER_DAY) // only after success
                 packReady = true
                 HandyHaptics.light(ctx)
@@ -229,6 +238,7 @@ fun TranslateToolScreen() {
                 else {
                     camBitmap = painted
                     camLines.addAll(lines)
+                    TranslateHistory.add(ctx, done.from, to, lines.joinToString("\n") { it.original }, lines.joinToString("\n") { it.translated })
                     Usage.use(ctx, QUOTA, Limits.FREE_TRANSLATE_PER_DAY) // only after success
                     packReady = true
                     HandyHaptics.success(ctx)
@@ -369,15 +379,16 @@ fun TranslateToolScreen() {
                     Spacer(Modifier.height(10.dp))
                     HCard(Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(14.dp)) {
-                            Text(TranslateEngine.name(to), style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
+                            Text(TranslateEngine.name(outLang), style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
                             Spacer(Modifier.height(4.dp))
                             Text(output, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Normal))
                         }
                     }
+                    foundNote?.let { Text(it, color = HandyColors.Accent, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 6.dp).testTag("translate-found")) }
                     ttsNote?.let { Text(com.handytools.app.I18n.t(it), color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 6.dp)) }
                     Spacer(Modifier.height(8.dp))
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        HSecondaryButton("Speak", modifier = Modifier.weight(1f)) { speak(output, to) }
+                        HSecondaryButton("Speak", modifier = Modifier.weight(1f)) { speak(output, outLang) }
                         HSecondaryButton("Copy", modifier = Modifier.weight(1f)) { copy(output) }
                         HSecondaryButton("Share", modifier = Modifier.weight(1f)) { Share.text(ctx, output) }
                     }
@@ -395,6 +406,7 @@ fun TranslateToolScreen() {
                         if (packReady == false && !downloading) HTextButton("Download") { downloadPacks() }
                     }
                 }
+                Earlier(onPick = { i -> input = i.text; output = i.result; outLang = i.to; foundNote = null; textError = null })
             }
             1 -> {
                 val bmp = camBitmap
@@ -487,6 +499,40 @@ fun TranslateToolScreen() {
             }
         }
         NoteText(com.handytools.app.I18n.t("Works without internet once the language is downloaded. Nothing you translate leaves the phone."))
+    }
+}
+
+/** Earlier translations: the newest three, all of them with a search, star to keep one on top, delete to Recently deleted. */
+@Composable
+private fun Earlier(onPick: (TranslateHistory.Item) -> Unit) {
+    val ctx = LocalContext.current
+    val tick by TranslateHistory.changed.collectAsState()
+    val binTick by com.handytools.app.tools.bin.AppBin.changed.collectAsState()
+    val list = remember(tick, binTick) { TranslateHistory.all(ctx) }
+    if (list.isEmpty()) return
+    var all by remember { mutableStateOf(false) }
+    var q by remember { mutableStateOf("") }
+    Spacer(Modifier.height(HandyTokens.Space12))
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Text(com.handytools.app.I18n.t("Earlier translations"), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+        if (list.size > 3) HTextButton(if (all) "Done" else "See all") { all = !all; q = "" }
+    }
+    if (all) androidx.compose.material3.OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().testTag("translate-look"), singleLine = true, label = { Text(com.handytools.app.I18n.t("Look up a translation")) })
+    val shown = TranslateHistory.found(list, q).let { if (all) it else it.take(3) }
+    if (all && shown.isEmpty()) Text(com.handytools.app.I18n.t("Nothing found."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+    shown.forEach { i ->
+        HCard(Modifier.fillMaxWidth().padding(top = 6.dp).testTag("translate-earlier"), onClick = { onPick(i) }) {
+            Row(Modifier.padding(start = 12.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(i.text, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, maxLines = 2)
+                    Text(i.result, style = MaterialTheme.typography.bodyMedium, maxLines = 2)
+                    Text(TranslateEngine.name(i.from) + " → " + TranslateEngine.name(i.to), style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
+                }
+                Text(if (i.star) "★" else "☆", color = HandyColors.Accent, fontSize = 20.sp,
+                    modifier = Modifier.clickable(onClickLabel = com.handytools.app.I18n.t(if (i.star) "Unstar" else "Star")) { TranslateHistory.toggle(ctx, i.id) }.padding(10.dp))
+                Text("✕", color = Handy.palette.textSecondary, modifier = Modifier.clickable(onClickLabel = com.handytools.app.I18n.t("Delete")) { TranslateHistory.delete(ctx, i) }.padding(10.dp).testTag("translate-earlier-delete"))
+            }
+        }
     }
 }
 
