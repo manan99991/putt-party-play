@@ -130,7 +130,7 @@ class TapsOnDeviceTest {
                 form.defaultResources = com.tom_roush.pdfbox.pdmodel.PDResources().apply { put(com.tom_roush.pdfbox.cos.COSName.getPDFName("Helv"), com.tom_roush.pdfbox.pdmodel.font.PDType1Font.HELVETICA) }; form.defaultAppearance = "/Helv 14 Tf 0 g"; val t = com.tom_roush.pdfbox.pdmodel.interactive.form.PDTextField(form).apply { partialName = "Full name"; defaultAppearance = "/Helv 14 Tf 0 g" }; form.fields.add(t)
                 t.widgets[0].apply { rectangle = com.tom_roush.pdfbox.pdmodel.common.PDRectangle(150f, 600f, 300f, 30f); page = p; isPrinted = true }; p.annotations.add(t.widgets[0]); d.save(f) }
             open("pdfform", "Choose a PDF", f); assertTrue(h.until(20, "Fill & preview")); h.type(0, "Sam Taylor"); h.tap("Fill & preview"); assertTrue(h.until(60, "Save to my files")) }
-        again("markup") { open("pdfannotate", "Choose a PDF", pdf("lease2.pdf", 1)); assertTrue(h.until(20, "Highlight")); Thread.sleep(2500); val b = h.find("Drag across a line")!!.visibleBounds; val y = b.top - 300; h.ui.swipe(300, y, 800, y + 40, 25); Thread.sleep(900); h.shot("markup-drawn"); h.tap("Apply & preview"); assertTrue(h.until(60, "Save to my files")) }
+        again("markup") { open("pdfannotate", "Choose a PDF", pdf("lease2.pdf", 1)); assertTrue(h.until(20, "Highlight")); Thread.sleep(2500); val b = h.find("Drag along the words")!!.visibleBounds; val y = b.top - 300; h.ui.swipe(300, y, 800, y + 40, 25); Thread.sleep(900); h.shot("markup-drawn"); h.tap("Apply & preview"); assertTrue(h.until(60, "Save to my files")) }
         assertEquals(emptyList<String>(), out)
     }
 }
