@@ -1,60 +1,60 @@
-Test Case '-[HandyToolsTests.PickSeveralTests testMixedKindsStillGetTheOnePageForAll]' passed (0.019 seconds).
-Test Case '-[HandyToolsTests.PickSeveralTests testPhotosForAOnePhotoToolAreAllKept]' started.
-Test Case '-[HandyToolsTests.PickSeveralTests testPhotosForAOnePhotoToolAreAllKept]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.PickSeveralTests testSeveralPDFsReachTheToolThatIsOpened]' started.
-Test Case '-[HandyToolsTests.PickSeveralTests testSeveralPDFsReachTheToolThatIsOpened]' passed (0.005 seconds).
-Test Case '-[HandyToolsTests.PickSeveralTests testTheRestWaitInLineInOrder]' started.
-Test Case '-[HandyToolsTests.PickSeveralTests testTheRestWaitInLineInOrder]' passed (0.004 seconds).
-Test Case '-[HandyToolsTests.PlanCompleteTests testNoJobIsDroppedFromASentenceWithSeveral]' started.
-Test Case '-[HandyToolsTests.PlanCompleteTests testNoJobIsDroppedFromASentenceWithSeveral]' passed (0.060 seconds).
-Test Case '-[HandyToolsTests.PlanCompleteTests testNothingIsInvented]' started.
-Test Case '-[HandyToolsTests.PlanCompleteTests testNothingIsInvented]' passed (0.015 seconds).
-Test Case '-[HandyToolsTests.PlanCompleteTests testTheWordsOwnSettingsAreUsed]' started.
-Test Case '-[HandyToolsTests.PlanCompleteTests testTheWordsOwnSettingsAreUsed]' passed (0.021 seconds).
-Test Case '-[HandyToolsTests.PlanCompleteTests testWhatCantBeDoneIsSaid]' started.
-Test Case '-[HandyToolsTests.PlanCompleteTests testWhatCantBeDoneIsSaid]' passed (0.029 seconds).
-Test Case '-[HandyToolsTests.PlanKeepTests testALockedPDFObeysEveryWord]' started.
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/PlanKeepTests.swift:186: error: -[HandyToolsTests.PlanKeepTests testALockedPDFObeysEveryWord] : failed - no plan for: protect my pdf, no copying, but ask(HandyTools.Describe.Ask(question: "Check this before Tenzy goes on", first: ("Yes: Lock with a password", "protect my pdf, no copying"), second: ("Say it another way", "protect my pdf, no copying"), plans: nil, keep: false, doubt: Optional(HandyTools.Describe.Plan(chain: HandyTools.Chain(id: "7028F022-4A53-4477-A273-507C1C30700D", name: "Lock with a password", steps: [HandyTools.ChainStep(block: HandyTools.Block.pdfLock, settings: ["nocopy": "1", "open": "0", "password": ""], only: nil, each: nil)], finish: nil, combine: nil, fileName: nil, onePage: nil, schedule: nil, collage: nil, blurb: nil, gif: nil, versus: nil, flipbook: nil, watch: nil), sure: true, not: [], elsewhere: nil, unlocks: false, near: ["pdfconvert", "pdfsearchable"], more: []))))
-<unknown>:0: error: -[HandyToolsTests.PlanKeepTests testALockedPDFObeysEveryWord] : failed: caught error: "No()"
-Test Case '-[HandyToolsTests.PlanKeepTests testALockedPDFObeysEveryWord]' failed (0.098 seconds).
-Test Case '-[HandyToolsTests.PlanKeepTests testAModelSuggestsWhatTheRulesCouldntPlace]' started.
-Test Case '-[HandyToolsTests.PlanKeepTests testAModelSuggestsWhatTheRulesCouldntPlace]' passed (0.038 seconds).
-Test Case '-[HandyToolsTests.PlanKeepTests testAModelThatAgreesIsThePlan]' started.
-Test Case '-[HandyToolsTests.PlanKeepTests testAModelThatAgreesIsThePlan]' passed (0.012 seconds).
-Test Case '-[HandyToolsTests.PlanKeepTests testAModelThatDoesTheOppositeIsCaught]' started.
-Test Case '-[HandyToolsTests.PlanKeepTests testAModelThatDoesTheOppositeIsCaught]' passed (0.025 seconds).
-Test Case '-[HandyToolsTests.PlanKeepTests testAnUnclearDontIsAskedAboutAndNeverBuilt]' started.
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/PlanKeepTests.swift:61: error: -[HandyToolsTests.PlanKeepTests testAnUnclearDontIsAskedAboutAndNeverBuilt] : failed - shrink my photo without making it blurry asks: Check this before Tenzy goes on
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/PlanKeepTests.swift:61: error: -[HandyToolsTests.PlanKeepTests testAnUnclearDontIsAskedAboutAndNeverBuilt] : failed - make my photo a png but don't shrink it asks: Check this before Tenzy goes on
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/PlanKeepTests.swift:61: error: -[HandyToolsTests.PlanKeepTests testAnUnclearDontIsAskedAboutAndNeverBuilt] : failed - shrink my photo without ruining it asks: Check this before Tenzy goes on
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/PlanKeepTests.swift:61: error: -[HandyToolsTests.PlanKeepTests testAnUnclearDontIsAskedAboutAndNeverBuilt] : failed - rotate my video, don't change anything else asks: Check this before Tenzy goes on
-Test Case '-[HandyToolsTests.PlanKeepTests testAnUnclearDontIsAskedAboutAndNeverBuilt]' failed (0.168 seconds).
-Test Case '-[HandyToolsTests.PlanKeepTests testAPartAStepDoesIsAStep]' started.
-Test Case '-[HandyToolsTests.PlanKeepTests testAPartAStepDoesIsAStep]' passed (0.040 seconds).
-Test Case '-[HandyToolsTests.PlanKeepTests testASlowOrSilentModelLeavesTheRules]' started.
-Test Case '-[HandyToolsTests.PlanKeepTests testASlowOrSilentModelLeavesTheRules]' passed (0.032 seconds).
-Test Case '-[HandyToolsTests.PlanKeepTests testAWrongAnswerIsNeverBuilt]' started.
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/PlanKeepTests.swift:127: error: -[HandyToolsTests.PlanKeepTests testAWrongAnswerIsNeverBuilt] : XCTAssertEqual failed: ("[]") is not equal to ("[HandyTools.Block.shrinkImage]") - Form(start: "photo", steps: [HandyTools.PlanModel.Step(step: "shrinkImage", value: "1 MB"), HandyTools.PlanModel.Step(step: "stripLocation", value: "")], missing: [], ending: "none")
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/PlanKeepTests.swift:127: error: -[HandyToolsTests.PlanKeepTests testAWrongAnswerIsNeverBuilt] : XCTAssertEqual failed: ("[]") is not equal to ("[HandyTools.Block.shrinkImage]") - Form(start: "video", steps: [HandyTools.PlanModel.Step(step: "videoShrink", value: "1 MB")], missing: [], ending: "none")
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/PlanKeepTests.swift:127: error: -[HandyToolsTests.PlanKeepTests testAWrongAnswerIsNeverBuilt] : XCTAssertEqual failed: ("[]") is not equal to ("[HandyTools.Block.shrinkImage]") - Form(start: "pdf", steps: [HandyTools.PlanModel.Step(step: "pdfLock", value: "")], missing: [], ending: "none")
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/PlanKeepTests.swift:127: error: -[HandyToolsTests.PlanKeepTests testAWrongAnswerIsNeverBuilt] : XCTAssertEqual failed: ("[]") is not equal to ("[HandyTools.Block.shrinkImage]") - Form(start: "photo", steps: [HandyTools.PlanModel.Step(step: "shrinkImage", value: "1 MB"), HandyTools.PlanModel.Step(step: "cutout", value: "")], missing: [], ending: "none")
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/PlanKeepTests.swift:127: error: -[HandyToolsTests.PlanKeepTests testAWrongAnswerIsNeverBuilt] : XCTAssertEqual failed: ("[]") is not equal to ("[HandyTools.Block.shrinkImage]") - Form(start: "photo", steps: [HandyTools.PlanModel.Step(step: "shrinkImage", value: "9 MB")], missing: [], ending: "email")
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/PlanKeepTests.swift:127: error: -[HandyToolsTests.PlanKeepTests testAWrongAnswerIsNeverBuilt] : XCTAssertEqual failed: ("[]") is not equal to ("[HandyTools.Block.shrinkImage]") - Form(start: "photo", steps: [HandyTools.PlanModel.Step(step: "flyToTheMoon", value: "")], missing: [], ending: "none")
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/PlanKeepTests.swift:127: error: -[HandyToolsTests.PlanKeepTests testAWrongAnswerIsNeverBuilt] : XCTAssertEqual failed: ("[]") is not equal to ("[HandyTools.Block.shrinkImage]") - Form(start: "photo", steps: [], missing: [], ending: "none")
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/PlanKeepTests.swift:127: error: -[HandyToolsTests.PlanKeepTests testAWrongAnswerIsNeverBuilt] : XCTAssertEqual failed: ("[]") is not equal to ("[HandyTools.Block.shrinkImage]") - Form(start: "photo", steps: [HandyTools.PlanModel.Step(step: "readText", value: ""), HandyTools.PlanModel.Step(step: "videoMute", value: "")], missing: [], ending: "none")
-Test Case '-[HandyToolsTests.PlanKeepTests testAWrongAnswerIsNeverBuilt]' failed (0.165 seconds).
-Test Case '-[HandyToolsTests.PlanKeepTests testEveryValueSaidIsInThePlanOrMissing]' started.
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/PlanKeepTests.swift:71: error: -[HandyToolsTests.PlanKeepTests testEveryValueSaidIsInThePlanOrMissing] : failed - no plan for: keep the first 3 pages of my pdf, but ask(HandyTools.Describe.Ask(question: "Check this before Tenzy goes on", first: ("Keep it as it is", "keep the first 3 pages of my pdf"), second: ("Do it all, also: Keep some pages", "keep the first 3 pages of my pdf"), plans: Optional((HandyTools.Describe.Plan(chain: HandyTools.Chain(id: "88821E19-0BE5-4DA3-AFC1-03536ADA9B42", name: "Keep some pages", steps: [HandyTools.ChainStep(block: HandyTools.Block.pdfPages, settings: ["pages": "1-3"], only: nil, each: nil)], finish: nil, combine: nil, fileName: nil, onePage: nil, schedule: nil, collage: nil, blurb: nil, gif: nil, versus: nil, flipbook: nil, watch: nil), sure: true, not: [], elsewhere: nil, unlocks: false, near: ["pdfpages", "pdfconvert"], more: []), HandyTools.Describe.Plan(chain: HandyTools.Chain(id: "88821E19-0BE5-4DA3-AFC1-03536ADA9B42", name: "Keep some pages", steps: [HandyTools.ChainStep(block: HandyTools.Block.pdfPages, settings: ["pages": "1-3"], only: nil, each: nil)], finish: nil, combine: nil, fileName: nil, onePage: nil, schedule: nil, collage: nil, blurb: nil, gif: nil, versus: nil, flipbook: nil, watch: nil), sure: true, not: [], elsewhere: nil, unlocks: false, near: ["pdfpages", "pdfconvert"], more: []))), keep: true, doubt: nil))
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/PlanKeepTests.swift:71: error: -[HandyToolsTests.PlanKeepTests testEveryValueSaidIsInThePlanOrMissing] : XCTAssertEqual failed: threw error "No()"
-Test Case '-[HandyToolsTests.PlanKeepTests testEveryValueSaidIsInThePlanOrMissing]' failed (0.248 seconds).
-Test Case '-[HandyToolsTests.PlanKeepTests testItStartsWithWhatWasNamed]' started.
-Test Case '-[HandyToolsTests.PlanKeepTests testItStartsWithWhatWasNamed]' passed (0.126 seconds).
-Test Case '-[HandyToolsTests.PlanKeepTests testNoPlanStartsFromSomethingElse]' started.
-Test Case '-[HandyToolsTests.PlanKeepTests testNoPlanStartsFromSomethingElse]' passed (8.400 seconds).
-Test Case '-[HandyToolsTests.PlanKeepTests testNothingIsSentUnasked]' started.
-Test Case '-[HandyToolsTests.PlanKeepTests testNothingIsSentUnasked]' passed (0.137 seconds).
-Test Case '-[HandyToolsTests.PlanKeepTests testNothingReadFromPapersOrPhotosMayLeaveThePhone]' started.
-Test Case '-[HandyToolsTests.PlanKeepTests testNothingReadFromPapersOrPhotosMayLeaveThePhone]' passed (1.894 seconds).
-Test Case '-[HandyToolsTests.PlanKeepTests testNothingRunsThatThePlanDoesntShow]' started.
-Test Case '-[HandyToolsTests.PlanKeepTests testNothingRunsThatThePlanDoesntShow]' passed (7.719 seconds).
-Test Case '-[HandyToolsTests.PlanKeepTests testPicturesBecomeTheSameFilesAsInTheirOwnTools]' started.
+Test Case '-[HandyToolsTests.StallTests testPhotosAndICloudHang]' started.
+Test Case '-[HandyToolsTests.StallTests testPhotosAndICloudHang]' passed (10.851 seconds).
+Test Case '-[HandyToolsTests.StallTests testSpeechHangs]' started.
+Test Case '-[HandyToolsTests.StallTests testSpeechHangs]' passed (2.476 seconds).
+Test Case '-[HandyToolsTests.StallTests testStopEndsAGuardedWaitAtOnce]' started.
+Test Case '-[HandyToolsTests.StallTests testStopEndsAGuardedWaitAtOnce]' passed (0.322 seconds).
+Test Case '-[HandyToolsTests.StallTests testTheUnreadAreShownButNeverCountedOrTicked]' started.
+Test Case '-[HandyToolsTests.StallTests testTheUnreadAreShownButNeverCountedOrTicked]' passed (0.012 seconds).
+Test Case '-[HandyToolsTests.StallTests testTimeLeftIsTrue]' started.
+Test Case '-[HandyToolsTests.StallTests testTimeLeftIsTrue]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.StallTests testTimeLeftOnARealScan]' started.
+Test Case '-[HandyToolsTests.StallTests testTimeLeftOnARealScan]' passed (19.003 seconds).
+Test Case '-[HandyToolsTests.StallTests testVisionHangs]' started.
+Test Case '-[HandyToolsTests.StallTests testVisionHangs]' passed (6.077 seconds).
+Test Case '-[HandyToolsTests.StallTests testWithAReaderThatNeverAnswersNothingIsOffered]' started.
+Test Case '-[HandyToolsTests.StallTests testWithAReaderThatNeverAnswersNothingIsOffered]' passed (3.658 seconds).
+Test Case '-[HandyToolsTests.StallThenReadTests testADimPhotoIsStillRead]' started.
+Test Case '-[HandyToolsTests.StallThenReadTests testADimPhotoIsStillRead]' passed (2.341 seconds).
+Test Case '-[HandyToolsTests.StallThenReadTests testADimPhotoTheFinderMissesIsStillRead]' started.
+Test Case '-[HandyToolsTests.StallThenReadTests testADimPhotoTheFinderMissesIsStillRead]' passed (0.573 seconds).
+Test Case '-[HandyToolsTests.StallThenReadTests testAReceiptsReturnDateIsStillFound]' started.
+2026-12-25 08:58:02.250777-0600 HandyTools[20970:1047643] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to PrewarmSession
+2026-12-25 08:58:02.262378-0600 HandyTools[20970:1047643] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to PrewarmSession
+2026-12-25 08:58:03.148302-0600 HandyTools[20970:1047643] [textAnalyzer] End sanitizeText with error: Error Domain=com.apple.SensitiveContentAnalysisML Code=15 "SCML.CombinedTextSanitizerBackend.BackendError("SafetyGuardrailTextSanitizerBackend"): InferenceError::operationNotAllowed::Simulator is not supported" UserInfo={NSLocalizedDescription=SCML.CombinedTextSanitizerBackend.BackendError("SafetyGuardrailTextSanitizerBackend"): InferenceError::operationNotAllowed::Simulator is not supported, NSUnderlyingError=0x15df73360 {Error Domain=SensitiveContentAnalysisML.CombinedTextSanitizerBackend.BackendError Code=1 "SCML.CombinedTextSanitizerBackend.BackendError("SafetyGuardrailTextSanitizerBackend"): InferenceError::operationNotAllowed::Simulator is not supported" UserInfo={NSUnderlyingError=0x3341f4be0 {Error Domain=ModelManagerServices.ModelManagerError Code=1001 "InferenceError::operationNotAllowed::Simulator is not supported" UserInfo={AppleIntelligenceErrorCategory=illegalOperation, AppleIntelligenceUnderlyingError=operationNotAllowed::Simulator is not supported, AppleIntelligenceRetryAfterDate=, NSUnderlyingError=0x1665e9530 {Error Domain=ModelManagerServices.InferenceError Code=2009 "operationNotAllowed::Simulator is not supported" UserInfo=0x312f10ba0 (not displayed)}, AppleIntelligenceRequestFeedbackKey=false, AppleIntelligenceMultipleUnderlyingErrors=operationNotAllowed, NSLocalizedDescription=InferenceError::operationNotAllowed::Simulator is not supported, NSDebugDescription=InferenceError::operationNotAllowed::Simulator is not supported}}, NSLocalizedDescription=SCML.CombinedTextSanitizerBackend.BackendError("SafetyGuardrailTextSanitizerBackend"): InferenceError::operationNotAllowed::Simulator is not supported}}}
+Test Case '-[HandyToolsTests.StallThenReadTests testAReceiptsReturnDateIsStillFound]' passed (2.420 seconds).
+Test Case '-[HandyToolsTests.StallThenReadTests testAStripIsStillNotThePage]' started.
+Test Case '-[HandyToolsTests.StallThenReadTests testAStripIsStillNotThePage]' passed (0.510 seconds).
+Test Case '-[HandyToolsTests.StallThenReadTests testEveryPageOfAPDFKeepsItsWords]' started.
+Test Case '-[HandyToolsTests.StallThenReadTests testEveryPageOfAPDFKeepsItsWords]' passed (2.691 seconds).
+Test Case '-[HandyToolsTests.StampAndNameTests testDateOnlyStampChangesThePageAndKeepsItsSize]' started.
+Test Case '-[HandyToolsTests.StampAndNameTests testDateOnlyStampChangesThePageAndKeepsItsSize]' passed (0.958 seconds).
+Test Case '-[HandyToolsTests.StampAndNameTests testFileNames]' started.
+Test Case '-[HandyToolsTests.StampAndNameTests testFileNames]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.StampAndNameTests testPlanRoundTripsAndStandardIsSignaturePlusDate]' started.
+Test Case '-[HandyToolsTests.StampAndNameTests testPlanRoundTripsAndStandardIsSignaturePlusDate]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.StampAndNameTests testPlanSkipsRubbishClampsToThePageAndCountsAMarkOnce]' started.
+Test Case '-[HandyToolsTests.StampAndNameTests testPlanSkipsRubbishClampsToThePageAndCountsAMarkOnce]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.StampAndNameTests testSignAndSendStarterIsWiredForPaperwork]' started.
+Test Case '-[HandyToolsTests.StampAndNameTests testSignAndSendStarterIsWiredForPaperwork]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.StampAndNameTests testStampWithNothingTurnedOnSaysSo]' started.
+Test Case '-[HandyToolsTests.StampAndNameTests testStampWithNothingTurnedOnSaysSo]' passed (0.019 seconds).
+Test Case '-[HandyToolsTests.StampAndNameTests testTurningMarksOnAndOffAndMoving]' started.
+Test Case '-[HandyToolsTests.StampAndNameTests testTurningMarksOnAndOffAndMoving]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.StepRuleTests testANameMatchesTheChoicesInside]' started.
+Test Case '-[HandyToolsTests.StepRuleTests testANameMatchesTheChoicesInside]' passed (0.008 seconds).
+Test Case '-[HandyToolsTests.StepRuleTests testAPhotoStepOnEveryPageOfAPDF]' started.
+Test Case '-[HandyToolsTests.StepRuleTests testAPhotoStepOnEveryPageOfAPDF]' passed (2.422 seconds).
+Test Case '-[HandyToolsTests.StepRuleTests testAStepRunsOnlyWhenItsRuleHolds]' started.
+Test Case '-[HandyToolsTests.StepRuleTests testAStepRunsOnlyWhenItsRuleHolds]' passed (3.825 seconds).
+Test Case '-[HandyToolsTests.StepRuleTests testAToolThatCouldGetStuckIsRefused]' started.
+Test Case '-[HandyToolsTests.StepRuleTests testAToolThatCouldGetStuckIsRefused]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.StepRuleTests testDescribedConditions]' started.
+Test Case '-[HandyToolsTests.StepRuleTests testDescribedConditions]' passed (1.682 seconds).
+Test Case '-[HandyToolsTests.StepRuleTests testLineByLineKeepsTheLines]' started.
+Test Case '-[HandyToolsTests.StepRuleTests testLineByLineKeepsTheLines]' passed (0.010 seconds).
+Test Case '-[HandyToolsTests.StepRuleTests testOldAndNewToolsBothOpen]' started.
+Test Case '-[HandyToolsTests.StepRuleTests testOldAndNewToolsBothOpen]' passed (0.007 seconds).
+Test Case '-[HandyToolsTests.StepRuleTests testSaysMeansTheWholeWordHoweverItIsWritten]' started.
+Test Case '-[HandyToolsTests.StepRuleTests testSaysMeansTheWholeWordHoweverItIsWritten]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.StepRuleTests testSaysReadsAPhotoAndAPDF]' started.
