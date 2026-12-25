@@ -1,0 +1,31 @@
+Tenzy | The Everything App | What do you need? | {Speak} | {Camera} | Fix a problem, find a photo, explain a bill | Start with what you have | {Photo} | Photo | {Video} | Video | {PDF} | PDF | {Audio} | Audio | {File} | File | Today for you | Find my car | Save where you parked | Save spot | Medicines | Never miss a dose | Add | Most loved | All helpers | {Add effects to a video} | Add effects to a video | Funny faces, music | {Find a lost phone} | Find a lost phone | Whistle, even on silent | {Free up space} | Free up space | Duplicates, big videos | Try something new | Translate anything | Point at a sign or menu, read it in yours | Try it | {Home} | Home | {My stuff} | My stuff | {Settings} | Settings
+video/mp4 shared: 0
+## hide-face 118 t (plates, names, numbers)} [x] | Video ready to scrub | Tenzy looks through the whole clip, covers the faces and words it finds and follows them as they move, and leaves out the location and other hidden details. A long clip takes a while. Watch it before you share it. | {Scrub video} | Scrub video
+pulled hide-face.mp4 1777865
+video/mp4 shared: 0
+conv ['./cache/converted/1161169416195/face place (720p).mp4']
+pulled conv-face.mp4 1403917
+video/mp4 shared: 0
+## hide-heav 672 t (plates, names, numbers)} [x] | Video ready to scrub | Tenzy looks through the whole clip, covers the faces and words it finds and follows them as they move, and leaves out the location and other hidden details. A long clip takes a while. Watch it before you share it. | {Scrub video} | Scrub video
+pulled hide-heav.mp4 3920836
+video/mp4 shared: 0
+conv ['./cache/converted/2011345698977/heavy place (720p).mp4']
+pulled conv-heav.mp4 14358151
+
+##### turn | rotate my video to the right
+PLAN {Back} | Is this what you meant? | You asked: rotate my video to the right | This will: | 1. Turn it to the right | {Build it} | Build it | {No, something else} | No, something else
+NAME Turn it
+video/mp4 shared: 0
+TOOK 12
+RESULT {Back} | Turn it | Turn it | Your video is ready · 30.7 MB | {Save or share} | Save or share | {Choose videos} | Choose videos
+FILES ./cache/video-steps/tenzy-1798163080228.mp4
+./files/builder-chains.json
+
+mp4 ['./cache/video-steps/tenzy-1798163080228.mp4']
+pulled turn.mp4 30633996
+video/mp4 shared: 0
+TRIMPAGE ['Keep 0:06  (0:00 – 0:06) ']
+CRASH LOG: none
+None
+
+[1270 s]
