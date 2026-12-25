@@ -1,4 +1,5 @@
-36307 583
+top copy differs by 1.0728836059570312e-06
+42307 583
 de.tsv
 efi.tsv
 es.tsv
@@ -14,9 +15,9 @@ r6.tsv
 r7.tsv
 r8.tsv
 samelines.tsv
-0.5 {'lim': 350, 'wrongtopic': 15, 'missed': 0, 'unnamed': 172, 'plain': 233, 'asked': np.int64(70), 'all-other-plain': 197, 'all-other-asked': np.int64(56), 'hi-plain': 36, 'hi-asked': np.int64(14)}
-0.3 {'lim': 350, 'wrongtopic': 17, 'missed': 0, 'unnamed': 151, 'plain': 233, 'asked': np.int64(67), 'all-other-plain': 197, 'all-other-asked': np.int64(55), 'hi-plain': 36, 'hi-asked': np.int64(12)}
-0.2 {'lim': 350, 'wrongtopic': 14, 'missed': 0, 'unnamed': 139, 'plain': 233, 'asked': np.int64(65), 'all-other-plain': 197, 'all-other-asked': np.int64(54), 'hi-plain': 36, 'hi-asked': np.int64(11)}
-0.1 {'lim': 350, 'wrongtopic': 14, 'missed': 0, 'unnamed': 122, 'plain': 233, 'asked': np.int64(65), 'all-other-plain': 197, 'all-other-asked': np.int64(54), 'hi-plain': 36, 'hi-asked': np.int64(11)}
-0.05 {'lim': 350, 'wrongtopic': 11, 'missed': 0, 'unnamed': 107, 'plain': 233, 'asked': np.int64(66), 'all-other-plain': 197, 'all-other-asked': np.int64(55), 'hi-plain': 36, 'hi-asked': np.int64(11)}
-written 20 topics
+0.5 {'lim': 350, 'wrongtopic': 19, 'missed': 0, 'unnamed': 230, 'plain': 233, 'asked': np.int64(73), 'all-other-plain': 197, 'all-other-asked': np.int64(59), 'hi-plain': 36, 'hi-asked': np.int64(14)}
+0.3 {'lim': 350, 'wrongtopic': 19, 'missed': 0, 'unnamed': 204, 'plain': 233, 'asked': np.int64(72), 'all-other-plain': 197, 'all-other-asked': np.int64(58), 'hi-plain': 36, 'hi-asked': np.int64(14)}
+0.2 {'lim': 350, 'wrongtopic': 21, 'missed': 0, 'unnamed': 194, 'plain': 233, 'asked': np.int64(72), 'all-other-plain': 197, 'all-other-asked': np.int64(58), 'hi-plain': 36, 'hi-asked': np.int64(14)}
+0.1 {'lim': 350, 'wrongtopic': 21, 'missed': 0, 'unnamed': 175, 'plain': 233, 'asked': np.int64(72), 'all-other-plain': 197, 'all-other-asked': np.int64(58), 'hi-plain': 36, 'hi-asked': np.int64(14)}
+0.05 {'lim': 350, 'wrongtopic': 23, 'missed': 0, 'unnamed': 156, 'plain': 233, 'asked': np.int64(67), 'all-other-plain': 197, 'all-other-asked': np.int64(54), 'hi-plain': 36, 'hi-asked': np.int64(13)}
+written 130 topics
