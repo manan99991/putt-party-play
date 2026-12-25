@@ -1,1 +1,30 @@
 SPLIT 06:57:30 run 1 of 7, 80 min left, load { 365.51 364.21 252.20 }
+2026-12-25 06:59:55.827988+0000 HandyTools[30674:88914] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNMetadataProviderErrorDomain Code=9004 "No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit" UserInfo={NSLocalizedDescription=No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit}
+Test Case '-[HandyToolsTests.WowPDFTests testANameLeftOnAnotherPageIsPointedOut]' started.
+2026-12-25 07:00:08.651416+0000 HandyTools[30674:88906] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x106441a40> connection from pid 30674 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x106441a40> connection from pid 30674 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
+Test Case '-[HandyToolsTests.WowPDFTests testANameLeftOnAnotherPageIsPointedOut]' passed (11.489 seconds).
+Test Case '-[HandyToolsTests.WowPDFTests testATypedNameIsFoundOnEveryPageAndIsGoneAfterwards]' started.
+Test Case '-[HandyToolsTests.WowPDFTests testATypedNameIsFoundOnEveryPageAndIsGoneAfterwards]' passed (12.522 seconds).
+Test Case '-[HandyToolsTests.WowPDFTests testAWordHalfUnderABoxIsGoneWhole]' started.
+2026-12-25 07:00:30.542092+0000 HandyTools[30674:88962] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x106469fe0> connection from pid 30674 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x106469fe0> connection from pid 30674 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
+Test Case '-[HandyToolsTests.WowPDFTests testAWordHalfUnderABoxIsGoneWhole]' passed (15.683 seconds).
+Test Case '-[HandyToolsTests.WowPDFTests testAWordWrittenBackNeverBringsTheNameAlong]' started.
+Test Case '-[HandyToolsTests.WowPDFTests testAWordWrittenBackNeverBringsTheNameAlong]' passed (24.554 seconds).
+Test Case '-[HandyToolsTests.WowPDFTests testEveryLetterIsWhereItStands]' started.
+Test Case '-[HandyToolsTests.WowPDFTests testEveryLetterIsWhereItStands]' passed (0.013 seconds).
+Test Case '-[HandyToolsTests.WowPDFTests testRedactLeavesNothingBehindAnywhereInTheFile]' started.
+Test Case '-[HandyToolsTests.WowPDFTests testRedactLeavesNothingBehindAnywhereInTheFile]' passed (7.658 seconds).
+Test Case '-[HandyToolsTests.WowPDFTests testShortNamesCountAsWholeWords]' started.
+2026-12-25 07:01:25.867872+0000 HandyTools[30674:88914] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x10646a1c0> connection from pid 30674 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x10646a1c0> connection from pid 30674 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
+Test Case '-[HandyToolsTests.WowPDFTests testShortNamesCountAsWholeWords]' passed (16.560 seconds).
+Test Case '-[HandyToolsTests.WowPDFTests testTheProofCatchesAFileThatOnlyCoversTheWords]' started.
+Test Case '-[HandyToolsTests.WowPDFTests testTheProofCatchesAFileThatOnlyCoversTheWords]' passed (1.391 seconds).
+Test Case '-[HandyToolsTests.WowPDFTests testTheTrapFileReallyHoldsEverythingItShould]' started.
+Test Case '-[HandyToolsTests.WowPDFTests testTheTrapFileReallyHoldsEverythingItShould]' passed (0.005 seconds).
+Test Suite 'WowPDFTests' passed at 2026-12-25 07:01:30.193.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 89.876 (89.898) seconds
+	 Executed 9 tests, with 0 failures (0 unexpected) in 89.876 (89.899) seconds
+	 Executed 9 tests, with 0 failures (0 unexpected) in 89.876 (89.907) seconds
+** TEST EXECUTE SUCCEEDED **
+ROOM least free while it ran: 34 GB
+SPLIT 07:01:37 run 2 of 7, 75 min left, load { 712.02 539.90 356.23 }
