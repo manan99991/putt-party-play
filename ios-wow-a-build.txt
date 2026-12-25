@@ -1,1 +1,3 @@
-BUILD OK 2e6bee8d45d77512408b6f59db038f1998053c63
+::error::WowPhotoTests.swift:221: error: 'async' call in an autoclosure that does not support concurrency
+::error::? 'async' call in an autoclosure that does not support concurrency
+BUILD FAILED 427ba5066952802a3fa8bd10369795f8c9da7d97
