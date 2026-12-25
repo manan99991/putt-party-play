@@ -91,8 +91,10 @@ class AskTest {
         File("build").mkdirs(); File("build/ask-manan.txt").writeText("best ${a.best} others ${a.others} steps $steps\nsearch ${com.handytools.app.ui.HomeSearch.find(ask).take(6).map { it.key }}\n")
         val first = a.best!!
         assertTrue("first: $first steps $steps", first.id in receiptJobs || first.id.contains("receipt") || first.kind == Ask.Kind.STEPS && steps.any { it in setOf("pullReceipt", "expenseRow") })
-        val shown = com.handytools.app.ui.HomeSearch.find(ask).take(5).map { it.key }
-        assertTrue("search: $shown", shown.isNotEmpty() && shown.none { it.contains("watermark") || it.contains("id-") || it == "t-lens" })
+        val shown = com.handytools.app.ui.HomeSearch.find(ask).map { it.key }
+        assertTrue("search leads with the receipts tool: $shown", shown.firstOrNull() == "t-receipts")
+        // Only receipt / expense / table-to-sheet jobs on the list.
+        assertTrue("search: $shown", shown.isNotEmpty() && shown.all { k -> listOf("receipt", "expense", "scancsv", "table", "sheet", "warranty").any { k.contains(it) } })
     }
 
     /** The phone's model only reorders the few tools found, never adds one. */

@@ -52,13 +52,19 @@ object HomeSearch {
         val byId = flows.associateBy { it.id }
         val docs = SEARCHABLE.map { MeaningSearch.Doc(it.route, MeaningSearch.Kind.TOOL, listOfNotNull(HomeShelves.jobName(it.route), it.name).distinct().joinToString(" "), it.blurb, it.keywords) } +
             flows.map { c -> MeaningSearch.Doc(c.id, MeaningSearch.Kind.FLOW, c.name, c.steps.joinToString(" ") { it.block.title + " " + it.block.blurb }, keywords(c)) }
-        val ranked = MeaningSearch.rank(raw, docs, MeaningSearch::synonyms).mapNotNull { h ->
+        val scored = MeaningSearch.rank(raw, docs, MeaningSearch::synonyms)
+        // A whole sentence ("scan my receipts from the last day into my Excel sheet"): only what answers it well is listed, not every tool that
+        // shares one word with it (1.2.71 listed "Watermark my ID" and "Hear the words in a photo" under it). Half the best score or more.
+        val long = MeaningSearch.core(com.handytools.app.tools.builder.PlanReader.english(raw)).size >= 4
+        val top = scored.firstOrNull()?.score ?: 0.0
+        val ranked = scored.filter { !long || it.score >= top * 0.5 }.mapNotNull { h ->
             if (h.kind == MeaningSearch.Kind.TOOL) byRoute[h.id]?.let { Hit.Tool(it) } else byId[h.id]?.let { Hit.Flow(it) }
         }
         // One plain word keeps the tuned order of the tools in front ("free up", "pdf"); a described job goes by meaning.
         // A sentence: searchTools already leads with what Describe understood (Ask), so that tool comes first here too.
         val lead = if (MeaningSearch.core(com.handytools.app.tools.builder.PlanReader.english(raw)).size >= 2) tools.take(1).map { Hit.Tool(it) } else emptyList()
-        val out = lead + if (MeaningSearch.core(raw).size <= 1 || ranked.isEmpty()) tools.map { Hit.Tool(it) } + ranked else ranked + tools.map { Hit.Tool(it) }
+        val rest = if (long) tools.take(2).map { Hit.Tool(it) } else tools.map { Hit.Tool(it) }
+        val out = lead + if (MeaningSearch.core(raw).size <= 1 || ranked.isEmpty()) rest + ranked else ranked + rest
         return out.distinctBy { it.key }.distinctBy { it.title.lowercase() }.take(limit)
     }
 }
