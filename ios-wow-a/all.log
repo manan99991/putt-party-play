@@ -1,1 +1,30 @@
 == line 1: HandyToolsTests/WowDailyTests (7cf3e04444ec8bf09c385e8f8f8496ac1cc8cfa2) 05:32:17
+Test Case '-[HandyToolsTests.WowDailyTests testAFinishedTripIsKeptWithItsRoad]' started.
+Test Case '-[HandyToolsTests.WowDailyTests testAFinishedTripIsKeptWithItsRoad]' passed (0.031 seconds).
+Test Case '-[HandyToolsTests.WowDailyTests testAnyEmojiCanBeTyped]' started.
+Test Case '-[HandyToolsTests.WowDailyTests testAnyEmojiCanBeTyped]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.WowDailyTests testAPhotosColoursAndHowMuchOfEach]' started.
+Test Case '-[HandyToolsTests.WowDailyTests testAPhotosColoursAndHowMuchOfEach]' passed (0.060 seconds).
+Test Case '-[HandyToolsTests.WowDailyTests testASoundIsNamedOnlyWhenItStandsOut]' started.
+Test Case '-[HandyToolsTests.WowDailyTests testASoundIsNamedOnlyWhenItStandsOut]' passed (0.005 seconds).
+Test Case '-[HandyToolsTests.WowDailyTests testASpokenClipIsCalledTalking]' started.
+DIAG|night [(key: "speech", value: 0.9220935702323914), (key: "insect", value: 0.18253740668296814), (key: "mosquito_buzz", value: 0.14149639010429382), (key: "music", value: 0.08813999593257904), (key: "fly_buzz", value: 0.08207904547452927)]
+Test Case '-[HandyToolsTests.WowDailyTests testASpokenClipIsCalledTalking]' passed (3.808 seconds).
+Test Case '-[HandyToolsTests.WowDailyTests testNightsStandBesideEachOther]' started.
+Test Case '-[HandyToolsTests.WowDailyTests testNightsStandBesideEachOther]' passed (0.005 seconds).
+Test Case '-[HandyToolsTests.WowDailyTests testOwnMixesAreKeptOnceAndOldClipsStillOpen]' started.
+Test Case '-[HandyToolsTests.WowDailyTests testOwnMixesAreKeptOnceAndOldClipsStillOpen]' passed (0.013 seconds).
+Test Case '-[HandyToolsTests.WowDailyTests testTheEmojiIsAtFullSizeLeansAndGrows]' started.
+Test Case '-[HandyToolsTests.WowDailyTests testTheEmojiIsAtFullSizeLeansAndGrows]' passed (0.441 seconds).
+Test Case '-[HandyToolsTests.WowDailyTests testTheGPXIsReadByAnXMLReader]' started.
+Test Case '-[HandyToolsTests.WowDailyTests testTheGPXIsReadByAnXMLReader]' passed (0.068 seconds).
+Test Case '-[HandyToolsTests.WowDailyTests testTheHelpMessageHasNumbersAndALink]' started.
+Test Case '-[HandyToolsTests.WowDailyTests testTheHelpMessageHasNumbersAndALink]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.WowDailyTests testTheLastFilesComeBackAndTheOldestGo]' started.
+Test Case '-[HandyToolsTests.WowDailyTests testTheLastFilesComeBackAndTheOldestGo]' passed (0.076 seconds).
+Test Case '-[HandyToolsTests.WowDailyTests testTheReadersOwnLabelsAreKnown]' started.
+Test Case '-[HandyToolsTests.WowDailyTests testTheReadersOwnLabelsAreKnown]' passed (0.025 seconds).
+	 Executed 12 tests, with 0 failures (0 unexpected) in 4.539 (4.566) seconds
+	 Executed 12 tests, with 0 failures (0 unexpected) in 4.539 (4.567) seconds
+	 Executed 12 tests, with 0 failures (0 unexpected) in 4.539 (4.568) seconds
+** TEST EXECUTE SUCCEEDED **
