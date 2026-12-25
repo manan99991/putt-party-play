@@ -1,0 +1,8 @@
+e: Daemon compilation failed: null
+java.lang.Exception
+	at org.jetbrains.kotlin.daemon.common.CompileService$CallResult$Error.get(CompileService.kt:69)
+	at org.jetbrains.kotlin.daemon.common.CompileService$CallResult$Error.get(CompileService.kt:65)
+--
+BUILD SUCCESSFUL in 8m 20s
+68 actionable tasks: 68 executed
+541a9ea Tests: films with faces have sound, and the ordinary film with a place is a .mov as phones make them [skip ci]
