@@ -8521,5 +8521,9 @@
  "Scan another bill": {"de": "Weitere Rechnung scannen", "es": "Escanear otra factura", "fr": "Scanner une autre facture", "hi": "दूसरा बिल स्कैन करें", "it": "Scansiona un'altra bolletta", "ja": "別の請求書をスキャン", "pt": "Escanear outra conta", "zh": "扫描另一张账单"},
  "Check this before Tenzy goes on": {"de": "Prüfe das, bevor Tenzy weitermacht", "es": "Revisa esto antes de que Tenzy siga", "fr": "Vérifiez ceci avant que Tenzy continue", "hi": "Tenzy आगे बढ़े, उससे पहले इसे देख लें", "it": "Controlla prima che Tenzy vada avanti", "ja": "Tenzyが進める前に確認してください", "pt": "Confira antes de o Tenzy continuar", "zh": "在 Tenzy 继续之前请确认"},
  "Yes: %@": {"de": "Ja: %@", "es": "Sí: %@", "fr": "Oui : %@", "hi": "हाँ: %@", "it": "Sì: %@", "ja": "はい：%@", "pt": "Sim: %@", "zh": "是：%@"},
- "show me the steps": {"de": "zeig mir die Schritte", "es": "muéstrame los pasos", "fr": "montrez-moi les étapes", "hi": "मुझे चरण दिखाओ", "it": "mostrami i passaggi", "ja": "手順を見せて", "pt": "mostre-me os passos", "zh": "给我看步骤"}
+ "show me the steps": {"de": "zeig mir die Schritte", "es": "muéstrame los pasos", "fr": "montrez-moi les étapes", "hi": "मुझे चरण दिखाओ", "it": "mostrami i passaggi", "ja": "手順を見せて", "pt": "mostre-me os passos", "zh": "给我看步骤"},
+ "Nothing was changed.": {"de": "Nichts wurde geändert.", "es": "No se cambió nada.", "fr": "Rien n'a été modifié.", "hi": "कुछ नहीं बदला गया।", "it": "Non è stato cambiato nulla.", "ja": "何も変更していません。", "pt": "Nada foi alterado.", "zh": "没有做任何更改。"},
+ "Keep it as it is": {"de": "So lassen, wie es ist", "es": "Dejarlo como está", "fr": "Le laisser tel quel", "hi": "जैसा है वैसा रहने दें", "it": "Lascialo com'è", "ja": "そのままにする", "pt": "Deixar como está", "zh": "保持原样"},
+ "Leave out: %@": {"de": "Weglassen: %@", "es": "Sin esto: %@", "fr": "Sans : %@", "hi": "छोड़ दें: %@", "it": "Senza: %@", "ja": "これは除く：%@", "pt": "Sem isto: %@", "zh": "不做：%@"},
+ "Do it all, also: %@": {"de": "Alles machen, auch: %@", "es": "Hacerlo todo, también: %@", "fr": "Tout faire, aussi : %@", "hi": "सब करें, यह भी: %@", "it": "Fai tutto, anche: %@", "ja": "全部行う（これも）：%@", "pt": "Fazer tudo, também: %@", "zh": "全部都做，包括：%@"}
 }

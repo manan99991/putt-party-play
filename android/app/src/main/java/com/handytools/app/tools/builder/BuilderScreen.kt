@@ -313,7 +313,7 @@ fun BuilderScreen() {
         if (!BuilderLimits.canSave(mine.size, premium)) { proForSave(); return false }
         mine.add(c); saveAll(); return true
     }
-    question?.let { q -> WhichWay(q, ask, onPick = { pick, less -> question = null; ask = pick; describe(answered = true, without = less) }) { question = null }; return }
+    question?.let { q -> WhichWay(q, ask, onPick = { pick, less -> question = null; ask = pick; describe(answered = true, without = less) }, onPlan = { p -> question = null; if (p != null) show(p) else note = com.handytools.app.I18n.t("Nothing was changed.") }) { question = null }; return }
     plan?.takeIf { running == null }?.let { p ->
         PlanPage(p, ask, if (these.isEmpty()) null else com.handytools.app.tools.power.countLabel(these.size, theseKind), planHint,
             onBuild = { c -> val made = c.copy(name = ChainPlanner.savedName(c)); if (keep(made)) { plan = null; ask = ""; running = made } },

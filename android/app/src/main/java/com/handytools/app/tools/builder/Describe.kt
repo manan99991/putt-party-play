@@ -10,7 +10,8 @@ import com.handytools.app.I18n
 object Describe {
     sealed class Said {
         /** One short question; each answer is what its button says and the request it makes. */
-        class Ask(val question: String, val first: Pair<String, String>, val second: Pair<String, String>? = null, /** What the first answer goes on without: the plan says so. */ val without: String? = null) : Said()
+        class Ask(val question: String, val first: Pair<String, String>, val second: Pair<String, String>? = null, /** What the first answer goes on without: the plan says so. */ val without: String? = null,
+            /** Choices that are plans already (null: keep it as it is, nothing runs). When there, these are the buttons. */ val plans: List<Pair<String, Plan?>> = emptyList()) : Said()
         /** Steps to look over. [near]: other tools it may have been. */
         class Plan(val chain: Chain, val sure: Boolean, val not: List<String>, val elsewhere: String?, val unlocks: Boolean, val near: List<String>, /** Steps it could have as well, for what was left out. */ val more: List<PlanFill.More> = emptyList()) : Said()
         /** A tool of Tenzy's own does it. */
@@ -27,8 +28,22 @@ object Describe {
         val r = rules(ask0, answered, without)
         // The words say what not to do ("don't", "without", "keep", in any of the nine languages), and that isn't part of a step's own request:
         // a plan could do the very thing that was ruled out, so it's asked first. What is picked here is read as an answer.
-        if (!answered && without == null && r is Said.Plan && SafetyGate.shouldAsk(ask0, SafetyGate.ids(r.chain)))
-            return Said.Ask(I18n.t("Check this before Tenzy goes on"), I18n.f("Yes: %@", r.chain.name.ifBlank { I18n.t("show me the steps") }) to ask0)
+        if (!answered && without == null && r is Said.Plan && SafetyGate.shouldAsk(ask0, SafetyGate.ids(r.chain))) {
+            val c = r.chain; val off = SafetyGate.blocked(ask0, SafetyGate.ids(c))
+            val ends = mapOf("mail" to ">email", "message" to ">message", "whatsapp" to ">whatsapp")
+            val rest = c.copy(steps = c.steps.filter { it.block.id !in off }, finish = c.finish?.takeIf { ends[it.kind] !in off },
+                collage = c.collage && "@collage" !in off, gif = c.gif && "@gifmaker" !in off)
+            val gone = lines(c).map { it.text } - lines(rest).map { it.text }.toSet()
+            val plain = r.chain.name.ifBlank { I18n.t("show me the steps") }
+            val choices = ArrayList<Pair<String, Said.Plan?>>()
+            if (off.isNotEmpty() && gone.isNotEmpty()) {
+                // First, what the words asked for: the plan without what they ruled out. Nothing runs from here; the plan page comes next.
+                if (rest.steps.isEmpty() && rest.finish == null && !rest.collage && !rest.gif) choices += I18n.t("Keep it as it is") to null
+                else if (rest.problem() == null) choices += I18n.f("Leave out: %@", gone.joinToString(", ")) to Said.Plan(rest.copy(name = ChainPlanner.named(rest)), false, r.not, r.elsewhere, r.unlocks, r.near, r.more)
+                choices += I18n.f("Do it all, also: %@", gone.joinToString(", ")) to r
+            } else choices += I18n.f("Yes: %@", plain) to r
+            return Said.Ask(I18n.t("Check this before Tenzy goes on"), choices.first().first to ask0, plans = choices)
+        }
         return r
     }
 

@@ -40,11 +40,15 @@ internal fun WhatYouHave(ask: String, open: (String) -> Unit) {
 
 /** One short question before anything is planned: which way round. */
 @Composable
-internal fun WhichWay(q: Describe.Said.Ask, said: String, onPick: (String, String?) -> Unit, onBack: () -> Unit) {
+internal fun WhichWay(q: Describe.Said.Ask, said: String, onPick: (String, String?) -> Unit, onPlan: (Describe.Said.Plan?) -> Unit = {}, onBack: () -> Unit) {
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(HandyTokens.Gutter).testTag("which-way"), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
         ToolHeader(I18n.t(q.question), I18n.f("You asked: %@", said))
-        HPrimaryButton(q.first.first, Modifier.testTag("which-first")) { onPick(q.first.second, q.without) }
-        q.second?.let { HPrimaryButton(it.first, Modifier.testTag("which-second")) { onPick(it.second, null) } }
+        if (q.plans.isNotEmpty()) q.plans.forEachIndexed { i, (label, p) ->
+            if (i == 0) HPrimaryButton(label, Modifier.testTag("which-first")) { onPlan(p) } else HSecondaryButton(label, Modifier.testTag("which-second")) { onPlan(p) }
+        } else {
+            HPrimaryButton(q.first.first, Modifier.testTag("which-first")) { onPick(q.first.second, q.without) }
+            q.second?.let { HPrimaryButton(it.first, Modifier.testTag("which-second")) { onPick(it.second, null) } }
+        }
         HTextButton("Say it another way", Modifier.fillMaxWidth()) { onBack() }
     }
 }
