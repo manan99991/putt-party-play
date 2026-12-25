@@ -1,0 +1,19 @@
+2026-12-25 08:49:39.366642+0000 HandyTools[33784:94455] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNMetadataProviderErrorDomain Code=9004 "No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit" UserInfo={NSLocalizedDescription=No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit}
+Test Case '-[HandyToolsTests.WowFilesTests testARecordingKeepsItsLength]' started.
+DIAG|files audio 5292044 bytes
+DIAG|files audio 5292044 -> 211107, 59.99891156462585 s
+Test Case '-[HandyToolsTests.WowFilesTests testARecordingKeepsItsLength]' passed (4.975 seconds).
+Test Case '-[HandyToolsTests.WowFilesTests testAScannedPDFKeepsEveryPageAndGetsSmaller]' started.
+DIAG|files pdf 889855 bytes
+DIAG|files pdf 889855 -> 93661
+Test Case '-[HandyToolsTests.WowFilesTests testAScannedPDFKeepsEveryPageAndGetsSmaller]' passed (1.180 seconds).
+Test Case '-[HandyToolsTests.WowFilesTests testAVideoWithSoundAndTheOriginalIsRecoverable]' started.
+DIAG|files video 16058 -> 0, That video couldn't be made smaller. / tags as is: writing: 2  reader 3 Error Domain=AVFoundationErrorDomain Code=-11821 "Cannot Decode" UserInfo={NSLocalizedFailureReason=The media data could not be decoded. It may be damaged., NSLocalizedDescription=Cannot Decode, NSUnderlyingError=0x10b2d1620 {Error Domain=NSOSStatusErrorDomain Code=-12137 "(null)"}}; no tags as is: writing: 2  reader 3 Error Domain=AVFoundationErrorDomain Code=-11821 "Cannot Decode" UserInfo={NSLocalizedFailureReason=The media data could not be decoded. It may be damaged., NSLocalizedDescription=Cannot Decode, NSUnderlyingError=0x10b3a2e50 {Error Domain=NSOSStatusErrorDomain Code=-12137 "(null)"}}; no tags AAC: writing: 2  reader 3 Error Domain=AVFoundationErrorDomain Code=-11821 "Cannot Decode" UserInfo={NSLocalizedFailureReason=The media data could not be decoded. It may be damaged., NS
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/WowFilesTests.swift:41: error: -[HandyToolsTests.WowFilesTests testAVideoWithSoundAndTheOriginalIsRecoverable] : failed - That video couldn't be made smaller.
+Test Case '-[HandyToolsTests.WowFilesTests testAVideoWithSoundAndTheOriginalIsRecoverable]' failed (1.903 seconds).
+Test Case '-[HandyToolsTests.WowFilesTests testOnlyBigFilesAreFound]' started.
+DIAG|files found ["talk.m4a audio", "big.pdf pdf", "old.zip old"]
+Test Case '-[HandyToolsTests.WowFilesTests testOnlyBigFilesAreFound]' passed (0.027 seconds).
+	 Executed 4 tests, with 1 failure (0 unexpected) in 8.085 (8.105) seconds
+	 Executed 4 tests, with 1 failure (0 unexpected) in 8.085 (8.110) seconds
+	 Executed 4 tests, with 1 failure (0 unexpected) in 8.085 (8.117) seconds
