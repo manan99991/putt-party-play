@@ -1,65 +1,103 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.SafetyFixesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.HiddenPartOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.SafetyFixesOnDeviceTest:
-INSTRUMENTATION_STATUS: test=aLongAccountIsWholeInTheReport
+com.handytools.app.HiddenPartOnDeviceTest:
+INSTRUMENTATION_STATUS: test=asItWasUntilNow
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SafetyFixesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.HiddenPartOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aLongAccountIsWholeInTheReport
+INSTRUMENTATION_STATUS: test=asItWasUntilNow
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SafetyFixesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.HiddenPartOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aNumberThatShowsForASecondIsNeverReadable
+INSTRUMENTATION_STATUS: test=whatOurTrimCutsIsGone
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SafetyFixesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.HiddenPartOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aNumberThatShowsForASecondIsNeverReadable
+INSTRUMENTATION_STATUS: test=whatOurTrimCutsIsGone
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SafetyFixesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.HiddenPartOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aFaceThatMovesIsCoveredAllTheWay
+INSTRUMENTATION_STATUS: test=whatAnotherAppHidIsGone
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SafetyFixesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.HiddenPartOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aFaceThatMovesIsCoveredAllTheWay
+INSTRUMENTATION_STATUS: test=whatAnotherAppHidIsGone
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SafetyFixesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.HiddenPartOnDeviceTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aVideoWithNothingPrivateSaysSo
+INSTRUMENTATION_STATUS: test=whereItWasFilmedStaysOut
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SafetyFixesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.HiddenPartOnDeviceTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[located-plain.mov, To MP4, page carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, Mute, page carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, Trim to all of it, page carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, Trim to the first 2 s, page carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, Trim 1 to 3 s, page carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, For social, page carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, To MP4, step carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, Mute, step carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, Turn, step carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, Trim, step carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, Join with itself carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, Convert, no new size carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, Convert without sound carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, Convert to sound carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, Hide what's private, nothing found carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, Autorun, smaller carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, Tall carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, Change format, 480p carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, Hide faces and words carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, To MP4, page carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, Mute, page carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, Trim to all of it, page carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, Trim to the first 2 s, page carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, Trim 1 to 3 s, page carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, For social, page carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, To MP4, step carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, Mute, step carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, Turn, step carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, Trim, step carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, Join with itself carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, Convert, no new size carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, Convert without sound carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, Convert to sound carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, Hide what's private, nothing found carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, Autorun, smaller carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, Tall carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, Shrink, page carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, Change format, 480p carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, Hide faces and words carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, To MP4, page carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, Mute, page carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, Trim to all of it, page carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, Trim to the first 2 s, page carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, Trim 1 to 3 s, page carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, For social, page carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, To MP4, step carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, Mute, step carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, Turn, step carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, Trim, step carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, Join with itself carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, Convert, no new size carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, Convert without sound carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, Convert to sound carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, Hide what's private, nothing found carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, Autorun, smaller carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, Tall carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, Change format, 480p carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, Hide faces and words carries +52.5043+013.4112/ [©xyz, +52.50]]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.HiddenPartOnDeviceTest.whereItWasFilmedStaysOut(HiddenPartOnDeviceTest.kt:108)
+
+INSTRUMENTATION_STATUS: stream=
+Error in whereItWasFilmedStaysOut(com.handytools.app.HiddenPartOnDeviceTest):
+java.lang.AssertionError: expected:<[]> but was:<[located-plain.mov, To MP4, page carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, Mute, page carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, Trim to all of it, page carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, Trim to the first 2 s, page carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, Trim 1 to 3 s, page carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, For social, page carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, To MP4, step carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, Mute, step carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, Turn, step carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, Trim, step carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, Join with itself carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, Convert, no new size carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, Convert without sound carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, Convert to sound carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, Hide what's private, nothing found carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, Autorun, smaller carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, Tall carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, Change format, 480p carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, Hide faces and words carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, To MP4, page carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, Mute, page carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, Trim to all of it, page carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, Trim to the first 2 s, page carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, Trim 1 to 3 s, page carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, For social, page carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, To MP4, step carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, Mute, step carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, Turn, step carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, Trim, step carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, Join with itself carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, Convert, no new size carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, Convert without sound carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, Convert to sound carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, Hide what's private, nothing found carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, Autorun, smaller carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, Tall carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, Shrink, page carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, Change format, 480p carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, Hide faces and words carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, To MP4, page carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, Mute, page carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, Trim to all of it, page carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, Trim to the first 2 s, page carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, Trim 1 to 3 s, page carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, For social, page carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, To MP4, step carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, Mute, step carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, Turn, step carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, Trim, step carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, Join with itself carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, Convert, no new size carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, Convert without sound carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, Convert to sound carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, Hide what's private, nothing found carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, Autorun, smaller carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, Tall carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, Change format, 480p carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, Hide faces and words carries +52.5043+013.4112/ [©xyz, +52.50]]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.HiddenPartOnDeviceTest.whereItWasFilmedStaysOut(HiddenPartOnDeviceTest.kt:108)
+
+INSTRUMENTATION_STATUS: test=whereItWasFilmedStaysOut
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.HiddenPartOnDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=theCheckItselfSeesTheHiddenPart
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.HiddenPartOnDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aVideoWithNothingPrivateSaysSo
+INSTRUMENTATION_STATUS: test=theCheckItselfSeesTheHiddenPart
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 1,080.375
+Time: 1,274.335
+There was 1 failure:
+1) whereItWasFilmedStaysOut(com.handytools.app.HiddenPartOnDeviceTest)
+java.lang.AssertionError: expected:<[]> but was:<[located-plain.mov, To MP4, page carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, Mute, page carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, Trim to all of it, page carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, Trim to the first 2 s, page carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, Trim 1 to 3 s, page carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, For social, page carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, To MP4, step carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, Mute, step carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, Turn, step carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, Trim, step carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, Join with itself carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, Convert, no new size carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, Convert without sound carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, Convert to sound carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, Hide what's private, nothing found carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, Autorun, smaller carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, Tall carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, Change format, 480p carries +52.5043+013.4112/ [©xyz, +52.50], located-plain.mov, Hide faces and words carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, To MP4, page carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, Mute, page carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, Trim to all of it, page carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, Trim to the first 2 s, page carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, Trim 1 to 3 s, page carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, For social, page carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, To MP4, step carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, Mute, step carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, Turn, step carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, Trim, step carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, Join with itself carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, Convert, no new size carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, Convert without sound carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, Convert to sound carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, Hide what's private, nothing found carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, Autorun, smaller carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, Tall carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, Shrink, page carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, Change format, 480p carries +52.5043+013.4112/ [©xyz, +52.50], located-ordinary.mov, Hide faces and words carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, To MP4, page carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, Mute, page carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, Trim to all of it, page carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, Trim to the first 2 s, page carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, Trim 1 to 3 s, page carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, For social, page carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, To MP4, step carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, Mute, step carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, Turn, step carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, Trim, step carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, Join with itself carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, Convert, no new size carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, Convert without sound carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, Convert to sound carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, Hide what's private, nothing found carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, Autorun, smaller carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, Tall carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, Change format, 480p carries +52.5043+013.4112/ [©xyz, +52.50], located-face.mov, Hide faces and words carries +52.5043+013.4112/ [©xyz, +52.50]]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.HiddenPartOnDeviceTest.whereItWasFilmedStaysOut(HiddenPartOnDeviceTest.kt:108)
 
-OK (4 tests)
+FAILURES!!!
+Tests run: 5,  Failures: 1
 
 
 INSTRUMENTATION_CODE: -1
