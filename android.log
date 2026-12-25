@@ -25,10 +25,10 @@ Daemon will be stopped at the end of the build
 	uses-permission#android.permission.ACCESS_ADSERVICES_TOPICS was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
 
 > Task :app:processDebugManifest
-> Task :app:processDebugManifestForPackage
-> Task :app:javaPreCompileDebug
 > Task :app:preDebugUnitTestBuild UP-TO-DATE
 > Task :app:javaPreCompileDebugUnitTest
+> Task :app:processDebugManifestForPackage
+> Task :app:javaPreCompileDebug
 > Task :app:processDebugResources
 > Task :app:kspDebugKotlin
 > Task :app:compileDebugKotlin
@@ -113,16 +113,13 @@ w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/test
 
 > Task :app:testDebugUnitTest
 
-EveryWordTranslatedTest > everySentenceIsTranslated FAILED
-    java.lang.AssertionError at EveryWordTranslatedTest.kt:31
+PickersTest > aPickerForOneThingSaysWhy FAILED
+    java.lang.AssertionError at PickersTest.kt:30
 
-EveryWordTranslatedTest > nothingAPersonReadsIsLeftInEnglish FAILED
-    java.lang.AssertionError at EveryWordTranslatedTest.kt:92
-
-1046 tests completed, 2 failed
+1051 tests completed, 1 failed
 
 > Task :app:testDebugUnitTest FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798199691123.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798199792020.json
 
 FAILURE: Build failed with an exception.
 
@@ -133,8 +130,7 @@ Execution failed for task ':app:testDebugUnitTest'.
 * Try:
 > Run with --scan to get full insights.
 
-BUILD FAILED in 3m 17s
+BUILD FAILED in 4m 25s
 26 actionable tasks: 26 executed
 == failing tests ==
-com.handytools.app.ui.EveryWordTranslatedTest everySentenceIsTranslated :: java.lang.AssertionError: expected:<[]> but was:<[ZipScreen.kt: The place was taken out of %d. The pictures themselves weren't touched., ZipScreen.kt: %d still say where they were taken: that kind of file can't be changed without making it again., ZipScreen.kt: Add files, folders or photos. Tenzy packs them into one .zip that opens on any phone or computer., ZipScreen.kt: Add a folder, ZipScreen.k
-com.handytools.app.ui.EveryWordTranslatedTest nothingAPersonReadsIsLeftInEnglish :: java.lang.AssertionError: not translated, and not in english-on-purpose.txt expected:<[]> but was:<[ZipScreen.kt:201: The place was taken out of %d. The pictures themselves weren't touched., ZipScreen.kt:202: %d still say where they were taken: that kind of file can't be changed without making it again., ZipScreen.kt:251: Add files, folders or photos. Tenzy packs them into one .zip that opens on a
+com.handytools.app.tools.PickersTest aPickerForOneThingSaysWhy :: java.lang.AssertionError: a picker that takes one thing: use rememberLinePhotos / rememberLineFiles (or the Many ones), or write "// One only: <why>" above it expected:<[]> but was:<[StickerMakerScreen.kt:306]>
