@@ -1,33 +1,3 @@
-    t =   202.42s                                                 Find the "My sheets" StaticText
-    t =   202.60s                                                 Checking existence of `"My sheets" StaticText`
-    t =   203.03s                                                 Find the "My sheets" StaticText
-    t =   203.10s                                                 Checking existence of `"My sheets" StaticText`
-    t =   203.13s                                                 Find the "My sheets" StaticText
-    t =   203.16s                                                 Checking existence of `"My sheets" StaticText`
-    t =   203.18s                                                 Find the "My sheets" StaticText
-    t =   203.37s                                                 Checking existence of `"My sheets" StaticText`
-    t =   203.40s                                                 Find the "My sheets" StaticText
-    t =   203.43s                                                 Checking existence of `"My sheets" StaticText`
-    t =   203.58s                                                 Find the "My sheets" StaticText
-    t =   203.71s                                                 Checking existence of `"My sheets" StaticText`
-    t =   205.10s                                                 Find the "My sheets" StaticText
-    t =   206.78s                                                 Checking existence of `"My sheets" StaticText`
-    t =   207.31s                                                 Find the "My sheets" StaticText
-    t =   208.01s                                                 Checking existence of `"My sheets" StaticText`
-    t =   208.31s                                                 Find the "My sheets" StaticText
-    t =   208.50s                                                 Tap "My sheets" StaticText
-    t =   208.50s                                                     Wait for com.tenzy.toolkit to idle
-    t =   208.51s                                                     Find the "My sheets" StaticText
-    t =   208.69s                                                     Check for interrupting elements affecting "My sheets" StaticText
-    t =   210.25s                                                     Synthesize event
-    t =   211.26s                                                     Wait for com.tenzy.toolkit to idle
-    t =   225.83s                                                 Waiting 30.0s for Button (First Match) to exist
-    t =   226.89s                                                     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
-    t =   226.95s                                                         Checking existence of `Button (First Match)`
-    t =   227.25s                                                 Find the Button (First Match)
-    t =   227.36s                                                 Find the "sheet-send-Expenses 2026-12" Button
-    t =   227.38s                                                 Find the "sheet-send-Expenses 2026-12" Button
-    t =   227.45s                                                 Find the "sheet-send-Expenses 2026-12" Button
     t =   227.48s                                                 Find the "sheet-send-Expenses 2026-12" Button
     t =   227.50s                                                 Find the "sheet-send-Expenses 2026-12" Button
     t =   227.52s                                                 Double tap "sheet-send-Expenses 2026-12" Button[0.50, 0.92]
@@ -38,3 +8,33 @@
     t =   227.73s                                                         Find the "sheet-send-Expenses 2026-12" Button
     t =   227.75s                                                         Find the "sheet-send-Expenses 2026-12" Button
     t =   227.80s                                                         Find the "sheet-send-Expenses 2026-12" Button
+    t =   228.29s                                                     Wait for com.tenzy.toolkit to idle
+    t =   228.53s                                                 Waiting 15.0s for "ActivityListView" Other to exist
+    t =   229.61s                                                     Checking `Expect predicate `existsNoRetry == 1` for object "ActivityListView" Other`
+    t =   229.69s                                                         Checking existence of `"ActivityListView" Other`
+    t =   234.24s                                                         Capturing element debug description
+    t =   234.56s                                                     Checking `Expect predicate `existsNoRetry == 1` for object "ActivityListView" Other`
+    t =   234.56s                                                         Checking existence of `"ActivityListView" Other`
+    t =   235.36s                                                         Capturing element debug description
+    t =   235.57s                                                     Checking `Expect predicate `existsNoRetry == 1` for object "ActivityListView" Other`
+    t =   235.57s                                                         Checking existence of `"ActivityListView" Other`
+    t =   239.74s                                                         Capturing element debug description
+    t =   240.60s                                                     Checking `Expect predicate `existsNoRetry == 1` for object "ActivityListView" Other`
+    t =   240.65s                                                         Checking existence of `"ActivityListView" Other`
+    t =   243.84s                                                         Capturing element debug description
+    t =   243.85s                                                     Checking existence of `"ActivityListView" Other`
+DIAG| send from My tools round 1: 24.3 s (the test's own waiting in it)
+    t =   251.78s                                                 Find the Target Application 'com.tenzy.toolkit'
+    t =   255.55s Added attachment named 'My tools 1'
+    t =   255.58s                                                 Waiting 10.0s for Cell (First Match) to exist
+    t =   256.62s                                                     Checking `Expect predicate `existsNoRetry == 1` for object Cell (First Match)`
+    t =   256.67s                                                         Checking existence of `Cell (First Match)`
+    t =   257.86s                                                 Find the Cell (First Match)
+    t =   258.09s                                                 Find the "actionGroupCell" Cell
+    t =   258.13s                                                 Find the "actionGroupCell" Cell
+    t =   258.17s                                                 Find the "actionGroupCell" Cell
+    t =   258.21s                                                 Tap "actionGroupCell" Cell
+    t =   258.21s                                                     Wait for com.tenzy.toolkit to idle
+    t =   258.21s                                                     Find the "actionGroupCell" Cell
+    t =   258.26s                                                     Check for interrupting elements affecting "actionGroupCell" Cell
+    t =   258.44s                                                     Synthesize event
