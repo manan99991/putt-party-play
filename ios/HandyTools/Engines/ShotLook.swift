@@ -40,6 +40,8 @@ enum ShotLook {
         }
     }
     /// How much of a picture its lines of text cover (each line's share of the picture, 0…1), counted at most once over.
+    /// A page found in a photo counts as paper when it's a real part of the picture but not the whole frame, and has words on it.
+    static func isPage(area: Double, lines: Int) -> Bool { area > 0.15 && area < 0.95 && lines >= 2 }
     static func textShare(_ boxes: [Double]) -> Double { min(1, boxes.reduce(0, +)) }
 
     /// How alike two small grey pictures (48 x 48) are, up to 1, at the best small move and zoom of the camera.

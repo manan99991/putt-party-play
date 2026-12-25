@@ -85,6 +85,8 @@ final class LogicTests: XCTestCase {
         let big = picture(2), w = 512, k = 486, o = 10; var crop = [UInt8](repeating: 0, count: w * w)
         for y in 0..<w { for x in 0..<w { crop[y * w + x] = big[(o + y * k / w) * w + o + x * k / w] } }
         XCTAssertGreaterThanOrEqual(ShotLook.alike(small(big), small(crop)), ShotLook.similarOver)
+        XCTAssertTrue(ShotLook.isPage(area: 0.4, lines: 6)); XCTAssertFalse(ShotLook.isPage(area: 0.99, lines: 20), "the whole frame isn't a page"); XCTAssertFalse(ShotLook.isPage(area: 0.4, lines: 0)); XCTAssertFalse(ShotLook.isPage(area: 0.1, lines: 9))
+        XCTAssertEqual(ShotLook.textShare([0.05, 0.05, 0.05]), 0.15, accuracy: 0.0001); XCTAssertEqual(ShotLook.textShare([0.7, 0.7]), 1)
         XCTAssertEqual(ShotLook.best(sets[0]).id, "2"); XCTAssertEqual(ShotLook.best([s("x", 0, a, 3), s("y", 1, a, 1, fav: true)]).id, "y")
     }
 }
