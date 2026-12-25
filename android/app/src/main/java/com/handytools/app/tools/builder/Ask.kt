@@ -42,6 +42,11 @@ object Ask {
             val p = said as Describe.Said.Plan
             if (!p.sure && (picks.firstOrNull()?.score ?: 0.0) >= W_NEAR / K) picks.add(1, s) else picks.add(0, s)
         }
+        // A saved tool called by its name ("run my receipt to sheet") is what was asked for.
+        val low = request.lowercase()
+        flows.filter { it.name.length >= 3 && low.contains(it.name.lowercase()) }.maxByOrNull { it.name.length }?.let { f ->
+            picks.removeAll { it.id == f.id }; picks.add(0, Pick(f.id, Kind.FLOW, (picks.firstOrNull()?.score ?: 0.0) + 1.0))
+        }
         val top = picks.firstOrNull()?.score ?: 0.0
         val kept = picks.filter { it.kind == Kind.STEPS || it.score >= top * 0.2 }
         return Answer(kept.firstOrNull(), kept.drop(1).take(3), said)

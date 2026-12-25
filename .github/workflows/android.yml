@@ -71,6 +71,7 @@ jobs:
         run: |
           for t in 1 2 3; do gradle --no-daemon -q help >/dev/null 2>&1 && break; echo "plugin download failed (try $t), again in 30 s"; sleep 30; done   # lessons file, 3
           gradle --no-daemon testDebugUnitTest --warning-mode none 2>&1 | tee build.log; rc=${PIPESTATUS[0]}
+          head -60 app/build/ask-report.txt 2>/dev/null | sed 's/^/ASK| /'; head -3 app/build/ask-agree.txt 2>/dev/null | sed 's/^/ASK| /'
           if [ $rc -ne 0 ]; then
             echo "== failing tests ==" | tee -a build.log
             grep -l "<failure" app/build/test-results/testDebugUnitTest/*.xml 2>/dev/null | while read f; do

@@ -140,7 +140,7 @@ jobs:
 
   # The plain tests alone (no emulator, nothing signed or shipped). Dispatch with classes = unit.
   unit:
-    if: ${{ github.event.inputs.classes == 'unit' }}
+    if: ${{ github.event.inputs.classes == 'unit' || github.event.inputs.classes == 'ask' }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -154,8 +154,11 @@ jobs:
         run: |
           set -o pipefail
           for t in 1 2 3; do gradle --no-daemon -q help >/dev/null 2>&1 && break; echo "plugin download failed (try $t), again in 30 s"; sleep 30; done; 
-          gradle --no-daemon testDebugUnitTest --warning-mode none 2>&1 | tee ../unit.log | grep -E "^e: |FAILED|AssertionError|ComparisonFailure|tests completed|BUILD|^w: .*tools/(cutout|Reading|Emails)" || true
+          only=""; [ "${{ github.event.inputs.classes }}" = ask ] && only="--tests com.handytools.app.tools.builder.AskTest"
+          gradle --no-daemon testDebugUnitTest $only --warning-mode none 2>&1 | tee ../unit.log | grep -E "^e: |FAILED|AssertionError|ComparisonFailure|tests completed|BUILD|^w: .*tools/(cutout|Reading|Emails)" || true
           grep -rhoE "NEWWORK[^<]*" app/build/test-results/testDebugUnitTest | head -60 || true
+          # How well requests are understood (AskTest): the ASK| lines, per language and style, and every miss.
+          grep -rhoE "ASK\|[^<]*" app/build/test-results/testDebugUnitTest | tee ../ask.log | head -800 || true
           python3 -c "import glob,xml.etree.ElementTree as E
           for f in glob.glob('app/build/test-results/testDebugUnitTest/*.xml'):
             for c in E.parse(f).getroot().iter('testcase'):
