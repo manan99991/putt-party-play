@@ -1,72 +1,107 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.WowPortOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.WholeOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: numtests=7
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.WowPortOnDeviceTest:
-INSTRUMENTATION_STATUS: test=aSmallerFrameKeepsItsSound
+com.handytools.app.WholeOnDeviceTest:
+INSTRUMENTATION_STATUS: test=aVoiceIsChangedToItsEnd
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.WowPortOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.WholeOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: numtests=7
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aSmallerFrameKeepsItsSound
+INSTRUMENTATION_STATUS: test=aVoiceIsChangedToItsEnd
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.WowPortOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.WholeOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: numtests=7
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=redactRemovesTheHiddenTextAndTheFilesOwnDetails
+INSTRUMENTATION_STATUS: test=wordsThatStopEarlyAreSaidToBeAPart
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.WowPortOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.WholeOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=3
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: hidden name stored in 7
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at org.junit.Assert.assertFalse(Assert.java:65)
-	at com.handytools.app.WowPortOnDeviceTest.redactRemovesTheHiddenTextAndTheFilesOwnDetails(WowPortOnDeviceTest.kt:78)
-
-INSTRUMENTATION_STATUS: stream=
-Error in redactRemovesTheHiddenTextAndTheFilesOwnDetails(com.handytools.app.WowPortOnDeviceTest):
-java.lang.AssertionError: hidden name stored in 7
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at org.junit.Assert.assertFalse(Assert.java:65)
-	at com.handytools.app.WowPortOnDeviceTest.redactRemovesTheHiddenTextAndTheFilesOwnDetails(WowPortOnDeviceTest.kt:78)
-
-INSTRUMENTATION_STATUS: test=redactRemovesTheHiddenTextAndTheFilesOwnDetails
-INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: class=com.handytools.app.WowPortOnDeviceTest
-INSTRUMENTATION_STATUS: current=3
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=3
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=animateWritesTheWordsOnTheirPhotoOnly
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.WowPortOnDeviceTest
-INSTRUMENTATION_STATUS: current=3
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: numtests=7
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=animateWritesTheWordsOnTheirPhotoOnly
+INSTRUMENTATION_STATUS: test=wordsThatStopEarlyAreSaidToBeAPart
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.WholeOnDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=rowsLinesWordsAndCodesAreAllThere
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.WholeOnDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=rowsLinesWordsAndCodesAreAllThere
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.WholeOnDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=thirtyFiveRecordingsAreAllJoined
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.WholeOnDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=thirtyFiveRecordingsAreAllJoined
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.WholeOnDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aLongTextIsSpokenToItsEnd
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.WholeOnDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aLongTextIsSpokenToItsEnd
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.WholeOnDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=everyPageOfAPdfIsRead
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.WholeOnDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=everyPageOfAPdfIsRead
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.WholeOnDeviceTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=readAloudOpensAScanOf23Pages
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.WholeOnDeviceTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=readAloudOpensAScanOf23Pages
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 21.331
-There was 1 failure:
-1) redactRemovesTheHiddenTextAndTheFilesOwnDetails(com.handytools.app.WowPortOnDeviceTest)
-java.lang.AssertionError: hidden name stored in 7
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at org.junit.Assert.assertFalse(Assert.java:65)
-	at com.handytools.app.WowPortOnDeviceTest.redactRemovesTheHiddenTextAndTheFilesOwnDetails(WowPortOnDeviceTest.kt:78)
+Time: 738.948
 
-FAILURES!!!
-Tests run: 3,  Failures: 1
+OK (7 tests)
 
 
 INSTRUMENTATION_CODE: -1
