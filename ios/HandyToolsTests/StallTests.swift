@@ -179,3 +179,19 @@ final class StallThenReadTests: XCTestCase {
     func testAReceiptsReturnDateIsStillFound() async throws { try await SampleJobTests().testRecentReceiptGetsAReturnByReminder() }
     func testEveryPageOfAPDFKeepsItsWords() async throws { try await StepRuleTests().testAPhotoStepOnEveryPageOfAPDF() }
 }
+
+/// 24 Dec (Manan): autorun alerts opened the autoruns page and piled up one by one.
+final class AutorunAlertTapTests: XCTestCase {
+    func testEveryAutorunOpensWhatItMadeAndStacksTogether() {
+        var p = SmartRuns.Plan(); p.on = true
+        for k in SmartRuns.Kind.allCases {
+            guard let c = SmartRunAlerts.requests(k, p, waiting: 2).first?.content else { XCTFail("\(k) sent nothing with 2 waiting"); continue }
+            XCTAssertEqual(c.userInfo["open"] as? String, SmartRunAlerts.page(k), "\(k) must open its result")
+            XCTAssertNotEqual(c.userInfo["open"] as? String, "smartruns", "\(k) opened the autoruns page")
+            XCTAssertEqual(c.threadIdentifier, "autoruns", "\(k) isn't stacked with the other autoruns")
+        }
+        XCTAssertEqual(SmartRunAlerts.page(.dayCollage), "smartcollage")
+        XCTAssertEqual(SmartRunAlerts.page(.receipts), "smartreceipts")
+        XCTAssertEqual(SmartRunAlerts.page(.heavyVideos), "smartvideos")
+    }
+}

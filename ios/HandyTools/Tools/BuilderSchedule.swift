@@ -112,6 +112,13 @@ final class ToolNotifications: NSObject, UNUserNotificationCenterDelegate {
             OnboardingFlag.seen = true   // a real person has seen the welcome; without this the relaunch after a tap would sit on it
             UserDefaults.standard.set(true, forKey: "uitest.marker")   // the tap relaunches Tenzy with no arguments: keep the page marker on
             c.title = "Test alert"; c.body = "Opens \(Launch.args[i + 1])"; c.userInfo = ["open": Launch.args[i + 1]]
+            // "autorun-dayCollage": the real alert an autorun sends once its result is made, so the tap is the real one.
+            if Launch.args[i + 1].hasPrefix("autorun-"), let k = SmartRuns.Kind(rawValue: String(Launch.args[i + 1].dropFirst(8))) {
+                var p = SmartRuns.Plan(); p.on = true
+                if let real = SmartRunAlerts.requests(k, p, waiting: 1).first?.content {
+                    c.userInfo = real.userInfo; c.threadIdentifier = real.threadIdentifier; c.summaryArgument = real.summaryArgument
+                }
+            }
             UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in
                 UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "uitest-open", content: c,
                     trigger: UNTimeIntervalNotificationTrigger(timeInterval: 12, repeats: false)))
@@ -163,6 +170,10 @@ final class ToolNotifications: NSObject, UNUserNotificationCenterDelegate {
             completionHandler(); return
         }
         if let tool = content.userInfo["open"] as? String {
+            if let k = (content.userInfo["kind"] as? String).flatMap(SmartRuns.Kind.init(rawValue:)), tool == "smartruns" {
+                Task { @MainActor in SmartRunsView.showKind = k }
+            }
+            OpenFromAlert.seen(tool)
             OpenFromAlert.go(content.userInfo["finished"] as? Bool == true ? OpenFromAlert.finished(tool) : tool)
             completionHandler(); return
         }
@@ -305,6 +316,15 @@ enum OpenFromAlert {
     nonisolated static func go(_ page: String) {
         Task { @MainActor in
             if ready { open(page) } else { pending = page }
+        }
+    }
+
+    /// Once a result is open, the other notifications pointing at that same result go away.
+    nonisolated static func seen(_ page: String) {
+        let c = UNUserNotificationCenter.current()
+        c.getDeliveredNotifications { list in
+            let ids = list.filter { ($0.request.content.userInfo["open"] as? String) == page }.map(\.request.identifier)
+            if !ids.isEmpty { c.removeDeliveredNotifications(withIdentifiers: ids) }
         }
     }
 

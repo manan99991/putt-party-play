@@ -555,6 +555,23 @@ enum SmartRunWorker {
 /// when it couldn't be yet, that a tap finds and reads them. Never a count that isn't true.
 enum SmartRunAlerts {
     static func id(_ k: SmartRuns.Kind, _ n: Int) -> String { "smartrun.\(k.rawValue).\(n)" }
+    /// The page that shows what this autorun made.
+    static func page(_ k: SmartRuns.Kind) -> String {
+        switch k {
+        case .receipts: return "smartreceipts"
+        case .drives: return "smartdrives"
+        case .overdueInvoices: return "smartinvoices"
+        case .heavyVideos: return "smartvideos"
+        case .tidyPhotos: return "smarttidy"
+        case .readyToPost: return "smartposts"
+        case .dayCollage: return "smartcollage"
+        case .businessCards: return "smartcards"
+        case .paperPDFs: return "smartpapers"
+        case .weekFilm: return "smartweek"
+        case .contactsBackup: return "smartcontacts"
+        case .voiceNotes: return "smartmemos"
+        }
+    }
 
     /// 7 Dec (CI run 47831666763, promise3, three tries out of three): the main thread sat 30 s+ inside this function,
     /// in a reply it was waiting for from the system's notification service (`UNUserNotificationCenter`), so Ready to
@@ -617,7 +634,12 @@ enum SmartRunAlerts {
                                         : L("Tap and Tenzy looks for receipts that aren't in your expense sheet yet.")
             }
             body.sound = .default
-            body.userInfo = ["open": "smartruns"]
+            // A tap opens what was made, never the autoruns page (24 Dec, Manan: "taken to the runner screen").
+            // Nothing made yet: that autorun's own card, which runs it there and then.
+            body.userInfo = waiting > 0 ? ["open": SmartRunAlerts.page(k), "kind": k.rawValue] : ["open": "smartruns", "kind": k.rawValue]
+            // Like ones together: one stack for every autorun, with iPhone's own "and 2 more" summary.
+            body.threadIdentifier = "autoruns"
+            body.summaryArgument = L("Autoruns")
             var when = DateComponents(hour: t.hour, minute: t.minute)
             when.weekday = p.weekday
             let trig = UNCalendarNotificationTrigger(dateMatching: when, repeats: true)

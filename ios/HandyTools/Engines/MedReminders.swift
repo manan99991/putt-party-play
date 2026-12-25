@@ -248,7 +248,7 @@ enum MedSchedule {
         let msg = refillMessage(m)
         let c = UNMutableNotificationContent()
         c.title = msg.title; c.body = msg.body; c.sound = .default
-        c.userInfo = ["open": "medreminder"]
+        c.userInfo = ["open": "medreminder"]; c.threadIdentifier = "medicine"
         UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "medrefill-\(m.id.uuidString)", content: c, trigger: nil))
     }
 
@@ -292,6 +292,7 @@ enum MedSchedule {
                 c.title = p.title
                 c.body = p.body
                 c.sound = .default
+                c.threadIdentifier = "medicine"   // its own stack: a dose is never folded in with autoruns or results
                 c.categoryIdentifier = category
                 c.userInfo = p.id == "med-more" ? ["open": "medreminder"] : ["med": p.medID.uuidString, "meds": ([p.medID] + p.also).map(\.uuidString)]
                 if p.id == "med-more" { c.categoryIdentifier = "" }
@@ -448,7 +449,7 @@ final class MedStore: ObservableObject {
         let d = UserDefaults.standard, key = "meds.lastLook", last = d.object(forKey: key) as? Date ?? now; d.set(now, forKey: key)
         let off = MedSchedule.whileOff(meds, taken: { isTaken($0, at: $1) }, on: MedSchedule.switchedOn, lastLook: last, now: now); guard !off.isEmpty else { return }
         let c = UNMutableNotificationContent(); c.title = L("Medicine due while your phone was off")
-        c.body = off.map { "\($0.med.name) \($0.at.saidTime)" }.joined(separator: ", ") + ". " + L("Mark it if you took it. If not, ask your pharmacist or doctor what to do."); c.sound = .default; c.userInfo = ["open": "medreminder"]
+        c.body = off.map { "\($0.med.name) \($0.at.saidTime)" }.joined(separator: ", ") + ". " + L("Mark it if you took it. If not, ask your pharmacist or doctor what to do."); c.sound = .default; c.userInfo = ["open": "medreminder"]; c.threadIdentifier = "medicine"
         UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "medoff-\(Int(now.timeIntervalSince1970))", content: c, trigger: nil))
     }
     nonisolated static var any: Bool { UserDefaults.standard.bool(forKey: "meds.any") }

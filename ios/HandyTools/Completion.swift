@@ -61,6 +61,7 @@ enum Completion {
         c.body = body ?? L(ok.map { $0 ? "Tap to see your result." : "Tap to see what happened and try again." } ?? "Tap to see how it came out.")
         c.sound = .default
         c.threadIdentifier = "results"
+        c.summaryArgument = L("Finished jobs")
         // Never just "open the app": no page given → the tool's own page → the list of results.
         let page = open ?? TOOLS.first { $0.name == tool || $0.id == tool }?.id ?? "results"
         c.userInfo = ["open": page, "finished": true]
