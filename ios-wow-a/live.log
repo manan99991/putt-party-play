@@ -235,3 +235,45 @@ AUDIT| SPEED 240 HEVC 1.5× faster: 1.333 s of 1.333, 80 of 480 pictures, last 2
 AUDIT| SPEED 240 HEVC 2× faster: 1.000 s of 1.000, 60 of 480 pictures, last 234, sound 1.00 jump 0.50
 AUDIT| SPEED 240 HEVC 3× faster: 0.667 s of 0.667, 40 of 480 pictures, last 234, sound 0.66 jump 0.33
 AUDIT| SPEED 240 HEVC 4× faster: 0.500 s of 0.500, 30 of 480 pictures, last 234, sound 0.50 jump 0.25
+AUDIT| SPEED 240 HEVC 5× faster: 0.400 s of 0.400, 24 of 480 pictures, last 234, sound 0.40 jump 0.20
+AUDIT| SPEED 240 HEVC 10× faster: 0.200 s of 0.200, 12 of 480 pictures, last 234, sound 0.20 jump 0.10
+AUDIT| SPEED 240 HEVC 1.5× slower: 3.000 s of 3.000, 180 of 480 pictures, last 234, sound 3.00 jump 1.50
+AUDIT| SPEED 240 HEVC 2× slower: 4.000 s of 4.000, 240 of 480 pictures, last 234, sound 4.00 jump 1.99
+AUDIT| SPEED 240 HEVC 3× slower: 6.000 s of 6.000, 360 of 480 pictures, last 234, sound 6.00 jump 2.98
+unrecognised property keyunrecognised property keyDIAG| pictures opened: 480 of 480, to the end
+AUDIT| SPEED 240 HEVC 4× slower: 8.000 s of 8.000, 480 of 480 pictures, last 235, sound 8.00 jump 3.96
+unrecognised property keyunrecognised property keyDIAG| pictures opened: 480 of 480, to the end
+AUDIT| SPEED 240 HEVC 5× slower: 10.000 s of 10.000, 480 of 480 pictures, last 235, sound 10.00 jump 4.98
+unrecognised property keyunrecognised property keyDIAG| pictures opened: 480 of 480, to the end
+AUDIT| SPEED 240 HEVC 10× slower: 20.000 s of 20.000, 480 of 480 pictures, last 235, sound 20.00 jump 9.93
+Test Case '-[HandyToolsTests.SpeedTests testSlowMotionClip]' passed (48.200 seconds).
+Test Case '-[HandyToolsTests.SpeedTests testSoundKeepsItsPitchAtEverySpeed]' started.
+AUDIT| SPEED sound 1.5× faster: 2.667 long, loud from 1.333 to 2.666, should be 1.333 to 2.667
+AUDIT| SPEED sound 1.5× faster: 220 Hz of 220
+AUDIT| SPEED sound 2× faster: 2.000 long, loud from 1.002 to 2.000, should be 1.000 to 2.000
+AUDIT| SPEED sound 2× faster: 220 Hz of 220
+AUDIT| SPEED sound 3× faster: 1.333 long, loud from 0.665 to 1.329, should be 0.667 to 1.333
+AUDIT| SPEED sound 3× faster: 220 Hz of 220
+AUDIT| SPEED sound 4× faster: 0.988 long, loud from 0.498 to 0.988, should be 0.500 to 1.000
+AUDIT| SPEED sound 4× faster: 219 Hz of 220
+AUDIT| SPEED sound 5× faster: 0.789 long, loud from 0.400 to 0.789, should be 0.400 to 0.800
+AUDIT| SPEED sound 5× faster: 219 Hz of 220
+AUDIT| SPEED sound 10× faster: 0.400 long, loud from 0.199 to 0.400, should be 0.200 to 0.400
+AUDIT| SPEED sound 10× faster: 225 Hz of 220
+AUDIT| SPEED sound 1.5× slower: 6.000 long, loud from 3.001 to 5.995, should be 3.000 to 6.000
+AUDIT| SPEED sound 1.5× slower: 219 Hz of 220
+AUDIT| SPEED sound 2× slower: 8.000 long, loud from 3.997 to 7.999, should be 4.000 to 8.000
+AUDIT| SPEED sound 2× slower: 220 Hz of 220
+AUDIT| SPEED sound 3× slower: 12.000 long, loud from 5.981 to 12.000, should be 6.000 to 12.000
+AUDIT| SPEED sound 3× slower: 220 Hz of 220
+AUDIT| SPEED sound 4× slower: 16.000 long, loud from 7.974 to 16.000, should be 8.000 to 16.000
+AUDIT| SPEED sound 4× slower: 220 Hz of 220
+AUDIT| SPEED sound 5× slower: 20.000 long, loud from 9.997 to 19.994, should be 10.000 to 20.000
+AUDIT| SPEED sound 5× slower: 219 Hz of 220
+AUDIT| SPEED sound 10× slower: 40.000 long, loud from 19.960 to 40.000, should be 20.000 to 40.000
+AUDIT| SPEED sound 10× slower: 219 Hz of 220
+Test Case '-[HandyToolsTests.SpeedTests testSoundKeepsItsPitchAtEverySpeed]' passed (4.122 seconds).
+Test Case '-[HandyToolsTests.SpeedTests testSpecialPhotosAndVideosAreLeftAlone]' started.
+Test Case '-[HandyToolsTests.SpeedTests testSpecialPhotosAndVideosAreLeftAlone]' passed (0.196 seconds).
+Test Case '-[HandyToolsTests.SpeedTests testTheLookAtEveryPictureOnTenMinutes]' started.
+DIAG| pictures opened: 18000 of ?, to the end
