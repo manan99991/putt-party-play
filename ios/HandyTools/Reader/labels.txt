@@ -1,0 +1,519 @@
+want	do
+want	open
+want	build
+want	find
+want	ask
+want	unclear
+start	photo
+start	photos
+start	video
+start	audio
+start	pdf
+start	text
+start	link
+start	none
+item	readText
+item	pullReceipt
+item	summarize
+item	shrinkImage
+item	stripLocation
+item	convertImage
+item	businessCard
+item	calendarEvent
+item	actionItems
+item	hideSensitive
+item	cleanText
+item	pullDetails
+item	makeTable
+item	scamCheck
+item	cleanLinks
+item	makeQr
+item	photoPdf
+item	watermark
+item	resizePhoto
+item	expenseRow
+item	addToList
+item	chatLink
+item	contactQr
+item	priceCompare
+item	describe
+item	enhance
+item	passportPhoto
+item	identify
+item	cutout
+item	returnBy
+item	wifiQr
+item	videoShrink
+item	videoStill
+item	videoMute
+item	videoAudio
+item	stamp
+item	videoTrim
+item	videoGif
+item	videoRotate
+item	videoVertical
+item	videoCaptions
+item	speechText
+item	readAloud
+item	translate
+item	rewrite
+item	readCode
+item	pageText
+item	textPdf
+item	pdfShrink
+item	pdfLock
+item	pdfPages
+item	pdfText
+item	sticker
+item	emojiFaces
+item	meme
+item	emojiMosaic
+item	videoSpeed
+item	videoLoop
+item	artFilter
+item	voiceChange
+item	videoCelebrate
+item	postTo
+item	@pdfsign
+item	@pdfconvert
+item	@pdfpages
+item	@docs
+item	@audioedit
+item	@audiomix
+item	@audioclean
+item	@audioconvert
+item	@audiocompress
+item	@audiotags
+item	@ringtone
+item	@gifmaker
+item	@zipmaker
+item	@video
+item	@videofx
+item	@trailer
+item	@beatreel
+item	@animate
+item	@media
+item	@scancsv
+item	@receipts
+item	@textstudio
+item	@texttools
+item	@collage
+item	@stitch
+item	@memory
+item	@cleanup
+item	@reclaim
+item	@storage
+item	@contacts
+item	@vault
+item	@wallet
+item	@pdfform
+item	@pdfprotect
+item	@pdfredact
+item	@pdfannotate
+item	@pdfsearchable
+item	@planner
+item	@untangle
+item	@thinking
+item	@meetingnotes
+item	@voice
+item	@seeread
+item	@menu
+item	@measure
+item	@pricewatch
+item	@billsplit
+item	@sorted
+item	@subfinder
+item	@terms
+item	@invoice
+item	@mileage
+item	@inventory
+item	@findphone
+item	@network
+item	@flashlight
+item	@instruments
+item	@parksign
+item	@fixit
+item	@scenes
+item	@comicstrip
+item	@ask
+item	@share
+item	>email
+item	>message
+item	>whatsapp
+item	none
+item	@medicine
+item	@audiolab
+item	@funny
+item	@fileviewer
+item	@hearing
+item	@myphone
+item	@quick
+item	@parked
+item	@gpsdash
+item	@accident
+item	@colorvision
+item	@procam
+item	@pricelist
+item	@details
+item	@brief
+route	accident
+route	animate
+route	ask
+route	audioclean
+route	audiocompress
+route	audioconvert
+route	audioedit
+route	audiolab
+route	audiomix
+route	audiostudio
+route	audiotags
+route	beatreel
+route	billsplit
+route	brief
+route	cards
+route	cleanup
+route	codes
+route	collage
+route	colorvision
+route	comicstrip
+route	contacts
+route	converter
+route	details
+route	docs
+route	faceemoji
+route	fileviewer
+route	findphone
+route	fitit
+route	fixit
+route	flashlight
+route	funny
+route	gifmaker
+route	gpsdash
+route	hearing
+route	identify
+route	instruments
+route	inventory
+route	invoice
+route	lens
+route	measure
+route	media
+route	medicine
+route	meetingnotes
+route	meme
+route	memory
+route	menu
+route	mileage
+route	myphone
+route	network
+route	parked
+route	parksign
+route	pdfannotate
+route	pdfconvert
+route	pdfform
+route	pdfpages
+route	pdfprotect
+route	pdfredact
+route	pdfsearchable
+route	pdfsign
+route	planner
+route	post
+route	pricecheck
+route	pricelist
+route	pricewatch
+route	procam
+route	quick
+route	receipts
+route	reclaim
+route	ringtone
+route	safety
+route	scancsv
+route	scansort
+route	scenes
+route	scrubber
+route	seeread
+route	share
+route	shrinkphotos
+route	shrinkvideos
+route	sorted
+route	soundboard
+route	speechnotes
+route	sticker
+route	stitch
+route	storage
+route	subfinder
+route	terms
+route	textstudio
+route	texttools
+route	thinking
+route	trailer
+route	translate
+route	untangle
+route	vault
+route	video
+route	videofx
+route	voice
+route	wallet
+route	zipmaker
+tag	O
+tag	size
+tag	sec
+tag	time
+tag	lang
+tag	pg
+tag	n
+tag	spd
+tag	w
+tag	dim
+tag	f
+tag	pw
+tag	num
+tag	plat
+tag	country
+tag	who
+kind	photo
+kind	screenshot
+kind	video
+kind	audio
+kind	pdf
+kind	text
+kind	link
+kind	contact
+kind	sheet
+kind	word
+kind	zip
+kind	other
+mark	receipt
+mark	restaurant-bill
+mark	bill
+mark	invoice
+mark	statement
+mark	expense-sheet
+mark	table
+mark	form
+mark	contract
+mark	letter
+mark	id
+mark	business-card
+mark	menu
+mark	poster
+mark	ticket
+mark	medicine-label
+mark	food-label
+mark	price-tag
+mark	parking-sign
+mark	whiteboard
+mark	handwriting
+mark	list
+mark	timetable
+mark	map
+mark	address
+mark	book-page
+mark	homework
+mark	recipe
+mark	cv
+mark	slides
+mark	writing
+mark	chat
+mark	email
+mark	scam-like
+mark	error
+mark	code
+mark	qr
+mark	person
+mark	animal
+mark	plant
+mark	food
+mark	product
+mark	place
+mark	object
+mark	plain-photo
+mark	speech
+mark	song
+mark	screen-recording
+mark	vertical
+mark	long
+mark	typed-pdf
+mark	scanned-pdf
+mark	locked-pdf
+mark	phone
+mark	web-link
+mark	tracking-number
+mark	event
+mark	question
+mark	message
+mark	same-kind
+mark	same-paper
+mark	mixed
+mark	unsure
+mark	none
+family	photo=photoPdf text=textPdf
+family	photo=shrinkImage video=videoShrink pdf=pdfShrink audio=@audiocompress
+family	photo=readText pdf=pdfText audio=speechText link=pageText
+hands	readText photo text
+hands	pullReceipt photo text
+hands	summarize text text
+hands	shrinkImage photo photo
+hands	stripLocation photo photo
+hands	convertImage photo photo
+hands	businessCard photo none
+hands	calendarEvent text none
+hands	actionItems text text
+hands	hideSensitive photo photo
+hands	cleanText text text
+hands	pullDetails text text
+hands	makeTable text none
+hands	scamCheck text text
+hands	cleanLinks link text
+hands	makeQr text photo
+hands	photoPdf photo pdf
+hands	watermark photo photo
+hands	resizePhoto photo photo
+hands	expenseRow photo text
+hands	addToList photo none
+hands	chatLink text text
+hands	contactQr text photo
+hands	priceCompare photo text
+hands	describe photo text
+hands	enhance photo photo
+hands	passportPhoto photo photo
+hands	identify photo text
+hands	cutout photo photo
+hands	returnBy photo none
+hands	wifiQr photo photo
+hands	videoShrink video video
+hands	videoStill video photo
+hands	videoMute video video
+hands	videoAudio video audio
+hands	stamp photo photo
+hands	videoTrim video video
+hands	videoGif video none
+hands	videoRotate video video
+hands	videoVertical video video
+hands	videoCaptions video video
+hands	speechText audio text
+hands	readAloud text audio
+hands	translate text text
+hands	rewrite text text
+hands	readCode photo text
+hands	pageText link text
+hands	textPdf text pdf
+hands	pdfShrink pdf pdf
+hands	pdfLock pdf pdf
+hands	pdfPages pdf pdf
+hands	pdfText pdf text
+hands	sticker photo photo
+hands	emojiFaces photo photo
+hands	meme photo photo
+hands	emojiMosaic photo photo
+hands	videoSpeed video video
+hands	videoLoop video none
+hands	artFilter photo photo
+hands	voiceChange audio audio
+hands	videoCelebrate video video
+hands	postTo video video
+hands	@pdfsign pdf pdf
+hands	@pdfconvert pdf photo
+hands	@pdfpages pdf pdf
+hands	@docs pdf pdf
+hands	@audioedit audio audio
+hands	@audiomix audio audio
+hands	@audioclean audio audio
+hands	@audioconvert audio audio
+hands	@audiocompress audio audio
+hands	@audiotags audio none
+hands	@ringtone audio none
+hands	@gifmaker photos none
+hands	@zipmaker none none
+hands	@video video video
+hands	@videofx video video
+hands	@trailer video video
+hands	@beatreel video none
+hands	@animate photos video
+hands	@media photo photo
+hands	@scancsv photo none
+hands	@receipts photo none
+hands	@textstudio text text
+hands	@texttools text text
+hands	@collage photos photo
+hands	@stitch photos photo
+hands	@memory none none
+hands	@cleanup none none
+hands	@reclaim none none
+hands	@storage none none
+hands	@contacts none none
+hands	@vault photo none
+hands	@wallet none none
+hands	@pdfform pdf pdf
+hands	@pdfprotect pdf pdf
+hands	@pdfredact pdf pdf
+hands	@pdfannotate pdf pdf
+hands	@pdfsearchable pdf none
+hands	@planner photo none
+hands	@untangle none none
+hands	@thinking none none
+hands	@meetingnotes audio none
+hands	@voice none none
+hands	@seeread photo none
+hands	@menu photo none
+hands	@measure none none
+hands	@pricewatch none none
+hands	@billsplit photo none
+hands	@sorted photo none
+hands	@subfinder none none
+hands	@terms text none
+hands	@invoice none none
+hands	@mileage none none
+hands	@inventory none none
+hands	@findphone none none
+hands	@network none none
+hands	@flashlight none none
+hands	@instruments none none
+hands	@parksign photo none
+hands	@fixit photo none
+hands	@scenes photo none
+hands	@comicstrip photos none
+hands	@ask none none
+hands	@share none none
+hands	>email none none
+hands	>message none none
+hands	>whatsapp none none
+hands	none none none
+hands	@medicine none none
+hands	@audiolab none none
+hands	@funny video none
+hands	@fileviewer none none
+hands	@hearing none none
+hands	@myphone none none
+hands	@quick none none
+hands	@parked none none
+hands	@gpsdash none none
+hands	@accident none none
+hands	@colorvision none none
+hands	@procam none none
+hands	@pricelist none none
+hands	@details none none
+hands	@brief none none
+twin	rewrite @textstudio 3
+twin	actionItems @planner 3
+twin	actionItems @meetingnotes 3
+twin	makeTable @scancsv 3
+twin	pdfLock @pdfprotect 3
+twin	videoGif @gifmaker 3
+twin	priceCompare @pricelist 3
+twin	@animate @beatreel 3
+twin	photoPdf @pdfconvert 3
+twin	summarize @terms 3
+twin	videoTrim @video 3
+twin	pdfPages @pdfpages 3
+twin	stamp @pdfsign 3
+twin	expenseRow makeTable 3
+twin	pullReceipt @receipts 3
+twin	expenseRow @receipts 3
+twin	readAloud speechText 3
+twin	@trailer @animate 3
+twin	@docs photoPdf 3
+twin	textPdf photoPdf 3
+twin	wifiQr makeQr 3
+twin	contactQr makeQr 3
+twin	videoAudio @audioconvert 3
+twin	videoMute videoAudio 6

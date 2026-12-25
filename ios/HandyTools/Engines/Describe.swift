@@ -69,14 +69,14 @@ enum Describe {
         SafetyRules.ready()
         let steps = ids(plan.chain)
         // The full next-update gate (OwnPlan.ask on tenzy-safety-next): the word lists, or the learned "limits or forbids" check when it's on board.
-        let limits = SafetyLimits.fired(said)
+        let limits = SafetyLimits.fired(said, steps)
         guard SafetyGate.shouldAsk(said, steps) || limits else { return .plan(plan) }
         let bad = SafetyGate.blocked(said, steps)
         let name = L(plan.chain.name.isEmpty ? "these steps" : plan.chain.name)
         let q = L("Check this before Tenzy goes on")
         // A not/keep/without word near a planned step's topic (SafetyGate.touches), or the learned check: nothing is highlighted.
         if bad.isEmpty {
-            if limits || SafetyGate.touches(said, steps) { return .ask(Ask(question: q, first: (LF("Yes: %@", name), said), second: ("Keep it as it is", said), plans: (plan, plan), neutral: true)) }
+            if limits || SafetyLimits.anyFired(said) || SafetyGate.touches(said, steps) { return .ask(Ask(question: q, first: (LF("Yes: %@", name), said), second: ("Keep it as it is", said), plans: (plan, plan), neutral: true)) }
             return .ask(Ask(question: q, first: (LF("Yes: %@", name), said), second: ("Say it another way", said), doubt: plan))
         }
         let named = bad.compactMap { b in Block(rawValue: b).map { L($0.title) } ?? (b == ">email" ? L("Email it") : b == ">message" ? L("Send it as a message") : nil) }.joined(separator: ", ")
@@ -335,9 +335,13 @@ extension Chain {
     var ends: ChainKind? { steps.isEmpty ? nil : steps.reduce(startsWith ?? .image) { k, s in s.gives(from: k) ?? s.block.gives } }
 }
 
-/// The learned "limits or forbids something" check (tenzy-safety-next 2a9bd1fe9, OwnPlan.ask = word lists OR this). It needs the from-zero reader's
-/// numbers; until they ship in the app `check` is nil and only the word lists decide. Set `check` where the reader is loaded.
+/// The learned "limits or forbids something" check (OwnPlan.ask = word lists OR this), set by SafetyReader once the reader has loaded. `check`: what it
+/// says is limited touches this plan. `any`: it fired at all (then nothing on the question page is highlighted). nil: the word lists alone decide.
 enum SafetyLimits {
-    nonisolated(unsafe) static var check: ((String) -> Bool)?
-    static func fired(_ words: String) -> Bool { check?(words) ?? false }
+    nonisolated(unsafe) static var check: ((String, [String]) -> Bool)?
+    nonisolated(unsafe) static var any: ((String) -> Bool)?
+    /// Search ranks tools and never asks anything: it reads without the reader (it would cost a moment a keystroke).
+    @TaskLocal static var off = false
+    static func fired(_ words: String, _ steps: [String]) -> Bool { off ? false : check?(words, steps) ?? false }
+    static func anyFired(_ words: String) -> Bool { off ? false : any?(words) ?? false }
 }

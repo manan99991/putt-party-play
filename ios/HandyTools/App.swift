@@ -24,6 +24,7 @@ struct TenzyApp: App {
     init() {
         if Launch.uitest { FreezeWatch.shared.start() }   // the "no freeze" gate: records the worst main-thread stall for the UI test to read
         Diagnostics.shared.start()
+        SafetyReader.start()   // Tenzy's own reader for the safety check, at low priority: the word lists decide until it's there
         ToolNotifications.shared.install()   // so a tapped tool reminder opens that tool
         SmartAlerts.registerBackground()      // "tell me when…" checks, when iPhone grants a background refresh
         MemoryIndex.registerBackground()      // the photo index finishes overnight while the phone charges

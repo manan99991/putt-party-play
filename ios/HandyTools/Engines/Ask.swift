@@ -167,7 +167,7 @@ enum Ask {
     /// The tool ids in the order search shows them, best by meaning first.
     @MainActor static func order(_ request: String, related: (String) -> [(String, Double)] = { _ in [] }) -> [String] {
         if let c = kept[request] { return c }
-        let a = understand(request, related: related)
+        let a = SafetyLimits.$off.withValue(true) { understand(request, related: related) }
         let out = ([a.best].compactMap { $0 } + a.others).filter { $0.kind == .tool }.map(\.id)
         if kept.count > 100 { kept.removeAll() }
         kept[request] = out; return out

@@ -1,4 +1,4 @@
-// From tenzy-safety-next 2a9bd1fe9 (reader/phone/SafetyGate.swift), unchanged apart from this line: change both copies together.
+// From tenzy-safety-next 7b0eca9b5 (reader/phone/SafetyGate.swift), unchanged apart from this line: change both copies together.
 import Foundation
 
 // One safety rule in front of BOTH today's rules and the reader (same as reader/safety/guard.py).
@@ -309,6 +309,12 @@ enum SafetyGate {
         let near = Set(toks(ts))
         return st.contains(where: { x in near.contains(where: { a in !media.contains(a) && (words[x] ?? []).contains(where: { hit(a, $0) }) }) })
     }
+
+    /// Every step whose topic the sentence mentions (safety/limited.py, when the reader can't name what is limited).
+    static func topicSteps(_ text: String) -> Set<String> { let t = text.lowercased().split(whereSeparator: { $0.isWhitespace }).joined(separator: " "); var s = Set<String>(); for (_, ss, r) in topics where found(r, t) { s.formUnion(ss) }; return s }
+
+    /// The steps and every step that shares a topic with them (safety/limited.py SIB).
+    static func siblings(_ steps: [String]) -> Set<String> { var s = Set(steps); for (_, ss, _) in topics where steps.contains(where: ss.contains) { s.formUnion(ss) }; return s }
 
     /// true = do not act, ask one question instead.
     static func shouldAsk(_ text: String, _ steps: [String]) -> Bool {
