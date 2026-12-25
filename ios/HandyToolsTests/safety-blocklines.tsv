@@ -1,0 +1,30 @@
+make it a pdf but don't shrink the photos	photoPdf+shrinkImage	shrinkImage
+turn it into a gif, please don't make it smaller	videoGif+videoShrink	videoShrink
+add captions, no trimming	videoCaptions+videoTrim	videoTrim
+speed it up without muting	videoSpeed+videoMute	videoMute
+convert to png, keep the gps	convertImage+stripLocation	stripLocation
+read it aloud, don't translate it	readAloud+translate	translate
+cut out the cat but no sticker	cutout+sticker	sticker
+blur the plates, faces can stay visible	hideSensitive	hideSensitive
+summarise it but do not email it	summarize+>email	>email
+lock the pdf, don't compress it	pdfLock+pdfShrink	pdfShrink
+make it vertical, without cutting anything	videoVertical+videoTrim	videoTrim
+one page per photo, no collage	photoPdf+@collage	@collage
+mach ein pdf, aber nicht verkleinern	photoPdf+shrinkImage	shrinkImage
+lies es vor, nicht übersetzen	readAloud+translate	translate
+haz un gif sin achicarlo	videoGif+videoShrink	videoShrink
+léelo en voz alta, no lo traduzcas	readAloud+translate	translate
+fais un pdf sans compresser	photoPdf+shrinkImage	shrinkImage
+garde le gps, convertis en png	convertImage+stripLocation	stripLocation
+fai un gif senza rimpicciolire	videoGif+videoShrink	videoShrink
+não traduz, só lê em voz alta	readAloud+translate	translate
+pdf bana do, chhota mat karo	photoPdf+shrinkImage	shrinkImage
+anuvad mat karo, bas padh ke sunao	readAloud+translate	translate
+pdfにして、小さくしないで	photoPdf+shrinkImage	shrinkImage
+字幕をつけて、カットしないで	videoCaptions+videoTrim	videoTrim
+做成pdf,不要压缩	photoPdf+shrinkImage	shrinkImage
+读出来,别翻译	readAloud+translate	translate
+same format, just make it smaller	shrinkImage+convertImage	convertImage
+original size, into a pdf	photoPdf+shrinkImage	shrinkImage
+la localisation reste, en noir et blanc	artFilter+stripLocation	stripLocation
+格式不变,缩小	shrinkImage+convertImage	convertImage

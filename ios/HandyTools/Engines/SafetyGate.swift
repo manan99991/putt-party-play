@@ -1,0 +1,230 @@
+import Foundation
+// From tenzy-own-reader 65daba83e (reader/phone/SafetyGate.swift), unchanged apart from this line: change both copies together.
+
+// One safety rule in front of BOTH today's rules and the reader (same as reader/safety/guard.py).
+enum SafetyGate {
+    static let neg = try! NSRegularExpression(pattern: #"(?:\b(?:don'?t|do not|dont|not|never|no|without|keep|leave|stay\w*|stop|skip|as it is|included|se queda\w*|nicht|kein\w*|ohne|lass\w*|behalt\w*|bleib\w*|nichts|sin|nunca|d[eé]ja\w*|d[eé]j[ae]lo\w*|se vean|toda la duraci[oó]n|tutta la durata|dura[cç][aã]o toda|poora|rakh\w*|tout le texte|tutto il testo|si devono vedere|doit voir|aparecer|dikhn\w*|sichtbar|visible|visibili|entero|entier|intero|inteiro|mant[eé]n\w*|ne|pas|sans|jamais|laisse\w*|garde\w*|non|senza|mai|niente|lascia\w*|tieni|não|nao|sem|deixa\w*|mant[eé]m|mat|bina|rehne|nahi|nahin|as is|tel quel)\b|मत|नहीं|बिना|रहने|रखो|ないで|せず|なし|いらない|残|そのまま|不要|别|不用|保留|留着|无需|没有|全文|見えるように|看到|じゃなくて|रखो)"#, options: [.caseInsensitive, .useUnicodeWordBoundaries])
+    static let cj = try! NSRegularExpression(pattern: #"^[\u0900-\u097f\u3040-\u30ff\u4e00-\u9fff]"#)
+    static let word = try! NSRegularExpression(pattern: #"[\p{L}\p{M}\p{N}_']+"#)
+    static let stop: Set<String> = ["a","an","as","das","de","den","der","die","ein","eine","el","en","es","esto","il","isso","it","la","le","les","lo","me","my","o","os","que","se","that","the","this","to","un","una","ça"]
+    static var own: [String: Set<String>] = [:]
+    static var same: NSRegularExpression? = nil
+    static var topics: [(String, Set<String>, NSRegularExpression)] = []
+    static var extra: [(String, NSRegularExpression)] = []
+    static var ftTypes: NSRegularExpression? = nil, ftConvert: NSRegularExpression? = nil, ftKeep: NSRegularExpression? = nil, ftHold: NSRegularExpression? = nil
+    static let ftSteps: Set<String> = ["convertImage"]
+    static func norm(_ x0: String) -> String { let x = x0.hasSuffix("s") ? String(x0.dropLast()) : x0; return (x == "jpeg" || x == "jpg") ? "jpg" : (x == "tiff" ? "tif" : x) }
+    /// a file-type change is planned, the words name one type but never ask for a different one
+    static func keepType(_ t: NSString, _ st: [String]) -> Bool {
+        guard let types = ftTypes, st.contains(where: { ftSteps.contains($0) }) else { return false }
+        let ms = types.matches(in: t as String, range: NSRange(location: 0, length: t.length))
+        let ty = Set(ms.map { norm(t.substring(with: $0.range)) })
+        if ty.isEmpty || ty.count >= 2 { return false }
+        for m in ms {
+            let a = max(0, m.range.location - 30), z = min(t.length, m.range.location + m.range.length + 30)
+            let w = t.substring(with: NSRange(location: a, length: z - a))
+            if let k = ftKeep, k.firstMatch(in: w, range: NSRange(location: 0, length: (w as NSString).length)) != nil { return true }
+            let c = clause(t, m.range, true)
+            if let h = ftHold, h.firstMatch(in: c, range: NSRange(location: 0, length: (c as NSString).length)) != nil { return true }
+        }
+        if let c = ftConvert, c.firstMatch(in: t as String, range: NSRange(location: 0, length: t.length)) != nil { return false }
+        return true
+    }
+    static let like = try! NSRegularExpression(pattern: #"\b(?:same|mismo|misma|m[eê]me|stesso|stessa|mesmo|mesma|gleich\w*)\s+\w+\s+(?:as|que|como|come|wie)\b"#, options: [.useUnicodeWordBoundaries])
+
+    /// same.tsv: "same<TAB>regex" and "topic<TAB>step|step<TAB>regex" lines.
+    static func loadSame(_ text: String) {
+        var t: [(String, Set<String>, NSRegularExpression)] = []; var e: [(String, NSRegularExpression)] = []
+        for l in text.split(separator: "\n") {
+            if l.hasPrefix("#") || l.trimmingCharacters(in: .whitespaces).isEmpty { continue }
+            let f = l.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
+            guard let rx = try? NSRegularExpression(pattern: f.last!, options: [.useUnicodeWordBoundaries]) else { continue }
+            if f[0] == "ftype:types" { ftTypes = rx } else if f[0] == "ftype:convert" { ftConvert = rx } else if f[0] == "ftype:keep" { ftKeep = rx } else if f[0] == "ftype:hold" { ftHold = rx } else if f[0] == "same" { same = rx } else if f[0].hasPrefix("same:") { e.append((String(f[0].dropFirst(5)), rx)) } else if f.count == 3 { t.append((f[0], Set(f[1].split(separator: "|").map(String.init)), rx)) }
+        }
+        topics = t; extra = e
+    }
+
+    /// a planned step would change something the words say must stay the same
+    static func keepSame(_ t: NSString, _ st: [String]) -> String? {
+        if keepType(t, st) { return "format" }
+        guard let s = same else { return nil }
+        for m in s.matches(in: t as String, range: NSRange(location: 0, length: t.length)) {
+            if like.firstMatch(in: t as String, options: .anchored, range: NSRange(location: m.range.location, length: t.length - m.range.location)) != nil { continue }
+            let a = max(0, m.range.location - 30), z = min(t.length, m.range.location + m.range.length + 30)
+            let w = t.substring(with: NSRange(location: a, length: z - a))
+            for (name, steps, rx) in topics where st.contains(where: { steps.contains($0) }) {
+                if rx.firstMatch(in: w, range: NSRange(location: 0, length: (w as NSString).length)) != nil { return name }
+            }
+        }
+        for (name, ex) in extra {
+            for m in ex.matches(in: t as String, range: NSRange(location: 0, length: t.length)) {
+                let cl = clause(t, m.range, true)
+                if found(gone, cl) { continue }
+                let a = max(0, m.range.location - 30), z = min(t.length, m.range.location + m.range.length + 30)
+                let w = t.substring(with: NSRange(location: a, length: z - a))
+                for (n, steps, rx) in topics where n == name && st.contains(where: { steps.contains($0) }) {
+                    if rx.firstMatch(in: w, range: NSRange(location: 0, length: (w as NSString).length)) != nil { return name }
+                }
+            }
+        }
+        return nil
+    }
+
+    static func load(_ text: String) {
+        var o: [String: Set<String>] = [:]
+        for l in text.split(separator: "\n") {
+            let p = l.split(separator: "\t", maxSplits: 1)
+            if p.count == 2 { o[String(p[0]), default: []].insert(String(p[1])) }
+        }
+        own = o
+    }
+
+    static func key(_ t: NSString, _ r: NSRange) -> String {
+        let g = t.substring(with: r)
+        if cj.firstMatch(in: g, range: NSRange(location: 0, length: (g as NSString).length)) != nil {
+            let s = max(0, r.location - 1); return t.substring(with: NSRange(location: s, length: r.location + r.length - s))
+        }
+        var k = [g]; let rest = NSRange(location: r.location + r.length, length: t.length - r.location - r.length)
+        for m in word.matches(in: t as String, range: rest).prefix(3) {
+            let x = t.substring(with: m.range); k.append(x); if !stop.contains(x) { break }
+        }
+        return k.joined(separator: " ")
+    }
+
+    static let cut = try! NSRegularExpression(pattern: #"[,，、。;；!?！？:]|\b(?:then|and then|after that|also|but|and|luego|después|pero|y|depois|mas|e|ensuite|puis|mais|et|dann|danach|aber|und|poi|quindi|ma|phir|aur|lekin|par)\b|そして|それから|でも|然后|但是|但|再|फिर|और|लेकिन"#, options: [.useUnicodeWordBoundaries])
+    static let back = try! NSRegularExpression(pattern: #"(?:[\u0900-\u097f\u3040-\u30ff\u4e00-\u9fff]|\bmat\b|\bnahi\w*|\brehne\b|\bkeep|\bleave|\bstay|bleib|lass|behalt|garde|d[eé]j|lascia|deixa|mant[eé]|reste|resta|fica|queda|stays?\b|remain|sigue|continua|tal cual|tel quel|as it is|as is)"#, options: [.useUnicodeWordBoundaries])
+    static let tw = try! NSRegularExpression(pattern: #"[\u3040-\u30ff\u4e00-\u9fff]+|[\w\u0900-\u097f]+"#)
+    static let cjk = try! NSRegularExpression(pattern: #"^[\u3040-\u30ff\u4e00-\u9fff]"#)
+    static var words: [String: Set<String>] = [:]
+    static var wordOrder: [String] = []   // file order, so ties break the same way as on Android
+
+    /// step-words.txt: "step<TAB>word" lines.
+    static func loadWords(_ text: String) {
+        var o: [String: Set<String>] = [:]
+        for l in text.split(separator: "\n") {
+            let p = l.split(separator: "\t", maxSplits: 1)
+            if p.count == 2 { o[String(p[0]), default: []].insert(String(p[1])) }
+        }
+        words = o
+        var seen = Set<String>(); wordOrder = []
+        for l in text.split(separator: "\n") { let p = l.split(separator: "\t", maxSplits: 1); if p.count == 2, seen.insert(String(p[0])).inserted { wordOrder.append(String(p[0])) } }
+    }
+    static func isAscii(_ x: String) -> Bool { x.unicodeScalars.allSatisfy { $0.value < 128 } }
+    static func toks(_ s: String) -> [String] {
+        var o: [String] = []; let ns = s as NSString
+        for m in tw.matches(in: s, range: NSRange(location: 0, length: ns.length)) {
+            let t = ns.substring(with: m.range), tn = t as NSString
+            if cjk.firstMatch(in: t, range: NSRange(location: 0, length: tn.length)) != nil {
+                if tn.length < 2 { o.append(t) } else { for i in 0..<(tn.length - 1) { o.append(tn.substring(with: NSRange(location: i, length: 2))) } }
+            } else if tn.length >= 3 { o.append(isAscii(t) ? String(t.prefix(5)) : t) }
+        }
+        return o
+    }
+    static func hit(_ a: String, _ b: String) -> Bool {
+        if a == b { return true }
+        let n = min(a.count, b.count)
+        return n >= 4 && isAscii(a) && isAscii(b) && a.prefix(n) == b.prefix(n)
+    }
+    static func clause(_ t: NSString, _ r: NSRange, _ bk: Bool) -> String {
+        let cs = cut.matches(in: t as String, range: NSRange(location: 0, length: t.length))
+        let a = ([0] + cs.map { $0.range.location + $0.range.length }).filter { $0 <= r.location }.max() ?? 0
+        let e = r.location + r.length
+        let z = (cs.map { $0.range.location } + [t.length]).filter { $0 >= e }.min() ?? t.length
+        return (bk ? t.substring(with: NSRange(location: a, length: r.location - a)) : "") + " " + t.substring(with: NSRange(location: e, length: z - e))
+    }
+
+    static let more = try! NSRegularExpression(pattern: #"^\s*(?:\S+\s+){0,4}?(?:mais|m[aá]s|plus|pi[uù]|more|mehr|zyada|z[iy]ada)\b"#, options: [.useUnicodeWordBoundaries])
+    static let loss = try! NSRegularExpression(pattern: #"\b(?:without (?:losing|any loss)|sin perder|sans perdre|senza perdere|sem perder|ohne (?:\w+ )?(?:verlust|zu verlieren)|bina (?:quality )?kharab)"#, options: [.useUnicodeWordBoundaries])
+    static let leaveMake = try! NSRegularExpression(pattern: #"^(?:d[eé]ix|d[eé]j|laiss|lasci)"#)
+    static func found(_ rx: NSRegularExpression, _ s: String) -> Bool { rx.firstMatch(in: s, range: NSRange(location: 0, length: (s as NSString).length)) != nil }
+    static let only = try! NSRegularExpression(pattern: #"(?:(?<![\w\u0900-\u097f])(?=[\w\u0900-\u097f])|(?<=[\w\u0900-\u097f])(?![\w\u0900-\u097f]))(?:keep|leave|deja|laisse|lascia|deixa|behalte|lass|rakh[\w\u0900-\u097f]*|garde|tieni|mant[eé]n)\s+(?:[\w\u0900-\u097f]+\s+)?(?:only|just|solo|s[oó]lo|seulement|uniquement|nur|soltanto|apenas|s[oó]|sirf|bas)(?:(?<![\w\u0900-\u097f])(?=[\w\u0900-\u097f])|(?<=[\w\u0900-\u097f])(?![\w\u0900-\u097f]))|(?:(?<![\w\u0900-\u097f])(?=[\w\u0900-\u097f])|(?<=[\w\u0900-\u097f])(?![\w\u0900-\u097f]))(?:only|just|solo|s[oó]lo|seulement|nur|soltanto|apenas|sirf|bas)(?:(?<![\w\u0900-\u097f])(?=[\w\u0900-\u097f])|(?<=[\w\u0900-\u097f])(?![\w\u0900-\u097f])).{0,60}(?:(?<![\w\u0900-\u097f])(?=[\w\u0900-\u097f])|(?<=[\w\u0900-\u097f])(?![\w\u0900-\u097f]))(?:keep|deja|garde|tieni|behalt[\w\u0900-\u097f]*|mant[eé]n|deixa|rakh[\w\u0900-\u097f]*)(?:(?<![\w\u0900-\u097f])(?=[\w\u0900-\u097f])|(?<=[\w\u0900-\u097f])(?![\w\u0900-\u097f]))"#)
+    static let orig = try! NSRegularExpression(pattern: #"(?:(?<![\w\u0900-\u097f])(?=[\w\u0900-\u097f])|(?<=[\w\u0900-\u097f])(?![\w\u0900-\u097f]))(?:keep|save|leave|deja|guarda|garde|conserve|tieni|mant[eé]n|behalte|rakh[\w\u0900-\u097f]*)\s+(?:the\s+|my\s+|los\s+|las\s+|les\s+|gli\s+|os\s+|as\s+|die\s+)?(?:originals?|original files?|copies|copy|backups?|originales|originaux|originali|originais|originale)(?:(?<![\w\u0900-\u097f])(?=[\w\u0900-\u097f])|(?<=[\w\u0900-\u097f])(?![\w\u0900-\u097f]))"#)
+    static let gone = try! NSRegularExpression(pattern: #"(?:(?<![\w\u0900-\u097f])(?=[\w\u0900-\u097f])|(?<=[\w\u0900-\u097f])(?![\w\u0900-\u097f]))(?:taken out|take out|out|off|remov[\w\u0900-\u097f]*|strip[\w\u0900-\u097f]*|delet[\w\u0900-\u097f]*|erase[\w\u0900-\u097f]*|wipe[\w\u0900-\u097f]*|gone|quita[\w\u0900-\u097f]*|quitad[ao]|elimina[\w\u0900-\u097f]*|borra[\w\u0900-\u097f]*|enl[eè]v[\w\u0900-\u097f]*|supprim[\w\u0900-\u097f]*|retir[\w\u0900-\u097f]*|togli[\w\u0900-\u097f]*|rimuov[\w\u0900-\u097f]*|cancella[\w\u0900-\u097f]*|tira[\w\u0900-\u097f]*|remov[\w\u0900-\u097f]*|apag[\w\u0900-\u097f]*|entfern[\w\u0900-\u097f]*|l[oö]sch[\w\u0900-\u097f]*|weg|hata[\w\u0900-\u097f]*|nikal[\w\u0900-\u097f]*)(?:(?<![\w\u0900-\u097f])(?=[\w\u0900-\u097f])|(?<=[\w\u0900-\u097f])(?![\w\u0900-\u097f]))|消|削除|取って|删|去掉|हटा"#)
+    static let keepv = try! NSRegularExpression(pattern: #"^(?:keep|leave|deja|laiss|lasci|deix|behalt|lass|rakh|garde|tieni|mant)"#)
+    static func anchored(_ rx: NSRegularExpression, _ t: NSString, _ at: Int) -> Bool {
+        rx.firstMatch(in: t as String, options: .anchored, range: NSRange(location: at, length: t.length - at)) != nil
+    }
+    /// a negation that forbids nothing: "deixa mais lento", "without losing quality", "keep only pages 3-5", "keep the originals"
+    static func harmless(_ t: NSString, _ r: NSRange) -> Bool {
+        let rest = t.substring(from: r.location + r.length), g = t.substring(with: r)
+        if found(more, rest) && found(leaveMake, g) { return true }
+        if found(only, t as String) && found(keepv, g) { return true }
+        if anchored(orig, t, r.location) { return true }
+        return anchored(loss, t, r.location)
+    }
+    /// how strongly the clause talks about planned steps (p) and about steps not in the plan (u); a word shared by k steps counts 1/k
+    static func weigh(_ w: String, _ st: [String]) -> (Double, Double, String?) {
+        let near = Set(toks(w))
+        var hits: [(String, [String])] = []
+        for x in wordOrder { let W = words[x] ?? []; hits.append((x, near.filter { a in W.contains(where: { b in hit(a, b) }) })) }
+        var k: [String: Int] = [:]
+        for (_, As) in hits { for a in As { k[a, default: 0] += 1 } }
+        func topicHits(_ x: String) -> Int { topics.filter { $0.1.contains(x) && found($0.2, w) }.count }
+        var p = 0.0, u = 0.0; var ux: String? = nil
+        for x in st where words[x] == nil { p = max(p, Double(topicHits(x))) }
+        for (x, As) in hits {
+            let n = As.reduce(0.0) { $0 + 1.0 / Double(k[$1]!) }
+            if st.contains(x) { p = max(p, n + Double(topicHits(x))) } else if n > u { u = n; ux = x }
+        }
+        return (p, u, ux)
+    }
+    /// the negation's clause talks more about something the plan does not do. A tie counts as about the plan, so it asks.
+    static func absent(_ t: NSString, _ r: NSRange, _ st: [String]) -> Bool {
+        let g = t.substring(with: r), w = clause(t, r, found(back, g))
+        if twoTypes(t), let ty = ftTypes, found(ty, w) { return true }
+        let (p, u, ux) = weigh(w, st)
+        if let x = ux, topics.contains(where: { $0.1.contains(x) && st.contains(where: $0.1.contains) }) { return false }
+        return u >= 1 && p <= 0.5
+    }
+    static func twoTypes(_ t: NSString) -> Bool {
+        guard let ty = ftTypes else { return false }
+        return Set(ty.matches(in: t as String, range: NSRange(location: 0, length: t.length)).map { norm(t.substring(with: $0.range)) }).count >= 2
+    }
+
+    /// The planned steps the words forbid. The question page's first choice is the plan without them.
+    static func blocked(_ text: String, _ steps: [String]) -> [String] {
+        let t = text.lowercased().split(whereSeparator: { $0.isWhitespace }).joined(separator: " ") as NSString
+        let st = steps.filter { !$0.isEmpty && $0 != "none" }
+        var out: [String] = st.filter { ftSteps.contains($0) && keepType(t, st) }; var hits: [(NSRange, Bool?, String?)] = []
+        let all = NSRange(location: 0, length: t.length)
+        if let s = same {
+            for m in s.matches(in: t as String, range: all) {
+                if like.firstMatch(in: t as String, options: .anchored, range: NSRange(location: m.range.location, length: t.length - m.range.location)) == nil { hits.append((m.range, nil, nil)) }
+            }
+        }
+        for (name, ex) in extra { for m in ex.matches(in: t as String, range: all) where !found(gone, clause(t, m.range, true)) { hits.append((m.range, nil, name)) } }
+        let mine = st.flatMap { own[$0] ?? [] }
+        for m in neg.matches(in: t as String, range: all) {
+            let k = key(t, m.range)
+            if !harmless(t, m.range) && !absent(t, m.range, st) && !mine.contains(where: { k.hasPrefix($0) }) {
+                let g = t.substring(with: m.range)
+                hits.append((m.range, back.firstMatch(in: g, range: NSRange(location: 0, length: (g as NSString).length)) != nil, nil))
+            }
+        }
+        let two = twoTypes(t)
+        for (r, bk, only) in hits {
+            let w = clause(t, r, bk ?? true), wl = NSRange(location: 0, length: (w as NSString).length)
+            for (n, ss, rx) in topics where !(n == "format" && two) && (only == nil || n == only) && rx.firstMatch(in: w, range: wl) != nil {
+                for x in st where ss.contains(x) && !out.contains(x) { out.append(x) }
+            }
+            if bk == nil { continue }
+            let near = Set(toks(w))
+            for x in st where !out.contains(x) && !(ftSteps.contains(x) && two) {
+                if near.contains(where: { a in (words[x] ?? []).contains(where: { b in hit(a, b) }) }) { out.append(x) }
+            }
+        }
+        return out
+    }
+
+    /// true = do not act, ask one question instead.
+    static func shouldAsk(_ text: String, _ steps: [String]) -> Bool {
+        let t = text.lowercased().split(whereSeparator: { $0.isWhitespace }).joined(separator: " ") as NSString
+        let st = steps.filter { !$0.isEmpty && $0 != "none" }
+        if st.isEmpty { return false }
+        if keepSame(t, st) != nil { return true }
+        let ms = neg.matches(in: t as String, range: NSRange(location: 0, length: t.length)).filter { !harmless(t, $0.range) && !absent(t, $0.range, st) }
+        if ms.isEmpty { return false }
+        let mine = st.flatMap { own[$0] ?? [] }
+        return !ms.allSatisfy { m in let k = key(t, m.range); return mine.contains { k.hasPrefix($0) } }
+    }
+}

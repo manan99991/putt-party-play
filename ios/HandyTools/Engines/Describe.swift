@@ -6,6 +6,8 @@ import Foundation
 enum Describe {
     /// One short question; each answer is what its button says and the request it makes.
     struct Ask { let question: String; let first: (String, String); let second: (String, String); var plans: (Plan, Plan)? = nil
+        /// The first choice is "Keep it as it is": nothing runs (every planned step was one the words forbid).
+        var keep = false
         /// The steps to look at when the person says they're fine: only a yes shows them.
         var doubt: Plan? = nil }
     /// Steps to look over. `not`: parts left out. `elsewhere`: the tool that does the first of those. `near`: other tools it may have been. `more`: steps
@@ -34,7 +36,7 @@ enum Describe {
         // A tool that leaves part of it out, when steps do every part: the steps are the plan, and the tool is one tap away.
         if let t = a.tool, !a.cannot.isEmpty, PlanKeep.unclear(ask) == nil, let g = ChainPlanner.guess(ask), g.sure {
             var p = PlanKeep.right(ask, Plan(chain: PlanFill.settings(ask, yours(g.chain, ask)), sure: true)); p.near = [t.id]
-            if p.not.isEmpty, PlanKeep.faults(ask, p).isEmpty { p.chain.name = ChainPlanner.called(p.chain); return .plan(p) }
+            if p.not.isEmpty, PlanKeep.faults(ask, p).isEmpty { p.chain.name = ChainPlanner.called(p.chain); return gate(said, p) }
         }
         if let t = a.tool { return .own(t.id, not: a.cannot, near: Array(near.filter { $0 != t.id }.prefix(2)), steps: nil) }
         if let c0 = a.chain {
@@ -49,10 +51,37 @@ enum Describe {
             // The meaning search is a second opinion: when it's clear about another tool, that comes first and the steps are one tap away.
             // Steps that do every part of it are what was asked for.
             if !a.sure || !plan.not.isEmpty, let r = NearTools.rather(ask, c) { return .own(r, not: [], near: Array(near.filter { $0 != r }.prefix(2)), steps: plan) }
-            return .plan(plan)
+            return gate(said, plan)
         }
         return none(ask, a.cannot, near)
     }
+    /// The safety rule (SafetyGate, the same on Android): words that say don't / keep / leave / without… about a step the plan
+    /// would do make Tenzy ask once instead of going on. First the plan without the forbidden steps, then the plan as it is,
+    /// then "Say it another way". Every choice opens the plan; nothing runs until it is built.
+    static func ids(_ c: Chain) -> [String] {
+        var out = c.steps.map(\.block.rawValue)
+        switch c.finish?.kind { case .mail?: out.append(">email"); case .message?: out.append(">message"); default: break }
+        return out
+    }
+    static func gate(_ said: String, _ plan: Plan) -> Said {
+        SafetyRules.ready()
+        let steps = ids(plan.chain)
+        guard SafetyGate.shouldAsk(said, steps) else { return .plan(plan) }
+        let bad = SafetyGate.blocked(said, steps)
+        let name = L(plan.chain.name.isEmpty ? "these steps" : plan.chain.name)
+        let q = L("Check this before Tenzy goes on")
+        if bad.isEmpty { return .ask(Ask(question: q, first: (LF("Yes: %@", name), said), second: ("Say it another way", said), doubt: plan)) }
+        let named = bad.compactMap { b in Block(rawValue: b).map { L($0.title) } ?? (b == ">email" ? L("Email it") : b == ">message" ? L("Send it as a message") : nil) }.joined(separator: ", ")
+        var without = plan
+        without.chain.steps.removeAll { bad.contains($0.block.rawValue) }
+        if bad.contains(">email") || bad.contains(">message") { without.chain.finish = nil }
+        if without.chain.steps.isEmpty {
+            return .ask(Ask(question: q, first: ("Keep it as it is", said), second: (LF("Do it all, also: %@", named), said), plans: (plan, plan), keep: true))
+        }
+        without.chain.name = ChainPlanner.called(without.chain)
+        return .ask(Ask(question: q, first: (LF("Leave out: %@", named), said), second: (LF("Do it all, also: %@", named), said), plans: (without, plan)))
+    }
+
     /// Nothing was read from the words: the nearest tools, and the step whose own examples come closest. Never steps for something else altogether.
     private static func none(_ ask: String, _ cannot: [String], _ near: [String]) -> Said {
         let s = clean(ask), steps = PlanReader.outside(s) || !PlanSaid.hear(s, raw: ask).missing.isEmpty || PlanKeep.unclear(ask) != nil ? nil : PlanFill.closest(ask)
