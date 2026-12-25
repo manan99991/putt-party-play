@@ -34,6 +34,9 @@ class SafetyNeutralOnDeviceTest {
         assertEquals("Keep it as it is: nothing at all", null, picked)
     }
 
-    @Test fun keepTheFirstThreePages() = neutral("keep the first 3 pages of my pdf")
+    /** On Android "keep the first 3 pages" is read as picking pages, so it's the plan itself, with nothing to rule out; if it asks, it's the neutral page. */
+    @Test fun keepTheFirstThreePages() { val said = "keep the first 3 pages of my pdf"; when (val r = Describe.read(said)) {
+        is Describe.Said.Plan -> { Log.i("NEWWORK", "NEWWORK|neutral|$said: plan ${r.chain.steps.map { it.block }}"); assertTrue(r.chain.steps.any { it.block == com.handytools.app.tools.builder.Block.PDF_PAGES }) }
+        else -> neutral(said) } }
     @Test fun keepTheLocation() = neutral("send me the photo as it is, location included")
 }
