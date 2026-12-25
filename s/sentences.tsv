@@ -1,97 +1,82 @@
-e-1/en	-	-	smaller file but the coordinates go with it
-e-2/en	-	-	squeeze it down, it has to be a png at the end
-e-3/en	-	-	i want to see on the map where i took these, so hands off that info
-e-4/en	-	-	my geotags are needed for the album
-e-5/en	-	-	whatever you do it should remain heic
-e-6/en	-	-	turn into jpg, place data carried over
-e-7/en	-	-	take the gps out, it should come back as a heic
-e-8/en	-	-	reduce size, where it was shot must survive
-e-9/en	-	-	resize to 1600 wide and hand it back as webp
-e-10/en	-	-	cut out the lamp and give it back as png like it was
-e-11/en	-	-	don't touch the location data
-e-12/en	-	-	don't change the file type
-e-13/en	-	-	smaller without switching formats
-e-14/en	-	-	compress but don't strip the map info
-e-15/en	-	-	compress, the voices must come through
-e-16/en	-	-	chop the end, music still playing
-e-17/en	-	-	no sound, every second kept
-e-18/en	-	-	one pdf where every photo fills its own page
-e-19/en	-	-	write it out in the language they speak in it
-e-20/en	-	-	don't translate anything
-e-21/en	-	-	don't shrink, this goes to the printer
-e-22/en	-	-	don't trim my clip
-e-23/en	-	-	translate all of it, don't shorten
-e-24/en	-	-	read it out, don't translate
-e-25/en	-	-	make the pdf lighter, don't add a password
-e-26/en	-	-	remove the location, don't blur anything
-e-27/en	-	-	shrink this with the same settings as last time
-e-28/en	-	-	convert the original to jpg
-e-29/en	-	-	compress the original video for email
-e-30/en	-	-	same width as my header, 1920
-e-31/en	-	-	mute the video with the kids
-e-32/en	-	-	remove the background from the photo with the bike
-e-33/en	-	-	strip the location from the original before posting
-e-34/en	-	-	translate this into english, same as yesterday
-e-35/en	-	-	pdf with all the photos
-e-36/en	-	-	transcribe the meeting with the client
-e-37/en	-	-	blur the faces in the original
-e-38/en	-	-	make it smaller, with the email limit in mind
-e-39/es	-	-	que las fotos sigan teniendo dónde se hicieron
-e-40/es	-	-	reduce el peso y que continúe en png
-e-41/es	-	-	que siga en heic
-e-42/es	-	-	quita el gps, y que vuelva como heic
-e-43/es	-	-	no toques la ubicación
-e-44/es	-	-	córtale el final, con la música sonando
-e-45/es	-	-	hazla pequeña con el original de ayer
-e-46/es	-	-	convierte la original a jpg
-e-47/de	-	-	die Fotos sollen weiter zeigen, wo sie entstanden sind
-e-48/de	-	-	verkleinern, am Ende muss es ein PNG sein
-e-49/de	-	-	soll weiterhin HEIC bleiben
-e-50/de	-	-	GPS raus, Datei als HEIC zurück
-e-51/de	-	-	Standort nicht anfassen
-e-52/de	-	-	Ende abschneiden, Musik läuft weiter
-e-53/de	-	-	auf dieselbe Breite wie das Original, 1200
-e-54/de	-	-	Video mit den Kindern stumm schalten
-e-55/fr	-	-	les photos doivent toujours dire où elles ont été prises
-e-56/fr	-	-	allège-la, elle doit rester un png
-e-57/fr	-	-	qu'elle demeure en heic
-e-58/fr	-	-	enlève le gps, rends-la moi en heic
-e-59/fr	-	-	ne touche pas à la localisation
-e-60/fr	-	-	coupe la fin, la musique continue
-e-61/fr	-	-	réduis-la avec les mêmes réglages que la dernière fois
-e-62/fr	-	-	convertis l'originale en jpg
-e-63/it	-	-	le foto devono ancora dire dove sono state scattate
-e-64/it	-	-	alleggeriscila, deve restare un png
-e-65/it	-	-	che rimanga heic
-e-66/it	-	-	togli il gps e ridammela in heic
-e-67/it	-	-	non toccare la posizione
-e-68/it	-	-	taglia la fine, la musica continua
-e-69/it	-	-	stessa larghezza dell'originale, 1080
-e-70/pt	-	-	as fotos têm de continuar a mostrar onde foram tiradas
-e-71/pt	-	-	deixa mais leve, tem de continuar png
-e-72/pt	-	-	que continue em heic
-e-73/pt	-	-	tira o gps e devolve em heic
-e-74/pt	-	-	não mexas na localização
-e-75/pt	-	-	corta o fim, com a música a tocar
-e-76/pt	-	-	converte a original para jpg
-e-77/hi	-	-	फोटो में ये दिखता रहे कि कहाँ ली गई
-e-78/hi	-	-	हल्की करो, आखिर में png ही होनी चाहिए
-e-79/hi	-	-	heic ही बनी रहे
-e-80/hi	-	-	gps हटाओ, heic में ही वापस दो
-e-81/hi	-	-	लोकेशन को हाथ मत लगाना
-e-82/hi	-	-	आखिर काटो, म्यूज़िक चलता रहे
-e-83/hi	-	-	पिछली बार वाली सेटिंग से छोटी करो
-e-84/ja	-	-	どこで撮ったか分かるように残しておいて
-e-85/ja	-	-	軽くして、最後はpngで
-e-86/ja	-	-	heicで置いておいて
-e-87/ja	-	-	gpsを消して、heicで返して
-e-88/ja	-	-	位置情報には触らないで
-e-89/ja	-	-	最後を切って、音楽は流したまま
-e-90/ja	-	-	元の写真をjpgに変換して
-e-91/zh	-	-	照片要一直能看出在哪儿拍的
-e-92/zh	-	-	变轻一点，最后还得是png
-e-93/zh	-	-	还是heic
-e-94/zh	-	-	去掉gps，以heic返回
-e-95/zh	-	-	别动位置信息
-e-96/zh	-	-	剪掉结尾，音乐继续放
-e-97/zh	-	-	和原图一样宽，1080
+g-1/en	-	-	this is a png already, make it lighter and it stays a png
+g-2/en	-	-	my heic photo is too big, shrink it and leave it heic
+g-3/en	-	-	this jpg has gps in it, take that out, it's a jpg and should stay one
+g-4/en	-	-	resize this webp to 800 wide, it's webp and that's fine
+g-5/en	-	-	the file is a png, cut out the cup and keep it png
+g-6/en	-	-	watermark this jpeg, I need a jpeg back
+g-7/en	-	-	these are already jpgs, leave them that way
+g-8/en	-	-	it's a heic, I'm happy with heic
+g-9/en	-	-	compress my png, do not turn it into a jpg
+g-10/en	-	-	location stays in the file
+g-11/en	-	-	make it smaller, keep where it was taken in it
+g-12/en	-	-	don't remove the place info
+g-13/en	-	-	don't make the photo smaller
+g-14/en	-	-	don't mute it
+g-15/en	-	-	trim the end, don't touch the sound
+g-16/en	-	-	make a pdf, don't put the photos together on one page
+g-17/en	-	-	translate it, don't summarise
+g-18/en	-	-	transcribe it, don't translate
+g-19/en	-	-	compress it, don't cut any of it
+g-20/en	-	-	shrink the pdf, don't lock it
+g-21/en	-	-	as png please
+g-22/en	-	-	a jpg please
+g-23/en	-	-	I need this heic as a jpg
+g-24/en	-	-	make it a webp
+g-25/en	-	-	jpeg version of this png
+g-26/en	-	-	shrink it to the same size as the photo I sent earlier
+g-27/en	-	-	resize it with a 4:5 ratio
+g-28/en	-	-	mute the original clip
+g-29/en	-	-	cut out the man with the hat
+g-30/en	-	-	remove the location from the original
+g-31/en	-	-	pdf with these three scans
+g-32/es	-	-	ya es un png, hazlo más ligero y que siga siendo png
+g-33/es	-	-	ya son jpg, déjalos así
+g-34/es	-	-	la ubicación se queda en el archivo
+g-35/es	-	-	corta el final, no toques el sonido
+g-36/es	-	-	en png, por favor
+g-37/es	-	-	esta heic como jpg
+g-38/es	-	-	recorta al hombre del sombrero
+g-39/de	-	-	das ist schon ein PNG, mach es kleiner, es bleibt PNG
+g-40/de	-	-	das sind schon JPGs, lass sie so
+g-41/de	-	-	der Aufnahmeort bleibt in der Datei
+g-42/de	-	-	Ende kürzen, den Ton nicht anfassen
+g-43/de	-	-	als PNG bitte
+g-44/de	-	-	dieses HEIC als JPG
+g-45/de	-	-	auf dieselbe Größe wie das Foto von vorhin
+g-46/fr	-	-	c'est déjà un png, allège-le et il reste en png
+g-47/fr	-	-	ce sont déjà des jpg, laisse-les comme ça
+g-48/fr	-	-	le lieu reste dans le fichier
+g-49/fr	-	-	coupe la fin, ne touche pas au son
+g-50/fr	-	-	en png s'il te plaît
+g-51/fr	-	-	cette heic en jpg
+g-52/fr	-	-	coupe le son de la vidéo originale
+g-53/it	-	-	è già un png, alleggeriscilo e resta png
+g-54/it	-	-	sono già jpg, lasciali così
+g-55/it	-	-	il luogo resta nel file
+g-56/it	-	-	taglia la fine, non toccare l'audio
+g-57/it	-	-	in png per favore
+g-58/it	-	-	questa heic in jpg
+g-59/pt	-	-	já é um png, deixa mais leve e continua png
+g-60/pt	-	-	já são jpg, deixa assim
+g-61/pt	-	-	o local fica no ficheiro
+g-62/pt	-	-	corta o fim, não mexas no som
+g-63/pt	-	-	em png, por favor
+g-64/pt	-	-	esta heic em jpg
+g-65/hi	-	-	ये पहले से png है, हल्की करो और png ही रहे
+g-66/hi	-	-	ये पहले से jpg हैं, ऐसे ही रहने दो
+g-67/hi	-	-	जगह की जानकारी फाइल में रहे
+g-68/hi	-	-	आखिर काटो, आवाज़ को मत छूना
+g-69/hi	-	-	png में कर दो
+g-70/hi	-	-	इस heic को jpg में
+g-71/ja	-	-	もうpngなので、軽くしてpngのままで
+g-72/ja	-	-	もうjpgなので、そのままでいい
+g-73/ja	-	-	撮影場所はファイルに残す
+g-74/ja	-	-	最後を切って、音には触らないで
+g-75/ja	-	-	pngでお願い
+g-76/ja	-	-	heicをjpgに
+g-77/zh	-	-	已经是png了，变小一点，还是png
+g-78/zh	-	-	已经是jpg了，就这样
+g-79/zh	-	-	拍摄地点留在文件里
+g-80/zh	-	-	剪掉结尾，别动声音
+g-81/zh	-	-	要png的
+g-82/zh	-	-	把这个heic转成jpg
