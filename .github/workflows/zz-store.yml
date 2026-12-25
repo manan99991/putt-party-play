@@ -1,5 +1,5 @@
 # Zzzwarm: fill in the App Store page (text, categories, age rating, pictures, price Free) and create its in-app purchases, in Apple's draft area.
-# Never submits anything for review. MODE dry = only reads and prints the plan. Needs the kit zz-store-kit.tgz in Documents/zzzwarm on the Mac (checked by its fingerprint).
+# Owner 25 Dec: submit 1.0 for App Review (with its purchases). MODE dry = only reads and prints the plan. Needs the kit zz-store-kit.tgz in Documents/zzzwarm on the Mac (checked by its fingerprint).
 name: Zzzwarm store pages
 on:
   push:
@@ -12,6 +12,7 @@ jobs:
     runs-on: [self-hosted, tenzy-mac]
     timeout-minutes: 60
     steps:
+      - uses: actions/checkout@v4
       - name: Store pages
         env:
           APP_STORE_CONNECT_KEY_IDENTIFIER: ${{ secrets.ASC_KEY_ID }}
@@ -24,7 +25,7 @@ jobs:
           {
             K="$HOME/Documents/zzzwarm/zz-store-kit.tgz"; [ "$(shasum -a 256 "$K" | cut -d' ' -f1)" = "$KIT" ] || { echo "kit is not the expected one"; exit 1; }
             tar -xzf "$K" -C "$W/kit"; cd "$W/kit"; export APP_STORE_CONNECT_PRIVATE_KEY="$(printf '%s' "$KEY_B64" | base64 -d)"; [ "$MODE" = dry ] && D=--dry-run || D=
-            echo "=== page"; python3 tools/app-ci/asc-listing.py $D; echo "exit $?"
+            echo "=== submit"; cp "$GITHUB_WORKSPACE/zz/asc-submit.py" tools/app-ci/; EXPECT_BUILD=2612250340 APP_VERSION=1.0 python3 tools/app-ci/asc-submit.py $D; echo "exit $?"
           } > "$W/log/out.txt" 2>&1
           grep -viE 'BEGIN|PRIVATE KEY' "$W/log/out.txt" > "$W/log/clean.txt"; T=$(mktemp -d); git -C "$T" init -q -b zz-store-log; cp "$W/log/clean.txt" "$T/out.txt"
           git -C "$T" -c user.name=hub-bot -c user.email=bot@example.com add -A; git -C "$T" -c user.name=hub-bot -c user.email=bot@example.com commit -qm "store $MODE"
