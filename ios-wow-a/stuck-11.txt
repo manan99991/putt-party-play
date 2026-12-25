@@ -1,261 +1,156 @@
-STUCK Test Case '-[HandyToolsTests.SpeedTests testOddButGoodVideosAreNeverRefused]' started
-Analysis of sampling HandyTools (pid 18056) every 1 millisecond
-Process:         HandyTools [18056]
+STUCK Test Case '-[HandyToolsTests.SpeedTests testTheLookAtEveryPictureOnTenMinutes]' started
+Analysis of sampling HandyTools (pid 35148) every 1 millisecond
+Process:         HandyTools [35148]
 Path:            /Users/USER/Library/Developer/CoreSimulator/Devices/67A19394-84B0-410F-B0E3-A58B4380B622/data/Containers/Bundle/Application/4393FB3F-B5B2-4CB1-871B-E51268FC18FE/HandyTools.app/HandyTools
-    363 Thread_293692   DispatchQueue_1: com.apple.main-thread  (serial)
-    +     363 __debug_main_executable_dylib_entry_point  (in HandyTools.debug.dylib) + 12  [0x10ca9eb9c]
-    +       363 static TenzyApp.$main()  (in HandyTools.debug.dylib) + 40  [0x10ca34274]
-    +                                                                                                                                               363 +[XCTWaiter waitForExpectations:timeout:enforceOrder:]  (in XCTestCore) + 68  [0x10394d23c]
-    +                                                                                                                                                 363 -[XCTWaiter waitForExpectations:timeout:enforceOrder:]  (in XCTestCore) + 108  [0x10394cebc]
-    +                                                                                                                                                   363 -[XCTWaiter _waitForExpectations:timeout:enforceOrder:synchronously:completionHandler:]  (in XCTestCore)
-    363 Thread_294698   DispatchQueue_23: tenzy.watchdog  (serial)
-    +                 363 thunk for @escaping @callee_guaranteed @Sendable () -> ()  (in HandyTools.debug.dylib) + 48  [0x10c936b38]
-    +                   363 closure #1 in Diagnostics.startHangMonitor()  (in HandyTools.debug.dylib) + 3040  [0x10df128c0]
-    +                         363 __semwait_signal  (in libsystem_kernel.dylib) + 8  [0x103453e54]
-    363 Thread_294699: Tenzy: Home · —
+    574 Thread_335636   DispatchQueue_1: com.apple.main-thread  (serial)
+    +     574 __debug_main_executable_dylib_entry_point  (in HandyTools.debug.dylib) + 12  [0x10c9e2b9c]
+    +       574 static TenzyApp.$main()  (in HandyTools.debug.dylib) + 40  [0x10c978274]
+    +                                                                                                                                               574 +[XCTWaiter waitForExpectations:timeout:enforceOrder:]  (in XCTestCore) + 68  [0x1038cd23c]
+    +                                                                                                                                                 574 -[XCTWaiter waitForExpectations:timeout:enforceOrder:]  (in XCTestCore) + 108  [0x1038ccebc]
+    +                                                                                                                                                   574 -[XCTWaiter _waitForExpectations:timeout:enforceOrder:synchronously:completionHandler:]  (in XCTestCore)
+    574 Thread_336534   DispatchQueue_23: tenzy.watchdog  (serial)
+    +                 574 thunk for @escaping @callee_guaranteed @Sendable () -> ()  (in HandyTools.debug.dylib) + 48  [0x10c87ab38]
+    +                   573 closure #1 in Diagnostics.startHangMonitor()  (in HandyTools.debug.dylib) + 3040  [0x10de568c0]
+    +                   !     573 __semwait_signal  (in libsystem_kernel.dylib) + 8  [0x10356be54]
+    +                   1 closure #1 in Diagnostics.startHangMonitor()  (in HandyTools.debug.dylib) + 1012  [0x10de560d4]
+    +                     1 OS_dispatch_semaphore.wait(wallTimeout:)  (in libswiftDispatch.dylib) + 20  [0x1d160bd64]
+    +                       1 interposed_dispatch_semaphore_wait  (in libRPAC.dylib) + 124  [0x1028384d4]
+    +                         1 _dispatch_semaphore_wait_slow  (in libdispatch.dylib) + 72  [0x1e641d384]
+    +                           1 _dispatch_sema4_timedwait  (in libdispatch.dylib) + 60  [0x1e6450934]
+    +                             1 semaphore_timedwait_trap  (in libsystem_kernel.dylib) + 8  [0x103568af0]
+    574 Thread_336535: Tenzy: Home · —
+    +     574 __NSThread__start__  (in Foundation) + 716  [0x1c05e452c]
+    +       574 thunk for @escaping @callee_guaranteed @Sendable () -> ()  (in HandyTools.debug.dylib) + 48  [0x10c87ab38]
+    +         574 closure #1 in Diagnostics.startCrumbThread()  (in HandyTools.debug.dylib) + 796  [0x10de505ac]
+    +           574 interposed_dispatch_semaphore_wait  (in libRPAC.dylib) + 124  [0x1028384d4]
+    +             574 _dispatch_semaphore_wait_slow  (in libdispatch.dylib) + 128  [0x1e641d3bc]
+    +               574 _dispatch_sema4_wait  (in libdispatch.dylib) + 24  [0x1e641cd60]
+    +                 574 semaphore_wait_trap  (in libsystem_kernel.dylib) + 8  [0x103568ad8]
+    574 Thread_338825: com.apple.audio.IOThread.client
+    574 Thread_352763: com.apple.coremedia.videomediaconverter
+    +       !     493 _pthread_cond_wait  (in libsystem_pthread.dylib) + 972  [0x1035deb44]
+    +       !     : 493 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x10356c024]
+    +       !     1 _pthread_cond_wait  (in libsystem_pthread.dylib) + 512  [0x1035de978]
+    +         :       |         +     :   5 _pthread_mutex_firstfit_lock_wait  (in libsystem_pthread.dylib) + 80  [0x1035dbba4]
+    +         :       |         +     :     5 __psynch_mutexwait  (in libsystem_kernel.dylib) + 8  [0x10356b574]
+    +         :       |         + 23 _dispatch_semaphore_wait_slow  (in libdispatch.dylib) + 128  [0x1e641d3bc]
+    +         :       |         +   23 _dispatch_sema4_wait  (in libdispatch.dylib) + 24  [0x1e641cd60]
+    +         :       |         +     23 semaphore_wait_trap  (in libsystem_kernel.dylib) + 8  [0x103568ad8]
+    574 Thread_352764: com.apple.coremedia.videomentor
+    +                   574 _pthread_cond_wait  (in libsystem_pthread.dylib) + 972  [0x1035deb44]
+    +                     574 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x10356c024]
+    574 Thread_352765: com.apple.coremedia.readerOfflineMixer
+    +             574 _pthread_cond_wait  (in libsystem_pthread.dylib) + 972  [0x1035deb44]
+    +               574 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x10356c024]
+    574 Thread_352766: com.apple.coremedia.JVTlib
+    +     ! 550 _dispatch_semaphore_wait_slow  (in libdispatch.dylib) + 128  [0x1e641d3bc]
+    +     !   550 _dispatch_sema4_wait  (in libdispatch.dylib) + 24  [0x1e641cd60]
+    +     !     550 semaphore_wait_trap  (in libsystem_kernel.dylib) + 8  [0x103568ad8]
+    +         : |   2 _pthread_mutex_firstfit_lock_wait  (in libsystem_pthread.dylib) + 80  [0x1035dbba4]
+    +         : |     2 __psynch_mutexwait  (in libsystem_kernel.dylib) + 8  [0x10356b574]
+    +         : |   1 _pthread_mutex_firstfit_lock_wait  (in libsystem_pthread.dylib) + 80  [0x1035dbba4]
+    +         : |     1 __psynch_mutexwait  (in libsystem_kernel.dylib) + 8  [0x10356b574]
+    +         :     1 _pthread_mutex_firstfit_lock_wait  (in libsystem_pthread.dylib) + 80  [0x1035dbba4]
+    +         :       1 __psynch_mutexwait  (in libsystem_kernel.dylib) + 8  [0x10356b574]
+    +         :   1 _pthread_mutex_firstfit_lock_wait  (in libsystem_pthread.dylib) + 80  [0x1035dbba4]
+    +         :     1 __psynch_mutexwait  (in libsystem_kernel.dylib) + 8  [0x10356b574]
+    574 Thread_352767: com.apple.coremedia.JVTlib
+    +     ! 568 _dispatch_semaphore_wait_slow  (in libdispatch.dylib) + 128  [0x1e641d3bc]
+    +     !   568 _dispatch_sema4_wait  (in libdispatch.dylib) + 24  [0x1e641cd60]
+    +     !     568 semaphore_wait_trap  (in libsystem_kernel.dylib) + 8  [0x103568ad8]
+    +             1 _pthread_mutex_firstfit_lock_wait  (in libsystem_pthread.dylib) + 80  [0x1035dbba4]
+    +               1 __psynch_mutexwait  (in libsystem_kernel.dylib) + 8  [0x10356b574]
+    574 Thread_352768: com.apple.coremedia.JVTlib
+    +         574 interposed_dispatch_semaphore_wait  (in libRPAC.dylib) + 124  [0x1028384d4]
+    +           574 _dispatch_semaphore_wait_slow  (in libdispatch.dylib) + 128  [0x1e641d3bc]
+    +             574 _dispatch_sema4_wait  (in libdispatch.dylib) + 24  [0x1e641cd60]
+    +               574 semaphore_wait_trap  (in libsystem_kernel.dylib) + 8  [0x103568ad8]
+    574 Thread_352771: com.apple.coremedia.audioqueue.source
+    +               574 _pthread_cond_wait  (in libsystem_pthread.dylib) + 972  [0x1035deb44]
+    +                 574 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x10356c024]
+    574 Thread_352772: com.apple.coremedia.audiomentor
+    +             574 _pthread_cond_wait  (in libsystem_pthread.dylib) + 972  [0x1035deb44]
+    +               574 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x10356c024]
+    574 Thread_352775: com.apple.coremedia.JVTlib
+    +     ! 211 _dispatch_semaphore_wait_slow  (in libdispatch.dylib) + 128  [0x1e641d3bc]
+    +     !   211 _dispatch_sema4_wait  (in libdispatch.dylib) + 24  [0x1e641cd60]
+    +     !     211 semaphore_wait_trap  (in libsystem_kernel.dylib) + 8  [0x103568ad8]
+    574 Thread_352776: com.apple.coremedia.JVTlib
+    +     ! 214 _dispatch_semaphore_wait_slow  (in libdispatch.dylib) + 128  [0x1e641d3bc]
+    +     !   214 _dispatch_sema4_wait  (in libdispatch.dylib) + 24  [0x1e641cd60]
+    +     !     214 semaphore_wait_trap  (in libsystem_kernel.dylib) + 8  [0x103568ad8]
+    574 Thread_352778: com.apple.coremedia.mediaprocessor.audiocompression
+    +             574 _pthread_cond_wait  (in libsystem_pthread.dylib) + 972  [0x1035deb44]
+    +               574 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x10356c024]
+    574 Thread_352781: com.apple.coremedia.formatwriter.qtmovie
+    +       !     555 _pthread_cond_wait  (in libsystem_pthread.dylib) + 972  [0x1035deb44]
+    +       !       555 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x10356c024]
+    574 Thread_354828: com.apple.coremedia.sharedRootQueue.47
+    +       574 _dispatch_semaphore_wait_slow  (in libdispatch.dylib) + 72  [0x1e641d384]
+    +         574 _dispatch_sema4_timedwait  (in libdispatch.dylib) + 60  [0x1e6450934]
+    +           574 semaphore_timedwait_trap  (in libsystem_kernel.dylib) + 8  [0x103568af0]
+    574 Thread_358819: com.apple.coremedia.sharedRootQueue.47
+    +       574 _dispatch_semaphore_wait_slow  (in libdispatch.dylib) + 72  [0x1e641d384]
+    +         574 _dispatch_sema4_timedwait  (in libdispatch.dylib) + 60  [0x1e6450934]
+    +           574 semaphore_timedwait_trap  (in libsystem_kernel.dylib) + 8  [0x103568af0]
+    574 Thread_358820: com.apple.coremedia.sharedRootQueue.47
+    +       574 _dispatch_semaphore_wait_slow  (in libdispatch.dylib) + 72  [0x1e641d384]
+    +         574 _dispatch_sema4_timedwait  (in libdispatch.dylib) + 60  [0x1e6450934]
+    +           574 semaphore_timedwait_trap  (in libsystem_kernel.dylib) + 8  [0x103568af0]
+    567 Thread_352773   DispatchQueue_35544: com.apple.videotoolbox.compressionQueue  (serial)
+    +                         !   : | + 27 _dispatch_semaphore_wait_slow  (in libdispatch.dylib) + 128  [0x1e641d3bc]
+    +                         !   : | +   27 _dispatch_sema4_wait  (in libdispatch.dylib) + 24  [0x1e641cd60]
+    +                         !   : | +     27 semaphore_wait_trap  (in libsystem_kernel.dylib) + 8  [0x103568ad8]
+    +                         !   : |   12 _dispatch_semaphore_wait_slow  (in libdispatch.dylib) + 128  [0x1e641d3bc]
+    +                         !   : |   ! 12 _dispatch_sema4_wait  (in libdispatch.dylib) + 24  [0x1e641cd60]
+    +                         !   : |   !   12 semaphore_wait_trap  (in libsystem_kernel.dylib) + 8  [0x103568ad8]
+    +                         !   : |   1 interposed_dispatch_semaphore_wait  (in libRPAC.dylib) + 88  [0x1028384b0]
+    +                         !   : |   1 _dispatch_semaphore_wait_slow  (in libdispatch.dylib) + 128  [0x1e641d3bc]
+    +                         !   : |     1 _dispatch_sema4_wait  (in libdispatch.dylib) + 24  [0x1e641cd60]
+    +                         !   : |       1 semaphore_wait_trap  (in libsystem_kernel.dylib) + 8  [0x103568ad8]
+    +                         !   : |   + 86 _dispatch_semaphore_wait_slow  (in libdispatch.dylib) + 128  [0x1e641d3bc]
+    +                         !   : |   +   86 _dispatch_sema4_wait  (in libdispatch.dylib) + 24  [0x1e641cd60]
+    +                         !   : |   +     86 semaphore_wait_trap  (in libsystem_kernel.dylib) + 8  [0x103568ad8]
+    566 Thread_336779
+    564 Thread_336708
+    561 Thread_341236
+    549 Thread_336706
+    373 Thread_359024
+    363 Thread_359027: com.apple.SwiftUI.AsyncRenderer
     +     363 __NSThread__start__  (in Foundation) + 716  [0x1c05e452c]
-    +       363 thunk for @escaping @callee_guaranteed @Sendable () -> ()  (in HandyTools.debug.dylib) + 48  [0x10c936b38]
-    +         363 closure #1 in Diagnostics.startCrumbThread()  (in HandyTools.debug.dylib) + 796  [0x10df0c5ac]
-    +           363 interposed_dispatch_semaphore_wait  (in libRPAC.dylib) + 124  [0x1028f44d4]
-    +             363 _dispatch_semaphore_wait_slow  (in libdispatch.dylib) + 128  [0x1e641d3bc]
-    +               363 _dispatch_sema4_wait  (in libdispatch.dylib) + 24  [0x1e641cd60]
-    +                 363 semaphore_wait_trap  (in libsystem_kernel.dylib) + 8  [0x103450ad8]
-    363 Thread_294711
-    363 Thread_295519: com.apple.audio.IOThread.client
-    363 Thread_325447: com.apple.coremedia.sharedRootQueue.47
-    +       363 _dispatch_semaphore_wait_slow  (in libdispatch.dylib) + 72  [0x1e641d384]
-    +         363 _dispatch_sema4_timedwait  (in libdispatch.dylib) + 60  [0x1e6450934]
-    +           363 semaphore_timedwait_trap  (in libsystem_kernel.dylib) + 8  [0x103450af0]
-    362 Thread_325195: com.apple.coremedia.sharedRootQueue.47
-    +       362 _dispatch_semaphore_wait_slow  (in libdispatch.dylib) + 72  [0x1e641d384]
-    +         362 _dispatch_sema4_timedwait  (in libdispatch.dylib) + 60  [0x1e6450934]
-    +           362 semaphore_timedwait_trap  (in libsystem_kernel.dylib) + 8  [0x103450af0]
-    362 Thread_325779: com.apple.SwiftUI.AsyncRenderer
-    +     362 __NSThread__start__  (in Foundation) + 716  [0x1c05e452c]
-    333 Thread_312812
-    280 Thread_325638: com.apple.coremedia.mediaprocessor.audiocompression
-    +             280 _pthread_cond_wait  (in libsystem_pthread.dylib) + 972  [0x103866b44]
-    +               280 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x103454024]
-    279 Thread_325639: com.apple.coremedia.formatwriter.qtmovie
-    +       !     276 _pthread_cond_wait  (in libsystem_pthread.dylib) + 972  [0x103866b44]
-    +       !       276 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x103454024]
-    274 Thread_<multiple>   DispatchQueue_50905: com.apple.videotoolbox.compressionQueue  (serial)
-    + !             : |       +     ! : 181 std::condition_variable::wait(std::unique_lock<std::mutex>&)  (in libc++.1.dylib) + 28  [0x1d41cda1c]
-    + !             : |       +     ! :   181 _pthread_cond_wait  (in libsystem_pthread.dylib) + 972  [0x103866b44]
-    + !             : |       +     ! :     181 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x103454024]
-    + !             : |       + ! :   24 std::condition_variable::wait(std::unique_lock<std::mutex>&)  (in libc++.1.dylib) + 28  [0x1d41cda1c]
-    + !             : |       + ! :     24 _pthread_cond_wait  (in libsystem_pthread.dylib) + 972  [0x103866b44]
-    + !             : |       + ! :       24 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x103454024]
-    + !             : |       + ! : |   +               1 dispatch_mach_send_with_result_and_wait_for_reply  (in libdispatch.dylib) + 56  [0x1e6437bfc]
-    + !             : |       + ! : |   +                 1 _dispatch_mach_send_and_wait_for_reply  (in libdispatch.dylib) + 292  [0x1e6437750]
-    + !             : |       + ! : |           + 1 dispatch_mach_send_with_result_and_wait_for_reply  (in libdispatch.dylib) + 56  [0x1e6437bfc]
-    + !             : |       + ! : |           +   1 _dispatch_mach_send_and_wait_for_reply  (in libdispatch.dylib) + 292  [0x1e6437750]
-    + !             : |       + !                     1 dispatch_mach_send_with_result_and_wait_for_reply  (in libdispatch.dylib) + 56  [0x1e6437bfc]
-    + !             : |       + !                       1 _dispatch_mach_send_and_wait_for_reply  (in libdispatch.dylib) + 564  [0x1e6437860]
-    + !             : |       +     !     :       |     + ! 2 dispatch_mach_send_with_result_and_wait_for_reply  (in libdispatch.dylib) + 56  [0x1e6437bfc]
-    + !             : |       +     !     :       |     + !   2 _dispatch_mach_send_and_wait_for_reply  (in libdispatch.dylib) + 564  [0x1e6437860]
-    + !             : |       +     !             1 dispatch_mach_send_with_result_and_wait_for_reply  (in libdispatch.dylib) + 56  [0x1e6437bfc]
-    + !             : |       +     !               1 _dispatch_mach_send_and_wait_for_reply  (in libdispatch.dylib) + 292  [0x1e6437750]
-    + !             : |       +               1 dispatch_mach_send_with_result_and_wait_for_reply  (in libdispatch.dylib) + 56  [0x1e6437bfc]
-    + !             : |       +                 1 _dispatch_mach_send_and_wait_for_reply  (in libdispatch.dylib) + 564  [0x1e6437860]
-    + !             : |                   !                       2 dispatch_mach_send_with_result_and_wait_for_reply  (in libdispatch.dylib) + 56  [0x1e6437bfc]
-    + !             : |                   !                         1 _dispatch_mach_send_and_wait_for_reply  (in libdispatch.dylib) + 292  [0x1e6437750]
-    + !             : |                   !                         1 _dispatch_mach_send_and_wait_for_reply  (in libdispatch.dylib) + 564  [0x1e6437860]
-    + !             : |                             1 dispatch_mach_send_with_result_and_wait_for_reply  (in libdispatch.dylib) + 56  [0x1e6437bfc]
-    + !             : |                               1 _dispatch_mach_send_and_wait_for_reply  (in libdispatch.dylib) + 292  [0x1e6437750]
-    + !             : |   +   !               5 dispatch_mach_send_with_result_and_wait_for_reply  (in libdispatch.dylib) + 56  [0x1e6437bfc]
-    + !             : |   +   !                 5 _dispatch_mach_send_and_wait_for_reply  (in libdispatch.dylib) + 564  [0x1e6437860]
-    + !             : |   +   !       2 dispatch_mach_send_with_result_and_wait_for_reply  (in libdispatch.dylib) + 56  [0x1e6437bfc]
-    + !             : |   +   !         2 _dispatch_mach_send_and_wait_for_reply  (in libdispatch.dylib) + 564  [0x1e6437860]
-    + !             : |   +               2 dispatch_mach_send_with_result_and_wait_for_reply  (in libdispatch.dylib) + 56  [0x1e6437bfc]
-    + !             : |   +                 2 _dispatch_mach_send_and_wait_for_reply  (in libdispatch.dylib) + 564  [0x1e6437860]
-    + !             : |   + !         2 dispatch_mach_send_with_result_and_wait_for_reply  (in libdispatch.dylib) + 56  [0x1e6437bfc]
-    + !             : |   + !           2 _dispatch_mach_send_and_wait_for_reply  (in libdispatch.dylib) + 564  [0x1e6437860]
-    + !             : |   + !           1 dispatch_mach_send_with_result_and_wait_for_reply  (in libdispatch.dylib) + 56  [0x1e6437bfc]
-    + !             : |   + !             1 _dispatch_mach_send_and_wait_for_reply  (in libdispatch.dylib) + 564  [0x1e6437860]
-    + !             : |               1 dispatch_mach_send_with_result_and_wait_for_reply  (in libdispatch.dylib) + 56  [0x1e6437bfc]
-    + !             : |                 1 _dispatch_mach_send_and_wait_for_reply  (in libdispatch.dylib) + 564  [0x1e6437860]
-    + !             :             +                 1 dispatch_mach_send_with_result_and_wait_for_reply  (in libdispatch.dylib) + 56  [0x1e6437bfc]
-    + !             :             +                   1 _dispatch_mach_send_and_wait_for_reply  (in libdispatch.dylib) + 564  [0x1e6437860]
-    + !             :                     1 dispatch_mach_send_with_result_and_wait_for_reply  (in libdispatch.dylib) + 56  [0x1e6437bfc]
-    + !             :                       1 _dispatch_mach_send_and_wait_for_reply  (in libdispatch.dylib) + 564  [0x1e6437860]
-    +                               :         20 std::condition_variable::wait(std::unique_lock<std::mutex>&)  (in libc++.1.dylib) + 28  [0x1d41cda1c]
-    +                               :           20 _pthread_cond_wait  (in libsystem_pthread.dylib) + 972  [0x103866b44]
-    +                               :             20 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x103454024]
-    +                                                             1 dispatch_mach_send_with_result_and_wait_for_reply  (in libdispatch.dylib) + 56  [0x1e6437bfc]
-    +                                                               1 _dispatch_mach_send_and_wait_for_reply  (in libdispatch.dylib) + 564  [0x1e6437860]
-    272 Thread_294714
-    254 Thread_325636: com.apple.coremedia.mediaprocessor.videocompression
-    +       !   :     |     201 _pthread_cond_wait  (in libsystem_pthread.dylib) + 972  [0x103866b44]
-    +       !   :     |       201 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x103454024]
-    +       !   :         9 _pthread_mutex_firstfit_lock_wait  (in libsystem_pthread.dylib) + 80  [0x103863ba4]
-    +       !   :           9 __psynch_mutexwait  (in libsystem_kernel.dylib) + 8  [0x103453574]
-    +       !         42 interposed_dispatch_group_wait  (in libRPAC.dylib) + 188  [0x1028f47c0]
-    +       !           42 _dispatch_group_wait_slow  (in libdispatch.dylib) + 52  [0x1e641d4c4]
-    +       !             42 _dlock_wait  (in libdispatch.dylib) + 52  [0x1e641d18c]
-    +       !               42 __ulock_wait  (in libsystem_kernel.dylib) + 8  [0x10345277c]
-    +             2 _pthread_cond_wait  (in libsystem_pthread.dylib) + 972  [0x103866b44]
-    +               2 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x103454024]
-    245 Thread_308364
-    232 Thread_300699
-    212 Thread_300701   DispatchQueue_50906: com.apple.videotoolbox.preparationQueue  (serial)
-    +               !       201 _pthread_cond_wait  (in libsystem_pthread.dylib) + 972  [0x103866b44]
-    +               !         201 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x103454024]
-    +               !   :                 3 dispatch_mach_send_with_result_and_wait_for_reply  (in libdispatch.dylib) + 56  [0x1e6437bfc]
-    +               !   :                   2 _dispatch_mach_send_and_wait_for_reply  (in libdispatch.dylib) + 564  [0x1e6437860]
-    +               !   :                   1 _dispatch_mach_send_and_wait_for_reply  (in libdispatch.dylib) + 292  [0x1e6437750]
-    +               !   :         2 dispatch_mach_send_with_result_and_wait_for_reply  (in libdispatch.dylib) + 56  [0x1e6437bfc]
-    +               !   :           2 _dispatch_mach_send_and_wait_for_reply  (in libdispatch.dylib) + 564  [0x1e6437860]
-    +               !               2 dispatch_mach_send_with_result_and_wait_for_reply  (in libdispatch.dylib) + 56  [0x1e6437bfc]
-    +               !                 2 _dispatch_mach_send_and_wait_for_reply  (in libdispatch.dylib) + 564  [0x1e6437860]
-    +                   :               2 dispatch_mach_send_with_result_and_wait_for_reply  (in libdispatch.dylib) + 56  [0x1e6437bfc]
-    +                   :                 2 _dispatch_mach_send_and_wait_for_reply  (in libdispatch.dylib) + 564  [0x1e6437860]
-    +                   :               1 dispatch_mach_send_with_result_and_wait_for_reply  (in libdispatch.dylib) + 56  [0x1e6437bfc]
-    +                   :                 1 _dispatch_mach_send_and_wait_for_reply  (in libdispatch.dylib) + 564  [0x1e6437860]
-    +                           1 dispatch_mach_send_with_result_and_wait_for_reply  (in libdispatch.dylib) + 56  [0x1e6437bfc]
-    +                             1 _dispatch_mach_send_and_wait_for_reply  (in libdispatch.dylib) + 564  [0x1e6437860]
-    212 Thread_325914: com.apple.coremedia.sharedRootQueue.49
-    +       212 _dispatch_semaphore_wait_slow  (in libdispatch.dylib) + 72  [0x1e641d384]
-    +         212 _dispatch_sema4_timedwait  (in libdispatch.dylib) + 60  [0x1e6450934]
-    +           212 semaphore_timedwait_trap  (in libsystem_kernel.dylib) + 8  [0x103450af0]
-    150 Thread_325624: com.apple.coremedia.videomediaconverter
-    +   !   :     147 _pthread_cond_wait  (in libsystem_pthread.dylib) + 972  [0x103866b44]
-    +   !   :       147 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x103454024]
-    +   !                         1 _dispatch_semaphore_wait_slow  (in libdispatch.dylib) + 128  [0x1e641d3bc]
-    +   !                           1 _dispatch_sema4_wait  (in libdispatch.dylib) + 24  [0x1e641cd60]
-    +   !                             1 semaphore_wait_trap  (in libsystem_kernel.dylib) + 8  [0x103450ad8]
-    149 Thread_325628: com.apple.coremedia.JVTlib
-    +     ! 148 _dispatch_semaphore_wait_slow  (in libdispatch.dylib) + 128  [0x1e641d3bc]
-    +     !   148 _dispatch_sema4_wait  (in libdispatch.dylib) + 24  [0x1e641cd60]
-    +     !     148 semaphore_wait_trap  (in libsystem_kernel.dylib) + 8  [0x103450ad8]
-    149 Thread_325629: com.apple.coremedia.JVTlib
-    +       149 _dispatch_semaphore_wait_slow  (in libdispatch.dylib) + 128  [0x1e641d3bc]
-    +         149 _dispatch_sema4_wait  (in libdispatch.dylib) + 24  [0x1e641cd60]
-    +           149 semaphore_wait_trap  (in libsystem_kernel.dylib) + 8  [0x103450ad8]
-    149 Thread_325632: com.apple.coremedia.JVTlib
-    +         149 interposed_dispatch_semaphore_wait  (in libRPAC.dylib) + 124  [0x1028f44d4]
-    +           149 _dispatch_semaphore_wait_slow  (in libdispatch.dylib) + 128  [0x1e641d3bc]
-    +             149 _dispatch_sema4_wait  (in libdispatch.dylib) + 24  [0x1e641cd60]
-    +               149 semaphore_wait_trap  (in libsystem_kernel.dylib) + 8  [0x103450ad8]
-    148 Thread_325625: com.apple.coremedia.videomentor
-    +             148 _pthread_cond_wait  (in libsystem_pthread.dylib) + 972  [0x103866b44]
-    +               148 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x103454024]
-    143 Thread_300701
-    124 Thread_312813   DispatchQueue_16: com.apple.root.user-initiated-qos  (concurrent)
-    +               124 thunk for @escaping @callee_guaranteed () -> ()  (in HandyTools.debug.dylib) + 48  [0x10ca31738]
-    +                 124 closure #2 in closure #1 in closure #3 in static Respeed.run(_:readers:end:lanes:length:progress:)  (in HandyTools.debug.dylib) + 596  [0x10f3ad2c8]
-    +                             124 _pthread_mutex_firstfit_lock_wait  (in libsystem_pthread.dylib) + 80  [0x103863ba4]
-    +                               124 __psynch_mutexwait  (in libsystem_kernel.dylib) + 8  [0x103453574]
-    101 Thread_312813   DispatchQueue_10: com.apple.root.utility-qos  (concurrent)
-    +                 8 std::condition_variable::wait(std::unique_lock<std::mutex>&)  (in libc++.1.dylib) + 28  [0x1d41cda1c]
-    +                   8 _pthread_cond_wait  (in libsystem_pthread.dylib) + 972  [0x103866b44]
-    +                     8 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x103454024]
-    97 Thread_308362
-    95 Thread_308364   DispatchQueue_10: com.apple.root.utility-qos  (concurrent)
-    +                 21 std::condition_variable::wait(std::unique_lock<std::mutex>&)  (in libc++.1.dylib) + 28  [0x1d41cda1c]
-    +                   21 _pthread_cond_wait  (in libsystem_pthread.dylib) + 972  [0x103866b44]
-    +                     21 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x103454024]
-    90 Thread_294714   DispatchQueue_10: com.apple.root.utility-qos  (concurrent)
-    +               ! 21 std::condition_variable::wait(std::unique_lock<std::mutex>&)  (in libc++.1.dylib) + 28  [0x1d41cda1c]
-    +               !   21 _pthread_cond_wait  (in libsystem_pthread.dylib) + 972  [0x103866b44]
-    +               !     21 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x103454024]
-    80 Thread_326018: com.apple.coremedia.sharedRootQueue.48
-    +       80 _dispatch_semaphore_wait_slow  (in libdispatch.dylib) + 72  [0x1e641d384]
-    +         80 _dispatch_sema4_timedwait  (in libdispatch.dylib) + 60  [0x1e6450934]
-    +           80 semaphore_timedwait_trap  (in libsystem_kernel.dylib) + 8  [0x103450af0]
-    79 Thread_326036: com.apple.coremedia.sharedRootQueue.48
-    +       79 _dispatch_semaphore_wait_slow  (in libdispatch.dylib) + 72  [0x1e641d384]
-    +         79 _dispatch_sema4_timedwait  (in libdispatch.dylib) + 60  [0x1e6450934]
-    +           79 semaphore_timedwait_trap  (in libsystem_kernel.dylib) + 8  [0x103450af0]
-    79 Thread_326037: com.apple.coremedia.sharedRootQueue.49
-    +       79 _dispatch_semaphore_wait_slow  (in libdispatch.dylib) + 72  [0x1e641d384]
-    +         79 _dispatch_sema4_timedwait  (in libdispatch.dylib) + 60  [0x1e6450934]
-    +           79 semaphore_timedwait_trap  (in libsystem_kernel.dylib) + 8  [0x103450af0]
-    79 Thread_326038: com.apple.coremedia.sharedRootQueue.47
-    +       79 _dispatch_semaphore_wait_slow  (in libdispatch.dylib) + 72  [0x1e641d384]
-    +         79 _dispatch_sema4_timedwait  (in libdispatch.dylib) + 60  [0x1e6450934]
-    +           79 semaphore_timedwait_trap  (in libsystem_kernel.dylib) + 8  [0x103450af0]
-    78 Thread_300699   DispatchQueue_10: com.apple.root.utility-qos  (concurrent)
-    +                 22 std::condition_variable::wait(std::unique_lock<std::mutex>&)  (in libc++.1.dylib) + 28  [0x1d41cda1c]
-    +                   22 _pthread_cond_wait  (in libsystem_pthread.dylib) + 972  [0x103866b44]
-    +                     22 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x103454024]
-    73 Thread_312813
-    53 Thread_312813   DispatchQueue_15: com.apple.root.default-qos.cooperative  (concurrent)
-    +   53 partial apply for thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)  (in HandyTools.debug.dylib) + 1  [0x10c8e0615]
-    +     53 thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)  (in HandyTools.debug.dylib) + 1  [0x10c8e0165]
-    +       53 partial apply for closure #2 in closure #1 in closure #2 in static Deadline.race<A>(_:clock:)  (in HandyTools.debug.dylib) + 1  [0x10dea3a35]
-    +         53 closure #2 in closure #1 in closure #2 in static Deadline.race<A>(_:clock:)  (in HandyTools.debug.dylib) + 1  [0x10de93d19]
-    +           53 partial apply for closure #1 in static Deadline.moving<A>(for:still:_:)  (in HandyTools.debug.dylib) + 1  [0x10de9446d]
-    +             53 closure #1 in static Deadline.moving<A>(for:still:_:)  (in HandyTools.debug.dylib) + 1  [0x10de8fad1]
-    +               53 partial apply for closure #1 in static Respeed.opens(_:_:_:progress:)  (in HandyTools.debug.dylib) + 1  [0x10f3a02a5]
-    +                 51 closure #1 in static Respeed.opens(_:_:_:progress:)  (in HandyTools.debug.dylib) + 632  [0x10f39f690]
-    +                 !     :     49 _pthread_cond_wait  (in libsystem_pthread.dylib) + 972  [0x103866b44]
-    +                 !     :     | 49 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x103454024]
-    +                 !     :     1 _pthread_cond_wait  (in libsystem_pthread.dylib) + 1112  [0x103866bd0]
-    +                 !     :         1 _pthread_mutex_firstfit_lock_wait  (in libsystem_pthread.dylib) + 80  [0x103863ba4]
-    +                 !     :           1 __psynch_mutexwait  (in libsystem_kernel.dylib) + 8  [0x103453574]
-    +                 1 closure #1 in static Respeed.opens(_:_:_:progress:)  (in HandyTools.debug.dylib) + 92  [0x10f39f474]
-    +                 ! 1 AVAssetReader.__allocating_init(asset:)  (in HandyTools.debug.dylib) + 52  [0x10ce6cc1c]
-    +                 !   1 @nonobjc AVAssetReader.init(asset:)  (in HandyTools.debug.dylib) + 132  [0x10ce71d48]
-    +                 1 closure #1 in static Respeed.opens(_:_:_:progress:)  (in HandyTools.debug.dylib) + 552  [0x10f39f640]
-    51 Thread_300699   DispatchQueue_51110: com.apple.coremedia.videomediaconverter.inbound  (serial)
-    +                   51 _pthread_mutex_firstfit_lock_wait  (in libsystem_pthread.dylib) + 80  [0x103863ba4]
-    +                     51 __psynch_mutexwait  (in libsystem_kernel.dylib) + 8  [0x103453574]
-    51 Thread_326051: com.apple.coremedia.videomediaconverter
-    +         !     : |     + ! : 8 _dispatch_semaphore_wait_slow  (in libdispatch.dylib) + 128  [0x1e641d3bc]
-    +         !     : |     + ! :   8 _dispatch_sema4_wait  (in libdispatch.dylib) + 24  [0x1e641cd60]
-    +         !     : |     + ! :     8 semaphore_wait_trap  (in libsystem_kernel.dylib) + 8  [0x103450ad8]
-    51 Thread_326053: com.apple.coremedia.videomentor
-    +       !   :       41 _pthread_cond_wait  (in libsystem_pthread.dylib) + 972  [0x103866b44]
-    +       !   :         41 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x103454024]
-    +             7 _pthread_cond_wait  (in libsystem_pthread.dylib) + 972  [0x103866b44]
-    +               7 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x103454024]
-    51 Thread_326054: com.apple.coremedia.JVTlib
-    +     ! 45 _dispatch_semaphore_wait_slow  (in libdispatch.dylib) + 128  [0x1e641d3bc]
-    +     ! : 45 _dispatch_sema4_wait  (in libdispatch.dylib) + 24  [0x1e641cd60]
-    +     ! :   45 semaphore_wait_trap  (in libsystem_kernel.dylib) + 8  [0x103450ad8]
-    +     ! 1 interposed_dispatch_semaphore_wait  (in libRPAC.dylib) + 124  [0x1028f44d4]
-    +     !   1 _dispatch_semaphore_wait_slow  (in libdispatch.dylib) + 128  [0x1e641d3bc]
-    +     !     1 _dispatch_sema4_wait  (in libdispatch.dylib) + 24  [0x1e641cd60]
-    +     !       1 semaphore_wait_trap  (in libsystem_kernel.dylib) + 8  [0x103450ad8]
-    51 Thread_326055: com.apple.coremedia.JVTlib
-    +     ! 44 _dispatch_semaphore_wait_slow  (in libdispatch.dylib) + 128  [0x1e641d3bc]
-    +     ! : 44 _dispatch_sema4_wait  (in libdispatch.dylib) + 24  [0x1e641cd60]
-    +     ! :   44 semaphore_wait_trap  (in libsystem_kernel.dylib) + 8  [0x103450ad8]
-    +     ! 1 interposed_dispatch_semaphore_wait  (in libRPAC.dylib) + 124  [0x1028f44d4]
-    +     !   1 _dispatch_semaphore_wait_slow  (in libdispatch.dylib) + 128  [0x1e641d3bc]
-    +     !     1 _dispatch_sema4_wait  (in libdispatch.dylib) + 24  [0x1e641cd60]
-    +     !       1 semaphore_wait_trap  (in libsystem_kernel.dylib) + 8  [0x103450ad8]
-    50 Thread_326058: com.apple.coremedia.JVTlib
-    +         50 interposed_dispatch_semaphore_wait  (in libRPAC.dylib) + 124  [0x1028f44d4]
-    +           50 _dispatch_semaphore_wait_slow  (in libdispatch.dylib) + 128  [0x1e641d3bc]
-    +             50 _dispatch_sema4_wait  (in libdispatch.dylib) + 24  [0x1e641cd60]
-    +               50 semaphore_wait_trap  (in libsystem_kernel.dylib) + 8  [0x103450ad8]
-    29 Thread_312812   DispatchQueue_10: com.apple.root.utility-qos  (concurrent)
-    +       !         8 std::condition_variable::wait(std::unique_lock<std::mutex>&)  (in libc++.1.dylib) + 28  [0x1d41cda1c]
-    +       !           8 _pthread_cond_wait  (in libsystem_pthread.dylib) + 972  [0x103866b44]
-    +       !             8 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x103454024]
-    16 Thread_308364   DispatchQueue_18: com.apple.root.user-initiated-qos.cooperative  (concurrent)
-    +   16 partial apply for specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)  (in HandyToolsTests) + 1  [0x107a908c9]
-    +     16 specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)  (in HandyToolsTests) + 1  [0x107a904ad]
-    +       16 partial apply for thunk for @escaping @isolated(any) @callee_guaranteed @async () -> ()  (in HandyToolsTests) + 1  [0x107a90791]
-    +         16 thunk for @escaping @isolated(any) @callee_guaranteed @async () -> ()  (in HandyToolsTests) + 1  [0x107a8ffe9]
-    +           16 partial apply for thunk for @escaping @callee_guaranteed @Sendable @async () -> ()  (in HandyToolsTests) + 1  [0x107a90639]
-    +             16 thunk for @escaping @callee_guaranteed @Sendable @async () -> ()  (in HandyToolsTests) + 1  [0x107a8ff19]
-    +               16 partial apply for @objc closure #1 in SpeedTests.testOddButGoodVideosAreNeverRefused()  (in HandyToolsTests) + 1  [0x10821a409]
-    +                 16 @objc closure #1 in SpeedTests.testOddButGoodVideosAreNeverRefused()  (in HandyToolsTests) + 1  [0x108202e95]
-    +                   16 SpeedTests.testOddButGoodVideosAreNeverRefused()  (in HandyToolsTests) + 1  [0x1081f8c35]
-    +                     16 static Respeed.make(_:rate:progress:)  (in HandyTools.debug.dylib) + 956  [0x10f389320]
-    +                       16 static Respeed.count(_:_:)  (in HandyTools.debug.dylib) + 432  [0x10f38d748]
-    +                             !     14 _pthread_cond_wait  (in libsystem_pthread.dylib) + 972  [0x103866b44]
-    +                             !     : 14 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x103454024]
-    +                             !     1 _pthread_cond_wait  (in libsystem_pthread.dylib) + 1112  [0x103866bd0]
-    +                             !         1 _pthread_mutex_firstfit_lock_wait  (in libsystem_pthread.dylib) + 80  [0x103863ba4]
-    +                             !           1 __psynch_mutexwait  (in libsystem_kernel.dylib) + 8  [0x103453574]
-    16 Thread_326138: com.apple.coremedia.videomentor
-    +                 :   1 _pthread_mutex_firstfit_lock_wait  (in libsystem_pthread.dylib) + 80  [0x103863ba4]
-    +                 :     1 __psynch_mutexwait  (in libsystem_kernel.dylib) + 8  [0x103453574]
-    13 Thread_308362   DispatchQueue_10: com.apple.root.utility-qos  (concurrent)
-    10 Thread_312813   DispatchQueue_18: com.apple.root.user-initiated-qos.cooperative  (concurrent)
-    + ! 9 partial apply for specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)  (in HandyToolsTests) + 1  [0x107a908c9]
-    + !   9 specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)  (in HandyToolsTests) + 1  [0x107a904ad]
+    137 Thread_358930: com.apple.SwiftUI.AsyncRenderer
+    +     137 __NSThread__start__  (in Foundation) + 716  [0x1c05e452c]
+    38 Thread_<multiple>   DispatchQueue_5729:   (serial)
+    11 Thread_<multiple>   DispatchQueue_35538: tenzy.speed.0  (serial)
+    +                   11 thunk for @escaping @callee_guaranteed @Sendable () -> ()  (in HandyTools.debug.dylib) + 48  [0x10c87ab38]
+    +                     11 partial apply for closure #1 in closure #1 in closure #3 in static Respeed.run(_:readers:end:lanes:length:progress:)  (in HandyTools.debug.dylib) + 72  [0x10f2f3290]
+    +                       8 closure #1 in closure #1 in closure #3 in static Respeed.run(_:readers:end:lanes:length:progress:)  (in HandyTools.debug.dylib) + 356  [0x10f2f0ca0]
+    +                       ! 8 closure #3 in static Respeed.write(_:_:whole:rate:fps:copy:bits:own:all:even:progress:)  (in HandyTools.debug.dylib) + 452  [0x10f2ee670]
+    +                       !     : |                                       3 activityOnThread_triggerScheduling  (in MediaToolbox) + 100  [0x1d3c3bdf8]
+    +                       !     :               1 __ulock_wait2  (in libsystem_kernel.dylib) + 8  [0x103575b60]
+    +                       2 closure #1 in closure #1 in closure #3 in static Respeed.run(_:readers:end:lanes:length:progress:)  (in HandyTools.debug.dylib) + 444  [0x10f2f0cf8]
+    +                       1 closure #1 in closure #1 in closure #3 in static Respeed.run(_:readers:end:lanes:length:progress:)  (in HandyTools.debug.dylib) + 496  [0x10f2f0d2c]
+    +                         1 Deadline.Beat.mark()  (in HandyTools.debug.dylib) + 144  [0x10ddd2d14]
+    7 Thread_352773: com.apple.coremedia.mediaprocessor.videocompression
+    4 Thread_<multiple>   DispatchQueue_35523: com.apple.coremedia.assetwriter  (serial)
+    2 Thread_336706   DispatchQueue_35502: com.apple.coremedia.assetreader  (serial)
+    1 Thread_336779   DispatchQueue_35497: com.apple.coremedia.videomediaconverter.inbound  (serial)
+                        1 _pthread_mutex_firstfit_lock_wait  (in libsystem_pthread.dylib) + 80  [0x1035dbba4]
+                          1 __psynch_mutexwait  (in libsystem_kernel.dylib) + 8  [0x10356b574]
+        11       _dispatch_sema4_wait  (in libdispatch.dylib) + 24  [0x1e641cd60]
+        11       _dispatch_semaphore_wait_slow  (in libdispatch.dylib) + 128  [0x1e641d3bc]
+        11       semaphore_wait_trap  (in libsystem_kernel.dylib) + 0  [0x103568ad0]
+        7       __psynch_cvwait  (in libsystem_kernel.dylib) + 0  [0x10356c01c]
+        7       __psynch_mutexwait  (in libsystem_kernel.dylib) + 0  [0x10356b56c]
+        7       _pthread_cond_wait  (in libsystem_pthread.dylib) + 972  [0x1035deb44]
+        7       _pthread_mutex_firstfit_lock_wait  (in libsystem_pthread.dylib) + 80  [0x1035dbba4]
+        __psynch_cvwait  (in libsystem_kernel.dylib)        3918
+        semaphore_wait_trap  (in libsystem_kernel.dylib)        2840
+        semaphore_timedwait_trap  (in libsystem_kernel.dylib)        1723
+        __semwait_signal  (in libsystem_kernel.dylib)        573
+        __psynch_mutexwait  (in libsystem_kernel.dylib)        12
+       0x102498000 -        0x10249b47f +com.tenzy.toolkit (1.2.71 - 1) <934D828E-8409-3C70-98FA-58C084C30454> /Users/*/Library/Developer/CoreSimulator/Devices/67A19394-84B0-410F-B0E3-A58B4380B622/data/Containers/Bundle/Application/4393FB3F-B5B2-4CB1-871B-E512
+       0x107a7c000 -        0x1085d6b23 +com.tenzy.HandyToolsTests (1.2.71 - 1) <5A05B516-6B48-34CB-BE32-F6CC9FDC4CF8> /Users/*/Library/Developer/CoreSimulator/Devices/67A19394-84B0-410F-B0E3-A58B4380B622/data/Containers/Bundle/Application/4393FB3F-B5B2-4CB1-8
+       0x10c7cc000 -        0x1111294ab +HandyTools.debug.dylib (0) <A2431D1E-D7EB-39A7-9F85-F0C9717B50E3> /Users/*/Library/Developer/CoreSimulator/Devices/67A19394-84B0-410F-B0E3-A58B4380B622/data/Containers/Bundle/Application/4393FB3F-B5B2-4CB1-871B-E51268FC
+       0x2032c3000 -        0x2033265c7 +NaturalLanguage (185) <D52A6F87-B920-3045-B278-00437735FF58> /Volumes/*/NaturalLanguage.framework/NaturalLanguage
+       0x25dbbe000 -        0x25dbc4c07 +libswiftNaturalLanguage.dylib (4.3) <E4609B4F-C737-30B5-976A-A700951C89DC> /Volumes/*/libswiftNaturalLanguage.dylib

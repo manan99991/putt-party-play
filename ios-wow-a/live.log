@@ -277,3 +277,31 @@ Test Case '-[HandyToolsTests.SpeedTests testSpecialPhotosAndVideosAreLeftAlone]'
 Test Case '-[HandyToolsTests.SpeedTests testSpecialPhotosAndVideosAreLeftAlone]' passed (0.196 seconds).
 Test Case '-[HandyToolsTests.SpeedTests testTheLookAtEveryPictureOnTenMinutes]' started.
 DIAG| pictures opened: 18000 of ?, to the end
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+Test Case '-[HandyToolsTests.SpeedTests testTheRowsAndTheOwnNumber]' started.
+Test Case '-[HandyToolsTests.SpeedTests testTheRowsAndTheOwnNumber]' passed (0.007 seconds).
+Test Case '-[HandyToolsTests.SpeedTests testThirtyPicturesASecond]' started.
+DIAG| pictures opened: 60 of 60, to the end
+AUDIT| SPEED 30 upright 1.5× faster: 1.333 s of 1.333, 60 of 60 pictures, last 235, sound 1.33 jump 0.66
+DIAG| pictures opened: 60 of 60, to the end
+AUDIT| SPEED 30 upright 2× faster: 1.000 s of 1.000, 60 of 60 pictures, last 235, sound 1.00 jump 0.50
+AUDIT| SPEED 30 upright 3× faster: 0.667 s of 0.667, 20 of 60 pictures, last 235, sound 0.67 jump 0.33
+AUDIT| SPEED 30 upright 4× faster: 0.500 s of 0.500, 15 of 60 pictures, last 235, sound 0.50 jump 0.25
+AUDIT| SPEED 30 upright 5× faster: 0.400 s of 0.400, 12 of 60 pictures, last 235, sound 0.40 jump 0.20
+AUDIT| SPEED 30 upright 10× faster: 0.200 s of 0.200, 6 of 60 pictures, last 235, sound 0.20 jump 0.10
+DIAG| pictures opened: 60 of 60, to the end
+AUDIT| SPEED 30 upright 1.5× slower: 3.000 s of 3.000, 60 of 60 pictures, last 235, sound 3.00 jump 1.50
+DIAG| pictures opened: 60 of 60, to the end
+AUDIT| SPEED 30 upright 2× slower: 4.000 s of 4.000, 60 of 60 pictures, last 235, sound 4.00 jump 1.99
+DIAG| pictures opened: 60 of 60, to the end
+AUDIT| SPEED 30 upright 3× slower: 6.000 s of 6.000, 60 of 60 pictures, last 235, sound 6.00 jump 2.98
+DIAG| pictures opened: 60 of 60, to the end
+AUDIT| SPEED 30 upright 4× slower: 8.000 s of 8.000, 60 of 60 pictures, last 235, sound 8.00 jump 3.96
+DIAG| pictures opened: 60 of 60, to the end
+AUDIT| SPEED 30 upright 5× slower: 10.000 s of 10.000, 60 of 60 pictures, last 235, sound 10.00 jump 4.98
+DIAG| pictures opened: 60 of 60, to the end
+AUDIT| SPEED 30 upright 10× slower: 20.000 s of 20.000, 60 of 60 pictures, last 235, sound 20.00 jump 9.93
+Test Case '-[HandyToolsTests.SpeedTests testThirtyPicturesASecond]' passed (5.718 seconds).
+	 Executed 2 tests, with 0 failures (0 unexpected) in 5.725 (5.738) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 5.725 (5.741) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 5.725 (5.742) seconds
