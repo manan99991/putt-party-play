@@ -67,6 +67,7 @@
 @pdfprotect	without the password
 @pdfprotect	without typing
 @pdfprotect	बिना
+@pdfprotect	れないように
 @pdfprotect	ドなし
 @pdfprotect	不要
 @pdfsearchable	deixa meu
@@ -103,6 +104,7 @@
 @seeread	pas à
 @share	without internet
 @sorted	ne to pay
+@sorted	れないように
 @terms	有没有
 @textstudio	错别
 @thinking	don't know
@@ -182,10 +184,11 @@ cutout	senza sfondo
 cutout	sin el jardín
 cutout	sin fondo
 cutout	आदमी रखो
-cutout	इंसान रखो
 cutout	का नहीं
 cutout	तस्वीर बिना
+cutout	बच्चा रखो
 cutout	बिना
+cutout	सामान रखो
 cutout	け残
 cutout	はいらない
 describe	no veo
@@ -206,7 +209,6 @@ hideSensitive	keep the writing
 hideSensitive	leave the numbers
 hideSensitive	leave the people
 hideSensitive	leave the picture
-hideSensitive	leave the text
 hideSensitive	leave the writing
 hideSensitive	ne reconnaisse
 hideSensitive	ne voie
@@ -220,6 +222,8 @@ hideSensitive	pas ma
 hideSensitive	visible in
 hideSensitive	without the names
 hideSensitive	नंबर मत
+hideSensitive	えないように
+hideSensitive	らないように
 hideSensitive	人看到
 hideSensitive	来别
 makeTable	no excel
@@ -242,11 +246,13 @@ pdfLock	sem senha
 pdfLock	senza codice
 pdfLock	sin clave
 pdfLock	without a code
+pdfLock	けないように
 pdfLock	ドなし
 pdfPages	behalte nur
 pdfPages	garde la page
 pdfPages	garde les pages
 pdfPages	keep just
+pdfPages	keep only
 pdfPages	keep pages
 pdfPages	tieni la pagina
 pdfPages	tieni le pagine
@@ -257,7 +263,7 @@ pdfShrink	ne scelgo
 pdfShrink	nicht zu
 photoPdf	kein bild
 photoPdf	not a picture
-photoPdf	真じゃなくて
+photoPdf	真じゃなく
 postTo	deja listo
 postTo	no facebook
 postTo	no instagram
@@ -276,6 +282,7 @@ returnBy	dont let
 rewrite	deixa esse
 rewrite	deixa isso mais
 rewrite	deixa mais
+rewrite	のないように
 scamCheck	nahi yaar
 scamCheck	nicht betrug
 scamCheck	तो नहीं
@@ -330,6 +337,8 @@ stripLocation	stay but
 stripLocation	stay just
 stripLocation	without the locatiion
 stripLocation	without the location
+stripLocation	らないように
+stripLocation	レないように
 stripLocation	点别
 summarize	don't have
 translate	don't speak
@@ -342,13 +351,15 @@ translate	não entendo
 translate	pas mets
 translate	में मत
 videoAudio	audio रखो
+videoAudio	awaaz रखो
 videoAudio	garde juste
-videoAudio	garde le son
+videoAudio	garde l'audio
+videoAudio	garde la musique
 videoAudio	garde seulement
 videoAudio	keep only
 videoAudio	keep the audio
+videoAudio	keep the music
 videoAudio	keep the sound
-videoAudio	keep the voice
 videoAudio	kein bild
 videoAudio	nahi chahiye
 videoAudio	no es urgente
@@ -359,13 +370,12 @@ videoAudio	pas l'image
 videoAudio	rakho se
 videoAudio	rakho इस
 videoAudio	rakho स
-videoAudio	tieni l'audio
+videoAudio	tieni il suono
 videoAudio	tieni la musica
 videoAudio	tieni solo
 videoAudio	tieni soltanto
 videoAudio	without watching
 videoAudio	आवाज़ रखो
-videoAudio	ऑडियो रखो
 videoAudio	गाना रखो
 videoAudio	はいらない
 videoAudio	不要
@@ -454,11 +464,12 @@ videoTrim	garde une
 videoTrim	keep just
 videoTrim	keep only
 videoTrim	keep the end
-videoTrim	keep the last
+videoTrim	keep the first
 videoTrim	lascia solo
 videoTrim	leave just
+videoTrim	leave of
 videoTrim	leave only
-videoTrim	leave the last
+videoTrim	leave the first
 videoTrim	ne doit
 videoTrim	no puede
 videoTrim	non deve
@@ -481,11 +492,13 @@ voiceChange	deixa minha
 voiceChange	nicht erkennen
 voiceChange	no me reconozcan
 voiceChange	no reconozcan
+voiceChange	らないように
 watermark	do not copy
 watermark	keiner klaut
 watermark	ne scelgo
 watermark	no me roben
 watermark	pas qu'on
+watermark	れないように
 watermark	怕别
 wifiQr	no meu
 wifiQr	ohne passwort
