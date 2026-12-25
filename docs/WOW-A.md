@@ -37,6 +37,13 @@ passed (the finished file was judged on a Mac, run named), or phone (only a real
 Not done here on purpose: a trip that goes on recording with the phone locked (it would show the blue location sign and need new words in the
 privacy page and reviewer notes); anything that sends a photo off the phone.
 
+## Proof so far (25 Dec, 02:15 UTC)
+
+Everything compiles, app and tests, with the release merged up to 92557e55e. Only two small test groups have run on a Mac:
+- WowDailyTests: 11 of 12 passed. The 12th found a real bug (GPS climb counted the height wobble, 106 m on a 60 m hill), fixed in 0da602687 and not yet re-run on a Mac.
+- WowShowTests: 5 passed (among them a finished square Beat Reel cut on the person's own song, beat read back at 0.5 s); then it stuck in Apple's language reader under Put Me In's own-scene check. Fixed in a4262e426 with a 3-second limit; not yet re-run.
+- Every other group has not run. No tool is fully proven with its finished file yet, and no page has been looked at.
+
 ## What was added, exactly (for Android)
 
 The words are English keys; the other eight languages are in `ios/HandyTools/translations.json`.
