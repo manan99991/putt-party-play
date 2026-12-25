@@ -24,9 +24,13 @@ struct MedRemindersView: View {
                 if store.meds.isEmpty { emptyCard } else { todayCard; medsList }
                 CareCard(store: store)
                 if store.droppedAlerts > 0 {
-                    Label("\(L("iPhone allows 64 alerts per app — the")) \(store.droppedAlerts) \(L("furthest-away doses will be scheduled as the nearer ones pass. Open Tenzy now and then to top them up."))",
-                          systemImage: "exclamationmark.triangle")
-                        .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                    VStack(alignment: .leading, spacing: 4) {
+                        Label(String(format: L("Doses from %@ on won't alert until you open Tenzy."), store.laterFrom.map { "\($0.formatted(Date.FormatStyle(locale: Localizer.shared.locale).weekday(.abbreviated))) \($0.saidTime)" } ?? "—"), systemImage: "exclamationmark.triangle.fill")
+                            .font(HandyFont.bodyStrong).foregroundStyle(HandyColor.danger).fixedSize(horizontal: false, vertical: true)
+                        Text(L("iPhone keeps only 64 alerts for an app. Every alert rings at the exact time; the later ones are added each time Tenzy opens.") + (store.laterNames.isEmpty ? "" : " " + L("Next without an alert:") + " " + store.laterNames.joined(separator: ", ") + "."))
+                            .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+                    }
+                    .accessibilityElement(children: .combine).accessibilityIdentifier("med-later")
                 }
                 Text(L("A reminder tool, not medical advice — always follow your doctor's or pharmacist's instructions. Stays on this phone."))
                     .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)

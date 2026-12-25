@@ -109,7 +109,7 @@ enum MedSchedule {
         var also: [UUID] = []
     }
 
-    static func plans(_ meds: [Med], now: Date = Date(), cal: Calendar = .current) -> (plans: [Plan], dropped: Int) {
+    static func plans(_ meds: [Med], now: Date = Date(), cal: Calendar = .current) -> (plans: [Plan], dropped: Int, later: [Plan]) {
         var all: [Plan] = [], goesOn: Set<UUID> = []       // goesOn: doses beyond what is put in now
         for m in meds where !m.paused && !m.name.trimmingCharacters(in: .whitespaces).isEmpty {
             let title = LF("Time for %@", m.name)
@@ -153,24 +153,32 @@ enum MedSchedule {
         }
         // More than there's room for: medicines due at the same moment share one alert, that names them all.
         if all.count > budget { all = together(all) }
-        // The ones iPhone repeats by itself go first, then every medicine's next dose, then the rest, soonest first.
-        // Still too many repeating ones (dozens of medicines, each at its own minute): those close together ring once, at the first of them, with every time said. Early by
-        // less than the stretch, but none is ever left out.
-        let owed = Set(all.filter { !$0.repeats }.map(\.medID)).count + all.filter { $0.id.hasSuffix("-follow") }.count
-        for width in [60, 180, 360, 720] where all.filter(\.repeats).count + min(owed, budget / 2) > budget - 1 { all = near(all, width) }
-        let repeats = all.filter(\.repeats), once = all.filter { !$0.repeats }.sorted { ($0.at ?? now) < ($1.at ?? now) }
-        var had: Set<UUID> = [], next: [Plan] = [], rest: [Plan] = []
-        for p in once { if p.id.hasSuffix("-follow") || !Set([p.medID] + p.also).isSubset(of: had) { next.append(p); had.formUnion([p.medID] + p.also) } else { rest.append(p) } }
-        let line = repeats + next + rest
+        // Still too many: every dose becomes its own alert at its own time, and the nearest ones go in. A dose is never moved, not even by a minute (24 Dec:
+        // grouping doses an hour apart rang early, wrong for something like insulin). What doesn't fit is put in when Tenzy wakes, and the page says from when.
+        if all.count > budget - 1, all.contains(where: \.repeats) {
+            var dated = all.filter { !$0.repeats }
+            for p in all where p.repeats {
+                var n = 0
+                cal.enumerateDates(startingAfter: now, matching: p.components, matchingPolicy: .nextTime) { d, _, stop in
+                    guard let d, d.timeIntervalSince(now) < 15 * 86_400, n < budget else { stop = true; return }
+                    n += 1
+                    dated.append(Plan(id: "\(p.id)-o\(Int(d.timeIntervalSince1970))", medID: p.medID, title: p.title, body: p.body,
+                                      components: cal.dateComponents([.year, .month, .day, .hour, .minute], from: d), repeats: false, at: d, also: p.also))
+                }
+            }
+            all = dated
+        }
+        let line = all.filter(\.repeats) + all.filter { !$0.repeats }.sorted { ($0.at ?? now) < ($1.at ?? now) }
         var kept = Array(line.prefix(line.count > budget || !goesOn.isEmpty ? budget - 1 : budget)); let out = Array(line.dropFirst(kept.count))
-        // Doses that aren't in yet: Tenzy puts them in whenever it wakes. If it never does, the last alert before the gap says so.
+        // Doses that aren't in yet: Tenzy puts them in whenever it wakes. If it never does, an alert just after the last one in says so.
         let missing = goesOn.union(out.flatMap { [$0.medID] + $0.also })
-        if let gap = missing.compactMap({ id in kept.filter { $0.medID == id || $0.also.contains(id) }.compactMap(\.at).max() }).min() {
+        let gap = out.isEmpty ? missing.compactMap({ id in kept.filter { $0.medID == id || $0.also.contains(id) }.compactMap(\.at).max() }).min() : kept.compactMap(\.at).max()
+        if let gap {
             let at = gap.addingTimeInterval(60)
             kept.append(Plan(id: "med-more", medID: meds.first?.id ?? UUID(), title: L("Open Tenzy to keep your medicine reminders coming"), body: L("The next ones are put in when you open it."),
                              components: cal.dateComponents([.year, .month, .day, .hour, .minute], from: at), repeats: false, at: at))
         }
-        return (kept, out.count)
+        return (kept, out.count, out)
     }
     /// Is there a dose on `from` or later?
     private static func nextDay(_ m: Med, after from: Date, _ last: Date, _ cal: Calendar) -> Bool {
@@ -187,21 +195,6 @@ enum MedSchedule {
             let g = groups[key]!; guard g.count > 1, let f = g.first else { return g[0] }
             let names = g.map { p in p.title.replacingOccurrences(of: LF("Time for %@", ""), with: "") + (p.body.isEmpty ? "" : " (\(p.body))") }
             return Plan(id: f.id + "-all", medID: f.medID, title: LF("Time for %d medicines", g.count), body: names.joined(separator: ", "), components: f.components, repeats: f.repeats, at: f.at, also: g.dropFirst().map(\.medID))
-        }
-    }
-
-    private static func near(_ all: [Plan], _ width: Int) -> [Plan] {
-        var order: [String] = [], groups: [String: [Plan]] = [:]
-        for p in all.filter(\.repeats) {
-            let c = p.components, key = "\(c.weekday ?? 0) \(((c.hour ?? 0) * 60 + (c.minute ?? 0)) / width)"
-            if groups[key] == nil { order.append(key) }; groups[key, default: []].append(p)
-        }
-        func clock(_ p: Plan) -> Int { (p.components.hour ?? 0) * 60 + (p.components.minute ?? 0) }
-        return all.filter { !$0.repeats } + order.map { key in
-            let g = groups[key]!.sorted { clock($0) < clock($1) }; guard g.count > 1, let f = g.first else { return g[0] }
-            let lines = g.map { p in "\(TimeOfDay(hour: p.components.hour ?? 0, minute: p.components.minute ?? 0).label) \(p.also.isEmpty ? p.title.replacingOccurrences(of: LF("Time for %@", ""), with: "") : p.body)" }
-            let ids = g.flatMap { [$0.medID] + $0.also }
-            return Plan(id: f.id + "-near", medID: f.medID, title: LF("Time for %d medicines", Set(ids).count), body: lines.joined(separator: ", "), components: f.components, repeats: true, at: nil, also: Array(Set(ids).subtracting([f.medID])))
         }
     }
 
@@ -322,6 +315,9 @@ final class MedStore: ObservableObject {
     @Published private(set) var meds: [Med] = []
     @Published private(set) var log: [DoseLog] = []
     @Published private(set) var droppedAlerts = 0
+    /// The first dose that won't alert until Tenzy is opened, and which ones, said on the page.
+    @Published private(set) var laterFrom: Date?
+    @Published private(set) var laterNames: [String] = []
 
     private struct Saved: Codable { var meds: [Med]; var log: [DoseLog] }
     private static var url: URL {
@@ -439,6 +435,8 @@ final class MedStore: ObservableObject {
         if file.locked { return }      // a list that can't be read yet isn't an empty one: its reminders stay
         let r = MedSchedule.plans(meds)
         droppedAlerts = r.dropped
+        laterFrom = r.later.first?.at
+        laterNames = r.later.prefix(4).compactMap { p in p.at.map { "\(p.also.isEmpty ? p.title.replacingOccurrences(of: LF("Time for %@", ""), with: "") : p.body) \($0.formatted(Date.FormatStyle(locale: Localizer.shared.locale).weekday(.abbreviated))) \($0.saidTime)" } }
         MedSchedule.apply(r.plans)
         MedCare.refresh(self)
     }
