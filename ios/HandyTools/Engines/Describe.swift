@@ -128,7 +128,7 @@ enum Describe {
     /// "Coupe la dernière minute", "schneide die letzte Minute": cut can mean keep it or take it off, in the other languages too. Asked, like in English.
     private static func cutAway(_ said: String) -> Said? {
         let e = PlanKeep.ends(said); guard e != said, let m = Rx.of(#"\b(first|last) (\d+) seconds\b"#).find(e) else { return nil }
-        guard Rx.of(#"(?i)(?<!\p{L})(?:coupe\w*|corta\w*|recorta\w*|schneide\w*|taglia\w*)(?!\p{L})|काट|カット|切っ|切り|剪|裁"#).hit(said), Rx.of(#"(?i)v[ií]d[eé]o|film|clip|वीडियो|動画|ビデオ|视频|視頻|影片"#).hit(said),
+        guard Rx.of(#"(?i)(?<!\p{L})(?:coupe\w*|d[ée]coup\w*|corta\w*|recorta\w*|schneide\w*|taglia\w*)(?!\p{L})|काट|カット|切っ|切り|剪|裁"#).hit(said), Rx.of(#"(?i)v[ií]d[eé]o|film|clip|वीडियो|動画|ビデオ|视频|視頻|影片"#).hit(said),
               !Rx.of(#"(?i)(?<!\p{L})(?:solo|sólo|solamente|seulement|juste|que|nur|só|somente|apenas|soltanto|garde\w*|behalt\w*|tieni|mantenha|quédate|jusqu\w*|auf|bis|hasta|fino|até|weg|heraus|raus|ab|quita\w*|enlève\w*|supprime\w*|elimina\w*)(?!\p{L})|सिर्फ|केवल|だけ|只|保留|残"#).hit(said) else { return nil }
         let part = "\(m[1]) \(m[2]) seconds", start = m[1] == "first"
         return .ask(Ask(question: "Which part do you want to keep?", first: (start ? "Keep only that start" : "Keep only that end", "keep only the \(part) of my video"), second: (start ? "Cut that start off" : "Cut that end off", "cut the \(part) off my video")))

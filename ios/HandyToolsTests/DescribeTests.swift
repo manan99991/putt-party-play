@@ -220,3 +220,26 @@ private extension XCTSkip {
     struct Missing: Error { let why: String }
     static func fail(_ why: String, _ line: UInt) -> Error { XCTFail(why, line: line); return Missing(why: why) }
 }
+
+/// 25 Dec (Android found it): French "découper" is a cut verb too; unblur and colour are answered honestly.
+final class DescribeFrenchCutTests: XCTestCase {
+    func testDecouperAsksWhichPartToKeep() {
+        for s in ["découpe les 10 premières secondes de ma vidéo", "découper les 10 premières secondes de la vidéo", "découpez les 10 premières secondes de ma vidéo"] {
+            guard case .ask(let q) = Describe.read(s) else { XCTFail("\(s): didn't ask"); continue }
+            XCTAssertEqual(q.question, "Which part do you want to keep?", s)
+        }
+    }
+    func testUnblurAndColourAreHonest() {
+        switch Describe.read("unblur my photo") {
+        case .plan(let p): XCTAssertTrue(p.chain.steps.contains { $0.block == .enhance }, "unblur should enhance: \(p.chain.steps.map(\.block))")
+        case .own(let id, _, _, _): XCTAssertEqual(id, "studio")
+        case let other: XCTFail("unblur: \(other)")
+        }
+        switch Describe.read("colour my old photo") {
+        case .plan(let p): XCTFail("colour made a plan that can't colour: \(p.chain.steps.map(\.block))")
+        case .own(let id, _, _, _): XCTAssertEqual(id, "studio")
+        case .none(_, let near, _): XCTAssertTrue(near.contains("studio"), "colour should point to Photo Studio: \(near)")
+        case let other: print("colour: \(other)")
+        }
+    }
+}
