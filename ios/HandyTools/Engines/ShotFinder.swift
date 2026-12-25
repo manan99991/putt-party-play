@@ -34,8 +34,10 @@ enum ShotFinder {
         if lines.count >= 4, ShotLook.textShare(lines.map { Double($0.boundingBox.width * $0.boundingBox.height) }) >= 0.12 { return true }
         let codes = VNDetectBarcodesRequest(); try? VNImageRequestHandler(cgImage: cg).look([codes]); if !(codes.results ?? []).isEmpty { return true }
         try? VNImageRequestHandler(cgImage: cg).look([d])
+        // A page the camera sees: not the whole frame (on any photo the finder may call the entire picture a "page", 25 Dec: every photo,
+        // a blurred beach too, was taken for paper), and with some words on it.
         guard let page = d.results?.first, page.confidence > 0.8 else { return false }
-        return page.boundingBox.width * page.boundingBox.height > 0.15
+        return ShotLook.isPage(area: Double(page.boundingBox.width * page.boundingBox.height), lines: lines.count)
     }
     static func faces(_ cg: CGImage) -> Double {
         let r = VNDetectFaceCaptureQualityRequest(); try? VNImageRequestHandler(cgImage: cg).look([r])
