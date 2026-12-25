@@ -19,7 +19,7 @@ jobs:
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           ASC_KEY_P8_B64: ${{ secrets.ASC_KEY_P8_B64 }}
         run: |
-          set +x
+          set +x +e
           # A background job can't open Manan's login keychain (errSecInternalComponent, 25 Dec). The job makes its own,
           # with a random password, and a development certificate that the always-run step revokes again.
           KC="$RUNNER_TEMP/tz-dev.keychain-db"; PW=$(openssl rand -hex 20); echo "::add-mask::$PW"
@@ -28,16 +28,13 @@ jobs:
           security create-keychain -p "$PW" "$KC" && security set-keychain-settings -lut 7200 "$KC" && security unlock-keychain -p "$PW" "$KC"
           # Only this keychain is searched while the job signs, so Xcode can't pick the login keychain's identity.
           security list-keychains -d user -s "$KC"
-          (umask 077; python3 -c "import json,os,base64;print(json.dumps({'key_id':os.environ['ASC_KEY_ID'],'issuer_id':os.environ['ASC_ISSUER_ID'],'key':base64.b64decode(os.environ['ASC_KEY_P8_B64']).decode(),'in_house':False}))" > "$RUNNER_TEMP/tz-api.json")
-          mkdir -p "$RUNNER_TEMP/tz-cert"
-          cd "$RUNNER_TEMP" && FASTLANE_HIDE_CHANGELOG=1 FASTLANE_SKIP_UPDATE_CHECK=1 fastlane run get_certificates development:true force:true \
-            api_key_path:"$RUNNER_TEMP/tz-api.json" keychain_path:"$KC" keychain_password:"$PW" output_path:"$RUNNER_TEMP/tz-cert" > "$RUNNER_TEMP/tz-cert.log" 2>&1
-          C=$?; CID=$(ls "$RUNNER_TEMP/tz-cert"/*.cer 2>/dev/null | head -1 | xargs -I{} basename {} .cer)
+          CID=$(python3 "$GITHUB_WORKSPACE/.github/tools/devcert.py" make "$RUNNER_TEMP/tz-cert" 2> "$RUNNER_TEMP/tz-cert.log"); C=$?
           echo "TZ_CERT=$CID" >> "$GITHUB_ENV"
+          [ -f "$RUNNER_TEMP/tz-cert/dev.p12" ] && security import "$RUNNER_TEMP/tz-cert/dev.p12" -k "$KC" -P "$(cat "$RUNNER_TEMP/tz-cert/p12pass")" -T /usr/bin/codesign >/dev/null 2>&1
           security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$PW" "$KC" >/dev/null 2>&1
           N=$(security find-identity -v -p codesigning "$KC" | grep -c "Apple Development")
-          echo "PHONE| temporary certificate made: $([ -n "$CID" ] && echo yes || echo no) (fastlane exit $C), signing identities in the job's keychain: $N" | tee -a "$GITHUB_WORKSPACE/phone.log"
-          [ -n "$CID" ] || grep -aiE "error|could not|forbidden|maximum|limit" "$RUNNER_TEMP/tz-cert.log" | grep -avE "key|token|issuer" | cut -c1-200 | head -5 | sed 's/^/PHONE| /' | tee -a "$GITHUB_WORKSPACE/phone.log"
+          echo "PHONE| temporary certificate made: $([ -n "$CID" ] && echo yes || echo no) (exit $C), signing identities in the job's keychain: $N" | tee -a "$GITHUB_WORKSPACE/phone.log"
+          [ -n "$CID" ] || grep -a "CERT|" "$RUNNER_TEMP/tz-cert.log" | cut -c1-300 | head -3 | sed 's/^/PHONE| /' | tee -a "$GITHUB_WORKSPACE/phone.log"
       - name: Test app on the phone
         working-directory: ios
         env:
@@ -81,18 +78,14 @@ jobs:
           N=$(xcrun devicectl device info apps --device "$CID" 2>/dev/null | grep -c devtest); echo "PHONE| test apps left on the phone: $N" >> "$PUB"
       - name: Revoke the temporary certificate, put the keychain list back, delete the throwaway keychain
         if: always()
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8_B64: ${{ secrets.ASC_KEY_P8_B64 }}
         run: |
           set +x
-          if [ -n "$TZ_CERT" ] && [ -f "$RUNNER_TEMP/tz-api.json" ]; then
-            mkdir -p "$RUNNER_TEMP/tz-lane/fastlane"
-            cat > "$RUNNER_TEMP/tz-lane/fastlane/Fastfile" <<'RB'
-          lane :revoke do |o|
-            Spaceship::ConnectAPI.token = Spaceship::ConnectAPI::Token.from_json_file(o[:api])
-            c = Spaceship::ConnectAPI::Certificate.all.find { |x| x.id == o[:id] }
-            if c then c.delete!; UI.message("REVOKED") else UI.message("NOT FOUND") end
-          end
-          RB
-            (cd "$RUNNER_TEMP/tz-lane" && FASTLANE_HIDE_CHANGELOG=1 FASTLANE_SKIP_UPDATE_CHECK=1 fastlane revoke api:"$RUNNER_TEMP/tz-api.json" id:"$TZ_CERT" 2>&1 | grep -aoE "REVOKED|NOT FOUND" | head -1 | sed 's/^/PHONE| temporary certificate: /' >> "$GITHUB_WORKSPACE/phone.log")
+          if [ -n "$TZ_CERT" ]; then
+            python3 "$GITHUB_WORKSPACE/.github/tools/devcert.py" revoke "$TZ_CERT" 2>/dev/null | head -1 | sed 's/^/PHONE| temporary certificate: /' >> "$GITHUB_WORKSPACE/phone.log"
           fi
           [ -f "$RUNNER_TEMP/tz-oldkc.txt" ] && security list-keychains -d user -s $(cat "$RUNNER_TEMP/tz-oldkc.txt")
           [ -n "$TZ_KC" ] && security delete-keychain "$TZ_KC" 2>/dev/null
