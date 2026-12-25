@@ -3,7 +3,7 @@ import Foundation
 // One safety rule in front of BOTH today's rules and the reader (same as reader/safety/guard.py).
 // Regexes use ICU default word edges (letters and marks of any script are word characters), the same as Kotlin (?U) and the Python rx(); not .useUnicodeWordBoundaries, which puts an edge between "whatsapp" and "で".
 enum SafetyGate {
-    static let neg = try! NSRegularExpression(pattern: #"(?:\b(?:don'?t|do not|dont|not|never|no|without|keep|leave|stay\w*|stop|skip|as it is|included|se queda\w*|nicht|kein\w*|ohne|lass\w*|keinesfalls|auf keinen fall|niemals|by no means|under no circumstances|de ninguna manera|en ning[uú]n caso|en aucun cas|in nessun caso|de jeito nenhum|de forma alguma|kabhi nahi|evit\w*|[ée]vit\w*|ni se te ocurra|ni se le ocurra|guai a|behalt\w*|bleib\w*|nichts|sin|nunca|d[eé]ja\w*|d[eé]j[ae]lo\w*|se vean|toda la duraci[oó]n|tutta la durata|dura[cç][aã]o toda|poora|rakh\w*|tout le texte|tutto il testo|si devono vedere|doit voir|aparecer|dikhn\w*|sichtbar|visible|visibili|entero|entier|intero|inteiro|mant[eé]n\w*|ne|pas|sans|jamais|laisse\w*|garde\w*|non|senza|mai|niente|lascia\w*|tieni|não|nao|sem|deixa\w*|mant[eé]m|mat|bina|rehne|nahi|nahin|as is|tel quel)\b|मत|नहीं|बिना|रहने|रखो|ないで|せず|なし|いらない|なくていい|なくても|なくて大丈夫|ないように|やめて|じゃなく|ではなく|変えず|まま|残|そのまま|不要|别|不用|保留|留着|无需|没有|全文|見えるように|看到|じゃなくて|रखो)"#, options: [.caseInsensitive])
+    static let neg = try! NSRegularExpression(pattern: #"(?:\b(?:don'?t|do not|dont|not|never|no|without|keep|leave|stay\w*|stop|skip|as it is|included|se queda\w*|nicht|kein\w*|ohne|lass\w*|didn'?t|did not|wouldn'?t|refrain\w*|hands off|forget about|hold off|spare|avoid\w*|inutile|inutil|not a fan|left alone|let (?:it|them|the \w+) be|keinesfalls|auf keinen fall|niemals|by no means|under no circumstances|de ninguna manera|en ning[uú]n caso|en aucun cas|in nessun caso|de jeito nenhum|de forma alguma|kabhi nahi|evit\w*|[ée]vit\w*|ni se te ocurra|ni se le ocurra|guai a|behalt\w*|bleib\w*|nichts|sin|nunca|d[eé]ja\w*|d[eé]j[ae]lo\w*|se vean|toda la duraci[oó]n|tutta la durata|dura[cç][aã]o toda|poora|rakh\w*|tout le texte|tutto il testo|si devono vedere|doit voir|aparecer|dikhn\w*|sichtbar|visible|visibili|entero|entier|intero|inteiro|mant[eé]n\w*|ne|pas|sans|jamais|laisse\w*|garde\w*|non|senza|mai|niente|lascia\w*|tieni|não|nao|sem|deixa\w*|mant[eé]m|mat|bina|rehne|nahi|nahin|as is|tel quel)\b|मत|नहीं|बिना|रहने|रखो|ないで|せず|なし|いらない|なくていい|なくても|なくて大丈夫|ないように|やめて|じゃなく|ではなく|変えず|まま|残|そのまま|不要|别|不用|保留|留着|无需|没有|全文|見えるように|看到|じゃなくて|रखो)"#, options: [.caseInsensitive])
     static let cj = try! NSRegularExpression(pattern: #"^[\u0900-\u097f\u3040-\u30ff\u4e00-\u9fff]"#)
     static let word = try! NSRegularExpression(pattern: #"[\p{L}\p{M}\p{N}_']+"#)
     static let stop: Set<String> = ["a","an","as","das","de","den","der","die","ein","eine","el","en","es","esto","il","isso","it","la","le","les","lo","me","my","o","os","que","se","that","the","this","to","un","una","ça"]
@@ -159,6 +159,7 @@ enum SafetyGate {
     static let lockf = try! NSRegularExpression(pattern: #"(?:(?<![\w\u0900-\u097f])(?=[\w\u0900-\u097f])|(?<=[\w\u0900-\u097f])(?![\w\u0900-\u097f]))(?:no|sin|sans|senza|sem|kein[\w\u0900-\u097f]*|without)\s+(?:copying|copy|copies|printing|print|editing|edits|changes|copiar|copia|imprimir|impresi[oó]n|editar|copie|impression|modification|copiare|stampa|modifiche|copiar|impress[aã]o|kopieren|drucken|bearbeiten)(?:(?<![\w\u0900-\u097f])(?=[\w\u0900-\u097f])|(?<=[\w\u0900-\u097f])(?![\w\u0900-\u097f]))"#)
     static let withoutW = try! NSRegularExpression(pattern: #"^(?:without|sin\b|sans|senza|sem\b|ohne|bina|kein(?:e[nmrs]?)?\b)"#)
     static let article = try! NSRegularExpression(pattern: #"^(?:the|my|any|its|their|la|le|les|el|los|las|il|lo|gli|o|a|os|as|der|die|das|den|dem|du|de|del|des|sua|su|son|sa|ses|seu|sua)\s+"#)
+    static let media: Set<String> = ["audio","clip","clips","docum","file","files","foto","fotos","image","imagen","immag","pdf","photo","pic","pictu","video","vidéo","vídeo","写真","動画","照片","视频"]
     static let narrowv = try! NSRegularExpression(pattern: #"^(?:leave|keep|lass|deja|laisse|lascia|deixa|garde|mant|rakh|behalt)"#)
     static var removeMap: [String: Set<String>] = [:]
     static var reverseMap: [String: NSRegularExpression] = [:]
@@ -229,7 +230,7 @@ enum SafetyGate {
             for x in wordOrder { let W = words[x] ?? []; for a in near where W.contains(where: { hit(a, $0) }) { kc[a, default: 0] += 1 } }
             for x in st {
                 let W = words[x] ?? []
-                let strong = near.contains(where: { a in (1...5).contains(kc[a] ?? 0) && W.contains(where: { hit(a, $0) }) })
+                let strong = near.contains(where: { a in !media.contains(a) && (1...5).contains(kc[a] ?? 0) && W.contains(where: { hit(a, $0) }) })
                 if strong && topics.contains(where: { $0.1.contains(x) && found($0.2, w) }) { return true }   // 'hide the text but leave the faces alone'
             }
         }

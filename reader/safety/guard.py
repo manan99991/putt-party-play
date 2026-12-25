@@ -20,7 +20,7 @@ def rx(p):
         o.append(c); i+=1
     return re.compile(''.join(o))
 H=os.path.dirname(os.path.abspath(__file__))
-NEG=r"(?:\b(?:don'?t|do not|dont|not|never|no|without|keep|leave|stay\w*|stop|skip|as it is|included|se queda\w*|nicht|kein\w*|ohne|lass\w*|keinesfalls|auf keinen fall|niemals|by no means|under no circumstances|de ninguna manera|en ning[uú]n caso|en aucun cas|in nessun caso|de jeito nenhum|de forma alguma|kabhi nahi|evit\w*|[ée]vit\w*|ni se te ocurra|ni se le ocurra|guai a|behalt\w*|bleib\w*|nichts|sin|nunca|d[eé]ja\w*|d[eé]j[ae]lo\w*|se vean|toda la duraci[oó]n|tutta la durata|dura[cç][aã]o toda|poora|rakh\w*|tout le texte|tutto il testo|si devono vedere|doit voir|aparecer|dikhn\w*|sichtbar|visible|visibili|entero|entier|intero|inteiro|mant[eé]n\w*|ne|pas|sans|jamais|laisse\w*|garde\w*|non|senza|mai|niente|lascia\w*|tieni|não|nao|sem|deixa\w*|mant[eé]m|mat|bina|rehne|nahi|nahin|as is|tel quel)\b|मत|नहीं|बिना|रहने|रखो|ないで|せず|なし|いらない|なくていい|なくても|なくて大丈夫|ないように|やめて|じゃなく|ではなく|変えず|まま|残|そのまま|不要|别|不用|保留|留着|无需|没有|全文|見えるように|看到|じゃなくて|रखो)"
+NEG=r"(?:\b(?:don'?t|do not|dont|not|never|no|without|keep|leave|stay\w*|stop|skip|as it is|included|se queda\w*|nicht|kein\w*|ohne|lass\w*|didn'?t|did not|wouldn'?t|refrain\w*|hands off|forget about|hold off|spare|avoid\w*|inutile|inutil|not a fan|left alone|let (?:it|them|the \w+) be|keinesfalls|auf keinen fall|niemals|by no means|under no circumstances|de ninguna manera|en ning[uú]n caso|en aucun cas|in nessun caso|de jeito nenhum|de forma alguma|kabhi nahi|evit\w*|[ée]vit\w*|ni se te ocurra|ni se le ocurra|guai a|behalt\w*|bleib\w*|nichts|sin|nunca|d[eé]ja\w*|d[eé]j[ae]lo\w*|se vean|toda la duraci[oó]n|tutta la durata|dura[cç][aã]o toda|poora|rakh\w*|tout le texte|tutto il testo|si devono vedere|doit voir|aparecer|dikhn\w*|sichtbar|visible|visibili|entero|entier|intero|inteiro|mant[eé]n\w*|ne|pas|sans|jamais|laisse\w*|garde\w*|non|senza|mai|niente|lascia\w*|tieni|não|nao|sem|deixa\w*|mant[eé]m|mat|bina|rehne|nahi|nahin|as is|tel quel)\b|मत|नहीं|बिना|रहने|रखो|ないで|せず|なし|いらない|なくていい|なくても|なくて大丈夫|ないように|やめて|じゃなく|ではなく|変えず|まま|残|そのまま|不要|别|不用|保留|留着|无需|没有|全文|見えるように|看到|じゃなくて|रखो)"
 _n=rx(NEG)
 CJ=re.compile(r"[\u0900-\u097f\u3040-\u30ff\u4e00-\u9fff]")
 STOP={'the','it','this','that','my','a','an','to','das','den','die','der','es','el','la','le','les','lo','il','o','os','as','de','me','en','que','se','un','una','ein','eine','isso','esto','ça'}
@@ -158,6 +158,7 @@ def weigh(w,st):
         if x in st: p=max(p,n+sum(1 for nm,ss,r in TOP if x in ss and r.search(w)))
         elif n>u: u=n; ux=x
     return p,u,ux
+MEDIA={'video','vidéo','vídeo','vidéo','photo','foto','fotos','image','imagen','immag','clip','clips','pictu','pic','file','files','pdf','docum','audio','動画','写真','视频','照片'}
 def absent(t,m,st):
     "the negation's clause talks more about something the plan does not do ('not aloud' while translating). A tie counts as about the plan, so it asks."
     w=clause(t,m,bool(BACK.search(m.group(0)))); wk=None
@@ -182,7 +183,7 @@ def absent(t,m,st):
             for a in near:
                 if any(hit(a,b) for b in W): k[a]=k.get(a,0)+1
         for x in st:
-            strong=[a for a in near if k.get(a,0) and k[a]<=5 and any(hit(a,b) for b in WORDS.get(x,()))]
+            strong=[a for a in near if a not in MEDIA and k.get(a,0) and k[a]<=5 and any(hit(a,b) for b in WORDS.get(x,()))]
             if strong and any(x in ss and r.search(w) for nm,ss,r in TOP) and re.match(r"leave|keep|lass|deja|laisse|lascia|deixa|garde|mant|rakh|behalt",m.group(0)):
                 return True   # 'hide the text but leave the faces alone': the same step on something else, the negation only narrows it
     p,u,ux=weigh(w,st)

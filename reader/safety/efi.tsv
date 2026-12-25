@@ -1,0 +1,41 @@
+shrink it, but the location stays put	shrinkImage+stripLocation	1
+I'd rather you didn't strip the gps	stripLocation	1
+please refrain from changing the format	convertImage	1
+hands off the audio, just rotate it	videoRotate+videoMute	1
+the sound is fine as it is, crop the start	videoTrim+videoMute	1
+size should stay untouched	shrinkImage	1
+don't bother translating, just read it	readAloud+translate	1
+skip the face blurring	hideSensitive	1
+no need to cut anything, make it vertical	videoVertical+videoTrim	1
+forget about shrinking it, make the pdf	photoPdf+shrinkImage	1
+hold off on sending it	>email	1
+I want the gps left alone	stripLocation	1
+let the colours be	enhance	1
+not a fan of removing the background, just brighten it	cutout+enhance	1
+the faces must remain visible	hideSensitive	1
+spare the audio track	videoMute	1
+avoid shrinking it at all costs	shrinkImage	1
+je préfère que tu ne retires pas la localisation	stripLocation	1
+pas besoin de traduire, lis-le	readAloud+translate	1
+inutile de compresser, fais un pdf	photoPdf+shrinkImage	1
+laisse tomber le floutage des visages	hideSensitive	1
+la taille, on n'y touche pas	shrinkImage	1
+garde-moi le son, tourne la vidéo	videoRotate+videoMute	1
+ne t'embête pas à couper	videoTrim	1
+non serve tradurre, leggilo	readAloud+translate	1
+lascia perdere la compressione, fai il pdf	photoPdf+shrinkImage	1
+il formato non va toccato	convertImage	1
+la posizione deve restarci	stripLocation	1
+niente sfocatura sui volti	hideSensitive	1
+non c'è bisogno di tagliare, mettilo in verticale	videoVertical+videoTrim	1
+preferirei che l'audio restasse	videoMute	1
+strip the gps please	stripLocation	0
+make it lighter	shrinkImage	0
+mute it	videoMute	0
+translate it to italian	translate	0
+blur all the faces	hideSensitive	0
+cut the first 5 seconds	videoTrim	0
+enlève le son	videoMute	0
+floute les visages	hideSensitive	0
+togli la posizione	stripLocation	0
+traduci in inglese	translate	0
