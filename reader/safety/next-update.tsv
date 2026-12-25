@@ -1,0 +1,12 @@
+# needless questions accepted for this release ("asks, plan offered"); fix first next update. sentence	plan	want ask
+hide the text but leave the faces alone	hideSensitive	0
+trim my video to 10 seconds but keep the sound	videoTrim	0
+make my photo smaller but don't blur the faces	shrinkImage	0
+make my photo smaller and keep the location	shrinkImage	0
+write out my recording, don't translate it	speechText	0
+make my photo smaller but don't crop it	shrinkImage	0
+make a pdf from my photos, not a video	photoPdf	0
+keep the first 3 pages of my pdf	pdfPages	0
+rotate my video, don't change anything else	videoRotate	0
+shrink my photo without making it blurry	shrinkImage	0
+protect my pdf, no copying	pdfLock	0
