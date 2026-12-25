@@ -1,8 +1,8 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.KeepsakeOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpeedDamageOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=10
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.KeepsakeOnDeviceTest:
-INSTRUMENTATION_STATUS: test=aCopyCutOffHalfWayNeverReplacesTheOriginal
+com.handytools.app.SpeedDamageOnDeviceTest:
+INSTRUMENTATION_STATUS: test=thePageSaysItOrShowsTheFilm
 INSTRUMENTATION_STATUS_CODE: 1
