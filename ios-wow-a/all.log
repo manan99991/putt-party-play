@@ -1219,3 +1219,23 @@ Test Case '-[HandyToolsTests.SocialPostTests testThePlanFitsThePlatform]' passed
 	 Executed 26 tests, with 0 failures (0 unexpected) in 20.476 (20.652) seconds
 	 Executed 26 tests, with 0 failures (0 unexpected) in 20.476 (20.653) seconds
 ** TEST EXECUTE SUCCEEDED **
+== line 15: HandyToolsTests/NightListenTests HandyToolsTests/ToolGuideTests (7cf3e04444ec8bf09c385e8f8f8496ac1cc8cfa2) 06:23:12
+Test Case '-[HandyToolsTests.NightListenTests testAFanIsNotRecordedAllNight]' started.
+Test Case '-[HandyToolsTests.NightListenTests testAFanIsNotRecordedAllNight]' passed (0.077 seconds).
+Test Case '-[HandyToolsTests.NightListenTests testANoiseOverTheFanIsStillCaught]' started.
+Test Case '-[HandyToolsTests.NightListenTests testANoiseOverTheFanIsStillCaught]' passed (0.014 seconds).
+Test Case '-[HandyToolsTests.NightListenTests testSnoringKeepsBeingRecorded]' started.
+Test Case '-[HandyToolsTests.NightListenTests testSnoringKeepsBeingRecorded]' passed (0.041 seconds).
+Test Case '-[HandyToolsTests.NightListenTests testStoppingMidClipKeepsIt]' started.
+Test Case '-[HandyToolsTests.NightListenTests testStoppingMidClipKeepsIt]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.NightListenTests testTheClipPlaysBackAndIsSmall]' started.
+Test Case '-[HandyToolsTests.NightListenTests testTheClipPlaysBackAndIsSmall]' passed (0.403 seconds).
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.536 (0.554) seconds
+Test Case '-[HandyToolsTests.ToolGuideTests testEveryToolExplainsItself]' started.
+Test Case '-[HandyToolsTests.ToolGuideTests testEveryToolExplainsItself]' passed (0.005 seconds).
+Test Case '-[HandyToolsTests.ToolGuideTests testTheWordsAreShort]' started.
+Test Case '-[HandyToolsTests.ToolGuideTests testTheWordsAreShort]' passed (0.001 seconds).
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.006 (0.008) seconds
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.541 (0.607) seconds
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.541 (0.915) seconds
+** TEST EXECUTE SUCCEEDED **
