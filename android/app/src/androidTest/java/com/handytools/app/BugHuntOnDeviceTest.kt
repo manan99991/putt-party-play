@@ -73,7 +73,7 @@ class BugHuntOnDeviceTest {
             val (name, family, expect, real) = f
             val file = File(dir, name)
             if (name.startsWith("huge-")) { assets.open("bughunt/h264.mp4").use { x -> file.outputStream().use { x.copyTo(it) } }; java.io.RandomAccessFile(file, "rw").use { it.setLength(600L shl 20) } }
-            else runCatching { assets.open("bughunt/$name").use { x -> file.outputStream().use { x.copyTo(it) } } }.onFailure { fail("corpus", name, "not in the test build: $it", false); continue }
+            else if (runCatching { assets.open("bughunt/$name").use { x -> file.outputStream().use { x.copyTo(it) } } }.isFailure) { fail("corpus", name, "not in the test build", false); continue }
             val u: Uri = FileProvider.getUriForFile(ctx, ctx.packageName + ".fileprovider", file)
             // the reader, as the file page uses it
             val probe = timed(30) { Triple(runCatching { com.handytools.app.tools.power.FileArrivals.mimeOf(ctx, u) }.getOrElse { "ERR $it" },

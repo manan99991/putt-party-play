@@ -37,7 +37,7 @@ class BugHuntRequestsTest {
             }
             val off = list.filterNot(::relevant)
             val where = "${f[1]}/${f[0]}: ${f[3]}"
-            if (off.isNotEmpty()) { irrelevant++; fail("request-irrelevant", where, "top list shows ${off.joinToString { it.key }}; wanted ${(tools + blocks.map { "+$it" }).joinToString("|")}") }
+            if (off.isNotEmpty()) { irrelevant++; fail(if (!relevant(list.first())) "request-wrong-first" else "request-extra", where, "top list shows ${off.joinToString { it.key }}; wanted ${(tools + blocks.map { "+$it" }).joinToString("|")}") }
             if (list.none(::relevant)) { missed++; fail("request-miss", where, "no right tool in the top list (${list.size} shown)") }
             val built = PlanCheck.builtIn(f[3])?.route; val plan = runCatching { ChainPlanner.plan(f[3]) }.getOrNull()
             if (built !in tools && plan?.steps.orEmpty().none { it.block.id in blocks }) {
