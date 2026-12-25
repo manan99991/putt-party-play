@@ -306,3 +306,64 @@ Test Suite 'WowPDFTests' passed at 2026-12-25 01:26:48.990.
 ** TEST EXECUTE SUCCEEDED **
 ROOM least free while it ran: 34 GB
 SPLIT 01:27:04 run 4 of 7, 68 min left, load { 163.53 234.24 234.91 }
+Test Case '-[HandyToolsTests.PDFPageTruthTests testRedactingATurnedPageHidesWhatWasUnderTheBox]' started.
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+Test Case '-[HandyToolsTests.PDFPageTruthTests testRedactingATurnedPageHidesWhatWasUnderTheBox]' passed (26.701 seconds).
+Test Suite 'PDFPageTruthTests' passed at 2026-12-25 01:28:07.830.
+	 Executed 1 test, with 0 failures (0 unexpected) in 26.701 (26.713) seconds
+Test Case '-[HandyToolsTests.RedactProofTests testFindsTheAccountNumberAndProvesItIsGone]' started.
+Test Case '-[HandyToolsTests.RedactProofTests testFindsTheAccountNumberAndProvesItIsGone]' passed (15.333 seconds).
+Test Suite 'RedactProofTests' passed at 2026-12-25 01:28:23.164.
+	 Executed 1 test, with 0 failures (0 unexpected) in 15.333 (15.334) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 42.033 (42.048) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 42.033 (42.049) seconds
+** TEST EXECUTE SUCCEEDED **
+ROOM least free while it ran: 34 GB
+SPLIT 01:28:26 run 5 of 7, 67 min left, load { 150.02 214.03 227.13 }
+Test Case '-[HandyToolsTests.WowPDFTests testAPDFBecomesAWordDocumentThatHoldsTogether]' started.
+PROOF| word cells ["Rental agreement@61,79,221x24", "The tenant pays the rent on the first day of every month and keeps the flat in@60,128,462x12", "good order, and the landlord repairs what breaks within fourteen days.@60,144,422x12", "• Keys: two sets@61,228,94x11", "• Deposit & fees < 500@61,253,135x11", "Month@61,327,36x9", "Rent@221,327,26x9", "Paid@381,327,23x9", "January@60,356,47x11", "950@220,355,22x9", "yes@380,358,19x9", "February@61,384,52x11", "950@220,383,22x9", "no@381,384,13x7", "March@61,411,35x9", "975@220,411,21x9", "yes@380,414,19x9"] grid 4 string Rental agreement⏎The tenant pays the rent on the first day of every month and keeps the flat in⏎good order, and the landlord repairs what breaks within fourteen days.⏎• Keys: two sets⏎• Deposit & fees < 500⏎Month Rent Paid⏎January 950 yes⏎February 950 no⏎March 975 yes
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+Test Case '-[HandyToolsTests.WowPDFTests testAPDFBecomesAWordDocumentThatHoldsTogether]' passed (23.893 seconds).
+Test Case '-[HandyToolsTests.WowPDFTests testMakingSearchableLeavesThePagesAlone]' started.
+unrecognised property keyTest Case '-[HandyToolsTests.WowPDFTests testMakingSearchableLeavesThePagesAlone]' passed (17.480 seconds).
+Test Case '-[HandyToolsTests.WowPDFTests testMarkingTheSameWordsTwiceStaysYellow]' started.
+Test Case '-[HandyToolsTests.WowPDFTests testMarkingTheSameWordsTwiceStaysYellow]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.WowPDFTests testMarksGoInAndThePageStaysAsSharpAsItWas]' started.
+Test Case '-[HandyToolsTests.WowPDFTests testMarksGoInAndThePageStaysAsSharpAsItWas]' passed (3.214 seconds).
+Test Case '-[HandyToolsTests.WowPDFTests testTheListOfContentsAndLinksBetweenPagesStay]' started.
+PROOF| outline kept when PDFKit saves: Chapter three
+Test Case '-[HandyToolsTests.WowPDFTests testTheListOfContentsAndLinksBetweenPagesStay]' passed (0.035 seconds).
+Test Suite 'WowPDFTests' passed at 2026-12-25 01:29:39.821.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 44.624 (44.638) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 44.624 (44.641) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 44.624 (44.642) seconds
+** TEST EXECUTE SUCCEEDED **
+ROOM least free while it ran: 34 GB
+SPLIT 01:29:43 run 6 of 7, 65 min left, load { 104.25 187.76 216.15 }
+Test Case '-[HandyToolsTests.WowPDFTests testWhenNothingCanBeReadThereIsStillACleanCopy]' started.
+Test Case '-[HandyToolsTests.WowPDFTests testWhenNothingCanBeReadThereIsStillACleanCopy]' passed (1.058 seconds).
+Test Suite 'WowPDFTests' passed at 2026-12-25 01:30:15.268.
+	 Executed 1 test, with 0 failures (0 unexpected) in 1.058 (1.064) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 1.058 (1.065) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 1.058 (1.066) seconds
+** TEST EXECUTE SUCCEEDED **
+ROOM least free while it ran: 34 GB
+SPLIT 01:30:19 run 7 of 7, 65 min left, load { 103.54 178.11 211.47 }
