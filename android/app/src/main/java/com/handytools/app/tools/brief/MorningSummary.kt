@@ -69,6 +69,8 @@ object MorningSummary {
         val birthdays: List<Pair<String, Boolean>> = emptyList(),     // (name, today?)
         val freeGB: Double? = null,
         val parkedAt: Long? = null,
+        /** The day's forecast: said first in the alert, with what to wear (25 Dec). */
+        val weather: BriefWeather.Day? = null,
     )
 
     /** The brief in words: title, a short body for the notification, and every line for the screen. Pure. */
@@ -80,7 +82,8 @@ object MorningSummary {
         f.parkedAt?.takeIf { now - it < 48 * 3_600_000L }?.let { lines += com.handytools.app.I18n.t("🚗 Your car's spot is saved") }
         f.freeGB?.takeIf { it < 5 }?.let { g -> lines += com.handytools.app.I18n.f("🧹 Only %@ GB free on your phone", if (g < 10) "%.1f".format(g) else g.toInt().toString()) }
         val title = "Your day · " + SimpleDateFormat("EEEE d MMM", Locale.getDefault()).format(Date(day))
-        val body = if (lines.isEmpty()) "Nothing pressing today. Enjoy it." else lines.take(4).joinToString("\n")
+        val body = if (f.weather != null) (listOf(BriefWeather.line(f.weather)) + lines.take(3)).joinToString("\n")
+            else if (lines.isEmpty()) "Nothing pressing today. Enjoy it." else lines.take(4).joinToString("\n")
         return Triple(title, body, lines)
     }
 
@@ -101,7 +104,7 @@ object MorningSummary {
         val late = InvoiceStore.load(ctx).filter { it.overdue(day) }.map { it.who.ifEmpty { it.number } to "${it.currency}${"%,.2f".format(it.total)}" }
         val free = runCatching { StatFs(Environment.getDataDirectory().absolutePath).availableBytes / 1e9 }.getOrNull()
         val parked = ctx.getSharedPreferences("parked_spot", 0).getLong("at", 0L).takeIf { it > 0 }
-        return Facts(HealthTools.summaryLines(ctx, day, DateFormat.is24HourFormat(ctx)), late, birthdays(ctx, day), free, parked)
+        return Facts(HealthTools.summaryLines(ctx, day, DateFormat.is24HourFormat(ctx)), late, birthdays(ctx, day), free, parked, BriefWeather.kept(ctx, day))
     }
 
     /** Today's and tomorrow's birthdays from contacts — only when Contacts access was already given. */
@@ -132,6 +135,8 @@ object MorningSummary {
         val pi = PendingIntent.getBroadcast(ctx, 7701, Intent(ctx, MorningSummaryReceiver::class.java),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         am.cancel(pi)
+        // The coming days' forecast, fetched now and kept, so the morning alert carries it with no network at its time.
+        if (on(ctx)) Thread { runCatching { BriefWeather.refresh(ctx.applicationContext) } }.start()
         if (on(ctx)) am.setWindow(AlarmManager.RTC_WAKEUP, nextFire(System.currentTimeMillis(), hour(ctx), minute(ctx)), 10 * 60_000L, pi)
     }
 
