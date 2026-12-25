@@ -122,7 +122,7 @@ object AppBin {
 
     fun label(kind: String): String = when (kind) {
         "tool" -> "Helper"; "result" -> "Result"; "voiceNote" -> "Voice note"; "receipt" -> "Receipt"; "letter" -> "Letter"
-        "invoice" -> "Invoice"; "sheet" -> "Sheet"; "contacts" -> "Contacts"; "reminder" -> "Reminder"; else -> "Item"
+        "invoice" -> "Invoice"; "sheet" -> "Sheet"; "contacts" -> "Contacts"; "reminder" -> "Reminder"; "translation" -> "Translation"; else -> "Item"
     }
 
     private fun save(ctx: Context, list: List<Entry>) {

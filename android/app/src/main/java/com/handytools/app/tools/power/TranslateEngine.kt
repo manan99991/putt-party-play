@@ -164,6 +164,13 @@ object TranslateEngine {
         try { id.identifyLanguage(text).await().substringBefore('-').takeIf { it != "und" && TranslateLanguage.fromLanguageTag(it) != null } } finally { id.close() }
     }.getOrNull()
 
+    /** [from] and [to] as picked, put right by the language the words are [found] in: written in the To language, the other way round;
+     *  in a third one, from that one. The third value names the language used instead of the picked one. Pure. */
+    fun pick(found: String?, from: String, to: String): Triple<String, String, String?> {
+        val base = found?.substringBefore('-') ?: return Triple(from, to, null)
+        return when (base) { from.substringBefore('-') -> Triple(from, to, null); to.substringBefore('-') -> Triple(to, from, to); else -> Triple(base, to, base) }
+    }
+
     /** What a photo came out as: the picture, its lines, and the language it was really translated from. */
     class Painted(val picture: Bitmap, val lines: List<OverlayLine>, val from: String)
 

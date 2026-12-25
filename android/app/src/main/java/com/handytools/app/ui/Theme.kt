@@ -645,7 +645,7 @@ fun SliderRow(label: String, valueText: String, value: Float, onChange: (Float) 
 /** Pill chip, 36dp. Selected = accentSoft fill + accent text + accent border. Light haptic on select.
  *  An optional [leading] glyph sits before the label so a strip of chips can be scanned by icon. */
 @Composable
-fun HChip(text: String, selected: Boolean, leading: ImageVector? = null, onClick: () -> Unit) {
+fun HChip(text: String, selected: Boolean, leading: ImageVector? = null, modifier: Modifier = Modifier, onClick: () -> Unit) {
     val ctx: Context = LocalContext.current
     FilterChip(
         selected = selected, onClick = { HandyHaptics.light(ctx); onClick() },
@@ -655,7 +655,7 @@ fun HChip(text: String, selected: Boolean, leading: ImageVector? = null, onClick
         // state in the accessibility tree (a child-level contentDescription wasn't surfacing, so screen
         // readers — and the QA a11y check — saw an unlabeled checkable control). The icon is decorative,
         // so the label still fully describes the chip.
-        shape = CircleShape, modifier = Modifier.heightIn(min = HandyTokens.ChipHeight).clearAndSetSemantics { contentDescription = com.handytools.app.I18n.t(text).let { if (selected) "$it, " + com.handytools.app.I18n.t("selected") else it } },
+        shape = CircleShape, modifier = modifier.heightIn(min = HandyTokens.ChipHeight).clearAndSetSemantics { contentDescription = com.handytools.app.I18n.t(text).let { if (selected) "$it, " + com.handytools.app.I18n.t("selected") else it } },
         // Aurora: the picked choice is a lime pill (the concepts' "Under 2 MB").
         colors = FilterChipDefaults.filterChipColors(
             selectedContainerColor = if (isAurora()) HandyColors.Accent else Handy.palette.accentSoft,
