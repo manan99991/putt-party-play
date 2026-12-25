@@ -1,80 +1,117 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.SocialVideoOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=6
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.SocialVideoOnDeviceTest:
-INSTRUMENTATION_STATUS: test=aWideClipTakesEveryShape
+com.handytools.app.PagesOnDeviceTest:
+INSTRUMENTATION_STATUS: test=withThingsInThem
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SocialVideoOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aWideClipTakesEveryShape
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SocialVideoOnDeviceTest
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: tools whose page doesn't show the file they were handed expected:<[]> but was:<[safety]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.handytools.app.PagesOnDeviceTest.filled(PagesOnDeviceTest.kt:156)
+	at com.handytools.app.PagesOnDeviceTest.withThingsInThem(PagesOnDeviceTest.kt:158)
+
+INSTRUMENTATION_STATUS: stream=
+Error in withThingsInThem(com.handytools.app.PagesOnDeviceTest):
+java.lang.AssertionError: tools whose page doesn't show the file they were handed expected:<[]> but was:<[safety]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.handytools.app.PagesOnDeviceTest.filled(PagesOnDeviceTest.kt:156)
+	at com.handytools.app.PagesOnDeviceTest.withThingsInThem(PagesOnDeviceTest.kt:158)
+
+INSTRUMENTATION_STATUS: test=withThingsInThem
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=6
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=theWholeWayByHand
+INSTRUMENTATION_STATUS: test=lightTheme
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SocialVideoOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=6
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=theWholeWayByHand
+INSTRUMENTATION_STATUS: test=lightTheme
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SocialVideoOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=6
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aWideClipBecomesFullSizeAndTall
+INSTRUMENTATION_STATUS: test=bigText
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SocialVideoOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=6
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aWideClipBecomesFullSizeAndTall
+INSTRUMENTATION_STATUS: test=bigText
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SocialVideoOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=6
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aTallClipThatNeedsNothingIsARealFile
+INSTRUMENTATION_STATUS: test=hugeText
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SocialVideoOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=6
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aTallClipThatNeedsNothingIsARealFile
+INSTRUMENTATION_STATUS: test=hugeText
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ModernVideoOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
 INSTRUMENTATION_STATUS: current=5
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=6
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.ModernVideoOnDeviceTest:
-INSTRUMENTATION_STATUS: test=aStandardMp4PlaysInAppAndReachesPlayingWithoutOpeningAnotherApp
+INSTRUMENTATION_STATUS: test=a3Buttons
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ModernVideoOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
 INSTRUMENTATION_STATUS: current=5
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=6
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aStandardMp4PlaysInAppAndReachesPlayingWithoutOpeningAnotherApp
+INSTRUMENTATION_STATUS: test=a3Buttons
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=gestures
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=gestures
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 193.926
+Time: 2,147.545
+There was 1 failure:
+1) withThingsInThem(com.handytools.app.PagesOnDeviceTest)
+java.lang.AssertionError: tools whose page doesn't show the file they were handed expected:<[]> but was:<[safety]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.handytools.app.PagesOnDeviceTest.filled(PagesOnDeviceTest.kt:156)
+	at com.handytools.app.PagesOnDeviceTest.withThingsInThem(PagesOnDeviceTest.kt:158)
 
-OK (5 tests)
+FAILURES!!!
+Tests run: 6,  Failures: 1
 
 
 INSTRUMENTATION_CODE: -1
