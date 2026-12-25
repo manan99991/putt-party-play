@@ -1,40 +1,40 @@
-2026-12-24 19:43:44.682054-0600 HandyTools[96212:7158017] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-24 19:43:44.688410-0600 HandyTools[96212:7158335] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-24 19:43:44.688440-0600 HandyTools[96212:7158335] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-24 19:43:44.743220-0600 HandyTools[96212:7158335] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-24 19:43:44.743266-0600 HandyTools[96212:7158335] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-24 19:43:44.750364-0600 HandyTools[96212:7158338] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-24 19:43:44.750403-0600 HandyTools[96212:7158338] [] (Fig) signalled err=-12900 at <>:1250
-ENTRY|video|video|good|PASS|0.153|
-2026-12-24 19:43:45.329187-0600 HandyTools[96212:7158529] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
-2026-12-24 19:43:45.335266-0600 HandyTools[96212:7158529] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
-2026-12-24 19:43:45.388168-0600 HandyTools[96212:7158529] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
-2026-12-24 19:43:45.516762-0600 HandyTools[96212:7158529] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
-2026-12-24 19:43:45.517641-0600 HandyTools[96212:7158529] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
-ENTRY|video|video|damaged|PASS|0.134|
-2026-12-24 19:43:50.093150-0600 HandyTools[96212:7105092] Unbalanced calls to begin/end appearance transitions for <_TtGC7SwiftUI19UIHostingControllerGVS_15ModifiedContentGS1_GVS_15NavigationStackVS_14NavigationPathV10HandyTools15ToolDestination_GVS_30_EnvironmentKeyWritingModifierGSqCS4_12StoreManager___GS6_GSqCS4_12ThemeManager____: 0x13fa82800>.
-2026-12-24 19:43:50.888053-0600 HandyTools[96212:7105092] -canOpenURL: failed for URL: "tiktok://" - error: "The operation couldn’t be completed. (OSStatus error -10814.)"
-2026-12-24 19:43:50.890466-0600 HandyTools[96212:7105092] -canOpenURL: failed for URL: "snssdk1233://" - error: "The operation couldn’t be completed. (OSStatus error -10814.)"
-ENTRY|post|video|good|PASS|0.154|
-2026-12-24 19:43:51.135868-0600 HandyTools[96212:7158338] [] <<<< FigAssetExportSession >>>> signalled err=-16973 at <>:2776
-2026-12-24 19:43:51.162218-0600 HandyTools[96212:7105092] Unbalanced calls to begin/end appearance transitions for <_TtGC7SwiftUI19UIHostingControllerGVS_15ModifiedContentGS1_GVS_15NavigationStackVS_14NavigationPathV10HandyTools15ToolDestination_GVS_30_EnvironmentKeyWritingModifierGSqCS4_12StoreManager___GS6_GSqCS4_12ThemeManager____: 0x13fa80f00>.
-2026-12-24 19:43:51.177789-0600 HandyTools[96212:7158338] [] <<<< FigAssetExportSession >>>> signalled err=-16973 at <>:2776
-2026-12-24 19:43:51.414081-0600 HandyTools[96212:7105092] -canOpenURL: failed for URL: "tiktok://" - error: "The operation couldn’t be completed. (OSStatus error -10814.)"
-2026-12-24 19:43:51.414317-0600 HandyTools[96212:7105092] -canOpenURL: failed for URL: "snssdk1233://" - error: "The operation couldn’t be completed. (OSStatus error -10814.)"
-2026-12-24 19:43:51.414945-0600 HandyTools[96212:7158800] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
-2026-12-24 19:43:51.448047-0600 HandyTools[96212:7158800] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
-ENTRY|post|video|damaged|PASS|0.164|
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-2026-12-24 19:43:59.451771-0600 HandyTools[96212:7105092] [BackgroundTask] Background Task 16 ("tenzy-tool"), was created over 30 seconds ago. In applications running in the background, this creates a risk of termination. Remember to call UIApplication.endBackgroundTask(_:) for your task in a timely manner to avoid this.
-2026-12-24 19:44:00.829514-0600 HandyTools[96212:7157959] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-24 19:44:00.829608-0600 HandyTools[96212:7157959] [] (Fig) signalled err=-12900 at <>:1250
-ENTRY|beatreel|video|good|PASS|0.156|
-2026-12-24 19:44:02.303472-0600 HandyTools[96212:7159279] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
-ENTRY|beatreel|video|damaged|PASS|0.146|
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+MATRIX|lecture-summary|damaged|OK
+MATRIX|lecture-summary|empty|OK
+2026-12-24 19:54:12.706356-0600 HandyTools[96212:7180262] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
+MATRIX|meeting-email|damaged|OK
+MATRIX|meeting-email|empty|OK
+2026-12-24 19:54:12.707365-0600 HandyTools[96212:7180262] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
+MATRIX|voice-spanish|damaged|OK
+MATRIX|voice-spanish|empty|OK
+MATRIX|form-portal|damaged|OK
+MATRIX|form-portal|empty|OK
+MATRIX|doc-portal|damaged|OK
+MATRIX|doc-portal|empty|OK
+MATRIX|id-portal|damaged|OK
+MATRIX|id-portal|empty|OK
+2026-12-24 19:54:12.709261-0600 HandyTools[96212:7180262] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
+2026-12-24 19:54:12.709742-0600 HandyTools[96212:7180262] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
+MATRIX|reel-captions|damaged|OK
+2026-12-24 19:54:12.710489-0600 HandyTools[96212:7180262] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
+2026-12-24 19:54:12.710962-0600 HandyTools[96212:7180262] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
+MATRIX|video-minute-email|damaged|OK
+MATRIX|pdf-summary|damaged|OK
+MATRIX|pdf-summary|empty|OK
+MATRIX|pdf-english|damaged|OK
+MATRIX|pdf-english|empty|OK
+MATRIX|pdf-listen|damaged|OK
+MATRIX|pdf-listen|empty|OK
+MATRIX|page-listen|empty|OK
+MATRIX|whiteboard-email|damaged|OK
+MATRIX|whiteboard-email|empty|OK
+MATRIX|photo-words|damaged|OK
+MATRIX|photo-words|empty|OK
+MATRIX|photo-listen|damaged|OK
+MATRIX|photo-listen|empty|OK
+MATRIX|chat-scam|damaged|OK
+MATRIX|chat-scam|empty|OK
+MATRIX|rewrite-clear|empty|OK
+MATRIX|signature-contact|empty|OK
+Test Case '-[HandyToolsTests.FlowMatrixTests testEveryFlowSaysSoOnADamagedOrEmptyFile]' passed (0.251 seconds).
+Test Case '-[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile]' started.
+2026-12-24 19:54:12.844949-0600 HandyTools[96212:7178577] [] CVPixelBufferCreate returned err -6680. width 1500, height 900, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
