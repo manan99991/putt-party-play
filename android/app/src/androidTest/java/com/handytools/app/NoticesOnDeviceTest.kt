@@ -42,7 +42,7 @@ class NoticesOnDeviceTest {
     private fun log(s: String) { Log.i("NEWWORK", "NEWWORK|notices|$s") }
     private fun id(k: SmartRuns.Kind) = ("autorun." + k.id).hashCode()
 
-    @Before fun up() { h = Hands(); nm.cancelAll(); SmartRuns.Kind.entries.forEach { AutorunMade.clear(ctx, it) } }
+    @Before fun up() { h = Hands(); nm.cancelAll(); SmartRuns.Kind.entries.forEach { AutorunMade.clear(ctx, it); AutorunMade.setAuto(ctx, it, false); AutorunMade.seen(ctx, it) } }
     @After fun down() { nm.cancelAll(); h.close() }
 
     private fun file(k: SmartRuns.Kind, name: String, write: (File) -> Unit) = File(AutorunMade.room(ctx, k), name).also(write)
@@ -120,7 +120,9 @@ class NoticesOnDeviceTest {
         run(listOf(r(1), r(2))); val again = rows(); log("receipts: same two again, sheet has $again lines")
         run(listOf(r(3), r(4))); val more = rows(); log("receipts: two new, sheet has $more lines")
         assertTrue("the first two went in: $first", first >= 2); assertEquals("the same two again add nothing", first, again); assertEquals("two new add exactly two", again + 2, more)
-        assertTrue(nm.activeNotifications.any { it.notification.extras.getCharSequence("android.bigText").toString().contains("added to your expense sheet") })
+        val said = nm.activeNotifications.filter { it.id == Autoruns.DIGEST }.map { n -> listOf("android.text", "android.bigText").joinToString(" | ") { k -> n.notification.extras.getCharSequence(k).toString() } }
+        log("receipts: the summary says $said")
+        assertTrue("it says where: $said", said.any { "added to your expense sheet" in it })
         // A collage photo is never used twice: what made one is marked once the result is saved.
         val ck = SmartRuns.Kind.DAY_COLLAGE; AutorunMade.setAuto(ctx, ck, true)
         val before = h.ctx.contentResolver.query(android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI, arrayOf("_id"), "_display_name LIKE 'Collage %'", null, null)?.use { it.count } ?: 0
