@@ -8652,5 +8652,6 @@
  "Share the sound": {"de": "Ton teilen", "es": "Compartir el sonido", "fr": "Partager le son", "hi": "आवाज़ शेयर करें", "it": "Condividi l'audio", "ja": "音声を共有", "pt": "Compartilhar o som", "zh": "分享声音"},
  "See the letter": {"de": "Brief ansehen", "es": "Ver la carta", "fr": "Voir le courrier", "hi": "पत्र देखें", "it": "Vedi la lettera", "ja": "書類を見る", "pt": "Ver a carta", "zh": "查看信件"},
  "The letter": {"de": "Der Brief", "es": "La carta", "fr": "Le courrier", "hi": "पत्र", "it": "La lettera", "ja": "書類", "pt": "A carta", "zh": "信件"},
- "Drag to order": {"de": "Zum Ordnen ziehen", "es": "Arrastra para ordenar", "fr": "Faites glisser pour ordonner", "hi": "क्रम बदलने के लिए खींचें", "it": "Trascina per ordinare", "ja": "ドラッグで並べ替え", "pt": "Arraste para ordenar", "zh": "拖动排序"}
+ "Drag to order": {"de": "Zum Ordnen ziehen", "es": "Arrastra para ordenar", "fr": "Faites glisser pour ordonner", "hi": "क्रम बदलने के लिए खींचें", "it": "Trascina per ordinare", "ja": "ドラッグで並べ替え", "pt": "Arraste para ordenar", "zh": "拖动排序"},
+ "Keep the sound with the words": {"de": "Ton mit den Worten behalten", "es": "Guardar el sonido con las palabras", "fr": "Garder le son avec les mots", "hi": "शब्दों के साथ आवाज़ भी रखें", "it": "Conserva l'audio con le parole", "ja": "言葉と一緒に音声も残す", "pt": "Guardar o som com as palavras", "zh": "将声音与文字一起保存"}
 }

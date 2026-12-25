@@ -43,7 +43,7 @@ object VoiceNotes {
     private fun index(ctx: Context): File = File(dir(ctx), "index.json")
 
     fun load(ctx: Context): List<VoiceNote> {
-        return SavedList.read(index(ctx), this::one).filter { File(it.path).exists() }.sortedByDescending { it.createdAt }
+        return SavedList.read(index(ctx), this::one).filter { it.path.isEmpty() || File(it.path).exists() }.sortedByDescending { it.createdAt }
     }
     private fun one(o: JSONObject) = VoiceNote(
                     id = o.getString("id"), title = o.optString("title", "Voice note"), path = o.getString("path"),
@@ -86,6 +86,16 @@ object VoiceNotes {
 
     /** A kept note changed on its page (title, words, names): kept at once, so closing the page loses nothing. */
     fun put(ctx: Context, note: VoiceNote) { val all = load(ctx); if (all.any { it.id == note.id }) save(ctx, all.map { if (it.id == note.id) note else it }) }
+
+    /** "Keep the sound with the words" (on unless turned off, as on the iPhone). */
+    fun keepSound(ctx: Context) = ctx.getSharedPreferences("voice", 0).getBoolean("keepSound", true)
+    fun setKeepSound(ctx: Context, on: Boolean) = ctx.getSharedPreferences("voice", 0).edit().putBoolean("keepSound", on).apply()
+    /** Only the words stay: the recording is let go (the person chose not to keep it). A note with no words keeps its sound all the same. */
+    fun dropSound(ctx: Context, id: String) {
+        val all = load(ctx); val n = all.firstOrNull { it.id == id } ?: return
+        if (n.transcript.isBlank() || n.path.isEmpty()) return
+        save(ctx, all.map { if (it.id == id) it.copy(path = "") else it }); File(n.path).delete()
+    }
 
     /** Of one kind ("voice", "meeting"), or both when null; newest first. */
     fun of(ctx: Context, kind: String?): List<VoiceNote> = load(ctx).filter { kind == null || it.kind == kind }

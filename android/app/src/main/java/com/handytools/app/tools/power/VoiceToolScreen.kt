@@ -321,6 +321,7 @@ fun VoiceToolScreen() {
         // Live recognition worked (device let it share the mic): use it as-is.
         if (liveText.isNotEmpty()) {
             openKept(liveText, null)
+            if (kept != null && !VoiceNotes.keepSound(ctx)) { VoiceNotes.dropSound(ctx, kept.id); notes = VoiceNotes.load(ctx) }
             HandyHaptics.success(ctx); return
         }
         // It didn't (e.g. the recorder held the mic on Samsung). Transcribe the saved file off the mic.
@@ -336,7 +337,7 @@ fun VoiceToolScreen() {
             val take = kept?.file ?: f
             val txt = FileTranscriber.transcribe(ctx, take, real, com.handytools.app.tools.SpokenLanguage.of(ctx, "voice"))
             val spread = com.handytools.app.tools.audio.NoteLine.spread(txt?.trim().orEmpty(), real / 1000.0)
-            if (kept != null && !txt.isNullOrBlank()) { VoiceNotes.words(ctx, kept.id, txt.trim(), spread); notes = VoiceNotes.load(ctx) }
+            if (kept != null && !txt.isNullOrBlank()) { VoiceNotes.words(ctx, kept.id, txt.trim(), spread); if (!VoiceNotes.keepSound(ctx)) VoiceNotes.dropSound(ctx, kept.id); notes = VoiceNotes.load(ctx) }
             if (current == take) {  // still the open take (user hasn't moved on)
                 transcript = txt?.trim().orEmpty(); takeLines = spread
                 transcriptNote = if (transcript.isNotEmpty()) FileTranscriber.stoppedEarly() else FileTranscriber.whyNot("No speech recognized in this recording.")
@@ -494,6 +495,8 @@ fun VoiceToolScreen() {
             HSecondaryButton(if (busy) "Working…" else "Import", modifier = Modifier.weight(1f), enabled = !recording && !busy) { importer.launch(arrayOf("audio/*")) }
         }
         if (!recording) com.handytools.app.tools.SpokenLanguageMenu("voice")
+        if (!recording) { var keepSound by remember { mutableStateOf(VoiceNotes.keepSound(ctx)) }
+            com.handytools.app.ui.BigToggle(com.handytools.app.I18n.t("Keep the sound with the words"), keepSound) { keepSound = it; VoiceNotes.setKeepSound(ctx, it) } }
         status?.let { Text(com.handytools.app.I18n.t(it), color = HandyColors.Accent, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 8.dp)) }
 
         val take = current

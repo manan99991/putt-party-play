@@ -59,17 +59,24 @@ import kotlinx.coroutines.isActive
 
 /** Plays a kept recording: the moment it is at, 10 seconds back and on, and 1, 1.5 or 2 times as fast (the iPhone's LinePlayer). Main thread only. */
 class LinePlayer {
+    companion object { /** The player last opened, so a test can see its state. */ @Volatile var last: LinePlayer? = null }
     private var mp: MediaPlayer? = null
     var playing by mutableStateOf(false); private set
     var now by mutableStateOf(0.0); private set
     var length by mutableStateOf(0.0); private set
     var speed by mutableFloatStateOf(1f)
-    val ready get() = mp != null && length > 0
+    // The state is read first: read after a plain field that was still empty, the page never heard the length come and the bar never showed.
+    val ready get() = length > 0 && mp != null
+    /** Why the last recording couldn't be opened, for the tests. */
+    var why: String? = null; private set
 
     fun load(path: String) {
         close()
-        mp = runCatching { MediaPlayer().apply { setDataSource(path); prepare(); setOnCompletionListener { this@LinePlayer.playing = false; this@LinePlayer.now = 0.0; runCatching { seekTo(0) } } } }.getOrNull()
+        val made = runCatching { MediaPlayer().apply { setDataSource(path); prepare(); setOnCompletionListener { this@LinePlayer.playing = false; this@LinePlayer.now = 0.0; runCatching { seekTo(0) } } } }
+        mp = made.getOrNull(); why = made.exceptionOrNull()?.let { "$it" }
         length = (mp?.duration ?: 0).coerceAtLeast(0) / 1000.0
+        if (mp != null && length <= 0) why = "no length: ${mp?.duration}"
+        last = this
     }
     fun toggle() { if (playing) pause() else play() }
     fun pause() { runCatching { mp?.pause() }; playing = false }

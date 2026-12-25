@@ -7,6 +7,10 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.printToString
+import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.graphics.asAndroidBitmap
 import android.util.Log
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -144,8 +148,17 @@ class WowBOnDeviceTest {
             var open by androidx.compose.runtime.mutableStateOf(true)
             rule.setContent { com.handytools.app.ui.HandyTheme { if (open) com.handytools.app.tools.audio.NotePageBody(n, { open = false }) } }
             rule.waitUntil(10_000) { rule.onAllNodesWithTag("note-edit", true).fetchSemanticsNodes().isNotEmpty() }
-            val bar = rule.onAllNodesWithTag("note-play", true).fetchSemanticsNodes().isNotEmpty(); log("note page player shown: $bar")
-            if (bar) { rule.onNodeWithTag("line-play-1", true).performScrollTo().performClick(); rule.waitForIdle() }
+            val bar = runCatching { rule.waitUntil(10_000) { rule.onAllNodesWithTag("note-play", true).fetchSemanticsNodes().isNotEmpty() } }.isSuccess
+            if (!bar) {   // what the page shows and why the player didn't open, in the failure itself (CI keeps no logcat or pictures)
+                val pic = runCatching { rule.onRoot().captureToImage().asAndroidBitmap().let { b -> File(ctx.getExternalFilesDir(null), "note-page-fail.png").also { f -> f.outputStream().use { b.compress(android.graphics.Bitmap.CompressFormat.PNG, 90, it) } } } }.getOrNull()
+                org.junit.Assert.fail("the play bar never showed; player: ready=${com.handytools.app.tools.audio.LinePlayer.last?.ready} why=${com.handytools.app.tools.audio.LinePlayer.last?.why} file=${n.file.exists()} picture=$pic\n" + rule.onRoot(true).printToString(30))
+            }
+            // A tap on the second line's time plays from that moment.
+            rule.onNodeWithTag("line-play-1", true).performScrollTo().performClick(); rule.waitForIdle()
+            val p = com.handytools.app.tools.audio.LinePlayer.last!!
+            Thread.sleep(300); InstrumentationRegistry.getInstrumentation().runOnMainSync { p.tick() }
+            assertTrue("playing after the line was tapped", p.playing); assertTrue("from the line's moment (1.0 s): ${p.now}", p.now >= 0.95 && p.now < 3.0)
+            InstrumentationRegistry.getInstrumentation().runOnMainSync { p.pause() }
             rule.onNodeWithTag("note-edit", true).performScrollTo().performClick(); rule.waitForIdle()
             rule.onNodeWithTag("note-editor", true).performTextReplacement("We meet on Friday at three.\nBring the plans.")
             rule.onNodeWithTag("note-keep", true).performScrollTo().performClick(); rule.waitForIdle()
