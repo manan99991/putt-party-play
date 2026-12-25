@@ -229,7 +229,7 @@ fun GpsDashboardToolScreen() {
                         Text(GpsMath.dms(f.latitude, f.longitude), fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = Handy.palette.textSecondary)
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             HSecondaryButton(if (copied) "Copied" else "Copy", Modifier.weight(1f).testTag("gps-copy")) {
-                                (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("Tenzy", GpsMath.decimal(f.latitude, f.longitude)))
+                                com.handytools.app.tools.LongCopy.copy(ctx, "Tenzy", GpsMath.decimal(f.latitude, f.longitude))
                                 copied = true; HandyHaptics.success(ctx)
                             }
                             HSecondaryButton("Send my location", Modifier.weight(1f).testTag("gps-send")) {

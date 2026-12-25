@@ -140,6 +140,7 @@ fun CleanupToolScreen() {
     var progress by remember { mutableStateOf(0f) }
     var scan by remember { mutableStateOf<CleanScan?>(null) }
     var scanFailed by remember { mutableStateOf(false) }
+    var comeBack by remember { mutableStateOf<com.handytools.app.tools.reclaim.Resume.Was?>(null) }
     var tick by remember { mutableIntStateOf(0) }
     var reviewing by remember { mutableStateOf<String?>(null) }
     var selected by remember { mutableStateOf(setOf<Uri>()) }
@@ -167,7 +168,22 @@ fun CleanupToolScreen() {
                 withContext(Dispatchers.IO) { CleanupEngine.scan(ctx) { p, f -> scope.launch { phase = p; progress = f } } }
             }.getOrNull()
             scan = r; scanFailed = r == null; scanning = false; tick++
+            // Back after Android ended the app: the list that was open, with its ticks.
+            comeBack?.let { w -> comeBack = null; if (r != null) { tab = w.tab; val c = w.open?.let { id -> r.categories.firstOrNull { it.id == id } }
+                if (c != null) { reviewing = c.id; selected = com.handytools.app.tools.reclaim.Resume.ticks(w.ticked, c.items.map { it.uri.toString() }).map(Uri::parse).toSet() } } }
         }
+    }
+    // Android ends the app when a permission is changed in Settings: where they were is kept and brought back (25 Dec).
+    val memo = remember { ctx.getSharedPreferences("resume", 0) }
+    LaunchedEffect(Unit) {
+        com.handytools.app.tools.reclaim.Resume.read(memo.getString("cleanup", null), System.currentTimeMillis())?.takeIf { it.stage == "scanned" }?.let { w ->
+            tab = w.tab; if (scan == null && hasMedia()) { comeBack = w; runScan() } }
+    }
+    // Left on purpose (closed, back, another tool): nothing to bring back next time. Only Android ending the app keeps the note.
+    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { if (com.handytools.app.tools.hostActivity(ctx)?.isChangingConfigurations != true) memo.edit().remove("cleanup").apply() } }
+    LaunchedEffect(scan != null, tab, reviewing, selected) {
+        if (scan != null && !scanning) memo.edit().putString("cleanup", com.handytools.app.tools.reclaim.Resume.write(com.handytools.app.tools.reclaim.Resume.Was("scanned", tab,
+            reviewing?.takeIf { it != "biggest" }, selected.map { it.toString() }, System.currentTimeMillis()))).apply()
     }
 
     // "Free 1 GB": the biggest things, shown to be looked through before anything goes.

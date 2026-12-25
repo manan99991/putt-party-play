@@ -49,7 +49,7 @@ fun OutsideHost() {
             if (what.isNotBlank()) {
                 Text(what, style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
                 HPrimaryButton("Copy", Modifier.fillMaxWidth().testTag("outside-copy")) {
-                    (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("Tenzy", what)); Outside.stuck = null
+                    com.handytools.app.tools.LongCopy.copy(ctx, "Tenzy", what); Outside.stuck = null
                 }
             }
             HTextButton("Close", Modifier.fillMaxWidth()) { Outside.stuck = null }

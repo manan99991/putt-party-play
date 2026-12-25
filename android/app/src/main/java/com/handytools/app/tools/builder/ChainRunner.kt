@@ -181,7 +181,9 @@ object ChainRunner {
         val b = step.block
         fun none() = Outcome.Stopped(
             if (b.takes == Kind.TEXT) com.handytools.app.I18n.f("%@ didn't find anything in that text.", b.title) else com.handytools.app.I18n.f("%@ didn't find anything in it. Try a clearer or closer picture.", b.title), empty = true)
-        fun fail() = Outcome.Stopped(com.handytools.app.I18n.f("%@ couldn't finish. Try again.", b.title))
+        // A damaged video is said to be damaged, in plain words, never "try again".
+        fun fail() = Outcome.Stopped((raw as? Payload.Clip)?.let { c -> runCatching { com.handytools.app.tools.DamagedFile.why(com.handytools.app.HandyApp.instance, c.uri, com.handytools.app.HandyApp.instance.contentResolver.getType(c.uri) ?: "video/mp4", "") }.getOrNull() }?.let { com.handytools.app.I18n.t(it) }
+            ?: com.handytools.app.I18n.f("%@ couldn't finish. Try again.", b.title))
 
         // A step this phone can't do says so plainly instead of failing halfway.
         ExtraSteps.unavailable(com.handytools.app.HandyApp.instance, b)?.let { return@withContext Outcome.Stopped(com.handytools.app.I18n.f("%@ isn't available on this phone. %@", b.title, it)) }

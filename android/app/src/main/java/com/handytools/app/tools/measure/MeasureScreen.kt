@@ -309,7 +309,7 @@ private fun Measuring(ar: ArMeasure, job: MeasureFlow.Job, metric: Boolean, onBa
             }
             val summary = MeasureFlow.summary(job, p, metric) { t(it) }
             com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                HChip("Copy", false) { (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager).setPrimaryClip(android.content.ClipData.newPlainText("Measure", summary)); note = "Copied." }
+                HChip("Copy", false) { com.handytools.app.tools.LongCopy.copy(ctx, "Measure", summary); note = "Copied." }
                 HChip("Share", false) { Share.text(ctx, summary) }
                 HChip("Save", false) { name = ""; naming = true }
             }

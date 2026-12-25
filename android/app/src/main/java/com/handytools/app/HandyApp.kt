@@ -43,7 +43,8 @@ class HandyApp : Application() {
         // A long press on Tenzy's icon: the four jobs people open it for.
         CoroutineScope(Dispatchers.IO).launch { runCatching { IconShortcuts.set(this@HandyApp) } }
         // Tool reminders are lost when the app is updated or force-stopped; put them back (cheap: reads one small file).
-        CoroutineScope(Dispatchers.IO).launch { runCatching { com.handytools.app.tools.builder.ToolReminders.resync(this@HandyApp); com.handytools.app.tools.builder.PhotoWatch.arm(this@HandyApp) } }
+        // The diary question and the bedtime nudge are booked again at every launch, before anything else takes a place on the alarm list.
+        CoroutineScope(Dispatchers.IO).launch { runCatching { com.handytools.app.tools.health.HealthTools.book(this@HandyApp) }; runCatching { com.handytools.app.tools.autoruns.Autoruns.sync(this@HandyApp) }; runCatching { com.handytools.app.tools.builder.ToolReminders.resync(this@HandyApp); com.handytools.app.tools.builder.PhotoWatch.arm(this@HandyApp) } }
         // What a removed tool left behind (its alarms and alerts) is cleared, and nothing it saved is touched.
         CoroutineScope(Dispatchers.IO).launch { runCatching { com.handytools.app.tools.notice.OldMedicines.settle(this@HandyApp) } }
         // Alarm tool removed (its exact-alarm / full-screen-intent permissions are reserved for
