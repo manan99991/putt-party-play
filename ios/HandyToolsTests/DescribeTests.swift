@@ -6,6 +6,8 @@ import XCTest
 @MainActor final class DescribeTests: XCTestCase {
     private func plan(_ s: String, line: UInt = #line) throws -> Describe.Plan {
         if case .plan(let p) = Describe.read(s) { return p }
+        // The safety rule may ask first (25 Dec, main's decision for this release): the plan as it stands is still offered, and is what's checked.
+        if case .ask(let q) = Describe.read(s), q.question == L("Check this before Tenzy goes on"), let p = q.plans?.1 ?? q.doubt { return p }
         throw XCTSkip.fail("no plan for: \(s), but \(Describe.read(s))", line)
     }
     private func said(_ s: String, line: UInt = #line) throws -> [String] { Describe.lines(try plan(s, line: line).chain).map(\.text) }
@@ -80,7 +82,10 @@ import XCTest
             case .plan(let x): got = x.chain.steps.map(\.block); says = x.not.joined(separator: "; ")
             case .own(let id, let not, _, let s): tool = id; says = not.joined(separator: "; "); got = s?.chain.steps.map(\.block) ?? []
             case .none(let c, _, _): says = c.joined(separator: "; ")
-            case .ask(let q): says = "asks: " + q.question
+            case .ask(let q):
+                // The safety rule's question with the plan offered: the offered plan is what's checked (main, 25 Dec).
+                if q.question == L("Check this before Tenzy goes on"), let x = q.plans?.1 ?? q.doubt { got = x.chain.steps.map(\.block); says = x.not.joined(separator: "; ") }
+                else { says = "asks: " + q.question }
             }
             print("AUDIT| opposite: \(p.ask) → \(tool.map { "opens \($0) " } ?? "")\(got.map(\.rawValue).joined(separator: ", ")) | says \(says)")
             if !Set(got).isDisjoint(with: p.never) { bad.append("\(p.ask): built \(got.map(\.rawValue))") }
