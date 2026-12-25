@@ -176,7 +176,7 @@ class BuilderParityScreensTest {
         rule.onAllNodesWithText("See the merged card").fetchSemanticsNodes().let { assertTrue("no merge button", it.isNotEmpty()) }
         rule.onAllNodesWithText("See the merged card")[0].performScrollTo().performClick()
         rule.waitUntil(10_000) { rule.onAllNodesWithText("Merge 2 into one").fetchSemanticsNodes().isNotEmpty() }
-        rule.onAllNodesWithText("Merge 2 into one")[0].performScrollTo().performClick()
+        rule.onAllNodesWithText("Merge 2 into one")[0].performClick()   // the card's button sits under its scrolling part
         rule.waitUntil(20_000) { ContactsEngine.scan(ctx).duplicateGroups.none { g -> g.any { it.name.contains(tag) } } }
         val zoes = ctx.contentResolver.query(ContactsContract.Contacts.CONTENT_URI, null, "${ContactsContract.Contacts.DISPLAY_NAME_PRIMARY} = ?", arrayOf("Zoe $tag"), null)!!.use { it.count }
         assertEquals("Zoe is still her own contact", 1, zoes)
