@@ -27,10 +27,13 @@ jobs:
           security list-keychains -d user | tr -d '"' | xargs > "$RUNNER_TEMP/tz-oldkc.txt"
           security create-keychain -p "$PW" "$KC" && security set-keychain-settings -lut 7200 "$KC" && security unlock-keychain -p "$PW" "$KC"
           # Only this keychain is searched while the job signs, so Xcode can't pick the login keychain's identity.
-          security list-keychains -d user -s "$KC"
+          security list-keychains -d user -s "$KC" /Library/Keychains/System.keychain
           CID=$(python3 "$GITHUB_WORKSPACE/.github/tools/devcert.py" make "$RUNNER_TEMP/tz-cert" 2> "$RUNNER_TEMP/tz-cert.log"); C=$?
           echo "TZ_CERT=$CID" >> "$GITHUB_ENV"
-          [ -f "$RUNNER_TEMP/tz-cert/dev.p12" ] && security import "$RUNNER_TEMP/tz-cert/dev.p12" -k "$KC" -P "$(cat "$RUNNER_TEMP/tz-cert/p12pass")" -T /usr/bin/codesign >/dev/null 2>&1
+          [ -f "$RUNNER_TEMP/tz-cert/dev.p12" ] && security import "$RUNNER_TEMP/tz-cert/dev.p12" -k "$KC" -f pkcs12 -P "$(cat "$RUNNER_TEMP/tz-cert/p12pass")" -T /usr/bin/codesign -T /usr/bin/security >/dev/null 2> "$RUNNER_TEMP/tz-imp.log"; I=$?
+          # Apple's intermediate, so the identity is valid in this keychain alone.
+          curl -fsSL -o "$RUNNER_TEMP/tz-cert/wwdr.cer" https://www.apple.com/certificateauthority/AppleWWDRCAG3.cer && security import "$RUNNER_TEMP/tz-cert/wwdr.cer" -k "$KC" >/dev/null 2>&1
+          echo "PHONE| certificate import exit $I $(head -c 160 "$RUNNER_TEMP/tz-imp.log" 2>/dev/null | tr '\n' ' ')" | tee -a "$GITHUB_WORKSPACE/phone.log"
           security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$PW" "$KC" >/dev/null 2>&1
           N=$(security find-identity -v -p codesigning "$KC" | grep -c "Apple Development")
           echo "PHONE| temporary certificate made: $([ -n "$CID" ] && echo yes || echo no) (exit $C), signing identities in the job's keychain: $N" | tee -a "$GITHUB_WORKSPACE/phone.log"
