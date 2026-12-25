@@ -1,16 +1,30 @@
-2026-12-24 23:33:16.803464+0000 HandyTools[32721:93660] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNMetadataProviderErrorDomain Code=9004 "No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit" UserInfo={NSLocalizedDescription=No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit}
-Test Case '-[HandyToolsTests.WowShowTests testAMovedBubbleIsDrawnWhereItWasPut]' started.
-Test Case '-[HandyToolsTests.WowShowTests testAMovedBubbleIsDrawnWhereItWasPut]' passed (0.809 seconds).
-Test Case '-[HandyToolsTests.WowShowTests testAnotherJokeGoesWhereItsLoudAndFree]' started.
-Test Case '-[HandyToolsTests.WowShowTests testAnotherJokeGoesWhereItsLoudAndFree]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.WowShowTests testAReelToTheirOwnSongCutsOnItsBeat]' started.
-DIAG|reel own song (size: (1080.0, 1080.0), seconds: 8.808333333333334), beat 0.49999999999999933 from 0.0
-Test Case '-[HandyToolsTests.WowShowTests testAReelToTheirOwnSongCutsOnItsBeat]' passed (15.572 seconds).
-Test Case '-[HandyToolsTests.WowShowTests testAShortWideTrailer]' started.
-Test Case '-[HandyToolsTests.WowShowTests testAShortWideTrailer]' passed (167.320 seconds).
-Test Case '-[HandyToolsTests.WowShowTests testCutsFollowAnyBeat]' started.
-Test Case '-[HandyToolsTests.WowShowTests testCutsFollowAnyBeat]' passed (0.016 seconds).
-Test Case '-[HandyToolsTests.WowShowTests testOwnScenesAreLookedAtFirst]' started.
-2026-12-24 23:36:22.994372+0000 HandyTools[32721:106507] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1076200a0> connection from pid 32721 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1076200a0> connection from pid 32721 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
-2026-12-24 23:36:23.016015+0000 HandyTools[32721:93660] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1075a52c0> connection from pid 32721 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1075a52c0> connection from pid 32721 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
-2026-12-24 23:36:23.203097+0000 HandyTools[32721:106507] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1075a5400> connection from pid 32721 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1075a5400> connection from pid 32721 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
+2026-12-25 00:31:59.661408+0000 HandyTools[37580:106322] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNMetadataProviderErrorDomain Code=9004 "No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit" UserInfo={NSLocalizedDescription=No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit}
+Test Case '-[HandyToolsTests.WowDailyTests testAFinishedTripIsKeptWithItsRoad]' started.
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/WowDailyTests.swift:57: error: -[HandyToolsTests.WowDailyTests testAFinishedTripIsKeptWithItsRoad] : XCTAssertEqualWithAccuracy failed: ("106.31606928559631") is not equal to ("60.0") +/- ("8.0") - the GPS's wobble was counted as climbing
+Test Case '-[HandyToolsTests.WowDailyTests testAFinishedTripIsKeptWithItsRoad]' failed (0.774 seconds).
+Test Case '-[HandyToolsTests.WowDailyTests testAnyEmojiCanBeTyped]' started.
+Test Case '-[HandyToolsTests.WowDailyTests testAnyEmojiCanBeTyped]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.WowDailyTests testAPhotosColoursAndHowMuchOfEach]' started.
+Test Case '-[HandyToolsTests.WowDailyTests testAPhotosColoursAndHowMuchOfEach]' passed (0.067 seconds).
+Test Case '-[HandyToolsTests.WowDailyTests testASoundIsNamedOnlyWhenItStandsOut]' started.
+Test Case '-[HandyToolsTests.WowDailyTests testASoundIsNamedOnlyWhenItStandsOut]' passed (0.005 seconds).
+Test Case '-[HandyToolsTests.WowDailyTests testASpokenClipIsCalledTalking]' started.
+DIAG|night [(key: "speech", value: 0.9220935702323914), (key: "insect", value: 0.18253740668296814), (key: "mosquito_buzz", value: 0.14149639010429382), (key: "music", value: 0.08813999593257904), (key: "fly_buzz", value: 0.08207904547452927)]
+Test Case '-[HandyToolsTests.WowDailyTests testASpokenClipIsCalledTalking]' passed (4.258 seconds).
+Test Case '-[HandyToolsTests.WowDailyTests testNightsStandBesideEachOther]' started.
+Test Case '-[HandyToolsTests.WowDailyTests testNightsStandBesideEachOther]' passed (0.012 seconds).
+Test Case '-[HandyToolsTests.WowDailyTests testOwnMixesAreKeptOnceAndOldClipsStillOpen]' started.
+Test Case '-[HandyToolsTests.WowDailyTests testOwnMixesAreKeptOnceAndOldClipsStillOpen]' passed (0.027 seconds).
+Test Case '-[HandyToolsTests.WowDailyTests testTheEmojiIsAtFullSizeLeansAndGrows]' started.
+Test Case '-[HandyToolsTests.WowDailyTests testTheEmojiIsAtFullSizeLeansAndGrows]' passed (0.660 seconds).
+Test Case '-[HandyToolsTests.WowDailyTests testTheGPXIsReadByAnXMLReader]' started.
+Test Case '-[HandyToolsTests.WowDailyTests testTheGPXIsReadByAnXMLReader]' passed (0.070 seconds).
+Test Case '-[HandyToolsTests.WowDailyTests testTheHelpMessageHasNumbersAndALink]' started.
+Test Case '-[HandyToolsTests.WowDailyTests testTheHelpMessageHasNumbersAndALink]' passed (0.006 seconds).
+Test Case '-[HandyToolsTests.WowDailyTests testTheLastFilesComeBackAndTheOldestGo]' started.
+Test Case '-[HandyToolsTests.WowDailyTests testTheLastFilesComeBackAndTheOldestGo]' passed (0.103 seconds).
+Test Case '-[HandyToolsTests.WowDailyTests testTheReadersOwnLabelsAreKnown]' started.
+Test Case '-[HandyToolsTests.WowDailyTests testTheReadersOwnLabelsAreKnown]' passed (0.049 seconds).
+	 Executed 12 tests, with 1 failure (0 unexpected) in 6.035 (6.071) seconds
+	 Executed 12 tests, with 1 failure (0 unexpected) in 6.035 (6.073) seconds
+	 Executed 12 tests, with 1 failure (0 unexpected) in 6.035 (6.078) seconds
