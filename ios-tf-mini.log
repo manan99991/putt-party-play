@@ -2,13 +2,13 @@ PRE| Xcode: Xcode.app
 PRE| xcodegen: found
 PRE| ruby: 2.6.10, no fastlane (the mini path does not use it)
 PRE| P12: Apple Distribution certificate, valid until Oct 18 15:47:43 2027 GMT
-PRE| free space: 11 GB
+PRE| free space: 14 GB
 PRE| App Store Connect reachable
 PRE| ready
 TF| distribution identities: 1
 TF| profiles made: 3
 TF| Private Cloud Compute in the profile: yes
-TF| version 1.2.71 build 1798233240
+TF| version 1.2.71 build 1798235107
 TF| archive exit 0
 TF| export exit 0
 TF| BUILT 14 program files looked at
@@ -17,14 +17,5 @@ TF| BUILT PlugIns/ShareExtension.appex/Info.plist: background modes none; permis
 TF| BUILT PlugIns/StickyWidget.appex/Info.plist: background modes none; permissions none
 TF| BUILT no tracking, no ads, nothing collected (3 privacy manifests), no CallKit, no background location
 TF| store build check exit 0
-TF| 2026-12-25 15:21:24.212 xcodebuild[43820:1897147] Progress 100%: Uploading “HandyTools.ipa” is complete.
-TF| 2026-12-25 15:21:24.212 xcodebuild[43820:1897147] Progress 100%: Uploading “HandyTools.ipa” is complete.
-TF| 2026-12-25 15:21:24.399 xcodebuild[43820:1897147] Progress 100%: Uploaded package is processing.
-TF| 2026-12-25 15:21:24.409 xcodebuild[43820:1897147] Progress 100%: Upload succeeded.
-TF| warning: exportArchive Upload Symbols Failed. The archive did not include a dSYM for the YbridOgg.framework with the UUIDs [34154158-48A6-3004-9FFC-59C622EBD78B, 9736FA44-AA59-316F-8EC6-A26EE8A2A0AC]. Ensure that the archive's dSYM folder includes a DWARF file for YbridOgg.framework with the expected UUIDs.
-TF| warning: exportArchive Upload Symbols Failed. The archive did not include a dSYM for the YbridOpus.framework with the UUIDs [72789592-8227-3954-95C6-DA3CCFDB7F87, 5E99C5C0-423D-383D-A7E3-58E98C1B51E0]. Ensure that the archive's dSYM folder includes a DWARF file for YbridOpus.framework with the expected UUIDs.
-TF| Uploaded HandyTools
-TF| ** EXPORT SUCCEEDED **
-TF| upload exit 0
-TF| UPLOADED 1.2.71 build 1798233240
+TF| dry run: built, signed, checked; not uploaded
 TF| keychain list put back, temporary keychain and profiles removed
