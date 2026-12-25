@@ -97,8 +97,8 @@ w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main
 
 > Task :app:compileDebugJavaWithJavac
 > Task :app:processDebugJavaRes
-> Task :app:bundleDebugClassesToRuntimeJar
 > Task :app:bundleDebugClassesToCompileJar
+> Task :app:bundleDebugClassesToRuntimeJar
 > Task :app:kspDebugUnitTestKotlin
 
 > Task :app:compileDebugUnitTestKotlin
@@ -113,13 +113,25 @@ w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/test
 
 > Task :app:testDebugUnitTest
 
-PickersTest > aPickerForOneThingSaysWhy FAILED
-    java.lang.AssertionError at PickersTest.kt:30
+TextCompareTest > whatAShorterVersionLostIsSaid FAILED
+    java.lang.AssertionError at TextCompareTest.kt:22
 
-1051 tests completed, 1 failed
+TextCompareTest > changesAreFoundAndEachCanBePutBack FAILED
+    java.lang.AssertionError at TextCompareTest.kt:15
+
+TextWorkTest > everyActionHasItsWordsAndTheReplyFollowsTheAnswer FAILED
+    java.lang.AssertionError at TextWorkTest.kt:50
+
+EveryWordTranslatedTest > everySentenceIsTranslated FAILED
+    java.lang.AssertionError at EveryWordTranslatedTest.kt:31
+
+EveryWordTranslatedTest > nothingAPersonReadsIsLeftInEnglish FAILED
+    java.lang.AssertionError at EveryWordTranslatedTest.kt:92
+
+1065 tests completed, 5 failed
 
 > Task :app:testDebugUnitTest FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798199792020.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798200400113.json
 
 FAILURE: Build failed with an exception.
 
@@ -130,7 +142,15 @@ Execution failed for task ':app:testDebugUnitTest'.
 * Try:
 > Run with --scan to get full insights.
 
-BUILD FAILED in 4m 25s
+BUILD FAILED in 3m 8s
 26 actionable tasks: 26 executed
 == failing tests ==
-com.handytools.app.tools.PickersTest aPickerForOneThingSaysWhy :: java.lang.AssertionError: a picker that takes one thing: use rememberLinePhotos / rememberLineFiles (or the Many ones), or write "// One only: <why>" above it expected:<[]> but was:<[StickerMakerScreen.kt:306]>
+com.handytools.app.tools.textstudio.TextCompareTest whatAShorterVersionLostIsSaid :: java.lang.AssertionError: [https://x.org/a, 3 pm, Friday, Ms Rivera]
+com.handytools.app.tools.textstudio.TextCompareTest changesAreFoundAndEachCanBePutBack :: java.lang.AssertionError: expected:<[(Jon,, John,), (tomorow.
+, tomorrow.
+)]> but was:<[(Jon, , John, ), (tomorow.
+, tomorrow.
+)]>
+com.handytools.app.tools.textstudio.TextWorkTest everyActionHasItsWordsAndTheReplyFollowsTheAnswer :: java.lang.AssertionError: expected:<[REWRITE, EXPAND, REPLY, SUBJECT]> but was:<[REWRITE, EXPAND, REPLY, SUBJECT, YOURS]>
+com.handytools.app.ui.EveryWordTranslatedTest everySentenceIsTranslated :: java.lang.AssertionError: expected:<[]> but was:<[MedReport.kt: skipped]>
+com.handytools.app.ui.EveryWordTranslatedTest nothingAPersonReadsIsLeftInEnglish :: java.lang.AssertionError: not translated, and not in english-on-purpose.txt expected:<[]> but was:<[TextWork.kt:199: Rewrite the user's text the way they ask: "%@". Keep every fact, name, number and date; invent nothing. Return only the finished text., TextStudioScreen.kt:219:  These must stay in, exactly as written: %@.]>
