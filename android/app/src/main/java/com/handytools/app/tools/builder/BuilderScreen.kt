@@ -202,7 +202,7 @@ fun BuilderScreen() {
     offer?.let { o ->
         com.handytools.app.ui.SolidDialog({ offer = null }) {
             Column(Modifier.fillMaxWidth().padding(20.dp).testTag("built-in-offer"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(com.handytools.app.I18n.t("Tenzy has a tool for this"), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onBackground)
+                Text(com.handytools.app.I18n.t("Based on what you asked, here's what Tenzy can do"), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onBackground)
                 Text(com.handytools.app.I18n.t(com.handytools.app.ui.HomeShelves.jobName(o.route) ?: com.handytools.app.ui.ALL_TOOLS.firstOrNull { it.route == o.route }?.name ?: if (o.route == "ask") "Ask your stuff" else "Tenzy"), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onBackground)
                 Text(com.handytools.app.I18n.t(com.handytools.app.ui.ALL_TOOLS.firstOrNull { it.route == o.route }?.blurb ?: if (o.route == "ask") "Answers from what you keep in Tenzy. The Vault stays closed." else ""), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
                 offerNot?.let { Text(it, Modifier.testTag("built-in-not"), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.primary) }
@@ -469,6 +469,7 @@ fun BuilderScreen() {
         }
 
         note?.let { Text(com.handytools.app.I18n.t(it), Modifier.testTag("builder-note"), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onBackground) }
+        if (note != null && ask.isNotBlank()) TellDeveloper(ask, emptyList())
         if (note != null && (near.isNotEmpty() || maybe != null)) {
             maybe?.let { p -> HPrimaryButton(Describe.lines(p.chain).joinToString(" › ") { it.text }, Modifier.testTag("builder-maybe")) { note = null; near = emptyList(); maybe = null; planHint = null; plan = p } }
             NearestTools(near, "Open one of these:") { openWith(it) }

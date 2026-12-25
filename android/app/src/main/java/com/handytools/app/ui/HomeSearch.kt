@@ -56,7 +56,9 @@ object HomeSearch {
             if (h.kind == MeaningSearch.Kind.TOOL) byRoute[h.id]?.let { Hit.Tool(it) } else byId[h.id]?.let { Hit.Flow(it) }
         }
         // One plain word keeps the tuned order of the tools in front ("free up", "pdf"); a described job goes by meaning.
-        val out = if (MeaningSearch.core(raw).size <= 1 || ranked.isEmpty()) tools.map { Hit.Tool(it) } + ranked else ranked + tools.map { Hit.Tool(it) }
+        // A sentence: searchTools already leads with what Describe understood (Ask), so that tool comes first here too.
+        val lead = if (MeaningSearch.core(com.handytools.app.tools.builder.PlanReader.english(raw)).size >= 2) tools.take(1).map { Hit.Tool(it) } else emptyList()
+        val out = lead + if (MeaningSearch.core(raw).size <= 1 || ranked.isEmpty()) tools.map { Hit.Tool(it) } + ranked else ranked + tools.map { Hit.Tool(it) }
         return out.distinctBy { it.key }.distinctBy { it.title.lowercase() }.take(limit)
     }
 }

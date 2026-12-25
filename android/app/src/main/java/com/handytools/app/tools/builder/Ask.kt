@@ -1,0 +1,65 @@
+package com.handytools.app.tools.builder
+
+import com.handytools.app.ui.HomeShelves
+import com.handytools.app.ui.MeaningSearch
+import com.handytools.app.ui.SEARCHABLE
+
+/**
+ * One way of understanding a request, for Home's search box and for "Describe it / Build your own" alike (25 Dec): the rules engine (Describe, with
+ * the safety rule in front), what people say for each tool (NearTools) and words/meaning (MeaningSearch), fused by rank into the best tool or the
+ * steps lined up, plus two or three others. Other languages are read in English first. The same as the iPhone's Ask.swift: change them together.
+ */
+object Ask {
+    enum class Kind { TOOL, FLOW, STEPS }
+    data class Pick(val id: String, val kind: Kind, val score: Double)
+    class Answer(val best: Pick?, val others: List<Pick>, val said: Describe.Said) {
+        val topTool: String? get() = (listOfNotNull(best) + others).firstOrNull { it.kind == Kind.TOOL }?.id
+    }
+    private const val W_RULES = 3.0; private const val W_NEAR = 1.6; private const val W_WORDS = 1.0; private const val K = 2.0
+
+    /** `offered`: only these tools count (the jobs for a file in hand, "What now?"); null weighs every tool. */
+    fun understand(request: String, flows: List<Chain> = emptyList(), offered: Set<String>? = null): Answer {
+        val said = Describe.read(request)
+        val all = SEARCHABLE.map { it.route }.toSet()
+        val tools = offered?.let { all intersect it } ?: all
+        val score = HashMap<String, Double>(); val kind = HashMap<String, Kind>()
+        fun add(id: String, k: Kind, rank: Int, w: Double) { score[id] = (score[id] ?: 0.0) + w / (K + rank); kind.putIfAbsent(id, k) }
+        var planned = false
+        when (said) {
+            is Describe.Said.Own -> { if (said.route in tools) add(said.route, Kind.TOOL, 0, W_RULES * 2); said.near.forEachIndexed { i, n -> if (n in tools) add(n, Kind.TOOL, i + 1, W_RULES * 0.5) } }
+            is Describe.Said.Plan -> { planned = said.chain.steps.isNotEmpty(); said.near.forEachIndexed { i, n -> if (n in tools) add(n, Kind.TOOL, i + 1, W_RULES * 0.4) } }
+            is Describe.Said.Ask -> planned = false
+            is Describe.Said.None -> said.near.forEachIndexed { i, n -> if (n in tools) add(n, Kind.TOOL, i, W_RULES * 0.6) }
+        }
+        NearTools.ranked(request).take(6).forEachIndexed { i, r -> if (r.first in tools && r.second >= 0.3) add(r.first, Kind.TOOL, i, W_NEAR) }
+        hits(PlanReader.english(request), flows).take(6).forEachIndexed { i, h ->
+            if (h.kind == MeaningSearch.Kind.TOOL && h.id !in tools) return@forEachIndexed
+            add(h.id, if (h.kind == MeaningSearch.Kind.TOOL) Kind.TOOL else Kind.FLOW, i, W_WORDS)
+        }
+        val picks = score.map { Pick(it.key, kind[it.key] ?: Kind.TOOL, it.value) }.sortedWith(compareByDescending<Pick> { it.score }.thenBy { it.id }).toMutableList()
+        if (planned) {
+            val s = Pick("steps", Kind.STEPS, (picks.firstOrNull()?.score ?: 0.0) + 0.01)
+            val p = said as Describe.Said.Plan
+            if (!p.sure && (picks.firstOrNull()?.score ?: 0.0) >= W_NEAR / K) picks.add(1, s) else picks.add(0, s)
+        }
+        val top = picks.firstOrNull()?.score ?: 0.0
+        val kept = picks.filter { it.kind == Kind.STEPS || it.score >= top * 0.2 }
+        return Answer(kept.firstOrNull(), kept.drop(1).take(3), said)
+    }
+
+    private val kept = LinkedHashMap<String, List<String>>()
+    /** Tool routes in the order search shows them. */
+    @Synchronized fun order(request: String): List<String> = kept.getOrPut(request) {
+        if (kept.size > 100) kept.clear()
+        val a = understand(request); (listOfNotNull(a.best) + a.others).filter { it.kind == Kind.TOOL }.map { it.id }
+    }
+
+    fun hits(q: String, flows: List<Chain>): List<MeaningSearch.Hit> {
+        val docs = SEARCHABLE.map { MeaningSearch.Doc(it.route, MeaningSearch.Kind.TOOL, listOfNotNull(HomeShelves.jobName(it.route), it.name).distinct().joinToString(" "), it.blurb, it.keywords) } +
+            flows.map { c -> MeaningSearch.Doc(c.id, MeaningSearch.Kind.FLOW, c.name, c.steps.joinToString(" ") { it.block.name.lowercase().replace('_', ' ') }, emptyList()) }
+        return MeaningSearch.rank(q, docs, MeaningSearch::synonyms)
+    }
+
+    /** The "Tell the developer" e-mail body: what was asked and what isn't in Tenzy yet. */
+    fun tellBody(asked: String, missing: List<String>): String = "I asked Tenzy: $asked\n\nWhat it can't do yet: " + (if (missing.isEmpty()) "(the whole request)" else missing.joinToString(", "))
+}
