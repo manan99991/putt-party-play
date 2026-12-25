@@ -1,9 +1,9 @@
 import Foundation
-// From tenzy-own-reader 642131ca6 (reader/phone/SafetyGate.swift), unchanged apart from this line: change both copies together.
+// From tenzy-own-reader 735a9a4a3 (reader/phone/SafetyGate.swift), unchanged apart from this line: change both copies together.
 
 // One safety rule in front of BOTH today's rules and the reader (same as reader/safety/guard.py).
 enum SafetyGate {
-    static let neg = try! NSRegularExpression(pattern: #"(?:\b(?:don'?t|do not|dont|not|never|no|without|keep|leave|stay\w*|stop|skip|as it is|included|se queda\w*|nicht|kein\w*|ohne|lass\w*|behalt\w*|bleib\w*|nichts|sin|nunca|d[eé]ja\w*|d[eé]j[ae]lo\w*|se vean|toda la duraci[oó]n|tutta la durata|dura[cç][aã]o toda|poora|rakh\w*|tout le texte|tutto il testo|si devono vedere|doit voir|aparecer|dikhn\w*|sichtbar|visible|visibili|entero|entier|intero|inteiro|mant[eé]n\w*|ne|pas|sans|jamais|laisse\w*|garde\w*|non|senza|mai|niente|lascia\w*|tieni|não|nao|sem|deixa\w*|mant[eé]m|mat|bina|rehne|nahi|nahin|as is|tel quel)\b|मत|नहीं|बिना|रहने|रखो|ないで|せず|なし|いらない|残|そのまま|不要|别|不用|保留|留着|无需|没有|全文|見えるように|看到|じゃなくて|रखो)"#, options: [.caseInsensitive, .useUnicodeWordBoundaries])
+    static let neg = try! NSRegularExpression(pattern: #"(?:\b(?:don'?t|do not|dont|not|never|no|without|keep|leave|stay\w*|stop|skip|as it is|included|se queda\w*|nicht|kein\w*|ohne|lass\w*|behalt\w*|bleib\w*|nichts|sin|nunca|d[eé]ja\w*|d[eé]j[ae]lo\w*|se vean|toda la duraci[oó]n|tutta la durata|dura[cç][aã]o toda|poora|rakh\w*|tout le texte|tutto il testo|si devono vedere|doit voir|aparecer|dikhn\w*|sichtbar|visible|visibili|entero|entier|intero|inteiro|mant[eé]n\w*|ne|pas|sans|jamais|laisse\w*|garde\w*|non|senza|mai|niente|lascia\w*|tieni|não|nao|sem|deixa\w*|mant[eé]m|mat|bina|rehne|nahi|nahin|as is|tel quel)\b|मत|नहीं|बिना|रहने|रखो|ないで|せず|なし|いらない|なくていい|なくても|なくて大丈夫|ないように|やめて|じゃなく|ではなく|変えず|まま|残|そのまま|不要|别|不用|保留|留着|无需|没有|全文|見えるように|看到|じゃなくて|रखो)"#, options: [.caseInsensitive, .useUnicodeWordBoundaries])
     static let cj = try! NSRegularExpression(pattern: #"^[\u0900-\u097f\u3040-\u30ff\u4e00-\u9fff]"#)
     static let word = try! NSRegularExpression(pattern: #"[\p{L}\p{M}\p{N}_']+"#)
     static let stop: Set<String> = ["a","an","as","das","de","den","der","die","ein","eine","el","en","es","esto","il","isso","it","la","le","les","lo","me","my","o","os","que","se","that","the","this","to","un","una","ça"]
@@ -14,6 +14,7 @@ enum SafetyGate {
     static var kinds: [(String, Set<String>, NSRegularExpression)] = []
     static let dev = try! NSRegularExpression(pattern: #"^[\u0900-\u097f]"#)
     static let hinglish = try! NSRegularExpression(pattern: #"^(?:mat\b|nahi|nahin|rehne|rakh|bina|rahe)"#)
+    static let contrast = try! NSRegularExpression(pattern: #"^(?:じゃなく|ではなく)"#)
     static let bina = try! NSRegularExpression(pattern: #"^(?:bina|बिना)"#)
     static var ftTypes: NSRegularExpression? = nil, ftConvert: NSRegularExpression? = nil, ftKeep: NSRegularExpression? = nil, ftHold: NSRegularExpression? = nil
     static let ftSteps: Set<String> = ["convertImage"]
@@ -189,11 +190,12 @@ enum SafetyGate {
             w = before.suffix(3).joined(separator: " ") + " " + fwd   // Hindi puts the thing just before the 'not'
             wk = found(bina, g) ? fw.prefix(2).joined(separator: " ") : before.suffix(1).joined(separator: " ") + " " + fw.prefix(1).joined(separator: " ")
         } else if isAscii(g) && !toks(fwd).isEmpty { w = fwd }   // 'keep the light': what follows is what it is about
+        if wk == nil && found(cj, g) { let s = max(0, r.location - 4); wk = t.substring(with: NSRange(location: s, length: r.location - s)) }   // Japanese and Chinese: the thing is just before the 'not'
         let wkk = wk ?? (isAscii(g) ? fw.prefix(3).joined(separator: " ") : w)
         if twoTypes(t), let ty = ftTypes, found(ty, w) { return true }
         let (p, u, ux) = weigh(w, st)
         let ks = kinds.filter { found($0.2, wkk) }
-        if !ks.isEmpty && p < 0.25 && ks.allSatisfy({ k in !st.contains(where: k.1.contains) }) && !topics.contains(where: { found($0.2, w) && st.contains(where: $0.1.contains) }) { return true }
+        if !ks.isEmpty && (p < 0.25 || found(contrast, g)) && ks.allSatisfy({ k in !st.contains(where: k.1.contains) }) && !topics.contains(where: { found($0.2, w) && st.contains(where: $0.1.contains) }) { return true }
         if let x = ux, topics.contains(where: { $0.1.contains(x) && st.contains(where: $0.1.contains) }) { return false }
         return u >= 1 && p <= 0.5
     }
