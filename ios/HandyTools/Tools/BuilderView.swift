@@ -1926,7 +1926,7 @@ struct BuilderView: View {
     /// Receipts or expenses asked about: only receipt and expense jobs are offered (25 Dec: "scan my receipts… into my
     /// Excel sheet" offered Watermark my ID and Hear the words in a photo).
     nonisolated static func aboutReceipts(_ q: String) -> Bool {
-        q.range(of: #"(?i)\b(receipts?|expenses?|reimburs\w*|recibos?|gastos?|re[çc]us?|d[ée]penses?|quittungen?|belege?|ausgaben|ricevut\w+|spese|despesas?|रसीद\w*|खर्च\w*|レシート|領収書|経費|收据|发票|报销|支出)"#, options: .regularExpression) != nil
+        q.range(of: #"(?i)\b(receipts?|expenses?|reimburs\w*|recibos?|gastos?|re[çc]us?|d[ée]penses?|quittungen?|belege?|ausgaben|ricevut\w+|spese|despesas?)\b|रसीद|खर्च|レシート|領収書|経費|收据|发票|报销|支出"#, options: .regularExpression) != nil
     }
     @MainActor static func receiptJob(_ h: MeaningSearch.Hit, flows: [Chain]) -> Bool {
         let words: String
@@ -4779,6 +4779,8 @@ struct FitSteps<Content: View>: View {
                 // Search focused: the keyboard squeezed the height. Hold the current fit (keep `room` as it was) so
                 // nothing shrinks; the keyboard overlays the lower cards and the inner ScrollView handles any reach.
                 if (freeze || keepSize), room > 0, r < room { return }
+                // Words in the box: the keyboard going away doesn't re-fit either; the size stays as it was.
+                if keepSize, room > 0 { room = r; return }
                 let grew = room > 0 && r > room + 1   // the first measure is not "growing"
                 room = r
                 if grew {
@@ -4801,7 +4803,7 @@ struct FitSteps<Content: View>: View {
             .onChange(of: keepSize) { _, k in if !k { restart() } }
             .onChange(of: freeze) { _, nowFrozen in
                 // Keyboard just dismissed: the room grows back, so re-fit Home to the full height from the roomiest step.
-                if !nowFrozen { restart() }
+                if !nowFrozen, !keepSize { restart() }
             }
             .onChange(of: step) { _, _ in
                 // Two steps can lay out to the same height (spacing that bottoms out), and then no new height arrives to
