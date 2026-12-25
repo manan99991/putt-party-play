@@ -47,7 +47,9 @@ final class WowVideoTests: XCTestCase {
         let plain = await SocialPost.prepare(u, for: p), marked = await SocialPost.prepare(u, for: p, wishes: .init(numbers: true)); XCTAssertEqual(plain.count, 2); XCTAssertEqual(marked.count, 2)
         for (a, b) in zip(plain, marked) {
             let x = await VideoEngine.thumbnail(a, at: 1), y = await VideoEngine.thumbnail(b, at: 1)
-            func bright(_ i: UIImage?) throws -> Int { let i = try XCTUnwrap(i); return (0..<60).filter { pixel(i, 0.4 + Double($0) / 300, 0.105)[0] > 220 || pixel(i, 0.4 + Double($0) / 300, 0.115)[0] > 220 }.count }
+            // The number sits 12 to 18% down the frame, below the apps' own tabs at the top.
+            func bright(_ i: UIImage?) throws -> Int { let i = try XCTUnwrap(i); return (0..<60).flatMap { x in [0.13, 0.15, 0.17].map { y in pixel(i, 0.4 + Double(x) / 300, y)[0] > 220 ? 1 : 0 } }.reduce(0, +) }
+            if let d = ProcessInfo.processInfo.environment["SHOTS_DIR"], let y { try? y.pngData()?.write(to: URL(fileURLWithPath: d).appendingPathComponent("part-number.png")) }
             XCTAssertEqual(try bright(x), 0); XCTAssertGreaterThan(try bright(y), 0, "no number on the part")
             let (l1, l2) = (await VideoEngine.duration(a), await VideoEngine.duration(b)); XCTAssertEqual(l1, l2, accuracy: 0.2)
         }
@@ -91,6 +93,7 @@ final class WowVideoTests: XCTestCase {
         var s = Animate.Settings(); s.style = .crossfade; s.secondsEach = 2; s.words = ["", "Grandma's garden", ""]
         let made = await Animate.render([plain(.darkGray), plain(.brown), plain(.blue)], settings: s, scale: 0.5, fps: 20), u = try XCTUnwrap(made)
         func white(_ t: Double) async throws -> Int { let shot = await VideoEngine.thumbnail(u, at: t), i = try XCTUnwrap(shot); var n = 0; for y in 0..<30 { for x in 0..<50 { let p = pixel(i, 0.1 + Double(x) * 0.016, 0.66 + Double(y) * 0.005); if p.prefix(3).min()! > 215 { n += 1 } } }; return n }
+        if let d = ProcessInfo.processInfo.environment["SHOTS_DIR"], let shot = await VideoEngine.thumbnail(u, at: 2.7) { try? shot.pngData()?.write(to: URL(fileURLWithPath: d).appendingPathComponent("animate-words.png")) }
         let (a, b, c) = (try await white(0.8), try await white(2.7), try await white(4.8)); XCTAssertEqual(a, 0); XCTAssertGreaterThan(b, 20, "no words on the second photo"); XCTAssertEqual(c, 0)
         let long = Animate.wordsImage(String(repeating: "long words here ", count: 12), size: CGSize(width: 1080, height: 1920)); XCTAssertEqual(long.size, CGSize(width: 1080, height: 1920))
     }

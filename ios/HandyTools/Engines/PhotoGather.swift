@@ -16,6 +16,13 @@ enum PhotoGather {
                 let u = ResultFile.spot((name as NSString).deletingPathExtension + "." + v.url.pathExtension)
                 if (try? FileManager.default.copyItem(at: v.url, to: u)) != nil { out.append(u) } else { missing += 1 }
             } else {
+                // The file Photos keeps, byte for byte (the edited one when it was edited). 24 Dec: asking for "the image" gave one with Photos' own tags written in.
+                let all = PHAssetResource.assetResources(for: a)
+                if let r = all.first(where: { $0.type == .fullSizePhoto }) ?? all.first(where: { $0.type == .photo }) {
+                    let ext = UTType(r.uniformTypeIdentifier)?.preferredFilenameExtension ?? (r.originalFilename as NSString).pathExtension
+                    let u = ResultFile.spot((name as NSString).deletingPathExtension + "." + ext); try? FileManager.default.removeItem(at: u)
+                    if await copy(r, to: u) { out.append(u); continue }
+                }
                 guard let (d, uti) = await PhotoFetch.data(a) else { missing += 1; continue }
                 let ext = uti.flatMap { UTType($0)?.preferredFilenameExtension } ?? (name as NSString).pathExtension
                 let u = ResultFile.spot((name as NSString).deletingPathExtension + "." + ext)
@@ -23,6 +30,16 @@ enum PhotoGather {
             }
         }
         return (out, missing)
+    }
+    /// One stored file written out as it is, from iCloud if need be. A minute at most, so a stalled download can't hold the page.
+    private static func copy(_ r: PHAssetResource, to u: URL) async -> Bool {
+        let o = PHAssetResourceRequestOptions(); o.isNetworkAccessAllowed = true
+        nonisolated(unsafe) let res = r
+        return await Deadline.run(60) {
+            await withCheckedContinuation { (c: CheckedContinuation<Bool, Never>) in   // waits: 60 seconds, above
+                PHAssetResourceManager.default().writeData(for: res, toFile: u, options: o) { e in c.resume(returning: e == nil) }
+            }
+        } ?? false
     }
     /// Into the album of this name, made if there isn't one.
     static func album(_ name: String, _ ids: [String]) async -> Bool {

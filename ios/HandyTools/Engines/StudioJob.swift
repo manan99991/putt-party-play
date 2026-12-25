@@ -70,9 +70,11 @@ struct StudioCrop: Equatable {
         x = roomX > 1 ? max(-1, min(1, start.x - dx / roomX)) : 0; y = roomY > 1 ? max(-1, min(1, start.y - dy / roomY)) : 0
     }
     /// How far a photo leans, when it leans a little; a big tilt is a choice and stays.
+    /// The turn that levels it, in this crop's own sense (clockwise). Apple's horizon reader gives the lean the other way round:
+    /// 24 Dec, a lake 4 degrees off came out 8 degrees off until the sign was turned.
     static func lean(_ img: UIImage) -> Double? {
         guard let cg = img.normalizedUp().cgImage, let d = SceneSense.horizon(CIImage(cgImage: cg)), SceneSense.shouldStraighten(degrees: d) else { return nil }
-        return d
+        return -d
     }
 }
 
