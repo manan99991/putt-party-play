@@ -10,7 +10,7 @@ final class LogicTests: XCTestCase {
 
     // GPS Dashboard
     func testClimbIgnoresTheWobble() {
-        let hill = (0...600).map { s in 500 + 60 * sin(Double(s) / 600 * .pi) + (s % 2 == 0 ? 1.5 : -1.5) }
+        let hill: [Double] = (0...600).map { (s: Int) -> Double in let t = Double(s) / 600 * Double.pi; let wob: Double = s % 2 == 0 ? 1.5 : -1.5; return 500 + 60 * sin(t) + wob }
         XCTAssertEqual(TripSums.climb(hill), 60, accuracy: 8, "the GPS's wobble was counted as climbing")
         XCTAssertEqual(TripSums.climb([0, 3, 0, 3, 0, 3]), 0); XCTAssertEqual(TripSums.climb([0, 10, 0, 10]), 20); XCTAssertEqual(TripSums.climb([]), 0)
         XCTAssertEqual(TripSums.climb((0...100).map(Double.init)), 100); XCTAssertEqual(TripSums.climb((0...100).reversed().map(Double.init)), 0)
