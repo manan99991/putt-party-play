@@ -1,125 +1,97 @@
-k-1/en	-	-	lighter file, format unchanged
-k-2/en	-	-	shrink it, gps info intact
-k-3/en	-	-	trim the intro, soundtrack intact
-k-4/en	-	-	compress it, full runtime
-k-5/en	-	-	compress, audio as recorded
-k-6/en	-	-	jpg at the original resolution
-k-7/en	-	-	png, colours exactly as they are
-k-8/en	-	-	colours as they are please
-k-9/en	-	-	location as recorded
-k-10/en	-	-	original dimensions and quality
-k-11/en	-	-	format as is
-k-12/en	-	-	full runtime, start to finish
-k-13/en	-	-	original language
-k-14/en	-	-	pdf, each scan gets a whole page to itself
-k-15/en	-	-	pdf at the original sharpness
-k-16/en	-	-	transcript in the original language
-k-17/en	-	-	verbatim transcript
-k-18/en	-	-	translate it line by line, complete
-k-19/en	-	-	read it aloud in the language it's written in
-k-20/en	-	-	rotate it, full runtime
-k-21/en	-	-	rotate, sound intact
-k-22/en	-	-	vertical cut for shorts, audio intact
-k-23/en	-	-	2x speed with the original audio
-k-24/en	-	-	wipe the gps, format as is
-k-25/en	-	-	remove location, resolution intact
-k-26/en	-	-	remove the background at the original resolution
-k-27/en	-	-	resize it, file type unchanged
-k-28/en	-	-	shrink the pdf, page count unchanged
-k-29/en	-	-	blur the faces, colours untouched
-k-30/en	-	-	watermark it, dimensions as they are
-k-31/en	-	-	mute, runtime unchanged
-k-32/en	-	-	text from the pdf in its own language
-k-33/en	-	-	the audio track, complete
-k-34/en	-	-	cut the ending, orientation as filmed
-k-35/en	-	-	audio as recorded
-k-36/en	-	-	quality as filmed
-k-37/en	-	-	don't wipe where these were taken
-k-38/en	-	-	do not compress these
-k-39/en	-	-	not a collage
-k-40/en	-	-	strip the audio but do not shorten it
-k-41/en	-	-	smaller but do not change it to jpg
-k-42/en	-	-	translate without rewording
-k-43/en	-	-	smaller please, don't rotate it
-k-44/en	-	-	cut out the vase, I don't want a sticker
-k-45/en	-	-	make it the same size as the other one, about 500 kb
-k-46/en	-	-	resize it to the same dimensions as my banner, 1500x500
-k-47/en	-	-	convert to the same format as the others, jpg
-k-48/en	-	-	mute the clip
-k-49/en	-	-	keep only the first 15 seconds
-k-50/en	-	-	translate into the original language of the menu, italian
-k-51/en	-	-	remove the location
-k-52/en	-	-	make one pdf of these scans
-k-53/en	-	-	shrink this video for whatsapp
-k-54/en	-	-	remove the background
-k-55/en	-	-	transcribe this voice memo
-k-56/en	-	-	blur the faces
-k-57/en	-	-	rotate this video
-k-58/en	-	-	read this page aloud
-k-59/es	-	-	más pequeña, formato intacto
-k-60/es	-	-	la ubicación tal cual
-k-61/es	-	-	recorta el inicio, audio intacto
-k-62/es	-	-	resolución original
-k-63/es	-	-	duración completa
-k-64/es	-	-	tradúcelo entero, línea a línea
-k-65/es	-	-	los colores como están
-k-66/es	-	-	del mismo tamaño que la otra, 300 kb
-k-67/es	-	-	silencia el vídeo
-k-68/de	-	-	kleiner, Dateiformat unverändert
-k-69/de	-	-	Standortdaten unverändert
-k-70/de	-	-	Anfang kürzen, Tonspur unverändert
-k-71/de	-	-	Originalauflösung
-k-72/de	-	-	volle Länge
-k-73/de	-	-	Abschrift in der Originalsprache
-k-74/de	-	-	Farben unverändert
-k-75/de	-	-	gleiche Größe wie das andere Bild, 1080x1080
-k-76/de	-	-	Standort entfernen
-k-77/fr	-	-	plus petite, format inchangé
-k-78/fr	-	-	la localisation telle quelle
-k-79/fr	-	-	coupe l'intro, piste audio intacte
-k-80/fr	-	-	résolution d'origine
-k-81/fr	-	-	durée complète
-k-82/fr	-	-	traduction intégrale, ligne par ligne
-k-83/fr	-	-	couleurs telles quelles
-k-84/fr	-	-	même format que les autres, jpg
-k-85/fr	-	-	enlève le fond
-k-86/it	-	-	più piccola, formato invariato
-k-87/it	-	-	la posizione così com'è
-k-88/it	-	-	taglia l'inizio, traccia audio intatta
-k-89/it	-	-	risoluzione originale
-k-90/it	-	-	durata completa
-k-91/it	-	-	colori come sono
-k-92/it	-	-	stessa dimensione dell'altra, 400 kb
-k-93/it	-	-	comprimi il video
-k-94/pt	-	-	menor, formato inalterado
-k-95/pt	-	-	a localização tal como está
-k-96/pt	-	-	corta a introdução, áudio intacto
-k-97/pt	-	-	resolução original
-k-98/pt	-	-	duração completa
-k-99/pt	-	-	cores como estão
-k-100/pt	-	-	mesmo tamanho que a outra, 800x600
-k-101/pt	-	-	faz um pdf destas fotos
-k-102/hi	-	-	छोटी करो, फॉर्मेट जैसा है वैसा
-k-103/hi	-	-	लोकेशन जैसी है वैसी
-k-104/hi	-	-	शुरू का हिस्सा काटो, ऑडियो जैसा है
-k-105/hi	-	-	ओरिजिनल रेज़ोल्यूशन
-k-106/hi	-	-	पूरी लंबाई
-k-107/hi	-	-	रंग जैसे हैं वैसे
-k-108/hi	-	-	दूसरी वाली जितनी साइज़, 200 kb
-k-109/hi	-	-	इस वॉइस नोट को लिख दो
-k-110/ja	-	-	小さく、形式は元のまま
-k-111/ja	-	-	位置情報は元のまま
-k-112/ja	-	-	冒頭をカット、音声は元のまま
-k-113/ja	-	-	元の解像度で
-k-114/ja	-	-	全編そのまま
-k-115/ja	-	-	色は元のまま
-k-116/ja	-	-	もう一枚と同じサイズ、1200x800に
-k-117/ja	-	-	顔をぼかして
-k-118/zh	-	-	变小，格式原样
-k-119/zh	-	-	位置信息原样
-k-120/zh	-	-	剪掉开头，音轨原样
-k-121/zh	-	-	原始分辨率
-k-122/zh	-	-	完整时长
-k-123/zh	-	-	颜色原样
-k-124/zh	-	-	和其他的同一格式，jpg
-k-125/zh	-	-	去掉背景
+e-1/en	-	-	smaller file but the coordinates go with it
+e-2/en	-	-	squeeze it down, it has to be a png at the end
+e-3/en	-	-	i want to see on the map where i took these, so hands off that info
+e-4/en	-	-	my geotags are needed for the album
+e-5/en	-	-	whatever you do it should remain heic
+e-6/en	-	-	turn into jpg, place data carried over
+e-7/en	-	-	take the gps out, it should come back as a heic
+e-8/en	-	-	reduce size, where it was shot must survive
+e-9/en	-	-	resize to 1600 wide and hand it back as webp
+e-10/en	-	-	cut out the lamp and give it back as png like it was
+e-11/en	-	-	don't touch the location data
+e-12/en	-	-	don't change the file type
+e-13/en	-	-	smaller without switching formats
+e-14/en	-	-	compress but don't strip the map info
+e-15/en	-	-	compress, the voices must come through
+e-16/en	-	-	chop the end, music still playing
+e-17/en	-	-	no sound, every second kept
+e-18/en	-	-	one pdf where every photo fills its own page
+e-19/en	-	-	write it out in the language they speak in it
+e-20/en	-	-	don't translate anything
+e-21/en	-	-	don't shrink, this goes to the printer
+e-22/en	-	-	don't trim my clip
+e-23/en	-	-	translate all of it, don't shorten
+e-24/en	-	-	read it out, don't translate
+e-25/en	-	-	make the pdf lighter, don't add a password
+e-26/en	-	-	remove the location, don't blur anything
+e-27/en	-	-	shrink this with the same settings as last time
+e-28/en	-	-	convert the original to jpg
+e-29/en	-	-	compress the original video for email
+e-30/en	-	-	same width as my header, 1920
+e-31/en	-	-	mute the video with the kids
+e-32/en	-	-	remove the background from the photo with the bike
+e-33/en	-	-	strip the location from the original before posting
+e-34/en	-	-	translate this into english, same as yesterday
+e-35/en	-	-	pdf with all the photos
+e-36/en	-	-	transcribe the meeting with the client
+e-37/en	-	-	blur the faces in the original
+e-38/en	-	-	make it smaller, with the email limit in mind
+e-39/es	-	-	que las fotos sigan teniendo dónde se hicieron
+e-40/es	-	-	reduce el peso y que continúe en png
+e-41/es	-	-	que siga en heic
+e-42/es	-	-	quita el gps, y que vuelva como heic
+e-43/es	-	-	no toques la ubicación
+e-44/es	-	-	córtale el final, con la música sonando
+e-45/es	-	-	hazla pequeña con el original de ayer
+e-46/es	-	-	convierte la original a jpg
+e-47/de	-	-	die Fotos sollen weiter zeigen, wo sie entstanden sind
+e-48/de	-	-	verkleinern, am Ende muss es ein PNG sein
+e-49/de	-	-	soll weiterhin HEIC bleiben
+e-50/de	-	-	GPS raus, Datei als HEIC zurück
+e-51/de	-	-	Standort nicht anfassen
+e-52/de	-	-	Ende abschneiden, Musik läuft weiter
+e-53/de	-	-	auf dieselbe Breite wie das Original, 1200
+e-54/de	-	-	Video mit den Kindern stumm schalten
+e-55/fr	-	-	les photos doivent toujours dire où elles ont été prises
+e-56/fr	-	-	allège-la, elle doit rester un png
+e-57/fr	-	-	qu'elle demeure en heic
+e-58/fr	-	-	enlève le gps, rends-la moi en heic
+e-59/fr	-	-	ne touche pas à la localisation
+e-60/fr	-	-	coupe la fin, la musique continue
+e-61/fr	-	-	réduis-la avec les mêmes réglages que la dernière fois
+e-62/fr	-	-	convertis l'originale en jpg
+e-63/it	-	-	le foto devono ancora dire dove sono state scattate
+e-64/it	-	-	alleggeriscila, deve restare un png
+e-65/it	-	-	che rimanga heic
+e-66/it	-	-	togli il gps e ridammela in heic
+e-67/it	-	-	non toccare la posizione
+e-68/it	-	-	taglia la fine, la musica continua
+e-69/it	-	-	stessa larghezza dell'originale, 1080
+e-70/pt	-	-	as fotos têm de continuar a mostrar onde foram tiradas
+e-71/pt	-	-	deixa mais leve, tem de continuar png
+e-72/pt	-	-	que continue em heic
+e-73/pt	-	-	tira o gps e devolve em heic
+e-74/pt	-	-	não mexas na localização
+e-75/pt	-	-	corta o fim, com a música a tocar
+e-76/pt	-	-	converte a original para jpg
+e-77/hi	-	-	फोटो में ये दिखता रहे कि कहाँ ली गई
+e-78/hi	-	-	हल्की करो, आखिर में png ही होनी चाहिए
+e-79/hi	-	-	heic ही बनी रहे
+e-80/hi	-	-	gps हटाओ, heic में ही वापस दो
+e-81/hi	-	-	लोकेशन को हाथ मत लगाना
+e-82/hi	-	-	आखिर काटो, म्यूज़िक चलता रहे
+e-83/hi	-	-	पिछली बार वाली सेटिंग से छोटी करो
+e-84/ja	-	-	どこで撮ったか分かるように残しておいて
+e-85/ja	-	-	軽くして、最後はpngで
+e-86/ja	-	-	heicで置いておいて
+e-87/ja	-	-	gpsを消して、heicで返して
+e-88/ja	-	-	位置情報には触らないで
+e-89/ja	-	-	最後を切って、音楽は流したまま
+e-90/ja	-	-	元の写真をjpgに変換して
+e-91/zh	-	-	照片要一直能看出在哪儿拍的
+e-92/zh	-	-	变轻一点，最后还得是png
+e-93/zh	-	-	还是heic
+e-94/zh	-	-	去掉gps，以heic返回
+e-95/zh	-	-	别动位置信息
+e-96/zh	-	-	剪掉结尾，音乐继续放
+e-97/zh	-	-	和原图一样宽，1080
