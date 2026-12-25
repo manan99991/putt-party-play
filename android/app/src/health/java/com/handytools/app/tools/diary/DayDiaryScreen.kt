@@ -33,6 +33,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Mic
 import androidx.compose.material3.DropdownMenu
@@ -237,6 +238,9 @@ fun DayDiaryScreen() {
             }
             else -> MoodButton { quick(it) }
         }
+        // After the day is saved: how strong it was, what was in it, a few typed words. Each is kept the moment it's tapped.
+        val t0 = today
+        if (t0 != null && (fin != null || why != null) && rec == null) DiaryMoreCard(t0) { today = it }
         if (saving) com.handytools.app.ui.WorkProgress("Saving and writing it out in words…")
         if (fin != null) Unit else thanks?.let { Text("✓ " + I18n.t(it), fontSize = 15.sp, color = GREEN, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 10.dp).testTag("day-thanks")) }
             ?: today?.let { d -> Text(I18n.t("Today so far:") + " " + I18n.t(if (d.mood == DayDiary.Mood.GOOD) "a good day" else "a hard day") +
@@ -427,6 +431,19 @@ private fun DiaryCalendar() {
         Spacer(Modifier.height(10.dp))
         // Already unlocked here, so the month's review opens straight away — no second PIN.
         HSecondaryButton("This month's review", Modifier.testTag("month-open")) { showMonth = true }
+        var all by remember { mutableStateOf<List<DiaryStore.Day>>(emptyList()) }
+        LaunchedEffect(Unit) { all = withContext(Dispatchers.IO) { DiaryStore.allDays(ctx) } }
+        val together = remember(all) { DiaryMore.together(all) }
+        if (together.isNotEmpty()) HCard(Modifier.fillMaxWidth().padding(top = 10.dp).testTag("diary-together")) {
+            Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(I18n.t("What went with your good days"), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground)
+                together.take(4).forEach { x -> Text(I18n.fmt("%1\$@: %2\$d%% good days, %3\$d%% without it", I18n.t(x.what), x.good, x.usual), color = MaterialTheme.colorScheme.onBackground) }
+                Text(I18n.t("Only what went together in your diary. It doesn't say why, and it isn't medical advice."), fontSize = 11.sp, color = Handy.palette.textSecondary)
+            }
+        }
+        if (all.isNotEmpty()) HSecondaryButton("Take my diary out as text", Modifier.padding(top = 10.dp).testTag("diary-export")) {
+            com.handytools.app.tools.Share.text(ctx, DiaryMore.text(all) { I18n.t(it) })
+        }
         picked?.let { d -> DayCard(d) { picked = null } }
     }
     if (showMonth) com.handytools.app.ui.SolidDialog(onDismissRequest = { showMonth = false }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
@@ -451,11 +468,12 @@ private fun DayCard(d: DiaryStore.Day, onClose: () -> Unit) {
     HCard(Modifier.fillMaxWidth().padding(top = 12.dp)) {
         Column(Modifier.padding(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("● " + I18n.t(if (d.mood == DayDiary.Mood.GOOD) "A good day" else "A hard day"), color = if (d.mood == DayDiary.Mood.GOOD) GREEN else RED,
+                Text("● " + I18n.t(DiaryMore.words(d)), color = if (d.mood == DayDiary.Mood.GOOD) GREEN else RED,
                     fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
                 IconButton(onClick = onClose, modifier = Modifier.testTag("diary-day-done")) { Icon(Icons.Outlined.Close, I18n.t("Done")) }
             }
             Text(runCatching { DateFormat.getDateInstance(DateFormat.FULL).format(SimpleDateFormat("yyyy-MM-dd", Locale.US).parse(d.key)!!) }.getOrDefault(d.key), fontSize = 12.sp, color = Handy.palette.textSecondary)
+            d.did?.takeIf { it.isNotEmpty() }?.let { w -> Text(w.joinToString(" · ") { I18n.t(it) }, fontSize = 14.sp, color = MaterialTheme.colorScheme.onBackground, modifier = Modifier.padding(top = 4.dp)) }
             if (d.notes.isEmpty()) Text(I18n.t("You logged the day with one tap — no voice note."), fontSize = 13.sp, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = 6.dp))
             d.notes.forEach { n ->
                 Column(Modifier.padding(top = 8.dp)) {
@@ -473,6 +491,48 @@ private fun DayCard(d: DiaryStore.Day, onClose: () -> Unit) {
                     Text(n.transcript ?: I18n.t("Voice note — tap play to listen."), fontSize = 14.sp, color = MaterialTheme.colorScheme.onBackground)
                 }
             }
+        }
+    }
+}
+
+/** After the day is saved: how strong it was, what you did, a few typed words (twin of iOS DiaryMoreCard). */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@Composable
+private fun DiaryMoreCard(d: DiaryStore.Day, onChange: (DiaryStore.Day) -> Unit) {
+    val ctx = LocalContext.current
+    var words by remember { mutableStateOf("") }
+    var failed by remember { mutableStateOf(false) }
+    fun change(how: (DiaryStore.Day) -> DiaryStore.Day) {
+        val n = DiaryStore.change(ctx, d.key, how)
+        if (n != null) { onChange(n); failed = false } else failed = true
+    }
+    fun write() {
+        val t = words.trim(); if (t.isEmpty()) return
+        change { it.copy(notes = it.notes + DiaryStore.Note(java.util.UUID.randomUUID().toString(), System.currentTimeMillis(), it.mood, transcript = t)) }
+        if (!failed) words = ""
+    }
+    DisposableEffect(d.key) { onDispose { write() } }
+    HCard(Modifier.fillMaxWidth().padding(top = 10.dp).testTag("diary-more")) {
+        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                listOf(false, true).forEach { strong ->
+                    val n = DiaryMore.shade(d.mood, strong)
+                    val label = if (d.mood == DayDiary.Mood.GOOD) (if (strong) "Great" else "Good") else (if (strong) "Very hard" else "Hard")
+                    com.handytools.app.ui.HChip(label, d.level == n) { change { it.copy(level = if (it.level == n) null else n) } }
+                }
+            }
+            Text(I18n.t("What was in it?"), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground)
+            androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                DiaryMore.doings.forEach { w ->
+                    val on = d.did?.contains(w) == true
+                    com.handytools.app.ui.HChip(w, on) { change { x -> val a = (x.did ?: emptyList()).let { if (on) it - w else it + w }; x.copy(did = a.ifEmpty { null }) } }
+                }
+            }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                OutlinedTextField(words, { words = it }, Modifier.weight(1f).testTag("diary-words"), placeholder = { Text(I18n.t("A few words, if you like")) }, maxLines = 5)
+                IconButton(onClick = { write() }, enabled = words.isNotBlank(), modifier = Modifier.testTag("diary-words-keep")) { Icon(Icons.Outlined.Check, I18n.t("Keep")) }
+            }
+            if (failed) Text(I18n.t("That couldn't be saved just now. Try again."), fontSize = 12.sp, color = Color(0xFFE53935))
         }
     }
 }

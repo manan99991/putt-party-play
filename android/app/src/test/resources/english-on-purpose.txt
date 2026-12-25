@@ -395,3 +395,206 @@ Tenzy %@\n%@ %@ · Android %@
 # tools/builder/PlanNumbers.kt, a request Tenzy reads itself
 %@, keep only the %@ %@ seconds of the video
 Download/Tenzy
+
+# tools/business/PriceSheet.kt: the heading row of a spreadsheet file other programs read
+To the cent
+To whole numbers
+Ending in .99
+Group,Item,Unit,Price
+
+# tools/menu/WaiterCard.kt: the card for the waiter is written in the waiter's own language, never machine-translated (an allergy must not depend on a translation)
+I would like to order:
+I can't eat:
+Is any of this in these dishes, in the sauce or in the frying oil? Please ask the kitchen.
+Quisiera pedir:
+No puedo comer:
+¿Alguno de estos platos lo lleva, en la salsa o en el aceite de freír? Por favor, pregunte en la cocina.
+Je voudrais commander :
+Je ne peux pas manger :
+Y en a-t-il dans ces plats, dans la sauce ou dans l'huile de friture ? Merci de demander en cuisine.
+Ich möchte gern bestellen:
+Ich darf nicht essen:
+Ist davon etwas in diesen Gerichten, in der Soße oder im Frittieröl? Bitte fragen Sie in der Küche nach.
+Vielen Dank!
+Fleisch, Fisch oder Meeresfrüchte
+Fleisch, Fisch, Meeresfrüchte, Eier, Milch, Butter, Käse oder Honig
+Schweinefleisch, Schinken, Speck oder Schmalz
+Krebs- und Weichtiere (Garnelen, Krabben, Hummer, Muscheln, Austern)
+Nüsse oder Erdnüsse
+Gluten (Weizen, Gerste, Roggen, Brot, Nudeln, Sojasoße)
+Milch, Butter, Käse oder Sahne
+Vorrei ordinare:
+Non posso mangiare:
+C'è qualcosa di questo in questi piatti, nella salsa o nell'olio per friggere? Per favore, chieda in cucina.
+Gostaria de pedir:
+Não posso comer:
+Algum destes pratos tem isso, no molho ou no óleo de fritura? Por favor, pergunte na cozinha.
+
+# tools/terms/TermsLetter.kt: a letter to the company whose English terms were read
+Opt out
+Opt-out notice
+Cancellation of my subscription
+Delete my information
+Request to delete my personal information
+Customer Service
+Your terms say: "%@"\n\n
+I am writing to opt out of %@. Please apply this to my account from today and confirm in writing that my choice has been recorded.
+Please cancel my subscription and turn off automatic renewal. Do not charge me again. Please confirm in writing the date it ends.
+Please delete the personal information you hold about me, and do not sell or share it with other companies. If you must keep some of it, please tell me what and why. Please confirm in writing when this is done.
+%@\n\nTo %@,\n\n%@\n\nName: %@\nAccount: %@\n\nThank you,\n%@
+
+# tools/thinking/ThinkExact.kt: answers to questions it reads only in English, so they answer in English (drafts answer in the language they were asked in)
+Pick the one that sounds like you, fill in the brackets and send it.
+How it's worked out
+From %@ to %@.
+The first day isn't counted; the last one is.
+That's today
+%@ is the day.
+Counted from today, %@.
+%@ at %@ % a year, paid back over %@ months.
+You pay %@ in all; %@ of that is interest.
+Ask for the total with every fee in it (the APR), and compare that number between lenders.
+What if I pay it back faster?
+The sum, not financial advice. Fees and insurance aren't in it.
+That's %@ a week, or %@ a day.
+Rounded up, without any interest.
+Move it to a separate account on payday, before anything else is spent.
+Where can I cut to find that much?
+%@ divided by %@ a month.
+Over %@: %@ paid monthly, %@ bought.
+Not counted: repairs, insurance, and what you'd get when you sell it.
+You're weighing paying monthly against buying.
+Buying pays off after %@
+If you'll surely use it longer than %@, buying costs less. If you're not sure, paying monthly keeps you free to stop.
+%@% off %@: you save %@
+Not coming in today
+Hi [name], I'm unwell and won't be in today. I'll let you know about tomorrow by [time].
+Hi [name], I'm sorry for the short notice. I'm not well and need to rest today. [Colleague] can help with anything urgent. I'll write this evening about tomorrow.
+Hello [name], I am ill and unable to work today, [date]. I will confirm tomorrow's attendance by [time].
+Handing in your notice
+Dear [name], I'm resigning from my position as [job]. My last day will be [date].
+Dear [name], I've decided to move on, and my last day will be [date]. Thank you for everything I've learned here. I'll gladly help hand over my work.
+Dear [name], please accept this as formal notice of my resignation as [job], effective [date], as required by my contract.
+Saying sorry
+I'm sorry I [what you did]. That wasn't fair to you, and I'll [what you'll change].
+I've been thinking about [what happened]. I'm sorry I [what you did]. I can see it hurt you. You matter to me, and I want to put it right. Can we talk?
+I apologise for [what happened]. It was my mistake. I have [what you've done to fix it], and it won't happen again.
+Asking for your money back
+Hello, my order [number] arrived [what's wrong]. Please refund [amount] to the card I paid with.
+Hello, I was looking forward to this, but order [number] arrived [what's wrong]. Photos are attached. Could you refund [amount], please? Thank you for your help.
+Order [number], [date]: the item is [what's wrong]. I am asking for a full refund of [amount] within 14 days. Please confirm in writing.
+Writing to your landlord
+Hi [name], the [what] at [address] has been broken since [date]. When can someone come and fix it?
+Hi [name], I hope you're well. The [what] stopped working on [date], and it's hard without it. I'm home [days]. Could you send someone this week? Photos attached.
+Dear [name], I reported that the [what] at [address] is broken on [date]. Please have it repaired by [date] and confirm the appointment in writing.
+Saying no
+Thanks for asking! I can't make it this time.
+Thank you so much for thinking of me. I can't this time, but I'd love to see you soon. How about [day]?
+Thank you for the invitation. I won't be able to take this on.
+Asking for more pay
+Hi [name], could we meet this week to talk about my pay?
+Hi [name], I've enjoyed taking on [new work] this year. Could we find 20 minutes to talk about my role and pay?
+Hi [name], since [date] I have [result, with a number]. I'd like to discuss raising my salary to [amount]. When could we meet?
+Asking for money you're owed
+Hi [name], could you send me the [amount] from [when] this week?
+Hi [name], hope all's well! A small reminder about the [amount] from [when]. Whenever suits you this week is fine.
+Hello [name], [amount] has been due since [date]. Please pay it by [date]. If something is in the way, tell me today.
+Saying thank you
+Thank you for [what]. It really helped.
+I keep thinking about [what you did]. It meant a lot to me, because [why]. Thank you.
+Thank you for your help with [what]. I appreciate your time.
+When someone has died
+I'm so sorry about [name]. I'm thinking of you.
+I'm so sorry about [name]. I'll always remember [something about them]. You don't need to answer. I'll bring dinner on [day], if that's all right.
+Please accept my deepest sympathy on the death of [name].
+You want to write: %@.
+Before you send it
+Fill in the words in [brackets].
+One thing in one message. The rest can wait.
+Two printed copies of your CV
+The job advert, with the three things they stress marked
+Three questions of your own
+The address or link, and a phone number in case
+Find out who you'll meet and what the company sells
+Practise out loud: why this job, a hard thing you solved, a mistake and what you learned
+Lay out your clothes and test the camera or the route
+Prepare three short true stories with a result. They answer most questions.
+Your medicines, or photos of the boxes with the doses
+Your insurance card and ID
+When it started, how often, what makes it better or worse
+Your three questions, the most important first
+Write down how you've been each day until then
+Ask if you should come without eating
+Ask someone to come along if it's a hard one
+Say your main worry in the first minute. Repeat back what you heard at the end.
+ID, insurance card, the hospital's letter
+The list of your medicines and allergies
+Loose clothes, slippers, a long charging cable
+Someone's number who can be called
+Ask exactly when to stop eating and drinking, and which medicines to take or leave
+Arrange who drives you home and who stays the first night
+Make the bed, cook ahead, put what you need within reach
+Follow the hospital's own instructions first; call them about anything unclear.
+ID and your exam letter
+Two pens, and a calculator if it's allowed
+Water and a watch
+Do one old paper against the clock
+Write each topic on one page, from memory, then check it
+Sleep. A tired hour late at night costs more than it gives
+Do the questions you can first, then go back.
+Passport or ID, tickets, a card and some cash
+Medicines in the hand luggage, with the prescription
+Chargers and an adapter
+One warm layer, even in summer
+Check in online and save the ticket on your phone
+Check the passport's end date: many countries want six months
+Tell the bank, and turn off the water at home
+Pack, then take out a third.
+The letter or email that says where and when
+ID and your bank details
+A notebook for names
+Lunch, in case there's nowhere to buy it
+Do the journey once at the same time of day
+Lay out your clothes
+Find the name of the person to ask for
+Write down three names on the first day. Ask questions early, while it's expected.
+Keys, papers, medicines and chargers in a bag that stays with you
+Tape, a marker, bin bags, toilet paper
+Bedding in the last box in, first box out
+Change your address: bank, work, post, insurance
+Read the meters in both homes and photograph them
+Write the room on two sides of each box
+Make the beds first. Everything else can wait until tomorrow.
+ID, insurance card, your notes
+Loose clothes, a long charging cable, snacks
+For the baby: two sets of clothes, a hat, a blanket, nappies
+The car seat, fitted before the day
+Save the hospital's number, and ask when to call
+Decide who looks after children and pets
+Pack the bag by week 36
+Ask your midwife or doctor which signs mean: come now.
+You're getting ready for %@.
+Ready for %@
+Take with you
+What do people forget?
+A day, over two
+Two coats: about 1 hour of taping, 2 to 3 hours for each coat, 4 hours of drying in between.
+Do the ceiling first and open the window.
+A bedside table takes about 45 minutes, a chest of drawers 2 hours, a wardrobe an afternoon for two people.
+Lay out and count every piece first.
+About 30 to 45 minutes for each room, and an hour for the kitchen.
+Top to bottom, floors last.
+For a garden of 200 to 400 square metres with an ordinary mower.
+Not when it's wet.
+Roughly a day for each room, and the kitchen takes longest.
+Start with what you won't need this month.
+Most people need 30 to 50 hours behind the wheel, at two or three hours a week.
+Little and often beats long lessons.
+It depends, and slowly is what lasts
+Health services commonly name about 0.5 to 1 kg (1 to 2 pounds) a week as a steady pace.
+Ask your doctor what's right for you before you start.
+About 4 hours for 1,000 words
+Write badly first. Correct tomorrow.
+Mostly finding the papers. With them all in one folder, a simple return takes about an hour.
+Gather first, fill in later.
+A usual range, not a promise. Add half again if it's your first time.

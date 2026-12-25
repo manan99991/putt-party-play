@@ -118,7 +118,8 @@ object Mileage {
 }
 
 object PriceList {
-    data class Item(val id: String, val name: String, val price: Double, val unit: String = "") {
+    data class Item(val id: String, val name: String, val price: Double, val unit: String = "",
+                    /** "Repairs", "Drinks": the heading it stands under. */ val group: String? = null) {
         val label: String get() = if (unit.isBlank()) name else "$name (${unit.trim()})"
     }
 

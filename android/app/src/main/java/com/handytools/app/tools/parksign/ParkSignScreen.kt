@@ -36,6 +36,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -78,6 +79,9 @@ fun ParkSignScreen() {
     var typing by remember { mutableStateOf(false) }
     var answer by remember { mutableStateOf<ParkSign.Answer?>(null) }
     var timerSet by remember { mutableStateOf(false) }
+    /** Null: right now. */
+    var arrive by remember { mutableStateOf<LocalDateTime?>(null) }
+    var hours by remember { mutableStateOf<Int?>(null) }
     val timeFmt = remember { DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT) }
 
     fun run(uri: Uri?) {
@@ -92,7 +96,7 @@ fun ParkSignScreen() {
             }
             photo = r?.first
             text = r?.second ?: ""
-            answer = ParkSign.answer(text)
+            answer = ParkSign.answer(text, arrive ?: LocalDateTime.now())
             busy = false
         }
     }
@@ -113,6 +117,7 @@ fun ParkSignScreen() {
             ParkSign.Kind.TowAway -> t("Tow-away zone"); ParkSign.Kind.Cleaning -> t("Street cleaning: no parking"); ParkSign.Kind.Loading -> t("Loading only")
             is ParkSign.Kind.Permit -> t("Permit holders only") + (kind.zone?.let { " ($it)" } ?: "")
             is ParkSign.Kind.Limit -> t("Parking limit:") + " " + minutes(kind.minutes)
+            is ParkSign.Kind.Reserved -> t(kind.w); ParkSign.Kind.Paid -> t("Pay to park")
         }
         var out = k
         val s = r.start; val e = r.end
@@ -143,12 +148,12 @@ fun ParkSignScreen() {
             }
             val headline = when (val v = a.verdict) {
                 ParkSign.Verdict.Yes -> t("Yes, you can park"); is ParkSign.Verdict.YesUntil -> t("Yes, until") + " " + time(v.at)
-                ParkSign.Verdict.No -> t("No, not now"); ParkSign.Verdict.PermitOnly -> t("Only with a permit")
+                ParkSign.Verdict.No -> t(if (arrive == null) "No, not now" else "No, not then"); ParkSign.Verdict.PermitOnly -> t("Only with a permit")
                 ParkSign.Verdict.LoadingOnly -> t("Only for loading"); ParkSign.Verdict.Unknown -> t("I couldn't read a parking rule")
             }
             val detail = when (a.verdict) {
                 ParkSign.Verdict.Unknown -> t("Get closer so the sign fills the photo, and keep it straight.")
-                ParkSign.Verdict.Yes -> t("None of these rules apply right now.")
+                ParkSign.Verdict.Yes -> if (a.paid) null else t(if (arrive == null) "None of these rules apply right now." else "None of these rules apply then.")
                 is ParkSign.Verdict.YesUntil -> a.limitMinutes?.let { t("Time limit:") + " " + minutes(it) } ?: t("Until a restriction starts.")
                 else -> null
             }
@@ -166,8 +171,9 @@ fun ParkSignScreen() {
                     Text(t("The rules on this sign"), fontWeight = FontWeight.SemiBold)
                     a.rules.forEach { r -> Text((if (r.kind.banned) "🚫 " else "🅿️ ") + plain(r), fontSize = 13.sp) }
                 }
+                if (a.paid) Text("💲 " + t("Pay to park at that time."), fontWeight = FontWeight.SemiBold, color = Color(0xFFF59E0B), modifier = Modifier.testTag("parksign-paid"))
                 val v = a.verdict
-                if (v is ParkSign.Verdict.YesUntil) {
+                if (v is ParkSign.Verdict.YesUntil && v.at.isAfter(LocalDateTime.now())) {
                     HPrimaryButton(if (timerSet) "Timer set — you'll get a nudge 10 minutes before" else "Start a parking timer", enabled = !timerSet) {
                         if (Build.VERSION.SDK_INT >= 33 && !Permissions.canPostNotifications(ctx)) askNotes.launch(Manifest.permission.POST_NOTIFICATIONS)
                         val at = v.at.minusMinutes(10).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
@@ -177,6 +183,7 @@ fun ParkSignScreen() {
                     }
                 }
             } }
+            if (a.rules.isNotEmpty()) WhenCard(text, arrive, hours, { d -> arrive = d; answer = ParkSign.answer(text, d ?: LocalDateTime.now()); timerSet = false }, { hours = it }, ::minutes)
         }
         photo?.let {
             Spacer(Modifier.height(10.dp))
@@ -184,11 +191,45 @@ fun ParkSignScreen() {
         }
         Spacer(Modifier.height(10.dp))
         if (answer != null || typing) {
-            OutlinedTextField(text, { text = it; answer = ParkSign.answer(it); timerSet = false }, modifier = Modifier.fillMaxWidth().heightIn(min = 90.dp),
+            OutlinedTextField(text, { text = it; answer = ParkSign.answer(it, arrive ?: LocalDateTime.now()); timerSet = false }, modifier = Modifier.fillMaxWidth().heightIn(min = 90.dp),
                 label = { Text(t("What the sign says (fix it if a word was misread)")) })
         } else {
             TextButton({ typing = true }, Modifier.fillMaxWidth()) { Text(t("Type what the sign says instead")) }
         }
         NoteText(t("Always check the sign yourself. Hydrants, driveways, bus stops and local rules still apply."))
     }
+}
+
+/** Another day or time, and for how long (twin of iOS whenCard). */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@Composable
+private fun WhenCard(text: String, arrive: LocalDateTime?, hours: Int?, setArrive: (LocalDateTime?) -> Unit, setHours: (Int?) -> Unit, minutes: (Int) -> String) {
+    val ctx = LocalContext.current
+    val fmt = remember { DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT) }
+    fun pick() {
+        val d = arrive ?: LocalDateTime.now().plusHours(1)
+        android.app.DatePickerDialog(ctx, { _, y, m, day ->
+            android.app.TimePickerDialog(ctx, { _, h, min -> setArrive(LocalDateTime.of(y, m + 1, day, h, min)) }, d.hour, d.minute, android.text.format.DateFormat.is24HourFormat(ctx)).show()
+        }, d.year, d.monthValue - 1, d.dayOfMonth).show()
+    }
+    Spacer(Modifier.height(10.dp))
+    HCard { Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(t("Another day or time"), Modifier.weight(1f))
+            androidx.compose.material3.Switch(arrive != null, { on -> setArrive(if (on) LocalDateTime.now().plusHours(1).withSecond(0).withNano(0) else null) }, Modifier.testTag("parksign-when"))
+        }
+        arrive?.let { d -> TextButton({ pick() }, Modifier.testTag("parksign-arrive")) { Text(t("Arrive") + ": " + d.format(fmt), color = HandyColors.Accent) } }
+        Text(t("How long will you stay?"), fontWeight = FontWeight.SemiBold)
+        androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            listOf(1, 2, 4, 8, 12, 24).forEach { h -> com.handytools.app.ui.HChip(minutes(h * 60), hours == h) { setHours(if (hours == h) null else h) } }
+        }
+        hours?.let { h ->
+            when (val st = ParkWords.stay(text, arrive ?: LocalDateTime.now(), h.toDouble())) {
+                ParkWords.Stay.Fine -> Text("✅ " + t("Fine for that long."), fontWeight = FontWeight.SemiBold, color = HandyColors.Success, modifier = Modifier.testTag("parksign-stay"))
+                is ParkWords.Stay.MoveBy -> Text("⏰ " + com.handytools.app.I18n.f("Move the car by %@.", st.at.format(if (st.at.toLocalDate() == LocalDate.now()) DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT) else fmt)),
+                    fontWeight = FontWeight.SemiBold, color = Color(0xFFF59E0B), modifier = Modifier.testTag("parksign-stay"))
+                ParkWords.Stay.NotAtAll -> Text("⛔ " + t("Not at that time."), fontWeight = FontWeight.SemiBold, color = HandyColors.Danger, modifier = Modifier.testTag("parksign-stay"))
+            }
+        }
+    } }
 }

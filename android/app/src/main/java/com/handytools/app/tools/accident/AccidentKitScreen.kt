@@ -101,6 +101,9 @@ fun AccidentKitScreen() {
     var loaded by remember { mutableStateOf(false) }
     var askNew by remember { mutableStateOf(false) }
     var canBringBack by remember { mutableStateOf(false) }
+    var drawing by remember { mutableStateOf(false) }
+    var showMine by remember { mutableStateOf(false) }
+    val myFolder = remember { ctx.filesDir }
     val whole = report.copy(photos = photos.toList())
     suspend fun open() {
         val kept = withContext(Dispatchers.IO) { draft.load() }
@@ -108,6 +111,8 @@ fun AccidentKitScreen() {
             report = kept.first.copy(photos = emptyList()); photos.clear(); photos.addAll(kept.first.photos); names.clear(); names.addAll(kept.second)
             if (!kept.first.isEmpty) note = "Everything from before is still here."
         }
+        // Your own details, typed once: there for the next report.
+        if (report.mine.isEmpty) AccidentDraft.myDetails(myFolder)?.let { report = report.copy(mine = it.copy(damage = report.mine.damage)) }
         canBringBack = draft.canBringBack; loaded = true
     }
     // Left in that moment: kept all the same.
@@ -214,6 +219,59 @@ fun AccidentKitScreen() {
             Field("Policy number", other.policy) { setOther(other.copy(policy = it)) }
             Field("Plate", other.plate) { setOther(other.copy(plate = it)) }
             Field("Car (make, model, color)", other.car) { setOther(other.copy(car = it)) }
+            DamagePicker("Where is it damaged?", other.damage) { setOther(other.copy(damage = it)) }
+        } }
+        // The third car and any more.
+        report.others.forEachIndexed { i, d ->
+            fun setD(n: AccidentKit.Driver) { report = report.copy(others = report.others.toMutableList().also { l -> if (i < l.size) l[i] = n }); pdf = null; preview = null }
+            Spacer(Modifier.height(10.dp))
+            HCard { Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(t("Another driver") + (if (report.others.size > 1) " ${i + 2}" else ""), fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                    androidx.compose.material3.IconButton({ report = report.copy(others = report.others.filterIndexed { k, _ -> k != i }); pdf = null; preview = null }) {
+                        androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Filled.Delete, t("Delete"), tint = Handy.palette.textSecondary)
+                    }
+                }
+                Field("Name", d.name) { setD(d.copy(name = it)) }
+                Field("Phone", d.phone, KeyboardType.Phone) { setD(d.copy(phone = it)) }
+                Field("License number", d.licence) { setD(d.copy(licence = it)) }
+                Field("Insurer", d.insurer) { setD(d.copy(insurer = it)) }
+                Field("Policy number", d.policy) { setD(d.copy(policy = it)) }
+                Field("Plate", d.plate) { setD(d.copy(plate = it)) }
+                Field("Car (make, model, color)", d.car) { setD(d.copy(car = it)) }
+                DamagePicker("Where is it damaged?", d.damage) { setD(d.copy(damage = it)) }
+            } }
+        }
+        Spacer(Modifier.height(8.dp))
+        HSecondaryButton("Another car", Modifier.fillMaxWidth().testTag("accident-add-car")) { report = report.copy(others = report.others + AccidentKit.Driver()) }
+        Spacer(Modifier.height(10.dp))
+        // Your own side: typed once, there next time.
+        HCard { Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(t("Your car"), fontWeight = FontWeight.SemiBold)
+            DamagePicker("Where is it damaged?", report.mine.damage) { report = report.copy(mine = report.mine.copy(damage = it)); pdf = null; preview = null }
+            TextButton({ showMine = !showMine }, Modifier.testTag("accident-mine")) { Text(t("Your details") + if (showMine) "  ▴" else "  ▾", color = HandyColors.Accent) }
+            if (showMine) {
+                val m = report.mine
+                fun setM(n: AccidentKit.Driver) { report = report.copy(mine = n); pdf = null; preview = null; AccidentDraft.myDetails(myFolder, n) }
+                Field("Name", m.name) { setM(m.copy(name = it)) }
+                Field("Phone", m.phone, KeyboardType.Phone) { setM(m.copy(phone = it)) }
+                Field("License number", m.licence) { setM(m.copy(licence = it)) }
+                Field("Insurer", m.insurer) { setM(m.copy(insurer = it)) }
+                Field("Policy number", m.policy) { setM(m.copy(policy = it)) }
+                Field("Plate", m.plate) { setM(m.copy(plate = it)) }
+                Field("Car (make, model, color)", m.car) { setM(m.copy(car = it)) }
+                Text(t("Kept on your phone for the next report."), fontSize = 11.sp, color = Handy.palette.textSecondary)
+            }
+        } }
+        Spacer(Modifier.height(10.dp))
+        HCard { Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(t("Sketch"), fontWeight = FontWeight.SemiBold)
+            report.sketch?.let { sk -> val img = remember(sk) { sk.asImageBitmap() }
+                Image(img, t("Sketch"), contentScale = ContentScale.Fit, modifier = Modifier.fillMaxWidth().heightIn(max = 220.dp).clip(RoundedCornerShape(8.dp))) }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                HSecondaryButton(if (report.sketch == null) "Draw what happened" else "Draw it again", Modifier.weight(1f).testTag("accident-sketch")) { drawing = true }
+                if (report.sketch != null) HCompactButton(t("Take the sketch out")) { report = report.copy(sketch = null); pdf = null; preview = null }
+            }
         } }
         Spacer(Modifier.height(10.dp))
         // Photos of the scene
@@ -285,13 +343,16 @@ fun AccidentKitScreen() {
             Text(t("This one is kept, and you can bring it back until you start another."), fontSize = 13.sp, color = Handy.palette.textSecondary)
             HPrimaryButton("Start a new report", Modifier.testTag("accident-new-yes")) {
                 // What was typed in the last half second goes with it.
-                draft.save(whole, names.toList()); draft.startOver(); report = AccidentKit.Report(); photos.clear(); names.clear(); pdf = null; preview = null; note = null; askNew = false; canBringBack = draft.canBringBack
+                draft.save(whole, names.toList()); draft.startOver(); report = AccidentKit.Report(mine = AccidentDraft.myDetails(myFolder) ?: AccidentKit.Driver()); photos.clear(); names.clear(); pdf = null; preview = null; note = null; askNew = false; canBringBack = draft.canBringBack
             }
             TextButton({ askNew = false }) { Text(t("Cancel"), color = HandyColors.Accent) }
         } }
         else if (!whole.isEmpty) TextButton({ askNew = true }, Modifier.testTag("accident-new")) { Text(t("Start a new report"), color = HandyColors.Accent) }
         else if (canBringBack) TextButton({ draft.bringBack(); scope.launch { open() } }, Modifier.testTag("accident-back")) { Text(t("Bring back the last report"), color = HandyColors.Accent) }
         NoteText(t("Everything stays on your phone until you send the report."))
+    }
+    if (drawing) SketchDialog(listOf(t("Me")) + (0..report.others.size).map { if (it == 0) t("Other") else t("Other") + " ${it + 1}" }, { drawing = false }) { b ->
+        report = report.copy(sketch = b); pdf = null; preview = null
     }
 }
 
