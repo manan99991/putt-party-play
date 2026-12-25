@@ -81,6 +81,9 @@ enum class ShrinkKind(val route: String, val tag: String, val photos: Boolean, v
     PHOTOS("shrinkphotos", "shrink", true, false, ShrinkPhotosJob),
 }
 
+/** A tapped reminder about big videos: the page opens already looking for them. */
+object ShrinkOpen { var find by androidx.compose.runtime.mutableStateOf(false) }
+
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
 fun BulkShrinkScreen(kind: ShrinkKind, footer: @Composable () -> Unit = {}) {
@@ -179,6 +182,7 @@ fun BulkShrinkScreen(kind: ShrinkKind, footer: @Composable () -> Unit = {}) {
         }
     }
 
+    LaunchedEffect(ShrinkOpen.find) { if (ShrinkOpen.find && kind.videos && stage == "start") { ShrinkOpen.find = false; askAndScan() } }
     PowerToolPage(kind.route, compactHeader = stage == "working" || stage == "results") {
         when (stage) {
             "start" -> {

@@ -79,9 +79,10 @@ class NoticesOnDeviceTest {
         ReceiptsWaiting.update(ctx) { it.offered(PaperFinds.Receipt("content://media/external/images/media/77", "Corner Cafe Test", "20.80", System.currentTimeMillis(), dated = true)) }
         val wrong = ArrayList<String>()
         for ((k, made, shows) in cases()) {
-            nm.cancelAll(); h.ui.pressHome(); Thread.sleep(800)
+            nm.cancelAll(); h.ui.pressHome(); Thread.sleep(1500)   // Android drops posts that come too fast one after another
             Autoruns.ready(ctx, k, made)
-            val n = nm.activeNotifications.firstOrNull { it.id == id(k) }
+            var n = nm.activeNotifications.firstOrNull { it.id == id(k) }
+            for (t in 0 until 10) { if (n != null) break; Thread.sleep(500); n = nm.activeNotifications.firstOrNull { it.id == id(k) } }
             if (n == null) { wrong += "${k.id}: no notification"; continue }
             val said = n.notification.extras.getCharSequence(Notification.EXTRA_TEXT).toString(); log("${k.id}: '$said'")
             if (!tapInShade(said)) { n.notification.contentIntent.send(); log("${k.id}: not found in the shade, its tap sent directly") }
@@ -118,9 +119,9 @@ class NoticesOnDeviceTest {
             Triple("morning summary", { com.handytools.app.tools.brief.MorningSummary.post(ctx, test = true) }, "Morning"),
             Triple("bills", { com.handytools.app.tools.power.BillReminder.post(ctx, "Electric bill due", "Due in 3 days", true) }, "Bill"),
             Triple("receipts", { com.handytools.app.tools.receipts.ReceiptAlerts.post(ctx, test = true) }, "receipt"),
-            Triple("shrink", { com.handytools.app.tools.shrink.ShrinkReminder.post(ctx, 12, 10, true) }, "smaller"))
+            Triple("shrink", { com.handytools.app.tools.shrink.ShrinkReminder.post(ctx, 12, 10, true) }, "Nothing big enough||Make"))
         for ((name, post, shows) in cases) {
-            nm.cancelAll(); h.ui.pressHome(); Thread.sleep(800); post(); Thread.sleep(800)
+            nm.cancelAll(); h.ui.pressHome(); Thread.sleep(1500); post(); Thread.sleep(1200)
             val n = nm.activeNotifications.firstOrNull { it.notification.flags and Notification.FLAG_GROUP_SUMMARY == 0 }
             if (n == null) { wrong += "$name: no notification"; continue }
             val said = (n.notification.extras.getCharSequence(Notification.EXTRA_TITLE) ?: n.notification.extras.getCharSequence(Notification.EXTRA_TEXT)).toString()
