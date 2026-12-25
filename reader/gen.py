@@ -154,6 +154,7 @@ class Gen:
         s.said=[(q,i) for i,qs in APP['said'].items() for q in qs if held('said',q)==(split=='check')]
         s.flows=[(f['name'][g],f['steps'],g) for f in APP['flows'] for g in f['name'] if held('flow',f['name']['en'])==(split=='check')]
         s.work=[l.rstrip('\n').split('\t') for l in open(D+'/working.tsv') if not near(l.split('\t')[0])] if split=='train' else []
+        s.prac=[l.rstrip('\n').split('\t') for l in open(D+'/practice.tsv') if l.count('\t')==3] if split=='train' else []
         s.tools=[(rt,t) for rt,t in APP['tools'].items() if rt in RX]
     def ctx(s,start,items,p=.5):
         if r.random()>p or start=='none': return None
@@ -295,6 +296,13 @@ class Gen:
     def flow(s):
         n,st,g=r.choice(s.flows); st=[x for x in st if x in IX]; start=TAKES.get(st[0],'none') if st else 'none'
         return s.pack(g,s.wrap(g,[[n,'O']]),'do',start,{i:1 for i in st},st,s.ctx(start,st,.3),'flow')
+    def practice(s):
+        i,k,no,q=r.choice(s.prac); st=[x for x in k.split('|')[0].split('+') if x in IX]; g=i.split('/')[-1] if '/' in i else 'en'
+        if g not in LANGS: g='en'
+        it={x:1 for x in st}
+        if no in IX: it[no]=-1
+        start=TAKES.get(st[0],'none') if st else 'none'
+        return s.pack(g,[[q,'O']],'do',start,it,st,s.ctx(start,st,.25),'practice')
     def working(s):
         q,st=r.choice(s.work); st=[x for x in st.split('+') if x in IX]; g='en' if q.isascii() else 'xx'
         start=TAKES.get(st[0],'none') if st else 'none'
@@ -322,7 +330,7 @@ class Gen:
         if q<.83: return s.tool()
         if q<.87: return s.saying()
         if q<.89: return s.flow() if s.flows else s.do()
-        if q<.92: return s.working() if s.work else s.do()
+        if q<.92: return (s.working() if r.random()<.4 else s.practice()) if s.work else s.do()
         if q<.965: return s.other()
         return s.cannot()
 def head(c):
