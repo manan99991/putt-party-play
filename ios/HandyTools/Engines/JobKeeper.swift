@@ -48,15 +48,35 @@ import UIKit
     }
 
     /// Stopped by the person or by iOS (it doesn't say which). The work itself pauses with the app and goes on when it's opened.
-    private static func lost() { task?.setTaskCompleted(success: false); task = nil; wanted = false }
+    /// 25 Dec (Manan: "Task failed" on the Lock Screen while the job was still going in Tenzy): iOS ending the background
+    /// time isn't a failure. It says "Paused, open Tenzy to continue" first; the job carries on when Tenzy is opened, and
+    /// iOS's progress comes back then (JobLive asks again).
+    private static func lost() {
+        task?.updateTitle(pausedTitle, subtitle: L("Paused. Open Tenzy to continue."))
+        task?.setTaskCompleted(success: false); task = nil; wanted = false
+        paused = true
+    }
+    static var pausedTitle = "Tenzy"
+    /// Set when iOS stopped the background time while the job went on.
+    static var paused = false
 
+    private static var lastFraction: Double = -1
+    private static var since = Date()
     static func report(title: String, line: String, fraction: Double?, elapsed: TimeInterval) {
         guard let task else { return }
-        task.progress.completedUnitCount = max(task.progress.completedUnitCount, Int64(shown(fraction, elapsed: elapsed) * 1_000))
+        pausedTitle = title
+        // A long item (one big video of 50) leaves the job's own figure standing for a minute or more, and standing still is
+        // what makes iOS end the task. Between real steps the bar creeps on by itself, never past the next step.
+        var f = shown(fraction, elapsed: elapsed)
+        if let fr = fraction {
+            if fr != lastFraction { lastFraction = fr; since = Date() }
+            f = min(0.99, fr + 0.004 * (1 - exp(-Date().timeIntervalSince(since) / 60)))
+        }
+        task.progress.completedUnitCount = max(task.progress.completedUnitCount, Int64(f * 1_000))
         task.updateTitle(title, subtitle: line)
     }
 
-    static func end() { wanted = false; task?.setTaskCompleted(success: true); task = nil }
+    static func end() { wanted = false; paused = false; task?.setTaskCompleted(success: true); task = nil }
 
     /// What the bar shows. The job's own figure when it has one. A job that can't know moves slower and slower and never claims
     /// to be nearly there: standing still is what makes iOS stop it.
