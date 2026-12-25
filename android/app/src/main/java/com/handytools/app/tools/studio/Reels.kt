@@ -113,46 +113,9 @@ object Reels {
     }
 
     /** The reel from [sources] (videos; photos are made into clips first). Null if the phone couldn't make it. */
-    suspend fun make(ctx: Context, sources: List<Uri>, styleId: String, seconds: Double? = null, progress: (Double) -> Unit = {}): File? {
-        val st = Synth.style(styleId)
-        val found = sources.map { it to MediaEngine.videoDurationMs(ctx, it) / 1000.0 }.filter { it.second > 0.2 }
-        if (found.isEmpty()) return null
-        val (cuts, total) = plan(found.map { it.second }, st, seconds)
-        if (cuts.isEmpty()) return null
-        progress(0.03)
-
-        // The music, exactly as long as the reel.
-        val track = withContext(Dispatchers.Default) { Synth.track(st.id, total) }
-        val all = total + RING_OUT
-        val music = File(dir(ctx), "music-${System.nanoTime()}.wav")
-        withContext(Dispatchers.IO) { music.writeBytes(Synth.wav(track.samples.copyOf((all * Synth.RATE).toInt()))) }
-
-        // Every cut in turn, upright and filling the tall frame; the slow moment stretched; the last one slowing
-        // into the ring-out.
-        val items = cuts.mapIndexed { i, c ->
-            val lasts = c.lasts + if (i == cuts.lastIndex) RING_OUT else 0.0
-            val clip = MediaItem.Builder().setUri(found[c.clip].first)
-                .setClippingConfiguration(MediaItem.ClippingConfiguration.Builder()
-                    .setStartPositionMs((c.from * 1000).toLong()).setEndPositionMs(((c.from + c.length) * 1000).toLong()).build()).build()
-            val fx = mutableListOf<Effect>()
-            val speed = c.length / lasts
-            if (abs(speed - 1) > 0.01) fx += SpeedChangeEffect(speed.toFloat())
-            fx += Presentation.createForWidthAndHeight(W, H, Presentation.LAYOUT_SCALE_TO_FIT_WITH_CROP)
-            EditedMediaItem.Builder(clip).setRemoveAudio(true).setEffects(Effects(emptyList(), fx)).build()
-        }
-        val sound = EditedMediaItem.Builder(MediaItem.fromUri(Uri.fromFile(music))).build()
-        // The style over it all: its look and light, and a punch on every beat of the music.
-        val beats = track.beats
-        val hit = MatrixTransformation { us -> val s = (1 + 0.11 * 0.55 * punch(us / 1e6, beats)).toFloat(); Matrix().apply { setScale(s, s) } }
-        val composition = Composition.Builder(listOf(EditedMediaItemSequence(items), EditedMediaItemSequence(listOf(sound))))
-            .setEffects(Effects(emptyList(), look(st.look) + listOf<Effect>(hit) + light(st.light, st.id == "epic")))
-            .build()
-        val out = File(dir(ctx), "Tenzy reel ${System.currentTimeMillis()}.mp4")
-        val ok = export(ctx, composition, out) { p -> progress(0.05 + 0.95 * p) }
-        music.delete()
-        progress(1.0)
-        return if (ok && out.length() > 0) out else { out.delete(); null }
-    }
+    suspend fun make(ctx: Context, sources: List<Uri>, styleId: String, seconds: Double? = null, progress: (Double) -> Unit = {}): File? =
+        // 25 Dec: the reel engine (read the clips, best moments on the drop, faces kept in frame, the style's edit).
+        ReelEngine.make(ctx, sources, styleId, seconds, progress = progress)
 
     /** A style's colour: vivid, neon, dreamy or cinematic, as Android's own colour effects. */
     fun look(id: String): List<Effect> = when (id) {

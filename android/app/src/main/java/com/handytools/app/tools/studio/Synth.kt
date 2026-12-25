@@ -157,9 +157,9 @@ object Synth {
     class Track(val samples: FloatArray, val beats: List<Double>)
 
     /** A track in [styleId] lasting [seconds] (whole bars, ending on a hit), and the time of every beat in it. */
-    fun track(styleId: String, seconds: Double): Track {
+    fun track(styleId: String, seconds: Double, bpm: Double? = null): Track {
         val st = style(styleId)
-        val beat = 60 / st.bpm; val bar = beat * 4
+        val beat = 60 / (bpm ?: st.bpm); val bar = beat * 4
         val bars = max(2, kotlin.math.ceil(seconds / bar).toInt())
         val total = bars * bar + 1.5
         val out = FloatArray(n(total))

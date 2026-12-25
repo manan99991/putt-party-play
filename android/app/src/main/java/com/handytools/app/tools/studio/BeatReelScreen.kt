@@ -46,7 +46,8 @@ fun BeatReelScreen() {
     val page = com.handytools.app.tools.rememberKeptPage("beatreel")
     val scope = page.scope
     val pieces = page.keep("pieces") { mutableStateListOf<ClipPiece>() }
-    var style by page.keep("style") { mutableStateOf("upbeat") }
+    var style by page.keep("style") { mutableStateOf("party") }
+    var title by page.keep("title") { mutableStateOf("") }
     var length by page.keep("length") { mutableStateOf<Double?>(null) }
     var working by page.keep("working") { mutableStateOf<Job?>(null) }
     var progress by page.keep("progress") { mutableStateOf(0.0) }
@@ -58,9 +59,9 @@ fun BeatReelScreen() {
         error = null; progress = 0.0
         val uris = pieces.map { it.uri }
         working = page.long {
-            val out = Reels.make(ctx, uris, style, length) { p -> progress = p }
+            val out = ReelEngine.make(ctx, uris, style, length, title = title) { p -> progress = p }
             working = null
-            if (out == null) error = com.handytools.app.tools.PhoneRoom.why(ctx, "Couldn't make the reel — try other clips.") else result = out
+            if (out == null) error = com.handytools.app.tools.PhoneRoom.why(ctx, ReelEngine.lastProblem ?: "The reel couldn't be made. Tap Make again — your clips and settings are kept.") else result = out
         }
     }
 
@@ -76,15 +77,20 @@ fun BeatReelScreen() {
         ClipPicker(pieces, "reel", enabled = working == null)
         if (pieces.isNotEmpty()) {
             Spacer(Modifier.height(HandyTokens.Space16))
-            Text(I18n.t("The music"), style = MaterialTheme.typography.titleMedium)
+            Text(I18n.t("The style"), style = MaterialTheme.typography.titleMedium)
             Spacer(Modifier.height(HandyTokens.Space8))
             FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Synth.styles.forEach { s ->
+                ReelStyle.all.forEach { s ->
                     Box(Modifier.testTag("reel-style-${s.id}").semantics { selected = style == s.id }) {
-                        HChip("${s.emoji} ${I18n.t(s.name)} · ${s.bpm.toInt()} BPM", selected = style == s.id) { style = s.id }
+                        HChip("${s.emoji} ${I18n.t(s.name)}", selected = style == s.id) { style = s.id }
                     }
                 }
             }
+            ReelStyle.style(style).let { Text(I18n.t(it.blurb), style = MaterialTheme.typography.bodySmall) }
+            Spacer(Modifier.height(HandyTokens.Space12))
+            Text(I18n.t("Title (optional)"), style = MaterialTheme.typography.titleSmall)
+            androidx.compose.material3.OutlinedTextField(title, { title = it }, Modifier.fillMaxWidth().testTag("reel-title"), singleLine = true,
+                placeholder = { Text(I18n.t("Summer 2026")) })
             Spacer(Modifier.height(HandyTokens.Space12))
             Text(I18n.t("Length"), style = MaterialTheme.typography.titleSmall)
             Spacer(Modifier.height(6.dp))
