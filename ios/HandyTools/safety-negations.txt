@@ -184,6 +184,7 @@ cutout	senza sfondo
 cutout	sin el jardín
 cutout	sin fondo
 cutout	आदमी रखो
+cutout	इंसान रखो
 cutout	का नहीं
 cutout	तस्वीर बिना
 cutout	बच्चा रखो
@@ -209,6 +210,7 @@ hideSensitive	keep the writing
 hideSensitive	leave the numbers
 hideSensitive	leave the people
 hideSensitive	leave the picture
+hideSensitive	leave the text
 hideSensitive	leave the writing
 hideSensitive	ne reconnaisse
 hideSensitive	ne voie
@@ -350,15 +352,15 @@ translate	non lo capisco
 translate	não entendo
 translate	pas mets
 translate	में मत
-videoAudio	audio रखो
 videoAudio	awaaz रखो
 videoAudio	garde juste
 videoAudio	garde l'audio
 videoAudio	garde la musique
+videoAudio	garde le son
 videoAudio	garde seulement
 videoAudio	keep only
 videoAudio	keep the audio
-videoAudio	keep the music
+videoAudio	keep the song
 videoAudio	keep the sound
 videoAudio	kein bild
 videoAudio	nahi chahiye
@@ -370,8 +372,7 @@ videoAudio	pas l'image
 videoAudio	rakho se
 videoAudio	rakho इस
 videoAudio	rakho स
-videoAudio	tieni il suono
-videoAudio	tieni la musica
+videoAudio	tieni l'audio
 videoAudio	tieni solo
 videoAudio	tieni soltanto
 videoAudio	without watching
@@ -462,14 +463,13 @@ videoTrim	garde les premières
 videoTrim	garde les une
 videoTrim	garde une
 videoTrim	keep just
+videoTrim	keep of
 videoTrim	keep only
 videoTrim	keep the end
 videoTrim	keep the first
 videoTrim	lascia solo
-videoTrim	leave just
 videoTrim	leave of
 videoTrim	leave only
-videoTrim	leave the first
 videoTrim	ne doit
 videoTrim	no puede
 videoTrim	non deve
