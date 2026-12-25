@@ -20,7 +20,7 @@ def rx(p):
         o.append(c); i+=1
     return re.compile(''.join(o))
 H=os.path.dirname(os.path.abspath(__file__))
-NEG=r"(?:\b(?:don'?t|do not|dont|not|never|no|without|keep|leave|stay\w*|stop|skip|as it is|included|se queda\w*|nicht|kein\w*|ohne|lass\w*|evit\w*|[ée]vit\w*|ni se te ocurra|ni se le ocurra|guai a|behalt\w*|bleib\w*|nichts|sin|nunca|d[eé]ja\w*|d[eé]j[ae]lo\w*|se vean|toda la duraci[oó]n|tutta la durata|dura[cç][aã]o toda|poora|rakh\w*|tout le texte|tutto il testo|si devono vedere|doit voir|aparecer|dikhn\w*|sichtbar|visible|visibili|entero|entier|intero|inteiro|mant[eé]n\w*|ne|pas|sans|jamais|laisse\w*|garde\w*|non|senza|mai|niente|lascia\w*|tieni|não|nao|sem|deixa\w*|mant[eé]m|mat|bina|rehne|nahi|nahin|as is|tel quel)\b|मत|नहीं|बिना|रहने|रखो|ないで|せず|なし|いらない|なくていい|なくても|なくて大丈夫|ないように|やめて|じゃなく|ではなく|変えず|まま|残|そのまま|不要|别|不用|保留|留着|无需|没有|全文|見えるように|看到|じゃなくて|रखो)"
+NEG=r"(?:\b(?:don'?t|do not|dont|not|never|no|without|keep|leave|stay\w*|stop|skip|as it is|included|se queda\w*|nicht|kein\w*|ohne|lass\w*|keinesfalls|auf keinen fall|niemals|by no means|under no circumstances|de ninguna manera|en ning[uú]n caso|en aucun cas|in nessun caso|de jeito nenhum|de forma alguma|kabhi nahi|evit\w*|[ée]vit\w*|ni se te ocurra|ni se le ocurra|guai a|behalt\w*|bleib\w*|nichts|sin|nunca|d[eé]ja\w*|d[eé]j[ae]lo\w*|se vean|toda la duraci[oó]n|tutta la durata|dura[cç][aã]o toda|poora|rakh\w*|tout le texte|tutto il testo|si devono vedere|doit voir|aparecer|dikhn\w*|sichtbar|visible|visibili|entero|entier|intero|inteiro|mant[eé]n\w*|ne|pas|sans|jamais|laisse\w*|garde\w*|non|senza|mai|niente|lascia\w*|tieni|não|nao|sem|deixa\w*|mant[eé]m|mat|bina|rehne|nahi|nahin|as is|tel quel)\b|मत|नहीं|बिना|रहने|रखो|ないで|せず|なし|いらない|なくていい|なくても|なくて大丈夫|ないように|やめて|じゃなく|ではなく|変えず|まま|残|そのまま|不要|别|不用|保留|留着|无需|没有|全文|見えるように|看到|じゃなくて|रखो)"
 _n=rx(NEG)
 CJ=re.compile(r"[\u0900-\u097f\u3040-\u30ff\u4e00-\u9fff]")
 STOP={'the','it','this','that','my','a','an','to','das','den','die','der','es','el','la','le','les','lo','il','o','os','as','de','me','en','que','se','un','una','ein','eine','isso','esto','ça'}
@@ -44,7 +44,7 @@ FT=[None,None,None,None]
 KINDS=[]
 REMOVE={}
 REVERSE={}
-WITHOUT=re.compile(r"without|sin\b|sans|senza|sem\b|ohne|bina|kein")
+WITHOUT=re.compile(r"without|sin\b|sans|senza|sem\b|ohne|bina|kein(?:e[nmrs]?)?\b")
 FTSTEPS={'convertImage'}
 def loadsame(p=os.path.join(H,'same.tsv')):
     same=None; top=[]; extra=[]
@@ -214,6 +214,10 @@ def blocked(text,steps):
             if x in FTSTEPS and twotypes: continue
             if x not in out and any(hit(a,b) for a in near for b in WORDS.get(x,())): out.append(x)
     return out
+def quiet(text,steps):
+    "no 'not / keep / without' word, no keep-the-same, no reverse, no file-type keep at all: nothing for the safety rule to weigh"
+    t=' '.join(text.lower().split()); st=[x for x in steps if x and x!='none']
+    return not (_n.search(t) or SAME.search(t) or reverse(t,st) or keeptype(t,st) or any(ex.search(t) for n,ex in EXTRA))
 def ask(text,steps):
     "True = do not act, ask one question instead."
     t=' '.join(text.lower().split()); st=[s for s in steps if s and s!='none']

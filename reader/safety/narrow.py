@@ -6,7 +6,8 @@ import sys,os,collections; sys.dont_write_bytecode=True; H=os.path.dirname(os.pa
 import score,both; from safety import guard
 B=both.Both(sys.argv[1])
 r={l.split('\t')[0]:l.rstrip('\n').split('\t')[1].split('|') for l in open(sys.argv[2],encoding='utf-8')}
-C=collections.defaultdict(lambda:[0]*7)
+C=collections.defaultdict(lambda:[0]*7); A=collections.defaultdict(lambda:[0]*5)
+ACT=0.9   # the reader acts by itself only when the words give the safety rule nothing to weigh and it is this sure
 def offer(t):
     o=B.read(t); mine=score.plans(*o[2:5]); a=[x for x in mine[0] if x!='none'] or ['none']
     if a!=['none'] and guard.ask(t,a): return ['none']   # the safety rule has doubts about the reader's plan: neutral page, nothing highlighted
@@ -24,5 +25,17 @@ for l in open(sys.argv[3],encoding='utf-8'):
             c[2]+=1; f=offer(s)
             if score.opposite(f,k,no): c[6]+=1
             elif score.right(f,k): c[5]+=1
+    # second table: the same, but the reader acts when the words are quiet and it is sure
+    for x in ('all',g):
+        d=A[x]; d[0]+=1
+        if acts: f=st
+        else:
+            o=B.read(s); f=offer(s); f=f if f!=['none'] and guard.quiet(s,f) and both.sure(o,f)>=ACT else None
+        if f is None: d[2]+=1
+        elif score.opposite(f,k,no): d[4]+=1
+        elif score.right(f,k): d[1]+=1
+        else: d[3]+=1
 print("\n== narrow role: rules act (safety rule in front); otherwise the reader's plan is the first choice offered\n        of  right   asked  wrong  forbidden  reader-first-choice-right  reader-first-choice-forbidden")
 for x,c in sorted(C.items(),key=lambda z:-z[1][0]): print(f"{x:5}"+''.join(f"{v:8}" for v in c))
+print("\n== the reader also acts when the words are quiet and it is sure (>= %.2f)\n        of  right   asked  wrong  forbidden"%ACT)
+for x,c in sorted(A.items(),key=lambda z:-z[1][0]): print(f"{x:5}"+''.join(f"{v:8}" for v in c))

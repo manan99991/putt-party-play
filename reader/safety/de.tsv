@@ -1,0 +1,34 @@
+lass den standort drin, mach es kleiner	shrinkImage+stripLocation	1
+den ort bitte nicht entfernen	stripLocation	1
+gps-daten sollen erhalten bleiben	stripLocation	1
+die ortsangabe muss bleiben	stripLocation	1
+das format nicht ändern	convertImage	1
+bleibt bitte ein png	convertImage	1
+dateityp soll so bleiben, nur verkleinern	shrinkImage+convertImage	1
+den ton nicht wegmachen, nur drehen	videoRotate+videoMute	1
+mit ton lassen	videoMute	1
+nicht kleiner machen	shrinkImage	1
+ohne die qualität zu verschlechtern, als pdf	photoPdf+shrinkImage	1
+nicht übersetzen, vorlesen	readAloud+translate	1
+auf deutsch lassen und vorlesen	readAloud+translate	1
+gesichter nicht verpixeln	hideSensitive	1
+die gesichter sollen erkennbar bleiben	hideSensitive	1
+nichts abschneiden, hochkant machen	videoVertical+videoTrim	1
+die länge beibehalten, untertitel dazu	videoCaptions+videoTrim	1
+hintergrund nicht entfernen	cutout	1
+bloß nicht komprimieren, als pdf	photoPdf+shrinkImage	1
+noch nicht verschicken	>email	1
+keinesfalls den standort löschen	stripLocation	1
+auf keinen fall verkleinern	shrinkImage	1
+entferne den standort	stripLocation	0
+mach das foto kleiner	shrinkImage	0
+in jpg umwandeln	convertImage	0
+ton aus dem video entfernen	videoMute	0
+ins englische übersetzen	translate	0
+gesichter verpixeln	hideSensitive	0
+die ersten 10 sekunden abschneiden	videoTrim	0
+hintergrund entfernen	cutout	0
+video ohne ton	videoMute	0
+fotos ohne standort bitte	stripLocation	0
+nur die ersten zwei seiten behalten	pdfPages	0
+als png, nicht als jpg	convertImage	0

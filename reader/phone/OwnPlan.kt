@@ -92,7 +92,8 @@ class OwnPlan(private val reader: OwnReader, say: List<String>) {
     /**
      * The reader's narrow role (next update): only when today's rules won't act (no plan, their own question,
      * or the safety rule asks), the reader's plan becomes the highlighted first choice on the question page,
-     * unless the safety rule has any doubt about it (then the page stays neutral). It never acts on its own; null means show the page as before.
+     * unless the safety rule has any doubt about it (then the page stays neutral); null means show the page as before.
+     * sure = true only when the words are quiet (SafetyGate.quiet) and the reader is at least ACT sure: then it may go ahead.
      */
     fun firstChoice(words: String, rules: List<List<String>>, kind: String? = null, count: String = "1", shows: List<String> = emptyList()): Settled? {
         val b = rules.firstOrNull()
@@ -101,7 +102,9 @@ class OwnPlan(private val reader: OwnReader, say: List<String>) {
         val a = h.steps.first().filter { it != "none" }
         if (a.isEmpty() || SafetyGate.shouldAsk(words, a)) return null   // any doubt about the reader's plan: the neutral page, nothing highlighted
         val said = h.values.map { (k, s, e) -> k to words.substring(s, e) }
-        return Settled(a, chain(words, first(h.start, a), said), false)
+        val c = chain(words, first(h.start, a), said)
+        // It may go ahead by itself only when the words give the safety rule nothing to weigh and it is sure; else it is only the highlighted choice.
+        return Settled(a, c, c != null && SafetyGate.quiet(words, a) && h.chance >= ACT)
     }
     /** Each step can work with what the one before it hands on. */
     private fun fits(steps: List<String>): Boolean { var k: String? = null
@@ -111,6 +114,7 @@ class OwnPlan(private val reader: OwnReader, say: List<String>) {
         return true }
 
     companion object {
+        const val ACT = 0.9
         // Chosen on sets 1 to 9 and the apart sentences, before any sealed set.
         const val LIMIT = .7; const val LIMIT_RULES_SURE = .9; const val LOW = .3
         private val SLOT = Regex("""\{(\w+)}"""); private val NONE = listOf("none"); private val TEXTLIKE = setOf("text", "link", "photo")

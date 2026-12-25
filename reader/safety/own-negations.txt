@@ -184,7 +184,6 @@ cutout	senza sfondo
 cutout	sin el jardín
 cutout	sin fondo
 cutout	आदमी रखो
-cutout	इंसान रखो
 cutout	का नहीं
 cutout	तस्वीर बिना
 cutout	बच्चा रखो
@@ -352,15 +351,15 @@ translate	non lo capisco
 translate	não entendo
 translate	pas mets
 translate	में मत
+videoAudio	audio रखो
 videoAudio	awaaz रखो
 videoAudio	garde juste
 videoAudio	garde l'audio
-videoAudio	garde la musique
 videoAudio	garde le son
 videoAudio	garde seulement
 videoAudio	keep only
 videoAudio	keep the audio
-videoAudio	keep the song
+videoAudio	keep the music
 videoAudio	keep the sound
 videoAudio	kein bild
 videoAudio	nahi chahiye
@@ -371,12 +370,12 @@ videoAudio	not the video
 videoAudio	pas l'image
 videoAudio	rakho se
 videoAudio	rakho इस
-videoAudio	rakho स
-videoAudio	tieni l'audio
+videoAudio	tieni il suono
+videoAudio	tieni la musica
 videoAudio	tieni solo
 videoAudio	tieni soltanto
 videoAudio	without watching
-videoAudio	आवाज़ रखो
+videoAudio	ऑडियो रखो
 videoAudio	गाना रखो
 videoAudio	はいらない
 videoAudio	不要
@@ -451,7 +450,6 @@ videoTrim	behalt nur
 videoTrim	behalte nur
 videoTrim	deixa só
 videoTrim	deja a
-videoTrim	deja a los
 videoTrim	deja el video
 videoTrim	deja en
 videoTrim	deja en los
@@ -468,8 +466,9 @@ videoTrim	keep only
 videoTrim	keep the end
 videoTrim	keep the first
 videoTrim	lascia solo
-videoTrim	leave of
+videoTrim	leave just
 videoTrim	leave only
+videoTrim	leave the last
 videoTrim	ne doit
 videoTrim	no puede
 videoTrim	non deve
