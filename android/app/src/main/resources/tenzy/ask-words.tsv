@@ -81,7 +81,7 @@ es	capturas?(?: de pantalla)?	screenshots
 es	un\w* en una imagen larga|imagen larga	one long picture
 es	m[uú]sica	music
 es	planta	plant
-es	aparqu\w*|estacion\w*|coche	parked car
+es	aparqu\w*|estacion\w*|coche	remember where I parked
 es	linterna	torch
 es	barat\w*|precio	cheaper price
 es	zip	zip
@@ -92,7 +92,7 @@ es	datos bancarios	bank details
 es	tach\w*	black out
 es	ortograf[ií]a	spelling
 es	corregir|corrige	fix
-es	decid\w*|opciones	decide options
+es	decid\w*|opciones	help me decide weigh options
 es	med\w* (?:esta|la) habitaci[oó]n|medir	measure
 es	gif	gif
 es	p[aá]gina	page
@@ -155,7 +155,7 @@ fr	longue image	one long picture
 fr	diaporama	slideshow
 fr	musique	music
 fr	plante	plant
-fr	gar[eé]|stationn\w*|voiture	parked car
+fr	gar[eé]|stationn\w*|voiture	remember where I parked
 fr	lampe(?: torche)?	torch
 fr	moins cher|prix	cheaper price
 fr	zip	zip
@@ -165,7 +165,7 @@ fr	rempli\w*	fill in
 fr	coordonn[eé]es bancaires	bank details
 fr	orthographe	spelling
 fr	corrig\w*	fix
-fr	choisir|options	decide options
+fr	choisir|options	help me decide weigh options
 fr	mesur\w*	measure
 fr	supprim\w*|enl[eè]v\w*	remove
 fr	page	page
@@ -226,7 +226,7 @@ de	langen bild|langes bild	one long picture
 de	diashow	slideshow
 de	musik	music
 de	pflanze	plant
-de	geparkt|auto	parked car
+de	geparkt|auto	remember where I parked
 de	taschenlampe	torch
 de	g[uü]nstiger|billiger|preis	cheaper price
 de	zip	zip
@@ -237,7 +237,7 @@ de	bankdaten	bank details
 de	schw[aä]rz\w*	black out
 de	rechtschreibung	spelling
 de	korrigier\w*	fix
-de	entscheid\w*|optionen	decide options
+de	entscheid\w*|optionen	help me decide weigh options
 de	ausmessen|messen	measure
 de	entfern\w*|l[oö]sch\w*	remove
 de	seite	page
@@ -300,7 +300,7 @@ it	immagine lunga	one long picture
 it	slideshow|presentazione	slideshow
 it	musica	music
 it	pianta	plant
-it	parcheggi\w*|auto	parked car
+it	parcheggi\w*|auto	remember where I parked
 it	torcia	torch
 it	costa meno|prezzo|economic\w*	cheaper price
 it	zip	zip
@@ -310,7 +310,7 @@ it	compil\w*	fill in
 it	dati bancari	bank details
 it	ortografia	spelling
 it	corregg\w*	fix
-it	scegliere|opzioni	decide options
+it	scegliere|opzioni	help me decide weigh options
 it	misur\w*	measure
 it	elimin\w*|togli\w*|rimuov\w*	remove
 it	pagina	page
@@ -335,7 +335,7 @@ pt	mudo	mute
 pt	diminu\w*|comprim\w*|reduz\w*|tamanho|menor	smaller
 pt	melhor\w*|qualidade	improve quality
 pt	passaporte	passport photo
-pt	figurinhas?|adesivos?	sticker
+pt	figurinhas?|adesivos?	make a sticker
 pt	memes?	meme
 pt	colagem	collage
 pt	escond\w*|desfoc\w*|ocult\w*	hide
@@ -372,7 +372,7 @@ pt	capturas? de tela|prints?	screenshots
 pt	imagem longa	one long picture
 pt	m[uú]sica	music
 pt	planta	plant
-pt	estacion\w*|carro	parked car
+pt	estacion\w*|carro	remember where I parked
 pt	lanterna	torch
 pt	barat\w*|pre[cç]o	cheaper price
 pt	zip	zip
@@ -382,7 +382,7 @@ pt	preench\w*	fill in
 pt	dados banc[aá]rios	bank details
 pt	ortografia	spelling
 pt	corrig\w*	fix
-pt	decidir|op[cç][oõ]es	decide options
+pt	decidir|op[cç][oõ]es	help me decide weigh options
 pt	med\w*	measure
 pt	apag\w*|remov\w*|tir\w*	remove
 pt	p[aá]gina	page
@@ -441,7 +441,7 @@ hi	स्क्रीनशॉट	screenshots
 hi	लंबी तस्वीर	one long picture
 hi	म्यूज़िक|संगीत	music
 hi	पौधा	plant
-hi	पार्क	parked car
+hi	पार्क	remember where I parked
 hi	टॉर्च	torch
 hi	सस्ता	cheaper price
 hi	ज़िप|ज़िप	zip
@@ -450,7 +450,7 @@ hi	फॉर्म	form
 hi	भरो	fill in
 hi	बैंक डिटेल	bank details
 hi	गलतियाँ|गलती	mistakes fix
-hi	विकल्प|चुनने	decide options
+hi	विकल्प|चुनने	help me decide weigh options
 hi	नापो|मापो	measure
 hi	हटाओ	remove
 hi	पेज	page
@@ -510,7 +510,7 @@ ja	長い画像	one long picture
 ja	スライドショー	slideshow
 ja	音楽	music
 ja	植物	plant
-ja	駐車	parked car
+ja	駐車	remember where I parked
 ja	ライト	torch
 ja	安い	cheaper price
 ja	zip	zip
@@ -521,7 +521,7 @@ ja	口座情報	bank details
 ja	黒塗り	black out
 ja	スペル	spelling
 ja	直して	fix
-ja	選択肢|迷	decide options
+ja	選択肢|迷	help me decide weigh options
 ja	測って	measure
 ja	削除|消して	remove
 ja	ページ	page
@@ -582,17 +582,17 @@ zh	长图	one long picture
 zh	幻灯片	slideshow
 zh	音乐	music
 zh	植物	plant
-zh	停车	parked car
+zh	停车	remember where I parked
 zh	手电筒	torch
 zh	便宜	cheaper price
-zh	zip|打包	zip
+zh	zip|打包	make a zip
 zh	私密	private
 zh	表格	form
 zh	填写	fill in
 zh	银行信息	bank details
 zh	涂黑	black out
 zh	错别字	spelling
-zh	决定|选择	decide options
+zh	决定|选择	help me decide weigh options
 zh	测量	measure
 zh	删除|去掉	remove
 zh	页	page

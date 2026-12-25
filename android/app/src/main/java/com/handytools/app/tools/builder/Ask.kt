@@ -40,6 +40,8 @@ object Ask {
             NearTools.ranked(words).take(6).forEachIndexed { i, r -> if (r.first in tools && r.second >= 0.3) add(r.first, Kind.TOOL, i, W_NEAR) }
             hits(words, flows).take(6).forEachIndexed { i, h -> if (h.kind == MeaningSearch.Kind.TOOL && h.id in tools) add(h.id, Kind.TOOL, i, W_WORDS) }
         }
+        // The near word-for-word match counts like a tool the rules named.
+        spot?.let { add(it, Kind.TOOL, 0, W_RULES * 2) }
         NearTools.ranked(request).take(6).forEachIndexed { i, r -> if (r.first in tools && r.second >= 0.3) add(r.first, Kind.TOOL, i, W_NEAR) }
         hits(PlanReader.english(request), flows).take(6).forEachIndexed { i, h ->
             if (h.kind == MeaningSearch.Kind.TOOL && h.id !in tools) return@forEachIndexed
