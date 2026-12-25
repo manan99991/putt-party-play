@@ -85,8 +85,11 @@ extension Wish {
         let beyond = !PlanComplete.beyond(" " + said + " ").isEmpty
         guard let best = ranked.first, best.score >= (beyond ? sure : near) else {
             // Nothing here does it. Said plainly when it was an order; when it was only a word or two, the page asks again.
-            let order = PlanReader.outside(said) || beyond || PlannerWords.words(said).count > 1
-            return Wish(want: .unclear, jobs: Array(offered.prefix(3)), cannot: order ? [words] : [])
+            // Never empty-handed: the two likeliest jobs, then "Tell me more". "Can't" only when it really is outside.
+            let outside = PlanReader.outside(said) || beyond
+            var two = ranked.filter { $0.score > 0 }.prefix(2).map(\.id)
+            for id in offered where two.count < 2 && !two.contains(id) { two.append(id) }
+            return Wish(want: .unclear, jobs: two, cannot: outside ? [words] : [])
         }
         let second = ranked.count > 1 ? ranked[1].score : 0
         return Wish(want: .do, jobs: ranked.prefix(3).filter { $0.score >= best.score * 0.55 }.map(\.id), sure: best.score >= sure && best.score - second >= 0.12 && (answers.contains(best.id) || !asks(said)))

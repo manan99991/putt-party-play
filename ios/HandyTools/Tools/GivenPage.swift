@@ -282,6 +282,7 @@ struct FoundRow: View {
 struct TellMeBox: View {
     @Binding var words: String
     let busy: Bool
+    var wake = 0
     let go: () -> Void
     @FocusState private var typing: Bool
     @Environment(\.dynamicTypeSize) private var type
@@ -292,7 +293,7 @@ struct TellMeBox: View {
         let empty = words.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         HStack(spacing: 8) {
             Image(systemName: "sparkles").font(.nunito(size: 15, weight: .semibold)).foregroundStyle(HandyColor.accent).accessibilityHidden(true)
-            TextField(L(type.isAccessibilitySize ? "Tell me" : "Something else? Tell me"), text: $words, axis: .vertical).lineLimit(1...3).font(PageFont.body).focused($typing).submitLabel(.go)
+            TextField(L(type.isAccessibilitySize ? "Tell me" : "Something else? Tell me"), text: $words, axis: .vertical).lineLimit(1...3).font(PageFont.body).focused($typing).submitLabel(.go).onChange(of: wake) { _, _ in typing = true }
                 .onChange(of: words) { _, t in if t.contains("\n") { words = t.replacingOccurrences(of: "\n", with: ""); typing = false; go() } }
                 .accessibilityIdentifier("tell-me")
             if !empty, !voice.running {

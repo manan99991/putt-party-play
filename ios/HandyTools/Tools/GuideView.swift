@@ -27,6 +27,7 @@ struct GuideView: View {
     /// The box "Something else? Tell me", and what it answered.
     @State private var wish = ""
     @State private var wishing = false
+    @State private var wakeBox = 0
     @State private var answered: Wish?
     /// Steps put together from what was said ("make it a PDF and lock it"), run on this file.
     @State private var planned: Chain?
@@ -151,7 +152,7 @@ struct GuideView: View {
                 compactOpen
                 if let f = found { FoundRow(found: f, text: eyes.seen?.text ?? "") }
                 jobGrid
-                TellMeBox(words: $wish, busy: wishing) { askForIt() }
+                TellMeBox(words: $wish, busy: wishing, wake: wakeBox) { askForIt() }
                 if let w = answered { wishAnswer(w) }
                 Button { path.append(.everything) } label: {
                     HStack { Image(systemName: "square.grid.2x2.fill").foregroundStyle(HandyColor.accent).accessibilityHidden(true); Text(L(allTitle)).font(PageFont.strong).foregroundStyle(HandyColor.textPrimary); Spacer(); Image(systemName: "chevron.right").font(.nunito(size: 13, weight: .semibold)).foregroundStyle(HandyColor.textSecondary).accessibilityHidden(true) }
@@ -286,13 +287,14 @@ struct GuideView: View {
     /// Never a dead end: what can't be done is said plainly, then the closest jobs, one tap each.
     private func wishAnswer(_ w: Wish) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(w.answer ?? L(!w.cannot.isEmpty ? "Tenzy can't do that. The closest it can do:" : w.want == .build ? "To keep a helper for this, build it. Or do it now:" : w.jobs.isEmpty ? "Tenzy didn't follow that. Say it another way, or look at all the tools." : "Which one do you mean?"))
+            Text(w.answer ?? L(!w.cannot.isEmpty ? "Tenzy can't do that. The closest it can do:" : w.want == .build ? "To keep a helper for this, build it. Or do it now:" : w.want == .unclear || w.jobs.isEmpty ? "Not sure what you mean. Maybe one of these, or tell me more." : "Which one do you mean?"))
                 .font(w.answer == nil ? PageFont.small : PageFont.title).foregroundStyle(w.answer == nil ? HandyColor.textSecondary : HandyColor.textPrimary).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("tell-me-answer")
-            ForEach(w.jobs.prefix(3), id: \.self) { id in
+            ForEach(w.jobs.prefix(w.want == .unclear ? 2 : 3), id: \.self) { id in
                 let o = option(id), look = o.map { OptionLook.of($0, kind: kind) } ?? ("doc.richtext.fill", Color(hex: 0x2563EB)), t = id == "word" ? "Turn into Word" : WhatIsItJobs.title(id, what)
                 Button { start(id) } label: { JobTile(title: t.isEmpty ? (o.map { Guide.title($0, count: given.count, kind: kind) } ?? "") : L(t), icon: look.0, tint: look.1, tool: id.hasPrefix("tool-") ? String(id.dropFirst(5)) : nil) }
                     .buttonStyle(.plain).accessibilityIdentifier("wish-\(id)")
             }
+            if w.want == .unclear { Button { withAnimation { answered = nil }; wakeBox += 1 } label: { Label(L("Tell me more"), systemImage: "text.bubble").frame(maxWidth: .infinity) }.secondaryButton().accessibilityIdentifier("wish-more") }
             if w.want == .build { Button { BuildThis.words = wish; dismiss(); NotificationCenter.default.post(name: .buildThis, object: nil) } label: { Label(L("Build a helper that does this"), systemImage: "wand.and.stars").frame(maxWidth: .infinity) }.secondaryButton().accessibilityIdentifier("wish-build") }
         }
         .transition(.opacity)

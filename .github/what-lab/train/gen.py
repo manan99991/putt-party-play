@@ -71,6 +71,26 @@ class Maker:
         def pairs(kk, a, b, joined=.3):
             for p in s.some(kk, g, a, b):
                 l, v = s.fill(p, g, bare); add([l + ' ' + v] if not v or r.random() < joined else [l, v])
+        # 25 Dec: phone screens. A notice list reads as chat, a booking as a ticket, a settings page as plain writing.
+        if k in ('chat', 'ticket', 'writing') and r.random() < (.2 if k == 'writing' else .35):
+            add(r.choice([s.time(g), f'{r.randrange(1, 13)}:{r.randrange(60):02d}']), .8, r.choice('lc'))
+            if r.random() < .4: add(f'{r.randrange(5, 100)}%', .8, 'r')
+            if k == 'chat':
+                r.random() < .7 and add(s.word().title(), 1.6)
+                for _ in range(r.randrange(2, 7)):
+                    t = ' '.join(s.sentence(g).split()[: r.randrange(3, 10)]) if g not in ('ja', 'zh') else s.sentence(g)[:16]
+                    when = r.choice(['now', f'{r.randrange(1, 59)}m', f'{r.randrange(1, 23)}h', s.time(g)])
+                    add([s.word().title() + r.choice([' · ', ' • ', ' ']) + when + '  ' + t] if r.random() < .6 else [s.word().title(), t])
+            elif k == 'ticket':
+                add(s.case(r.choice(s.bank('ticket', g)).rstrip('^#$')), 1.5); add(s.shop('x'))
+                for _ in range(r.randrange(2, 6)):
+                    l, v = s.fill(r.choice(s.bank('ticket', g)), g, bare); add((l + ' ' + v).strip())
+                r.random() < .8 and add(s.date(g) + r.choice([' · ', ' - ', ' ']) + s.date(g)); r.random() < .7 and add(s.word().title() + ' ' + s.number() + s.number())
+                r.random() < .6 and add(s.money(g, 20, 900, bare=bare)); r.random() < .5 and add(s.word().title(), 1.2, 'c')
+            else:
+                add(s.word().title(), 1.6)
+                for _ in range(r.randrange(5, 13)): add([s.word().title()] if r.random() < .7 else [s.word().title(), r.choice([s.word().title(), f'{r.randrange(1, 100)}%', 'On', 'Off'])])
+            return R, dict(asp=r.choice([.46, .47, .5]), shot=r.random() < .9, qr=k == 'ticket' and r.random() < .3)
         def items(kind, a, b, qty=.4, joined=.2):
             for _ in range(r.randrange(a, b)):
                 n = s.case(r.choice(BANK[kind][g])); m = s.money(g, 1, 60, bare=r.choice(['', bare, bare]))

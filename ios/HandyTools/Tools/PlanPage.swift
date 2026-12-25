@@ -108,13 +108,15 @@ struct PlanPage: View {
     // MARK: nothing does it
 
     @ViewBuilder private func closest(_ cannot: [String], _ near: [String], _ maybe: Describe.Plan?) -> some View {
-        let here = near.filter { Self.label($0) != nil }
+        // Never empty-handed (25 Dec): when nothing came close, the two likeliest tools for the words, then "Tell me more".
+        let given = near.filter { Self.label($0) != nil }
+        let here = given.isEmpty ? Array(NearTools.ranked(ask).map(\.0).filter { Self.label($0) != nil }.prefix(2)) : given
         if here.isEmpty, maybe == nil {
             head(L("Tenzy can't do that yet"))
             Text(L("Say what you have (a photo, a PDF, a video, a recording, a link or some text) and what should happen to it.")).font(HandyFont.body)
                 .fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("plan-none")
         } else {
-            head(L("These tools come closest"))
+            head(L(given.isEmpty && cannot.isEmpty ? "Not sure what you mean. Maybe one of these:" : "These tools come closest"))
             if !cannot.isEmpty {
                 Text(String(format: L("No steps do this: %@."), cannot.map { L($0) }.joined(separator: ", "))).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.accent)
                     .fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("plan-none")
@@ -127,7 +129,7 @@ struct PlanPage: View {
                 }.secondaryButton().accessibilityIdentifier("builder-maybe")
             }
         }
-        back
+        Button { dismiss() } label: { Text(L("Tell me more")).frame(maxWidth: .infinity) }.textButton().accessibilityIdentifier("plan-back")
     }
 }
 

@@ -46,11 +46,11 @@ enum WhatIsItJobs {
         .qr: "tool-qrwifi tool-shield tool-identify chain-photo-words",
         .person: "tool-studio tool-sticker tool-scrub tool-scenes tool-collage tool-animate",
         .animal: "tool-sticker tool-identify tool-studio tool-meme tool-animate tool-collage",
-        .plant: "tool-identify tool-studio tool-sticker tool-animate",
-        .food: "tool-identify tool-studio tool-sticker tool-meme",
+        .plant: "tool-identify tool-studio tool-sticker tool-animate tool-collage",
+        .food: "tool-identify tool-studio tool-sticker tool-meme tool-collage",
         .product: "tool-identify tool-pricecheck chain-photo-sell tool-inventory tool-studio tool-sticker",
         .object: "tool-identify tool-studio chain-photo-sell tool-inventory tool-fixit tool-sticker",
-        .place: "tool-studio tool-identify tool-animate tool-scrub tool-collage",
+        .place: "tool-studio tool-scrub tool-identify tool-collage tool-animate",
         .plainPhoto: "tool-studio tool-scrub tool-fitit tool-identify tool-sticker tool-animate"]
 
     private static let pdf: [Subject: String] = [
