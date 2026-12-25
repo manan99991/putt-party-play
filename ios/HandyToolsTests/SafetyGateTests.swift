@@ -30,9 +30,6 @@ final class SafetyGateTests: XCTestCase {
         XCTAssertTrue(askWrong.isEmpty && blockWrong.isEmpty, (askWrong + blockWrong).prefix(10).joined(separator: "\n"))
     }
 
-    /// Switched off in 1.2.71: Describe goes straight to the plan (the question page comes with the next update).
-    func testDescribeDoesntAskWhileTheRuleIsOff() {
-        XCTAssertFalse(SafetyRules.on)
-        if case .ask(let q) = Describe.read("keep the first 3 pages of my pdf") { XCTAssertNotEqual(q.question, L("Check this before Tenzy goes on")) }
-    }
+    /// On in 1.2.71 (main, 25 Dec).
+    func testTheRuleIsOn() { XCTAssertTrue(SafetyRules.on) }
 }
