@@ -140,3 +140,35 @@ Test Suite 'WowPDFTests' passed at 2026-12-25 07:06:53.333.
 ** TEST EXECUTE SUCCEEDED **
 ROOM least free while it ran: 35 GB
 SPLIT 07:08:48 run 3 of 7, 68 min left, load { 482.84 481.35 400.24 }
+2026-12-25 07:44:24.741917+0000 HandyTools[48290:139953] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNMetadataProviderErrorDomain Code=9004 "No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit" UserInfo={NSLocalizedDescription=No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit}
+Test Case '-[HandyToolsTests.PDFPageTruthTests testRedactingATurnedPageHidesWhatWasUnderTheBox]' started.
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+2026-12-25 07:44:36.737450+0000 HandyTools[48290:141897] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1061c17c0> connection from pid 48290 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1061c17c0> connection from pid 48290 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+Test Case '-[HandyToolsTests.PDFPageTruthTests testRedactingATurnedPageHidesWhatWasUnderTheBox]' passed (37.263 seconds).
+Test Suite 'PDFPageTruthTests' passed at 2026-12-25 07:45:03.820.
+	 Executed 1 test, with 0 failures (0 unexpected) in 37.263 (37.295) seconds
+Test Case '-[HandyToolsTests.RedactProofTests testFindsTheAccountNumberAndProvesItIsGone]' started.
+2026-12-25 07:45:06.443584+0000 HandyTools[48290:141897] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1061af660> connection from pid 48290 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1061af660> connection from pid 48290 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
+Test Case '-[HandyToolsTests.RedactProofTests testFindsTheAccountNumberAndProvesItIsGone]' passed (19.130 seconds).
+Test Suite 'RedactProofTests' passed at 2026-12-25 07:45:22.958.
+	 Executed 1 test, with 0 failures (0 unexpected) in 19.130 (19.133) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 56.393 (56.435) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 56.393 (56.438) seconds
+** TEST EXECUTE SUCCEEDED **
+ROOM least free while it ran: 34 GB
+SPLIT 07:45:33 run 4 of 7, 31 min left, load { 550.89 596.65 571.55 }
