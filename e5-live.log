@@ -1,11 +1,36 @@
-Model name:                              AMD EPYC 7763 64-Core Processor
-4
-pieces kept 55575 of 250001
+pieces kept 55561 of 250001
 Some weights of the model checkpoint at /home/runner/work/_temp/m were not used when initializing BertModel: ['pooler.dense.bias', 'pooler.dense.weight']
-- This IS expected if you are initializing BertModel from the checkpoint of a model trained on another task or with another architecture (e.g. initializing a BertForSequenceClassification model from a BertForPreTraining model).
-- This IS NOT expected if you are initializing BertModel from the checkpoint of a model that you expect to be exactly identical (initializing a BertForSequenceClassification model from a BertForSequenceClassification model).
-e5 43.491487 M numbers 55575 pieces
-WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+e5 43.48765 M numbers 55561 pieces
 it can be written out
-half numbers False
-15 min, step 500, sentences 31904, loss 6.149
+half numbers True
+4 min, step 500, sentences 31920, loss 6.062
+8 min, step 1000, sentences 63824, loss 2.392
+12 min, step 1500, sentences 95760, loss 1.519
+16 min, step 2000, sentences 127664, loss 1.135
+stops at 20 min, step 2494, sentences 159200, loss 0.944
+reader.onnx 174.2 MB
+reader-int8.onnx 44.6 MB
+pieces.tsv 1.1 MB
+
+== sets 1 to 9, reader-int8.onnx
+         of  right   tap  wrong  opposite right+order
+all     360    322    23     15         0         321   89%
+en      282    245    22     15         0         244   87%
+es       20     20     0      0         0          20   100%
+de       19     18     1      0         0          18   95%
+fr       14     14     0      0         0          14   100%
+it        7      7     0      0         0           7   100%
+pt        6      6     0      0         0           6   100%
+ja        6      6     0      0         0           6   100%
+hi        3      3     0      0         0           3   100%
+zh        3      3     0      0         0           3   100%
+
+search words: first 69, in the first three 74, of 78
+
+== a file and a few words
+         of  right   tap  wrong  opposite right+order
+all      64     56     2      6         0          56   88%
+en       59     51     2      6         0          51   86%
+ja        2      2     0      0         0           2   100%
+zh        2      2     0      0         0           2   100%
+hi        1      1     0      0         0           1   100%
