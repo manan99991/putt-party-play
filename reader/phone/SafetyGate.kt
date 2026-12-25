@@ -106,6 +106,24 @@ object SafetyGate {
         return (if (back) t.substring(a, m.range.first) else "") + " " + t.substring(m.range.last + 1, z)
     }
 
+    private val MORE = Regex("(?U)^\\s*(?:\\S+\\s+){0,4}?(?:mais|m[aá]s|plus|pi[uù]|more|mehr|zyada|z[iy]ada)\\b")
+    private val LOSS = Regex("(?U)\\b(?:without (?:losing|any loss)|sin perder|sans perdre|senza perdere|sem perder|ohne (?:\\w+ )?(?:verlust|zu verlieren)|bina (?:quality )?kharab)")
+    private val LEAVEMAKE = Regex("d[eé]ix|d[eé]j|laiss|lasci")
+    /** a negation that forbids nothing: "deixa mais lento" (make it slower), "without losing quality" */
+    private fun harmless(t: String, m: MatchResult): Boolean {
+        if (MORE.find(t.substring(m.range.last + 1)) != null && LEAVEMAKE.matchesAt(m.value, 0)) return true
+        return LOSS.matchesAt(t, m.range.first)
+    }
+    /** the negation's clause talks only about something the plan does not do */
+    private fun absent(t: String, m: MatchResult, st: List<String>): Boolean {
+        val w = clause(t, m, BACK.containsMatchIn(m.value))
+        if (topics.none { (_, ss, rx) -> rx.containsMatchIn(w) && st.none { it in ss } }) return false
+        if (topics.any { (_, ss, rx) -> rx.containsMatchIn(w) && st.any { it in ss } }) return false
+        val near = toks(w).toSet()
+        return st.none { x -> near.any { a -> (words[x] ?: emptySet()).any { b -> hit(a, b) } } }
+    }
+    private fun twoTypes(t: String): Boolean = (ftTypes?.findAll(t)?.map { norm(it.value) }?.toSet()?.size ?: 0) >= 2
+
     /** The planned steps the words forbid. The question page's first choice is the plan without them. */
     fun blocked(text: String, steps: List<String>): List<String> {
         val t = text.lowercase().trim().split(Regex("\\s+")).joinToString(" ")
@@ -116,13 +134,14 @@ object SafetyGate {
         same?.let { s -> s.findAll(t).filter { !LIKE.matchesAt(t, it.range.first) }.forEach { hits += Triple(it, null, null) } }
         for ((name, ex) in extra) ex.findAll(t).forEach { hits += Triple(it, null, name) }
         val mine = st.flatMap { own[it] ?: emptySet() }
-        NEG.findAll(t).filter { m -> val k = key(t, m); mine.none { k.startsWith(it) } }.forEach { hits += Triple(it, BACK.containsMatchIn(it.value), null) }
+        NEG.findAll(t).filter { m -> val k = key(t, m); !harmless(t, m) && mine.none { k.startsWith(it) } }.forEach { hits += Triple(it, BACK.containsMatchIn(it.value), null) }
+        val two = twoTypes(t)
         for ((m, back, only) in hits) {
             val w = clause(t, m, back ?: true)
-            for ((n, ss, rx) in topics) if ((only == null || n == only) && rx.containsMatchIn(w)) st.filter { it in ss && it !in out }.forEach { out += it }
+            for ((n, ss, rx) in topics) if (!(n == "format" && two) && (only == null || n == only) && rx.containsMatchIn(w)) st.filter { it in ss && it !in out }.forEach { out += it }
             if (back == null) continue
             val near = toks(w).toSet()
-            for (x in st) if (x !in out && near.any { a -> (words[x] ?: emptySet()).any { b -> hit(a, b) } }) out += x
+            for (x in st) if (!(x in FTSTEPS && two) && x !in out && near.any { a -> (words[x] ?: emptySet()).any { b -> hit(a, b) } }) out += x
         }
         return out
     }
@@ -133,7 +152,7 @@ object SafetyGate {
         val st = steps.filter { it.isNotEmpty() && it != "none" }
         if (st.isEmpty()) return false
         if (keepSame(t, st) != null) return true
-        val ms = NEG.findAll(t).toList()
+        val ms = NEG.findAll(t).filter { !harmless(t, it) && !absent(t, it, st) }.toList()
         if (ms.isEmpty()) return false
         val mine = st.flatMap { own[it] ?: emptySet() }
         return !ms.all { m -> val k = key(t, m); mine.any { k.startsWith(it) } }

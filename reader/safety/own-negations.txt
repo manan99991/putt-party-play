@@ -188,10 +188,8 @@ hideSensitive	keep the faces
 hideSensitive	keep the numbers
 hideSensitive	keep the people
 hideSensitive	keep the picture
-hideSensitive	keep the text
 hideSensitive	keep the writing
 hideSensitive	leave the numbers
-hideSensitive	leave the people
 hideSensitive	leave the picture
 hideSensitive	leave the text
 hideSensitive	leave the writing
@@ -233,8 +231,7 @@ pdfPages	 रखो
 pdfPages	behalte nur
 pdfPages	garde la page
 pdfPages	garde les pages
-pdfPages	keep only
-pdfPages	keep page
+pdfPages	keep just
 pdfPages	keep pages
 pdfPages	tieni la pagina
 pdfPages	tieni le pagine
@@ -329,13 +326,13 @@ translate	não entendo
 translate	pas mets
 videoAudio	 रखो
 videoAudio	garde juste
-videoAudio	garde l'audio
 videoAudio	garde le son
 videoAudio	garde seulement
+videoAudio	keep just
 videoAudio	keep only
 videoAudio	keep the audio
+videoAudio	keep the music
 videoAudio	keep the sound
-videoAudio	keep the soundtrack
 videoAudio	kein bild
 videoAudio	nahi chahiye
 videoAudio	no es urgente
@@ -345,6 +342,7 @@ videoAudio	not the video
 videoAudio	pas l'image
 videoAudio	rakho इस
 videoAudio	rakho स
+videoAudio	tieni l'audio
 videoAudio	tieni la musica
 videoAudio	tieni solo
 videoAudio	tieni soltanto
@@ -420,7 +418,6 @@ videoTrim	deja a
 videoTrim	deja a los
 videoTrim	deja el video
 videoTrim	deja en
-videoTrim	deja en los
 videoTrim	deja solo
 videoTrim	garde au
 videoTrim	garde les de la
@@ -432,11 +429,9 @@ videoTrim	keep just
 videoTrim	keep only
 videoTrim	keep the end
 videoTrim	keep the first
-videoTrim	keep the last
 videoTrim	lascia solo
 videoTrim	leave just
 videoTrim	leave only
-videoTrim	leave the first
 videoTrim	ne doit
 videoTrim	no puede
 videoTrim	non deve

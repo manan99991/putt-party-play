@@ -127,6 +127,29 @@ enum SafetyGate {
         return (bk ? t.substring(with: NSRange(location: a, length: r.location - a)) : "") + " " + t.substring(with: NSRange(location: e, length: z - e))
     }
 
+    static let more = try! NSRegularExpression(pattern: #"^\s*(?:\S+\s+){0,4}?(?:mais|m[aá]s|plus|pi[uù]|more|mehr|zyada|z[iy]ada)\b"#, options: [.useUnicodeWordBoundaries])
+    static let loss = try! NSRegularExpression(pattern: #"\b(?:without (?:losing|any loss)|sin perder|sans perdre|senza perdere|sem perder|ohne (?:\w+ )?(?:verlust|zu verlieren)|bina (?:quality )?kharab)"#, options: [.useUnicodeWordBoundaries])
+    static let leaveMake = try! NSRegularExpression(pattern: #"^(?:d[eé]ix|d[eé]j|laiss|lasci)"#)
+    static func found(_ rx: NSRegularExpression, _ s: String) -> Bool { rx.firstMatch(in: s, range: NSRange(location: 0, length: (s as NSString).length)) != nil }
+    /// a negation that forbids nothing: "deixa mais lento" (make it slower), "without losing quality"
+    static func harmless(_ t: NSString, _ r: NSRange) -> Bool {
+        let rest = t.substring(from: r.location + r.length), g = t.substring(with: r)
+        if found(more, rest) && found(leaveMake, g) { return true }
+        return loss.firstMatch(in: t as String, options: .anchored, range: NSRange(location: r.location, length: t.length - r.location)) != nil
+    }
+    /// the negation's clause talks only about something the plan does not do
+    static func absent(_ t: NSString, _ r: NSRange, _ st: [String]) -> Bool {
+        let g = t.substring(with: r), w = clause(t, r, found(back, g))
+        if !topics.contains(where: { found($0.2, w) && !st.contains(where: $0.1.contains) }) { return false }
+        if topics.contains(where: { found($0.2, w) && st.contains(where: $0.1.contains) }) { return false }
+        let near = Set(toks(w))
+        return !st.contains(where: { x in near.contains(where: { a in (words[x] ?? []).contains(where: { b in hit(a, b) }) }) })
+    }
+    static func twoTypes(_ t: NSString) -> Bool {
+        guard let ty = ftTypes else { return false }
+        return Set(ty.matches(in: t as String, range: NSRange(location: 0, length: t.length)).map { norm(t.substring(with: $0.range)) }).count >= 2
+    }
+
     /// The planned steps the words forbid. The question page's first choice is the plan without them.
     static func blocked(_ text: String, _ steps: [String]) -> [String] {
         let t = text.lowercased().split(whereSeparator: { $0.isWhitespace }).joined(separator: " ") as NSString
@@ -142,19 +165,20 @@ enum SafetyGate {
         let mine = st.flatMap { own[$0] ?? [] }
         for m in neg.matches(in: t as String, range: all) {
             let k = key(t, m.range)
-            if !mine.contains(where: { k.hasPrefix($0) }) {
+            if !harmless(t, m.range) && !mine.contains(where: { k.hasPrefix($0) }) {
                 let g = t.substring(with: m.range)
                 hits.append((m.range, back.firstMatch(in: g, range: NSRange(location: 0, length: (g as NSString).length)) != nil, nil))
             }
         }
+        let two = twoTypes(t)
         for (r, bk, only) in hits {
             let w = clause(t, r, bk ?? true), wl = NSRange(location: 0, length: (w as NSString).length)
-            for (n, ss, rx) in topics where (only == nil || n == only) && rx.firstMatch(in: w, range: wl) != nil {
+            for (n, ss, rx) in topics where !(n == "format" && two) && (only == nil || n == only) && rx.firstMatch(in: w, range: wl) != nil {
                 for x in st where ss.contains(x) && !out.contains(x) { out.append(x) }
             }
             if bk == nil { continue }
             let near = Set(toks(w))
-            for x in st where !out.contains(x) {
+            for x in st where !out.contains(x) && !(ftSteps.contains(x) && two) {
                 if near.contains(where: { a in (words[x] ?? []).contains(where: { b in hit(a, b) }) }) { out.append(x) }
             }
         }
@@ -167,7 +191,7 @@ enum SafetyGate {
         let st = steps.filter { !$0.isEmpty && $0 != "none" }
         if st.isEmpty { return false }
         if keepSame(t, st) != nil { return true }
-        let ms = neg.matches(in: t as String, range: NSRange(location: 0, length: t.length))
+        let ms = neg.matches(in: t as String, range: NSRange(location: 0, length: t.length)).filter { !harmless(t, $0.range) && !absent(t, $0.range, st) }
         if ms.isEmpty { return false }
         let mine = st.flatMap { own[$0] ?? [] }
         return !ms.allSatisfy { m in let k = key(t, m.range); return mine.contains { k.hasPrefix($0) } }
