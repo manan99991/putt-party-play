@@ -25,336 +25,80 @@ Daemon will be stopped at the end of the build
 	uses-permission#android.permission.ACCESS_ADSERVICES_TOPICS was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
 
 > Task :app:processDebugManifest
-> Task :app:processDebugManifestForPackage
-> Task :app:javaPreCompileDebug
 > Task :app:preDebugUnitTestBuild UP-TO-DATE
 > Task :app:javaPreCompileDebugUnitTest
+> Task :app:javaPreCompileDebug
+> Task :app:processDebugManifestForPackage
 > Task :app:processDebugResources
 > Task :app:kspDebugKotlin
 > Task :app:compileDebugKotlin
-e: Daemon compilation failed: null
-java.lang.Exception
-	at org.jetbrains.kotlin.daemon.common.CompileService$CallResult$Error.get(CompileService.kt:69)
-	at org.jetbrains.kotlin.daemon.common.CompileService$CallResult$Error.get(CompileService.kt:65)
-	at org.jetbrains.kotlin.compilerRunner.GradleKotlinCompilerWork.compileWithDaemon(GradleKotlinCompilerWork.kt:240)
-	at org.jetbrains.kotlin.compilerRunner.GradleKotlinCompilerWork.compileWithDaemonOrFallbackImpl(GradleKotlinCompilerWork.kt:159)
-	at org.jetbrains.kotlin.compilerRunner.GradleKotlinCompilerWork.run(GradleKotlinCompilerWork.kt:111)
-	at org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction.execute(GradleCompilerRunnerWithWorkers.kt:76)
-	at org.gradle.workers.internal.DefaultWorkerServer.execute(DefaultWorkerServer.java:63)
-	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:66)
-	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:62)
-	at org.gradle.internal.classloader.ClassLoaderUtils.executeInClassloader(ClassLoaderUtils.java:100)
-	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.lambda$execute$0(NoIsolationWorkerFactory.java:62)
-	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:44)
-	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:41)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:209)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
-	at org.gradle.workers.internal.AbstractWorker.executeWrappedInBuildOperation(AbstractWorker.java:41)
-	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.execute(NoIsolationWorkerFactory.java:59)
-	at org.gradle.workers.internal.DefaultWorkerExecutor.lambda$submitWork$0(DefaultWorkerExecutor.java:174)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
-	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runExecution(DefaultConditionalExecutionQueue.java:194)
-	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.access$700(DefaultConditionalExecutionQueue.java:127)
-	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner$1.run(DefaultConditionalExecutionQueue.java:169)
-	at org.gradle.internal.Factories$1.create(Factories.java:31)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:263)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:127)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:132)
-	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runBatch(DefaultConditionalExecutionQueue.java:164)
-	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.run(DefaultConditionalExecutionQueue.java:133)
-	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
-	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
-	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:48)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
-	at java.base/java.lang.Thread.run(Thread.java:840)
-Caused by: java.lang.AssertionError: Couldn't load KotlinClass from /home/runner/work/putt-party-play/putt-party-play/android/app/build/tmp/kotlin-classes/debug/com/handytools/app/tools/builder/Ask$concepts$$inlined$groupingBy$1.class; it may happen because class doesn't have valid Kotlin annotations
-	at org.jetbrains.kotlin.build.GeneratedJvmClass.<init>(generatedFiles.kt:45)
-	at org.jetbrains.kotlin.compilerRunner.SimpleOutputItemKt.toGeneratedFile(SimpleOutputItem.kt:31)
-	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.doCompile(IncrementalCompilerRunner.kt:521)
-	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.compileImpl(IncrementalCompilerRunner.kt:423)
-	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.compileNonIncrementally(IncrementalCompilerRunner.kt:301)
-	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.compile(IncrementalCompilerRunner.kt:129)
-	at org.jetbrains.kotlin.daemon.CompileServiceImplBase.execIncrementalCompiler(CompileServiceImpl.kt:675)
-	at org.jetbrains.kotlin.daemon.CompileServiceImplBase.access$execIncrementalCompiler(CompileServiceImpl.kt:92)
-	at org.jetbrains.kotlin.daemon.CompileServiceImpl.compile(CompileServiceImpl.kt:1660)
-	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
-	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
-	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
-	at java.rmi/sun.rmi.server.UnicastServerRef.dispatch(UnicastServerRef.java:360)
-	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:200)
-	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:197)
-	at java.base/java.security.AccessController.doPrivileged(AccessController.java:712)
-	at java.rmi/sun.rmi.transport.Transport.serviceCall(Transport.java:196)
-	at java.rmi/sun.rmi.transport.tcp.TCPTransport.handleMessages(TCPTransport.java:587)
-	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run0(TCPTransport.java:828)
-	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.lambda$run$0(TCPTransport.java:705)
-	at java.base/java.security.AccessController.doPrivileged(AccessController.java:399)
-	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run(TCPTransport.java:704)
-	... 3 more
-
-Failed to compile with Kotlin daemon: java.lang.Exception
-	at org.jetbrains.kotlin.daemon.common.CompileService$CallResult$Error.get(CompileService.kt:69)
-	at org.jetbrains.kotlin.daemon.common.CompileService$CallResult$Error.get(CompileService.kt:65)
-	at org.jetbrains.kotlin.compilerRunner.GradleKotlinCompilerWork.compileWithDaemon(GradleKotlinCompilerWork.kt:240)
-	at org.jetbrains.kotlin.compilerRunner.GradleKotlinCompilerWork.compileWithDaemonOrFallbackImpl(GradleKotlinCompilerWork.kt:159)
-	at org.jetbrains.kotlin.compilerRunner.GradleKotlinCompilerWork.run(GradleKotlinCompilerWork.kt:111)
-	at org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction.execute(GradleCompilerRunnerWithWorkers.kt:76)
-	at org.gradle.workers.internal.DefaultWorkerServer.execute(DefaultWorkerServer.java:63)
-	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:66)
-	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:62)
-	at org.gradle.internal.classloader.ClassLoaderUtils.executeInClassloader(ClassLoaderUtils.java:100)
-	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.lambda$execute$0(NoIsolationWorkerFactory.java:62)
-	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:44)
-	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:41)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:209)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
-	at org.gradle.workers.internal.AbstractWorker.executeWrappedInBuildOperation(AbstractWorker.java:41)
-	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.execute(NoIsolationWorkerFactory.java:59)
-	at org.gradle.workers.internal.DefaultWorkerExecutor.lambda$submitWork$0(DefaultWorkerExecutor.java:174)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
-	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runExecution(DefaultConditionalExecutionQueue.java:194)
-	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.access$700(DefaultConditionalExecutionQueue.java:127)
-	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner$1.run(DefaultConditionalExecutionQueue.java:169)
-	at org.gradle.internal.Factories$1.create(Factories.java:31)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:263)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:127)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:132)
-	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runBatch(DefaultConditionalExecutionQueue.java:164)
-	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.run(DefaultConditionalExecutionQueue.java:133)
-	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
-	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
-	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:48)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
-	at java.base/java.lang.Thread.run(Thread.java:840)
-Caused by: java.lang.AssertionError: Couldn't load KotlinClass from /home/runner/work/putt-party-play/putt-party-play/android/app/build/tmp/kotlin-classes/debug/com/handytools/app/tools/builder/Ask$concepts$$inlined$groupingBy$1.class; it may happen because class doesn't have valid Kotlin annotations
-	at org.jetbrains.kotlin.build.GeneratedJvmClass.<init>(generatedFiles.kt:45)
-	at org.jetbrains.kotlin.compilerRunner.SimpleOutputItemKt.toGeneratedFile(SimpleOutputItem.kt:31)
-	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.doCompile(IncrementalCompilerRunner.kt:521)
-	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.compileImpl(IncrementalCompilerRunner.kt:423)
-	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.compileNonIncrementally(IncrementalCompilerRunner.kt:301)
-	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.compile(IncrementalCompilerRunner.kt:129)
-	at org.jetbrains.kotlin.daemon.CompileServiceImplBase.execIncrementalCompiler(CompileServiceImpl.kt:675)
-	at org.jetbrains.kotlin.daemon.CompileServiceImplBase.access$execIncrementalCompiler(CompileServiceImpl.kt:92)
-	at org.jetbrains.kotlin.daemon.CompileServiceImpl.compile(CompileServiceImpl.kt:1660)
-	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
-	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
-	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
-	at java.rmi/sun.rmi.server.UnicastServerRef.dispatch(UnicastServerRef.java:360)
-	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:200)
-	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:197)
-	at java.base/java.security.AccessController.doPrivileged(AccessController.java:712)
-	at java.rmi/sun.rmi.transport.Transport.serviceCall(Transport.java:196)
-	at java.rmi/sun.rmi.transport.tcp.TCPTransport.handleMessages(TCPTransport.java:587)
-	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run0(TCPTransport.java:828)
-	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.lambda$run$0(TCPTransport.java:705)
-	at java.base/java.security.AccessController.doPrivileged(AccessController.java:399)
-	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run(TCPTransport.java:704)
-	... 3 more
-Using fallback strategy: Compile without Kotlin daemon
-Try ./gradlew --stop if this issue persists
-If it does not look related to your configuration, please file an issue with logs to https://kotl.in/issue
-exception: app/src/main/java/com/handytools/app/I18n.kt:31:84: warning: 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
-exception:         val use = if (pick.isEmpty() || pick == own.language.lowercase()) own else Locale(pick, own.country)
-exception:                                                                                    ^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/OverlayBubble.kt:139:84: warning: 'static field SOFT_INPUT_ADJUST_RESIZE: Int' is deprecated. Deprecated in Java.
-exception:     ).apply { gravity = Gravity.BOTTOM; softInputMode = WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE }
-exception:                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/audiolab/AudioLabScreen.kt:189:46: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
-exception:     val owner = androidx.compose.ui.platform.LocalLifecycleOwner.current
-exception:                                              ^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/autoruns/ReadyToPost.kt:65:63: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:         val ok = Reels.export(ctx, Composition.Builder(listOf(EditedMediaItemSequence(listOf(edited)))).build(), out, progress)
-exception:                                                               ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/builder/PlanReader.kt:134:45: warning: this synthetic property is based on the getter function 'fun isEmpty(): Boolean' from Kotlin. In the future, synthetic properties will be available only if the base getter function came from Java. Consider replacing this property access with a 'isEmpty()' function call.
-exception:         if (source == Source.audio && (jobs.isEmpty || like("""\btranscri|\bwrite\b|\bspeech to text\b|\bwhat .{0,20}(?:said|say\w*)\b|\bwritten\b|\b(?:in)?to (?:a |an )?(?:\w+ )?(?:letter|text|note|notes|e-?mail|document|essay|article|words|message)\b""")) && !like("""\bvoice (?:changer|effect)\b|\bsound(?:s)? like\b|\bmake (?:me|my voice)\b|\b(?:deep|robot|funny|radio|scary|monster|chipmunk)\b""")) { add(Block.SPEECH_TEXT) }
-exception:                                             ^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/builder/VideoSteps.kt:69:76: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:         val whole = Composition.Builder(listOf(androidx.media3.transformer.EditedMediaItemSequence(items))).experimentalSetForceAudioTrack(true).build()
-exception:                                                                            ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/builder/VideoSteps.kt:182:127: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:             val ok = com.handytools.app.tools.studio.Reels.export(ctx, Composition.Builder(listOf(androidx.media3.transformer.EditedMediaItemSequence(listOf(item)))).build(), out) { p -> progress(0.6 + 0.4 * p) }
-exception:                                                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/contacts/ContactStore.kt:78:37: warning: 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-exception:                     CommonDataKinds.Im.CONTENT_ITEM_TYPE -> if (d1.isNotBlank()) b.socials.add(Labeled(c.getString(7)?.takeIf { it.isNotBlank() } ?: "Chat", d1.trim()))
-exception:                                     ^^
-exception: app/src/main/java/com/handytools/app/tools/contacts/ContactStore.kt:78:40: warning: 'static field CONTENT_ITEM_TYPE: String' is deprecated. Deprecated in Java.
-exception:                     CommonDataKinds.Im.CONTENT_ITEM_TYPE -> if (d1.isNotBlank()) b.socials.add(Labeled(c.getString(7)?.takeIf { it.isNotBlank() } ?: "Chat", d1.trim()))
-exception:                                        ^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/measure/MeasureScreen.kt:208:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
-exception:     val lifecycle = LocalLifecycleOwner.current
-exception:                     ^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/postit/PostIt.kt:219:151: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:         val ok = com.handytools.app.tools.studio.Reels.export(ctx, androidx.media3.transformer.Composition.Builder(listOf(androidx.media3.transformer.EditedMediaItemSequence(listOf(item)))).build(), out, progress)
-exception:                                                                                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/CodesToolScreen.kt:103:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
-exception:     val lifecycle = LocalLifecycleOwner.current
-exception:                     ^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/ConverterToolScreen.kt:286:63: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
-exception:         HPrimaryButton("Choose a file", icon = Icons.Outlined.InsertDriveFile) { pickOne.launch(arrayOf("*/*")) }
-exception:                                                               ^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/ConverterToolScreen.kt:478:37: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
-exception:                 Icon(Icons.Outlined.InsertDriveFile, null, Modifier.size(40.dp), tint = HandyColors.Accent)
-exception:                                     ^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/ConverterToolScreen.kt:527:37: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
-exception:                 Icon(Icons.Outlined.InsertDriveFile, null, Modifier.size(28.dp), tint = HandyColors.Accent)
-exception:                                     ^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FileOptionsScreen.kt:241:38: warning: 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
-exception:             OptionRow(Icons.Outlined.OpenInNew, "Open with another app", "Send it to an app made for it", Modifier.testTag("file-open-with")) { openExternally(ctx, u, m.mime) }
-exception:                                      ^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FileOptionsScreen.kt:269:34: warning: 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
-exception:         OptionRow(Icons.Outlined.OpenInNew, "Open with another app", "Send it to an app made for it", Modifier.testTag("file-open-with")) { openExternally(ctx, u, m.mime) }
-exception:                                  ^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FileOptionsScreen.kt:333:34: warning: 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
-exception:         OptionRow(Icons.Outlined.OpenInNew, "Open with another app", "Send it to an app made for it", Modifier.testTag("file-open-with")) { openExternally(ctx, u, m.mime) }
-exception:                                  ^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:243:108: warning: 'val Icons.Outlined.Article: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Article.
-exception:     FileViewer.Kind.TEXT, FileViewer.Kind.JSON, FileViewer.Kind.XML, FileViewer.Kind.CSV -> Icons.Outlined.Article
-exception:                                                                                                            ^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:244:45: warning: 'val Icons.Outlined.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.MenuBook.
-exception:     FileViewer.Kind.EBOOK -> Icons.Outlined.MenuBook
-exception:                                             ^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:246:28: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
-exception:     else -> Icons.Outlined.InsertDriveFile
-exception:                            ^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:585:103: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
-exception:                             else Icon(if (isVid(e.name)) Icons.Outlined.PlayArrow else Icons.Outlined.InsertDriveFile, null, tint = HandyColors.Accent, modifier = Modifier.size(28.dp))
-exception:                                                                                                       ^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:815:79: warning: 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
-exception:                 HPrimaryButton("Open with another app", icon = Icons.Outlined.OpenInNew) { openExternally(ctx, uri, m.mime) }
-exception:                                                                               ^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FlashlightToolScreen.kt:318:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
-exception:     val lifecycle = LocalLifecycleOwner.current
-exception:                     ^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/InstrumentsPanels.kt:373:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
-exception:     val lifecycle = LocalLifecycleOwner.current
-exception:                     ^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/ManyFiles.kt:172:202: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
-exception:                                 else Icon(when (kind) { Kind.AUDIO -> Icons.Outlined.AudioFile; Kind.VIDEO -> Icons.Outlined.PlayCircle; Kind.PDF -> Icons.Outlined.PictureAsPdf; else -> Icons.Outlined.InsertDriveFile },
-exception:                                                                                                                                                                                                          ^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/ManyFiles.kt:380:42: warning: 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
-exception:     j.id == "receipts" -> Icons.Outlined.ReceiptLong; "pdf" in j.id -> Icons.Outlined.PictureAsPdf; j.id.startsWith("smaller") -> Icons.Outlined.Compress; j.id == "location" -> Icons.Outlined.LocationOff
-exception:                                          ^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/ManyFiles.kt:488:42: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
-exception:                 OptionRow(Icons.Outlined.InsertDriveFile, meta?.name ?: u.lastPathSegment ?: I18n.t("File"), meta?.let { it.typeLabel + " · " + FileViewer.humanSize(it.size) } ?: "Open it and everything for it",
-exception:                                          ^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/MediaEngine.kt:131:32: warning: 'fun getLatLong(p0: FloatArray!): Boolean' is deprecated. Deprecated in Java.
-exception:             val gps = if (exif.getLatLong(ll)) "%.4f, %.4f".format(ll[0], ll[1]) else null
-exception:                                ^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/Pace.kt:312:45: warning: 'constructor(p0: EditedMediaItem, vararg p1: EditedMediaItem): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:             val whole = Composition.Builder(EditedMediaItemSequence(item)).setHdrMode(if (!v.hdr || way.hdr) Composition.HDR_MODE_KEEP_HDR else Composition.HDR_MODE_TONE_MAP_HDR_TO_SDR_USING_OPEN_GL).build()
-exception:                                             ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/ProCameraToolScreen.kt:134:1: warning: annotation 'androidx.camera.camera2.interop.ExperimentalCamera2Interop' is not annotated with '@RequiresOptIn'. '@OptIn' has no effect.
-exception: @OptIn(ExperimentalCamera2Interop::class)
-exception: ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/ProCameraToolScreen.kt:138:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
-exception:     val lifecycle = LocalLifecycleOwner.current
-exception:                     ^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/ProCameraToolScreen.kt:647:1: warning: annotation 'androidx.camera.camera2.interop.ExperimentalCamera2Interop' is not annotated with '@RequiresOptIn'. '@OptIn' has no effect.
-exception: @OptIn(ExperimentalCamera2Interop::class)
-exception: ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/QuickSortScreen.kt:280:33: warning: 'val Icons.Outlined.Undo: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Undo.
-exception:         RoundBtn(Icons.Outlined.Undo, I18n.t("Undo"), HandyColors.Accent, Modifier.testTag("quicksort-undo")) { onUndo() }
-exception:                                 ^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/SafetyToolScreen.kt:455:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
-exception:     val lifecycle = LocalLifecycleOwner.current
-exception:                     ^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/ScrubberToolScreen.kt:82:1: warning: annotation 'androidx.media3.common.util.UnstableApi' is not annotated with '@RequiresOptIn'. '@OptIn' has no effect.
-exception: @OptIn(UnstableApi::class)
-exception: ^^^^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/seeread/SeeReadScreen.kt:135:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
-exception:     val lifecycle = LocalLifecycleOwner.current
-exception:                     ^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/studio/CelebrateVideo.kt:210:63: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:         val ok = Reels.export(ctx, Composition.Builder(listOf(EditedMediaItemSequence(listOf(edited)))).build(), out, progress)
-exception:                                                               ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/studio/FunnyMaker.kt:119:67: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:             val ok = Reels.export(ctx, Composition.Builder(listOf(EditedMediaItemSequence(listOf(
-exception:                                                                   ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/studio/FunnyMaker.kt:169:13: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:             EditedMediaItemSequence(items),
-exception:             ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/studio/FunnyMaker.kt:170:13: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:             EditedMediaItemSequence(listOf(EditedMediaItem.Builder(MediaItem.fromUri(Uri.fromFile(music))).build())),
-exception:             ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/studio/Reels.kt:111:57: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:         val ok = export(ctx, Composition.Builder(listOf(EditedMediaItemSequence(listOf(edited)))).build(), out) { }
-exception:                                                         ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/studio/Reels.kt:147:54: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:         val composition = Composition.Builder(listOf(EditedMediaItemSequence(items), EditedMediaItemSequence(listOf(sound))))
-exception:                                                      ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/studio/Reels.kt:147:86: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:         val composition = Composition.Builder(listOf(EditedMediaItemSequence(items), EditedMediaItemSequence(listOf(sound))))
-exception:                                                                                      ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/studio/TrailerMaker.kt:166:63: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:         val ok = Reels.export(ctx, Composition.Builder(listOf(EditedMediaItemSequence(listOf(edited)))).build(), out) { }
-exception:                                                               ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/studio/TrailerMaker.kt:246:13: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:             EditedMediaItemSequence(items),
-exception:             ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/studio/TrailerMaker.kt:247:13: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:             EditedMediaItemSequence(listOf(EditedMediaItem.Builder(MediaItem.fromUri(Uri.fromFile(music))).build())),
-exception:             ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/studio/VideoEffects.kt:387:39: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:         val sequences = mutableListOf(EditedMediaItemSequence(listOf(edited)))
-exception:                                       ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/studio/VideoEffects.kt:391:26: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:             sequences += EditedMediaItemSequence(listOf(EditedMediaItem.Builder(clip).build()))
-exception:                          ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/vault/VaultScreen.kt:144:17: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
-exception:     val owner = LocalLifecycleOwner.current
-exception:                 ^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/vault/VaultScreen.kt:255:47: warning: 'val Icons.Outlined.Notes: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Notes.
-exception:                     ExampleRow(Icons.Outlined.Notes, "Door codes", "Garage 4471, side gate 2…")
-exception:                                               ^^^^^
-exception: app/src/main/java/com/handytools/app/tools/vault/VaultScreen.kt:410:85: warning: 'val Icons.Outlined.Notes: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Notes.
-exception:                 else Icon(when (item.kind) { VaultStore.Kind.NOTE -> Icons.Outlined.Notes; VaultStore.Kind.SECRET -> Icons.Outlined.Key
-exception:                                                                                     ^^^^^
-exception: app/src/main/java/com/handytools/app/ui/HomeScreen.kt:203:58: warning: 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
-exception:         tint = Color(0xFF0EA5E9), vicon = Icons.Outlined.ReceiptLong),
-exception:                                                          ^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/ui/HomeScreen.kt:235:58: warning: 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
-exception:         tint = Color(0xFFEA580C), vicon = Icons.Outlined.ReceiptLong),
-exception:                                                          ^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/ui/HomeScreen.kt:324:58: warning: 'val Icons.Outlined.FactCheck: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.FactCheck.
-exception:         tint = Color(0xFFEF4444), vicon = Icons.Outlined.FactCheck),
-exception:                                                          ^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/ui/HomeScreen.kt:360:58: warning: 'val Icons.Outlined.ListAlt: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ListAlt.
-exception:         tint = Color(0xFF0D9488), vicon = Icons.Outlined.ListAlt),
-exception:                                                          ^^^^^^^
-exception: app/src/main/java/com/handytools/app/ui/HomeTabsScreen.kt:274:35: warning: 'val Icons.Outlined.CallSplit: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.CallSplit.
-exception:     "billsplit" -> Icons.Outlined.CallSplit
-exception:                                   ^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/ui/HomeTabsScreen.kt:280:32: warning: 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
-exception:     "sorted" -> Icons.Outlined.ReceiptLong
-exception:                                ^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/ui/HomeTabsScreen.kt:317:17: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
-exception:     val owner = LocalLifecycleOwner.current
-exception:                 ^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/ui/HomeTabsScreen.kt:725:62: warning: 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
-exception:             "invoice" -> Color(0xFF0D9488) to Icons.Outlined.ReceiptLong
-exception:                                                              ^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/ui/ParityTools.kt:56:58: warning: 'val Icons.Outlined.EventNote: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.EventNote.
-exception:         tint = Color(0xFF22C55E), vicon = Icons.Outlined.EventNote),
-exception:                                                          ^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/ui/SettingsScreen.kt:163:37: warning: 'val Icons.Outlined.HelpOutline: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.HelpOutline.
-exception:                 Row2(Icons.Outlined.HelpOutline, 0xFFA855F7, t.t("Help and how-tos"), t.t("How Tenzy works, and all it does")) { helpOpen = true }
-exception:                                     ^^^^^^^^^^^
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/I18n.kt:31:84 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/OverlayBubble.kt:139:84 'static field SOFT_INPUT_ADJUST_RESIZE: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/audiolab/AudioLabScreen.kt:189:46 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/autoruns/ReadyToPost.kt:65:63 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/builder/PlanReader.kt:134:45 This synthetic property is based on the getter function 'fun isEmpty(): Boolean' from Kotlin. In the future, synthetic properties will be available only if the base getter function came from Java. Consider replacing this property access with a 'isEmpty()' function call.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/builder/VideoSteps.kt:69:76 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/builder/VideoSteps.kt:182:127 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/contacts/ContactStore.kt:78:37 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/contacts/ContactStore.kt:78:40 'static field CONTENT_ITEM_TYPE: String' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/measure/MeasureScreen.kt:208:21 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/menu/MenuScreen.kt:470:59 'constructor(p0: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/menu/MenuScreen.kt:474:161 'constructor(p0: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/planner/PlannerScreen.kt:310:169 'constructor(p0: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/postit/PostIt.kt:219:151 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/CodesToolScreen.kt:103:21 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/ConverterToolScreen.kt:286:63 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/ConverterToolScreen.kt:478:37 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/ConverterToolScreen.kt:527:37 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/FileOptionsScreen.kt:241:38 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/FileOptionsScreen.kt:269:34 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/FileOptionsScreen.kt:333:34 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:243:108 'val Icons.Outlined.Article: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Article.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:244:45 'val Icons.Outlined.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.MenuBook.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:246:28 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:585:103 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:815:79 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/FlashlightToolScreen.kt:318:21 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/InstrumentsPanels.kt:373:21 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/ManyFiles.kt:172:202 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/ManyFiles.kt:380:42 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/ManyFiles.kt:488:42 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/MediaEngine.kt:131:32 'fun getLatLong(p0: FloatArray!): Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/Pace.kt:312:45 'constructor(p0: EditedMediaItem, vararg p1: EditedMediaItem): EditedMediaItemSequence' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/ProCameraToolScreen.kt:134:1 Annotation 'androidx.camera.camera2.interop.ExperimentalCamera2Interop' is not annotated with '@RequiresOptIn'. '@OptIn' has no effect.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/ProCameraToolScreen.kt:138:21 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/ProCameraToolScreen.kt:647:1 Annotation 'androidx.camera.camera2.interop.ExperimentalCamera2Interop' is not annotated with '@RequiresOptIn'. '@OptIn' has no effect.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/QuickSortScreen.kt:280:33 'val Icons.Outlined.Undo: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Undo.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/SafetyToolScreen.kt:467:21 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/ScrubberToolScreen.kt:82:1 Annotation 'androidx.media3.common.util.UnstableApi' is not annotated with '@RequiresOptIn'. '@OptIn' has no effect.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/seeread/SeeReadScreen.kt:135:21 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/shield/ScamTalk.kt:67:87 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/shield/ScamTalk.kt:67:125 'constructor(p0: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/studio/CelebrateVideo.kt:210:63 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/studio/FunnyMaker.kt:119:67 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/studio/FunnyMaker.kt:169:13 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/studio/FunnyMaker.kt:170:13 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/studio/Reels.kt:111:57 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/studio/Reels.kt:147:54 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/studio/Reels.kt:147:86 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/studio/TrailerMaker.kt:166:63 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/studio/TrailerMaker.kt:246:13 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/studio/TrailerMaker.kt:247:13 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/studio/VideoEffects.kt:387:39 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/studio/VideoEffects.kt:391:26 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/vault/VaultScreen.kt:144:17 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/vault/VaultScreen.kt:255:47 'val Icons.Outlined.Notes: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Notes.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/vault/VaultScreen.kt:410:85 'val Icons.Outlined.Notes: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Notes.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/ui/HomeScreen.kt:203:58 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/ui/HomeScreen.kt:235:58 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/ui/HomeScreen.kt:324:58 'val Icons.Outlined.FactCheck: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.FactCheck.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/ui/HomeScreen.kt:360:58 'val Icons.Outlined.ListAlt: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ListAlt.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/ui/HomeTabsScreen.kt:274:35 'val Icons.Outlined.CallSplit: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.CallSplit.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/ui/HomeTabsScreen.kt:280:32 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/ui/HomeTabsScreen.kt:317:17 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/ui/HomeTabsScreen.kt:725:62 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/ui/ParityTools.kt:56:58 'val Icons.Outlined.EventNote: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.EventNote.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/ui/SettingsScreen.kt:163:37 'val Icons.Outlined.HelpOutline: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.HelpOutline.
 
 > Task :app:compileDebugJavaWithJavac
 > Task :app:processDebugJavaRes
@@ -372,9 +116,9 @@ w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/test
 > Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
 > Task :app:processDebugUnitTestJavaRes
 > Task :app:testDebugUnitTest
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798230311628.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798232204216.json
 
-BUILD SUCCESSFUL in 6m 27s
+BUILD SUCCESSFUL in 5m 2s
 26 actionable tasks: 26 executed
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
@@ -403,343 +147,21 @@ Daemon will be stopped at the end of the build
 > Task :app:mergeDebugAssets
 > Task :app:desugarDebugFileDependencies
 > Task :app:compressDebugAssets
-> Task :app:mergeDebugJniLibFolders
 > Task :app:checkDebugDuplicateClasses
-> Task :app:mergeDebugNativeLibs
+> Task :app:mergeDebugJniLibFolders
 > Task :app:kspDebugKotlin
 > Task :app:mergeExtDexDebug
 > Task :app:mergeLibDexDebug
+> Task :app:mergeDebugNativeLibs
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
 
 > Task :app:stripDebugDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libarcore_sdk_c.so, libarcore_sdk_jni.so, libavcodec.so, libavfilter.so, libavformat.so, libavutil.so, libbarhopper_v3.so, libdatastore_shared_counter.so, libface_detector_v2_jni.so, libimage_processing_util_jni.so, liblanguage_id_l2c_jni.so, libmlkit_google_ocr_pipeline.so, libmlkitcommonpipeline.so, libsurface_util_jni.so, libswresample.so, libswscale.so, libtensorflowlite_jni.so, libtenzyff.so, libtranslate_jni.so, libxeno_native.so.
 
-> Task :app:validateSigningDebug
-> Task :app:writeDebugAppMetadata
-> Task :app:writeDebugSigningConfigVersions
 > Task :app:compileDebugKotlin
-e: Daemon compilation failed: null
-java.lang.Exception
-	at org.jetbrains.kotlin.daemon.common.CompileService$CallResult$Error.get(CompileService.kt:69)
-	at org.jetbrains.kotlin.daemon.common.CompileService$CallResult$Error.get(CompileService.kt:65)
-	at org.jetbrains.kotlin.compilerRunner.GradleKotlinCompilerWork.compileWithDaemon(GradleKotlinCompilerWork.kt:240)
-	at org.jetbrains.kotlin.compilerRunner.GradleKotlinCompilerWork.compileWithDaemonOrFallbackImpl(GradleKotlinCompilerWork.kt:159)
-	at org.jetbrains.kotlin.compilerRunner.GradleKotlinCompilerWork.run(GradleKotlinCompilerWork.kt:111)
-	at org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction.execute(GradleCompilerRunnerWithWorkers.kt:76)
-	at org.gradle.workers.internal.DefaultWorkerServer.execute(DefaultWorkerServer.java:63)
-	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:66)
-	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:62)
-	at org.gradle.internal.classloader.ClassLoaderUtils.executeInClassloader(ClassLoaderUtils.java:100)
-	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.lambda$execute$0(NoIsolationWorkerFactory.java:62)
-	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:44)
-	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:41)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:209)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
-	at org.gradle.workers.internal.AbstractWorker.executeWrappedInBuildOperation(AbstractWorker.java:41)
-	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.execute(NoIsolationWorkerFactory.java:59)
-	at org.gradle.workers.internal.DefaultWorkerExecutor.lambda$submitWork$0(DefaultWorkerExecutor.java:174)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
-	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runExecution(DefaultConditionalExecutionQueue.java:194)
-	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.access$700(DefaultConditionalExecutionQueue.java:127)
-	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner$1.run(DefaultConditionalExecutionQueue.java:169)
-	at org.gradle.internal.Factories$1.create(Factories.java:31)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:263)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:127)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:132)
-	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runBatch(DefaultConditionalExecutionQueue.java:164)
-	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.run(DefaultConditionalExecutionQueue.java:133)
-	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
-	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
-	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:48)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
-	at java.base/java.lang.Thread.run(Thread.java:840)
-Caused by: java.lang.AssertionError: Couldn't load KotlinClass from /home/runner/work/putt-party-play/putt-party-play/android/app/build/tmp/kotlin-classes/debug/com/handytools/app/tools/builder/Ask$concepts$$inlined$groupingBy$1.class; it may happen because class doesn't have valid Kotlin annotations
-	at org.jetbrains.kotlin.build.GeneratedJvmClass.<init>(generatedFiles.kt:45)
-	at org.jetbrains.kotlin.compilerRunner.SimpleOutputItemKt.toGeneratedFile(SimpleOutputItem.kt:31)
-	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.doCompile(IncrementalCompilerRunner.kt:521)
-	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.compileImpl(IncrementalCompilerRunner.kt:423)
-	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.compileNonIncrementally(IncrementalCompilerRunner.kt:301)
-	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.compile(IncrementalCompilerRunner.kt:129)
-	at org.jetbrains.kotlin.daemon.CompileServiceImplBase.execIncrementalCompiler(CompileServiceImpl.kt:675)
-	at org.jetbrains.kotlin.daemon.CompileServiceImplBase.access$execIncrementalCompiler(CompileServiceImpl.kt:92)
-	at org.jetbrains.kotlin.daemon.CompileServiceImpl.compile(CompileServiceImpl.kt:1660)
-	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
-	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
-	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
-	at java.rmi/sun.rmi.server.UnicastServerRef.dispatch(UnicastServerRef.java:360)
-	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:200)
-	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:197)
-	at java.base/java.security.AccessController.doPrivileged(AccessController.java:712)
-	at java.rmi/sun.rmi.transport.Transport.serviceCall(Transport.java:196)
-	at java.rmi/sun.rmi.transport.tcp.TCPTransport.handleMessages(TCPTransport.java:587)
-	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run0(TCPTransport.java:828)
-	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.lambda$run$0(TCPTransport.java:705)
-	at java.base/java.security.AccessController.doPrivileged(AccessController.java:399)
-	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run(TCPTransport.java:704)
-	... 3 more
-
-Failed to compile with Kotlin daemon: java.lang.Exception
-	at org.jetbrains.kotlin.daemon.common.CompileService$CallResult$Error.get(CompileService.kt:69)
-	at org.jetbrains.kotlin.daemon.common.CompileService$CallResult$Error.get(CompileService.kt:65)
-	at org.jetbrains.kotlin.compilerRunner.GradleKotlinCompilerWork.compileWithDaemon(GradleKotlinCompilerWork.kt:240)
-	at org.jetbrains.kotlin.compilerRunner.GradleKotlinCompilerWork.compileWithDaemonOrFallbackImpl(GradleKotlinCompilerWork.kt:159)
-	at org.jetbrains.kotlin.compilerRunner.GradleKotlinCompilerWork.run(GradleKotlinCompilerWork.kt:111)
-	at org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction.execute(GradleCompilerRunnerWithWorkers.kt:76)
-	at org.gradle.workers.internal.DefaultWorkerServer.execute(DefaultWorkerServer.java:63)
-	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:66)
-	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:62)
-	at org.gradle.internal.classloader.ClassLoaderUtils.executeInClassloader(ClassLoaderUtils.java:100)
-	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.lambda$execute$0(NoIsolationWorkerFactory.java:62)
-	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:44)
-	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:41)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:209)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
-	at org.gradle.workers.internal.AbstractWorker.executeWrappedInBuildOperation(AbstractWorker.java:41)
-	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.execute(NoIsolationWorkerFactory.java:59)
-	at org.gradle.workers.internal.DefaultWorkerExecutor.lambda$submitWork$0(DefaultWorkerExecutor.java:174)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
-	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runExecution(DefaultConditionalExecutionQueue.java:194)
-	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.access$700(DefaultConditionalExecutionQueue.java:127)
-	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner$1.run(DefaultConditionalExecutionQueue.java:169)
-	at org.gradle.internal.Factories$1.create(Factories.java:31)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:263)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:127)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:132)
-	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runBatch(DefaultConditionalExecutionQueue.java:164)
-	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.run(DefaultConditionalExecutionQueue.java:133)
-	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
-	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
-	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:48)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
-	at java.base/java.lang.Thread.run(Thread.java:840)
-Caused by: java.lang.AssertionError: Couldn't load KotlinClass from /home/runner/work/putt-party-play/putt-party-play/android/app/build/tmp/kotlin-classes/debug/com/handytools/app/tools/builder/Ask$concepts$$inlined$groupingBy$1.class; it may happen because class doesn't have valid Kotlin annotations
-	at org.jetbrains.kotlin.build.GeneratedJvmClass.<init>(generatedFiles.kt:45)
-	at org.jetbrains.kotlin.compilerRunner.SimpleOutputItemKt.toGeneratedFile(SimpleOutputItem.kt:31)
-	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.doCompile(IncrementalCompilerRunner.kt:521)
-	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.compileImpl(IncrementalCompilerRunner.kt:423)
-	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.compileNonIncrementally(IncrementalCompilerRunner.kt:301)
-	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.compile(IncrementalCompilerRunner.kt:129)
-	at org.jetbrains.kotlin.daemon.CompileServiceImplBase.execIncrementalCompiler(CompileServiceImpl.kt:675)
-	at org.jetbrains.kotlin.daemon.CompileServiceImplBase.access$execIncrementalCompiler(CompileServiceImpl.kt:92)
-	at org.jetbrains.kotlin.daemon.CompileServiceImpl.compile(CompileServiceImpl.kt:1660)
-	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
-	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
-	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
-	at java.rmi/sun.rmi.server.UnicastServerRef.dispatch(UnicastServerRef.java:360)
-	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:200)
-	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:197)
-	at java.base/java.security.AccessController.doPrivileged(AccessController.java:712)
-	at java.rmi/sun.rmi.transport.Transport.serviceCall(Transport.java:196)
-	at java.rmi/sun.rmi.transport.tcp.TCPTransport.handleMessages(TCPTransport.java:587)
-	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run0(TCPTransport.java:828)
-	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.lambda$run$0(TCPTransport.java:705)
-	at java.base/java.security.AccessController.doPrivileged(AccessController.java:399)
-	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run(TCPTransport.java:704)
-	... 3 more
-Using fallback strategy: Compile without Kotlin daemon
-Try ./gradlew --stop if this issue persists
-If it does not look related to your configuration, please file an issue with logs to https://kotl.in/issue
-exception: app/src/main/java/com/handytools/app/I18n.kt:31:84: warning: 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
-exception:         val use = if (pick.isEmpty() || pick == own.language.lowercase()) own else Locale(pick, own.country)
-exception:                                                                                    ^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/OverlayBubble.kt:139:84: warning: 'static field SOFT_INPUT_ADJUST_RESIZE: Int' is deprecated. Deprecated in Java.
-exception:     ).apply { gravity = Gravity.BOTTOM; softInputMode = WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE }
-exception:                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/audiolab/AudioLabScreen.kt:189:46: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
-exception:     val owner = androidx.compose.ui.platform.LocalLifecycleOwner.current
-exception:                                              ^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/autoruns/ReadyToPost.kt:65:63: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:         val ok = Reels.export(ctx, Composition.Builder(listOf(EditedMediaItemSequence(listOf(edited)))).build(), out, progress)
-exception:                                                               ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/builder/PlanReader.kt:134:45: warning: this synthetic property is based on the getter function 'fun isEmpty(): Boolean' from Kotlin. In the future, synthetic properties will be available only if the base getter function came from Java. Consider replacing this property access with a 'isEmpty()' function call.
-exception:         if (source == Source.audio && (jobs.isEmpty || like("""\btranscri|\bwrite\b|\bspeech to text\b|\bwhat .{0,20}(?:said|say\w*)\b|\bwritten\b|\b(?:in)?to (?:a |an )?(?:\w+ )?(?:letter|text|note|notes|e-?mail|document|essay|article|words|message)\b""")) && !like("""\bvoice (?:changer|effect)\b|\bsound(?:s)? like\b|\bmake (?:me|my voice)\b|\b(?:deep|robot|funny|radio|scary|monster|chipmunk)\b""")) { add(Block.SPEECH_TEXT) }
-exception:                                             ^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/builder/VideoSteps.kt:69:76: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:         val whole = Composition.Builder(listOf(androidx.media3.transformer.EditedMediaItemSequence(items))).experimentalSetForceAudioTrack(true).build()
-exception:                                                                            ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/builder/VideoSteps.kt:182:127: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:             val ok = com.handytools.app.tools.studio.Reels.export(ctx, Composition.Builder(listOf(androidx.media3.transformer.EditedMediaItemSequence(listOf(item)))).build(), out) { p -> progress(0.6 + 0.4 * p) }
-exception:                                                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/contacts/ContactStore.kt:78:37: warning: 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-exception:                     CommonDataKinds.Im.CONTENT_ITEM_TYPE -> if (d1.isNotBlank()) b.socials.add(Labeled(c.getString(7)?.takeIf { it.isNotBlank() } ?: "Chat", d1.trim()))
-exception:                                     ^^
-exception: app/src/main/java/com/handytools/app/tools/contacts/ContactStore.kt:78:40: warning: 'static field CONTENT_ITEM_TYPE: String' is deprecated. Deprecated in Java.
-exception:                     CommonDataKinds.Im.CONTENT_ITEM_TYPE -> if (d1.isNotBlank()) b.socials.add(Labeled(c.getString(7)?.takeIf { it.isNotBlank() } ?: "Chat", d1.trim()))
-exception:                                        ^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/measure/MeasureScreen.kt:208:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
-exception:     val lifecycle = LocalLifecycleOwner.current
-exception:                     ^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/postit/PostIt.kt:219:151: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:         val ok = com.handytools.app.tools.studio.Reels.export(ctx, androidx.media3.transformer.Composition.Builder(listOf(androidx.media3.transformer.EditedMediaItemSequence(listOf(item)))).build(), out, progress)
-exception:                                                                                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/CodesToolScreen.kt:103:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
-exception:     val lifecycle = LocalLifecycleOwner.current
-exception:                     ^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/ConverterToolScreen.kt:286:63: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
-exception:         HPrimaryButton("Choose a file", icon = Icons.Outlined.InsertDriveFile) { pickOne.launch(arrayOf("*/*")) }
-exception:                                                               ^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/ConverterToolScreen.kt:478:37: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
-exception:                 Icon(Icons.Outlined.InsertDriveFile, null, Modifier.size(40.dp), tint = HandyColors.Accent)
-exception:                                     ^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/ConverterToolScreen.kt:527:37: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
-exception:                 Icon(Icons.Outlined.InsertDriveFile, null, Modifier.size(28.dp), tint = HandyColors.Accent)
-exception:                                     ^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FileOptionsScreen.kt:241:38: warning: 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
-exception:             OptionRow(Icons.Outlined.OpenInNew, "Open with another app", "Send it to an app made for it", Modifier.testTag("file-open-with")) { openExternally(ctx, u, m.mime) }
-exception:                                      ^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FileOptionsScreen.kt:269:34: warning: 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
-exception:         OptionRow(Icons.Outlined.OpenInNew, "Open with another app", "Send it to an app made for it", Modifier.testTag("file-open-with")) { openExternally(ctx, u, m.mime) }
-exception:                                  ^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FileOptionsScreen.kt:333:34: warning: 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
-exception:         OptionRow(Icons.Outlined.OpenInNew, "Open with another app", "Send it to an app made for it", Modifier.testTag("file-open-with")) { openExternally(ctx, u, m.mime) }
-exception:                                  ^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:243:108: warning: 'val Icons.Outlined.Article: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Article.
-exception:     FileViewer.Kind.TEXT, FileViewer.Kind.JSON, FileViewer.Kind.XML, FileViewer.Kind.CSV -> Icons.Outlined.Article
-exception:                                                                                                            ^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:244:45: warning: 'val Icons.Outlined.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.MenuBook.
-exception:     FileViewer.Kind.EBOOK -> Icons.Outlined.MenuBook
-exception:                                             ^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:246:28: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
-exception:     else -> Icons.Outlined.InsertDriveFile
-exception:                            ^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:585:103: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
-exception:                             else Icon(if (isVid(e.name)) Icons.Outlined.PlayArrow else Icons.Outlined.InsertDriveFile, null, tint = HandyColors.Accent, modifier = Modifier.size(28.dp))
-exception:                                                                                                       ^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:815:79: warning: 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
-exception:                 HPrimaryButton("Open with another app", icon = Icons.Outlined.OpenInNew) { openExternally(ctx, uri, m.mime) }
-exception:                                                                               ^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FlashlightToolScreen.kt:318:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
-exception:     val lifecycle = LocalLifecycleOwner.current
-exception:                     ^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/InstrumentsPanels.kt:373:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
-exception:     val lifecycle = LocalLifecycleOwner.current
-exception:                     ^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/ManyFiles.kt:172:202: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
-exception:                                 else Icon(when (kind) { Kind.AUDIO -> Icons.Outlined.AudioFile; Kind.VIDEO -> Icons.Outlined.PlayCircle; Kind.PDF -> Icons.Outlined.PictureAsPdf; else -> Icons.Outlined.InsertDriveFile },
-exception:                                                                                                                                                                                                          ^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/ManyFiles.kt:380:42: warning: 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
-exception:     j.id == "receipts" -> Icons.Outlined.ReceiptLong; "pdf" in j.id -> Icons.Outlined.PictureAsPdf; j.id.startsWith("smaller") -> Icons.Outlined.Compress; j.id == "location" -> Icons.Outlined.LocationOff
-exception:                                          ^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/ManyFiles.kt:488:42: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
-exception:                 OptionRow(Icons.Outlined.InsertDriveFile, meta?.name ?: u.lastPathSegment ?: I18n.t("File"), meta?.let { it.typeLabel + " · " + FileViewer.humanSize(it.size) } ?: "Open it and everything for it",
-exception:                                          ^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/MediaEngine.kt:131:32: warning: 'fun getLatLong(p0: FloatArray!): Boolean' is deprecated. Deprecated in Java.
-exception:             val gps = if (exif.getLatLong(ll)) "%.4f, %.4f".format(ll[0], ll[1]) else null
-exception:                                ^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/Pace.kt:312:45: warning: 'constructor(p0: EditedMediaItem, vararg p1: EditedMediaItem): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:             val whole = Composition.Builder(EditedMediaItemSequence(item)).setHdrMode(if (!v.hdr || way.hdr) Composition.HDR_MODE_KEEP_HDR else Composition.HDR_MODE_TONE_MAP_HDR_TO_SDR_USING_OPEN_GL).build()
-exception:                                             ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/ProCameraToolScreen.kt:134:1: warning: annotation 'androidx.camera.camera2.interop.ExperimentalCamera2Interop' is not annotated with '@RequiresOptIn'. '@OptIn' has no effect.
-exception: @OptIn(ExperimentalCamera2Interop::class)
-exception: ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/ProCameraToolScreen.kt:138:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
-exception:     val lifecycle = LocalLifecycleOwner.current
-exception:                     ^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/ProCameraToolScreen.kt:647:1: warning: annotation 'androidx.camera.camera2.interop.ExperimentalCamera2Interop' is not annotated with '@RequiresOptIn'. '@OptIn' has no effect.
-exception: @OptIn(ExperimentalCamera2Interop::class)
-exception: ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/QuickSortScreen.kt:280:33: warning: 'val Icons.Outlined.Undo: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Undo.
-exception:         RoundBtn(Icons.Outlined.Undo, I18n.t("Undo"), HandyColors.Accent, Modifier.testTag("quicksort-undo")) { onUndo() }
-exception:                                 ^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/SafetyToolScreen.kt:455:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
-exception:     val lifecycle = LocalLifecycleOwner.current
-exception:                     ^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/ScrubberToolScreen.kt:82:1: warning: annotation 'androidx.media3.common.util.UnstableApi' is not annotated with '@RequiresOptIn'. '@OptIn' has no effect.
-exception: @OptIn(UnstableApi::class)
-exception: ^^^^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/seeread/SeeReadScreen.kt:135:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
-exception:     val lifecycle = LocalLifecycleOwner.current
-exception:                     ^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/studio/CelebrateVideo.kt:210:63: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:         val ok = Reels.export(ctx, Composition.Builder(listOf(EditedMediaItemSequence(listOf(edited)))).build(), out, progress)
-exception:                                                               ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/studio/FunnyMaker.kt:119:67: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:             val ok = Reels.export(ctx, Composition.Builder(listOf(EditedMediaItemSequence(listOf(
-exception:                                                                   ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/studio/FunnyMaker.kt:169:13: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:             EditedMediaItemSequence(items),
-exception:             ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/studio/FunnyMaker.kt:170:13: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:             EditedMediaItemSequence(listOf(EditedMediaItem.Builder(MediaItem.fromUri(Uri.fromFile(music))).build())),
-exception:             ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/studio/Reels.kt:111:57: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:         val ok = export(ctx, Composition.Builder(listOf(EditedMediaItemSequence(listOf(edited)))).build(), out) { }
-exception:                                                         ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/studio/Reels.kt:147:54: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:         val composition = Composition.Builder(listOf(EditedMediaItemSequence(items), EditedMediaItemSequence(listOf(sound))))
-exception:                                                      ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/studio/Reels.kt:147:86: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:         val composition = Composition.Builder(listOf(EditedMediaItemSequence(items), EditedMediaItemSequence(listOf(sound))))
-exception:                                                                                      ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/studio/TrailerMaker.kt:166:63: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:         val ok = Reels.export(ctx, Composition.Builder(listOf(EditedMediaItemSequence(listOf(edited)))).build(), out) { }
-exception:                                                               ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/studio/TrailerMaker.kt:246:13: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:             EditedMediaItemSequence(items),
-exception:             ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/studio/TrailerMaker.kt:247:13: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:             EditedMediaItemSequence(listOf(EditedMediaItem.Builder(MediaItem.fromUri(Uri.fromFile(music))).build())),
-exception:             ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/studio/VideoEffects.kt:387:39: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:         val sequences = mutableListOf(EditedMediaItemSequence(listOf(edited)))
-exception:                                       ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/studio/VideoEffects.kt:391:26: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:             sequences += EditedMediaItemSequence(listOf(EditedMediaItem.Builder(clip).build()))
-exception:                          ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/vault/VaultScreen.kt:144:17: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
-exception:     val owner = LocalLifecycleOwner.current
-exception:                 ^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/vault/VaultScreen.kt:255:47: warning: 'val Icons.Outlined.Notes: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Notes.
-exception:                     ExampleRow(Icons.Outlined.Notes, "Door codes", "Garage 4471, side gate 2…")
-exception:                                               ^^^^^
-exception: app/src/main/java/com/handytools/app/tools/vault/VaultScreen.kt:410:85: warning: 'val Icons.Outlined.Notes: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Notes.
-exception:                 else Icon(when (item.kind) { VaultStore.Kind.NOTE -> Icons.Outlined.Notes; VaultStore.Kind.SECRET -> Icons.Outlined.Key
-exception:                                                                                     ^^^^^
-exception: app/src/main/java/com/handytools/app/ui/HomeScreen.kt:203:58: warning: 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
-exception:         tint = Color(0xFF0EA5E9), vicon = Icons.Outlined.ReceiptLong),
-exception:                                                          ^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/ui/HomeScreen.kt:235:58: warning: 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
-exception:         tint = Color(0xFFEA580C), vicon = Icons.Outlined.ReceiptLong),
-exception:                                                          ^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/ui/HomeScreen.kt:324:58: warning: 'val Icons.Outlined.FactCheck: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.FactCheck.
-exception:         tint = Color(0xFFEF4444), vicon = Icons.Outlined.FactCheck),
-exception:                                                          ^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/ui/HomeScreen.kt:360:58: warning: 'val Icons.Outlined.ListAlt: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ListAlt.
-exception:         tint = Color(0xFF0D9488), vicon = Icons.Outlined.ListAlt),
-exception:                                                          ^^^^^^^
-exception: app/src/main/java/com/handytools/app/ui/HomeTabsScreen.kt:274:35: warning: 'val Icons.Outlined.CallSplit: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.CallSplit.
-exception:     "billsplit" -> Icons.Outlined.CallSplit
-exception:                                   ^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/ui/HomeTabsScreen.kt:280:32: warning: 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
-exception:     "sorted" -> Icons.Outlined.ReceiptLong
-exception:                                ^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/ui/HomeTabsScreen.kt:317:17: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
-exception:     val owner = LocalLifecycleOwner.current
-exception:                 ^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/ui/HomeTabsScreen.kt:725:62: warning: 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
-exception:             "invoice" -> Color(0xFF0D9488) to Icons.Outlined.ReceiptLong
-exception:                                                              ^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/ui/ParityTools.kt:56:58: warning: 'val Icons.Outlined.EventNote: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.EventNote.
-exception:         tint = Color(0xFF22C55E), vicon = Icons.Outlined.EventNote),
-exception:                                                          ^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/ui/SettingsScreen.kt:163:37: warning: 'val Icons.Outlined.HelpOutline: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.HelpOutline.
-exception:                 Row2(Icons.Outlined.HelpOutline, 0xFFA855F7, t.t("Help and how-tos"), t.t("How Tenzy works, and all it does")) { helpOpen = true }
-exception:                                     ^^^^^^^^^^^
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/ui/SettingsScreen.kt:163:37 'val Icons.Outlined.HelpOutline: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.HelpOutline.
 
 > Task :app:compileDebugJavaWithJavac
 > Task :app:dexBuilderDebug
@@ -750,9 +172,9 @@ exception:                                     ^^^^^^^^^^^
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798230700032.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798232507223.json
 
-BUILD SUCCESSFUL in 5m 47s
+BUILD SUCCESSFUL in 3m 5s
 38 actionable tasks: 23 executed, 15 up-to-date
 === keystore sanity ===
 upload.jks bytes: 2694 (expect ~2694)
@@ -778,7 +200,6 @@ Daemon will be stopped at the end of the build
 > Task :app:packageReleaseResources
 > Task :app:createReleaseCompatibleScreenManifests
 > Task :app:extractDeepLinksRelease
-> Task :app:parseReleaseLocalResources
 
 > Task :app:processReleaseMainManifest
 /home/runner/work/putt-party-play/putt-party-play/android/app/src/health/AndroidManifest.xml Warning:
@@ -791,17 +212,18 @@ Daemon will be stopped at the end of the build
 	uses-permission#android.permission.ACCESS_ADSERVICES_TOPICS was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
 
 > Task :app:processReleaseManifest
+> Task :app:parseReleaseLocalResources
 > Task :app:javaPreCompileRelease
+> Task :app:processReleaseManifestForPackage
 > Task :app:mergeReleaseArtProfile
 > Task :app:extractProguardFiles
 > Task :app:mergeReleaseStartupProfile
 > Task :app:mergeReleaseJniLibFolders
-> Task :app:processReleaseManifestForPackage
 > Task :app:writeReleaseAppMetadata
 > Task :app:collectReleaseDependencies
 > Task :app:configureReleaseDependencies
-> Task :app:parseReleaseIntegrityConfig
 > Task :app:validateSigningRelease
+> Task :app:parseReleaseIntegrityConfig
 > Task :app:mergeReleaseResources
 > Task :app:mergeReleaseNativeLibs
 
@@ -812,329 +234,73 @@ Unable to strip the following libraries, packaging them as they are: libandroidx
 > Task :app:processReleaseResources
 > Task :app:kspReleaseKotlin
 > Task :app:compileReleaseKotlin
-e: Daemon compilation failed: null
-java.lang.Exception
-	at org.jetbrains.kotlin.daemon.common.CompileService$CallResult$Error.get(CompileService.kt:69)
-	at org.jetbrains.kotlin.daemon.common.CompileService$CallResult$Error.get(CompileService.kt:65)
-	at org.jetbrains.kotlin.compilerRunner.GradleKotlinCompilerWork.compileWithDaemon(GradleKotlinCompilerWork.kt:240)
-	at org.jetbrains.kotlin.compilerRunner.GradleKotlinCompilerWork.compileWithDaemonOrFallbackImpl(GradleKotlinCompilerWork.kt:159)
-	at org.jetbrains.kotlin.compilerRunner.GradleKotlinCompilerWork.run(GradleKotlinCompilerWork.kt:111)
-	at org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction.execute(GradleCompilerRunnerWithWorkers.kt:76)
-	at org.gradle.workers.internal.DefaultWorkerServer.execute(DefaultWorkerServer.java:63)
-	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:66)
-	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:62)
-	at org.gradle.internal.classloader.ClassLoaderUtils.executeInClassloader(ClassLoaderUtils.java:100)
-	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.lambda$execute$0(NoIsolationWorkerFactory.java:62)
-	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:44)
-	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:41)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:209)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
-	at org.gradle.workers.internal.AbstractWorker.executeWrappedInBuildOperation(AbstractWorker.java:41)
-	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.execute(NoIsolationWorkerFactory.java:59)
-	at org.gradle.workers.internal.DefaultWorkerExecutor.lambda$submitWork$0(DefaultWorkerExecutor.java:174)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
-	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runExecution(DefaultConditionalExecutionQueue.java:194)
-	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.access$700(DefaultConditionalExecutionQueue.java:127)
-	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner$1.run(DefaultConditionalExecutionQueue.java:169)
-	at org.gradle.internal.Factories$1.create(Factories.java:31)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:263)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:127)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:132)
-	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runBatch(DefaultConditionalExecutionQueue.java:164)
-	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.run(DefaultConditionalExecutionQueue.java:133)
-	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
-	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
-	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:48)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
-	at java.base/java.lang.Thread.run(Thread.java:840)
-Caused by: java.lang.AssertionError: Couldn't load KotlinClass from /home/runner/work/putt-party-play/putt-party-play/android/app/build/tmp/kotlin-classes/release/com/handytools/app/tools/builder/Ask$concepts$$inlined$groupingBy$1.class; it may happen because class doesn't have valid Kotlin annotations
-	at org.jetbrains.kotlin.build.GeneratedJvmClass.<init>(generatedFiles.kt:45)
-	at org.jetbrains.kotlin.compilerRunner.SimpleOutputItemKt.toGeneratedFile(SimpleOutputItem.kt:31)
-	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.doCompile(IncrementalCompilerRunner.kt:521)
-	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.compileImpl(IncrementalCompilerRunner.kt:423)
-	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.compileNonIncrementally(IncrementalCompilerRunner.kt:301)
-	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.compile(IncrementalCompilerRunner.kt:129)
-	at org.jetbrains.kotlin.daemon.CompileServiceImplBase.execIncrementalCompiler(CompileServiceImpl.kt:675)
-	at org.jetbrains.kotlin.daemon.CompileServiceImplBase.access$execIncrementalCompiler(CompileServiceImpl.kt:92)
-	at org.jetbrains.kotlin.daemon.CompileServiceImpl.compile(CompileServiceImpl.kt:1660)
-	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
-	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
-	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
-	at java.rmi/sun.rmi.server.UnicastServerRef.dispatch(UnicastServerRef.java:360)
-	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:200)
-	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:197)
-	at java.base/java.security.AccessController.doPrivileged(AccessController.java:712)
-	at java.rmi/sun.rmi.transport.Transport.serviceCall(Transport.java:196)
-	at java.rmi/sun.rmi.transport.tcp.TCPTransport.handleMessages(TCPTransport.java:587)
-	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run0(TCPTransport.java:828)
-	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.lambda$run$0(TCPTransport.java:705)
-	at java.base/java.security.AccessController.doPrivileged(AccessController.java:399)
-	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run(TCPTransport.java:704)
-	... 3 more
-
-Failed to compile with Kotlin daemon: java.lang.Exception
-	at org.jetbrains.kotlin.daemon.common.CompileService$CallResult$Error.get(CompileService.kt:69)
-	at org.jetbrains.kotlin.daemon.common.CompileService$CallResult$Error.get(CompileService.kt:65)
-	at org.jetbrains.kotlin.compilerRunner.GradleKotlinCompilerWork.compileWithDaemon(GradleKotlinCompilerWork.kt:240)
-	at org.jetbrains.kotlin.compilerRunner.GradleKotlinCompilerWork.compileWithDaemonOrFallbackImpl(GradleKotlinCompilerWork.kt:159)
-	at org.jetbrains.kotlin.compilerRunner.GradleKotlinCompilerWork.run(GradleKotlinCompilerWork.kt:111)
-	at org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction.execute(GradleCompilerRunnerWithWorkers.kt:76)
-	at org.gradle.workers.internal.DefaultWorkerServer.execute(DefaultWorkerServer.java:63)
-	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:66)
-	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:62)
-	at org.gradle.internal.classloader.ClassLoaderUtils.executeInClassloader(ClassLoaderUtils.java:100)
-	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.lambda$execute$0(NoIsolationWorkerFactory.java:62)
-	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:44)
-	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:41)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:209)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
-	at org.gradle.workers.internal.AbstractWorker.executeWrappedInBuildOperation(AbstractWorker.java:41)
-	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.execute(NoIsolationWorkerFactory.java:59)
-	at org.gradle.workers.internal.DefaultWorkerExecutor.lambda$submitWork$0(DefaultWorkerExecutor.java:174)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
-	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runExecution(DefaultConditionalExecutionQueue.java:194)
-	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.access$700(DefaultConditionalExecutionQueue.java:127)
-	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner$1.run(DefaultConditionalExecutionQueue.java:169)
-	at org.gradle.internal.Factories$1.create(Factories.java:31)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:263)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:127)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:132)
-	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runBatch(DefaultConditionalExecutionQueue.java:164)
-	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.run(DefaultConditionalExecutionQueue.java:133)
-	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
-	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
-	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:48)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
-	at java.base/java.lang.Thread.run(Thread.java:840)
-Caused by: java.lang.AssertionError: Couldn't load KotlinClass from /home/runner/work/putt-party-play/putt-party-play/android/app/build/tmp/kotlin-classes/release/com/handytools/app/tools/builder/Ask$concepts$$inlined$groupingBy$1.class; it may happen because class doesn't have valid Kotlin annotations
-	at org.jetbrains.kotlin.build.GeneratedJvmClass.<init>(generatedFiles.kt:45)
-	at org.jetbrains.kotlin.compilerRunner.SimpleOutputItemKt.toGeneratedFile(SimpleOutputItem.kt:31)
-	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.doCompile(IncrementalCompilerRunner.kt:521)
-	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.compileImpl(IncrementalCompilerRunner.kt:423)
-	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.compileNonIncrementally(IncrementalCompilerRunner.kt:301)
-	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.compile(IncrementalCompilerRunner.kt:129)
-	at org.jetbrains.kotlin.daemon.CompileServiceImplBase.execIncrementalCompiler(CompileServiceImpl.kt:675)
-	at org.jetbrains.kotlin.daemon.CompileServiceImplBase.access$execIncrementalCompiler(CompileServiceImpl.kt:92)
-	at org.jetbrains.kotlin.daemon.CompileServiceImpl.compile(CompileServiceImpl.kt:1660)
-	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
-	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
-	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
-	at java.rmi/sun.rmi.server.UnicastServerRef.dispatch(UnicastServerRef.java:360)
-	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:200)
-	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:197)
-	at java.base/java.security.AccessController.doPrivileged(AccessController.java:712)
-	at java.rmi/sun.rmi.transport.Transport.serviceCall(Transport.java:196)
-	at java.rmi/sun.rmi.transport.tcp.TCPTransport.handleMessages(TCPTransport.java:587)
-	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run0(TCPTransport.java:828)
-	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.lambda$run$0(TCPTransport.java:705)
-	at java.base/java.security.AccessController.doPrivileged(AccessController.java:399)
-	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run(TCPTransport.java:704)
-	... 3 more
-Using fallback strategy: Compile without Kotlin daemon
-Try ./gradlew --stop if this issue persists
-If it does not look related to your configuration, please file an issue with logs to https://kotl.in/issue
-exception: app/src/main/java/com/handytools/app/I18n.kt:31:84: warning: 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
-exception:         val use = if (pick.isEmpty() || pick == own.language.lowercase()) own else Locale(pick, own.country)
-exception:                                                                                    ^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/OverlayBubble.kt:139:84: warning: 'static field SOFT_INPUT_ADJUST_RESIZE: Int' is deprecated. Deprecated in Java.
-exception:     ).apply { gravity = Gravity.BOTTOM; softInputMode = WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE }
-exception:                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/audiolab/AudioLabScreen.kt:189:46: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
-exception:     val owner = androidx.compose.ui.platform.LocalLifecycleOwner.current
-exception:                                              ^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/autoruns/ReadyToPost.kt:65:63: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:         val ok = Reels.export(ctx, Composition.Builder(listOf(EditedMediaItemSequence(listOf(edited)))).build(), out, progress)
-exception:                                                               ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/builder/PlanReader.kt:134:45: warning: this synthetic property is based on the getter function 'fun isEmpty(): Boolean' from Kotlin. In the future, synthetic properties will be available only if the base getter function came from Java. Consider replacing this property access with a 'isEmpty()' function call.
-exception:         if (source == Source.audio && (jobs.isEmpty || like("""\btranscri|\bwrite\b|\bspeech to text\b|\bwhat .{0,20}(?:said|say\w*)\b|\bwritten\b|\b(?:in)?to (?:a |an )?(?:\w+ )?(?:letter|text|note|notes|e-?mail|document|essay|article|words|message)\b""")) && !like("""\bvoice (?:changer|effect)\b|\bsound(?:s)? like\b|\bmake (?:me|my voice)\b|\b(?:deep|robot|funny|radio|scary|monster|chipmunk)\b""")) { add(Block.SPEECH_TEXT) }
-exception:                                             ^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/builder/VideoSteps.kt:69:76: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:         val whole = Composition.Builder(listOf(androidx.media3.transformer.EditedMediaItemSequence(items))).experimentalSetForceAudioTrack(true).build()
-exception:                                                                            ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/builder/VideoSteps.kt:182:127: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:             val ok = com.handytools.app.tools.studio.Reels.export(ctx, Composition.Builder(listOf(androidx.media3.transformer.EditedMediaItemSequence(listOf(item)))).build(), out) { p -> progress(0.6 + 0.4 * p) }
-exception:                                                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/contacts/ContactStore.kt:78:37: warning: 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-exception:                     CommonDataKinds.Im.CONTENT_ITEM_TYPE -> if (d1.isNotBlank()) b.socials.add(Labeled(c.getString(7)?.takeIf { it.isNotBlank() } ?: "Chat", d1.trim()))
-exception:                                     ^^
-exception: app/src/main/java/com/handytools/app/tools/contacts/ContactStore.kt:78:40: warning: 'static field CONTENT_ITEM_TYPE: String' is deprecated. Deprecated in Java.
-exception:                     CommonDataKinds.Im.CONTENT_ITEM_TYPE -> if (d1.isNotBlank()) b.socials.add(Labeled(c.getString(7)?.takeIf { it.isNotBlank() } ?: "Chat", d1.trim()))
-exception:                                        ^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/measure/MeasureScreen.kt:208:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
-exception:     val lifecycle = LocalLifecycleOwner.current
-exception:                     ^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/postit/PostIt.kt:219:151: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:         val ok = com.handytools.app.tools.studio.Reels.export(ctx, androidx.media3.transformer.Composition.Builder(listOf(androidx.media3.transformer.EditedMediaItemSequence(listOf(item)))).build(), out, progress)
-exception:                                                                                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/CodesToolScreen.kt:103:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
-exception:     val lifecycle = LocalLifecycleOwner.current
-exception:                     ^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/ConverterToolScreen.kt:286:63: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
-exception:         HPrimaryButton("Choose a file", icon = Icons.Outlined.InsertDriveFile) { pickOne.launch(arrayOf("*/*")) }
-exception:                                                               ^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/ConverterToolScreen.kt:478:37: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
-exception:                 Icon(Icons.Outlined.InsertDriveFile, null, Modifier.size(40.dp), tint = HandyColors.Accent)
-exception:                                     ^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/ConverterToolScreen.kt:527:37: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
-exception:                 Icon(Icons.Outlined.InsertDriveFile, null, Modifier.size(28.dp), tint = HandyColors.Accent)
-exception:                                     ^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FileOptionsScreen.kt:241:38: warning: 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
-exception:             OptionRow(Icons.Outlined.OpenInNew, "Open with another app", "Send it to an app made for it", Modifier.testTag("file-open-with")) { openExternally(ctx, u, m.mime) }
-exception:                                      ^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FileOptionsScreen.kt:269:34: warning: 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
-exception:         OptionRow(Icons.Outlined.OpenInNew, "Open with another app", "Send it to an app made for it", Modifier.testTag("file-open-with")) { openExternally(ctx, u, m.mime) }
-exception:                                  ^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FileOptionsScreen.kt:333:34: warning: 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
-exception:         OptionRow(Icons.Outlined.OpenInNew, "Open with another app", "Send it to an app made for it", Modifier.testTag("file-open-with")) { openExternally(ctx, u, m.mime) }
-exception:                                  ^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:243:108: warning: 'val Icons.Outlined.Article: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Article.
-exception:     FileViewer.Kind.TEXT, FileViewer.Kind.JSON, FileViewer.Kind.XML, FileViewer.Kind.CSV -> Icons.Outlined.Article
-exception:                                                                                                            ^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:244:45: warning: 'val Icons.Outlined.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.MenuBook.
-exception:     FileViewer.Kind.EBOOK -> Icons.Outlined.MenuBook
-exception:                                             ^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:246:28: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
-exception:     else -> Icons.Outlined.InsertDriveFile
-exception:                            ^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:585:103: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
-exception:                             else Icon(if (isVid(e.name)) Icons.Outlined.PlayArrow else Icons.Outlined.InsertDriveFile, null, tint = HandyColors.Accent, modifier = Modifier.size(28.dp))
-exception:                                                                                                       ^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:815:79: warning: 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
-exception:                 HPrimaryButton("Open with another app", icon = Icons.Outlined.OpenInNew) { openExternally(ctx, uri, m.mime) }
-exception:                                                                               ^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FlashlightToolScreen.kt:318:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
-exception:     val lifecycle = LocalLifecycleOwner.current
-exception:                     ^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/InstrumentsPanels.kt:373:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
-exception:     val lifecycle = LocalLifecycleOwner.current
-exception:                     ^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/ManyFiles.kt:172:202: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
-exception:                                 else Icon(when (kind) { Kind.AUDIO -> Icons.Outlined.AudioFile; Kind.VIDEO -> Icons.Outlined.PlayCircle; Kind.PDF -> Icons.Outlined.PictureAsPdf; else -> Icons.Outlined.InsertDriveFile },
-exception:                                                                                                                                                                                                          ^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/ManyFiles.kt:380:42: warning: 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
-exception:     j.id == "receipts" -> Icons.Outlined.ReceiptLong; "pdf" in j.id -> Icons.Outlined.PictureAsPdf; j.id.startsWith("smaller") -> Icons.Outlined.Compress; j.id == "location" -> Icons.Outlined.LocationOff
-exception:                                          ^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/ManyFiles.kt:488:42: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
-exception:                 OptionRow(Icons.Outlined.InsertDriveFile, meta?.name ?: u.lastPathSegment ?: I18n.t("File"), meta?.let { it.typeLabel + " · " + FileViewer.humanSize(it.size) } ?: "Open it and everything for it",
-exception:                                          ^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/MediaEngine.kt:131:32: warning: 'fun getLatLong(p0: FloatArray!): Boolean' is deprecated. Deprecated in Java.
-exception:             val gps = if (exif.getLatLong(ll)) "%.4f, %.4f".format(ll[0], ll[1]) else null
-exception:                                ^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/Pace.kt:312:45: warning: 'constructor(p0: EditedMediaItem, vararg p1: EditedMediaItem): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:             val whole = Composition.Builder(EditedMediaItemSequence(item)).setHdrMode(if (!v.hdr || way.hdr) Composition.HDR_MODE_KEEP_HDR else Composition.HDR_MODE_TONE_MAP_HDR_TO_SDR_USING_OPEN_GL).build()
-exception:                                             ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/ProCameraToolScreen.kt:134:1: warning: annotation 'androidx.camera.camera2.interop.ExperimentalCamera2Interop' is not annotated with '@RequiresOptIn'. '@OptIn' has no effect.
-exception: @OptIn(ExperimentalCamera2Interop::class)
-exception: ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/ProCameraToolScreen.kt:138:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
-exception:     val lifecycle = LocalLifecycleOwner.current
-exception:                     ^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/ProCameraToolScreen.kt:647:1: warning: annotation 'androidx.camera.camera2.interop.ExperimentalCamera2Interop' is not annotated with '@RequiresOptIn'. '@OptIn' has no effect.
-exception: @OptIn(ExperimentalCamera2Interop::class)
-exception: ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/QuickSortScreen.kt:280:33: warning: 'val Icons.Outlined.Undo: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Undo.
-exception:         RoundBtn(Icons.Outlined.Undo, I18n.t("Undo"), HandyColors.Accent, Modifier.testTag("quicksort-undo")) { onUndo() }
-exception:                                 ^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/SafetyToolScreen.kt:455:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
-exception:     val lifecycle = LocalLifecycleOwner.current
-exception:                     ^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/ScrubberToolScreen.kt:82:1: warning: annotation 'androidx.media3.common.util.UnstableApi' is not annotated with '@RequiresOptIn'. '@OptIn' has no effect.
-exception: @OptIn(UnstableApi::class)
-exception: ^^^^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/seeread/SeeReadScreen.kt:135:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
-exception:     val lifecycle = LocalLifecycleOwner.current
-exception:                     ^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/studio/CelebrateVideo.kt:210:63: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:         val ok = Reels.export(ctx, Composition.Builder(listOf(EditedMediaItemSequence(listOf(edited)))).build(), out, progress)
-exception:                                                               ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/studio/FunnyMaker.kt:119:67: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:             val ok = Reels.export(ctx, Composition.Builder(listOf(EditedMediaItemSequence(listOf(
-exception:                                                                   ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/studio/FunnyMaker.kt:169:13: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:             EditedMediaItemSequence(items),
-exception:             ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/studio/FunnyMaker.kt:170:13: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:             EditedMediaItemSequence(listOf(EditedMediaItem.Builder(MediaItem.fromUri(Uri.fromFile(music))).build())),
-exception:             ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/studio/Reels.kt:111:57: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:         val ok = export(ctx, Composition.Builder(listOf(EditedMediaItemSequence(listOf(edited)))).build(), out) { }
-exception:                                                         ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/studio/Reels.kt:147:54: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:         val composition = Composition.Builder(listOf(EditedMediaItemSequence(items), EditedMediaItemSequence(listOf(sound))))
-exception:                                                      ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/studio/Reels.kt:147:86: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:         val composition = Composition.Builder(listOf(EditedMediaItemSequence(items), EditedMediaItemSequence(listOf(sound))))
-exception:                                                                                      ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/studio/TrailerMaker.kt:166:63: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:         val ok = Reels.export(ctx, Composition.Builder(listOf(EditedMediaItemSequence(listOf(edited)))).build(), out) { }
-exception:                                                               ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/studio/TrailerMaker.kt:246:13: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:             EditedMediaItemSequence(items),
-exception:             ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/studio/TrailerMaker.kt:247:13: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:             EditedMediaItemSequence(listOf(EditedMediaItem.Builder(MediaItem.fromUri(Uri.fromFile(music))).build())),
-exception:             ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/studio/VideoEffects.kt:387:39: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:         val sequences = mutableListOf(EditedMediaItemSequence(listOf(edited)))
-exception:                                       ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/studio/VideoEffects.kt:391:26: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:             sequences += EditedMediaItemSequence(listOf(EditedMediaItem.Builder(clip).build()))
-exception:                          ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/vault/VaultScreen.kt:144:17: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
-exception:     val owner = LocalLifecycleOwner.current
-exception:                 ^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/vault/VaultScreen.kt:255:47: warning: 'val Icons.Outlined.Notes: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Notes.
-exception:                     ExampleRow(Icons.Outlined.Notes, "Door codes", "Garage 4471, side gate 2…")
-exception:                                               ^^^^^
-exception: app/src/main/java/com/handytools/app/tools/vault/VaultScreen.kt:410:85: warning: 'val Icons.Outlined.Notes: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Notes.
-exception:                 else Icon(when (item.kind) { VaultStore.Kind.NOTE -> Icons.Outlined.Notes; VaultStore.Kind.SECRET -> Icons.Outlined.Key
-exception:                                                                                     ^^^^^
-exception: app/src/main/java/com/handytools/app/ui/HomeScreen.kt:203:58: warning: 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
-exception:         tint = Color(0xFF0EA5E9), vicon = Icons.Outlined.ReceiptLong),
-exception:                                                          ^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/ui/HomeScreen.kt:235:58: warning: 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
-exception:         tint = Color(0xFFEA580C), vicon = Icons.Outlined.ReceiptLong),
-exception:                                                          ^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/ui/HomeScreen.kt:324:58: warning: 'val Icons.Outlined.FactCheck: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.FactCheck.
-exception:         tint = Color(0xFFEF4444), vicon = Icons.Outlined.FactCheck),
-exception:                                                          ^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/ui/HomeScreen.kt:360:58: warning: 'val Icons.Outlined.ListAlt: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ListAlt.
-exception:         tint = Color(0xFF0D9488), vicon = Icons.Outlined.ListAlt),
-exception:                                                          ^^^^^^^
-exception: app/src/main/java/com/handytools/app/ui/HomeTabsScreen.kt:274:35: warning: 'val Icons.Outlined.CallSplit: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.CallSplit.
-exception:     "billsplit" -> Icons.Outlined.CallSplit
-exception:                                   ^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/ui/HomeTabsScreen.kt:280:32: warning: 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
-exception:     "sorted" -> Icons.Outlined.ReceiptLong
-exception:                                ^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/ui/HomeTabsScreen.kt:317:17: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
-exception:     val owner = LocalLifecycleOwner.current
-exception:                 ^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/ui/HomeTabsScreen.kt:725:62: warning: 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
-exception:             "invoice" -> Color(0xFF0D9488) to Icons.Outlined.ReceiptLong
-exception:                                                              ^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/ui/ParityTools.kt:56:58: warning: 'val Icons.Outlined.EventNote: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.EventNote.
-exception:         tint = Color(0xFF22C55E), vicon = Icons.Outlined.EventNote),
-exception:                                                          ^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/ui/SettingsScreen.kt:163:37: warning: 'val Icons.Outlined.HelpOutline: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.HelpOutline.
-exception:                 Row2(Icons.Outlined.HelpOutline, 0xFFA855F7, t.t("Help and how-tos"), t.t("How Tenzy works, and all it does")) { helpOpen = true }
-exception:                                     ^^^^^^^^^^^
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/I18n.kt:31:84 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/OverlayBubble.kt:139:84 'static field SOFT_INPUT_ADJUST_RESIZE: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/audiolab/AudioLabScreen.kt:189:46 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/autoruns/ReadyToPost.kt:65:63 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/builder/PlanReader.kt:134:45 This synthetic property is based on the getter function 'fun isEmpty(): Boolean' from Kotlin. In the future, synthetic properties will be available only if the base getter function came from Java. Consider replacing this property access with a 'isEmpty()' function call.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/builder/VideoSteps.kt:69:76 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/builder/VideoSteps.kt:182:127 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/contacts/ContactStore.kt:78:37 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/contacts/ContactStore.kt:78:40 'static field CONTENT_ITEM_TYPE: String' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/measure/MeasureScreen.kt:208:21 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/menu/MenuScreen.kt:470:59 'constructor(p0: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/menu/MenuScreen.kt:474:161 'constructor(p0: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/planner/PlannerScreen.kt:310:169 'constructor(p0: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/postit/PostIt.kt:219:151 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/CodesToolScreen.kt:103:21 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/ConverterToolScreen.kt:286:63 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/ConverterToolScreen.kt:478:37 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/ConverterToolScreen.kt:527:37 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/FileOptionsScreen.kt:241:38 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/FileOptionsScreen.kt:269:34 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/FileOptionsScreen.kt:333:34 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:243:108 'val Icons.Outlined.Article: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Article.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:244:45 'val Icons.Outlined.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.MenuBook.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:246:28 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:585:103 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:815:79 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/FlashlightToolScreen.kt:318:21 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/InstrumentsPanels.kt:373:21 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/ManyFiles.kt:172:202 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/ManyFiles.kt:380:42 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/ManyFiles.kt:488:42 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/MediaEngine.kt:131:32 'fun getLatLong(p0: FloatArray!): Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/Pace.kt:312:45 'constructor(p0: EditedMediaItem, vararg p1: EditedMediaItem): EditedMediaItemSequence' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/ProCameraToolScreen.kt:134:1 Annotation 'androidx.camera.camera2.interop.ExperimentalCamera2Interop' is not annotated with '@RequiresOptIn'. '@OptIn' has no effect.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/ProCameraToolScreen.kt:138:21 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/ProCameraToolScreen.kt:647:1 Annotation 'androidx.camera.camera2.interop.ExperimentalCamera2Interop' is not annotated with '@RequiresOptIn'. '@OptIn' has no effect.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/QuickSortScreen.kt:280:33 'val Icons.Outlined.Undo: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Undo.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/SafetyToolScreen.kt:467:21 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/ScrubberToolScreen.kt:82:1 Annotation 'androidx.media3.common.util.UnstableApi' is not annotated with '@RequiresOptIn'. '@OptIn' has no effect.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/seeread/SeeReadScreen.kt:135:21 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/shield/ScamTalk.kt:67:87 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/shield/ScamTalk.kt:67:125 'constructor(p0: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/studio/CelebrateVideo.kt:210:63 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/studio/FunnyMaker.kt:119:67 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/studio/FunnyMaker.kt:169:13 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/studio/FunnyMaker.kt:170:13 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/studio/Reels.kt:111:57 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/studio/Reels.kt:147:54 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/studio/Reels.kt:147:86 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/studio/TrailerMaker.kt:166:63 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/studio/TrailerMaker.kt:246:13 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/studio/TrailerMaker.kt:247:13 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/studio/VideoEffects.kt:387:39 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/studio/VideoEffects.kt:391:26 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/vault/VaultScreen.kt:144:17 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/vault/VaultScreen.kt:255:47 'val Icons.Outlined.Notes: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Notes.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/vault/VaultScreen.kt:410:85 'val Icons.Outlined.Notes: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Notes.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/ui/HomeScreen.kt:203:58 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/ui/HomeScreen.kt:235:58 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/ui/HomeScreen.kt:324:58 'val Icons.Outlined.FactCheck: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.FactCheck.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/ui/HomeScreen.kt:360:58 'val Icons.Outlined.ListAlt: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ListAlt.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/ui/HomeTabsScreen.kt:274:35 'val Icons.Outlined.CallSplit: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.CallSplit.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/ui/HomeTabsScreen.kt:280:32 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/ui/HomeTabsScreen.kt:317:17 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/ui/HomeTabsScreen.kt:725:62 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/ui/ParityTools.kt:56:58 'val Icons.Outlined.EventNote: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.EventNote.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/ui/SettingsScreen.kt:163:37 'val Icons.Outlined.HelpOutline: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.HelpOutline.
 
 > Task :app:compileReleaseJavaWithJavac
 > Task :app:mergeReleaseGeneratedProguardFiles
@@ -1166,9 +332,9 @@ WARNING: R8: An error occurred when parsing kotlin metadata. This normally happe
 > Task :app:produceReleaseBundleIdeListingFile
 > Task :app:createReleaseBundleListingFileRedirect
 > Task :app:bundleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798231047957.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798232694034.json
 
-BUILD SUCCESSFUL in 9m 54s
+BUILD SUCCESSFUL in 10m 46s
 50 actionable tasks: 50 executed
 == release permissions
    android.permission.ACCESS_COARSE_LOCATION
@@ -1204,6 +370,6 @@ BUILD SUCCESSFUL in 9m 54s
 OK: no ads, no advertising ID, nothing undeclared
 OK: Medicine Reminders, Mood Diary and Sleep Sounds are in the bundle (2 code files) and its manifest, and the store text, privacy page and console guide say the same
   public static final boolean DEBUG = false;
-  public static final int VERSION_CODE = 700;
+  public static final int VERSION_CODE = 702;
   public static final boolean INTERNAL_UNLOCK = true;
 OK: Pro opens with a subscription, or on one phone for 14 days with the reviewers' code
