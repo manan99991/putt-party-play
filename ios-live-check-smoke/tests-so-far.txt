@@ -1,28 +1,26 @@
 Test Case '-[HandyToolsUITests.FreezeGateTests testColdLaunchToFirstPaintNeverHangs]' started.
-Test Case '-[HandyToolsUITests.FreezeGateTests testColdLaunchToFirstPaintNeverHangs]' passed (9.597 seconds).
+Test Case '-[HandyToolsUITests.FreezeGateTests testColdLaunchToFirstPaintNeverHangs]' passed (12.745 seconds).
 Test Case '-[HandyToolsUITests.FreezeGateTests testFileOptionsNeverFreezes]' started.
-Test Case '-[HandyToolsUITests.FreezeGateTests testFileOptionsNeverFreezes]' passed (10.086 seconds).
+Test Case '-[HandyToolsUITests.FreezeGateTests testFileOptionsNeverFreezes]' passed (11.155 seconds).
 Test Case '-[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes]' started.
-Test Case '-[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes]' passed (29.249 seconds).
+Test Case '-[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes]' passed (29.687 seconds).
 Test Case '-[HandyToolsUITests.FreezeGateTests testHomeNeverFreezes]' started.
-Test Case '-[HandyToolsUITests.FreezeGateTests testHomeNeverFreezes]' passed (8.510 seconds).
+Test Case '-[HandyToolsUITests.FreezeGateTests testHomeNeverFreezes]' passed (8.736 seconds).
 Test Case '-[HandyToolsUITests.FreezeGateTests testPhoneHubNeverFreezes]' started.
-Test Case '-[HandyToolsUITests.FreezeGateTests testPhoneHubNeverFreezes]' passed (9.467 seconds).
+Test Case '-[HandyToolsUITests.FreezeGateTests testPhoneHubNeverFreezes]' passed (9.681 seconds).
 Test Case '-[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze]' started.
-Test Case '-[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze]' passed (46.447 seconds).
+Test Case '-[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze]' passed (48.635 seconds).
 Test Case '-[HandyToolsUITests.NoInstantTimerTests testOpeningAToolNeverShowsATimerOrStuckSpinner]' started.
-Test Case '-[HandyToolsUITests.NoInstantTimerTests testOpeningAToolNeverShowsATimerOrStuckSpinner]' passed (149.289 seconds).
+Test Case '-[HandyToolsUITests.NoInstantTimerTests testOpeningAToolNeverShowsATimerOrStuckSpinner]' passed (152.007 seconds).
 Test Case '-[HandyToolsUITests.SendSheetTests testDuplicateRowsGoAndComeBack]' started.
-Test Case '-[HandyToolsUITests.SendSheetTests testDuplicateRowsGoAndComeBack]' passed (8.587 seconds).
+Test Case '-[HandyToolsUITests.SendSheetTests testDuplicateRowsGoAndComeBack]' passed (8.817 seconds).
 Test Case '-[HandyToolsUITests.SendSheetTests testFromAReceiptJustAdded]' started.
-Test Case '-[HandyToolsUITests.SendSheetTests testFromAReceiptJustAdded]' passed (47.777 seconds).
+Test Case '-[HandyToolsUITests.SendSheetTests testFromAReceiptJustAdded]' passed (48.306 seconds).
 Test Case '-[HandyToolsUITests.SendSheetTests testFromItsOwnPage]' started.
-Test Case '-[HandyToolsUITests.SendSheetTests testFromItsOwnPage]' passed (26.195 seconds).
+Test Case '-[HandyToolsUITests.SendSheetTests testFromItsOwnPage]' passed (27.733 seconds).
 Test Case '-[HandyToolsUITests.SendSheetTests testFromMyStuff]' started.
-Test Case '-[HandyToolsUITests.SendSheetTests testFromMyStuff]' passed (34.741 seconds).
+Test Case '-[HandyToolsUITests.SendSheetTests testFromMyStuff]' passed (36.629 seconds).
 Test Case '-[HandyToolsUITests.SendSheetTests testFromMyTools]' started.
 /Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/SendSheetTests.swift:31: error: -[HandyToolsUITests.SendSheetTests testFromMyTools] : XCTAssertTrue failed - it didn't close, or another one was under it (My tools)
-Test Case '-[HandyToolsUITests.SendSheetTests testFromMyTools]' failed (67.786 seconds).
+Test Case '-[HandyToolsUITests.SendSheetTests testFromMyTools]' failed (75.801 seconds).
 Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart1]' started.
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart1]' passed (77.416 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart2]' started.
