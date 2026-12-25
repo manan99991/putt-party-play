@@ -1,35 +1,4 @@
-commit 53d65ecaa4449bab521754556b718c43f1860f85 run 51814584689 (still running, 16:53:57)
-Test Case '-[HandyToolsTests.BatchRunTests testTwoAtATimeInOrderAndNeverBackwards]' passed (0.078 seconds).
-	 Executed 3 tests, with 0 failures (0 unexpected) in 0.323 (0.324) seconds
-Test Case '-[HandyToolsTests.BigFileTests testAGiantPhotoOpensUprightAndSmall]' started.
-UPG|giant photo|2586 KB file|opened at 6000x7000|peak +192 MB
-Test Case '-[HandyToolsTests.BigFileTests testAGiantPhotoOpensUprightAndSmall]' passed (0.789 seconds).
-Test Case '-[HandyToolsTests.BigFileTests testAnOrdinaryPhotoIsOpenedAsItIs]' started.
-Test Case '-[HandyToolsTests.BigFileTests testAnOrdinaryPhotoIsOpenedAsItIs]' passed (0.020 seconds).
-Test Case '-[HandyToolsTests.BigFileTests testATurnedPhotoStaysTheRightWayUp]' started.
-Test Case '-[HandyToolsTests.BigFileTests testATurnedPhotoStaysTheRightWayUp]' passed (0.063 seconds).
-Test Case '-[HandyToolsTests.BigFileTests testReadyMadeToolsTakeABooksWorthOfText]' started.
-UPG|big file|tidy-text|0.1 s|peak 279 MB
-UPG|big file|short-summary|9.9 s|peak 312 MB
-UPG|big file|links-and-numbers|0.1 s|peak 286 MB
-UPG|big file|scam-check|2.9 s|peak 281 MB
-UPG|big file|text-to-qr|0.1 s|peak 285 MB
-UPG|big file|text-to-qr|said: invalid("That\'s too long for one QR code. Shorten it to about 1,000 letters, or make a page with the text and link to it.")
-Test Case '-[HandyToolsTests.BigFileTests testReadyMadeToolsTakeABooksWorthOfText]' passed (13.063 seconds).
-Test Case '-[HandyToolsTests.BigFileTests testReadyMadeToolsTakeAGiantPhoto]' started.
-UPG|big file|photo-under-2mb|0.4 s|peak 728 MB
-UPG|big file|safe-to-share|0.1 s|peak 441 MB
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-UPG|big file|photo-to-pdf|5.1 s|peak 586 MB
-UPG|big file|photo-sketch|1.3 s|peak 869 MB
-Test Case '-[HandyToolsTests.BigFileTests testReadyMadeToolsTakeAGiantPhoto]' passed (7.105 seconds).
+commit 53d65ecaa4449bab521754556b718c43f1860f85 run 51814584689 (still running, 16:56:59)
 Test Case '-[HandyToolsTests.BigFileTests testReadyMadeToolsTakeALongPDF]' started.
 UPG|big file|pdf-email|0.0 s|peak 418 MB
 UPG|big file|pdf-first-page|0.0 s|peak 418 MB
@@ -1499,3 +1468,34 @@ Test Case '-[HandyToolsUITests.FreshEyesUITests testOpenWithAPasswordPDF]' passe
 Test Case '-[HandyToolsUITests.FreshEyesUITests testShareAPasswordPDF]' started.
 Test Case '-[HandyToolsUITests.FreshEyesUITests testShareAPasswordPDF]' passed (16.928 seconds).
 Test Case '-[HandyToolsUITests.FreshEyesUITests testThePasswordQuestionWaitsForIPhonesOwn]' started.
+Test Case '-[HandyToolsUITests.FreshEyesUITests testThePasswordQuestionWaitsForIPhonesOwn]' skipped (20.510 seconds).
+Test Case '-[HandyToolsUITests.FreshEyesUITests testWarrantyAsksForAMissingDate]' started.
+Test Case '-[HandyToolsUITests.FreshEyesUITests testWarrantyAsksForAMissingDate]' passed (8.703 seconds).
+	 Executed 6 tests, with 1 test skipped and 0 failures (0 unexpected) in 89.816 (89.823) seconds
+Test Case '-[HandyToolsUITests.KeptWorkUITests testAPDFTurnedIntoPhotosIsThereAfterBack]' started.
+Test Case '-[HandyToolsUITests.KeptWorkUITests testAPDFTurnedIntoPhotosIsThereAfterBack]' passed (19.492 seconds).
+Test Case '-[HandyToolsUITests.KeptWorkUITests testAPhotoFixedIsThereAfterBack]' started.
+Test Case '-[HandyToolsUITests.KeptWorkUITests testAPhotoFixedIsThereAfterBack]' passed (19.298 seconds).
+Test Case '-[HandyToolsUITests.KeptWorkUITests testAPhotoThatCouldntBeCheckedIsNeverCalledClean]' started.
+Test Case '-[HandyToolsUITests.KeptWorkUITests testAPhotoThatCouldntBeCheckedIsNeverCalledClean]' passed (13.133 seconds).
+Test Case '-[HandyToolsUITests.KeptWorkUITests testRedactBoxesAreStillThereAfterBack]' started.
+Test Case '-[HandyToolsUITests.KeptWorkUITests testRedactBoxesAreStillThereAfterBack]' passed (19.022 seconds).
+	 Executed 4 tests, with 0 failures (0 unexpected) in 70.945 (70.949) seconds
+Test Case '-[HandyToolsUITests.ManyReceiptsUITests testAlert]' started.
+Test Case '-[HandyToolsUITests.ManyReceiptsUITests testAlert]' passed (12.902 seconds).
+Test Case '-[HandyToolsUITests.ManyReceiptsUITests testDrop]' started.
+Test Case '-[HandyToolsUITests.ManyReceiptsUITests testDrop]' passed (12.926 seconds).
+Test Case '-[HandyToolsUITests.ManyReceiptsUITests testOpenIn]' started.
+Test Case '-[HandyToolsUITests.ManyReceiptsUITests testOpenIn]' passed (18.073 seconds).
+Test Case '-[HandyToolsUITests.ManyReceiptsUITests testPicturesOfTheJourney]' started.
+Test Case '-[HandyToolsUITests.ManyReceiptsUITests testPicturesOfTheJourney]' skipped (0.062 seconds).
+Test Case '-[HandyToolsUITests.ManyReceiptsUITests testShareSheet]' started.
+Test Case '-[HandyToolsUITests.ManyReceiptsUITests testShareSheet]' passed (18.017 seconds).
+	 Executed 5 tests, with 1 test skipped and 0 failures (0 unexpected) in 61.981 (61.986) seconds
+Test Case '-[HandyToolsUITests.PurchaseScreenTests testSettingsOpensThePurchaseScreen]' started.
+Test Case '-[HandyToolsUITests.PurchaseScreenTests testSettingsOpensThePurchaseScreen]' passed (8.659 seconds).
+Test Case '-[HandyToolsUITests.PurchaseScreenTests testThePurchaseScreenIsWholeUprightAndOnItsSide]' started.
+Test Case '-[HandyToolsUITests.PurchaseScreenTests testThePurchaseScreenIsWholeUprightAndOnItsSide]' passed (12.172 seconds).
+	 Executed 2 tests, with 0 failures (0 unexpected) in 20.830 (20.833) seconds
+	 Executed 17 tests, with 2 tests skipped and 0 failures (0 unexpected) in 243.572 (243.595) seconds
+	 Executed 17 tests, with 2 tests skipped and 0 failures (0 unexpected) in 243.572 (243.597) seconds
