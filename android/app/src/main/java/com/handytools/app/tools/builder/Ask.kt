@@ -68,3 +68,22 @@ object Ask {
     /** The "Tell the developer" e-mail body: what was asked and what isn't in Tenzy yet. */
     fun tellBody(asked: String, missing: List<String>): String = "I asked Tenzy: $asked\n\nWhat it can't do yet: " + (if (missing.isEmpty()) "(the whole request)" else missing.joinToString(", "))
 }
+
+/**
+ * On a phone with Gemini Nano (OnDeviceAI), the model looks at the few tools Tenzy found and says which fits the words best. It only reorders those
+ * few: it never adds a tool and never overrules a tool the rules are sure of. On any other phone, or when it's slow or unsure, the order stays.
+ * The same as the iPhone's Ask.judge. [standIn] lets tests play the model.
+ */
+object AskJudge {
+    @Volatile var standIn: (suspend (String, List<String>) -> Int?)? = null
+    suspend fun judge(request: String, ids: List<String>): List<String> {
+        if (ids.size < 2) return ids
+        val names = ids.map { id -> com.handytools.app.ui.SEARCHABLE.firstOrNull { it.route == id }?.let { "${com.handytools.app.ui.HomeShelves.jobName(id) ?: it.name}: ${it.blurb}" } ?: id }
+        val pick = standIn?.invoke(request, names) ?: com.handytools.app.tools.ai.OnDeviceAI.ask(
+            "You pick the one app tool that best does what a person asked. Answer with the number only.",
+            "They asked: ${request.take(300)}\n\nTools:\n" + names.mapIndexed { i, n -> "${i + 1}. $n" }.joinToString("\n") + "\n\nNumber:", 4_000)
+            ?.firstOrNull { it.isDigit() }?.digitToInt()?.minus(1)
+        if (pick == null || pick !in ids.indices || pick == 0) return ids
+        return listOf(ids[pick]) + ids.filterIndexed { i, _ -> i != pick }
+    }
+}

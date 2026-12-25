@@ -69,4 +69,13 @@ class AskTest {
         File("build").mkdirs(); File("build/ask-agree.txt").writeText("agree: ${n - differ.size}/$n\n" + differ.joinToString("\n") + "\n")
         assertEquals(emptyList<String>(), differ)
     }
+
+    /** The phone's model only reorders the few tools found, never adds one. */
+    @Test fun theModelOnlyReorders() = kotlinx.coroutines.runBlocking {
+        AskJudge.standIn = { _, n -> if (n.size > 1) 1 else null }
+        assertEquals(listOf("media", "gifmaker", "docs"), AskJudge.judge("x", listOf("gifmaker", "media", "docs")))
+        AskJudge.standIn = { _, _ -> 7 }
+        assertEquals(listOf("gifmaker", "media"), AskJudge.judge("x", listOf("gifmaker", "media")))
+        AskJudge.standIn = null
+    }
 }

@@ -219,7 +219,9 @@ fun BuilderScreen() {
         nothing = said is Describe.Said.None
         when (said) {
             is Describe.Said.Ask -> { note = null; question = said }
-            is Describe.Said.Own -> { note = null; offer = PlanCheck.BuiltIn(said.route); orSteps = said.steps; alsoNear = here(said.near); offerNot = if (said.not.isEmpty()) null else com.handytools.app.I18n.fmt("Not included: %@.", said.not.joinToString(", ") { com.handytools.app.I18n.t(it) }) }
+            is Describe.Said.Own -> { note = null; offer = PlanCheck.BuiltIn(said.route); orSteps = said.steps; alsoNear = here(said.near)
+                // The phone's own model may put the other tools in a better order (never the tool itself); nothing changes without one.
+                if (said.near.size >= 2) { val asked = ask; scope.launch { val j = AskJudge.judge(asked, said.near); if (ask == asked && j != said.near) alsoNear = here(j) } }; offerNot = if (said.not.isEmpty()) null else com.handytools.app.I18n.fmt("Not included: %@.", said.not.joinToString(", ") { com.handytools.app.I18n.t(it) }) }
             is Describe.Said.Plan -> {
                 note = null
                 planHint = when {

@@ -29,7 +29,9 @@ object Describe {
         val r = rules(ask0, answered, without)
         // The words say what not to do ("don't", "without", "keep", in any of the nine languages), and that isn't part of a step's own request:
         // a plan could do the very thing that was ruled out, so it's asked first. What is picked here is read as an answer.
-        if (!answered && without == null && r is Said.Plan && SafetyGate.shouldAsk(ask0, SafetyGate.ids(r.chain))) {
+        // The full next-update gate (OwnPlan.ask on tenzy-safety-next): the word lists, or the learned "limits or forbids" check when it's on board.
+        val limits = SafetyLimits.fired(ask0)
+        if (!answered && without == null && r is Said.Plan && (SafetyGate.shouldAsk(ask0, SafetyGate.ids(r.chain)) || limits)) {
             val c = r.chain; val off = SafetyGate.blocked(ask0, SafetyGate.ids(c))
             val ends = mapOf("mail" to ">email", "message" to ">message", "whatsapp" to ">whatsapp")
             val rest = c.copy(steps = c.steps.filter { it.block.id !in off }, finish = c.finish?.takeIf { ends[it.kind] !in off },
@@ -45,6 +47,10 @@ object Describe {
                     plans = listOf(I18n.f("Yes: %@", c.name.ifBlank { I18n.t("show me the steps") }) to r, I18n.t("Keep it as it is") to null), neutral = true)
                 if (rest.problem() == null) choices += I18n.f("Leave out: %@", gone.joinToString(", ")) to Said.Plan(rest.copy(name = ChainPlanner.named(rest)), false, r.not, r.elsewhere, r.unlocks, r.near, r.more)
                 choices += I18n.f("Do it all, also: %@", gone.joinToString(", ")) to r
+            } else if (limits || SafetyGate.touches(ask0, SafetyGate.ids(c))) {
+                // A not/keep/without word near a planned step's topic, or the learned check: no choice is highlighted.
+                return Said.Ask(I18n.t("Check this before Tenzy goes on"), I18n.f("Yes: %@", c.name.ifBlank { I18n.t("show me the steps") }) to ask0,
+                    plans = listOf(I18n.f("Yes: %@", c.name.ifBlank { I18n.t("show me the steps") }) to r, I18n.t("Keep it as it is") to null), neutral = true)
             } else choices += I18n.f("Yes: %@", c.name.ifBlank { I18n.t("show me the steps") }) to r
             return Said.Ask(I18n.t("Check this before Tenzy goes on"), choices.first().first to ask0, plans = choices)
         }
@@ -274,4 +280,11 @@ internal fun defaults(b: Block): Map<String, String> = when (b) {
     Block.ART_FILTER -> mapOf("style" to "sketch"); Block.VOICE_CHANGE -> mapOf("voice" to "chipmunk")
     Block.POST_TO -> mapOf("platform" to "tiktok"); Block.VIDEO_CELEBRATE -> mapOf("theme" to "", "text" to "")
     else -> emptyMap()
+}
+
+/** The learned "limits or forbids something" check (tenzy-safety-next 2a9bd1fe9; OwnPlan.ask = word lists OR this). It needs the from-zero reader's
+ *  numbers; until they ship in the app [check] is null and only the word lists decide. The same as the iPhone's SafetyLimits. */
+object SafetyLimits {
+    @Volatile var check: ((String) -> Boolean)? = null
+    fun fired(words: String): Boolean = check?.invoke(words) ?: false
 }
