@@ -66,6 +66,8 @@ fun PdfSearchableScreen() {
     var result by page.keep("result") { mutableStateOf<File?>(null) }
     var found by page.keep("found") { mutableStateOf("") }
     var words by page.keep("words") { mutableStateOf(0) }
+    var added by page.keep("added") { mutableStateOf(0) }
+    var left by page.keep("left") { mutableStateOf(0) }
     var note by page.keep("note") { mutableStateOf<String?>(null) }
 
     page.hold { com.handytools.app.tools.KeptPage.Made(listOfNotNull(result)) }
@@ -74,8 +76,9 @@ fun PdfSearchableScreen() {
         val r = result; val s = src
         when {
             r != null -> {
-                Text(I18n.t("Searchable now") + " — $words " + I18n.t("words found"), fontSize = 13.sp, color = Color(0xFF22C55E))
-                Text(I18n.t("Here's the text it can now find and copy:"), fontSize = 13.sp, color = Handy.palette.textSecondary)
+                Text(if (added == 0 && left > 0) I18n.t("Every word can be found already, so nothing was changed.") else I18n.t("Searchable now") + " — $words " + I18n.t("words found"), fontSize = 13.sp, color = Color(0xFF22C55E), modifier = Modifier.testTag("search-done"))
+                if (left > 0 && added > 0) Text(I18n.f("%d pages had their words already and were left as they were.", left), fontSize = 12.sp, color = Handy.palette.textSecondary)
+                Text(I18n.t("The pages look exactly as before. Here's the text it can now find and copy:"), fontSize = 13.sp, color = Handy.palette.textSecondary)
                 Spacer(Modifier.height(6.dp))
                 Box(Modifier.fillMaxWidth().heightIn(max = 220.dp).clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surface)
                     .border(1.dp, Handy.palette.border, RoundedCornerShape(12.dp)).verticalScroll(rememberScrollState()).padding(12.dp)) {
@@ -110,7 +113,7 @@ fun PdfSearchableScreen() {
                 first?.let { Image(remember(it) { it.asImageBitmap() }, I18n.t("Preview"), contentScale = ContentScale.Fit,
                     modifier = Modifier.fillMaxWidth().heightIn(max = 280.dp).clip(RoundedCornerShape(10.dp)).border(1.dp, Handy.palette.border, RoundedCornerShape(10.dp))) }
                 Text("$count " + I18n.t(if (count == 1) "page" else "pages"), fontSize = 12.sp, color = Handy.palette.textSecondary)
-                if (already) Text(I18n.t("This PDF already has searchable text. Pages that have words are left as they are; only picture pages are read."),
+                if (already) Text(I18n.t("This PDF already has searchable text. Tenzy reads every page again and adds only what is missing."),
                     fontSize = 13.sp, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = 6.dp))
                 note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = com.handytools.app.ui.HandyColors.Danger) }
                 Spacer(Modifier.height(12.dp))
@@ -119,11 +122,13 @@ fun PdfSearchableScreen() {
                     working = true; done = 0; started = System.currentTimeMillis(); note = null
                     page.long {
                         val out = PdfCore.out(ctx, safeBase(name) + " (searchable).pdf")
-                        val added = withContext(Dispatchers.IO) { PdfMarkup.searchable(ctx, s, out) { d, _ -> done = d } }
-                        if (added == null) { working = false; note = I18n.t("Couldn't read that PDF — try again."); return@long }
+                        var kept = 0
+                        val made = withContext(Dispatchers.IO) { PdfMarkup.searchable(ctx, s, out, every = already, left = { kept = it }) { d, _ -> done = d } }
+                        if (made == null) { working = false; note = I18n.t("Couldn't read that PDF — try again."); return@long }
                         // Preview what the REAL output can now find.
                         val text = withContext(Dispatchers.IO) { PdfMarkup.text(ctx, out) }
                         found = text.take(4000) + if (text.length > 4000) "…" else ""; words = Searchable.words(text)
+                        added = made; left = kept
                         working = false; result = out
                     }
                 }

@@ -242,6 +242,18 @@ object PdfSecure {
         }
     }.getOrNull()
 
+    /** The same protection on each file, each read back: one whose lock didn't take is never handed over as protected (null). */
+    fun same(ctx: Context, files: List<Pair<String, File>>, p: PdfSecureRules.Protection, progress: (Int, Int) -> Unit = { _, _ -> }): List<Pair<String, File?>> =
+        files.mapIndexed { i, (name, f) ->
+            val base = name.replace(Regex("[/\\\\:]"), "-").take(50).ifBlank { "Document" }
+            val out = PdfCore.out(ctx, "$base (protected).pdf")
+            val pages = runCatching { PdfCore.init(ctx); PDDocument.load(f).use { it.numberOfPages } }.getOrNull()
+            val ok = pages != null && apply(ctx, f, out, p)
+            val c = if (ok) check(ctx, out, p.openPassword, p.watermark) else null
+            progress(i + 1, files.size)
+            name to out.takeIf { c != null && c.pages == pages && (p.openPassword.isEmpty() || (!c.opensWithoutPassword && c.passwordOpens)) }
+        }
+
     fun isLocked(ctx: Context, f: File): Boolean = runCatching { PdfCore.init(ctx); PDDocument.load(f).use { false } }.getOrElse { it is InvalidPasswordException }
 
     /** Null = wrong password; false = another problem. */

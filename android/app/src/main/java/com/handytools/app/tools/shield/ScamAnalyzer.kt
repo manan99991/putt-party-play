@@ -19,7 +19,7 @@ object ScamAnalyzer {
     }
 
     data class LinkCheck(val url: String, val host: String, val issues: List<String>, /** The same in English, for the rules that read them. */ val english: List<String> = issues)
-    data class Report(val score: Int, val verdict: Verdict, val findings: List<Finding>, val links: List<LinkCheck>)
+    data class Report(val score: Int, val verdict: Verdict, val findings: List<Finding>, val links: List<LinkCheck>, val senders: List<ScamTalk.Sender> = emptyList())
 
     private fun hit(lower: String, patterns: List<String>): List<String> =
         patterns.filter { Regex(it).containsMatchIn(lower) }
@@ -369,6 +369,11 @@ object ScamAnalyzer {
             }
         }
 
+        // 9b. who it says to call or write to
+        val from = ScamTalk.senders(text, claims = brands.isNotEmpty() && (urgency.isNotEmpty() || creds.isNotEmpty() || railHit || fakeCharge.isNotEmpty() || linkAsk))
+        from.firstOrNull { it.bad && it.isEmail }?.let { f.add(Finding("The address doesn't fit who it says it is", it.value + ": " + it.note, 3)) }
+        from.firstOrNull { it.bad && !it.isEmail }?.let { f.add(Finding("The number doesn't fit who it says it is", it.value + ": " + it.note, 2)) }
+
         // 10. spelling / shouting (mild)
         val caps = text.count { it.isUpperCase() }
         val letters = text.count { it.isLetter() }
@@ -380,7 +385,7 @@ object ScamAnalyzer {
 
         // Corroboration: real scams stack several signals. A lone soft keyword should not alarm.
         val strongTitles = setOf(
-            "Asks for an untraceable payment", "Tells you to keep it secret",
+            "The address doesn't fit who it says it is", "Asks for an untraceable payment", "Tells you to keep it secret",
             "Wants remote access or an install", "Wants a code, password or personal details",
             "Link looks wrong", "Threatens you with legal trouble",
             "Job offer that's too good to be true", com.handytools.app.I18n.t("Sender's address is faked"),
@@ -397,12 +402,12 @@ object ScamAnalyzer {
         if (f.any { it.weight >= 4 }) score = maxOf(score, 70)
         if (f.size == 1 && f[0].title == "Wrong-number opener") score = maxOf(score, 30)
         val verdict = if (score >= 55) Verdict.LIKELY_SCAM else if (score >= 30) Verdict.SUSPICIOUS else Verdict.LOW_RISK
-        return Report(score, verdict, f.sortedByDescending { it.weight }, links)
+        return Report(score, verdict, f.sortedByDescending { it.weight }, links, from)
     }
 
     // MARK: links
 
-    private val trustedBrands = listOf(
+    internal val trustedBrands = listOf(
         "paypal", "apple", "amazon", "microsoft", "google", "netflix", "chase", "wellsfargo",
         "barclays", "hsbc", "usps", "fedex", "ups", "dhl", "irs", "coinbase", "facebook",
         "instagram", "whatsapp",
@@ -418,7 +423,7 @@ object ScamAnalyzer {
     )
     // Registrable domains genuinely owned by a trusted brand (or common infrastructure), so a legitimate
     // subdomain like fonts.googleapis.com is never cried wolf over as a "look-alike".
-    private val legitDomains = setOf(
+    internal val legitDomains = setOf(
         "google.com", "googleapis.com", "gstatic.com", "withgoogle.com", "youtube.com", "ggpht.com", "goo.gl",
         "apple.com", "icloud.com", "mzstatic.com", "itunes.com", "cdn-apple.com",
         "amazon.com", "amazonaws.com", "media-amazon.com", "ssl-images-amazon.com", "primevideo.com",

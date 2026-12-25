@@ -134,7 +134,7 @@ object DayPlan {
         if (lines.isEmpty() && text.isNotBlank() && !isStateLine(text)) lines = listOf(text)
         var steps = lines.map { line ->
             val k = kind(line)
-            Step(title = tidy(line), kind = k, minutes = minutes(k, detail, energy), feel = feel(k), substeps = substeps(k), items = items(line),
+            Step(title = tidy(line), kind = k, minutes = length(line) ?: minutes(k, detail, energy), feel = feel(k), substeps = substeps(k), items = items(line),
                 tripMinutes = if (k.needsTrip) tripMinutes * 2 else 0, fixedAt = clock(line, start))
         }.toMutableList()
         if (HealthTools.ON && sit.unwell) {
@@ -245,6 +245,38 @@ object DayPlan {
         if (d.isBefore(start.minusMinutes(1))) d = d.plusDays(1)
         return d
     }
+
+    /** "45 min", "2 hours", "1h 30m", "half an hour" in a line: how long it takes. "In 20 minutes" and "every hour" aren't lengths. Pure. */
+    fun length(line: String): Int? {
+        val l = line.lowercase(); fun has(p: String) = Regex(p).containsMatchIn(l)
+        if (has("""\b(in|within|every) (an?|\d+) ?(h|hr|hour|m|min|minute)s?\b""")) return null
+        if (has("""\bhalf an hour\b""")) return 30
+        if (has("""\b(an|one) hour and a half\b""")) return 90
+        if (has("""\b(for )?an hour\b""")) return 60
+        val m = Regex("""\b(\d+(?:[.,]5)?)\s?(?:h|hrs?|hours?)(?:\s?(?:and )?(\d{1,2})\s?(?:m|min|mins|minutes)?)?\b|\b(\d{1,3})\s?(?:m|min|mins|minutes)\b""").find(l) ?: return null
+        val part = m.value; val nums = part.replace(',', '.').split(Regex("[^0-9.]+")).filter { it.isNotEmpty() && it != "." }.mapNotNull { it.toDoubleOrNull() }
+        val a = nums.firstOrNull() ?: return null
+        val mins = if (Regex("""\d\s?h""").containsMatchIn(part)) (a * 60 + (nums.getOrNull(1) ?: 0.0)).toInt() else a.toInt()
+        return if (mins in 1..720) mins else null
+    }
+    /** How long a step takes, set by hand (5 minutes to 12 hours); what comes after moves along. */
+    fun setLength(p: Plan, id: String, minutes: Int): Plan {
+        if (p.steps.none { it.id == id }) return p
+        val q = p.copy(steps = p.steps.map { if (it.id == id) it.copy(minutes = minutes.coerceIn(5, 720)) else it })
+        return retime(q, q.remaining.minOfOrNull { it.start } ?: q.startAt)
+    }
+    /** The step a "−" or "+" gives: 5 minutes, 15 above an hour. */
+    fun nudge(minutes: Int, more: Boolean): Int = if (more) minutes + if (minutes >= 60) 15 else 5 else minutes - if (minutes > 60) 15 else 5
+    /** Minutes with nothing planned before a step (shown when 10 or more). */
+    fun free(before: Step, p: Plan): Int? {
+        val i = p.steps.indexOfFirst { it.id == before.id }
+        if (i <= 0 || p.steps[i].status == Status.SKIPPED) return null
+        val was = p.steps.take(i).lastOrNull { it.status != Status.SKIPPED && it.status != Status.DONE } ?: return null
+        val m = java.time.Duration.between(was.end, before.start).toMinutes().toInt(); return if (m >= 10) m else null
+    }
+    /** What goes into the calendar: every step still to do, at its time. Rests stay out. */
+    fun events(p: Plan): List<Triple<String, Pair<LocalDateTime, LocalDateTime>, String>> =
+        p.remaining.filter { !it.isRest }.map { Triple(it.title, it.start to it.end, it.items.joinToString("\n") { i -> "• $i" }) }
 
     fun markDone(p: Plan, id: String, now: LocalDateTime) = retime(p.copy(steps = p.steps.map { if (it.id == id) it.copy(status = Status.DONE) else it }), now)
     fun skip(p: Plan, id: String, now: LocalDateTime) = retime(p.copy(steps = p.steps.map { if (it.id == id) it.copy(status = Status.SKIPPED) else it }), now)

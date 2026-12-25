@@ -13,7 +13,8 @@ object SortedEngine {
         val bill = com.handytools.app.tools.receipts.BillRules.read(text, today)
         val due = bill?.due?.let { Date.from(it.atStartOfDay(java.time.ZoneId.systemDefault()).toInstant()) } ?: keyDate(text, today)
         val sign = Regex("[$£€₹]").find(text)?.value.orEmpty()
-        val amount = bill?.amount?.let { sign + String.format(Locale.US, "%,.2f", it) } ?: amount(text)
+        // Written as the bill prints it, in its own currency (24 Dec: "1.234,56 €", "R$ 89,90", "CHF 40").
+        val amount = bill?.amount?.let { v -> BillMoney.all(text).firstOrNull { a -> BillMoney.split(a)?.second?.let { kotlin.math.abs(it - v) < 0.005 } == true } ?: (sign + String.format(Locale.US, "%,.2f", v)) } ?: amount(text)
         val summary = when {
             due != null && amount != null -> "Looks like something to pay by the date below — check the amount and the deadline."
             due != null -> "There's a date on this — add it to your calendar below."
@@ -22,18 +23,8 @@ object SortedEngine {
         return Parsed(if (bill != null) "Bill" else guessKind(text), if (bill != null && bill.from.isNotEmpty()) bill.from else titleGuess(text), amount, due, summary)
     }
 
-    private val amountRe = Pattern.compile("[\\$£€]\\s?\\d[\\d,]*(?:\\.\\d{2})?")
-    fun amount(text: String): String? {
-        val m = amountRe.matcher(text)
-        var best: String? = null
-        var bestVal = -1.0
-        while (m.find()) {
-            val s = m.group()
-            val v = s.filter { it.isDigit() || it == '.' }.toDoubleOrNull() ?: 0.0
-            if (v > bestVal) { bestVal = v; best = s }
-        }
-        return best
-    }
+    /** The biggest amount printed with a currency, as printed. */
+    fun amount(text: String): String? = BillMoney.all(text).maxByOrNull { BillMoney.split(it)?.second ?: 0.0 }
 
     /** The day the paper is about, with its time when one is printed beside it: see [com.handytools.app.tools.receipts.PaperDates.key]. */
     fun keyDate(text: String, today: java.time.LocalDate = java.time.LocalDate.now()): Date? = com.handytools.app.tools.receipts.PaperDates.key(text, today)

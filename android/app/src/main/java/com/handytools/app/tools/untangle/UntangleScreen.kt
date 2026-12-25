@@ -301,6 +301,16 @@ fun UntangleScreen() {
             // ---- Steps
             val current = p.remaining.firstOrNull()?.id
             p.steps.forEach { st ->
+                DayPlan.free(st, p)?.let { m -> Text(I18n.f("Free: %@", DayPlan.cardDuration(m)), fontSize = 12.sp, color = HandyColors.Accent, modifier = Modifier.testTag("untangle-free")) }
+                if (!st.isRest && (st.status == DayPlan.Status.TODO || st.status == DayPlan.Status.DOING)) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    TextButton({ update { DayPlan.setLength(it, st.id, DayPlan.nudge(st.minutes, false)) } }, enabled = st.minutes > 5, modifier = Modifier.testTag("untangle-less")) { Text("−", color = HandyColors.Accent) }
+                    Text(DayPlan.cardDuration(st.minutes), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurface)
+                    TextButton({ update { DayPlan.setLength(it, st.id, DayPlan.nudge(st.minutes, true)) } }, enabled = st.minutes < 720, modifier = Modifier.testTag("untangle-more")) { Text("+", color = HandyColors.Accent) }
+                    if (st.fixedAt == null) {
+                        TextButton({ update { DayPlan.move(it, st.id, true, LocalDateTime.now()) } }) { Text("↑", color = Handy.palette.textSecondary) }
+                        TextButton({ update { DayPlan.move(it, st.id, false, LocalDateTime.now()) } }) { Text("↓", color = Handy.palette.textSecondary) }
+                    }
+                }
                 StepCard(st, st.id == current, st.id in expanded,
                     onToggle = { expanded = if (st.id in expanded) expanded - st.id else expanded + st.id },
                     onDone = { update { DayPlan.markDone(it, st.id, LocalDateTime.now()) } },

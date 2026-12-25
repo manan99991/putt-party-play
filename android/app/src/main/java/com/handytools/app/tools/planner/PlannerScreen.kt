@@ -106,11 +106,14 @@ object PlannerStore {
     private fun one(o: JSONObject) =
                 Entry(o.getString("id"), o.getString("text"), o.optString("list"), o.optBoolean("done"),
                     o.optString("due").takeIf { it.isNotEmpty() }?.let { LocalDateTime.parse(it) }, o.optBoolean("hasTime"),
-                    o.optString("person").takeIf { it.isNotEmpty() }, o.optString("place"), o.optBoolean("isEvent"), o.optString("source"))
+                    o.optString("person").takeIf { it.isNotEmpty() }, o.optString("place"), o.optBoolean("isEvent"), o.optString("source"),
+                    o.optString("repeats").takeIf { it.isNotEmpty() }?.let { r -> runCatching { PlannerLogic.Repeats.valueOf(r) }.getOrNull() },
+                    if (o.has("reminds")) o.optBoolean("reminds") else null, o.optInt("dom", 0).takeIf { it > 0 })
 
     private fun json(list: List<Entry>): JSONArray = JSONArray().apply {
         list.forEach { e -> put(JSONObject().put("id", e.id).put("text", e.text).put("list", e.list).put("done", e.done).put("due", e.due?.toString() ?: "")
-            .put("hasTime", e.hasTime).put("person", e.person ?: "").put("place", e.place).put("isEvent", e.isEvent).put("source", e.source)) }
+            .put("hasTime", e.hasTime).put("person", e.person ?: "").put("place", e.place).put("isEvent", e.isEvent).put("source", e.source)
+            .put("repeats", e.repeats?.name ?: "").apply { e.reminds?.let { r -> put("reminds", r) }; e.dayOfMonth?.let { d -> put("dom", d) } }) }
     }
 
     private fun save(ctx: Context) { SavedList.write(file(ctx), json(entries), this::one); arm(ctx) }
@@ -129,7 +132,18 @@ object PlannerStore {
             own.add(ctx, com.handytools.app.tools.builder.OwnReminders.Reminder(UUID.randomUUID().toString(), e.text, true, ms, com.handytools.app.tools.builder.Schedule(t.hour, t.minute), "planner")) }
         return minOf(room, new.size) to (new.size > room)
     }
-    fun toggle(ctx: Context, e: Entry) { entries = entries.map { if (it.id == e.id) it.copy(done = !it.done) else it }; save(ctx) }
+    /** Ticks it off or back on; one that repeats moves on to its next day, which is returned. */
+    fun toggle(ctx: Context, e: Entry, now: LocalDateTime = LocalDateTime.now()): LocalDateTime? {
+        val cur = entries.firstOrNull { it.id == e.id } ?: return null
+        val (new, next) = PlannerLogic.ticked(cur, now)
+        entries = entries.map { if (it.id == e.id) new else it }; save(ctx); return next
+    }
+    fun update(ctx: Context, e: Entry) { entries = entries.map { if (it.id == e.id) e else it }; save(ctx) }
+    fun reorder(ctx: Context, ids: List<String>) { entries = PlannerLogic.reorder(entries, ids); save(ctx) }
+    /** The 20 soonest things with a time and an alert, each a reminder of its own (the iPhone's rescheduleAlerts). */
+    fun alerts(ctx: Context) { runCatching { remind(ctx, PlannerLogic.ringing(entries, LocalDateTime.now())) } }
+    /** For a test: the list on this phone as it is in the file. */
+    fun reload(ctx: Context) { loaded = false; load(ctx) }
     fun remove(ctx: Context, e: Entry) {
         // Kept in Recently deleted for 30 days, like everything deleted inside Tenzy.
         runCatching { AppBin.keep(ctx, "item", e.text, file(ctx), "id", e.id) }
@@ -226,6 +240,11 @@ fun PlannerScreen() {
             }
             error?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = MaterialTheme.colorScheme.error) }
             note?.let { Text("✓ $it", fontSize = 13.sp, color = HandyColors.Accent) }
+            AddTyped { new ->
+                val n = PlannerStore.add(ctx, new); note = I18n.f("%@ added to your planner", n)
+                val today = LocalDate.now()
+                tab = if (new.any { it.due?.toLocalDate() == today }) 0 else if (new.all { it.due != null && it.due.isBefore(LocalDateTime.now().plusDays(6)) }) 1 else 2
+            }
             if (s.entries.isEmpty()) {
                 HCard(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -265,7 +284,8 @@ fun PlannerScreen() {
                                 Text(name, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.weight(1f))
                                 Text("${items.count { !it.done }} " + t("left"), fontSize = 12.sp, color = Handy.palette.textSecondary)
                             }
-                            items.forEach { EntryRow(it, showDate = true) }
+                            items.forEachIndexed { i, e -> EntryRow(e, showDate = true, up = if (i > 0) ({ PlannerStore.reorder(ctx, items.map { it.id }.toMutableList().apply { add(i - 1, removeAt(i)) }) }) else null,
+                                down = if (i < items.size - 1) ({ PlannerStore.reorder(ctx, items.map { it.id }.toMutableList().apply { add(i + 1, removeAt(i)) }) }) else null) }
                             SendRow(items)
                         }
                     }
@@ -282,20 +302,74 @@ fun PlannerScreen() {
 }
 
 @Composable
-private fun EntryRow(e: Entry, showDate: Boolean = false) {
+private fun EntryRow(e: Entry, showDate: Boolean = false, up: (() -> Unit)? = null, down: (() -> Unit)? = null) {
     val ctx = LocalContext.current
+    var editing by remember { mutableStateOf(false) }
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Checkbox(e.done, { PlannerStore.toggle(ctx, e) })
-        Column(Modifier.weight(1f)) {
+        Checkbox(e.done, {
+            PlannerStore.toggle(ctx, e)?.let { next -> android.widget.Toast.makeText(ctx, I18n.f("Done. Next: %@", DateTimeFormatter.ofPattern("EEEE d MMMM", java.util.Locale(I18n.lang)).format(next)), android.widget.Toast.LENGTH_SHORT).show(); PlannerStore.alerts(ctx) }
+        }, Modifier.testTag("planner-tick"))
+        Column(Modifier.weight(1f).clickable { editing = true }.testTag("planner-row")) {
             Text((if (e.isEvent) "📅 " else "") + e.text, textDecoration = if (e.done) TextDecoration.LineThrough else null,
                 color = if (e.done) Handy.palette.textSecondary else MaterialTheme.colorScheme.onSurface)
             val meta = listOfNotNull(if (showDate) e.due?.let { DateTimeFormatter.ofPattern("EEE d").format(it) } else null,
                 if (e.hasTime) e.due?.let { DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).format(it) } else null,
-                if (e.list == e.person) null else e.person, e.place.ifEmpty { null })
+                if (e.list == e.person) null else e.person, e.place.ifEmpty { null }, e.repeats?.let { t(it.title) }, if (e.reminds == true) "🔔" else null)
             if (meta.isNotEmpty()) Text(meta.joinToString(" · "), fontSize = 11.sp, color = Handy.palette.textSecondary)
         }
+        up?.let { TextButton(it) { Text("↑", color = Handy.palette.textSecondary) } }
+        down?.let { TextButton(it) { Text("↓", color = Handy.palette.textSecondary) } }
         TextButton({ PlannerStore.remove(ctx, e) }) { Text("🗑", color = Handy.palette.textSecondary) }
     }
+    if (editing) EntryEdit(e) { editing = false }
+}
+
+/** Typed or pasted, a line for each thing: "Call the dentist Friday 3pm", "Water the plants every Sunday". */
+@Composable
+private fun AddTyped(onAdd: (List<Entry>) -> Unit) {
+    val ctx = LocalContext.current
+    var typing by remember { mutableStateOf("") }
+    var off by remember { mutableStateOf(false) }
+    val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok -> if (ok) PlannerStore.alerts(ctx) else off = true }
+    fun add() {
+        val new = PlannerLogic.typed(typing, t("My list"), LocalDateTime.now()); typing = ""
+        if (new.isEmpty()) return
+        onAdd(new)
+        if (new.any { it.reminds == true }) { if (Permissions.canPostNotifications(ctx)) PlannerStore.alerts(ctx) else if (Build.VERSION.SDK_INT >= 33) ask.launch(Manifest.permission.POST_NOTIFICATIONS) else off = true }
+    }
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        OutlinedTextField(typing, { v -> if (v.endsWith("\n") && !v.trim().contains('\n')) { typing = v.trim(); add() } else typing = v }, Modifier.weight(1f).testTag("planner-add"),
+            placeholder = { Text(t("Add: call the dentist Friday 3pm")) }, maxLines = 5)
+        HSecondaryButton("Add", Modifier.testTag("planner-add-go")) { if (typing.isNotBlank()) add() }
+    }
+    if (off) TextButton({ runCatching { ctx.startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, ctx.packageName).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }) {
+        Text(t("Notifications are off for Tenzy — open Settings"), color = HandyColors.Accent)
+    }
+}
+
+/** One thing on the list, to change: its words, list, how often, an alert at its time. */
+@Composable
+private fun EntryEdit(start: Entry, onClose: () -> Unit) {
+    val ctx = LocalContext.current
+    var e by remember { mutableStateOf(start) }
+    AlertDialog(onDismissRequest = onClose, title = { Text(t("Change")) }, text = {
+        Column(Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedTextField(e.text, { e = e.copy(text = it) }, Modifier.fillMaxWidth().testTag("planner-text"), label = { Text(t("What to do")) })
+            if (!e.isEvent) OutlinedTextField(e.list, { e = e.copy(list = it) }, Modifier.fillMaxWidth(), label = { Text(t("List")) }, singleLine = true)
+            if (e.due != null) {
+                Text(t("Repeats"), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
+                com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    HChip(t("Never"), e.repeats == null) { e = e.copy(repeats = null) }
+                    PlannerLogic.Repeats.entries.forEach { r -> HChip(t(r.title), e.repeats == r) { e = e.copy(repeats = r) } }
+                }
+                if (e.hasTime) BigToggle(t("Remind me at that time"), e.reminds == true) { e = e.copy(reminds = it) }
+            }
+            OutlinedTextField(e.person.orEmpty(), { e = e.copy(person = it.ifEmpty { null }) }, Modifier.fillMaxWidth(), label = { Text(t("Who")) }, singleLine = true)
+            OutlinedTextField(e.place, { e = e.copy(place = it) }, Modifier.fillMaxWidth(), label = { Text(t("Place")) }, singleLine = true)
+        }
+    }, confirmButton = {
+        TextButton({ PlannerStore.update(ctx, e.copy(text = e.text.trim(), list = e.list.trim().ifEmpty { t("My list") }, dayOfMonth = if (e.repeats != start.repeats) null else e.dayOfMonth)); PlannerStore.alerts(ctx); onClose() }, enabled = e.text.isNotBlank()) { Text(t("Keep")) }
+    }, dismissButton = { TextButton(onClose) { Text(t("Cancel")) } })
 }
 
 @Composable

@@ -158,6 +158,7 @@ private fun MeetingResult(out: MeetingOut, again: () -> Unit) {
     Section("Transcript", out.transcript) {
         Column(Modifier.fillMaxWidth().heightIn(max = 200.dp).verticalScroll(rememberScrollState())) { Body(out.transcript) }
     }
+    com.handytools.app.tools.ask.NoteLinesCard(remember(out.transcript) { com.handytools.app.tools.ask.linesOf(out.transcript) })
     com.handytools.app.tools.TranslateWords(out.transcript)
     HPrimaryButton("Share all notes") { Share.text(ctx, out.allText()) }
     HSecondaryButton("Save notes as a file") {

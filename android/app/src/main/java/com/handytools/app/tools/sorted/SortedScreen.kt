@@ -67,7 +67,7 @@ fun SortedScreen() {
     fun makeSense() {
         val p = SortedEngine.parse(text.text); parsed = p; note = null
         val due = p.due?.toInstant()?.atZone(java.time.ZoneId.systemDefault())?.toLocalDate()
-        draft = Letter(kind = p.kind, title = p.title, amount = p.amount, due = due, summary = p.summary, remindDays = if (due != null) 1 else null)
+        draft = Letter(kind = p.kind, title = p.title, amount = p.amount, due = due, summary = p.summary, remindDays = if (due != null) 1 else null, repeats = BillRepeats.rhythm(text.text))
     }
 
     // A letter put back from Recently deleted gets its reminder again.
@@ -143,6 +143,13 @@ fun SortedScreen() {
                         }
                         if (d.due != null) {
                             Spacer(Modifier.size(8.dp))
+                            Text(com.handytools.app.I18n.t("Repeats"), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                            Spacer(Modifier.size(6.dp))
+                            ChipRow {
+                                com.handytools.app.ui.HChip(com.handytools.app.I18n.t("Never"), d.repeats == null) { draft = d.copy(repeats = null) }
+                                BillRepeats.entries.forEach { r -> com.handytools.app.ui.HChip(com.handytools.app.I18n.t(r.title), d.repeats == r) { draft = d.copy(repeats = r, day = d.due.dayOfMonth) } }
+                            }
+                            Spacer(Modifier.size(8.dp))
                             Text(com.handytools.app.I18n.t("Remind me"), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                             Spacer(Modifier.size(6.dp))
                             ChipRow { Letters.choices.forEach { (days, label) -> com.handytools.app.ui.HChip(com.handytools.app.I18n.t(label), d.remindDays == days) { draft = d.copy(remindDays = days); if (days != null) wantNotify() } } }
@@ -204,8 +211,8 @@ fun SortedScreen() {
         if (letters.isNotEmpty()) {
             Spacer(Modifier.size(20.dp))
             Text(com.handytools.app.I18n.t("My letters"), style = MaterialTheme.typography.titleLarge)
-            Letters.months(letters).forEach { (m, n, sum) ->
-                Text(m.atDay(1).format(java.time.format.DateTimeFormatter.ofPattern("LLLL yyyy")) + " · $n " + com.handytools.app.I18n.t("due") + if (sum > 0) " · %.2f".format(sum) else "",
+            Letters.monthTotals(letters).forEach { (m, n, sum) ->
+                Text(m.atDay(1).format(java.time.format.DateTimeFormatter.ofPattern("LLLL yyyy")) + " · $n " + com.handytools.app.I18n.t("due") + if (sum.isNotEmpty()) " · $sum" else "",
                     style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = 4.dp))
             }
             val today = java.time.LocalDate.now()
@@ -213,7 +220,7 @@ fun SortedScreen() {
                 Spacer(Modifier.size(8.dp))
                 HCard(Modifier.fillMaxWidth().testTag("letter-row")) {
                     Row(Modifier.padding(12.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-                        androidx.compose.material3.Checkbox(l.done, { LetterStore.save(ctx, l.copy(done = it)); letters = LetterStore.load(ctx) })
+                        androidx.compose.material3.Checkbox(l.done, { LetterStore.toggleDone(ctx, l); letters = LetterStore.load(ctx) })
                         Column(Modifier.weight(1f)) {
                             Text(l.title, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
                             val late = Letters.overdue(l, today)
