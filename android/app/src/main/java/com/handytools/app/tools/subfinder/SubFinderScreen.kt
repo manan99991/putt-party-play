@@ -1,6 +1,8 @@
 package com.handytools.app.tools.subfinder
 
 import android.Manifest
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Edit
 import android.content.Intent
 import android.graphics.BitmapFactory
 import android.net.Uri

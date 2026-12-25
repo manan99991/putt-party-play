@@ -58,7 +58,7 @@ import java.util.Locale
  * Price List (the iPhone's Business tab tool): what you sell or charge, with prices, in one place. Send a clean PDF to
  * a customer — previewed first — and pick from the list in Invoices & Quotes so nothing is typed twice.
  */
-@OptIn(ExperimentalFoundationApi::class)
+@OptIn(ExperimentalFoundationApi::class, androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 fun PriceListScreen() {
     val ctx = LocalContext.current

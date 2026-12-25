@@ -1,6 +1,7 @@
 package com.handytools.app.tools.accident
 
 import android.Manifest
+import androidx.compose.material.icons.filled.Delete
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
