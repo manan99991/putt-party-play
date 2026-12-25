@@ -13,7 +13,7 @@ for l in try! String(contentsOf: set.appendingPathComponent("texts.tsv"), encodi
     let a = WhatIsIt.decide(k, model: model, join: join); print("SCORE|newtext|\(c[0])|\(a.subject?.rawValue ?? "-")|\(a.sure)|\((a.chance * 100).rounded() / 100)|\(a.maybe.map(\.rawValue).joined(separator: ","))")
 }
 var t = 0.0, n = 0, seen: [String: WhatIsIt.Answer] = [:]
-for (file, tag) in [("made.jsonl", "newmade"), ("photos.jsonl", "newphoto")] {
+for (file, tag) in [("made.jsonl", "newmade"), ("photos.jsonl", "newphoto"), ("made2.jsonl", "newmade2"), ("open2.jsonl", "newphoto2")] {
 for l in (try? String(contentsOf: set.appendingPathComponent(file), encoding: .utf8))?.split(separator: "\n") ?? [] {
     guard let j = try? JSONSerialization.jsonObject(with: Data(l.utf8)) as? [String: Any], let id = j["id"] as? String else { continue }
     var k = WhatIsIt.Look(); k.width = num(j["w"]); k.height = num(j["h"]); k.screenshot = (j["png"] as? Bool ?? false) && max(k.width, k.height) / min(k.width, k.height) >= 1.9

@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
         with: { ref: understand-testset, path: made, fetch-depth: 1 }
       - run: |
-          python3 .github/what-lab/linux.py /tmp/lab; mkdir -p set give; cp -r made/files made/made.jsonl .github/what-lab/set/*.tsv set/ || true
+          python3 .github/what-lab/linux.py /tmp/lab; mkdir -p set give; cp -r made/files made/made.jsonl made/made2.jsonl made/open2.jsonl .github/what-lab/set/*.tsv set/ || true
           (cd /tmp/lab && swift build 2>&1 | grep -E "error|warning: unused|Compiling|Build" | head -60) | tee give/build.txt
           /tmp/lab/.build/debug/lab set ios/HandyTools/Resources > give/linux.txt 2>&1; tail -3 give/linux.txt
           python3 .github/what-lab/wish.py /tmp/wish 2>&1 | tail -5
