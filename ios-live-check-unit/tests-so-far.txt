@@ -1,60 +1,60 @@
-Test Case '-[HandyToolsTests.FinishFactsTests testFinishedJobNotificationSaysWhatCameOut]' passed (0.018 seconds).
-Test Case '-[HandyToolsTests.FinishFactsTests testGIFFactsReadFramesAndLoop]' started.
-Test Case '-[HandyToolsTests.FinishFactsTests testGIFFactsReadFramesAndLoop]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.FinishFactsTests testIDCopyFactsSeeNoLocationInARedrawnPhotoAndCheckTheLimit]' started.
-Test Case '-[HandyToolsTests.FinishFactsTests testIDCopyFactsSeeNoLocationInARedrawnPhotoAndCheckTheLimit]' passed (0.006 seconds).
-Test Case '-[HandyToolsTests.FinishFactsTests testMutingAVideoIsQuickAndKeepsThePicture]' started.
-Test Case '-[HandyToolsTests.FinishFactsTests testMutingAVideoIsQuickAndKeepsThePicture]' passed (2.935 seconds).
-Test Case '-[HandyToolsTests.FinishFactsTests testPDFFactsCountPagesAndSearchableWords]' started.
-Test Case '-[HandyToolsTests.FinishFactsTests testPDFFactsCountPagesAndSearchableWords]' passed (0.178 seconds).
-Test Case '-[HandyToolsTests.FinishFactsTests testSampleToneIsAPlayableWav]' started.
-Test Case '-[HandyToolsTests.FinishFactsTests testSampleToneIsAPlayableWav]' passed (0.010 seconds).
-Test Case '-[HandyToolsTests.FinishFactsTests testSpeedingUpKeepsTheVideoAndHalvesTheLength]' started.
-Test Case '-[HandyToolsTests.FinishFactsTests testSpeedingUpKeepsTheVideoAndHalvesTheLength]' passed (9.777 seconds).
-Test Case '-[HandyToolsTests.FinishFactsTests testVideoJoinTurnsClipsUprightAndKeepsThemVideos]' started.
-Test Case '-[HandyToolsTests.FinishFactsTests testVideoJoinTurnsClipsUprightAndKeepsThemVideos]' passed (3.304 seconds).
-Test Case '-[HandyToolsTests.FinishFactsTests testVideoListIsEveryVideoJobNamedAsOne]' started.
-Test Case '-[HandyToolsTests.FinishFactsTests testVideoListIsEveryVideoJobNamedAsOne]' passed (0.029 seconds).
-Test Case '-[HandyToolsTests.FinishFactsTests testVideoPromiseReadsWhatEachToolPromised]' started.
-Test Case '-[HandyToolsTests.FinishFactsTests testVideoPromiseReadsWhatEachToolPromised]' passed (0.005 seconds).
-Test Case '-[HandyToolsTests.FinishFactsTests testVideoShrinkReportsProgressThatOnlyMovesForward]' started.
-Test Case '-[HandyToolsTests.FinishFactsTests testVideoShrinkReportsProgressThatOnlyMovesForward]' passed (0.620 seconds).
-Test Case '-[HandyToolsTests.FinishedAlertTests testNoToolSendsItsAlertTwice]' started.
-Test Case '-[HandyToolsTests.FinishedAlertTests testNoToolSendsItsAlertTwice]' passed (0.092 seconds).
-Test Case '-[HandyToolsTests.FinishedAlertTests testTheAlertGoesBackToTheOpenPageWithItsResult]' started.
-Test Case '-[HandyToolsTests.FinishedAlertTests testTheAlertGoesBackToTheOpenPageWithItsResult]' passed (0.004 seconds).
-Test Case '-[HandyToolsTests.FinishedAlertTests testTheAlertNamesTheToolThatFinished]' started.
-Test Case '-[HandyToolsTests.FinishedAlertTests testTheAlertNamesTheToolThatFinished]' passed (0.489 seconds).
-Test Case '-[HandyToolsTests.FixItTests testADisplayCodeFindsItsFix]' started.
-Test Case '-[HandyToolsTests.FixItTests testADisplayCodeFindsItsFix]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.FixItTests testDangerousCarLightsSayStop]' started.
-Test Case '-[HandyToolsTests.FixItTests testDangerousCarLightsSayStop]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.FixItTests testDisplayMixUpsStillMatch]' started.
-Test Case '-[HandyToolsTests.FixItTests testDisplayMixUpsStillMatch]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.FixItTests testEveryAnswerSaysWhatToDo]' started.
-Test Case '-[HandyToolsTests.FixItTests testEveryAnswerSaysWhatToDo]' passed (0.010 seconds).
-Test Case '-[HandyToolsTests.FixItTests testOrdinaryWordsAreNotCodes]' started.
-Test Case '-[HandyToolsTests.FixItTests testOrdinaryWordsAreNotCodes]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.FixItTests testTheBrandOnScreenWins]' started.
-Test Case '-[HandyToolsTests.FixItTests testTheBrandOnScreenWins]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.FixItTests testTheSearchLinkCarriesTheQuestion]' started.
-Test Case '-[HandyToolsTests.FixItTests testTheSearchLinkCarriesTheQuestion]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.FlowMatrixTests testEveryFlowSaysSoOnADamagedOrEmptyFile]' started.
-Test Case '-[HandyToolsTests.FlowMatrixTests testEveryFlowSaysSoOnADamagedOrEmptyFile]' passed (0.251 seconds).
-Test Case '-[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile]' started.
-2026-12-24 19:54:17.126112-0600 HandyTools[96212:7175510] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
-2026-12-24 19:54:17.127861-0600 HandyTools[96212:7175510] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
-2026-12-24 19:55:05.146814-0600 HandyTools[96212:7181703] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
-2026-12-24 19:55:05.147234-0600 HandyTools[96212:7181703] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
-2026-12-24 19:55:26.287970-0600 HandyTools[96212:7181940] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
-2026-12-24 19:55:26.293846-0600 HandyTools[96212:7181940] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
-2026-12-24 19:58:12.209945-0600 HandyTools[96212:7187865] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
-2026-12-24 19:58:12.210334-0600 HandyTools[96212:7187865] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
-2026-12-24 20:00:26.148747-0600 HandyTools[96212:7192402] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
-2026-12-24 20:00:26.150905-0600 HandyTools[96212:7192402] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
-Test Case '-[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile]' passed (373.727 seconds).
-Test Case '-[HandyToolsTests.FlowMatrixTests testEveryStepAndTheCommonPairs]' started.
-2026-12-24 20:00:31.654031-0600 HandyTools[96212:7190701] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
-2026-12-24 20:00:31.654627-0600 HandyTools[96212:7190701] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
-Test Case '-[HandyToolsTests.FlowMatrixTests testEveryStepAndTheCommonPairs]' passed (195.480 seconds).
-Test Case '-[HandyToolsTests.FlowMatrixTests testRunningFlowsAgainAndAgainStaysStable]' started.
+Test Case '-[HandyToolsTests.FunStepTests testMemeTextKeepsThePhotoSizeAndNeedsWords]' passed (0.031 seconds).
+Test Case '-[HandyToolsTests.FunStepTests testPhotosBecomeOneGif]' started.
+Test Case '-[HandyToolsTests.FunStepTests testPhotosBecomeOneGif]' passed (0.180 seconds).
+Test Case '-[HandyToolsTests.FunStepTests testResultLooksAreOfferedWhereTheyBelong]' started.
+Test Case '-[HandyToolsTests.FunStepTests testResultLooksAreOfferedWhereTheyBelong]' passed (0.146 seconds).
+Test Case '-[HandyToolsTests.FunStepTests testStickerTrimsToTheSubjectAndAddsAnEdge]' started.
+Test Case '-[HandyToolsTests.FunStepTests testStickerTrimsToTheSubjectAndAddsAnEdge]' passed (0.024 seconds).
+Test Case '-[HandyToolsTests.FunStepTests testTheGifOptionTravelsWithTheTool]' started.
+Test Case '-[HandyToolsTests.FunStepTests testTheGifOptionTravelsWithTheTool]' passed (0.015 seconds).
+Test Case '-[HandyToolsTests.GivenTests testAFileIsSortedByItsName]' started.
+Test Case '-[HandyToolsTests.GivenTests testAFileIsSortedByItsName]' passed (0.034 seconds).
+Test Case '-[HandyToolsTests.GivenTests testEveryKindHasAToolWaiting]' started.
+Test Case '-[HandyToolsTests.GivenTests testEveryKindHasAToolWaiting]' passed (0.034 seconds).
+Test Case '-[HandyToolsTests.GivenTests testPastedWordsAreTextOrALink]' started.
+Test Case '-[HandyToolsTests.GivenTests testPastedWordsAreTextOrALink]' passed (0.007 seconds).
+Test Case '-[HandyToolsTests.GuideMenuReceiptTests testAScamScreenshotIsCheckedFirst]' started.
+Test Case '-[HandyToolsTests.GuideMenuReceiptTests testAScamScreenshotIsCheckedFirst]' passed (0.043 seconds).
+Test Case '-[HandyToolsTests.GuideMenuReceiptTests testChineseDishesGetEnglishNames]' started.
+Test Case '-[HandyToolsTests.GuideMenuReceiptTests testChineseDishesGetEnglishNames]' passed (0.009 seconds).
+Test Case '-[HandyToolsTests.GuideMenuReceiptTests testChineseDishWordsAndTheirTraps]' started.
+Test Case '-[HandyToolsTests.GuideMenuReceiptTests testChineseDishWordsAndTheirTraps]' passed (0.068 seconds).
+Test Case '-[HandyToolsTests.GuideMenuReceiptTests testChineseMenuReadsDishesPricesAndSections]' started.
+Test Case '-[HandyToolsTests.GuideMenuReceiptTests testChineseMenuReadsDishesPricesAndSections]' passed (0.035 seconds).
+Test Case '-[HandyToolsTests.GuideMenuReceiptTests testFitsOnlyWhenTheMenuSaysSo]' started.
+Test Case '-[HandyToolsTests.GuideMenuReceiptTests testFitsOnlyWhenTheMenuSaysSo]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.GuideMenuReceiptTests testHandOffCarriesEveryPhoto]' started.
+Test Case '-[HandyToolsTests.GuideMenuReceiptTests testHandOffCarriesEveryPhoto]' passed (0.086 seconds).
+Test Case '-[HandyToolsTests.GuideMenuReceiptTests testMergedToolsAreAllStillReachable]' started.
+Test Case '-[HandyToolsTests.GuideMenuReceiptTests testMergedToolsAreAllStillReachable]' passed (0.206 seconds).
+Test Case '-[HandyToolsTests.GuideMenuReceiptTests testNoJobIsListedTwice]' started.
+Test Case '-[HandyToolsTests.GuideMenuReceiptTests testNoJobIsListedTwice]' passed (0.006 seconds).
+Test Case '-[HandyToolsTests.GuideMenuReceiptTests testPhotoChoicesSortIntoAFewPlainGoals]' started.
+Test Case '-[HandyToolsTests.GuideMenuReceiptTests testPhotoChoicesSortIntoAFewPlainGoals]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.GuideMenuReceiptTests testPricesInMoreCurrenciesAndNoSpaces]' started.
+Test Case '-[HandyToolsTests.GuideMenuReceiptTests testPricesInMoreCurrenciesAndNoSpaces]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.GuideMenuReceiptTests testReceiptReadsShopDateNumberLinesAndTax]' started.
+Test Case '-[HandyToolsTests.GuideMenuReceiptTests testReceiptReadsShopDateNumberLinesAndTax]' passed (0.047 seconds).
+Test Case '-[HandyToolsTests.GuideMenuReceiptTests testReceiptResultIsRememberedForTheResultScreen]' started.
+2026-12-24 20:06:18.203983-0600 HandyTools[96212:7204221] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
+2026-12-24 20:06:18.204341-0600 HandyTools[96212:7204221] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
+Test Case '-[HandyToolsTests.GuideMenuReceiptTests testReceiptResultIsRememberedForTheResultScreen]' passed (1.839 seconds).
+Test Case '-[HandyToolsTests.GuideMenuReceiptTests testReceiptTotalBeatsAZeroBalanceAndMisreadsAreFlagged]' started.
+Test Case '-[HandyToolsTests.GuideMenuReceiptTests testReceiptTotalBeatsAZeroBalanceAndMisreadsAreFlagged]' passed (0.092 seconds).
+Test Case '-[HandyToolsTests.GuideMenuReceiptTests testRequestNamesBecomePlainTitles]' started.
+Test Case '-[HandyToolsTests.GuideMenuReceiptTests testRequestNamesBecomePlainTitles]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.GuideMenuReceiptTests testSpeedDatingPosterBecomesAFullEvent]' started.
+Test Case '-[HandyToolsTests.GuideMenuReceiptTests testSpeedDatingPosterBecomesAFullEvent]' passed (0.100 seconds).
+Test Case '-[HandyToolsTests.GuideMenuReceiptTests testStockPosterIgnoresWatermarksAndReadsLabels]' started.
+Test Case '-[HandyToolsTests.GuideMenuReceiptTests testStockPosterIgnoresWatermarksAndReadsLabels]' passed (0.011 seconds).
+Test Case '-[HandyToolsTests.GuideMenuReceiptTests testTheGuessKnowsMoreKindsOfPicture]' started.
+Test Case '-[HandyToolsTests.GuideMenuReceiptTests testTheGuessKnowsMoreKindsOfPicture]' passed (0.034 seconds).
+Test Case '-[HandyToolsTests.GuideMenuReceiptTests testTheGuessReadsWhatsInThePhoto]' started.
+Test Case '-[HandyToolsTests.GuideMenuReceiptTests testTheGuessReadsWhatsInThePhoto]' passed (0.005 seconds).
+Test Case '-[HandyToolsTests.HiddenPartTests testAClipThatWasCutAlreadyNeverShowsTheRest]' started.
+Test Case '-[HandyToolsTests.HiddenPartTests testAClipThatWasCutAlreadyNeverShowsTheRest]' passed (181.738 seconds).
+Test Case '-[HandyToolsTests.HiddenPartTests testACutIsAsSharpAndKeepsDatePlaceAndSound]' started.
+Test Case '-[HandyToolsTests.HiddenPartTests testACutIsAsSharpAndKeepsDatePlaceAndSound]' passed (48.531 seconds).
+Test Case '-[HandyToolsTests.HiddenPartTests testACutThatCanOnlyBeCopiedSaysSo]' started.
+Test Case '-[HandyToolsTests.HiddenPartTests testACutThatCanOnlyBeCopiedSaysSo]' passed (0.177 seconds).
+Test Case '-[HandyToolsTests.HiddenPartTests testCuttingATenMinuteFilm]' started.

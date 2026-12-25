@@ -1,40 +1,40 @@
-2026-12-24 20:03:40.084092-0600 HandyTools[96212:7198790] [] <<<< FMDW_UserData >>>> signalled err=-12588 at <>:1205
-2026-12-24 20:03:41.528120-0600 HandyTools[96212:7197487] [] <<<< FigExportCommmon >>>> signalled err=-12785 at <>:4110
-2026-12-24 20:03:41.721979-0600 HandyTools[96212:7197487] [] <<<< FigExportCommmon >>>> signalled err=-12785 at <>:8287
-MATRIX|videoTrim+videoAudio|PASS|6.7s|
-Test Case '-[HandyToolsTests.FlowMatrixTests testEveryStepAndTheCommonPairs]' passed (195.480 seconds).
-Test Case '-[HandyToolsTests.FlowMatrixTests testRunningFlowsAgainAndAgainStaysStable]' started.
-MATRIX|photo-under-2mb|repeat|961,961,961,961,961,961MB
-2026-12-24 20:03:42.117402-0600 HandyTools[96212:7198054] [] CVPixelBufferCreate returned err -6680. width 1600, height 1200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-24 20:03:44.166201-0600 HandyTools[96212:7198054] [] CVPixelBufferCreate returned err -6680. width 1600, height 1200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-24 20:03:46.252946-0600 HandyTools[96212:7198054] [] CVPixelBufferCreate returned err -6680. width 1600, height 1200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-24 20:03:49.135219-0600 HandyTools[96212:7198092] [] CVPixelBufferCreate returned err -6680. width 1600, height 1200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-24 20:03:59.501518-0600 HandyTools[96212:7197487] [] CVPixelBufferCreate returned err -6680. width 1600, height 1200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-24 20:04:03.969986-0600 HandyTools[96212:7197487] [] CVPixelBufferCreate returned err -6680. width 1600, height 1200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-MATRIX|share-shield|repeat|962,961,961,961,962,976MB
-2026-12-24 20:04:04.915642-0600 HandyTools[96212:7198092] [] CVPixelBufferCreate returned err -6680. width 1754, height 1240, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-24 20:04:07.119108-0600 HandyTools[96212:7198092] [] CVPixelBufferCreate returned err -6680. width 1132, height 1600, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-24 20:04:07.168860-0600 HandyTools[96212:7197487] [] CVPixelBufferCreate returned err -6680. width 1754, height 1240, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-24 20:04:08.768952-0600 HandyTools[96212:7197487] [] CVPixelBufferCreate returned err -6680. width 1132, height 1600, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-24 20:04:08.794982-0600 HandyTools[96212:7197496] [] CVPixelBufferCreate returned err -6680. width 1754, height 1240, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-24 20:04:11.913209-0600 HandyTools[96212:7197496] [] CVPixelBufferCreate returned err -6680. width 1132, height 1600, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-24 20:04:12.229653-0600 HandyTools[96212:7197496] [] CVPixelBufferCreate returned err -6680. width 1754, height 1240, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-24 20:04:22.080550-0600 HandyTools[96212:7197496] [] CVPixelBufferCreate returned err -6680. width 1132, height 1600, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-24 20:04:22.983162-0600 HandyTools[96212:7199689] [] CVPixelBufferCreate returned err -6680. width 1754, height 1240, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-24 20:04:29.110873-0600 HandyTools[96212:7199689] [] CVPixelBufferCreate returned err -6680. width 1132, height 1600, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-24 20:04:29.247214-0600 HandyTools[96212:7199109] [] CVPixelBufferCreate returned err -6680. width 1754, height 1240, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-24 20:04:30.910308-0600 HandyTools[96212:7199109] [] CVPixelBufferCreate returned err -6680. width 1132, height 1600, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-MATRIX|photo-to-pdf|repeat|991,975,976,976,974,975MB
-2026-12-24 20:04:30.972636-0600 HandyTools[96212:7199735] [] CVPixelBufferCreate returned err -6680. width 1500, height 900, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-24 20:04:32.100457-0600 HandyTools[96212:7199730] [IPC] Passing along InferenceError::operationNotAllowed::Simulator is not supported in response to ExecuteRequest
-2026-12-24 20:04:32.100638-0600 HandyTools[96212:7199730] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: InferenceError::operationNotAllowed::Simulator is not supported
-2026-12-24 20:04:32.102820-0600 HandyTools[96212:7199730] [TokenGenerator] Failed to fetch model metadata. InferenceError::operationNotAllowed::Simulator is not supported
-2026-12-24 20:04:32.107334-0600 HandyTools[96212:7199730] [LanguageModelSession] Couldn't resolve the model's details: Error Domain=FoundationModels.LanguageModelError Code=-1 "The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1001.)" UserInfo={NSMultipleUnderlyingErrorsKey=(
-    "Error Domain=ModelManagerServices.ModelManagerError Code=1001 \"(null)\" UserInfo={NSMultipleUnderlyingErrorsKey=(\n    \"Error Domain=ModelManagerServices.InferenceError Code=2009 \\\"(null)\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\n    \\\"Error Domain=OnDeviceInferenceAssetRepository Code=2 \\\\\\\"(null)\\\\\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\\\n)}\\\"\\n)}\"\n)}"
-), NSLocalizedDescription=The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1001.)}
-2026-12-24 20:04:32.121936-0600 HandyTools[96212:7199110] [IPC] Passing along InferenceError::operationNotAllowed::Simulator is not supported in response to ExecuteRequest
-2026-12-24 20:04:32.122031-0600 HandyTools[96212:7199110] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: InferenceError::operationNotAllowed::Simulator is not supported
-2026-12-24 20:04:32.122122-0600 HandyTools[96212:7199110] [TokenGenerator] Failed to fetch model metadata. InferenceError::operationNotAllowed::Simulator is not supported
-2026-12-24 20:04:32.122296-0600 HandyTools[96212:7199110] [LanguageModelSession] Couldn't resolve the model's details: Error Domain=FoundationModels.LanguageModelError Code=-1 "The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1001.)" UserInfo={NSLocalizedDescription=The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1001.), NSMultipleUnderlyingErrorsKey=(
-    "Error Domain=ModelManagerServices.ModelManagerError Code=1001 \"(null)\" UserInfo={NSMultipleUnderlyingErrorsKey=(\n    \"Error Domain=ModelManagerServices.InferenceError Code=2009 \\\"(null)\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\n    \\\"Error Domain=OnDeviceInferenceAssetRepository Code=2 \\\\\\\"(null)\\\\\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\\\n)}\\\"\\n)}\"\n)}"
-)}
+2026-12-24 20:10:08.719368-0600 HandyTools[96212:7211433] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-24 20:10:08.723601-0600 HandyTools[96212:7211433] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-24 20:10:08.723639-0600 HandyTools[96212:7211433] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-24 20:10:08.726337-0600 HandyTools[96212:7211433] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-24 20:10:08.726372-0600 HandyTools[96212:7211433] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-24 20:10:08.730709-0600 HandyTools[96212:7212967] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-24 20:10:08.730745-0600 HandyTools[96212:7212967] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-24 20:10:08.730810-0600 HandyTools[96212:7212967] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-24 20:10:08.730868-0600 HandyTools[96212:7212967] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+Test Case '-[HandyToolsTests.HiddenPartTests testACutIsAsSharpAndKeepsDatePlaceAndSound]' passed (48.531 seconds).
+Test Case '-[HandyToolsTests.HiddenPartTests testACutThatCanOnlyBeCopiedSaysSo]' started.
+DIAG| AVAssetExportPresetPassthrough kept a cut-off part, said on the page
+DIAG| AVAssetExportPresetPassthrough kept a cut-off part, said on the page
+2026-12-24 20:10:08.981373-0600 HandyTools[96212:7211511] [] <<<< FMDW_UserData >>>> signalled err=-12588 at <>:1205
+2026-12-24 20:10:08.981488-0600 HandyTools[96212:7211511] [] <<<< FMDW_UserData >>>> signalled err=-12588 at <>:1205
+2026-12-24 20:10:08.981638-0600 HandyTools[96212:7211511] [] <<<< FMDW_UserData >>>> signalled err=-12588 at <>:1205
+DIAG| AVAssetExportPresetPassthrough kept a cut-off part, said on the page
+Test Case '-[HandyToolsTests.HiddenPartTests testACutThatCanOnlyBeCopiedSaysSo]' passed (0.177 seconds).
+Test Case '-[HandyToolsTests.HiddenPartTests testCuttingATenMinuteFilm]' started.
+2026-12-24 20:13:20.651741-0600 HandyTools[96212:7211434] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-24 20:13:20.652412-0600 HandyTools[96212:7211434] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-24 20:13:20.699288-0600 HandyTools[96212:7211434] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-24 20:13:20.699333-0600 HandyTools[96212:7211434] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-24 20:13:20.736768-0600 HandyTools[96212:7211434] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-24 20:13:20.738160-0600 HandyTools[96212:7211434] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-24 20:13:20.738214-0600 HandyTools[96212:7211434] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-24 20:13:20.738242-0600 HandyTools[96212:7211434] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-24 20:13:20.855813-0600 HandyTools[96212:7211434] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-24 20:13:20.855875-0600 HandyTools[96212:7211434] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-24 20:13:20.859501-0600 HandyTools[96212:7211434] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-24 20:13:20.859535-0600 HandyTools[96212:7211434] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-24 20:13:20.950535-0600 HandyTools[96212:7211434] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-24 20:13:20.950589-0600 HandyTools[96212:7211434] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-24 20:13:20.964881-0600 HandyTools[96212:7217080] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-24 20:13:20.964925-0600 HandyTools[96212:7217080] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-24 20:13:20.965562-0600 HandyTools[96212:7217080] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-24 20:13:20.965592-0600 HandyTools[96212:7217080] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-24 20:13:20.965716-0600 HandyTools[96212:7217080] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-24 20:13:20.965775-0600 HandyTools[96212:7217080] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-24 20:13:43.345040-0600 HandyTools[96212:7211434] [] (Fig) signalled err=-12900 at <>:2705
