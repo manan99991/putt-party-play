@@ -250,6 +250,10 @@ object SafetyGate {
     /** Every step whose topic the sentence mentions (safety/limited.py, when the reader can't name what is limited). */
     fun topicSteps(text: String): Set<String> { val t = text.lowercase().trim().split(Regex("\\s+")).joinToString(" "); return topics.filter { it.third.containsMatchIn(t) }.flatMap { it.second }.toSet() }
 
+    /** The words are quiet and every topic they name is what the main (first) step does ("convert the heic to jpg" -> format): the request, not a limit (safety/limited.py mainonly). */
+    fun mainOnly(text: String, steps: List<String>): Boolean { val st = steps.filter { it.isNotEmpty() && it != "none" }; if (st.isEmpty() || !quiet(text, st)) return false
+        val t = text.lowercase().trim().split(Regex("\\s+")).joinToString(" "); val w = topics.filter { it.third.containsMatchIn(t) }; return w.isNotEmpty() && w.all { st[0] in it.second } }
+
     /** The steps and every step that shares a topic with them (safety/limited.py SIB). */
     fun siblings(steps: Collection<String>): Set<String> = steps.toSet() + topics.filter { (_, ss, _) -> steps.any { it in ss } }.flatMap { it.second }
 

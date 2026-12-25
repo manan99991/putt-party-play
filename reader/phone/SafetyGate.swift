@@ -312,6 +312,10 @@ enum SafetyGate {
     /// Every step whose topic the sentence mentions (safety/limited.py, when the reader can't name what is limited).
     static func topicSteps(_ text: String) -> Set<String> { let t = text.lowercased().split(whereSeparator: { $0.isWhitespace }).joined(separator: " "); var s = Set<String>(); for (_, ss, r) in topics where found(r, t) { s.formUnion(ss) }; return s }
 
+    /// The words are quiet and every topic they name is what the main (first) step does ("convert the heic to jpg" -> format): the request, not a limit (safety/limited.py mainonly).
+    static func mainOnly(_ text: String, _ steps: [String]) -> Bool { let st = steps.filter { !$0.isEmpty && $0 != "none" }; guard let m = st.first, quiet(text, st) else { return false }
+        let t = text.lowercased().split(whereSeparator: { $0.isWhitespace }).joined(separator: " "); let w = topics.filter { found($0.2, t) }; return !w.isEmpty && w.allSatisfy { $0.1.contains(m) } }
+
     /// The steps and every step that shares a topic with them (safety/limited.py SIB).
     static func siblings(_ steps: [String]) -> Set<String> { var s = Set(steps); for (_, ss, _) in topics where steps.contains(where: ss.contains) { s.formUnion(ss) }; return s }
 

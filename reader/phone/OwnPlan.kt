@@ -100,7 +100,7 @@ class OwnPlan(private val reader: OwnReader, say: List<String>) {
     /** What the learned check says is limited, when it fires and it touches the plan (a limited step or one sharing its topic); else empty. */
     fun limitedIn(words: String, steps: List<String>): List<String> {
         val h = reader.read(words.lowercase(java.util.Locale.ROOT).takeIf { it.length == words.length } ?: words)
-        if (h.limits < reader.limitsAt) return emptyList()
+        if (h.limits < reader.limitsAt || SafetyGate.mainOnly(words, steps)) return emptyList()
         // the reader can't name what is limited: the topics the sentence mentions name it instead; with none, the whole plan counts as touched
         if (h.limited.isEmpty()) { val tp = SafetyGate.topicSteps(words); return if (tp.isEmpty()) steps else steps.filter { it in tp } }
         val hot = SafetyGate.siblings(h.limited); return steps.filter { it in hot }

@@ -176,7 +176,7 @@ extension Wish {
     /// What the learned check says is limited in this plan: empty unless it fired (limits >= limitsAt) and a limited step, or one sharing its topic, is planned.
     /// limits and limited come from OwnReader's Heard for the sentence alone (no file marks).
     static func limitedIn(_ words: String, _ steps: [String], limits: Double, limitsAt: Double, limited: [String]) -> [String] {
-        if limits < limitsAt { return [] }
+        if limits < limitsAt || SafetyGate.mainOnly(words, steps) { return [] }
         // the reader can't name what is limited: the topics the sentence mentions name it instead; with none, the whole plan counts as touched
         if limited.isEmpty { let tp = SafetyGate.topicSteps(words); return tp.isEmpty ? steps : steps.filter { tp.contains($0) } }
         let hot = SafetyGate.siblings(limited); return steps.filter { hot.contains($0) }
