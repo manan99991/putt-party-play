@@ -1,6 +1,6 @@
-• Videos up to 10x faster or slower, or your own number, with voices at their natural pitch
-• Describe it says plainly what it will do and what it leaves out, and can join several videos
-• Shrink keeps the date and place, and leaves motion, HDR and portrait photos alone
-• Photos of crooked tables are read straight, and doubtful cells are pointed out
-• Long texts, recordings and PDFs go through whole
-• The last pictures of a video are never lost
+• Tap a notification and land on what it made: the collage, the film, the smaller videos, the bill
+• One summary a day for all your autoruns, with only what's new since the last run
+• Choose per autorun: look first, or let Tenzy finish it for you (sheet, photos, videos, Downloads)
+• Describe it checks with you when your words rule something out
+• Medicine, diary and bedtime reminders ring even on a phone left still
+• Free up space and Shrink videos: clearer strengths, and the page you left comes back after a settings change
