@@ -1,1 +1,1 @@
-HandyToolsUITests/SendSheetTests HandyToolsUITests/ShareButtonTests
+HandyToolsUITests/SendSheetTests/testFromMyTools
