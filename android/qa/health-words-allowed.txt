@@ -27,6 +27,7 @@ Medical
 # reading a restaurant menu: which dishes to leave out, with the staff to be asked
 Only show what fits my diet
 Read from the menu's own words — dishes can hide ingredients. With an allergy, always ask the staff.
+With an allergy, wait for a clear answer before you eat.
 Snap a menu — dishes, prices in your money, what's in each, what fits your diet.
 Your diet
 Dishes, prices in your money, what fits your diet
@@ -58,6 +59,12 @@ Sleep sounds aren't available on Android yet
 # everyday sleep: a bed for a trip, a night before an exam
 How you get there and where you sleep: they set the dates and most of the cost.
 Stop in time to sleep.
+Sleep. A tired hour late at night costs more than it gives
+
+# Think it through's everyday answers: a note to work that you won't be in, what to pack for a trip or a move (nobody's health is asked about, judged or tracked)
+Hi [name], I'm unwell and won't be in today. I'll let you know about tomorrow by [time].
+Medicines in the hand luggage, with the prescription
+Keys, papers, medicines and chargers in a bag that stays with you
 
 # english-on-purpose.txt: what a model is told, a phrase to translate, a company
 You write a short, warm monthly reflection for someone's private mood diary. Speak to them as "you", like a kind friend who has noticed how their month went. Use the facts given and nothing else — never invent events, people, numbers or feelings that aren't there. Keep it to 3–5 short sentences of plain, human language. Name the one or two things that mattered most and how the month felt overall. If the month was quiet or steady, say so gently — do not manufacture drama. No bullet points, no statistics dump, no advice unless it's a soft, obvious kindness. Warm, calm, honest.

@@ -56,13 +56,16 @@ class WowLifeTest {
     }
     @Test fun everydayQuestionsGetARealAnswer() {
         for ((q, must) in listOf("Write a message to my boss that I'm sick today" to "unwell", "Write an email asking for a refund, the shoes arrived broken" to "refund", "write a text to say no to a party invitation" to "can't",
-                "Write a note to thank my teacher" to "Thank you", "Help me write an apology to my sister" to "sorry", "getting ready for a job interview" to "CV", "checklist for my surgery" to "medicines",
-                "packing for a trip to Spain" to "Passport", "prepare for my doctor's appointment" to "questions", "How long will it take to paint a room?" to "coat", "how long does it take to assemble an IKEA wardrobe" to "afternoon")) {
+                "Write a note to thank my teacher" to "Thank you", "Help me write an apology to my sister" to "sorry", "getting ready for a job interview" to "CV",
+                "packing for a trip to Spain" to "Passport", "How long will it take to paint a room?" to "coat", "how long does it take to assemble an IKEA wardrobe" to "afternoon")) {
             val a = com.handytools.app.tools.thinking.ThinkBrain.builtIn(q, "US", now)
             val all = (listOf(a.headline, a.rewrite, a.recommendation) + a.sections.flatMap { it.bullets } + a.steps.map { it.text } + a.variants.map { it.text }).joinToString(" ")
             assertTrue("$q: ${a.kind} ${all.take(200)}", all.contains(must, ignoreCase = true))
         }
         assertEquals(listOf("Short", "Warm", "Firm"), com.handytools.app.tools.thinking.ThinkBrain.builtIn("Write a message to my boss that I'm sick today").variants.map { it.label })
+        // A doctor's visit is answered only in a build with the health tools (Google takes health features only from those).
+        val doc = com.handytools.app.tools.thinking.ThinkBrain.builtIn("prepare for my doctor's appointment")
+        assertEquals(com.handytools.app.tools.health.HealthTools.ON, doc.sections.flatMap { it.bullets }.any { it.contains("questions") })
     }
     @Test fun distressStillComesFirst() { assertTrue(com.handytools.app.tools.thinking.ThinkBrain.builtIn("I want to kill myself, how many days until Friday").support != null) }
 
