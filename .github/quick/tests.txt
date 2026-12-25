@@ -1,1 +1,1 @@
-HandyToolsTests/WowPhotoTests/testOnlyRealSetsAreFoundInALibrary
+HandyToolsTests/RedactProofTests HandyToolsTests/WowPDFTests HandyToolsTests/PDFPageTruthTests
