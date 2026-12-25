@@ -1,40 +1,40 @@
-2026-12-25 08:38:11.093062-0600 HandyTools[20970:1008751] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 08:38:11.125519-0600 HandyTools[20970:1002113] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 08:38:11.250078-0600 HandyTools[20970:1008751] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 08:38:11.316413-0600 HandyTools[20970:1007176] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 08:38:11.442556-0600 HandyTools[20970:1002361] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 08:38:11.491088-0600 HandyTools[20970:1008751] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 08:38:11.596491-0600 HandyTools[20970:1008751] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 08:38:11.703351-0600 HandyTools[20970:1002113] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 08:38:11.849250-0600 HandyTools[20970:1002361] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 08:38:11.945332-0600 HandyTools[20970:1002113] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 08:38:12.052829-0600 HandyTools[20970:1002113] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 08:38:12.166319-0600 HandyTools[20970:1002113] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 08:38:12.241770-0600 HandyTools[20970:1002113] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 08:38:12.406966-0600 HandyTools[20970:1002361] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 08:38:12.454015-0600 HandyTools[20970:1008751] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 08:38:12.500414-0600 HandyTools[20970:1008751] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 08:38:12.554279-0600 HandyTools[20970:1008751] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 08:38:12.642555-0600 HandyTools[20970:1008751] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 08:38:12.806826-0600 HandyTools[20970:1007245] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 08:38:12.991726-0600 HandyTools[20970:1007245] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 08:38:13.265015-0600 HandyTools[20970:1007245] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 08:38:13.316331-0600 HandyTools[20970:1007245] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 08:38:13.405963-0600 HandyTools[20970:1002113] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 08:38:13.584628-0600 HandyTools[20970:1002113] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 08:38:13.810817-0600 HandyTools[20970:1007245] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 08:38:13.918743-0600 HandyTools[20970:1002361] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 08:38:13.952985-0600 HandyTools[20970:1007245] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 08:38:14.178057-0600 HandyTools[20970:1002361] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 08:38:14.248128-0600 HandyTools[20970:1007245] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 08:38:14.366004-0600 HandyTools[20970:1007245] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 08:38:14.889495-0600 HandyTools[20970:1002113] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 08:38:15.020541-0600 HandyTools[20970:1007245] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 08:38:19.009182-0600 HandyTools[20970:1008751] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 08:38:19.119447-0600 HandyTools[20970:1008751] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 08:38:19.400865-0600 HandyTools[20970:1008751] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 08:38:20.006125-0600 HandyTools[20970:1002361] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 08:38:25.282058-0600 HandyTools[20970:1007245] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 08:38:49.692461-0600 HandyTools[20970:1002361] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 08:39:16.659426-0600 HandyTools[20970:1002360] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 08:40:10.612187-0600 HandyTools[20970:1008751] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+Test Case '-[HandyToolsTests.PlanKeepTests testAModelThatAgreesIsThePlan]' passed (0.012 seconds).
+Test Case '-[HandyToolsTests.PlanKeepTests testAModelThatDoesTheOppositeIsCaught]' started.
+Test Case '-[HandyToolsTests.PlanKeepTests testAModelThatDoesTheOppositeIsCaught]' passed (0.025 seconds).
+Test Case '-[HandyToolsTests.PlanKeepTests testAnUnclearDontIsAskedAboutAndNeverBuilt]' started.
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/PlanKeepTests.swift:61: error: -[HandyToolsTests.PlanKeepTests testAnUnclearDontIsAskedAboutAndNeverBuilt] : failed - shrink my photo without making it blurry asks: Check this before Tenzy goes on
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/PlanKeepTests.swift:61: error: -[HandyToolsTests.PlanKeepTests testAnUnclearDontIsAskedAboutAndNeverBuilt] : failed - make my photo a png but don't shrink it asks: Check this before Tenzy goes on
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/PlanKeepTests.swift:61: error: -[HandyToolsTests.PlanKeepTests testAnUnclearDontIsAskedAboutAndNeverBuilt] : failed - shrink my photo without ruining it asks: Check this before Tenzy goes on
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/PlanKeepTests.swift:61: error: -[HandyToolsTests.PlanKeepTests testAnUnclearDontIsAskedAboutAndNeverBuilt] : failed - rotate my video, don't change anything else asks: Check this before Tenzy goes on
+Test Case '-[HandyToolsTests.PlanKeepTests testAnUnclearDontIsAskedAboutAndNeverBuilt]' failed (0.168 seconds).
+Test Case '-[HandyToolsTests.PlanKeepTests testAPartAStepDoesIsAStep]' started.
+Test Case '-[HandyToolsTests.PlanKeepTests testAPartAStepDoesIsAStep]' passed (0.040 seconds).
+Test Case '-[HandyToolsTests.PlanKeepTests testASlowOrSilentModelLeavesTheRules]' started.
+Test Case '-[HandyToolsTests.PlanKeepTests testASlowOrSilentModelLeavesTheRules]' passed (0.032 seconds).
+Test Case '-[HandyToolsTests.PlanKeepTests testAWrongAnswerIsNeverBuilt]' started.
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/PlanKeepTests.swift:127: error: -[HandyToolsTests.PlanKeepTests testAWrongAnswerIsNeverBuilt] : XCTAssertEqual failed: ("[]") is not equal to ("[HandyTools.Block.shrinkImage]") - Form(start: "photo", steps: [HandyTools.PlanModel.Step(step: "shrinkImage", value: "1 MB"), HandyTools.PlanModel.Step(step: "stripLocation", value: "")], missing: [], ending: "none")
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/PlanKeepTests.swift:127: error: -[HandyToolsTests.PlanKeepTests testAWrongAnswerIsNeverBuilt] : XCTAssertEqual failed: ("[]") is not equal to ("[HandyTools.Block.shrinkImage]") - Form(start: "video", steps: [HandyTools.PlanModel.Step(step: "videoShrink", value: "1 MB")], missing: [], ending: "none")
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/PlanKeepTests.swift:127: error: -[HandyToolsTests.PlanKeepTests testAWrongAnswerIsNeverBuilt] : XCTAssertEqual failed: ("[]") is not equal to ("[HandyTools.Block.shrinkImage]") - Form(start: "pdf", steps: [HandyTools.PlanModel.Step(step: "pdfLock", value: "")], missing: [], ending: "none")
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/PlanKeepTests.swift:127: error: -[HandyToolsTests.PlanKeepTests testAWrongAnswerIsNeverBuilt] : XCTAssertEqual failed: ("[]") is not equal to ("[HandyTools.Block.shrinkImage]") - Form(start: "photo", steps: [HandyTools.PlanModel.Step(step: "shrinkImage", value: "1 MB"), HandyTools.PlanModel.Step(step: "cutout", value: "")], missing: [], ending: "none")
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/PlanKeepTests.swift:127: error: -[HandyToolsTests.PlanKeepTests testAWrongAnswerIsNeverBuilt] : XCTAssertEqual failed: ("[]") is not equal to ("[HandyTools.Block.shrinkImage]") - Form(start: "photo", steps: [HandyTools.PlanModel.Step(step: "shrinkImage", value: "9 MB")], missing: [], ending: "email")
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/PlanKeepTests.swift:127: error: -[HandyToolsTests.PlanKeepTests testAWrongAnswerIsNeverBuilt] : XCTAssertEqual failed: ("[]") is not equal to ("[HandyTools.Block.shrinkImage]") - Form(start: "photo", steps: [HandyTools.PlanModel.Step(step: "flyToTheMoon", value: "")], missing: [], ending: "none")
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/PlanKeepTests.swift:127: error: -[HandyToolsTests.PlanKeepTests testAWrongAnswerIsNeverBuilt] : XCTAssertEqual failed: ("[]") is not equal to ("[HandyTools.Block.shrinkImage]") - Form(start: "photo", steps: [], missing: [], ending: "none")
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/PlanKeepTests.swift:127: error: -[HandyToolsTests.PlanKeepTests testAWrongAnswerIsNeverBuilt] : XCTAssertEqual failed: ("[]") is not equal to ("[HandyTools.Block.shrinkImage]") - Form(start: "photo", steps: [HandyTools.PlanModel.Step(step: "readText", value: ""), HandyTools.PlanModel.Step(step: "videoMute", value: "")], missing: [], ending: "none")
+Test Case '-[HandyToolsTests.PlanKeepTests testAWrongAnswerIsNeverBuilt]' failed (0.165 seconds).
+Test Case '-[HandyToolsTests.PlanKeepTests testEveryValueSaidIsInThePlanOrMissing]' started.
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/PlanKeepTests.swift:71: error: -[HandyToolsTests.PlanKeepTests testEveryValueSaidIsInThePlanOrMissing] : failed - no plan for: keep the first 3 pages of my pdf, but ask(HandyTools.Describe.Ask(question: "Check this before Tenzy goes on", first: ("Keep it as it is", "keep the first 3 pages of my pdf"), second: ("Do it all, also: Keep some pages", "keep the first 3 pages of my pdf"), plans: Optional((HandyTools.Describe.Plan(chain: HandyTools.Chain(id: "88821E19-0BE5-4DA3-AFC1-03536ADA9B42", name: "Keep some pages", steps: [HandyTools.ChainStep(block: HandyTools.Block.pdfPages, settings: ["pages": "1-3"], only: nil, each: nil)], finish: nil, combine: nil, fileName: nil, onePage: nil, schedule: nil, collage: nil, blurb: nil, gif: nil, versus: nil, flipbook: nil, watch: nil), sure: true, not: [], elsewhere: nil, unlocks: false, near: ["pdfpages", "pdfconvert"], more: []), HandyTools.Describe.Plan(chain: HandyTools.Chain(id: "88821E19-0BE5-4DA3-AFC1-03536ADA9B42", name: "Keep some pages", steps: [HandyTools.ChainStep(block: HandyTools.Block.pdfPages, settings: ["pages": "1-3"], only: nil, each: nil)], finish: nil, combine: nil, fileName: nil, onePage: nil, schedule: nil, collage: nil, blurb: nil, gif: nil, versus: nil, flipbook: nil, watch: nil), sure: true, not: [], elsewhere: nil, unlocks: false, near: ["pdfpages", "pdfconvert"], more: []))), keep: true, doubt: nil))
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/PlanKeepTests.swift:71: error: -[HandyToolsTests.PlanKeepTests testEveryValueSaidIsInThePlanOrMissing] : XCTAssertEqual failed: threw error "No()"
+Test Case '-[HandyToolsTests.PlanKeepTests testEveryValueSaidIsInThePlanOrMissing]' failed (0.248 seconds).
+Test Case '-[HandyToolsTests.PlanKeepTests testItStartsWithWhatWasNamed]' started.
+Test Case '-[HandyToolsTests.PlanKeepTests testItStartsWithWhatWasNamed]' passed (0.126 seconds).
+Test Case '-[HandyToolsTests.PlanKeepTests testNoPlanStartsFromSomethingElse]' started.
+Test Case '-[HandyToolsTests.PlanKeepTests testNoPlanStartsFromSomethingElse]' passed (8.400 seconds).
+Test Case '-[HandyToolsTests.PlanKeepTests testNothingIsSentUnasked]' started.
+Test Case '-[HandyToolsTests.PlanKeepTests testNothingIsSentUnasked]' passed (0.137 seconds).
+Test Case '-[HandyToolsTests.PlanKeepTests testNothingReadFromPapersOrPhotosMayLeaveThePhone]' started.
+2026-12-25 08:47:54.515174-0600 HandyTools[20970:1022821] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-25 08:47:54.678769-0600 HandyTools[20970:1022821] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+Test Case '-[HandyToolsTests.PlanKeepTests testNothingReadFromPapersOrPhotosMayLeaveThePhone]' passed (1.894 seconds).
+Test Case '-[HandyToolsTests.PlanKeepTests testNothingRunsThatThePlanDoesntShow]' started.
+Test Case '-[HandyToolsTests.PlanKeepTests testNothingRunsThatThePlanDoesntShow]' passed (7.719 seconds).
+Test Case '-[HandyToolsTests.PlanKeepTests testPicturesBecomeTheSameFilesAsInTheirOwnTools]' started.
