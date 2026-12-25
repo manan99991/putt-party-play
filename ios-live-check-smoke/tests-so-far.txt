@@ -22,3 +22,12 @@ Test Case '-[HandyToolsUITests.NoInstantTimerTests testOpeningAToolNeverShowsATi
 Test Case '-[HandyToolsUITests.SendSheetTests testDuplicateRowsGoAndComeBack]' started.
 Test Case '-[HandyToolsUITests.SendSheetTests testDuplicateRowsGoAndComeBack]' passed (165.062 seconds).
 Test Case '-[HandyToolsUITests.SendSheetTests testFromAReceiptJustAdded]' started.
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/SendSheetTests.swift:65: error: -[HandyToolsUITests.SendSheetTests testFromAReceiptJustAdded] : XCTAssertTrue failed - no receipt found
+Test Case '-[HandyToolsUITests.SendSheetTests testFromAReceiptJustAdded]' failed (216.800 seconds).
+Test Case '-[HandyToolsUITests.SendSheetTests testFromItsOwnPage]' started.
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/SendSheetTests.swift:20: error: -[HandyToolsUITests.SendSheetTests testFromItsOwnPage] : XCTAssertTrue failed - Send opened nothing (page, round 2)
+Test Case '-[HandyToolsUITests.SendSheetTests testFromItsOwnPage]' failed (168.625 seconds).
+Test Case '-[HandyToolsUITests.SendSheetTests testFromMyStuff]' started.
+<unknown>:0: error: -[HandyToolsUITests.SendSheetTests testFromMyStuff] : Application 'com.tenzy.toolkit' does not have a process ID
+Test Case '-[HandyToolsUITests.SendSheetTests testFromMyStuff]' failed (114.563 seconds).
+Test Case '-[HandyToolsUITests.SendSheetTests testFromMyTools]' started.

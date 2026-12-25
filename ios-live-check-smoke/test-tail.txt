@@ -1,40 +1,40 @@
-    t =   155.42s                                                     Requesting snapshot of accessibility hierarchy for app with pid 10837
-    t =   155.45s                                             Checking existence of `"sheet-repeats-Expenses 2026-12" Button`
-    t =   162.40s Tear Down
-Test Case '-[HandyToolsUITests.SendSheetTests testDuplicateRowsGoAndComeBack]' passed (165.062 seconds).
-Test Case '-[HandyToolsUITests.SendSheetTests testFromAReceiptJustAdded]' started.
-    t =     0.01s Start Test at 2026-12-24 21:15:08.047
-    t =     0.20s Set Up
-    t =     0.21s                                         Checking existence of `Alert (First Match)`
-    t =     0.60s                                         Open com.tenzy.toolkit
-    t =     0.60s                                             Launch com.tenzy.toolkit
-    t =     0.60s                                                 Terminate com.tenzy.toolkit:10837
-2026-12-24 21:15:10.766 xcodebuild[8625:7299241] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-24 21:15:10.767 xcodebuild[8625:7299241] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     8.15s                                                 Setting up automation session
-    t =    20.41s                                                 Wait for com.tenzy.toolkit to idle
-    t =    67.07s                                         Waiting 30.0s for "smartrun-on-receipts" Any to exist
-    t =    68.15s                                             Checking `Expect predicate `existsNoRetry == 1` for object "smartrun-on-receipts" Any`
-    t =    68.20s                                                 Checking existence of `"smartrun-on-receipts" Any`
-    t =    74.54s                                         Find the "smartrun-on-receipts" Any
-    t =    77.23s                                         Tap "smartrun-on-receipts" Switch[0.93, 0.50]
-    t =    77.23s                                             Wait for com.tenzy.toolkit to idle
-    t =    77.24s                                             Find the "smartrun-on-receipts" Switch
-    t =    77.30s                                             Check for interrupting elements affecting "smartrun-on-receipts" Switch
-    t =    79.70s                                             Synthesize event
-    t =    79.71s                                                 Find the "smartrun-on-receipts" Switch
-    t =    80.15s                                                 Find the "smartrun-on-receipts" Switch
-    t =    80.22s                                                 Find the "smartrun-on-receipts" Switch
-    t =    81.15s                                             Wait for com.tenzy.toolkit to idle
-    t =    89.38s                                         Checking existence of `Alert (First Match)`
-    t =    91.24s                                         Checking existence of `Alert (First Match)`
-    t =    92.27s                                         Checking existence of `Alert (First Match)`
-    t =    92.34s                                         Waiting 15.0s for "smartrun-test-receipts" Any to exist
-    t =    93.43s                                             Checking `Expect predicate `existsNoRetry == 1` for object "smartrun-test-receipts" Any`
-    t =    93.55s                                                 Checking existence of `"smartrun-test-receipts" Any`
-    t =    94.33s                                         Tap "smartrun-test-receipts" Any
-    t =    94.33s                                             Wait for com.tenzy.toolkit to idle
-    t =    94.34s                                             Find the "smartrun-test-receipts" Any
-    t =    94.38s                                             Check for interrupting elements affecting "smartrun-test-receipts" Button
-    t =    94.83s                                             Synthesize event
-    t =    95.69s                                             Wait for com.tenzy.toolkit to idle
+    t =   202.42s                                                 Find the "My sheets" StaticText
+    t =   202.60s                                                 Checking existence of `"My sheets" StaticText`
+    t =   203.03s                                                 Find the "My sheets" StaticText
+    t =   203.10s                                                 Checking existence of `"My sheets" StaticText`
+    t =   203.13s                                                 Find the "My sheets" StaticText
+    t =   203.16s                                                 Checking existence of `"My sheets" StaticText`
+    t =   203.18s                                                 Find the "My sheets" StaticText
+    t =   203.37s                                                 Checking existence of `"My sheets" StaticText`
+    t =   203.40s                                                 Find the "My sheets" StaticText
+    t =   203.43s                                                 Checking existence of `"My sheets" StaticText`
+    t =   203.58s                                                 Find the "My sheets" StaticText
+    t =   203.71s                                                 Checking existence of `"My sheets" StaticText`
+    t =   205.10s                                                 Find the "My sheets" StaticText
+    t =   206.78s                                                 Checking existence of `"My sheets" StaticText`
+    t =   207.31s                                                 Find the "My sheets" StaticText
+    t =   208.01s                                                 Checking existence of `"My sheets" StaticText`
+    t =   208.31s                                                 Find the "My sheets" StaticText
+    t =   208.50s                                                 Tap "My sheets" StaticText
+    t =   208.50s                                                     Wait for com.tenzy.toolkit to idle
+    t =   208.51s                                                     Find the "My sheets" StaticText
+    t =   208.69s                                                     Check for interrupting elements affecting "My sheets" StaticText
+    t =   210.25s                                                     Synthesize event
+    t =   211.26s                                                     Wait for com.tenzy.toolkit to idle
+    t =   225.83s                                                 Waiting 30.0s for Button (First Match) to exist
+    t =   226.89s                                                     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   226.95s                                                         Checking existence of `Button (First Match)`
+    t =   227.25s                                                 Find the Button (First Match)
+    t =   227.36s                                                 Find the "sheet-send-Expenses 2026-12" Button
+    t =   227.38s                                                 Find the "sheet-send-Expenses 2026-12" Button
+    t =   227.45s                                                 Find the "sheet-send-Expenses 2026-12" Button
+    t =   227.48s                                                 Find the "sheet-send-Expenses 2026-12" Button
+    t =   227.50s                                                 Find the "sheet-send-Expenses 2026-12" Button
+    t =   227.52s                                                 Double tap "sheet-send-Expenses 2026-12" Button[0.50, 0.92]
+    t =   227.52s                                                     Wait for com.tenzy.toolkit to idle
+    t =   227.52s                                                     Find the "sheet-send-Expenses 2026-12" Button
+    t =   227.56s                                                     Check for interrupting elements affecting "sheet-send-Expenses 2026-12" Button
+    t =   227.73s                                                     Synthesize event
+    t =   227.73s                                                         Find the "sheet-send-Expenses 2026-12" Button
+    t =   227.75s                                                         Find the "sheet-send-Expenses 2026-12" Button
+    t =   227.80s                                                         Find the "sheet-send-Expenses 2026-12" Button
