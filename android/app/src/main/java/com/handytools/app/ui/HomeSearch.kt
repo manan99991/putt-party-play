@@ -62,8 +62,11 @@ object HomeSearch {
         }
         // One plain word keeps the tuned order of the tools in front ("free up", "pdf"); a described job goes by meaning.
         // A sentence: searchTools already leads with what Describe understood (Ask), so that tool comes first here too.
-        val lead = if (MeaningSearch.core(com.handytools.app.tools.builder.PlanReader.english(raw)).size >= 2) tools.take(1).map { Hit.Tool(it) } else emptyList()
-        val rest = if (long) tools.take(2).map { Hit.Tool(it) } else tools.map { Hit.Tool(it) }
+        // A whole sentence: what Ask understood leads (a ready-made tool that is exactly those steps first), then its other picks.
+        val asked = if (long) com.handytools.app.tools.builder.SafetyLimits.without { com.handytools.app.tools.builder.Ask.understand(raw, flows) } else null
+        val picked = asked?.let { a -> (listOfNotNull(a.best) + a.others).mapNotNull { p -> if (p.kind == com.handytools.app.tools.builder.Ask.Kind.FLOW) byId[p.id]?.let { Hit.Flow(it) } else byRoute[p.id]?.let { Hit.Tool(it) } } }
+        val lead = picked ?: if (MeaningSearch.core(com.handytools.app.tools.builder.PlanReader.english(raw)).size >= 2) tools.take(1).map { Hit.Tool(it) } else emptyList()
+        val rest = if (long) emptyList() else tools.map { Hit.Tool(it) }
         val out = lead + if (MeaningSearch.core(raw).size <= 1 || ranked.isEmpty()) rest + ranked else ranked + rest
         return out.distinctBy { it.key }.distinctBy { it.title.lowercase() }.take(limit)
     }

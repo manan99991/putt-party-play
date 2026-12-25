@@ -38,7 +38,7 @@ class AskTest {
         val ok = when (best.kind) {
             Ask.Kind.STEPS -> got.any { it in steps } || a.topTool in tools
             Ask.Kind.TOOL -> best.id in tools
-            Ask.Kind.FLOW -> false
+            Ask.Kind.FLOW -> custom.firstOrNull { it.id == best.id }?.steps?.any { it.block.id in steps } ?: false
         }
         if (ok) return null to what
         return (when { best.kind == Ask.Kind.STEPS -> "wrong steps"; best.kind == Ask.Kind.FLOW -> "saved tool not asked for"; tools.isEmpty() -> "tool, steps wanted"; else -> "wrong tool" }) to what
@@ -92,7 +92,7 @@ class AskTest {
         val first = a.best!!
         assertTrue("first: $first steps $steps", first.id in receiptJobs || first.id.contains("receipt") || first.kind == Ask.Kind.STEPS && steps.any { it in setOf("pullReceipt", "expenseRow") })
         val shown = com.handytools.app.ui.HomeSearch.find(ask).map { it.key }
-        assertTrue("search leads with the receipts tool: $shown", shown.firstOrNull() == "t-receipts")
+        assertTrue("search leads with the receipts runner: $shown", shown.firstOrNull() == "f-receipt-run")
         // Only receipt / expense / table-to-sheet jobs on the list.
         assertTrue("search: $shown", shown.isNotEmpty() && shown.all { k -> listOf("receipt", "expense", "scancsv", "table", "sheet", "warranty").any { k.contains(it) } })
     }

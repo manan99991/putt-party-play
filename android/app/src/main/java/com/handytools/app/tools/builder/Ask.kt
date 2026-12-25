@@ -71,6 +71,11 @@ object Ask {
             // Steps that do it are what was asked for, sure or not: the tools stay one tap away under them.
             if (p.not.isNotEmpty() && !p.sure && (picks.firstOrNull()?.score ?: 0.0) >= W_NEAR / K) picks.add(1, s) else picks.add(0, s)
         }
+        // A ready-made or saved tool that is exactly the steps the words line up ("Read a receipt into your expenses"): that one, not a copy of it.
+        val planSteps = when (said) { is Describe.Said.Plan -> said.chain.steps; is Describe.Said.Own -> said.steps?.chain?.steps; else -> null }?.map { it.block }?.toSet()
+        if (planSteps != null && planSteps.size >= 2) flows.firstOrNull { f -> f.steps.map { it.block }.toSet() == planSteps }?.let { f ->
+            picks.removeAll { it.id == f.id }; picks.add(0, Pick(f.id, Kind.FLOW, (picks.firstOrNull()?.score ?: 0.0) + 0.5))
+        }
         // A saved tool called by its name ("run my receipt to sheet") is what was asked for.
         val low = request0.lowercase()
         flows.filter { it.name.length >= 3 && low.contains(it.name.lowercase()) }.maxByOrNull { it.name.length }?.let { f ->
