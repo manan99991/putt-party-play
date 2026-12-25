@@ -1,0 +1,19 @@
+name: Bug hunt nightly
+# Starts the iPhone and Android bug hunts every night on their own branches (a schedule only runs from main).
+# The hunts themselves live on tenzy-bughunt-ios / tenzy-bughunt-android (.github/workflows/bughunt-*.yml).
+on:
+  schedule:
+    - cron: "23 7 * * *"   # ~1:23 am Chicago
+  workflow_dispatch:
+permissions: { actions: write }
+jobs:
+  start:
+    runs-on: ubuntu-latest
+    steps:
+      - env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          for x in "bughunt-ios.yml tenzy-bughunt-ios" "bughunt-android.yml tenzy-bughunt-android"; do set -- $x
+            code=$(curl -sS -o out.txt -w '%{http_code}' -X POST -H "Authorization: Bearer $GITHUB_TOKEN" -H "Accept: application/vnd.github+json" -H "Content-Type: application/json" \
+              "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/workflows/$1/dispatches" -d "{\"ref\":\"$2\"}")
+            echo "$1 on $2: HTTP $code $(cat out.txt)"
+          done
