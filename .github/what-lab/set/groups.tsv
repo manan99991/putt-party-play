@@ -1,10 +1,3 @@
-g1		cord15,cord27,cord33,cord36	same-kind	restaurant-bill/receipt	receipts-read
-g2		sroie0,sroie118,sroie295,sroie649,sroie354	same-kind	receipt	receipts-read
-g3	!	rec1,rec3,look1	same-kind	receipt	receipts-read
-g4	!	bill1,rec1,cord42,sroie531	same-kind	receipt/restaurant-bill	receipts-read
-g5		kmenu2,kmenu3	same-kind	menu	menu
-g6	!	pet0-1,pet40-1,pet72-1	same-kind	animal	collage
-g7		pet24-0,rec2,wb1	mixed	mixed/none	collage,photo-to-pdf
-g8	!	poster-17654,poster-17645	same-kind	poster	collage,photo-to-pdf
-g9		card1,card2,card5	same-kind	business-card	cards
-g10		book1,book4	same-paper/same-kind	book-page	photo-to-pdf,scan
+g-receipts	rec1	rec2	rec3	rec4	look1
+g-bills-mixed	rec1	rec2	bill1	bill2
+g-other	rec1	rec2	card1	card2
