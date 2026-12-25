@@ -1,1 +1,1 @@
-HandyToolsTests/WowPhotoTests HandyToolsTests/WowFilesTests
+HandyToolsTests/WowPhotoTests HandyToolsTests/WowFilesTests HandyToolsTests/DescribeFrenchCutTests HandyToolsTests/DescribeTests HandyToolsTests/EightPointsTests
