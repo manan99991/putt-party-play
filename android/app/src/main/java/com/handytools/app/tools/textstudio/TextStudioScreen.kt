@@ -34,6 +34,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.handytools.app.I18n.t
@@ -97,6 +99,59 @@ object PhoneSpelling {
     }
 }
 
+/** One thing made from the text, kept so nothing tried is gone. */
+data class Version(val name: String, val text: String, val pieces: List<TextCompare.Piece> = emptyList(), val lost: List<String> = emptyList(), val note: String = "")
+
+/** The result with the changed words standing out. */
+@Composable
+private fun marked(out: String, pieces: List<TextCompare.Piece>): androidx.compose.ui.text.AnnotatedString {
+    if (pieces.none { it.changed }) return androidx.compose.ui.text.AnnotatedString(out)
+    val soft = HandyColors.Accent.copy(alpha = 0.18f)
+    return androidx.compose.ui.text.buildAnnotatedString {
+        for (p in pieces) if (p.changed) withStyle(androidx.compose.ui.text.SpanStyle(background = soft, fontWeight = FontWeight.Bold)) { append(p.now) } else append(p.now)
+    }
+}
+
+/** "Translate it": on the phone, into the person's own languages first, never the one it's already in. */
+@Composable
+fun TranslateWords(text: String) {
+    val ctx = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var from by remember(text) { mutableStateOf<String?>(null) }
+    var open by remember { mutableStateOf(false) }
+    var busy by remember { mutableStateOf(false) }
+    var made by remember(text) { mutableStateOf<String?>(null) }
+    var to by remember(text) { mutableStateOf("") }
+    var problem by remember(text) { mutableStateOf<String?>(null) }
+    LaunchedEffect(text) { from = com.handytools.app.tools.power.TranslateEngine.language(text.take(2000)) }
+    val mine = remember { androidx.core.os.LocaleListCompat.getAdjustedDefault().let { l -> (0 until l.size()).mapNotNull { l[it]?.language } } }
+    val choices = remember(from) { com.handytools.app.tools.power.TranslateEngine.LANGS.filter { it.code != from }.sortedBy { l -> mine.indexOf(l.code).let { if (it < 0) Int.MAX_VALUE else it } } }
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Box {
+            HSecondaryButton(if (made == null) t("Translate it") else com.handytools.app.tools.power.TranslateEngine.name(to), Modifier.fillMaxWidth().testTag("translate-words"), enabled = !busy) { open = true }
+            androidx.compose.material3.DropdownMenu(open, { open = false }, Modifier.heightIn(max = 360.dp)) {
+                choices.forEach { c -> androidx.compose.material3.DropdownMenuItem({ Text(c.name) }, {
+                    open = false; to = c.code; busy = true; problem = null
+                    scope.launch {
+                        made = runCatching { com.handytools.app.tools.power.TranslateEngine.translate(from ?: "en", c.code, text) }.getOrNull()
+                        if (made == null) problem = t("Translation languages are downloaded from Google the first time you use them.")
+                        busy = false
+                    }
+                }) }
+            }
+        }
+        if (busy) WorkProgress("Translating on your phone…")
+        made?.let { m ->
+            Text(m, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.testTag("translated-words"))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                HSecondaryButton("Copy", Modifier.weight(1f)) { ctx.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText("Text", m)) }
+                HSecondaryButton("Share", Modifier.weight(1f)) { Share.text(ctx, m) }
+            }
+        }
+        problem?.let { Text(it, fontSize = 12.sp, color = HandyColors.Amber) }
+    }
+}
+
 /**
  * Text Studio (the iPhone's TextStudioView, ported 14 Dec): one box for everything you do to words before sending them —
  * fix, rewrite in a tone, shorten, expand, bullet, summarize, draft a reply (yes / later / no / ask / thank) or
@@ -119,6 +174,22 @@ fun TextStudioScreen() {
     var answer by remember { mutableStateOf("") }
     var working by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
+    // "Your way": what to do with the text, in the person's own words.
+    var wish by remember { mutableStateOf("") }
+    // What Fix changed, word by word; facts this version doesn't have; and everything made from this text so far.
+    var pieces by remember { mutableStateOf<List<TextCompare.Piece>>(emptyList()) }
+    var lost by remember { mutableStateOf<List<String>>(emptyList()) }
+    var versions by remember { mutableStateOf<List<Version>>(emptyList()) }
+    fun clearResult() { output = ""; note = ""; pieces = emptyList(); lost = emptyList() }
+    fun show(v: Version) { output = v.text; pieces = v.pieces; lost = v.lost; note = v.note }
+    fun made(out: String, a: Action, input: String) {
+        output = out
+        pieces = if (a == Action.FIX) TextCompare.pieces(input, out) else emptyList()
+        lost = if (a in setOf(Action.FIX, Action.REWRITE, Action.SHORTEN, Action.EXPAND, Action.BULLETS, Action.YOURS)) TextCompare.lost(input, out) else emptyList()
+        val first = if (versions.isEmpty()) listOf(Version("My text", input)) else versions
+        val name = if (first.any { it.name == a.title }) a.title + " " + (first.count { it.name.startsWith(a.title) } + 1) else a.title
+        versions = first + Version(name, out, pieces, lost, note)
+    }
     var ai by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { ai = OnDeviceAI.isAvailable() }
     val stats = remember(text) { TextWork.stats(text) }
@@ -134,29 +205,32 @@ fun TextStudioScreen() {
             Action.EXPAND -> { output = TextRules.expand(input); note = t("Short forms spelt out and full sentences made, with nothing added.") }
             Action.REPLY -> { output = TextRules.reply(input, tone, answer); note = t("A reply from your answer and their question. Check it before you send it.") }
             Action.SUBJECT -> { output = TextRules.subjects(input).joinToString("\n"); note = t("Made from what the email talks about most.") }
+            Action.YOURS -> { output = TextRules.rewrite(input, TextCompare.toneFor(wish)); note = t("Rewritten by Tenzy's built-in rules (this phone has no on-device AI).") }
             Action.FIX -> {}
         }
     }
 
-    fun run() {
-        working = true; error = null; output = ""; note = ""
-        val input = text; val a = action; val tn = tone; val ans = answer
+    fun run(keeping: List<String> = emptyList()) {
+        working = true; error = null; clearResult()
+        val input = text; val a = action; val tn = tone; val ans = answer; val w = wish
         scope.launch {
             try {
                 if (ai) {
-                    val got = OnDeviceAI.ask(TextWork.instructions(a, tn, ans), input, 45_000)?.trim()
-                    if (!got.isNullOrEmpty()) { output = got; return@launch }
+                    val must = if (keeping.isEmpty()) "" else " These must stay in, exactly as written: ${keeping.joinToString("; ")}."
+                    val got = OnDeviceAI.ask(TextWork.instructions(a, tn, ans, w) + must, input, 45_000)?.trim()
+                    if (!got.isNullOrEmpty()) { made(got, a, input); return@launch }
                     note = t("The phone's AI was busy — used the built-in engine instead.")
                 }
                 if (a == Action.FIX) {
                     val english = Locale.getDefault().language == "en" || input.count { it in 'a'..'z' } > input.length / 3
                     val (typed, known) = TextWork.fixTypos(input)
                     val phone = PhoneSpelling.fix(ctx, typed)
-                    val fixed = TextWork.mechanics(phone?.first ?: typed, english)
-                    val n = known + (phone?.second ?: 0)
-                    output = fixed
-                    note = if (n == 0) t("No misspellings found; tidied spacing and capitals.") else t("Fixed misspellings and tidied spacing and capitals:") + " $n"
-                } else fallback(input, a)
+                    var fixed = TextWork.mechanics(phone?.first ?: typed, english)
+                    var n = known + (phone?.second ?: 0)
+                    if (english) { val sl = TextCompare.slipsFixed(fixed); fixed = sl.first; n += sl.second }
+                    note = if (n == 0) t("No misspellings found; tidied spacing and capitals.") else com.handytools.app.I18n.fmt(if (n == 1) "Fixed %d mistake and tidied spacing and capitals." else "Fixed %d mistakes and tidied spacing and capitals.", n)
+                    made(fixed, a, input)
+                } else { fallback(input, a); if (output.isNotEmpty()) made(output, a, input) }
             } finally { working = false }
         }
     }
@@ -169,7 +243,7 @@ fun TextStudioScreen() {
                 TextButton({
                     scope.launch { com.handytools.app.tools.Pasted.words(ctx)?.let { if (it.isNotBlank()) text = it } }
                 }, Modifier.testTag("textstudio-paste")) { Text(t("Paste"), color = HandyColors.Accent) }
-                if (text.isNotEmpty()) TextButton({ text = ""; output = "" }) { Text(t("Clear"), color = HandyColors.Accent) }
+                if (text.isNotEmpty()) TextButton({ text = ""; clearResult(); versions = emptyList() }) { Text(t("Clear"), color = HandyColors.Accent) }
             }
             if (text.isNotEmpty()) Text("${stats.words} " + t("words") + " · ${stats.readingSeconds}s " + t("read") + " · " + t("grade") + " " +
                 String.format(Locale.getDefault(), "%.0f", stats.grade), fontSize = 12.sp, color = Handy.palette.textSecondary)
@@ -189,22 +263,46 @@ fun TextStudioScreen() {
                     TextWork.tones.forEach { tn -> HChip(tn, tone == tn) { tone = tn } }
                 }
             }
+            if (action == Action.YOURS) OutlinedTextField(wish, { wish = it.take(200) }, Modifier.fillMaxWidth().testTag("textstudio-wish"), maxLines = 3,
+                placeholder = { Text(t("Say what you want, like “for my landlord, firm but polite”")) })
             if (action.needsAI && !ai) Text(t("This phone has no on-device AI, so Tenzy does this with its built-in rules."), fontSize = 12.sp,
                 color = Handy.palette.textSecondary, modifier = Modifier.testTag("textstudio-rules-note"))
             if (working) WorkProgress("Working on your text…")
-            else HPrimaryButton(TextWork.label(action, tone).let { t(it) }, Modifier.fillMaxWidth().testTag("textstudio-run"), enabled = text.isNotBlank()) { run() }
+            else HPrimaryButton(TextWork.label(action, tone).let { t(it) }, Modifier.fillMaxWidth().testTag("textstudio-run"), enabled = text.isNotBlank() && (action != Action.YOURS || wish.isNotBlank())) { run() }
             error?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = MaterialTheme.colorScheme.error) }
 
             if (output.isNotEmpty()) HCard(Modifier.fillMaxWidth().testTag("textstudio-output")) {
                 Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     // In a box of its own, so Copy is in sight however long it is.
-                    Box(Modifier.heightIn(max = 300.dp).verticalScroll(rememberScrollState())) { Text(output, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.testTag("textstudio-output-text")) }
+                    if (versions.size > 1) FlowRow(Modifier.testTag("textstudio-versions"), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        versions.forEach { v -> HChip(t(v.name.substringBeforeLast(' ').takeIf { v.name.last().isDigit() } ?: v.name) + (if (v.name.last().isDigit()) " " + v.name.substringAfterLast(' ') else ""), v.text == output) { show(v) } }
+                    }
+                    // In a box of its own, so Copy is in sight however long it is; the changed words stand out.
+                    Box(Modifier.heightIn(max = 300.dp).verticalScroll(rememberScrollState())) { Text(marked(output, pieces), color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.testTag("textstudio-output-text")) }
+                    if (lost.isNotEmpty()) {
+                        Text("⚠ " + com.handytools.app.I18n.f("Not in this version: %@", lost.take(6).joinToString(", ")), fontSize = 12.sp, color = HandyColors.Amber, modifier = Modifier.testTag("textstudio-lost"))
+                        if (ai) TextButton({ run(lost) }, enabled = !working) { Text("↻ " + t("Do it again and keep these"), color = HandyColors.Accent) }
+                    }
+                    val all = pieces.filter { it.changed }
+                    if (all.isNotEmpty()) Column(Modifier.fillMaxWidth().testTag("textstudio-changes"), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(com.handytools.app.I18n.fmt("%d changes", all.size), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
+                        all.take(12).forEach { p ->
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text(p.was.trim(), fontSize = 12.sp, color = Handy.palette.textSecondary, textDecoration = androidx.compose.ui.text.style.TextDecoration.LineThrough, maxLines = 2)
+                                Text("  →  ", fontSize = 11.sp, color = Handy.palette.textSecondary)
+                                Text(p.now.trim(), Modifier.weight(1f), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurface, maxLines = 2)
+                                TextButton({ pieces = TextCompare.putBack(pieces, p.id); output = TextCompare.text(pieces); lost = emptyList() }, Modifier.testTag("textstudio-putback")) { Text(t("Put back"), fontSize = 12.sp) }
+                            }
+                        }
+                        if (all.size > 12) Text(com.handytools.app.I18n.fmt("and %d more, marked in the text above", all.size - 12), fontSize = 11.sp, color = Handy.palette.textSecondary)
+                    }
                     if (note.isNotEmpty()) Text(com.handytools.app.I18n.t(note), fontSize = 12.sp, color = Handy.palette.textSecondary)
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         HSecondaryButton("Copy", Modifier.weight(1f)) { ctx.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText("Text", output)) }
                         HSecondaryButton("Share", Modifier.weight(1f)) { Share.text(ctx, output) }
                     }
-                    TextButton({ text = output; output = ""; note = "" }, Modifier.testTag("textstudio-keep")) { Text("↺ " + t("Keep working on this version"), color = HandyColors.Accent) }
+                    TranslateWords(output)
+                    TextButton({ text = output; clearResult() }, Modifier.testTag("textstudio-keep")) { Text("↺ " + t("Keep working on this version"), color = HandyColors.Accent) }
                 }
             }
         }
