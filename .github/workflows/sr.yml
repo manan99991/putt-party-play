@@ -21,4 +21,4 @@ jobs:
           (cd android; gradle --no-daemon testDebugUnitTest --tests '*RulesOutTest*' --info --warning-mode none 2>&1 | grep -E "^e: |rules:|FAILED|BUILD" ) | tee out/log.txt
       - if: always()
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
-        run: bash own/.github/publish-log.sh sealed-rules-o out
+        run: bash own/.github/publish-log.sh sealed-rules-p out
