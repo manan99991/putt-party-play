@@ -2,13 +2,13 @@ PRE| Xcode: Xcode.app
 PRE| xcodegen: found
 PRE| ruby: 2.6.10, no fastlane (the mini path does not use it)
 PRE| P12: Apple Distribution certificate, valid until Oct 18 15:47:43 2027 GMT
-PRE| free space: 14 GB
+PRE| free space: 12 GB
 PRE| App Store Connect reachable
 PRE| ready
 TF| distribution identities: 1
 TF| profiles made: 3
 TF| Private Cloud Compute in the profile: yes
-TF| version 1.2.71 build 1798235107
+TF| version 1.2.72 build 1798241340
 TF| archive exit 0
 TF| export exit 0
 TF| BUILT 14 program files looked at
