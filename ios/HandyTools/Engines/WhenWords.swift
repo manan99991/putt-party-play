@@ -19,7 +19,7 @@ enum WhenWords {
     /// Each language's month names, long ones first, kept once.
     private static let months: [(name: String, month: Int)] = ["en", "es", "fr", "de", "it", "pt", "hi"].flatMap { l -> [(String, Int)] in
         let f = DateFormatter(); f.locale = Locale(identifier: l)
-        return ((f.monthSymbols ?? []).enumerated().map { ($1.lowercased(), $0 + 1) }) + ((f.standaloneMonthSymbols ?? []).enumerated().map { ($1.lowercased(), $0 + 1) })
+        return (f.monthSymbols.enumerated().map { ($1.lowercased(), $0 + 1) }) + (f.standaloneMonthSymbols.enumerated().map { ($1.lowercased(), $0 + 1) })
     }.sorted { $0.0.count > $1.0.count }.map { (name: $0.0, month: $0.1) }
 
     static func read(_ q: String, now: Date = Date(), calendar: Calendar = .current) -> (when: DateInterval?, rest: String) {
@@ -56,7 +56,8 @@ enum WhenWords {
         var year: Int?, month: Int?
         if let r = s.range(of: #"(19|20)\d{2}\s*年?"#, options: .regularExpression), Int(s[r].prefix(4))! <= calendar.component(.year, from: now) {
             let before = s[..<r.lowerBound].last, after = s[r.upperBound...].first
-            if !(before?.isNumber ?? false), !(after?.isNumber ?? false) { year = Int(s[r].prefix(4)); s.replaceSubrange(r, with: " ") }
+            // 年 closes the year, so the month may follow straight on (2024年3月, 24 Dec: the year was lost).
+            if !(before?.isNumber ?? false), s[r].hasSuffix("年") || !(after?.isNumber ?? false) { year = Int(s[r].prefix(4)); s.replaceSubrange(r, with: " ") }
         }
         if let r = s.range(of: #"(?<!\d)(1[0-2]|[1-9])\s*月"#, options: .regularExpression) { month = Int(s[r].filter(\.isNumber)); s.replaceSubrange(r, with: " ") }
         // "may" and "march" are also words: a month alone counts when it stands with a year or an "in".
