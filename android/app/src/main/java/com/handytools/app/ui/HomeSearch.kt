@@ -66,7 +66,8 @@ object HomeSearch {
         // asks showed an unrelated tool in the top 4).
         val script = raw.any { it in '\u3040'..'\u30FF' || it in '\u4E00'..'\u9FFF' || it in '\u0900'..'\u097F' }
         // Two words or more ("what plant is this", "flashlight please") — not just two meaning words.
-        val sentence = script || raw.trim().split(Regex("\\s+")).size >= 2
+        // One word too (26 Dec: "receipts" listed Bill split and Invoice): Ask reads it, and the tuned word list answers only when Ask finds nothing.
+        val sentence = raw.isNotBlank()
         val a = if (sentence && !com.handytools.app.tools.builder.Ask.quick.get()) com.handytools.app.tools.builder.SafetyLimits.without { com.handytools.app.tools.builder.Ask.understand(raw, flows) } else null
         val out: List<Hit> = if (a?.best != null) {
             val picks = (listOfNotNull(a.best) + a.others).filter { it.kind != com.handytools.app.tools.builder.Ask.Kind.STEPS }
