@@ -90,7 +90,7 @@ class VaultOpenLogicTest {
         assertEquals("mp4", VaultOpenLogic.realExt("webm", mp4))     // an MP4 called .webm
         assertEquals("heic", VaultOpenLogic.realExt("", heic))
         assertEquals("jpg", VaultOpenLogic.realExt("JPG", jpg))
-        assertEquals("jpg", VaultOpenLogic.realExt("heic", jpg))     // pictures are one family
+        assertEquals("heic", VaultOpenLogic.realExt("heic", jpg))    // pictures are one family: the name is kept (the decoder reads the bytes)
         assertEquals("pdf", VaultOpenLogic.realExt("", pdf))
         assertEquals("wav", VaultOpenLogic.realExt("", wav))
         assertEquals("txt", VaultOpenLogic.realExt("", "door code 4411".toByteArray()))
