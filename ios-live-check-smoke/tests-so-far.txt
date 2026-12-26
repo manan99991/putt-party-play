@@ -9,3 +9,17 @@ Test Case '-[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes]' sta
 Test Case '-[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes]' failed (85.225 seconds).
 Test Case '-[HandyToolsUITests.FreezeGateTests testHomeNeverFreezes]' started.
 <unknown>:0: error: -[HandyToolsUITests.FreezeGateTests testHomeNeverFreezes] : Application 'com.tenzy.toolkit' does not have a process ID
+Test Case '-[HandyToolsUITests.FreezeGateTests testHomeNeverFreezes]' failed (77.346 seconds).
+Test Case '-[HandyToolsUITests.FreezeGateTests testPhoneHubNeverFreezes]' started.
+<unknown>:0: error: -[HandyToolsUITests.FreezeGateTests testPhoneHubNeverFreezes] : Failed to get background assertion for target app with pid 39068: No failure details provided
+Test Case '-[HandyToolsUITests.FreezeGateTests testPhoneHubNeverFreezes]' failed (9.988 seconds).
+Test Case '-[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze]' started.
+<unknown>:0: error: -[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze] : Failed to get background assertion for target app with pid 39796: No failure details provided
+Test Case '-[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze]' failed (5.261 seconds).
+Test Case '-[HandyToolsUITests.NoInstantTimerTests testOpeningAToolNeverShowsATimerOrStuckSpinner]' started.
+<unknown>:0: error: -[HandyToolsUITests.NoInstantTimerTests testOpeningAToolNeverShowsATimerOrStuckSpinner] : Application 'com.tenzy.toolkit' does not have a process ID
+Test Case '-[HandyToolsUITests.NoInstantTimerTests testOpeningAToolNeverShowsATimerOrStuckSpinner]' failed (75.363 seconds).
+Test Case '-[HandyToolsUITests.SendSheetTests testDuplicateRowsGoAndComeBack]' started.
+<unknown>:0: error: -[HandyToolsUITests.SendSheetTests testDuplicateRowsGoAndComeBack] : Failed to get background assertion for target app with pid 39827: No failure details provided
+Test Case '-[HandyToolsUITests.SendSheetTests testDuplicateRowsGoAndComeBack]' failed (57.107 seconds).
+Test Case '-[HandyToolsUITests.SendSheetTests testFromAReceiptJustAdded]' started.

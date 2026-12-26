@@ -1,40 +1,40 @@
-    t =     1.54s Checking existence of `Alert (First Match)`
-    t =     6.93s Open com.tenzy.toolkit
-    t =     6.94s     Launch com.tenzy.toolkit
-2026-12-26 00:34:45.961 xcodebuild[38658:3270276] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-26 00:34:45.962 xcodebuild[38658:3270276] [MT] IDELaunchParametersSnapshot: no debugger version
-<unknown>:0: error: -[HandyToolsUITests.FreezeGateTests testColdLaunchToFirstPaintNeverHangs] : Application 'com.tenzy.toolkit' does not have a process ID
-    t =   113.90s Tear Down
-Test Case '-[HandyToolsUITests.FreezeGateTests testColdLaunchToFirstPaintNeverHangs]' failed (115.847 seconds).
-Test Case '-[HandyToolsUITests.FreezeGateTests testFileOptionsNeverFreezes]' started.
-    t =     0.02s Start Test at 2026-12-26 00:36:33.378
-    t =     0.49s Set Up
-    t =     0.77s         Checking existence of `Alert (First Match)`
-    t =     2.93s         Open com.tenzy.toolkit
-    t =     2.93s             Launch com.tenzy.toolkit
-2026-12-26 00:36:36.465 xcodebuild[38658:3270276] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-26 00:36:36.466 xcodebuild[38658:3270276] [MT] IDELaunchParametersSnapshot: no debugger version
-<unknown>:0: error: -[HandyToolsUITests.FreezeGateTests testFileOptionsNeverFreezes] : Application 'com.tenzy.toolkit' does not have a process ID
-    t =    81.49s Tear Down
-Test Case '-[HandyToolsUITests.FreezeGateTests testFileOptionsNeverFreezes]' failed (82.078 seconds).
-Test Case '-[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes]' started.
-    t =     0.00s Start Test at 2026-12-26 00:37:55.452
-    t =     0.33s Set Up
-    t =     0.38s                 Checking existence of `Alert (First Match)`
-    t =     2.77s                 Open com.tenzy.toolkit
-    t =     2.77s                     Launch com.tenzy.toolkit
-2026-12-26 00:37:58.469 xcodebuild[38658:3270276] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-26 00:37:58.470 xcodebuild[38658:3270276] [MT] IDELaunchParametersSnapshot: no debugger version
-<unknown>:0: error: -[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes] : Application 'com.tenzy.toolkit' does not have a process ID
-    t =    84.79s Tear Down
-Test Case '-[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes]' failed (85.225 seconds).
-Test Case '-[HandyToolsUITests.FreezeGateTests testHomeNeverFreezes]' started.
-    t =     0.01s Start Test at 2026-12-26 00:39:20.683
-    t =     0.24s Set Up
-    t =     0.26s                         Checking existence of `Alert (First Match)`
-    t =     1.36s                         Open com.tenzy.toolkit
-    t =     1.37s                             Launch com.tenzy.toolkit
-2026-12-26 00:39:22.197 xcodebuild[38658:3270276] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-26 00:39:22.198 xcodebuild[38658:3270276] [MT] IDELaunchParametersSnapshot: no debugger version
-<unknown>:0: error: -[HandyToolsUITests.FreezeGateTests testHomeNeverFreezes] : Application 'com.tenzy.toolkit' does not have a process ID
-    t =    77.04s Tear Down
+    t =    72.95s                                                                 Waiting 30.0s for "smartrun-on-receipts" Any to exist
+    t =    74.03s                                                                     Checking `Expect predicate `existsNoRetry == 1` for object "smartrun-on-receipts" Any`
+    t =    74.24s                                                                         Checking existence of `"smartrun-on-receipts" Any`
+    t =    87.09s                                                                 Find the "smartrun-on-receipts" Any
+    t =    87.55s                                                                 Tap "smartrun-on-receipts" Switch[0.93, 0.50]
+    t =    87.55s                                                                     Wait for com.tenzy.toolkit to idle
+    t =    87.56s                                                                     Find the "smartrun-on-receipts" Switch
+    t =    87.58s                                                                     Check for interrupting elements affecting "smartrun-on-receipts" Switch
+    t =    88.18s                                                                     Synthesize event
+    t =    88.19s                                                                         Find the "smartrun-on-receipts" Switch
+    t =    88.22s                                                                         Find the "smartrun-on-receipts" Switch
+    t =    88.25s                                                                         Find the "smartrun-on-receipts" Switch
+    t =    90.87s                                                                     Wait for com.tenzy.toolkit to idle
+    t =    92.56s                                                                 Checking existence of `Alert (First Match)`
+    t =    94.63s                                                                 Checking existence of `Alert (First Match)`
+    t =    96.30s                                                                 Checking existence of `Alert (First Match)`
+    t =    96.62s                                                                 Waiting 15.0s for "smartrun-test-receipts" Any to exist
+    t =    97.70s                                                                     Checking `Expect predicate `existsNoRetry == 1` for object "smartrun-test-receipts" Any`
+    t =    97.77s                                                                         Checking existence of `"smartrun-test-receipts" Any`
+    t =    98.31s                                                                 Tap "smartrun-test-receipts" Any
+    t =    98.31s                                                                     Wait for com.tenzy.toolkit to idle
+    t =    98.33s                                                                     Find the "smartrun-test-receipts" Any
+    t =    98.34s                                                                     Check for interrupting elements affecting "smartrun-test-receipts" Button
+    t =    98.77s                                                                     Synthesize event
+    t =   100.09s                                                                     Wait for com.tenzy.toolkit to idle
+    t =   107.71s                                                                 Waiting 90.0s for "smartrun-check-receipts" Any to exist
+    t =   108.80s                                                                     Checking `Expect predicate `existsNoRetry == 1` for object "smartrun-check-receipts" Any`
+    t =   108.87s                                                                         Checking existence of `"smartrun-check-receipts" Any`
+    t =   116.59s                                                                         Capturing element debug description
+    t =   116.73s                                                                     Checking `Expect predicate `existsNoRetry == 1` for object "smartrun-check-receipts" Any`
+    t =   116.87s                                                                         Checking existence of `"smartrun-check-receipts" Any`
+    t =   124.84s                                                                         Capturing element debug description
+    t =   125.72s                                                                     Checking `Expect predicate `existsNoRetry == 1` for object "smartrun-check-receipts" Any`
+    t =   125.85s                                                                         Checking existence of `"smartrun-check-receipts" Any`
+    t =   128.43s                                                                         Capturing element debug description
+    t =   128.76s                                                                     Checking `Expect predicate `existsNoRetry == 1` for object "smartrun-check-receipts" Any`
+    t =   128.93s                                                                         Checking existence of `"smartrun-check-receipts" Any`
+    t =   156.20s                                                                         Capturing element debug description
+    t =   156.81s                                                                     Checking `Expect predicate `existsNoRetry == 1` for object "smartrun-check-receipts" Any`
+    t =   156.99s                                                                         Checking existence of `"smartrun-check-receipts" Any`

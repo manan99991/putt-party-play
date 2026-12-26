@@ -1,8 +1,19 @@
 passed: 0
+	 Executed 1 test, with 1 failure (0 unexpected) in 75.363 (75.372) seconds
+	 Executed 6 tests, with 6 failures (0 unexpected) in 375.745 (375.813) seconds
 <unknown>:0: error: -[HandyToolsUITests.FreezeGateTests testColdLaunchToFirstPaintNeverHangs] : Application 'com.tenzy.toolkit' does not have a process ID
 <unknown>:0: error: -[HandyToolsUITests.FreezeGateTests testFileOptionsNeverFreezes] : Application 'com.tenzy.toolkit' does not have a process ID
 <unknown>:0: error: -[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes] : Application 'com.tenzy.toolkit' does not have a process ID
 <unknown>:0: error: -[HandyToolsUITests.FreezeGateTests testHomeNeverFreezes] : Application 'com.tenzy.toolkit' does not have a process ID
+<unknown>:0: error: -[HandyToolsUITests.FreezeGateTests testPhoneHubNeverFreezes] : Failed to get background assertion for target app with pid 39068: No failure details provided
+<unknown>:0: error: -[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze] : Failed to get background assertion for target app with pid 39796: No failure details provided
+<unknown>:0: error: -[HandyToolsUITests.NoInstantTimerTests testOpeningAToolNeverShowsATimerOrStuckSpinner] : Application 'com.tenzy.toolkit' does not have a process ID
+<unknown>:0: error: -[HandyToolsUITests.SendSheetTests testDuplicateRowsGoAndComeBack] : Failed to get background assertion for target app with pid 39827: No failure details provided
 Test Case '-[HandyToolsUITests.FreezeGateTests testColdLaunchToFirstPaintNeverHangs]' failed (115.847 seconds).
 Test Case '-[HandyToolsUITests.FreezeGateTests testFileOptionsNeverFreezes]' failed (82.078 seconds).
 Test Case '-[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes]' failed (85.225 seconds).
+Test Case '-[HandyToolsUITests.FreezeGateTests testHomeNeverFreezes]' failed (77.346 seconds).
+Test Case '-[HandyToolsUITests.FreezeGateTests testPhoneHubNeverFreezes]' failed (9.988 seconds).
+Test Case '-[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze]' failed (5.261 seconds).
+Test Case '-[HandyToolsUITests.NoInstantTimerTests testOpeningAToolNeverShowsATimerOrStuckSpinner]' failed (75.363 seconds).
+Test Case '-[HandyToolsUITests.SendSheetTests testDuplicateRowsGoAndComeBack]' failed (57.107 seconds).
