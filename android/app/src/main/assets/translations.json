@@ -57598,5 +57598,55 @@
   "hi": "PNG के रूप में छोटा नहीं होगा। इसे %@ के रूप में सहेजने के लिए नया रखें चुनें।",
   "ja": "PNG のままでは小さくなりません。「新しい方を残す」で %@ として保存します。",
   "zh": "以 PNG 格式无法变小。选“保留新的”即可存为 %@。"
+ },
+ "Left as it is": {
+  "es": "Se queda como está",
+  "fr": "Laissé tel quel",
+  "de": "Bleibt, wie es ist",
+  "it": "Lasciato com'è",
+  "pt": "Fica como está",
+  "hi": "जैसा है वैसा ही",
+  "ja": "そのままにしました",
+  "zh": "保持原样"
+ },
+ "Has see-through parts; already as small as it can be": {
+  "es": "Tiene partes transparentes; ya es lo más pequeño posible",
+  "fr": "A des parties transparentes ; déjà aussi petit que possible",
+  "de": "Hat durchsichtige Stellen; schon so klein wie möglich",
+  "it": "Ha parti trasparenti; è già piccolo al massimo",
+  "pt": "Tem partes transparentes; já está o menor possível",
+  "hi": "इसमें पारदर्शी हिस्से हैं; यह पहले से जितना छोटा हो सकता है उतना है",
+  "ja": "透明な部分があり、これ以上小さくできません",
+  "zh": "有透明部分，已经是最小了"
+ },
+ "Already as small as it can be": {
+  "es": "Ya es lo más pequeño posible",
+  "fr": "Déjà aussi petit que possible",
+  "de": "Schon so klein wie möglich",
+  "it": "È già piccolo al massimo",
+  "pt": "Já está o menor possível",
+  "hi": "पहले से जितना छोटा हो सकता है उतना है",
+  "ja": "これ以上小さくできません",
+  "zh": "已经是最小了"
+ },
+ "A smaller copy would look different or save too little": {
+  "es": "Una copia más pequeña se vería distinta o ahorraría muy poco",
+  "fr": "Une copie plus petite serait différente ou ferait gagner trop peu",
+  "de": "Eine kleinere Kopie sähe anders aus oder spart zu wenig",
+  "it": "Una copia più piccola sembrerebbe diversa o farebbe risparmiare troppo poco",
+  "pt": "Uma cópia menor ficaria diferente ou economizaria muito pouco",
+  "hi": "छोटी कॉपी अलग दिखेगी या बहुत कम जगह बचाएगी",
+  "ja": "小さくすると見た目が変わるか、ほとんど減りません",
+  "zh": "缩小后会看起来不同，或省下的空间太少"
+ },
+ "Saved next to it as %@. The PNG is still there.": {
+  "es": "Guardada a su lado como %@. El PNG sigue ahí.",
+  "fr": "Enregistré à côté en %@. Le PNG est toujours là.",
+  "de": "Daneben als %@ gespeichert. Das PNG ist noch da.",
+  "it": "Salvata accanto come %@. Il PNG c'è ancora.",
+  "pt": "Salvo ao lado como %@. O PNG continua lá.",
+  "hi": "इसके बगल में %@ के रूप में सहेजा गया। PNG अब भी वहीं है।",
+  "ja": "隣に %@ として保存しました。PNG はそのままです。",
+  "zh": "已在旁边另存为 %@，PNG 仍保留。"
  }
 }

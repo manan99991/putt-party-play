@@ -50,6 +50,8 @@ object ReclaimJob {
         val made = mutableStateListOf<Pair<ShrinkEngine.Made, Boolean>>()
         /** Ids already kept (put in the gallery, originals to the bin). */
         val kept = mutableStateListOf<String>()
+        /** Items that got no smaller copy (their reason is in ShrinkEngine.why). */
+        val left = mutableStateListOf<Pair<ShrinkEngine.Item, Boolean>>()
         internal var job: Job? = null
         internal var startedAt = 0L
         fun cancel() { job?.cancel(); running = false }
@@ -57,7 +59,7 @@ object ReclaimJob {
         fun reset(ctx: Context? = null) {
             if (running) return
             made.filter { it.first.item.uri.toString() !in kept }.forEach { it.first.file.delete() }
-            made.clear(); kept.clear(); skipped = 0; progress = 0f; current = 0; total = 0; etaMs = 0; leftLine = ""; finished = false
+            made.clear(); kept.clear(); left.clear(); skipped = 0; progress = 0f; current = 0; total = 0; etaMs = 0; leftLine = ""; finished = false
             ctx?.let { ReclaimRun.clear(it) }
         }
     }
@@ -70,7 +72,7 @@ object ReclaimJob {
         if (state.running) return
         val app = ctx.applicationContext
         state.made.forEach { it.first.file.delete() }
-        state.made.clear(); state.kept.clear(); state.skipped = 0
+        state.made.clear(); state.kept.clear(); state.left.clear(); state.skipped = 0
         val ordered = ReclaimRun.order(picks) { it.first.bytes }
         ReclaimRun.save(app, ReclaimRun.State(ordered.map { ReclaimRun.Todo(it.first, it.second) }, emptyList(), emptyList()))
         state.freeBefore = ReclaimRun.freeBytes(app)
@@ -125,7 +127,7 @@ object ReclaimJob {
                         val id = pair.first.uri.toString()
                         // Saved at once, so a stopped run carries on from here; shown at once, so it can be kept now.
                         ReclaimRun.update(app) { ReclaimRun.finish(it, id, r?.let { m -> ReclaimRun.Done(id, m.file.path, m.after, m.worstDb, pair.second, pair.first) }) }
-                        withContext(Dispatchers.Main) { s.current++; if (r != null) s.made.add(r to pair.second) else s.skipped++ }
+                        withContext(Dispatchers.Main) { s.current++; if (r != null) s.made.add(r to pair.second) else { s.skipped++; s.left.add(pair) } }
                     }
                 }
             }

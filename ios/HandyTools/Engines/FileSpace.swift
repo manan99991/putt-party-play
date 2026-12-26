@@ -54,6 +54,8 @@ enum FileSpace {
 
     /// Why the last item got no copy, said on the page.
     nonisolated(unsafe) static var why = ""
+    /// The same reason, kept by file, for Free up gigabytes' rows.
+    nonisolated(unsafe) static var whyFor: [String: String] = [:]
 
     /// A checked smaller copy in a folder of its own, or nil (and `why`). Old files are never shrunk, only shown.
     static func shrink(_ it: Item, roots: [URL], progress: ((Double) -> Void)? = nil) async -> Made? {
@@ -91,7 +93,7 @@ enum FileSpace {
             }
         }
         guard let m = made, let after = SizeTarget.fileSize(m) else { why = "The copy couldn't be saved."; return nil }
-        guard FileRules.worthIt(it.bytes, after) else { why = "It saved too little."; try? FileManager.default.removeItem(at: dir); return nil }
+        guard FileRules.worthIt(it.bytes, after) else { why = "It saved too little."; whyFor[it.id] = why; try? FileManager.default.removeItem(at: dir); return nil }
         return Made(item: it, copy: m, after: after, note: note)
     }
 

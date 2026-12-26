@@ -43,10 +43,22 @@ object ReclaimFiles {
         ShrinkEngine.Item(uri, size, name, 0, dur, w, h, null, mime) to video
     }.getOrNull()
 
+    private fun saveBeside(ctx: Context, m: ShrinkEngine.Made): Boolean {
+        if (android.os.Build.VERSION.SDK_INT < 29) return false
+        val v = android.content.ContentValues().apply {
+            put(MediaStore.MediaColumns.DISPLAY_NAME, m.item.name.substringBeforeLast('.') + "." + m.file.extension)
+            put(MediaStore.MediaColumns.MIME_TYPE, "image/jpeg"); put(MediaStore.MediaColumns.RELATIVE_PATH, "Download/")
+        }
+        val u = ctx.contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, v) ?: return false
+        ctx.contentResolver.openOutputStream(u)?.use { o -> m.file.inputStream().use { it.copyTo(o) } } ?: return false
+        m.file.delete(); return true
+    }
+
     /** Keeps one: the original goes to Tenzy's Recently deleted, the smaller copy takes its place. True when done. */
     fun keep(ctx: Context, m: ShrinkEngine.Made): Boolean = runCatching {
-        // A different type can't go in the file's own place (a .png holding JPEG); such a picked file keeps its original.
-        if (m.newType != null) return false
+        // A different type can't go in the file's own place (a .png holding JPEG): the converted copy is saved beside it in
+        // Downloads, and the PNG stays where it is (the person chose this; nothing is replaced).
+        if (m.newType != null) return saveBeside(ctx, m)
         val staging = File(ctx.filesDir, "Reclaimed").also { it.mkdirs() }
         val orig = File(staging, m.item.name.ifBlank { "file" }.replace('/', '_'))
         ctx.contentResolver.openInputStream(m.item.uri)!!.use { i -> orig.outputStream().use { i.copyTo(it) } }
