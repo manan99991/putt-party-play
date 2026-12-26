@@ -1,1 +1,3 @@
-HandyToolsTests/WhatIsThisMenuTests
+HandyToolsTests/MomentTableRuleTests
+HandyToolsTests/MomentPickTests
+HandyToolsTests/TableFinderTests
