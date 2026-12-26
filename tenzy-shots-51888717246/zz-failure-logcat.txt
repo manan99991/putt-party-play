@@ -1,0 +1,160 @@
+12-26 03:24:15.733 I/MediaProvider( 1459): Invalidating LocalCallingIdentity cache for package com.tenzy.toolkit. Reason: op android:read_external_storage
+12-26 03:24:15.734 I/MediaProvider( 1459): Invalidating LocalCallingIdentity cache for package com.tenzy.toolkit. Reason: op android:read_external_storage
+12-26 03:24:15.792 V/BackupManagerService(  494): [UserID:0] restoreAtInstall pkg=com.tenzy.toolkit token=1 restoreSet=0
+12-26 03:24:15.805 I/MediaProvider( 1459): Invalidating LocalCallingIdentity cache for package com.tenzy.toolkit. Reason: op android:read_external_storage
+12-26 03:24:15.805 I/MediaProvider( 1459): Invalidating LocalCallingIdentity cache for package com.tenzy.toolkit. Reason: op android:read_external_storage
+12-26 03:24:15.954 I/MediaProvider( 1459): Invalidating LocalCallingIdentity cache for package com.tenzy.toolkit. Reason: package android.intent.action.PACKAGE_ADDED
+12-26 03:24:15.956 I/GsaVoiceInteractionSrv( 1467): O received Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tenzy.toolkit flg=0x4000010 (has extras) }
+12-26 03:24:15.989 V/AvrcpMediaPlayerList(  685): mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_ADDED
+12-26 03:24:15.989 D/AvrcpMediaPlayerList(  685): Name of package changed: com.tenzy.toolkit
+12-26 03:24:16.098 W/GCM     ( 1137): Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tenzy.toolkit flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-26 03:24:16.099 W/GCM     ( 1137): Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tenzy.toolkit flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-26 03:24:16.109 I/ChromeSync( 1798): [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tenzy.toolkit flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-26 03:24:16.118 I/ChromeSync( 1798): [Persistence,AffiliationManager] One of affiliation or grouping data for android://k-Av3sXl-FRYBgBWqzHbX8uV7mBPUBsK3TyJTrTPy87bIIcWGwFcR3jRypbnAwVlWxjzhHg5NR2vzTNYEd_GPA==@com.tenzy.toolkit/ was not found. Marking affiliation data as stale...
+12-26 03:24:16.882 V/BackupManagerService(  494): [UserID:0] restoreAtInstall pkg=com.tenzy.toolkit.test token=2 restoreSet=0
+12-26 03:24:16.914 I/MediaProvider( 1459): Invalidating LocalCallingIdentity cache for package com.tenzy.toolkit.test. Reason: package android.intent.action.PACKAGE_ADDED
+12-26 03:24:16.916 I/GsaVoiceInteractionSrv( 1467): O received Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tenzy.toolkit.test flg=0x4000010 (has extras) }
+12-26 03:24:16.919 V/AvrcpMediaPlayerList(  685): mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_ADDED
+12-26 03:24:16.919 D/AvrcpMediaPlayerList(  685): Name of package changed: com.tenzy.toolkit.test
+12-26 03:24:16.959 I/ChromeSync( 1798): [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tenzy.toolkit.test flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-26 03:24:16.968 I/ChromeSync( 1798): [Persistence,AffiliationManager] One of affiliation or grouping data for android://k-Av3sXl-FRYBgBWqzHbX8uV7mBPUBsK3TyJTrTPy87bIIcWGwFcR3jRypbnAwVlWxjzhHg5NR2vzTNYEd_GPA==@com.tenzy.toolkit.test/ was not found. Marking affiliation data as stale...
+12-26 03:24:16.997 I/FontsPackageChangeOp( 1798): Package com.tenzy.toolkit.test has no metadata
+12-26 03:24:17.031 W/GCM     ( 1137): Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tenzy.toolkit.test flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-26 03:24:17.042 W/GCM     ( 1137): Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tenzy.toolkit.test flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-26 03:24:18.183 D/AndroidRuntime( 5058): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:24:18.211 I/AndroidRuntime( 5058): Using default boot image
+12-26 03:24:18.211 I/AndroidRuntime( 5058): Leaving lock profiling enabled
+12-26 03:24:18.532 D/AndroidRuntime( 5058): Calling main entry com.android.commands.am.Am
+12-26 03:24:18.547 I/ActivityManager(  494): Force stopping com.tenzy.toolkit appid=10167 user=0: start instr
+12-26 03:24:18.563 I/ActivityManager(  494): Start proc 5132:com.tenzy.toolkit/u0a167 for added application com.tenzy.toolkit
+12-26 03:24:18.673 W/ActivityThread( 5132): Package uses different ABI(s) than its instrumentation: package[com.tenzy.toolkit]: x86_64, null instrumentation[com.tenzy.toolkit.test]: null, null
+12-26 03:24:18.682 I/chatty  ( 5132): uid=10167(com.tenzy.toolkit) identical 1 line
+12-26 03:24:19.429 W/BroadcastQueue(  494): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tenzy.toolkit flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+12-26 03:24:19.429 W/BroadcastQueue(  494): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tenzy.toolkit flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-26 03:24:19.429 W/BroadcastQueue(  494): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tenzy.toolkit flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-26 03:24:19.429 W/BroadcastQueue(  494): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tenzy.toolkit flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-26 03:24:19.429 W/BroadcastQueue(  494): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tenzy.toolkit flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-26 03:24:19.429 W/BroadcastQueue(  494): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tenzy.toolkit flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+12-26 03:24:19.598 W/BroadcastQueue(  494): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tenzy.toolkit.test flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+12-26 03:24:19.599 W/BroadcastQueue(  494): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tenzy.toolkit.test flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-26 03:24:19.599 W/BroadcastQueue(  494): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tenzy.toolkit.test flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-26 03:24:19.599 W/BroadcastQueue(  494): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tenzy.toolkit.test flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-26 03:24:19.599 W/BroadcastQueue(  494): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tenzy.toolkit.test flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-26 03:24:19.599 W/BroadcastQueue(  494): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tenzy.toolkit.test flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+12-26 03:24:21.687 I/AppsFilter(  494): interaction: PackageSetting{580a6e6 com.tenzy.toolkit/10167} -> PackageSetting{6855427 com.google.android.googlequicksearchbox/10123} BLOCKED
+12-26 03:24:21.687 I/AppsFilter(  494): interaction: PackageSetting{392e6d4 com.tenzy.toolkit.test/10168} -> PackageSetting{6855427 com.google.android.googlequicksearchbox/10123} BLOCKED
+12-26 03:24:21.692 V/AvrcpMediaPlayerList(  685): mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-26 03:24:21.692 D/AvrcpMediaPlayerList(  685): Name of package changed: com.google.android.googlequicksearchbox
+12-26 03:24:21.700 V/AvrcpMediaPlayerList(  685): mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-26 03:24:21.700 D/AvrcpMediaPlayerList(  685): Name of package changed: com.google.android.gms
+12-26 03:24:22.789 I/chatty  ( 5132): uid=10167(com.tenzy.toolkit) identical 2 lines
+12-26 03:24:25.819 I/AndroidJUnitRunner( 5132): newApplication com.handytools.app.HandyApp
+12-26 03:24:26.043 I/TestRunner( 5132): run started: 1 tests
+12-26 03:24:26.044 I/TestRunner( 5132): started: damagedVideosGiveTheBestThereIsOrSaySo(com.handytools.app.DamagedVideoOnDeviceTest)
+12-26 03:24:26.229 I/TetheringManager( 5132): registerTetheringEventCallback:com.tenzy.toolkit
+12-26 03:24:26.511 I/NEWWORK ( 5132): NEWWORK|damaged|cut.mp4 Trim: 60 pictures, 34644 bytes 
+12-26 03:24:31.716 D/ProfileInstaller( 5132): Installing profile for com.tenzy.toolkit
+12-26 03:24:37.988 I/PackageDexOptimizer(  494): Running dexopt (dexoptNeeded=1) on: /data/app/~~q7457TVWVULs4rv65L3YvA==/com.tenzy.toolkit.test-n06ZzwZMTSXqojP76BWxoA==/base.apk pkg=com.tenzy.toolkit.test isa=x86_64 dexoptFlags=boot_complete,debuggable,public,enable_hidden_api_checks targetFilter=verify oatDir=/data/app/~~q7457TVWVULs4rv65L3YvA==/com.tenzy.toolkit.test-n06ZzwZMTSXqojP76BWxoA==/oat classLoaderContext=PCL[]{PCL[/system/framework/android.test.base.jar]#PCL[/system/framework/android.test.mock.jar]{PCL[/system/framework/android.test.base.jar]}#PCL[/system/framework/android.test.runner.jar]{PCL[/system/framework/android.test.base.jar]#PCL[/system/framework/android.test.mock.jar]{PCL[/system/framework/android.test.base.jar]}}}
+12-26 03:24:37.994 V/installd(  422): DexInv: --- BEGIN '/data/app/~~q7457TVWVULs4rv65L3YvA==/com.tenzy.toolkit.test-n06ZzwZMTSXqojP76BWxoA==/base.apk' ---
+12-26 03:24:38.066 I/dex2oat32( 5450): /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=verify --debuggable --classpath-dir=/data/app/~~q7457TVWVULs4rv65L3YvA==/com.tenzy.toolkit.test-n06ZzwZMTSXqojP76BWxoA== --class-loader-context=PCL[]{PCL[/system/framework/android.test.base.jar]#PCL[/system/framework/android.test.mock.jar]{PCL[/system/framework/android.test.base.jar]}#PCL[/system/framework/android.test.runner.jar]{PCL[/system/framework/android.test.base.jar]#PCL[/system/framework/android.test.mock.jar]{PCL[/system/framework/android.test.base.jar]}}} --generate-mini-debug-info --compact-dex-level=none --compilation-reason=boot
+12-26 03:24:38.566 V/installd(  422): DexInv: --- END '/data/app/~~q7457TVWVULs4rv65L3YvA==/com.tenzy.toolkit.test-n06ZzwZMTSXqojP76BWxoA==/base.apk' (success) ---
+12-26 03:24:38.657 I/PackageDexOptimizer(  494): Running dexopt (dexoptNeeded=1) on: /data/app/~~ZvoiXTFiTvtkQmPa46DArw==/com.tenzy.toolkit-QdAAhh3i48nGZ6i9w6VKnQ==/base.apk pkg=com.tenzy.toolkit isa=x86_64 dexoptFlags=boot_complete,debuggable,public,enable_hidden_api_checks targetFilter=verify oatDir=/data/app/~~ZvoiXTFiTvtkQmPa46DArw==/com.tenzy.toolkit-QdAAhh3i48nGZ6i9w6VKnQ==/oat classLoaderContext=PCL[]{}
+12-26 03:24:38.658 V/installd(  422): DexInv: --- BEGIN '/data/app/~~ZvoiXTFiTvtkQmPa46DArw==/com.tenzy.toolkit-QdAAhh3i48nGZ6i9w6VKnQ==/base.apk' ---
+12-26 03:24:38.666 I/dex2oat32( 5461): /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=verify --debuggable --classpath-dir=/data/app/~~ZvoiXTFiTvtkQmPa46DArw==/com.tenzy.toolkit-QdAAhh3i48nGZ6i9w6VKnQ== --class-loader-context=PCL[]{} --generate-mini-debug-info --compact-dex-level=none --compilation-reason=boot
+12-26 03:24:41.755 I/chatty  ( 5461): uid=50167(com.tenzy.toolkit) /apex/com.android.art/bin/dex2oat32 identical 1 line
+12-26 03:24:42.868 V/installd(  422): DexInv: --- END '/data/app/~~ZvoiXTFiTvtkQmPa46DArw==/com.tenzy.toolkit-QdAAhh3i48nGZ6i9w6VKnQ==/base.apk' (success) ---
+12-26 03:24:43.055 I/BackgroundDexOptService(  494): Pinning optimized code {com.tenzy.toolkit.test, android, com.tenzy.toolkit}
+12-26 03:24:43.056 D/IorapForwardingService(  494): onPackagesUpdated: com.tenzy.toolkit.test
+12-26 03:24:43.063 D/IorapForwardingService(  494): onPackagesUpdated: com.tenzy.toolkit
+12-26 03:24:43.915 V/AvrcpMediaPlayerList(  685): onActiveSessionsChanged: number of controllers: 0
+12-26 03:24:45.343 I/AppsFilter(  494): interaction: PackageSetting{580a6e6 com.tenzy.toolkit/10167} -> PackageSetting{97c0bd8 com.google.android.gm/10133} BLOCKED
+12-26 03:24:45.343 I/AppsFilter(  494): interaction: PackageSetting{392e6d4 com.tenzy.toolkit.test/10168} -> PackageSetting{97c0bd8 com.google.android.gm/10133} BLOCKED
+12-26 03:24:45.348 V/AvrcpMediaPlayerList(  685): mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-26 03:24:45.348 D/AvrcpMediaPlayerList(  685): Name of package changed: com.google.android.gm
+12-26 03:25:08.490 V/AvrcpMediaPlayerList(  685): onActiveSessionsChanged: number of controllers: 0
+12-26 03:25:09.205 I/AppsFilter(  494): interaction: PackageSetting{580a6e6 com.tenzy.toolkit/10167} -> PackageSetting{6855427 com.google.android.googlequicksearchbox/10123} BLOCKED
+12-26 03:25:09.205 I/AppsFilter(  494): interaction: PackageSetting{392e6d4 com.tenzy.toolkit.test/10168} -> PackageSetting{6855427 com.google.android.googlequicksearchbox/10123} BLOCKED
+12-26 03:25:09.209 V/AvrcpMediaPlayerList(  685): mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-26 03:25:09.209 D/AvrcpMediaPlayerList(  685): Name of package changed: com.google.android.googlequicksearchbox
+12-26 03:27:26.532 I/NEWWORK ( 5132): NEWWORK|damaged|cut.mp4 Mute HUNG
+12-26 03:30:26.534 I/NEWWORK ( 5132): NEWWORK|damaged|cut.mp4 To MP4 HUNG
+12-26 03:30:26.695 I/NEWWORK ( 5132): NEWWORK|damaged|cut.mp4 Trim, step: 60 pictures, 34644 bytes 
+12-26 03:33:26.704 I/NEWWORK ( 5132): NEWWORK|damaged|cut.mp4 Mute, step HUNG
+12-26 03:36:26.706 I/NEWWORK ( 5132): NEWWORK|damaged|cut.mp4 To MP4, step HUNG
+12-26 03:39:26.707 I/NEWWORK ( 5132): NEWWORK|damaged|noisy.mp4 Trim HUNG
+12-26 03:42:26.709 I/NEWWORK ( 5132): NEWWORK|damaged|noisy.mp4 Mute HUNG
+12-26 03:45:26.710 I/NEWWORK ( 5132): NEWWORK|damaged|noisy.mp4 To MP4 HUNG
+12-26 03:48:26.712 I/NEWWORK ( 5132): NEWWORK|damaged|noisy.mp4 Trim, step HUNG
+12-26 03:51:26.713 I/NEWWORK ( 5132): NEWWORK|damaged|noisy.mp4 Mute, step HUNG
+12-26 03:54:26.715 I/NEWWORK ( 5132): NEWWORK|damaged|noisy.mp4 To MP4, step HUNG
+12-26 03:54:26.903 E/MediaPlayerNative( 5132): error (1, -2147483648)
+12-26 03:54:26.903 V/MediaPlayer( 5132): resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-26 03:54:26.903 V/MediaPlayer( 5132): cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-26 03:54:26.905 I/NEWWORK ( 5132): NEWWORK|damaged|junk.mp4 Trim: nothing, says: This video is damaged and can't be played. 
+12-26 03:54:27.018 E/MediaPlayerNative( 5132): error (1, -2147483648)
+12-26 03:54:27.018 V/MediaPlayer( 5132): resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-26 03:54:27.018 V/MediaPlayer( 5132): cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-26 03:54:27.020 I/NEWWORK ( 5132): NEWWORK|damaged|junk.mp4 Mute: nothing, says: This video is damaged and can't be played. 
+12-26 03:54:27.119 E/MediaPlayerNative( 5132): error (1, -2147483648)
+12-26 03:54:27.119 V/MediaPlayer( 5132): resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-26 03:54:27.119 V/MediaPlayer( 5132): cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-26 03:54:27.120 I/NEWWORK ( 5132): NEWWORK|damaged|junk.mp4 To MP4: nothing, says: This video is damaged and can't be played. 
+12-26 03:54:27.221 E/MediaPlayerNative( 5132): error (1, -2147483648)
+12-26 03:54:27.222 V/MediaPlayer( 5132): resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-26 03:54:27.222 V/MediaPlayer( 5132): cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-26 03:54:27.223 I/NEWWORK ( 5132): NEWWORK|damaged|junk.mp4 Trim, step: nothing, says: This video is damaged and can't be played. 
+12-26 03:54:27.320 E/MediaPlayerNative( 5132): error (1, -2147483648)
+12-26 03:54:27.320 V/MediaPlayer( 5132): resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-26 03:54:27.320 V/MediaPlayer( 5132): cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-26 03:54:27.321 I/NEWWORK ( 5132): NEWWORK|damaged|junk.mp4 Mute, step: nothing, says: This video is damaged and can't be played. 
+12-26 03:54:27.415 E/MediaPlayerNative( 5132): error (1, -2147483648)
+12-26 03:54:27.416 V/MediaPlayer( 5132): resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-26 03:54:27.416 V/MediaPlayer( 5132): cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-26 03:54:27.416 I/NEWWORK ( 5132): NEWWORK|damaged|junk.mp4 To MP4, step: nothing, says: This video is damaged and can't be played. 
+12-26 03:54:27.417 E/TestRunner( 5132): failed: damagedVideosGiveTheBestThereIsOrSaySo(com.handytools.app.DamagedVideoOnDeviceTest)
+12-26 03:54:27.417 E/TestRunner( 5132): ----- begin exception -----
+12-26 03:54:27.417 E/TestRunner( 5132): java.lang.AssertionError: expected:<[]> but was:<[cut.mp4 Mute never finished (3 min), cut.mp4 To MP4 never finished (3 min), cut.mp4 Mute, step never finished (3 min), cut.mp4 To MP4, step never finished (3 min), noisy.mp4 Trim never finished (3 min), noisy.mp4 Mute never finished (3 min), noisy.mp4 To MP4 never finished (3 min), noisy.mp4 Trim, step never finished (3 min), noisy.mp4 Mute, step never finished (3 min), noisy.mp4 To MP4, step never finished (3 min)]>
+12-26 03:54:27.417 E/TestRunner( 5132): 	at org.junit.Assert.fail(Assert.java:89)
+12-26 03:54:27.417 E/TestRunner( 5132): 	at org.junit.Assert.failNotEquals(Assert.java:835)
+12-26 03:54:27.417 E/TestRunner( 5132): 	at org.junit.Assert.assertEquals(Assert.java:120)
+12-26 03:54:27.417 E/TestRunner( 5132): 	at org.junit.Assert.assertEquals(Assert.java:146)
+12-26 03:54:27.417 E/TestRunner( 5132): 	at com.handytools.app.DamagedVideoOnDeviceTest.damagedVideosGiveTheBestThereIsOrSaySo(DamagedVideoOnDeviceTest.kt:48)
+12-26 03:54:27.417 E/TestRunner( 5132): 	at java.lang.reflect.Method.invoke(Native Method)
+12-26 03:54:27.417 E/TestRunner( 5132): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-26 03:54:27.417 E/TestRunner( 5132): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-26 03:54:27.417 E/TestRunner( 5132): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-26 03:54:27.417 E/TestRunner( 5132): 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+12-26 03:54:27.417 E/TestRunner( 5132): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-26 03:54:27.417 E/TestRunner( 5132): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-26 03:54:27.417 E/TestRunner( 5132): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-26 03:54:27.417 E/TestRunner( 5132): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-26 03:54:27.417 E/TestRunner( 5132): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-26 03:54:27.417 E/TestRunner( 5132): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-26 03:54:27.417 E/TestRunner( 5132): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-26 03:54:27.417 E/TestRunner( 5132): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-26 03:54:27.417 E/TestRunner( 5132): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-26 03:54:27.417 E/TestRunner( 5132): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-26 03:54:27.417 E/TestRunner( 5132): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-26 03:54:27.417 E/TestRunner( 5132): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-26 03:54:27.417 E/TestRunner( 5132): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-26 03:54:27.417 E/TestRunner( 5132): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-26 03:54:27.417 E/TestRunner( 5132): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-26 03:54:27.417 E/TestRunner( 5132): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-26 03:54:27.417 E/TestRunner( 5132): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-26 03:54:27.417 E/TestRunner( 5132): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-26 03:54:27.417 E/TestRunner( 5132): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-26 03:54:27.417 E/TestRunner( 5132): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-26 03:54:27.417 E/TestRunner( 5132): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-26 03:54:27.417 E/TestRunner( 5132): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-26 03:54:27.417 E/TestRunner( 5132): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-26 03:54:27.417 E/TestRunner( 5132): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-26 03:54:27.417 E/TestRunner( 5132): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-26 03:54:27.417 E/TestRunner( 5132): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-26 03:54:27.417 E/TestRunner( 5132): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+12-26 03:54:27.417 E/TestRunner( 5132): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2205)
+12-26 03:54:27.417 E/TestRunner( 5132): ----- end exception -----
+12-26 03:54:27.418 I/TestRunner( 5132): finished: damagedVideosGiveTheBestThereIsOrSaySo(com.handytools.app.DamagedVideoOnDeviceTest)
+12-26 03:54:27.420 I/TestRunner( 5132): run finished: 1 tests, 1 failed, 0 ignored
+12-26 03:54:27.427 I/ActivityManager(  494): Force stopping com.tenzy.toolkit appid=10167 user=0: finished inst
+12-26 03:54:27.427 I/ActivityManager(  494): Killing 5132:com.tenzy.toolkit/u0a167 (adj 0): stop com.tenzy.toolkit due to finished inst
+12-26 03:54:27.430 I/AndroidRuntime( 5058): VM exiting with result code 0.
