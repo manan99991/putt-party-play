@@ -86,6 +86,7 @@ jobs:
           adb logcat -c
           timeout 85m adb shell am instrument -w -e bughunt 1 -e class com.handytools.app.BugHuntOnDeviceTest#everyCorpusFileOpensHonestly $PKG.test/androidx.test.runner.AndroidJUnitRunner | tail -5
           adb logcat -d | grep -aoE "BUGHUNT\|.*" > files.log; grep -c FAIL files.log || true
+          bash .github/tools/bughunt/publish-small.sh bughunt-android-files files.log || true
       - name: 3 Crawl (light) then (dark, biggest text)
         if: contains(env.SWEEPS, 'crawl')
         timeout-minutes: 120
@@ -99,6 +100,7 @@ jobs:
             done
           done
           adb shell cmd uimode night no; adb shell settings put system font_scale 1.0; grep -c FAIL crawl.log || true
+          bash .github/tools/bughunt/publish-small.sh bughunt-android-crawl crawl.log || true
       - name: 4 Monkey
         if: contains(env.SWEEPS, 'monkey')
         timeout-minutes: 120
@@ -130,6 +132,7 @@ jobs:
           cat bughunt-android.md >> "$GITHUB_STEP_SUMMARY"
           bash .github/tools/bughunt/publish-small.sh bughunt-android bughunt-android.log || true
           bash .github/tools/bughunt/publish-small.sh bughunt-android-json bughunt-android.json || true
+          if [ -d shots ]; then perl -e 'alarm 600; exec @ARGV' bash .github/tools/bughunt/publish-log.sh bughunt-android-shots "$PWD/shots" || true; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
