@@ -1,1 +1,68 @@
-commit 8ed55d1689af4eb141b8c1be90bc01814bd223a8 run 51848298097
+commit 6c1ea4240a0831ffa48eae0ae57bfcd597e22da5 run 51888970615
+	 Executed 11 tests, with 0 failures (0 unexpected) in 49.838 (49.857) seconds
+	 Executed 11 tests, with 1 failure (0 unexpected) in 17.320 (17.325) seconds
+	 Executed 13 tests, with 0 failures (0 unexpected) in 53.642 (53.649) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 92.520 (92.529) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 92.520 (92.535) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 92.520 (92.541) seconds
+	 Executed 52 tests, with 1 failure (0 unexpected) in 120.964 (121.016) seconds
+	 Executed 52 tests, with 1 failure (0 unexpected) in 120.964 (121.019) seconds
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.052 (0.059) seconds
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.111 (0.114) seconds
+** TEST EXECUTE FAILED **
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/ReceiptFixTests.swift:129: error: -[HandyToolsTests.ReceiptFixTests testOurReceiptPhotos] : XCTAssertEqual failed: ("["exp_fuel: should be ready at 35.84, got 35.84 held: The items add up to 3199.00, but the total says 35.84.", "exp_grocery: should be ready at 22.52, got 22.52 held: The items add up to 18.59, but the subtotal says 21.88. Check the lines below against the photo."]") is not equal to ("[]")
+Test Case '-[HandyToolsTests.ManyReceiptsTests testAMixIsGroupedByKind]' passed (0.013 seconds).
+Test Case '-[HandyToolsTests.ManyReceiptsTests testASilentReaderIsNotCalledNoReceipts]' passed (21.556 seconds).
+Test Case '-[HandyToolsTests.ManyReceiptsTests testEveryKindOfPictureIsAPhoto]' passed (1.517 seconds).
+Test Case '-[HandyToolsTests.ManyReceiptsTests testFromFilesOrOpenInToAnExcelFile]' passed (7.977 seconds).
+Test Case '-[HandyToolsTests.ManyReceiptsTests testFromThePhotoPickerToAnExcelFile]' passed (3.110 seconds).
+Test Case '-[HandyToolsTests.ManyReceiptsTests testFromTheShareSheetToAnExcelFile]' passed (3.562 seconds).
+Test Case '-[HandyToolsTests.ManyReceiptsTests testIntoTheExpenseSheetOnce]' passed (2.934 seconds).
+Test Case '-[HandyToolsTests.ManyReceiptsTests testOnlyTheReceiptsAreListedAndTheRestIsCounted]' passed (4.177 seconds).
+Test Case '-[HandyToolsTests.ManyReceiptsTests testSeveralPhotosHideNothingBehindSomethingElse]' passed (0.013 seconds).
+Test Case '-[HandyToolsTests.ManyReceiptsTests testThePhotoThatCouldntBeReadIsNamed]' passed (1.078 seconds).
+Test Case '-[HandyToolsTests.ManyReceiptsTests testWhatAFileIsComesFromTheFileNotItsName]' passed (3.902 seconds).
+Test Case '-[HandyToolsTests.ReceiptFixTests testAddingSaysTheRowAndNeverAddsTheSameReceiptTwice]' passed (0.032 seconds).
+Test Case '-[HandyToolsTests.ReceiptFixTests testAQuantityLineUnderAnItemSetsItsQuantityAndAmount]' passed (0.030 seconds).
+Test Case '-[HandyToolsTests.ReceiptFixTests testAtPrices]' passed (0.008 seconds).
+Test Case '-[HandyToolsTests.ReceiptFixTests testItemCodesBarcodesAndTaxFlagsAreNotPartOfTheName]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.ReceiptFixTests testJunkAfterAPriceIsTakenOffAndTheCentCompleted]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.ReceiptFixTests testLinesWithoutAPriceKeepEveryDigit]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.ReceiptFixTests testMismatchSaysWhenTheSubtotalBacksThePrintedTotal]' passed (0.049 seconds).
+Test Case '-[HandyToolsTests.ReceiptFixTests testOnePricePerLineIsThePriceOfOneWhenOnlyThatAddsUp]' passed (0.033 seconds).
+Test Case '-[HandyToolsTests.ReceiptFixTests testOurReceiptPhotos]' failed (16.951 seconds).
+Test Case '-[HandyToolsTests.ReceiptFixTests testTheOwnersReceiptIsHeldForALookWithBothNumbers]' passed (0.204 seconds).
+Test Case '-[HandyToolsTests.ReceiptFixTests testThePlaceIsSaidTheWayFilesShowsIt]' passed (0.009 seconds).
+Test Case '-[HandyToolsTests.SheetPeriodTests testAMissingShopOrDateIsMarkedNotBlocked]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.SheetPeriodTests testAMonthlySheetKeepsTheNameItAlwaysHad]' passed (0.032 seconds).
+Test Case '-[HandyToolsTests.SheetPeriodTests testAReceiptThatDoesntAddUpCantBeAdded]' passed (0.005 seconds).
+Test Case '-[HandyToolsTests.SheetPeriodTests testEachPeriodNamesItsSheet]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.SheetPeriodTests testNowIsOnlyThisPeriodsSheet]' passed (0.005 seconds).
+Test Case '-[HandyToolsTests.SheetPeriodTests testStartingANewSheetNeverOverwrites]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.SheetPeriodTests testTheSheetsPeriodIsReadFromItsName]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.SheetPeriodTests testTheYearsEndWeeksBelongToTheRightYear]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.SmartReceiptsTests testAddingTheSameRunAgainAddsNothing]' passed (0.034 seconds).
+Test Case '-[HandyToolsTests.SmartReceiptsTests testALabelAndItsAmountAcrossAGapStayTogether]' passed (0.048 seconds).
+Test Case '-[HandyToolsTests.SmartReceiptsTests testAShopNameWithACommaStaysInOneCell]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.SmartReceiptsTests testCategories]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.SmartReceiptsTests testEachReceiptIsOneExactRow]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.SmartReceiptsTests testHeldBackWhenTheNumbersDontAddUp]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.SmartReceiptsTests testOldAndNewSheetsTakeEachOthersRows]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.SmartReceiptsTests testPurchasesWorthKeepingAreOfferedForWarranty]' passed (0.012 seconds).
+Test Case '-[HandyToolsTests.SmartReceiptsTests testTheSameReceiptTwiceCountsOnce]' passed (0.010 seconds).
+Test Case '-[HandyToolsTests.WorldReceiptsTests testADateThatCantBeReadStaysEmpty]' passed (1.966 seconds).
+Test Case '-[HandyToolsTests.WorldReceiptsTests testALockedPDFOpensWithItsPassword]' passed (0.266 seconds).
+Test Case '-[HandyToolsTests.WorldReceiptsTests testAMissedCellStaysInItsPlace]' passed (0.121 seconds).
+Test Case '-[HandyToolsTests.WorldReceiptsTests testAReceiptInAScriptThatCantBeReadIsKeptToTypeIn]' passed (1.674 seconds).
+Test Case '-[HandyToolsTests.WorldReceiptsTests testARupeeSignReadAsALetterOrASevenNeverChangesTheMoney]' passed (0.302 seconds).
+Test Case '-[HandyToolsTests.WorldReceiptsTests testAScreenshotsClockAndTitleArentRows]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.WorldReceiptsTests testATableInAScreenshotKeepsItsRowsAndLosesTheClock]' passed (0.602 seconds).
+Test Case '-[HandyToolsTests.WorldReceiptsTests testATotalItsLinesDontBearOutIsNotAddedUnseen]' passed (0.121 seconds).
+Test Case '-[HandyToolsTests.WorldReceiptsTests testOnePhotoGivesOneTotalWhereverItsKept]' passed (21.526 seconds).
+Test Case '-[HandyToolsTests.WorldReceiptsTests testPhotosOfReceiptsFromManyCountries]' passed (19.311 seconds).
+Test Case '-[HandyToolsTests.WorldReceiptsTests testReceiptsFromTwelveCountries]' passed (0.339 seconds).
+Test Case '-[HandyToolsTests.WorldReceiptsTests testShrinkNeverGivesABiggerFile]' passed (1.965 seconds).
+Test Case '-[HandyToolsTests.WorldReceiptsTests testThirtyPhotosMakeThirtyPages]' passed (5.446 seconds).
+Test Case '-[HandyToolsUITests.ReceiptSheetUITests testAHeldReceiptIsFixedAndAddedInPlace]' passed (52.577 seconds).
+Test Case '-[HandyToolsUITests.ReceiptSheetUITests testTheFirstTimeTheSheetIsMadeAndNamed]' passed (18.801 seconds).
+Test Case '-[HandyToolsUITests.ReceiptSheetUITests testTheReadyMadeToolHasTheSameCard]' passed (21.143 seconds).
