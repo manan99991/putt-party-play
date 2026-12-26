@@ -120,9 +120,9 @@ fun VaultViewer(item: VaultStore.Item, onClose: () -> Unit) {
             Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
                 val o = opened
                 when {
-                    failed != null -> Failure(failed!!, (opened as? VaultStore.Opened.Ready)?.ext ?: (opened as? VaultStore.Opened.Failed)?.ext ?: item.ext,
+                    failed != null -> Failure(failed.orEmpty(), (opened as? VaultStore.Opened.Ready)?.ext ?: (opened as? VaultStore.Opened.Failed)?.ext ?: item.ext,
                         canExport = failed == "unsupported", onExport = { export() }, onTell = {
-                            val body = VaultOpenLogic.report(item.kind.name.lowercase(), item.ext, item.bytes, failed!!, BuildConfig.VERSION_NAME, Build.VERSION.SDK_INT)
+                            val body = VaultOpenLogic.report(item.kind.name.lowercase(), item.ext, item.bytes, failed.orEmpty(), BuildConfig.VERSION_NAME, Build.VERSION.SDK_INT)
                             runCatching { ctx.startActivity(Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:$SUPPORT_EMAIL?subject=" + Uri.encode("Tenzy Android ${BuildConfig.VERSION_NAME}: a Vault item didn't open") + "&body=" + Uri.encode(body))).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
                         }, onClose = onClose)
                     o == null -> Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.testTag("vault-viewer-opening")) {
