@@ -90,6 +90,8 @@ fun SettingsScreen(onOpen: (String) -> Unit) {
     val scope = rememberCoroutineScope()
     val premium by HandyApp.instance.billing.isPremium.collectAsState()
     var showAbout by remember { mutableStateOf(false) }
+    var showCrashes by remember { mutableStateOf(false) }
+    if (showCrashes) com.handytools.app.tools.crash.ExitReportsDialog { showCrashes = false }
 
     if (showAbout) AboutDialog(onDismiss = { showAbout = false })
 
@@ -174,6 +176,9 @@ fun SettingsScreen(onOpen: (String) -> Unit) {
                 Row2(Icons.Outlined.Mail, 0xFF6366F1, t.t("Send feedback"), SUPPORT_EMAIL) {
                     com.handytools.app.ui.Outside.open(ctx, Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:$SUPPORT_EMAIL?subject=Tenzy%20Android%20${BuildConfig.VERSION_NAME}")))
                 }
+                Divider2()
+                // Crashes and freezes (Android's own record of why Tenzy last stopped), sent to the developer only when tapped.
+                Row2(Icons.Outlined.Mail, 0xFFEF4444, t.t("Crashes and freezes"), t.t("Send them to the developer")) { showCrashes = true }
             }
 
             // 3 — purchases and subscription (store-expected, and they fill what used to be dead space below).
