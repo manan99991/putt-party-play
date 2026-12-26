@@ -1,33 +1,40 @@
-Command line invocation:
-    /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/usr/bin/xcodebuild test-without-building -derivedDataPath DD -xctestrun DD/Build/Products/HandyTools_iphonesimulator27.3-arm64.xctestrun -destination id=67A19394-84B0-410F-B0E3-A58B4380B622 "-only-testing:HandyToolsTests" -resultBundlePath TestResults-unit.xcresult
-
-Writing result bundle at path:
-	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults-unit.xcresult
-
-xcodebuild: error: Unable to find a device matching the provided destination specifier:
-		{ id:67A19394-84B0-410F-B0E3-A58B4380B622 }
-
-	The requested device could not be found because no available devices matched the request.
-
-	Destinations compatible with the "HandyTools" scheme:
-		{ platform:macOS, arch:arm64e, id:32305a7a069b82478aed0e870176b553c5120658, name:My Mac }
-		{ platform:macOS, arch:arm64, id:32305a7a069b82478aed0e870176b553c5120658, name:My Mac }
-		{ platform:macOS, arch:x86_64, id:32305a7a069b82478aed0e870176b553c5120658, name:My Mac }
-		{ platform:macOS, arch:arm64e, variant:Mac Catalyst, id:32305a7a069b82478aed0e870176b553c5120658, name:My Mac }
-		{ platform:macOS, arch:arm64, variant:Mac Catalyst, id:32305a7a069b82478aed0e870176b553c5120658, name:My Mac }
-		{ platform:macOS, arch:x86_64, variant:Mac Catalyst, id:32305a7a069b82478aed0e870176b553c5120658, name:My Mac }
-		{ platform:macOS, arch:arm64e, variant:DriverKit, id:32305a7a069b82478aed0e870176b553c5120658, name:My Mac }
-		{ platform:macOS, arch:arm64, variant:DriverKit, id:32305a7a069b82478aed0e870176b553c5120658, name:My Mac }
-		{ platform:macOS, arch:arm64e, variant:Designed for [iPad,iPhone], id:32305a7a069b82478aed0e870176b553c5120658, name:My Mac }
-		{ platform:macOS, arch:arm64, variant:Designed for [iPad,iPhone], id:32305a7a069b82478aed0e870176b553c5120658, name:My Mac }
-		{ platform:DriverKit, name:Any DriverKit Host }
-		{ platform:iOS, id:dvtdevice-DVTiPhonePlaceholder-iphoneos:placeholder, name:Any iOS Device }
-		{ platform:iOS Simulator, id:dvtdevice-DVTiOSDeviceSimulatorPlaceholder-iphonesimulator:placeholder, name:Any iOS Simulator Device }
-		{ platform:macOS, name:Any Mac }
-		{ platform:macOS, variant:Mac Catalyst, name:Any Mac }
-		{ platform:tvOS, id:dvtdevice-DVTiOSDevicePlaceholder-appletvos:placeholder, name:Any tvOS Device }
-		{ platform:tvOS Simulator, id:dvtdevice-DVTiOSDeviceSimulatorPlaceholder-appletvsimulator:placeholder, name:Any tvOS Simulator Device }
-		{ platform:visionOS, id:dvtdevice-DVTiOSDevicePlaceholder-xros:placeholder, name:Any visionOS Device }
-		{ platform:visionOS Simulator, id:dvtdevice-DVTiOSDeviceSimulatorPlaceholder-xrsimulator:placeholder, name:Any visionOS Simulator Device }
-		{ platform:watchOS, id:dvtdevice-DVTiOSDevicePlaceholder-watchos:placeholder, name:Any watchOS Device }
-		{ platform:watchOS Simulator, id:dvtdevice-DVTiOSDeviceSimulatorPlaceholder-watchsimulator:placeholder, name:Any watchOS Simulator Device }
+AUDIT| EIGHT 1 make my video 3 times slower: Change the speed: 3× slower NOT 
+AUDIT| EIGHT 1 make a gif of the first 8 seconds of my video: Keep only the first 8 seconds > Make a GIF of the first 8 seconds NOT 
+AUDIT| EIGHT 1 rotate my video 30 degrees: Turn it to the right NOT “30 degrees”
+AUDIT| EIGHT 1 split my pdf into 4 files: OWN scan NOT [] NEAR ["fileviewer", "pdfconvert"] STEPS false
+AUDIT| EIGHT 1 make 6 copies of this photo: NONE ["“make 6 copies of this photo”"] NEAR ["cleaner", "pdfconvert"] MAYBE false
+AUDIT| EIGHT 1 put 9 photos on one page: OWN collage NOT [] NEAR ["pdfconvert", "pdfpages"] STEPS false
+AUDIT| EIGHT 1 sum up my meeting recording in 120 words: Write out what is said > Sum it up in 3 sentences NOT “120 words”
+AUDIT| EIGHT 1 make my photo 800 by 600: Make it exactly 800 × 600 pixels NOT 
+AUDIT| EIGHT 1 cut the last 20 seconds off my video: OWN video NOT [] NEAR ["audioedit"] STEPS false
+AUDIT| EIGHT 1 translate this text and keep it under 50 words: ASK Check this before Tenzy goes on
+AUDIT| EIGHT 1 make 3 stickers from my photo: Make a sticker NOT “3 stickers”
+AUDIT| EIGHT 1 keep the first 2 minutes of my recording: ASK Check this before Tenzy goes on
+Test Case '-[HandyToolsTests.EightPointsTests testNoNumberIsLost]' passed (0.201 seconds).
+Test Case '-[HandyToolsTests.EightPointsTests testReadAloudIsWholeOrRefused]' started.
+2026-12-25 23:01:30.687880-0600 HandyTools[21880:3065803] [AXCommon] Potential Structural Swift Concurrency Issue: unsafeForcedSync called from Swift Concurrent context.
+DIAG| read-aloud voice: com.apple.voice.super-compact.en-US.Samantha in 0s
+2026-12-25 23:01:30.689665-0600 HandyTools[21880:3049362] [AXCommon] Potential Structural Swift Concurrency Issue: unsafeForcedSync called from Swift Concurrent context.
+2026-12-25 23:01:30.739654-0600 HandyTools[21880:3065803] [VoiceDBClient] Error fetching voices: DecodingError.dataCorrupted: Data was corrupted. Debug description: Invalid container metadata for _UnkeyedDecodingContainer, found keyedGraphEncodingNodeID. Using fallback voices.
+2026-12-25 23:01:43.323893-0600 HandyTools[21880:3067082] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+DIAG| read-aloud speech: 13/13 sentences, 26s of audio in 38s
+2026-12-25 23:02:08.983874-0600 HandyTools[21880:3065803] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 23:02:08.984001-0600 HandyTools[21880:3065803] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 23:02:08.993479-0600 HandyTools[21880:3065803] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-25 23:02:08.993549-0600 HandyTools[21880:3065803] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-25 23:02:08.993610-0600 HandyTools[21880:3065803] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-25 23:02:08.993645-0600 HandyTools[21880:3065803] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-25 23:02:08.994804-0600 HandyTools[21880:3072797] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 23:02:08.994855-0600 HandyTools[21880:3072797] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 23:02:09.031394-0600 HandyTools[21880:3065803] [] (Fig) signalled err=-12482 at <>:125
+2026-12-25 23:02:09.031471-0600 HandyTools[21880:3065803] [] (Fig) signalled err=-12482 at <>:125
+2026-12-25 23:02:09.031589-0600 HandyTools[21880:3065803] [] (Fig) signalled err=-12482 at <>:125
+2026-12-25 23:02:09.031638-0600 HandyTools[21880:3065803] [] (Fig) signalled err=-12482 at <>:125
+2026-12-25 23:02:09.031777-0600 HandyTools[21880:3065803] [] (Fig) signalled err=-12482 at <>:125
+2026-12-25 23:02:09.031822-0600 HandyTools[21880:3065803] [] (Fig) signalled err=-12482 at <>:125
+DIAG| read-aloud m4a: ok in 0s
+AUDIT| ALOUD 13 sentences, 26.65360544217687 s
+DIAG| read-aloud sentence 1, try 1: quiet after 0.0 s of sound for 40 letters
+DIAG| read-aloud sentence 1, try 2: quiet after 0.0 s of sound for 40 letters
+2026-12-25 23:02:16.538759-0600 HandyTools[21880:3071307] [VoiceDBClient] Error fetching voices: DecodingError.dataCorrupted: Data was corrupted. Debug description: Invalid container metadata for _UnkeyedDecodingContainer, found keyedGraphEncodingNodeID. Using fallback voices.
+2026-12-25 23:02:17.981602-0600 HandyTools[21880:3065804] [VoiceDBClient] Error fetching voices: DecodingError.dataCorrupted: Data was corrupted. Debug description: Invalid container metadata for _UnkeyedDecodingContainer, found keyedGraphEncodingNodeID. Using fallback voices.
