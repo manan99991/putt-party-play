@@ -35,7 +35,7 @@ class BugHuntOnAskTest {
                 is Describe.Said.None -> sh.near.firstOrNull() in tools || sh.maybe?.chain?.steps.orEmpty().any { it.block.id in blocks }
                 is Describe.Said.Ask -> sh.plans.any { p -> p.second?.chain?.steps.orEmpty().any { it.block.id in blocks } }
             }
-            if (!ok) { describe++; v[2]++; out.append("describe|$where|$sh\n") }
+            if (!ok) { describe++; v[2]++; val d = when (sh) { is Describe.Said.Ask -> "ask '${sh.question}' choices=" + sh.plans.joinToString { "${it.first}=>${it.second?.chain?.steps?.map { s -> s.block.id }}" }; else -> sh.toString() }; out.append("describe|$where|$d|wanted ${f[4]}\n") }
         }
         val sum = "$n asks · $irrelevant show an irrelevant tool in the top 4 · $missed miss the right one · Describe misses $describe\n" +
             byLang.map { (k, x) -> "$k: extra ${x[0]} miss ${x[1]} describe ${x[2]}" }.joinToString("\n") + "\n"

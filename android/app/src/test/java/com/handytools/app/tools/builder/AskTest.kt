@@ -59,10 +59,10 @@ class AskTest {
 
     /** What each channel says for a few hard ones, into build/ask-why.txt (read by the lab). */
     @Test fun why() {
-        val out = listOf("turn on the torch", "flashlight please", "how long is this table", "sharpen a blurry picture", "make a rnigtone from this song", "me ajude a decidir entre duas opções", "me rappeler où je me suis garé", "fazer uma figurinha do meu cachorro", "aiutami a scegliere tra due opzioni").map { q ->
+        val out = listOf("make this pdf smaller to email", "compresser mon pdf", "what plant is this", "flashlight please", "make a meme", "sharpen a blurry picture", "what does this say in english").map { q ->
             val r = Describe.read(Ask.english(q))
             val d = when (r) { is Describe.Said.Own -> "own:${r.route} near=${r.near}"; is Describe.Said.Plan -> "plan:${r.chain.steps.map { it.block.id }} sure=${r.sure} near=${r.near}"; is Describe.Said.None -> "none near=${r.near}"; is Describe.Said.Ask -> "ask" }
-            "$q | en='${Ask.english(q)}' | rules=$d | near=${NearTools.ranked(Ask.english(q)).take(3)} | words=${Ask.hits(Ask.english(q), emptyList()).take(3).map { it.id + ":" + "%.2f".format(it.score) }}"
+            val a = Ask.understand(q); "$q | best=${a.best} others=${a.others} | en='${Ask.english(q)}' | rules=$d | near=${NearTools.ranked(Ask.english(q)).take(3)} | words=${Ask.hits(Ask.english(q), emptyList()).take(3).map { it.id + ":" + "%.2f".format(it.score) }}"
         }
         File("build").mkdirs(); File("build/ask-why.txt").writeText(out.joinToString("\n") + "\n")
     }
