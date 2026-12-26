@@ -6,11 +6,11 @@ w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main
 w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:210:28 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
 w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:510:103 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
 w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/ui/ParityTools.kt:56:58 'val Icons.Outlined.EventNote: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.EventNote.
-BUILD SUCCESSFUL in 3m 43s
+BUILD SUCCESSFUL in 4m 39s
 Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libarcore_sdk_c.so, libarcore_sdk_jni.so, libavcodec.so, libavfilter.so, libavformat.so, libavutil.so, libbarhopper_v3.so, libdatastore_shared_counter.so, libface_detector_v2_jni.so, libimage_processing_util_jni.so, liblanguage_id_l2c_jni.so, libmlkit_google_ocr_pipeline.so, libmlkitcommonpipeline.so, libsurface_util_jni.so, libswresample.so, libswscale.so, libtensorflowlite_jni.so, libtenzyff.so, libtranslate_jni.so, libxeno_native.so.
-BUILD SUCCESSFUL in 2m 41s
--rw-r--r-- 1 runner runner 394808787 Dec 26 00:30 app/build/outputs/apk/debug/app-debug.apk
-== APK size: 394808787 bytes
+BUILD SUCCESSFUL in 3m 23s
+-rw-r--r-- 1 runner runner 394859419 Dec 26 01:24 app/build/outputs/apk/debug/app-debug.apk
+== APK size: 394859419 bytes
 == FFmpeg libs x86_64: 4544664 bytes (4544664 in the APK)
 == FFmpeg libs armeabi-v7a: 3160704 bytes (3160704 in the APK)
 == FFmpeg libs arm64-v8a: 4234856 bytes (4234856 in the APK)
@@ -123,15 +123,16 @@ FILEOPEN| Share, unknown .xyz: opened
 FILEOPEN| Open with, PDF: page ok
 FILEOPEN| Open with, PDF: opened
 LEGACY| Open: played on the fly (player reached Playing), no blocking convert
-LEGACY| dvd-ac3.vob → 92083 bytes, 720x480, 60 pictures (0 through the deinterlacer), 387072 bytes of sound, MP4 2007 ms, player 2007 ms (position after 1.5 s: 1001), 31 progress steps, 1491 ms
-LEGACY| dvd-interlaced.vob → 602959 bytes, 720x576, 50 pictures (50 through the deinterlacer), 387072 bytes of sound, MP4 2010 ms, player 2010 ms (position after 1.5 s: 1029), 31 progress steps, 912 ms
+LEGACY| dvd-ac3.vob → 92083 bytes, 720x480, 60 pictures (0 through the deinterlacer), 387072 bytes of sound, MP4 2007 ms, player 2007 ms (position after 1.5 s: 967), 31 progress steps, 1304 ms
+LEGACY| dvd-interlaced.vob → 602959 bytes, 720x576, 50 pictures (50 through the deinterlacer), 387072 bytes of sound, MP4 2010 ms, player 2010 ms (position after 1.5 s: 999), 31 progress steps, 990 ms
 LEGACY| reader: FFmpeg 7.1 (LGPL version 2.1 or later)
 LEGACY| bundle.zip › notes.txt: own page, Open first, opened
 LEGACY| bundle.tgz › list.txt: own page, Open first, opened
-LEGACY| dvd-mp2.vob → 358595 bytes, 720x480, 60 pictures (0 through the deinterlacer), 387072 bytes of sound, MP4 2012 ms, player 2012 ms (position after 1.5 s: 958), 58 progress steps, 973 ms
-LEGACY| clip.wmv → 155373 bytes, 320x240, 50 pictures (0 through the deinterlacer), 383408 bytes of sound, MP4 2030 ms, player 2030 ms (position after 1.5 s: 1008), 14 progress steps, 585 ms
+LEGACY| dvd-mp2.vob → 358595 bytes, 720x480, 60 pictures (0 through the deinterlacer), 387072 bytes of sound, MP4 2012 ms, player 2012 ms (position after 1.5 s: 902), 58 progress steps, 944 ms
+LEGACY| clip.wmv → 155373 bytes, 320x240, 50 pictures (0 through the deinterlacer), 383408 bytes of sound, MP4 2030 ms, player 2030 ms (position after 1.5 s: 959), 14 progress steps, 604 ms
 == app errors
-E/FileSource( 5345): Failed to open file 'content://com.tenzy.toolkit.fileprovider/cache/fixtures/clip.avi'. (No such file or directory)
-E/FileSource( 5345): Failed to open file 'content://com.tenzy.toolkit.fileprovider/cache/fixtures/clip.wmv'. (No such file or directory)
-E/BufferQueueProducer(  348): [SurfaceView - com.tenzy.toolkit/com.handytools.app.MainActivity#0](id:15c0000005d,api:0,p:-1,c:348) disconnect: not connected (req=2)
-E/BufferQueueProducer(  348): [SurfaceView - com.tenzy.toolkit/com.handytools.app.MainActivity#0](id:15c0000007a,api:0,p:-1,c:348) disconnect: not connected (req=2)
+E/FileSource( 5028): Failed to open file 'content://com.tenzy.toolkit.fileprovider/cache/fixtures/clip.avi'. (No such file or directory)
+E/FileSource( 5028): Failed to open file 'content://com.tenzy.toolkit.fileprovider/cache/fixtures/clip.wmv'. (No such file or directory)
+E/BufferQueueProducer(  363): [SurfaceView - com.tenzy.toolkit/com.handytools.app.MainActivity#0](id:16b0000005c,api:0,p:-1,c:363) disconnect: not connected (req=2)
+E/SurfaceFlinger(  363): [SurfaceView - com.tenzy.toolkit/com.handytools.app.MainActivity#0] rejecting buffer: bufWidth=974, bufHeight=548, front.active_legacy.{w=974, h=649}
+E/BufferQueueProducer(  363): [SurfaceView - com.tenzy.toolkit/com.handytools.app.MainActivity#0](id:16b00000079,api:0,p:-1,c:363) disconnect: not connected (req=2)
