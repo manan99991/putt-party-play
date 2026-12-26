@@ -1,6 +1,0 @@
-    |                                         `- error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
-    |                                        `- error: cannot find 'ZipWriter' in scope
-    |                     `- error: cannot find type 'ZipWriter' in scope
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/XLSXWriter.swift:45:21: error: cannot find type 'ZipWriter' in scope
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/XLSXWriter.swift:71:41: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/XLSXWriter.swift:81:40: error: cannot find 'ZipWriter' in scope
