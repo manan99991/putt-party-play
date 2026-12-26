@@ -21,10 +21,10 @@ SETS = {  # label: Commons categories (the label is the right answer a person ex
 }
 def fetch(u):
     for t in range(4):
-        try: time.sleep(1.2); return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60).read()
+        try: time.sleep(2.5); return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60).read()
         except urllib.error.HTTPError as e:
             if e.code != 429 or t == 3: raise
-            time.sleep(5 * (t + 1))
+            time.sleep(20 * (t + 1))
 def get(u): return json.loads(fetch(u))
 tsv = open(os.path.join(out, "real.tsv"), "w")
 rows = []

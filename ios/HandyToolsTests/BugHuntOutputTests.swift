@@ -1,6 +1,7 @@
 import XCTest
 import AVFoundation
 import Photos
+import PDFKit
 @testable import HandyTools
 
 /// The output half of the bug hunt (26 Dec): tools run on a filled photo library and real files, and what they make is printed,
@@ -96,5 +97,65 @@ final class BugHuntOutputTests: XCTestCase {
         ctx.draw(cg, in: CGRect(x: 0, y: 0, width: 8, height: 8))
         let p = ctx.data!.bindMemory(to: UInt8.self, capacity: 256)
         return (0..<64).reduce(0.0) { $0 + Double(p[$1 * 4]) + Double(p[$1 * 4 + 1]) + Double(p[$1 * 4 + 2]) } / (64 * 765)
+    }
+
+    func testFreeUpGigabytesShrinks() async throws {
+        try onlyInHunt()
+        _ = await PhotoCleaner.authorize()
+        let t0 = Date()
+        let photos = Shrinker.candidates(.photos), videos = Shrinker.candidates(.videos)
+        print("BUGHUNT|AUDIT|reclaim|scan|\(photos.count) photos, \(videos.count) videos found in \(Int(Date().timeIntervalSince(t0))) s")
+        if photos.isEmpty && videos.isEmpty { return fail("Free up gigabytes", "found nothing to shrink in a library of 170+ items, some 4K") }
+        var saved = 0, before = 0, tookAll = 0.0
+        for (c, isVideo) in videos.prefix(5).map({ ($0, true) }) + photos.prefix(10).map({ ($0, false) }) {
+            let t = Date(); let m = isVideo ? await Shrinker.video(c, strength: .same) : await Shrinker.photo(c); let took = Date().timeIntervalSince(t); tookAll += took
+            guard let m else { print("BUGHUNT|AUDIT|reclaim|\(isVideo ? "video" : "photo")|no smaller copy (\(Int(took)) s)"); continue }
+            saved += m.saving; before += m.before
+            print("BUGHUNT|AUDIT|reclaim|\(isVideo ? "video" : "photo")|\(Shrinker.size(m.before)) -> \(Shrinker.size(m.after)) in \(String(format: "%.1f", took)) s, worst \(String(format: "%.1f", m.worstDB)) dB")
+            if m.worstDB < 30 { fail("Free up gigabytes", "a \(isVideo ? "video" : "photo") came out visibly worse (\(String(format: "%.1f", m.worstDB)) dB)") }
+            if took > (isVideo ? 180 : 20) { fail("Free up gigabytes", "one \(isVideo ? "video" : "photo") took \(Int(took)) s") }
+        }
+        print("BUGHUNT|AUDIT|reclaim|total|saved \(Shrinker.size(saved)) of \(Shrinker.size(before)) in \(Int(tookAll)) s")
+        if before > 0, saved < before / 10 { fail("Free up gigabytes", "saved only \(Shrinker.size(saved)) of \(Shrinker.size(before))") }
+    }
+
+    func testPDFToolsOnRealPDFs() async throws {
+        try onlyInHunt()
+        var urls = [corpus.appendingPathComponent("letter.pdf")]
+        if let real = env["BUGHUNT_REAL"].map({ URL(fileURLWithPath: $0).deletingLastPathComponent().appendingPathComponent("realset/pdfs") }),
+           let list = try? FileManager.default.contentsOfDirectory(at: real, includingPropertiesForKeys: nil) { urls += list.filter { $0.pathExtension.lowercased() == "pdf" }.prefix(12) }
+        for u in urls {
+            guard let d = try? Data(contentsOf: u), let doc = PDFDocument(data: d) else { fail("PDF tools / \(u.lastPathComponent)", "PDFKit can't open it (skipped)"); continue }
+            let n = doc.pageCount, name = u.lastPathComponent
+            var t = Date()
+            let merged = PDFPages.merge(d, d).flatMap { PDFDocument(data: $0) }?.pageCount ?? -1
+            if merged != n * 2 { fail("Merge PDFs / \(name)", "merging a \(n)-page PDF with itself gave \(merged) pages") }
+            let parts = PDFPages.split(d, items: (0..<n).map { PDFPages.Item(index: $0) }, name: "part")
+            if parts.count != n { fail("Split PDF / \(name)", "\(n) pages split into \(parts.count) files") }
+            let pageTime = Date().timeIntervalSince(t)
+            var searchable = "had text"
+            if !PDFSearchable.hasText(d), n <= 20 {
+                t = Date(); let made = await PDFSearchable.make(d); let took = Date().timeIntervalSince(t)
+                searchable = made.map { "added \($0.words) words in \(Int(took)) s" } ?? "failed after \(Int(took)) s"
+                if made == nil || made!.words == 0 { fail("Make PDF searchable / \(name)", "no words added to a scanned \(n)-page PDF") }
+                if took > Double(n) * 15 { fail("Make PDF searchable / \(name)", "took \(Int(took)) s for \(n) pages") }
+            }
+            print("BUGHUNT|AUDIT|pdf|\(name)|\(n) pages, merge \(merged), split \(parts.count), \(String(format: "%.1f", pageTime)) s, searchable: \(searchable)")
+        }
+    }
+
+    func testPhotosIntoAVideo() async throws {
+        try onlyInHunt()
+        let lib = corpus.appendingPathComponent("library")
+        let imgs = (try FileManager.default.contentsOfDirectory(at: lib, includingPropertiesForKeys: nil)).filter { $0.pathExtension == "jpg" }.sorted { $0.path < $1.path }
+            .prefix(6).compactMap { UIImage(contentsOfFile: $0.path) }
+        guard imgs.count >= 3 else { return fail("Turn photos into a video", "no photos to use") }
+        var styles: [Animate.Style] = [Animate.suggestedStyle(count: imgs.count)]
+        for s in Animate.Style.allCases where !styles.contains(s) && styles.count < 4 { styles.append(s) }
+        for st in styles {
+            var set = Animate.Settings(); set.style = st
+            let t0 = Date(); let out = await Animate.render(imgs, settings: set); let took = Date().timeIntervalSince(t0)
+            try await judge("Photos video \(st)", out, took: took, want: 3...90)
+        }
     }
 }

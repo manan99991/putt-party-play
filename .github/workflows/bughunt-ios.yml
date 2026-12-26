@@ -35,7 +35,7 @@ jobs:
         run: |
           timeout 900 python3 .github/tools/bughunt/make-corpus.py corpus --huge-mb 600
           echo "CORPUS| files done $(date +%T)"
-          mkdir -p corpus-real; timeout 900 python3 -u .github/tools/bughunt/fetch-real.py corpus-real 10 || true; mkdir -p corpus-real; mv corpus-real corpus/real
+          mkdir -p corpus-real; timeout 1800 python3 -u .github/tools/bughunt/fetch-real.py corpus-real 10 || true; mkdir -p corpus-real; mv corpus-real corpus/real
           timeout 900 python3 .github/fetch-real-photos.py corpus/realset 12 || true
           python3 .github/tools/bughunt/make-speech.py corpus/realset corpus || true
           python3 .github/tools/bughunt/make-menus.py corpus || true
@@ -104,12 +104,13 @@ jobs:
         timeout-minutes: 150
         run: |
           set +e
-          ls corpus/library >/dev/null 2>&1 && xcrun simctl addmedia "$SIM_UDID" corpus/library/* && echo "library filled: $(ls corpus/library | wc -l) items"
+          ( while sleep 600; do { echo "run $GITHUB_RUN_ID (still running)"; grep -aoE "BUGHUNT\|.*" unit.log; } > live.log 2>/dev/null; GITHUB_TOKEN="${{ secrets.GITHUB_TOKEN }}" bash ../.github/publish-small.sh bughunt-ios-files live.log >/dev/null 2>&1; done ) & LIVE=$!
+          ls corpus/library >/dev/null 2>&1 && xcrun simctl addmedia "$SIM_UDID" corpus/library/* corpus/uhd-4k60.mp4 corpus/hevc-hdr-hlg.mov corpus/long-10min.mp4 corpus/big-48mp.jpg corpus/photo.heic && echo "library filled: $(ls corpus/library | wc -l) items"
           ONLY=""; case "$SWEEPS" in *files*) ONLY="$ONLY -only-testing:HandyToolsTests/BugHuntTests/testEveryCorpusFileOpensHonestly -only-testing:HandyToolsTests/BugHuntVaultTests/testEveryCorpusFileOpensFromTheVault";; esac
           case "$SWEEPS" in *audit*) for t in BugHuntTests/testRealPhotosGetTheRightAnswer BugHuntTests/testMeetingNotesHearsEveryFormat BugHuntTests/testMenusInEveryLanguage RealPhotoAccuracyTests BugHuntOutputTests; do ONLY="$ONLY -only-testing:HandyToolsTests/$t"; done;; esac
           case "$SWEEPS" in *requests*) ONLY="$ONLY -only-testing:HandyToolsTests/BugHuntTests/testEveryRequestFindsOnlyRelevantTools";; esac
           TEST_RUNNER_BUGHUNT=1 TEST_RUNNER_BUGHUNT_CORPUS="$PWD/corpus" TEST_RUNNER_BUGHUNT_REAL="$PWD/corpus/real" TEST_RUNNER_REAL_PHOTOS="$PWD/corpus/realset" TEST_RUNNER_BUGHUNT_SHOTS="$PWD/shots" xcodebuild test-without-building -xctestrun "$XCTESTRUN" -destination "id=$SIM_UDID" $ONLY 2>&1 | tee unit.log | grep -aE "BUGHUNT\|SUM|Executed|error: -" | tail -20
-          { echo "run $GITHUB_RUN_ID"; grep -aoE "BUGHUNT\|.*" unit.log; } > part.log; GITHUB_TOKEN="${{ secrets.GITHUB_TOKEN }}" bash ../.github/publish-small.sh bughunt-ios-files part.log || true
+          { echo "run $GITHUB_RUN_ID"; grep -aoE "BUGHUNT\|.*" unit.log; } > part.log; kill $LIVE 2>/dev/null; GITHUB_TOKEN="${{ secrets.GITHUB_TOKEN }}" bash ../.github/publish-small.sh bughunt-ios-files part.log || true
           exit 0
       - name: 3 Crawl (light, normal text)
         if: contains(env.SWEEPS, 'crawl')
