@@ -1,99 +1,23 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.OldKindsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.TablesOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: numtests=1
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.OldKindsOnDeviceTest:
-INSTRUMENTATION_STATUS: test=theirPagesSayWhatTheyAre
+com.handytools.app.TablesOnDeviceTest:
+INSTRUMENTATION_STATUS: test=everyTableComesOutCellForCellAndOnlyTablesLookLikeTables
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.OldKindsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.TablesOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: numtests=1
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=theirPagesSayWhatTheyAre
+INSTRUMENTATION_STATUS: test=everyTableComesOutCellForCellAndOnlyTablesLookLikeTables
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.OldKindsOnDeviceTest
-INSTRUMENTATION_STATUS: current=2
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=7
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=readableFilesAreNeverCalledDamaged
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.OldKindsOnDeviceTest
-INSTRUMENTATION_STATUS: current=2
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=7
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=readableFilesAreNeverCalledDamaged
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.OldKindsOnDeviceTest
-INSTRUMENTATION_STATUS: current=3
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=7
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=oldWordAndExcelAreRead
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.OldKindsOnDeviceTest
-INSTRUMENTATION_STATUS: current=3
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=7
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=oldWordAndExcelAreRead
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.OldKindsOnDeviceTest
-INSTRUMENTATION_STATUS: current=4
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=7
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=tiffAndDngOpenAsPhotos
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.OldKindsOnDeviceTest
-INSTRUMENTATION_STATUS: current=4
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=7
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=tiffAndDngOpenAsPhotos
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ScreensSteadyOnDeviceTest
-INSTRUMENTATION_STATUS: current=5
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=7
-INSTRUMENTATION_STATUS: stream=
-com.handytools.app.ScreensSteadyOnDeviceTest:
-INSTRUMENTATION_STATUS: test=sizesStayPutDarkBiggestText
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ScreensSteadyOnDeviceTest
-INSTRUMENTATION_STATUS: current=5
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=7
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[dark-bigtext audiolab after the microphone: [android.view.View|null|#10 1080×2400→974×236, android.view.View|null|#11 1080×2400→974×232, android.view.View|null|#1 1080×2400→310×143, android.view.View|null|#2 1080×2400→311×143, android.view.View|null|#5 1080×2400→974×232], dark-bigtext audiolab after turning: [android.view.View|null|#10 1080×2400→974×236, android.view.View|null|#11 1080×2400→974×232, android.view.View|null|#1 1080×2400→310×143, android.view.View|null|#2 1080×2400→311×143, android.view.View|null|#5 1080×2400→974×232]]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.ScreensSteadyOnDeviceTest.sizes(ScreensSteadyOnDeviceTest.kt:69)
-	at com.handytools.app.ScreensSteadyOnDeviceTest.sizesStayPutDarkBiggestText(ScreensSteadyOnDeviceTest.kt:74)
+INSTRUMENTATION_RESULT: stream=
 
-INSTRUMENTATION_STATUS: stream=
-Error in sizesStayPutDarkBiggestText(com.handytools.app.ScreensSteadyOnDeviceTest):
-java.lang.AssertionError: expected:<[]> but was:<[dark-bigtext audiolab after the microphone: [android.view.View|null|#10 1080×2400→974×236, android.view.View|null|#11 1080×2400→974×232, android.view.View|null|#1 1080×2400→310×143, android.view.View|null|#2 1080×2400→311×143, android.view.View|null|#5 1080×2400→974×232], dark-bigtext audiolab after turning: [android.view.View|null|#10 1080×2400→974×236, android.view.View|null|#11 1080×2400→974×232, android.view.View|null|#1 1080×2400→310×143, android.view.View|null|#2 1080×2400→311×143, android.view.View|null|#5 1080×2400→974×232]]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.ScreensSteadyOnDeviceTest.sizes(ScreensSteadyOnDeviceTest.kt:69)
-	at com.handytools.app.ScreensSteadyOnDeviceTest.sizesStayPutDarkBiggestText(ScreensSteadyOnDeviceTest.kt:74)
+Time: 90.054
 
-INSTRUMENTATION_STATUS: test=sizesStayPutDarkBiggestText
-INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: class=com.handytools.app.ScreensSteadyOnDeviceTest
-INSTRUMENTATION_STATUS: current=6
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=7
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=randomTapsNeverFreezeTheScreen
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_RESULT: longMsg=Input dispatching timed out (d8f1a7b com.tenzy.toolkit/com.handytools.app.MainActivity (server) is not responding. Waited 5001ms for MotionEvent(deviceId=-1, source=0x00010004, displayId=0, action=MOVE, actionButton=0x00000000, flags=0x00000000, metaState=0x00000000, buttonState=0x00000000, classification=NONE, edgeFlags=0x00000000, xPrecision=1.0, yPrecision=1.0, xCursorPosition=nan, yCursorPosition=nan, pointers=[0: (3.0, -1.0)]), policyFlags=0x6b000000)
-INSTRUMENTATION_RESULT: shortMsg=keyDispatchingTimedOut
-INSTRUMENTATION_CODE: 0
+OK (1 test)
+
+
+INSTRUMENTATION_CODE: -1
