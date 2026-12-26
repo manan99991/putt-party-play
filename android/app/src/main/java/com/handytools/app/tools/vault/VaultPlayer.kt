@@ -22,7 +22,6 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -37,7 +36,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.handytools.app.I18n
-import kotlinx.coroutines.delay
 import java.io.File
 
 /**
@@ -63,7 +61,12 @@ fun VaultPlayer(file: File, video: Boolean, onError: () -> Unit) {
         }.onFailure { onError() }
         onDispose { runCatching { mp.stop() }; mp.release() }
     }
-    LaunchedEffect(file) { while (true) { if (ready) runCatching { pos = mp.currentPosition }; delay(250) } }
+    // The time follows the real clock (a Handler), not Compose's frame clock, so it moves even while nothing else redraws.
+    DisposableEffect(file) {
+        val h = android.os.Handler(android.os.Looper.getMainLooper())
+        val tick = object : Runnable { override fun run() { if (ready) runCatching { pos = mp.currentPosition }; h.postDelayed(this, 250) } }
+        h.post(tick); onDispose { h.removeCallbacks(tick) }
+    }
     Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
         Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
             if (video) AndroidView(factory = { c -> TextureView(c).apply {

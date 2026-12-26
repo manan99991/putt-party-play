@@ -87,7 +87,7 @@ class VaultOnDeviceTest {
                     .firstOrNull { rule.onAllNodesWithTag(it).fetchSemanticsNodes().isNotEmpty() }
                 log("FAIL ${c.title}: wanted ${c.want}, got ${other ?: "nothing"}"); bad++
             }
-            Thread.sleep(if (c.want == "vault-viewer-player") 3000 else 1200)   // the player starts and plays; pages draw
+            Thread.sleep(if (c.want == "vault-viewer-player") 3000 else 1200); rule.waitForIdle()   // the player starts and plays; pages draw
             // A failure page for a playable kind would show here: the player reports errors by swapping to it.
             if (c.want == "vault-viewer-player" && rule.onAllNodesWithTag("vault-viewer-failed").fetchSemanticsNodes().isNotEmpty()) { log("FAIL ${c.title}: the player couldn't play it"); bad++ }
             if (c.want == "vault-viewer-player") {
