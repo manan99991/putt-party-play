@@ -56728,5 +56728,375 @@
   "ja": "このファイルは壊れているか、この端末では開けないごくまれな形式のようです——上の「Open with」をお試しください。",
   "pt": "Este arquivo parece danificado ou usa um formato muito raro que este telefone não consegue abrir — toque em “Open with” acima.",
   "zh": "此文件可能已损坏，或使用了本机无法打开的极少见格式——请点按上方的「Open with」。"
+ },
+ "Your last run stopped part way.": {
+  "es": "Tu última tanda se detuvo a medias.",
+  "fr": "Votre dernière série s'est arrêtée en cours.",
+  "de": "Dein letzter Durchlauf hat mittendrin angehalten.",
+  "it": "L'ultima sessione si è fermata a metà.",
+  "pt": "Sua última rodada parou no meio.",
+  "hi": "पिछली बार काम बीच में रुक गया था।",
+  "ja": "前回の処理は途中で止まりました。",
+  "zh": "上次的处理中途停止了。"
+ },
+ "%d ready to review, %d still to do.": {
+  "es": "%d listos para revisar, %d por hacer.",
+  "fr": "%d prêts à vérifier, %d restants.",
+  "de": "%d bereit zum Ansehen, %d noch offen.",
+  "it": "%d pronti da rivedere, %d ancora da fare.",
+  "pt": "%d prontos para revisar, %d ainda por fazer.",
+  "hi": "%d देखने के लिए तैयार, %d बाकी।",
+  "ja": "確認待ち %d 件、残り %d 件。",
+  "zh": "%d 个可查看，还剩 %d 个。"
+ },
+ "Carry on where it stopped": {
+  "es": "Seguir donde se quedó",
+  "fr": "Reprendre là où ça s'est arrêté",
+  "de": "Dort weitermachen, wo es aufhörte",
+  "it": "Riprendi da dove si è fermato",
+  "pt": "Continuar de onde parou",
+  "hi": "जहाँ रुका था वहीं से जारी रखें",
+  "ja": "止まった所から続ける",
+  "zh": "从停止处继续"
+ },
+ "Start fresh": {
+  "es": "Empezar de nuevo",
+  "fr": "Recommencer",
+  "de": "Neu anfangen",
+  "it": "Ricomincia",
+  "pt": "Começar de novo",
+  "hi": "नए सिरे से शुरू करें",
+  "ja": "最初からやり直す",
+  "zh": "重新开始"
+ },
+ "%d of %d done": {
+  "es": "%d de %d listos",
+  "fr": "%d sur %d faits",
+  "de": "%d von %d fertig",
+  "it": "%d di %d fatti",
+  "pt": "%d de %d prontos",
+  "hi": "%d में से %d पूरे",
+  "ja": "%d / %d 件完了",
+  "zh": "已完成 %d / %d"
+ },
+ "Working out the time left…": {
+  "es": "Calculando el tiempo restante…",
+  "fr": "Calcul du temps restant…",
+  "de": "Restzeit wird berechnet…",
+  "it": "Calcolo del tempo rimanente…",
+  "pt": "Calculando o tempo restante…",
+  "hi": "बचा समय निकाला जा रहा है…",
+  "ja": "残り時間を計算中…",
+  "zh": "正在估算剩余时间…"
+ },
+ "%@ of %@": {
+  "es": "%@ de %@",
+  "fr": "%@ sur %@",
+  "de": "%@ von %@",
+  "it": "%@ di %@",
+  "pt": "%@ de %@",
+  "hi": "%@ / %@",
+  "ja": "%@ / %@",
+  "zh": "%@ / %@"
+ },
+ "It carries on if you leave Tenzy, at the same speed, and tells you when it's done. Each finished one is saved, so nothing is lost if it stops.": {
+  "es": "Sigue si sales de Tenzy, a la misma velocidad, y te avisa al terminar. Cada uno terminado se guarda, así que nada se pierde si se detiene.",
+  "fr": "Ça continue si vous quittez Tenzy, à la même vitesse, et vous prévient à la fin. Chaque élément fini est enregistré : rien n'est perdu en cas d'arrêt.",
+  "de": "Es läuft weiter, wenn du Tenzy verlässt, genauso schnell, und meldet sich, wenn es fertig ist. Jedes fertige wird gespeichert, also geht nichts verloren, wenn es anhält.",
+  "it": "Continua se esci da Tenzy, alla stessa velocità, e ti avvisa quando ha finito. Ogni elemento finito viene salvato, così non si perde nulla se si ferma.",
+  "pt": "Continua se você sair do Tenzy, na mesma velocidade, e avisa quando terminar. Cada um pronto é salvo, então nada se perde se parar.",
+  "hi": "Tenzy छोड़ने पर भी यह उसी रफ़्तार से चलता रहता है और पूरा होने पर बताता है। हर पूरा हुआ हिस्सा सहेजा जाता है, रुकने पर कुछ नहीं खोता।",
+  "ja": "Tenzy を離れても同じ速さで続き、終わったらお知らせします。終わった分は保存されるので、止まっても失われません。",
+  "zh": "离开 Tenzy 也会以同样速度继续，完成后通知你。每完成一个就保存，停止也不会丢失。"
+ },
+ "Ready so far: %@ back": {
+  "es": "Listo hasta ahora: %@ recuperados",
+  "fr": "Prêt pour l'instant : %@ récupérés",
+  "de": "Bisher bereit: %@ zurück",
+  "it": "Pronto finora: %@ recuperati",
+  "pt": "Pronto até agora: %@ de volta",
+  "hi": "अब तक तैयार: %@ वापस",
+  "ja": "ここまで: %@ 空きます",
+  "zh": "目前已就绪：可腾出 %@"
+ },
+ "Keep these %d now": {
+  "es": "Conservar estos %d ahora",
+  "fr": "Garder ces %d maintenant",
+  "de": "Diese %d jetzt behalten",
+  "it": "Tieni questi %d ora",
+  "pt": "Manter estes %d agora",
+  "hi": "ये %d अभी रखें",
+  "ja": "この %d 件を今残す",
+  "zh": "现在保留这 %d 个"
+ },
+ "Compare with the original": {
+  "es": "Comparar con el original",
+  "fr": "Comparer avec l'original",
+  "de": "Mit dem Original vergleichen",
+  "it": "Confronta con l'originale",
+  "pt": "Comparar com o original",
+  "hi": "मूल से तुलना करें",
+  "ja": "元と比べる",
+  "zh": "与原件对比"
+ },
+ "Kept": {
+  "es": "Conservado",
+  "fr": "Gardé",
+  "de": "Behalten",
+  "it": "Tenuto",
+  "pt": "Mantido",
+  "hi": "रखा गया",
+  "ja": "残しました",
+  "zh": "已保留"
+ },
+ "Free on this phone: %@": {
+  "es": "Libre en este teléfono: %@",
+  "fr": "Libre sur ce téléphone : %@",
+  "de": "Frei auf diesem Telefon: %@",
+  "it": "Libero su questo telefono: %@",
+  "pt": "Livre neste telefone: %@",
+  "hi": "इस फ़ोन में खाली: %@",
+  "ja": "この iPhone の空き: %@",
+  "zh": "本机可用：%@"
+ },
+ "Free before": {
+  "es": "Libre antes",
+  "fr": "Libre avant",
+  "de": "Vorher frei",
+  "it": "Libero prima",
+  "pt": "Livre antes",
+  "hi": "पहले खाली",
+  "ja": "前の空き",
+  "zh": "之前可用"
+ },
+ "Free now": {
+  "es": "Libre ahora",
+  "fr": "Libre maintenant",
+  "de": "Jetzt frei",
+  "it": "Libero ora",
+  "pt": "Livre agora",
+  "hi": "अब खाली",
+  "ja": "今の空き",
+  "zh": "现在可用"
+ },
+ "The originals are in Recently Deleted in Photos for 30 days, so you can get them back. Space is freed when Recently Deleted is emptied.": {
+  "es": "Los originales quedan en Eliminados recientemente de Fotos durante 30 días, para que puedas recuperarlos. El espacio se libera cuando se vacía Eliminados recientemente.",
+  "fr": "Les originaux restent 30 jours dans Supprimés récemment de Photos : vous pouvez les récupérer. L'espace est libéré quand Supprimés récemment est vidé.",
+  "de": "Die Originale liegen 30 Tage in „Zuletzt gelöscht“ in Fotos, du kannst sie zurückholen. Der Platz wird frei, wenn „Zuletzt gelöscht“ geleert wird.",
+  "it": "Gli originali restano in Eliminati di recente in Foto per 30 giorni, così puoi recuperarli. Lo spazio si libera quando Eliminati di recente viene svuotato.",
+  "pt": "Os originais ficam em Apagados recentemente no Fotos por 30 dias, para você recuperá-los. O espaço é liberado quando Apagados recentemente é esvaziado.",
+  "hi": "मूल फ़ाइलें Photos के Recently Deleted में 30 दिन रहती हैं, आप उन्हें वापस ले सकते हैं। Recently Deleted खाली करने पर जगह खाली होती है।",
+  "ja": "元の写真やビデオは「写真」の「最近削除した項目」に30日間残るので、元に戻せます。空き容量が増えるのは「最近削除した項目」を空にしたときです。",
+  "zh": "原件会在“照片”的“最近删除”中保留 30 天，可以找回。清空“最近删除”后才会腾出空间。"
+ },
+ "Under a minute left": {
+  "es": "Menos de un minuto",
+  "fr": "Moins d'une minute",
+  "de": "Weniger als eine Minute",
+  "it": "Meno di un minuto",
+  "pt": "Menos de um minuto",
+  "hi": "एक मिनट से कम बचा",
+  "ja": "残り1分未満",
+  "zh": "剩余不到一分钟"
+ },
+ "About %d h %d min left": {
+  "es": "Unas %d h %d min restantes",
+  "fr": "Environ %d h %d min restantes",
+  "de": "Noch etwa %d Std. %d Min.",
+  "it": "Circa %d h %d min rimanenti",
+  "pt": "Cerca de %d h %d min restantes",
+  "hi": "लगभग %d घंटे %d मिनट बाकी",
+  "ja": "残り約 %d 時間 %d 分",
+  "zh": "约剩 %d 小时 %d 分钟"
+ },
+ "Pause both": {
+  "es": "Pausar ambos",
+  "fr": "Mettre les deux en pause",
+  "de": "Beide pausieren",
+  "it": "Metti in pausa entrambi",
+  "pt": "Pausar os dois",
+  "hi": "दोनों रोकें",
+  "ja": "両方を一時停止",
+  "zh": "都暂停"
+ },
+ "Play both": {
+  "es": "Reproducir ambos",
+  "fr": "Lire les deux",
+  "de": "Beide abspielen",
+  "it": "Riproduci entrambi",
+  "pt": "Reproduzir os dois",
+  "hi": "दोनों चलाएँ",
+  "ja": "両方を再生",
+  "zh": "都播放"
+ },
+ "Compare": {
+  "es": "Comparar",
+  "fr": "Comparer",
+  "de": "Vergleichen",
+  "it": "Confronta",
+  "pt": "Comparar",
+  "hi": "तुलना",
+  "ja": "比べる",
+  "zh": "对比"
+ },
+ "Stopped. Here's what was finished — tap Carry on next time to do the rest.": {
+  "es": "Detenido. Esto es lo que se terminó; la próxima vez toca Seguir para hacer el resto.",
+  "fr": "Arrêté. Voici ce qui est fini : touchez Reprendre la prochaine fois pour le reste.",
+  "de": "Angehalten. Das hier ist fertig – tippe nächstes Mal auf Weitermachen für den Rest.",
+  "it": "Fermato. Ecco cosa è finito: la prossima volta tocca Riprendi per il resto.",
+  "pt": "Parado. Veja o que ficou pronto — toque em Continuar da próxima vez para o resto.",
+  "hi": "रुक गया। यह पूरा हुआ — बाकी के लिए अगली बार जारी रखें दबाएँ।",
+  "ja": "停止しました。終わった分はこちら。残りは次回「続ける」で。",
+  "zh": "已停止。以下是已完成的，下次点“继续”完成其余部分。"
+ },
+ "Free up gigabytes": {
+  "es": "Liberar gigas",
+  "fr": "Libérer des gigaoctets",
+  "de": "Gigabytes freimachen",
+  "it": "Libera gigabyte",
+  "pt": "Liberar gigabytes",
+  "hi": "गीगाबाइट खाली करें",
+  "ja": "ギガ単位で空ける",
+  "zh": "腾出 GB 空间"
+ },
+ "No crashes or freezes reported. All good.": {
+  "es": "Sin cierres ni bloqueos. Todo bien.",
+  "fr": "Aucun plantage ni blocage signalé. Tout va bien.",
+  "de": "Keine Abstürze oder Hänger gemeldet. Alles gut.",
+  "it": "Nessun arresto o blocco segnalato. Tutto bene.",
+  "pt": "Nenhuma falha ou travamento. Tudo certo.",
+  "hi": "कोई क्रैश या अटकना नहीं। सब ठीक है।",
+  "ja": "クラッシュやフリーズの報告はありません。",
+  "zh": "没有崩溃或卡顿报告，一切正常。"
+ },
+ "%d crashes and %d freezes in the last reports.": {
+  "es": "%d cierres y %d bloqueos en los últimos informes.",
+  "fr": "%d plantages et %d blocages dans les derniers rapports.",
+  "de": "%d Abstürze und %d Hänger in den letzten Berichten.",
+  "it": "%d arresti e %d blocchi negli ultimi report.",
+  "pt": "%d falhas e %d travamentos nos últimos relatórios.",
+  "hi": "हाल की रिपोर्ट में %d क्रैश और %d बार अटका।",
+  "ja": "最近の報告: クラッシュ %d 件、フリーズ %d 件。",
+  "zh": "最近报告：崩溃 %d 次，卡顿 %d 次。"
+ },
+ "iPhone tells Tenzy about a crash or freeze, usually a day later. It stays on this phone. Send it to the developer and it gets fixed in the next update.": {
+  "es": "El iPhone informa a Tenzy de un cierre o bloqueo, normalmente un día después. Se queda en este teléfono. Envíalo al desarrollador y se arreglará en la próxima actualización.",
+  "fr": "L'iPhone signale à Tenzy un plantage ou un blocage, souvent le lendemain. Ça reste sur ce téléphone. Envoyez-le au développeur pour qu'il soit corrigé dans la prochaine mise à jour.",
+  "de": "Das iPhone meldet Tenzy einen Absturz oder Hänger, meist einen Tag später. Es bleibt auf diesem Telefon. Schick es an den Entwickler, dann wird es im nächsten Update behoben.",
+  "it": "L'iPhone segnala a Tenzy un arresto o un blocco, di solito il giorno dopo. Resta su questo telefono. Invialo allo sviluppatore e sarà risolto nel prossimo aggiornamento.",
+  "pt": "O iPhone avisa o Tenzy sobre uma falha ou travamento, geralmente um dia depois. Fica neste telefone. Envie ao desenvolvedor e será corrigido na próxima atualização.",
+  "hi": "iPhone, Tenzy को क्रैश या अटकने की जानकारी आम तौर पर एक दिन बाद देता है। यह इसी फ़ोन पर रहती है। डेवलपर को भेजें, अगले अपडेट में ठीक होगा।",
+  "ja": "iPhone はクラッシュやフリーズを、たいてい翌日に Tenzy へ知らせます。この iPhone の中だけに残ります。開発者に送ると次のアップデートで直します。",
+  "zh": "iPhone 通常会在一天后告诉 Tenzy 崩溃或卡顿情况，只保存在本机。发给开发者，下次更新就会修复。"
+ },
+ "Crash": {
+  "es": "Cierre",
+  "fr": "Plantage",
+  "de": "Absturz",
+  "it": "Arresto",
+  "pt": "Falha",
+  "hi": "क्रैश",
+  "ja": "クラッシュ",
+  "zh": "崩溃"
+ },
+ "Send to developer": {
+  "es": "Enviar al desarrollador",
+  "fr": "Envoyer au développeur",
+  "de": "An den Entwickler senden",
+  "it": "Invia allo sviluppatore",
+  "pt": "Enviar ao desenvolvedor",
+  "hi": "डेवलपर को भेजें",
+  "ja": "開発者に送る",
+  "zh": "发送给开发者"
+ },
+ "Crashes and freezes": {
+  "es": "Cierres y bloqueos",
+  "fr": "Plantages et blocages",
+  "de": "Abstürze und Hänger",
+  "it": "Arresti e blocchi",
+  "pt": "Falhas e travamentos",
+  "hi": "क्रैश और अटकना",
+  "ja": "クラッシュとフリーズ",
+  "zh": "崩溃和卡顿"
+ },
+ "Send them to the developer": {
+  "es": "Envíalos al desarrollador",
+  "fr": "Envoyez-les au développeur",
+  "de": "An den Entwickler schicken",
+  "it": "Inviali allo sviluppatore",
+  "pt": "Envie ao desenvolvedor",
+  "hi": "डेवलपर को भेजें",
+  "ja": "開発者に送る",
+  "zh": "发送给开发者"
+ },
+ "Audio to transcript": {
+  "es": "Audio a texto",
+  "fr": "Audio en texte",
+  "de": "Audio zu Text",
+  "it": "Audio in testo",
+  "pt": "Áudio para texto",
+  "hi": "ऑडियो से लिखित",
+  "ja": "音声を文字に",
+  "zh": "音频转文字"
+ },
+ "Every word, written": {
+  "es": "Cada palabra, escrita",
+  "fr": "Chaque mot, écrit",
+  "de": "Jedes Wort, geschrieben",
+  "it": "Ogni parola, scritta",
+  "pt": "Cada palavra, escrita",
+  "hi": "हर शब्द, लिखा हुआ",
+  "ja": "すべての言葉を文字に",
+  "zh": "每个字都写下"
+ },
+ "Contacts clean-up": {
+  "es": "Limpiar contactos",
+  "fr": "Nettoyer les contacts",
+  "de": "Kontakte aufräumen",
+  "it": "Pulizia contatti",
+  "pt": "Limpar contatos",
+  "hi": "संपर्क साफ़ करें",
+  "ja": "連絡先の整理",
+  "zh": "整理联系人"
+ },
+ "Merge the doubles": {
+  "es": "Une los duplicados",
+  "fr": "Fusionner les doublons",
+  "de": "Doppelte zusammenführen",
+  "it": "Unisci i doppioni",
+  "pt": "Junte os duplicados",
+  "hi": "डुप्लिकेट मिलाएँ",
+  "ja": "重複をまとめる",
+  "zh": "合并重复项"
+ },
+ "The originals are in the phone's bin for 30 days, so you can get them back. Space is freed when the bin is emptied.": {
+  "es": "Los originales quedan en la papelera del teléfono 30 días, para que puedas recuperarlos. El espacio se libera cuando se vacía la papelera.",
+  "fr": "Les originaux restent 30 jours dans la corbeille du téléphone : vous pouvez les récupérer. L'espace est libéré quand la corbeille est vidée.",
+  "de": "Die Originale liegen 30 Tage im Papierkorb des Telefons, du kannst sie zurückholen. Der Platz wird frei, wenn der Papierkorb geleert wird.",
+  "it": "Gli originali restano nel cestino del telefono per 30 giorni, così puoi recuperarli. Lo spazio si libera quando il cestino viene svuotato.",
+  "pt": "Os originais ficam na lixeira do telefone por 30 dias, para você recuperá-los. O espaço é liberado quando a lixeira é esvaziada.",
+  "hi": "मूल फ़ाइलें फ़ोन के बिन में 30 दिन रहती हैं, आप उन्हें वापस ले सकते हैं। बिन खाली करने पर जगह खाली होती है।",
+  "ja": "元のファイルはスマホのゴミ箱に30日間残るので、元に戻せます。空き容量が増えるのはゴミ箱を空にしたときです。",
+  "zh": "原件会在手机回收站保留 30 天，可以找回。清空回收站后才会腾出空间。"
+ },
+ "Android keeps why Tenzy last stopped. It stays on this phone. Send it to the developer and it gets fixed in the next update.": {
+  "es": "Android guarda por qué se cerró Tenzy la última vez. Se queda en este teléfono. Envíalo al desarrollador y se arreglará en la próxima actualización.",
+  "fr": "Android garde pourquoi Tenzy s'est arrêté. Ça reste sur ce téléphone. Envoyez-le au développeur pour qu'il soit corrigé dans la prochaine mise à jour.",
+  "de": "Android merkt sich, warum Tenzy zuletzt beendet wurde. Es bleibt auf diesem Telefon. Schick es an den Entwickler, dann wird es im nächsten Update behoben.",
+  "it": "Android ricorda perché Tenzy si è chiuso l'ultima volta. Resta su questo telefono. Invialo allo sviluppatore e sarà risolto nel prossimo aggiornamento.",
+  "pt": "O Android guarda por que o Tenzy parou da última vez. Fica neste telefone. Envie ao desenvolvedor e será corrigido na próxima atualização.",
+  "hi": "Android याद रखता है कि Tenzy पिछली बार क्यों बंद हुआ। यह इसी फ़ोन पर रहता है। डेवलपर को भेजें, अगले अपडेट में ठीक होगा।",
+  "ja": "Android は Tenzy が前回止まった理由を記録しています。このスマホの中だけに残ります。開発者に送ると次のアップデートで直します。",
+  "zh": "Android 会记录 Tenzy 上次停止的原因，只保存在本机。发给开发者，下次更新就会修复。"
+ },
+ "%@ ready to save — tap to choose what to keep.": {
+  "de": "%@ bereit zum Speichern – tippe, um zu wählen, was bleibt.",
+  "es": "%@ listos para guardar: toca para elegir qué conservar.",
+  "fr": "%@ prêts à enregistrer — touchez pour choisir quoi garder.",
+  "hi": "%@ सेव करने को तैयार — क्या रखना है चुनने के लिए टैप करें।",
+  "it": "%@ pronti da salvare: tocca per scegliere cosa tenere.",
+  "ja": "%@を保存できます — タップして残すものを選択。",
+  "pt": "%@ prontos a guardar — toque para escolher o que manter.",
+  "zh": "%@ 已可保存 — 轻点选择要保留的内容。"
  }
 }

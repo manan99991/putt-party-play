@@ -40,6 +40,16 @@ struct ReclaimView: View {
     @State private var noAccess = false
     @State private var limited = false
     @State private var job: Task<Void, Never>?
+    // 25 Dec: free space before/after, a byte-based time left, results as each item lands, Keep at any time, resume.
+    @State private var freeBefore: Int64 = 0
+    @State private var freeNow: Int64 = 0
+    @State private var startedAt = Date()
+    @State private var totalBytes = 0
+    @State private var leftLine = ""
+    @State private var kept = Set<String>()
+    @State private var comparing: Shrinker.Made?
+    @State private var resumable: ReclaimRun.State?
+    @State private var keeping = false
 
     var body: some View {
         ToolPage(title: "Free up space",
@@ -68,6 +78,11 @@ struct ReclaimView: View {
         }
         .sheet(item: Binding(get: { playing.map { ReclaimPlay(url: $0) } }, set: { playing = $0?.url })) { MediaPlayerSheet(url: $0.url) }
         .sheet(item: $looking) { m in PhotoCompare(made: m) }
+        .sheet(item: $comparing) { m in VideoSideBySide(made: m) }
+        .onAppear {
+            freeNow = ReclaimRun.freeBytes()
+            if stage == .start, job == nil { resumable = ReclaimRun.unfinished }
+        }
         .onDisappear { if stage != .working { job?.cancel() } }
     }
 
@@ -77,6 +92,19 @@ struct ReclaimView: View {
         VStack(alignment: .leading, spacing: HandySpacing.s12) {
             Text(L("Scan your phone for the biggest photos and videos, shrink a whole batch at once without losing the picture, and get the space back. You see every before and after first, and the originals go to Recently Deleted in Photos for 30 days — nothing is deleted for good."))
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+            freeLine
+            if let r = resumable {
+                VStack(alignment: .leading, spacing: HandySpacing.s8) {
+                    Label(L("Your last run stopped part way."), systemImage: "arrow.uturn.forward.circle.fill").font(HandyFont.bodyStrong)
+                    Text(String(format: L("%d ready to review, %d still to do."), r.done.filter { !r.kept.contains($0.id) }.count, r.todo.count))
+                        .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                    Button { resume(r) } label: { Label(L("Carry on where it stopped"), systemImage: "play.fill").frame(maxWidth: .infinity) }
+                        .primaryButton().accessibilityIdentifier("reclaim-resume")
+                    Button(L("Start fresh")) { discardSaved(r); resumable = nil }.compactButton()
+                }
+                .padding(HandySpacing.s12)
+                .background(HandyColor.accentSoft, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            }
             Button { find() } label: { Label(L("Find the biggest photos & videos"), systemImage: "magnifyingglass").frame(maxWidth: .infinity) }
                 .primaryButton().accessibilityIdentifier("reclaim-find")
             if noAccess {
@@ -165,19 +193,80 @@ struct ReclaimView: View {
             .primaryButton().disabled(picked.isEmpty).accessibilityIdentifier("reclaim-run")
     }
 
-    private var working: some View {
+    @ViewBuilder private var working: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
-            ToolProgressBar(value: progress, label: "\(L("Item")) \(min(current + 1, picked.count)) \(L("of")) \(picked.count)")
-            Text(L("Keep Tenzy open for the fastest result. If you leave, it carries on as long as iPhone allows and tells you when it's done."))
+            ToolProgressBar(value: progress, label: String(format: L("%d of %d done"), made.count + skipped, max(1, totalCount)), showsTime: false)
+            HStack {
+                Label(leftLine.isEmpty ? L("Working out the time left…") : leftLine, systemImage: "clock").font(HandyFont.caption.weight(.semibold))
+                    .accessibilityIdentifier("reclaim-eta")
+                Spacer()
+                Text(String(format: L("%@ of %@"), Shrinker.size(Int(progress * Double(totalBytes))), Shrinker.size(totalBytes)))
+                    .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
+            }
+            Text(L("It carries on if you leave Tenzy, at the same speed, and tells you when it's done. Each finished one is saved, so nothing is lost if it stops."))
                 .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
             Button(L("Stop")) { job?.cancel() }.compactButton()
         }
         .cardStyle()
+        if !made.isEmpty { liveResults }
+    }
+
+    private var totalCount: Int { made.count + skipped + pending }
+    @State private var pending = 0
+
+    /// Results as they land: each one can be compared and kept now, while the rest are still being made.
+    private var liveResults: some View {
+        VStack(alignment: .leading, spacing: HandySpacing.s8) {
+            let ready = made.filter { $0.keepNew && !kept.contains($0.id) }
+            Text(String(format: L("Ready so far: %@ back"), Reclaim.human(Reclaim.summary(outcomes(ready)).reclaimed))).font(HandyFont.bodyStrong)
+                .accessibilityIdentifier("reclaim-live")
+            ForEach($made) { $m in row($m) }
+            if !ready.isEmpty {
+                Button { Task { await keep(ready) } } label: {
+                    Label(String(format: L("Keep these %d now"), ready.count), systemImage: "checkmark").frame(maxWidth: .infinity)
+                }
+                .primaryButton().disabled(keeping).accessibilityIdentifier("reclaim-keep-now")
+            }
+        }
+        .cardStyle()
+    }
+
+    /// One result: its picture, the sizes, a side-by-side look, and keep new or keep original.
+    @ViewBuilder private func row(_ m: Binding<Shrinker.Made>) -> some View {
+        let it = m.wrappedValue
+        let isVid = found.first { $0.id == it.id }?.isVideo ?? (it.file.pathExtension.lowercased() != "heic")
+        VStack(alignment: .leading, spacing: HandySpacing.s8) {
+            HStack(spacing: HandySpacing.s12) {
+                Button { if isVid { comparing = it } else { looking = it } } label: {
+                    ZStack { thumb(it.id); Image(systemName: "rectangle.split.2x1.fill").font(.title3).foregroundStyle(.white).shadow(radius: 3) }
+                }
+                .buttonStyle(.plain).accessibilityLabel(L("Compare with the original")).accessibilityIdentifier("reclaim-preview")
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("\(Shrinker.size(it.before)) → \(Shrinker.size(it.after))").font(HandyFont.bodyStrong)
+                    Text(it.savingLine).font(HandyFont.caption).foregroundStyle(HandyColor.success).lineLimit(1)
+                }
+                Spacer(minLength: 0)
+                if kept.contains(it.id) { Label(L("Kept"), systemImage: "checkmark.circle.fill").font(HandyFont.caption.weight(.semibold)).foregroundStyle(HandyColor.success) }
+            }
+            if !kept.contains(it.id) {
+                Segments("", selection: m.keepNew) {
+                    Text(L("Keep new")).tag(true)
+                    Text(L("Keep original")).tag(false)
+                }.accessibilityIdentifier("reclaim-keep")
+            }
+        }
+        .padding(HandySpacing.s12)
+        .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+    }
+
+    private var freeLine: some View {
+        Label(String(format: L("Free on this phone: %@"), Shrinker.size(Int(freeNow))), systemImage: "internaldrive")
+            .font(HandyFont.caption.weight(.semibold)).foregroundStyle(HandyColor.textSecondary).accessibilityIdentifier("reclaim-free")
     }
 
     private var results: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
-            let total = Reclaim.summary(outcomes(made.filter(\.keepNew)))
+            let total = Reclaim.summary(outcomes(made.filter { $0.keepNew && !kept.contains($0.id) }))
             Text(made.isEmpty ? L("None of these could get smaller without a visible change, so they're left as they are.")
                               : String(format: L("You'll get back %@."), Reclaim.human(total.reclaimed)))
                 .font(HandyFont.title).fixedSize(horizontal: false, vertical: true)
@@ -185,34 +274,13 @@ struct ReclaimView: View {
                 Text("\(skipped) \(L("left as they are — smaller copies would have looked different, lost something or saved too little."))")
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
             }
-            ForEach($made) { $m in
-                let isVid = found.first { $0.id == m.id }?.isVideo ?? false
-                VStack(alignment: .leading, spacing: HandySpacing.s8) {
-                    HStack(spacing: HandySpacing.s12) {
-                        Button { if isVid { playing = m.file } else { looking = m } } label: {
-                            ZStack { thumb(m.id); Image(systemName: isVid ? "play.circle.fill" : "eye.circle.fill").font(.title2).foregroundStyle(.white).shadow(radius: 3) }
-                        }
-                        .buttonStyle(.plain).accessibilityLabel(L("Preview the new copy")).accessibilityIdentifier("reclaim-preview")
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("\(Shrinker.size(m.before)) → \(Shrinker.size(m.after))").font(HandyFont.bodyStrong)
-                            Text(m.savingLine).font(HandyFont.caption).foregroundStyle(HandyColor.success)
-                        }
-                        Spacer(minLength: 0)
-                        if isVid { PlayOriginal(id: m.id) { playing = $0 } }
-                    }
-                    Segments("", selection: $m.keepNew) {
-                        Text(L("Keep new")).tag(true)
-                        Text(L("Keep original")).tag(false)
-                    }.accessibilityIdentifier("reclaim-keep")
+            ForEach($made) { $m in row($m) }
+            let ready = made.filter { $0.keepNew && !kept.contains($0.id) }
+            if !ready.isEmpty {
+                Button { Task { await keep(ready) } } label: {
+                    Label("\(L("Keep")) \(ready.count) \(L("smaller copies"))", systemImage: "checkmark").frame(maxWidth: .infinity)
                 }
-                .padding(HandySpacing.s12)
-                .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-            }
-            if made.contains(where: \.keepNew) {
-                Button { Task { await keep() } } label: {
-                    Label("\(L("Keep")) \(made.filter(\.keepNew).count) \(L("smaller copies"))", systemImage: "checkmark").frame(maxWidth: .infinity)
-                }
-                .primaryButton().accessibilityIdentifier("reclaim-keep-all")
+                .primaryButton().disabled(keeping).accessibilityIdentifier("reclaim-keep-all")
                 Text(L("The new copies go into Photos with the same date and place. iPhone then asks to delete the originals — they wait in Recently Deleted for 30 days."))
                     .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
             }
@@ -226,8 +294,15 @@ struct ReclaimView: View {
             if freed > 0 {
                 Label(String(format: L("Done — %@ reclaimed."), Reclaim.human(freed)), systemImage: "checkmark.seal.fill")
                     .font(HandyFont.title).foregroundStyle(HandyColor.success)
-                Text(L("The originals are in Recently Deleted in Photos for 30 days, so you can get them back. Empty it there to get the space back right away."))
+                HStack(spacing: HandySpacing.s12) {
+                    VStack(alignment: .leading) { Text(L("Free before")).font(HandyFont.micro); Text(Shrinker.size(Int(freeBefore))).font(HandyFont.bodyStrong) }
+                    Image(systemName: "arrow.right")
+                    VStack(alignment: .leading) { Text(L("Free now")).font(HandyFont.micro); Text(Shrinker.size(Int(freeNow))).font(HandyFont.bodyStrong) }
+                }
+                .accessibilityElement(children: .combine).accessibilityIdentifier("reclaim-before-after")
+                Text(L("The originals are in Recently Deleted in Photos for 30 days, so you can get them back. Space is freed when Recently Deleted is emptied."))
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("reclaim-honest")
             } else {
                 Label(L("Your originals were kept."), systemImage: "info.circle.fill").font(HandyFont.bodyStrong)
                 if keptBoth > 0 {
@@ -309,41 +384,91 @@ struct ReclaimView: View {
     private func pickBiggest(_ n: Int) { picked = Set(shown.prefix(n).map(\.id)) }
 
     private func run() {
-        let chosen = found.filter { picked.contains($0.id) }
-        stage = .working; made = []; skipped = 0; current = 0; progress = 0
-        let how = strength
+        let chosen = ReclaimRun.order(found.filter { picked.contains($0.id) }) { $0.bytes }
+        let state = ReclaimRun.State(todo: chosen.map(\.id), bytes: Dictionary(chosen.map { ($0.id, $0.bytes) }, uniquingKeysWith: { a, _ in a }),
+                                     done: [], skipped: [], strength: strength.rawValue, started: Date())
+        ReclaimRun.save(state)
+        made = []; skipped = 0; kept = []
+        freeBefore = ReclaimRun.freeBytes()
+        go(chosen)
+    }
+
+    /// Runs the given items (biggest first), two or three at once. Each one lands on the screen and is saved the moment it's done.
+    private func go(_ chosen: [Item]) {
+        stage = .working; current = 0; progress = 0; pending = chosen.count; startedAt = Date(); leftLine = ""
+        totalBytes = chosen.reduce(0) { $0 + $1.bytes }
+        let how = strength, total = Double(max(1, totalBytes))
+        let lanes = ReclaimRun.atOnce(lowPower: ProcessInfo.processInfo.isLowPowerModeEnabled, thermal: ProcessInfo.processInfo.thermalState, cores: ProcessInfo.processInfo.activeProcessorCount)
         job = Task {
-            let out: [Shrinker.Made] = await Completion.run("Free up space",
+            let out: [Shrinker.Made] = await Completion.run("Free up gigabytes",
                                                             ok: { !$0.isEmpty },
                                                             body: { (r: [Shrinker.Made]) in r.isEmpty ? L("Nothing could get smaller without a visible change.") : String(format: L("%@ ready to save — tap to choose what to keep."), Reclaim.human(Reclaim.summary(outcomes(r)).reclaimed)) },
                                                             open: "reclaim") {
-                let out = await BatchRun.run(chosen, atOnce: BatchRun.comfortable, weight: { Double($0.bytes) },
-                                             report: { p, n in Task { @MainActor in JobLive.report(p); progress = max(progress, p); current = min(chosen.count - 1, max(current, n)) } }) { it, part in
-                    if it.isVideo { return await Shrinker.video(it.candidate, strength: how, progress: part) }
-                    return await Shrinker.photo(it.candidate)
+                let out = await BatchRun.run(chosen, atOnce: lanes, weight: { Double($0.bytes) },
+                                             report: { p, n in Task { @MainActor in
+                                                 JobLive.report(p); progress = max(progress, p); current = min(chosen.count - 1, max(current, n))
+                                                 leftLine = ReclaimRun.leftLine(ReclaimRun.secondsLeft(doneBytes: progress * total, totalBytes: total, elapsed: Date().timeIntervalSince(startedAt)))
+                                             } }) { it, part in
+                    let r: Shrinker.Made? = it.isVideo ? await Shrinker.video(it.candidate, strength: how, progress: part) : await Shrinker.photo(it.candidate)
+                    // Saved at once, so a stopped run carries on from here; and shown at once, so it can be kept now.
+                    ReclaimRun.update { ReclaimRun.finish($0, id: it.id, made: r.map { ReclaimRun.Done(id: $0.id, file: $0.file.path, before: $0.before, after: $0.after, worstDB: $0.worstDB, isVideo: it.isVideo) }) }
+                    await MainActor.run { pending -= 1; if let r { made.append(r) } else { skipped += 1 } }
+                    return r
                 }
                 return out.compactMap { $0 }
             }
             await MainActor.run {
-                made = out
-                skipped = max(0, chosen.count - out.count)
-                progress = 1; stage = .results
-                if Task.isCancelled { note = "Stopped. Here's what was finished." }
+                _ = out
+                progress = 1; stage = .results; freeNow = ReclaimRun.freeBytes()
+                if Task.isCancelled { note = "Stopped. Here's what was finished — tap Carry on next time to do the rest." }
             }
         }
     }
 
-    @MainActor private func keep() async {
-        let r = await Shrinker.keep(made)
-        freed = r.freed; keptBoth = r.deleted ? 0 : r.kept
+    /// Picks a stopped run up again: its finished ones come back for review, and only the rest are made.
+    private func resume(_ r: ReclaimRun.State) {
+        resumable = nil
+        strength = VideoStrength(rawValue: r.strength) ?? .same
+        kept = Set(r.kept); freeBefore = ReclaimRun.freeBytes()
+        made = r.done.filter { !r.kept.contains($0.id) && FileManager.default.fileExists(atPath: $0.file) }
+            .map { Shrinker.Made(id: $0.id, file: URL(fileURLWithPath: $0.file), before: $0.before, after: $0.after, worstDB: $0.worstDB) }
+        skipped = r.skipped.count
+        var items: [Item] = []
+        let fetched = PHAsset.fetchAssets(withLocalIdentifiers: r.todo, options: nil)
+        var byID: [String: PHAsset] = [:]
+        fetched.enumerateObjects { a, _, _ in byID[a.localIdentifier] = a }
+        for id in r.todo { if let a = byID[id] { items.append(Item(candidate: Shrinker.Candidate(asset: a, bytes: r.bytes[id] ?? Shrinker.bytes(a)), isVideo: a.mediaType == .video)) } }
+        found = items + found.filter { f in !items.contains { $0.id == f.id } }
+        picked = Set(items.map(\.id))
+        if items.isEmpty { stage = .results; return }
+        go(ReclaimRun.order(items) { $0.bytes })
+    }
+
+    private func discardSaved(_ r: ReclaimRun.State) {
+        for d in r.done where !r.kept.contains(d.id) { try? FileManager.default.removeItem(atPath: d.file) }
+        ReclaimRun.clear()
+    }
+
+    /// Keeps the given smaller copies (any time, even while the rest are still being made). The originals go to Recently Deleted.
+    @MainActor private func keep(_ these: [Shrinker.Made]) async {
+        keeping = true; defer { keeping = false }
+        let r = await Shrinker.keep(these)
+        freeNow = ReclaimRun.freeBytes()
         if r.kept == 0 && !r.deleted { note = "Photos didn't take the new copies, so nothing changed. Try again."; return }
+        if r.deleted {
+            for m in these { kept.insert(m.id) }
+            ReclaimRun.update { var s = $0; s.kept = Array(Set(s.kept).union(these.map(\.id))); return s }
+            freed += r.freed
+        } else { keptBoth += r.kept }
         HandyHaptics.success()
-        stage = .done
+        // Everything finished is decided and nothing is still running: done.
+        if stage == .results, !made.contains(where: { $0.keepNew && !kept.contains($0.id) }) { ReclaimRun.clear(); stage = .done }
     }
 
     private func reset() {
-        for m in made { try? FileManager.default.removeItem(at: m.file) }
-        made = []; found = []; picked = []; only = 0; freed = 0; keptBoth = 0; note = nil; stage = .start
+        for m in made where !kept.contains(m.id) { try? FileManager.default.removeItem(at: m.file) }
+        made = []; found = []; picked = []; only = 0; freed = 0; keptBoth = 0; note = nil; kept = []; stage = .start
+        ReclaimRun.clear()
     }
 }
 
@@ -358,5 +483,60 @@ struct ReclaimDoor: View {
         }
         .secondaryButton()
         .accessibilityIdentifier("reclaim-door")
+    }
+}
+
+/// The reduced video next to its original, playing in step (25 Dec, Manan): see both before the new one takes its place.
+/// One play button runs both from the same moment; scrubbing one moves the other.
+struct VideoSideBySide: View {
+    let made: Shrinker.Made
+    @Environment(\.dismiss) private var dismiss
+    @State private var original: AVPlayer?
+    @State private var smaller: AVPlayer?
+    @State private var playing = false
+
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: HandySpacing.s12) {
+                HStack(spacing: 8) {
+                    side(original, title: "\(L("Original")) · \(Shrinker.size(made.before))", id: "compare-original")
+                    side(smaller, title: "\(L("New")) · \(Shrinker.size(made.after))", id: "compare-new")
+                }
+                .frame(maxHeight: .infinity)
+                Text(made.savingLine).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.success)
+                Button { toggle() } label: { Label(L(playing ? "Pause both" : "Play both"), systemImage: playing ? "pause.fill" : "play.fill").frame(maxWidth: .infinity) }
+                    .primaryButton().disabled(original == nil || smaller == nil).accessibilityIdentifier("compare-play")
+            }
+            .padding(HandySpacing.gutter)
+            .background(Ground())
+            .navigationTitle(L("Compare"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Done")) { dismiss() }.accessibilityIdentifier("compare-done") } }
+        }
+        .task {
+            smaller = AVPlayer(url: made.file); smaller?.isMuted = true
+            if let a = PHAsset.fetchAssets(withLocalIdentifiers: [made.id], options: nil).firstObject, let v = await PhotoFetch.video(a) {
+                original = AVPlayer(playerItem: AVPlayerItem(asset: v))
+            }
+        }
+        .onDisappear { original?.pause(); smaller?.pause() }
+    }
+
+    private func side(_ p: AVPlayer?, title: String, id: String) -> some View {
+        VStack(spacing: 4) {
+            Group { if let p { VideoPlayer(player: p) } else { ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity) } }
+                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+            Text(title).font(HandyFont.caption.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.8)
+        }
+        .accessibilityIdentifier(id)
+    }
+
+    private func toggle() {
+        guard let o = original, let s = smaller else { return }
+        if playing { o.pause(); s.pause() } else {
+            s.seek(to: o.currentTime(), toleranceBefore: .zero, toleranceAfter: .zero)
+            o.play(); s.play()
+        }
+        playing.toggle()
     }
 }

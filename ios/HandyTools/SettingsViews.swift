@@ -168,6 +168,7 @@ struct SettingsView: View {
     }
 
     @State private var showHelp = false
+    @State private var showCrashes = false
     private var storeLink: URL { URL(string: "https://apps.apple.com/app/id\(APP_STORE_ID)")! }
 
     var body: some View {
@@ -251,6 +252,9 @@ struct SettingsView: View {
                             if HowToVideo.available.isEmpty { showGuide = true } else { showHelp = true }
                         }
                         .accessibilityIdentifier("settings-help")
+                        divider
+                        row(icon: "stethoscope", hex: 0xEF4444, title: L("Crashes and freezes"), sub: L("Send them to the developer")) { showCrashes = true }
+                            .accessibilityIdentifier("settings-crashes")
                         divider
                         row(icon: "star.fill", hex: 0xF59E0B, title: L("Rate Tenzy"), sub: L("30 seconds, means a lot")) {
                             UIApplication.shared.open(URL(string: "https://apps.apple.com/app/id\(APP_STORE_ID)?action=write-review")!)
@@ -344,6 +348,7 @@ struct SettingsView: View {
                 .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Done")) { showGuide = false } } }
             }
         }
+        .sheet(isPresented: $showCrashes) { NavigationStack { CrashReportsView() }.sheetCloseButton { showCrashes = false } }
         .sheet(isPresented: $showDiagnostics) { DiagnosticsView().sheetCloseButton { showDiagnostics = false } }
         .confirmationDialog(L("Help and how-tos"), isPresented: $showHelp) {
             Button(L("How Tenzy works")) { showGuide = true }

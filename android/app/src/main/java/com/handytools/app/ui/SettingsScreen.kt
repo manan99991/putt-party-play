@@ -12,6 +12,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -86,6 +87,8 @@ fun SettingsScreen(onOpen: (String) -> Unit) {
     val scope = rememberCoroutineScope()
     val premium by HandyApp.instance.billing.isPremium.collectAsState()
     var showAbout by remember { mutableStateOf(false) }
+    var showCrashes by remember { mutableStateOf(false) }
+    if (showCrashes) com.handytools.app.tools.crash.ExitReportsDialog { showCrashes = false }
 
     if (showAbout) AboutDialog(onDismiss = { showAbout = false })
 
@@ -150,6 +153,10 @@ fun SettingsScreen(onOpen: (String) -> Unit) {
                 Divider2()
                 Row2(Icons.Outlined.Mail, 0xFF6366F1, t.t("Send feedback"), SUPPORT_EMAIL) {
                     ctx.startActivity(Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:$SUPPORT_EMAIL?subject=Tenzy%20Android%20${BuildConfig.VERSION_NAME}")))
+                }
+                Divider2()
+                Box(Modifier.testTag("settings-crashes")) {
+                    Row2(Icons.Outlined.Mail, 0xFFEF4444, t.t("Crashes and freezes"), t.t("Send them to the developer")) { showCrashes = true }
                 }
             }
 

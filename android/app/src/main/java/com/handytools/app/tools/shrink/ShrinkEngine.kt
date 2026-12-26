@@ -77,11 +77,12 @@ object ShrinkEngine {
         ctx.contentResolver.query(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, arrayOf(MediaStore.MediaColumns._ID), "${MediaStore.MediaColumns.SIZE} >= ?", arrayOf("1000000000"), null)?.use { it.count } ?: 0
     }.getOrDefault(0)
 
-    private fun outDir(ctx: Context) = File(ctx.cacheDir, "shrink").also { it.mkdirs() }
+    /** In the app's own files (not the cache, which Android may empty), so a stopped Free up gigabytes run finds its finished copies again. */
+    private fun outDir(ctx: Context) = File(ctx.filesDir, "shrink").also { it.mkdirs() }
 
     /** HEVC at about 60% of the original bitrate, same size and frame rate, then checked frame by frame. */
     suspend fun video(ctx: Context, it: Item, progress: (Float) -> Unit): Made? {
-        val out = File(outDir(ctx), "tenzy-${System.currentTimeMillis()}.mp4")
+        val out = File(outDir(ctx), "tenzy-${java.util.UUID.randomUUID()}.mp4")
         val srcBitrate = if (it.durationMs > 0) (it.bytes * 8_000 / it.durationMs).toInt() else 0
         val bitrate = if (srcBitrate > 0) (srcBitrate * 0.6).toInt().coerceAtLeast(2_000_000) else null
         val ok = withContext(Dispatchers.Main) {
@@ -118,7 +119,7 @@ object ShrinkEngine {
     suspend fun photo(ctx: Context, it: Item): Made? = withContext(Dispatchers.Default) {
         val bytes = runCatching { ctx.contentResolver.openInputStream(it.uri)?.use { s -> s.readBytes() } }.getOrNull() ?: return@withContext null
         val bmp = BitmapFactory.decodeByteArray(bytes, 0, bytes.size) ?: return@withContext null
-        val out = File(outDir(ctx), "tenzy-${System.currentTimeMillis()}.jpg")
+        val out = File(outDir(ctx), "tenzy-${java.util.UUID.randomUUID()}.jpg")
         out.outputStream().use { bmp.compress(Bitmap.CompressFormat.JPEG, 85, it) }
         runCatching {
             val src = ExifInterface(bytes.inputStream()); val dst = ExifInterface(out.absolutePath)
