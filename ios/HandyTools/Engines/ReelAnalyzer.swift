@@ -226,9 +226,11 @@ enum ReelAnalyzer {
         let top = en.max() ?? 1
         if top > 0 { en = en.map { sqrt($0 / top) } }
         // The bar's first beat: the phase whose beats are loudest on average.
-        let phase = (0..<4).max { p1, p2 in
-            stride(from: p1, to: en.count, by: 4).reduce(0.0) { $0 + en[$1] } < stride(from: p2, to: en.count, by: 4).reduce(0.0) { $0 + en[$1] }
-        } ?? 0
+        // Written as a plain loop: the one-line `.max { strided reduce < strided reduce }` blew the Swift
+        // type-checker's budget and failed the compile at random ("unable to type-check in reasonable time").
+        func phaseEnergy(_ p: Int) -> Double { var sum = 0.0, i = p; while i < en.count { sum += en[i]; i += 4 }; return sum }
+        var phase = 0, bestPhase = phaseEnergy(0)
+        for p in 1..<4 { let e = phaseEnergy(p); if e > bestPhase { bestPhase = e; phase = p } }
         // The drop: the bar start (after the first bar, before the last two) with the biggest jump over the bar before.
         var drop: Double?, jump = 0.12
         let n = times.firstIndex { $0 >= seconds } ?? times.count

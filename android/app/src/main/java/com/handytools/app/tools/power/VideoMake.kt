@@ -48,6 +48,34 @@ object VideoMake {
     /** What the last job wants said along with its result (a damaged file saved in part). Read once. */
     @Volatile private var said: String? = null
     fun takeNote(): String? = said.also { said = null }
+    const val TOO_LONG = "This is taking too long on this phone. Here's everything that could be saved."
+
+    /** 26 Dec (never-freeze): before an export that could spin for minutes on a damaged file, the same quick
+     *  bytes-first + decode-a-sample check the File page uses. A file that can't be read at all is caught in
+     *  seconds and salvaged, not ground on. Returns a built file, or null when the normal export should run. */
+    private suspend fun guard(ctx: Context, uri: Uri, sound: Boolean, from: Long = 0L, to: Long = Long.MAX_VALUE): File? {
+        said = null
+        val mime = runCatching { FileArrivals.mimeOf(ctx, uri) }.getOrDefault("video/mp4")
+        val name = runCatching { FileViewer.displayName(ctx, uri) }.getOrDefault("")
+        val fault = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { com.handytools.app.tools.DamagedFile.why(ctx, uri, mime, name) }.getOrNull() }
+        // Damaged or only part-there: skip the transformer (it would spin), salvage the readable part straight away.
+        if (fault != null) { val r = rescue(ctx, uri, sound, from, to); if (r == null) said = fault; return r ?: EMPTY_MARK }
+        return null
+    }
+    /** A stand-in "nothing could be made" so the caller returns null (and the saved message) without trying the transformer. */
+    private val EMPTY_MARK = File("")
+    private fun done(f: File?): File? = f?.takeIf { it !== EMPTY_MARK && it.path.isNotEmpty() }
+
+    /** An export with a hard per-tool backstop: generous (8× the film's length, at least 2 minutes) so real work
+     *  is never cut, but a damaged file that slips the quick check can't spin for the full no-progress window. */
+    private class TimedOut : Exception()
+    private suspend fun capped(ctx: Context, uri: Uri, job: suspend () -> File?): File? {
+        val ms = maxOf(120_000L, 8L * videoDurationMs(ctx, uri))
+        return try { kotlinx.coroutines.withTimeout(ms) { job() } } catch (_: kotlinx.coroutines.TimeoutCancellationException) { throw TimedOut() }
+    }
+    private fun videoDurationMs(ctx: Context, uri: Uri): Long = runCatching {
+        val r = android.media.MediaMetadataRetriever(); try { r.setDataSource(ctx, uri); r.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: 0L } finally { r.release() }
+    }.getOrDefault(0L)
     /** The full re-make failed: everything that can be read is copied out as it is. */
     private fun rescue(ctx: Context, uri: Uri, sound: Boolean, from: Long = 0L, to: Long = Long.MAX_VALUE): File? =
         VideoRescue.copyOut(ctx, uri, sound, from, to)?.let { (f, s) -> said = VideoRescue.note(s); f }
@@ -57,16 +85,26 @@ object VideoMake {
     suspend fun shrink(ctx: Context, uri: Uri, target: Long, progress: (Float) -> Unit): Smaller.Video? = Smaller.video(ctx, uri, target) { n, h, rate ->
         export(ctx, item(ctx, uri, if (h > 0) listOf(Presentation.createForHeight(h)) else emptyList()).build(), { progress(if (n == 0) it * 0.9f else 0.9f + 0.05f * (n - 1 + it)) }, rate)
     }
-    suspend fun mp4(ctx: Context, uri: Uri, progress: (Float) -> Unit): File? { said = null; return tried { export(ctx, item(ctx, uri).build(), progress) } ?: rescue(ctx, uri, sound = true) }
-    suspend fun mute(ctx: Context, uri: Uri, progress: (Float) -> Unit): File? { said = null; return tried { export(ctx, item(ctx, uri).setRemoveAudio(true).build(), progress) } ?: rescue(ctx, uri, sound = false) }
-    suspend fun trim(ctx: Context, uri: Uri, from: Long, to: Long, progress: (Float) -> Unit): File? {
-        said = null
-        val made = tried {
+    /** Share tail for the re-make jobs: the damaged check first, then the export under a backstop, then salvage;
+     *  if the backstop fires and nothing could be salvaged either, the "taking too long" message is shown. */
+    private suspend fun make(ctx: Context, uri: Uri, sound: Boolean, from: Long = 0L, to: Long = Long.MAX_VALUE, export: suspend () -> File?): File? {
+        guard(ctx, uri, sound, from, to)?.let { return done(it) }
+        var timedOut = false
+        val made = try { capped(ctx, uri) { export() } } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (_: TimedOut) { timedOut = true; null } catch (_: Throwable) { null }
+        if (made != null) return made
+        val salvaged = rescue(ctx, uri, sound, from, to)
+        if (salvaged == null && timedOut && said == null) said = TOO_LONG
+        return salvaged
+    }
+    suspend fun mp4(ctx: Context, uri: Uri, progress: (Float) -> Unit): File? =
+        make(ctx, uri, sound = true) { export(ctx, item(ctx, uri).build(), progress) }
+    suspend fun mute(ctx: Context, uri: Uri, progress: (Float) -> Unit): File? =
+        make(ctx, uri, sound = false) { export(ctx, item(ctx, uri).setRemoveAudio(true).build(), progress) }
+    suspend fun trim(ctx: Context, uri: Uri, from: Long, to: Long, progress: (Float) -> Unit): File? =
+        make(ctx, uri, sound = true, from, to) {
             val clip = MediaItem.Builder().setUri(uri).setClippingConfiguration(MediaItem.ClippingConfiguration.Builder().setStartPositionMs(from).setEndPositionMs(Hidden.end(ctx, uri, to)).build()).build()
             export(ctx, EditedMediaItem.Builder(clip).build(), progress)
         }
-        return made ?: rescue(ctx, uri, sound = true, from, to)
-    }
     /** [rate] times as fast (0.5 is slow motion): see [Pace]. */
     suspend fun speed(ctx: Context, uri: Uri, rate: Double, progress: (Float) -> Unit) = Pace.make(ctx, uri, rate, progress)
     /** Cut to [w]:[h], or the whole picture over a blurred copy of itself. */

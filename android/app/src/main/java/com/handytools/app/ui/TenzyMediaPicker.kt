@@ -155,7 +155,7 @@ fun rememberTenzyPicker(max: Int = 100, kind: com.handytools.app.tools.power.Pho
         val type = r.mediaType
         val photos = type !is ActivityResultContracts.PickVisualMedia.VideoOnly
         val videos = type !is ActivityResultContracts.PickVisualMedia.ImageOnly
-        Dialog(onDismissRequest = { showing = null }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        SolidDialog(onDismissRequest = { showing = null }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
             Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                 TenzyMediaScreen(max, photos, videos, kind, partial(ctx), onAddMore = { ask.launch(askFor()) }, onCancel = { showing = null }) { uris ->
                     showing = null; onPicked(uris)

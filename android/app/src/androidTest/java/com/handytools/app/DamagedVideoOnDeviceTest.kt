@@ -22,6 +22,11 @@ class DamagedVideoOnDeviceTest {
     private fun pictures(f: File): Int { val x = MediaExtractor(); return try { x.setDataSource(f.path); val t = (0 until x.trackCount).first { x.getTrackFormat(it).getString("mime")!!.startsWith("video/") }; x.selectTrack(t); var n = 0; while (x.sampleTime >= 0) { n++; if (!x.advance()) break }; n } catch (_: Throwable) { 0 } finally { x.release() } }
 
     @Test fun damagedVideosGiveTheBestThereIsOrSaySo() {
+        // A stuck export gives up after StillMoving.LIMIT standing still (10 min for people); 18 jobs of 10 min each made run 51875810444 look hung for 3.5 h.
+        com.handytools.app.tools.StillMoving.LIMIT = 30_000L
+        try { run() } finally { com.handytools.app.tools.StillMoving.LIMIT = 600_000L }
+    }
+    private fun run() {
         val whole = asset("pace-30.mp4"); val bytes = whole.readBytes(); val wrong = ArrayList<String>()
         // Cut off part way (a download that broke off), and with a stretch of noise in the middle.
         val cut = File(ctx.cacheDir, "cut.mp4").also { it.writeBytes(bytes.copyOf(bytes.size * 6 / 10)) }

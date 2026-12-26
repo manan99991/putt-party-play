@@ -94,7 +94,10 @@ fun ShareToToolScreen(uri: Uri?, mime: String? = "image/*", text: String? = null
     running?.let { c -> ChainRunScreen(c, initial = uri, initialKind = kind, initialText = if (kind == Kind.TEXT) text else null) { running = null }; return }
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(HandyTokens.Gutter), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
         ToolHeader(com.handytools.app.I18n.t(when (kind) { Kind.IMAGE -> "What to do with this photo"; Kind.VIDEO -> "What to do with this video"; Kind.AUDIO -> "What to do with this recording"; Kind.PDF -> "What to do with this PDF"; else -> "What to do with this" }), com.handytools.app.I18n.t("Pick a job. Your file is already in it."))
-        if (kind == Kind.TEXT && text != null) Text(text.take(200), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, maxLines = 3)
+        // formats-100: a calendar, contact card, mail, subtitle or map file is summed up as people read it, not shown as its raw lines.
+        val said = remember(text, uri) { text?.let { t -> runCatching { com.handytools.app.tools.power.FormatReaders.readable(uri?.lastPathSegment ?: "", t) }.getOrNull() }
+            ?.let { r -> r.cards.firstOrNull()?.let { c -> listOfNotNull(c.title, c.lines.firstOrNull()).joinToString(" · ") + if (r.cards.size > 1) "  (+${r.cards.size - 1})" else "" } } }
+        if (kind == Kind.TEXT && text != null) Text(said ?: text.take(200), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, maxLines = 3)
         head?.invoke()
         lead?.invoke()
         // 14 Dec (file page): Open comes first, from every way a file comes in.
@@ -202,7 +205,7 @@ fun BuilderScreen() {
     offer?.let { o ->
         com.handytools.app.ui.SolidDialog({ offer = null }) {
             Column(Modifier.fillMaxWidth().padding(20.dp).testTag("built-in-offer"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(com.handytools.app.I18n.t("Tenzy has a tool for this"), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onBackground)
+                Text(com.handytools.app.I18n.t("Based on what you asked, here's what Tenzy can do"), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onBackground)
                 Text(com.handytools.app.I18n.t(com.handytools.app.ui.HomeShelves.jobName(o.route) ?: com.handytools.app.ui.ALL_TOOLS.firstOrNull { it.route == o.route }?.name ?: if (o.route == "ask") "Ask your stuff" else "Tenzy"), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onBackground)
                 Text(com.handytools.app.I18n.t(com.handytools.app.ui.ALL_TOOLS.firstOrNull { it.route == o.route }?.blurb ?: if (o.route == "ask") "Answers from what you keep in Tenzy. The Vault stays closed." else ""), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
                 offerNot?.let { Text(it, Modifier.testTag("built-in-not"), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.primary) }
@@ -219,7 +222,9 @@ fun BuilderScreen() {
         nothing = said is Describe.Said.None
         when (said) {
             is Describe.Said.Ask -> { note = null; question = said }
-            is Describe.Said.Own -> { note = null; offer = PlanCheck.BuiltIn(said.route); orSteps = said.steps; alsoNear = here(said.near); offerNot = if (said.not.isEmpty()) null else com.handytools.app.I18n.fmt("Not included: %@.", said.not.joinToString(", ") { com.handytools.app.I18n.t(it) }) }
+            is Describe.Said.Own -> { note = null; offer = PlanCheck.BuiltIn(said.route); orSteps = said.steps; alsoNear = here(said.near)
+                // The phone's own model may put the other tools in a better order (never the tool itself); nothing changes without one.
+                if (said.near.size >= 2) { val asked = ask; scope.launch { val j = AskJudge.judge(asked, said.near); if (ask == asked && j != said.near) alsoNear = here(j) } }; offerNot = if (said.not.isEmpty()) null else com.handytools.app.I18n.fmt("Not included: %@.", said.not.joinToString(", ") { com.handytools.app.I18n.t(it) }) }
             is Describe.Said.Plan -> {
                 note = null
                 planHint = when {
@@ -255,7 +260,12 @@ fun BuilderScreen() {
         remindOffer = ReminderWords.offered(ask); offer = null; near = emptyList()
         if (remindOffer != null) { note = null; return }
         plan = null; question = null; maybe = null
-        show(Describe.read(ask, answered, without))
+        // The same understanding as search (Ask): the rules, with Ask's first tool in front when it put a tool first. An answer to the page's own
+        // question is read by the rules as it was.
+        // Off the main thread: the reader's safety check takes a moment, and the page must never freeze.
+        val asked = ask
+        scope.launch { val s = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { if (answered || without != null) Describe.read(asked, answered, without) else Ask.understand(asked).shown }
+            if (ask == asked) show(s) }
     }
     // Said on Home's ask box: built here straight away.
     val openMineNow = BuilderHandoff.openMine
@@ -469,6 +479,7 @@ fun BuilderScreen() {
         }
 
         note?.let { Text(com.handytools.app.I18n.t(it), Modifier.testTag("builder-note"), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onBackground) }
+        if (note != null && ask.isNotBlank()) TellDeveloper(ask, emptyList())
         if (note != null && (near.isNotEmpty() || maybe != null)) {
             maybe?.let { p -> HPrimaryButton(Describe.lines(p.chain).joinToString(" › ") { it.text }, Modifier.testTag("builder-maybe")) { note = null; near = emptyList(); maybe = null; planHint = null; plan = p } }
             NearestTools(near, "Open one of these:") { openWith(it) }

@@ -439,10 +439,11 @@ val ALL_TOOLS = (TOOLS + SCANSORT_TOOLS + MORE_TOOLS + EXTRA_TOOLS).map { com.ha
 
 /** Everything a user can search for and open directly — grid tiles plus the tools folded into the
  *  Scan & Sort and Everything-else groups. */
-val SEARCHABLE = (TOOLS + SCANSORT_TOOLS + MORE_TOOLS).map { com.handytools.app.tools.health.HealthTools.worded(it) }
+/** 25 Dec: the Flashlight is a real tool but was in none of these lists, so "turn on the torch" couldn't find it anywhere: it's searchable now. */
+val SEARCHABLE = (TOOLS + SCANSORT_TOOLS + MORE_TOOLS + EXTRA_TOOLS.filter { it.route == "flashlight" }).map { com.handytools.app.tools.health.HealthTools.worded(it) }
 
 /** Count of real, usable tools (excludes the two group-launcher tiles, which aren't themselves tools). */
-val TENZY_TOOL_COUNT = SEARCHABLE.count { it.route != "scansort" && it.route != "more" }
+val TENZY_TOOL_COUNT = (TOOLS + SCANSORT_TOOLS + MORE_TOOLS).count { it.route != "scansort" && it.route != "more" }
 
 /** Every search box ranks by meaning first (the iPhone's, 10 Dec): whole words, word families, typos. One plain word
  *  keeps the tuned letter ranking in front; the letter ranking also answers when meaning finds nothing. */
@@ -452,8 +453,13 @@ fun searchTools(raw: String): List<HTool> {
     val docs = SEARCHABLE.map { MeaningSearch.Doc(it.route, MeaningSearch.Kind.TOOL, listOfNotNull(HomeShelves.jobName(it.route), it.name).distinct().joinToString(" "),
         it.blurb, it.keywords) }
     val hits = MeaningSearch.rank(raw, docs, MeaningSearch::synonyms)
-    if (hits.isEmpty()) return letters
     val byId = SEARCHABLE.associateBy { it.route }
+    // A sentence: the one understanding Describe uses leads (Ask), so search and Describe name the same tool first (same as the iPhone).
+    if (MeaningSearch.core(com.handytools.app.tools.builder.PlanReader.english(raw)).size >= 2) {
+        val lead = com.handytools.app.tools.builder.Ask.order(raw).take(1).mapNotNull { byId[it] }
+        if (lead.isNotEmpty()) return (lead + hits.mapNotNull { byId[it.id] } + letters).distinctBy { it.route }
+    }
+    if (hits.isEmpty()) return letters
     if (MeaningSearch.core(raw).size <= 1 && letters.isNotEmpty()) {
         return letters + hits.mapNotNull { byId[it.id] }.filter { t -> letters.none { it.route == t.route } }
     }

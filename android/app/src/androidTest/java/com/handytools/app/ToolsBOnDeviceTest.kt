@@ -334,8 +334,8 @@ class ToolsBOnDeviceTest {
         fun name(v: String) { bring(hasSetTextAction().and(hasText("Name"))); val n = rule.onAllNodes(hasSetTextAction().and(hasText("Name"))).onFirst(); runCatching { n.performScrollTo() }; n.performTextReplacement(v); rule.waitForIdle() }
         try {
             go("accident", file("cat.jpg")); until { there("accident-text") }; name("John Sample"); until { File(dir, "report.json").readText().contains("John Sample") }
-            go("accident"); until { says("Everything from before is still here") }; assertTrue(says("John Sample")); assertEquals("its photo too", 1, dir.listFiles()!!.count { it.name.endsWith(".jpg") }); rule.onNodeWithTag("accident-text").performScrollTo(); shot("accident-2-kept")
-            press("Make the report"); until { rule.onAllNodesWithText("Send the report").fetchSemanticsNodes().isNotEmpty() }; rule.onAllNodesWithText("Send the report").onFirst().performScrollTo(); shot("accident-3-made")
+            go("accident"); until { says("Everything from before is still here") }; assertTrue(says("John Sample")); assertEquals("its photo too", 1, dir.listFiles()!!.count { it.name.endsWith(".jpg") }); bring(androidx.compose.ui.test.hasTestTag("accident-text")); shot("accident-2-kept")
+            press("Make the report"); until { says("Send the report") }; shot("accident-3-made")
             tap("accident-new"); until { says("Start a new report?") }; shot("accident-4-new"); tap("accident-new-yes"); until { there("accident-back") }; assertFalse(says("John Sample"))
             tap("accident-back"); until { says("John Sample") }; shot("accident-5-back")
         } finally { dir.deleteRecursively(); before.deleteRecursively() }

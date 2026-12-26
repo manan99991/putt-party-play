@@ -165,7 +165,7 @@ enum AIEngine {
         guard isAvailable, Deadline.Pause.shared.open(.intelligence) else { return nil }
         nonisolated(unsafe) let go = work
         // One at a time app-wide; never cancelled mid-answer (ModelLine says why).
-        let r = await ModelLine.shared.ask(seconds: seconds * Deadline.scale) { () -> Carried<T>? in
+        let r = await ModelLine.shared.ask(seconds: seconds * Deadline.scale) { () -> Carried<T?>? in
             // Tests' "the model never answers": nothing real is running, so it doesn't hold the line.
             if Deadline.hanging.contains(.intelligence) { return nil }
             return Carried(v: await go())

@@ -182,7 +182,8 @@ fun SoundPickCard(line: String, note: String? = null, multiple: Boolean = false,
     DisposableEffect(Unit) { onDispose {
         if (recorder.recording) recorder.stop()?.let { f -> if (keep(f) != null) android.widget.Toast.makeText(ctx.applicationContext, t("Your recording is kept in Voice, under Saved notes."), android.widget.Toast.LENGTH_LONG).show() }
     } }
-    recorder.onLeft = { f -> scope.launch { kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { keep(f) }; onFiles(listOf(Uri.fromFile(f) to t("My recording"))) } }
+    // Kept on its own thread, not this card's scope: leaving the app may close the card before the save is done.
+    recorder.onLeft = { f -> val main = android.os.Handler(android.os.Looper.getMainLooper()); kotlin.concurrent.thread { keep(f); main.post { onFiles(listOf(Uri.fromFile(f) to t("My recording"))) } } }
     LaunchedEffect(recorder.recording) { while (recorder.recording) { recorder.poll(); delay(80) } }
     val pick = rememberSoundPicker(multiple) { uris ->
         busy = true; error = null

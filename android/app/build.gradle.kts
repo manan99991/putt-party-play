@@ -166,6 +166,10 @@ dependencies {
     implementation("androidx.documentfile:documentfile:1.0.1")
     // Word Finder: PDF text extraction on-device
     implementation("com.tom-roush:pdfbox-android:2.0.27.0")
+    // 26 Dec (formats-100): BZ2 and XZ (Apache-2.0 / public domain); RAR 4 and RAR 5 through libarchive (BSD, Apache-2.0 binding).
+    implementation("org.apache.commons:commons-compress:1.27.1")
+    implementation("org.tukaani:xz:1.10")
+    implementation("me.zhanghai.android.libarchive:library:1.1.6")
     implementation("androidx.camera:camera-camera2:1.4.1")
     implementation("androidx.camera:camera-lifecycle:1.4.1")
     implementation("androidx.camera:camera-view:1.4.1")

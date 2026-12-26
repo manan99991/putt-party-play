@@ -873,6 +873,10 @@ private fun BinaryRenderer(uri: Uri, name: String, label: String = "") {
         } }
         Spacer(Modifier.height(10.dp))
     }
+    // 26 Dec (formats-100): an Outlook message reads as mail.
+    val mail by androidx.compose.runtime.produceState<FormatReaders.Readable?>(null, uri) {
+        value = if (label == "Outlook message") withContext(Dispatchers.IO) { runCatching { ctx.contentResolver.openInputStream(uri)?.use { OldOffice.msg(it.readNBytesUpTo(60_000_000)) } }.getOrNull() } else null }
+    mail?.let { ReadableCards(it); return }
     if (label == "JPEG XL picture") NoteText(com.handytools.app.I18n.t("This phone can't draw JPEG XL pictures yet. Tap Open with to use another app."))
     // 25 Dec: no hex or byte strings on a page people see. Plain words, and the ways on: Open with (above) or ask for it.
     HCard(Modifier.fillMaxWidth().testTag("viewer-unknown")) { Column(Modifier.padding(14.dp)) {
@@ -917,7 +921,7 @@ private fun FontRenderer(uri: Uri, name: String) {
     val ctx = LocalContext.current
     val face by androidx.compose.runtime.produceState<android.graphics.Typeface?>(null, uri) {
         value = withContext(Dispatchers.IO) { runCatching {
-            val raw = (ctx.contentResolver.openInputStream(uri) ?: throw java.io.FileNotFoundException("this file can\'t be opened")).use { it.readNBytesUpTo(30_000_000) }
+            val raw = (ctx.contentResolver.openInputStream(uri) ?: return@runCatching null).use { it.readNBytesUpTo(30_000_000) }
             val bytes = if (raw.size > 4 && String(raw, 0, 4, Charsets.ISO_8859_1) == "wOFF") FormatReaders.woffToSfnt(raw) ?: return@runCatching null else raw
             val f = java.io.File(ctx.cacheDir, "font-" + java.util.UUID.randomUUID() + ".ttf").apply { writeBytes(bytes) }
             try { android.graphics.Typeface.createFromFile(f).takeIf { it != android.graphics.Typeface.DEFAULT } } finally { f.delete() }
@@ -943,10 +947,15 @@ private fun ReadableView(uri: Uri, name: String) {
     val ctx = LocalContext.current
     val r by androidx.compose.runtime.produceState<FormatReaders.Readable?>(null, uri) {
         value = withContext(Dispatchers.IO) { runCatching {
-            val b = (ctx.contentResolver.openInputStream(uri) ?: throw java.io.FileNotFoundException("this file can\'t be opened")).use { it.readNBytesUpTo(2_000_000) }
+            val b = (ctx.contentResolver.openInputStream(uri) ?: return@runCatching null).use { it.readNBytesUpTo(2_000_000) }
             FormatReaders.readable(name, String(b, Charsets.UTF_8))
         }.getOrNull() } }
-    val v = r ?: return
+    ReadableCards(r ?: return, uri)
+}
+
+@Composable
+private fun ReadableCards(v: FormatReaders.Readable, uri: Uri? = null) {
+    val ctx = LocalContext.current
     HCard(Modifier.fillMaxWidth().testTag("viewer-readable")) { Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(com.handytools.app.I18n.t(v.heading), style = MaterialTheme.typography.titleSmall, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold)
         v.cards.take(40).forEach { c ->
@@ -956,8 +965,8 @@ private fun ReadableView(uri: Uri, name: String) {
             }
         }
         when (v.action) {
-            "calendar" -> com.handytools.app.ui.HPrimaryButton(com.handytools.app.I18n.t("Add to Calendar")) { openExternally(ctx, uri, "text/calendar") }
-            "contacts" -> com.handytools.app.ui.HPrimaryButton(com.handytools.app.I18n.t("Add to Contacts")) { openExternally(ctx, uri, "text/x-vcard") }
+            "calendar" -> if (uri != null) com.handytools.app.ui.HPrimaryButton(com.handytools.app.I18n.t("Add to Calendar")) { openExternally(ctx, uri, "text/calendar") }
+            "contacts" -> if (uri != null) com.handytools.app.ui.HPrimaryButton(com.handytools.app.I18n.t("Add to Contacts")) { openExternally(ctx, uri, "text/x-vcard") }
             "map" -> v.cards.firstNotNullOfOrNull { c -> c.lines.firstNotNullOfOrNull { Regex("(-?\\d+\\.\\d+), (-?\\d+\\.\\d+)").find(it) } }?.let { m ->
                 com.handytools.app.ui.HPrimaryButton(com.handytools.app.I18n.t("Show on the map")) {
                     runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("geo:${m.groupValues[1]},${m.groupValues[2]}?q=${m.groupValues[1]},${m.groupValues[2]}")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }

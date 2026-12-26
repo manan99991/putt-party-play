@@ -83,10 +83,13 @@ class ScreensSteadyOnDeviceTest {
         var longest = 0L; var stack = ""
         private val ping = Runnable { beat = System.nanoTime() }
         var route = ""
+        /** While the test itself restarts the page (the old one is torn down), nothing is measured: that's not a tap. */
+        @Volatile var paused = false
         val t = Thread {
             var caught = false
             while (on) {
                 main.post(ping); Thread.sleep(50)
+                if (paused) { beat = System.nanoTime(); continue }
                 val held = (System.nanoTime() - beat) / 1_000_000
                 if (held > 700 && !caught) { caught = true; stack = Looper.getMainLooper().thread.stackTrace.take(40).joinToString(" < ") { "${it.className.substringAfterLast('.')}.${it.methodName}:${it.lineNumber}" } }
                 if (caught && held in 701..799) android.util.Log.i("NEWWORK", "NEWWORK|steady|HOLD $route: $stack")   // written at once: an ANR may end the test
@@ -106,7 +109,7 @@ class ScreensSteadyOnDeviceTest {
             val w = Watch().also { it.route = r }
             for (seed in listOf(11, 23)) {
                 sh("monkey -p ${ctx.packageName} --throttle 120 --pct-syskeys 0 --pct-appswitch 0 --ignore-security-exceptions -s $seed 350")
-                if (device.currentPackageName != ctx.packageName) open(r)
+                if (device.currentPackageName != ctx.packageName) { w.paused = true; open(r); w.paused = false }
             }
             w.on = false; w.t.join(1_000)
             log("$r longest hold ${w.longest} ms${if (w.stack.isNotEmpty()) " at " + w.stack.take(900) else ""}")

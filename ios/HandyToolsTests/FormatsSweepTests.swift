@@ -79,7 +79,7 @@ final class FormatsSweepTests: XCTestCase {
     }
 
     func testVagueNamesFoundByBytes() throws {
-        for (n, want) in [("sample.ttf", "ttf"), ("sample.otf", "otf"), ("sample.woff", "woff"), ("tune.mid", "mid"), ("pack.rar", "rar"),
+        for (n, want) in [("sample.ttf", "ttf"), ("sample.otf", "otf"), ("sample.woff", "woff"), ("tune.mid", "mid"), ("pack4.rar", "rar"), ("pack5.rar", "rar"),
                           ("note.txt.bz2", "bz2"), ("note.txt.xz", "xz"), ("bundle.tgz", "gz"), ("shop.sqlite", "sqlite"), ("meetings.ics", "ics"),
                           ("contacts.vcf", "vcf"), ("book.mobi", "mobi")] {
             let u = try XCTUnwrap(try samples().first { $0.lastPathComponent == n })

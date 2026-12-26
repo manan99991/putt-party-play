@@ -112,8 +112,85 @@ object FormatReaders {
         o.toByteArray()
     }.getOrNull()
 
+
+    // ---------------------------------------------------------------- Apple iWork (Pages, Numbers, Keynote)
+    /** Snappy (raw block) as iWork stores it. */
+    fun snappy(src: ByteArray, from: Int = 0, to: Int = src.size): ByteArray? = runCatching {
+        var p = from
+        var len = 0L; var shift = 0
+        while (true) { val c = src[p++].toInt() and 0xFF; len = len or ((c and 0x7F).toLong() shl shift); if (c < 0x80) break; shift += 7; if (shift > 35) return null }
+        if (len > 200_000_000) return null
+        val out = ByteArray(len.toInt()); var o = 0
+        while (p < to && o < out.size) {
+            val tag = src[p++].toInt() and 0xFF
+            when (tag and 3) {
+                0 -> {
+                    var n = tag ushr 2
+                    if (n >= 60) { val k = n - 59; n = 0; for (i in 0 until k) n = n or ((src[p++].toInt() and 0xFF) shl (8 * i)) }
+                    n += 1; System.arraycopy(src, p, out, o, n); p += n; o += n
+                }
+                else -> {
+                    val (n, off) = when (tag and 3) {
+                        1 -> (((tag ushr 2) and 7) + 4) to (((tag ushr 5) shl 8) or (src[p++].toInt() and 0xFF))
+                        2 -> { val v = (src[p].toInt() and 0xFF) or ((src[p + 1].toInt() and 0xFF) shl 8); p += 2; ((tag ushr 2) + 1) to v }
+                        else -> { var v = 0; for (i in 0 until 4) v = v or ((src[p + i].toInt() and 0xFF) shl (8 * i)); p += 4; ((tag ushr 2) + 1) to v }
+                    }
+                    if (off <= 0 || off > o) return null
+                    for (i in 0 until n) { out[o] = out[o - off]; o++ }
+                }
+            }
+        }
+        out
+    }.getOrNull()
+
+    /** An .iwa file's chunks (type 0, 3-byte length, Snappy) joined. */
+    fun iwa(d: ByteArray): ByteArray? = runCatching {
+        val all = java.io.ByteArrayOutputStream(); var p = 0
+        while (p + 4 <= d.size) {
+            if (d[p].toInt() != 0) return null
+            val n = (d[p + 1].toInt() and 0xFF) or ((d[p + 2].toInt() and 0xFF) shl 8) or ((d[p + 3].toInt() and 0xFF) shl 16)
+            all.write(snappy(d, p + 4, minOf(d.size, p + 4 + n)) ?: return null); p += 4 + n
+        }
+        all.toByteArray()
+    }.getOrNull()
+
+    /** The words in iWork protobuf messages: every length-delimited field that is clean text, in file order.
+     *  (TSWP storage keeps a document's text as such strings; style and object names are short and filtered.) */
+    fun iworkText(pb: ByteArray): String {
+        val out = ArrayList<String>()
+        fun scan(a: Int, b: Int, depth: Int) {
+            var p = a
+            while (p < b) {
+                var key = 0L; var sh = 0
+                while (p < b) { val c = pb[p++].toInt() and 0xFF; key = key or ((c and 0x7F).toLong() shl sh); if (c < 0x80) break; sh += 7; if (sh > 63) return }
+                val field = key ushr 3
+                if (field == 0L) return
+                when ((key and 7).toInt()) {
+                    0 -> { while (p < b && (pb[p].toInt() and 0x80) != 0) p++; p++ }
+                    1 -> p += 8
+                    5 -> p += 4
+                    2 -> {
+                        var n = 0L; sh = 0
+                        while (p < b) { val c = pb[p++].toInt() and 0xFF; n = n or ((c and 0x7F).toLong() shl sh); if (c < 0x80) break; sh += 7; if (sh > 35) return }
+                        if (n < 0 || p + n > b) return
+                        val e = (p + n).toInt()
+                        val txt = runCatching { java.nio.charset.StandardCharsets.UTF_8.newDecoder().decode(java.nio.ByteBuffer.wrap(pb, p, e - p)).toString() }.getOrNull()
+                        val letters = txt?.count { it.isLetter() } ?: 0
+                        if (txt != null && txt.length >= 2 && letters * 2 >= txt.length && txt.none { it.code < 9 || it.code in 14..31 }
+                            && (txt.contains(' ') || txt.length >= 12) && !Regex("^[A-Za-z]+(\\.[A-Za-z]+)+$|^[a-z]+-[a-z-]+$").matches(txt)) out += txt
+                        else if (depth < 12) scan(p, e, depth + 1)
+                        p = e
+                    }
+                    else -> return
+                }
+            }
+        }
+        scan(0, pb.size, 0)
+        return out.distinct().joinToString("\n") { it.replace('\u2028', '\n').replace('\u2029', '\n').trim() }.trim()
+    }
+
     // ---------------------------------------------------------------- ISO 9660 discs
-    data class DiscFile(val path: String, val size: Long)
+    data class DiscFile(val path: String, val size: Long, val offset: Long = 0)
 
     /** The files on an ISO 9660 disc (names only, up to [most]); null when it isn't one. */
     fun isoFiles(read: (offset: Long, len: Int) -> ByteArray?, most: Int = 500): List<DiscFile>? = runCatching {
@@ -137,7 +214,7 @@ object FormatReaders {
                 val raw = String(dir, i + 33, nl, Charsets.ISO_8859_1)
                 if (nl == 1 && (raw[0].code == 0 || raw[0].code == 1)) { i += len; continue }
                 val name = raw.substringBefore(';').trimEnd('.')
-                if (flags and 2 != 0) walk(at, sz, "$prefix$name/", depth + 1) else out += DiscFile(prefix + name, sz)
+                if (flags and 2 != 0) walk(at, sz, "$prefix$name/", depth + 1) else out += DiscFile(prefix + name, sz, at * S)
                 i += len
             }
         }

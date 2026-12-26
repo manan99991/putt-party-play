@@ -9,6 +9,8 @@ import android.media.MediaMetadataRetriever
 import android.net.Uri
 import android.provider.OpenableColumns
 import java.io.File
+import me.zhanghai.android.libarchive.Archive as LibArchive
+import me.zhanghai.android.libarchive.ArchiveEntry as LibEntry
 import java.security.MessageDigest
 import java.util.zip.ZipInputStream
 
@@ -83,10 +85,9 @@ object FileViewer {
             "ico" -> return img(ctx, uri, name, size, "image/x-icon", "Icon")
             "jxl" -> return Meta(name, size, "image/jxl", Kind.BINARY, "JPEG XL picture", null)
             "mid" -> return Meta(name, size, "audio/midi", Kind.AUDIO, "MIDI music", null)
-            "rar" -> return Meta(name, size, "application/vnd.rar", Kind.BINARY, "RAR archive", null)
             "mobi" -> if (ext !in EBOOK_EXT) return Meta(name, size, "application/x-mobipocket-ebook", Kind.EBOOK, "Mobipocket book", null)
         }
-        if (ext == "iso" || FormatReaders.isIso(header(ctx, uri, 32774))) return Meta(name, size, "application/x-iso9660-image", Kind.BINARY, "ISO disc image", null)
+        if (ext == "iso" || FormatReaders.isIso(header(ctx, uri, 32774))) return archive(ctx, uri, name, size, "application/x-iso9660-image", "ISO disc image")
         // --- content signatures (magic numbers) ---
         when {
             startsWith(h, 0x25, 0x50, 0x44, 0x46) -> // %PDF
@@ -107,9 +108,10 @@ object FileViewer {
             // 26 Dec: 7-Zip is unpacked by Tenzy itself (SevenZip.kt); a locked one says so.
             startsWith(h, 0x37, 0x7A, 0xBC, 0xAF) -> return if (sevenLocked(ctx, uri)) Meta(name, size, "application/x-7z-compressed", Kind.BINARY, com.handytools.app.I18n.t("7-Zip archive"), com.handytools.app.I18n.t("Locked with a password"))
                 else archive(ctx, uri, name, size, "application/x-7z-compressed", com.handytools.app.I18n.t("7-Zip archive"))
-            startsWith(h, 0x52, 0x61, 0x72, 0x21) -> return Meta(name, size, "application/vnd.rar", Kind.BINARY, "RAR archive", "open with an extractor to unpack")
-            startsWith(h, 0x42, 0x5A, 0x68) -> return Meta(name, size, "application/x-bzip2", Kind.BINARY, com.handytools.app.I18n.t("Bzip2 archive"), "open with an extractor to unpack")
-            startsWith(h, 0xFD, 0x37, 0x7A, 0x58) -> return Meta(name, size, "application/x-xz", Kind.BINARY, "XZ archive", "open with an extractor to unpack")
+            startsWith(h, 0x52, 0x61, 0x72, 0x21) -> return if (rarLocked(ctx, uri)) Meta(name, size, "application/vnd.rar", Kind.BINARY, "RAR archive", com.handytools.app.I18n.t("Locked with a password"))
+                else archive(ctx, uri, name, size, "application/vnd.rar", "RAR archive")
+            startsWith(h, 0x42, 0x5A, 0x68) -> return archive(ctx, uri, name, size, "application/x-bzip2", com.handytools.app.I18n.t("Bzip2 archive"))
+            startsWith(h, 0xFD, 0x37, 0x7A, 0x58) -> return archive(ctx, uri, name, size, "application/x-xz", "XZ archive")
             startsWith(h, 0x28, 0xB5, 0x2F, 0xFD) -> return Meta(name, size, "application/zstd", Kind.BINARY, com.handytools.app.I18n.t("Zstandard archive"), "open with an extractor to unpack")
             startsWith(h, 0x4D, 0x5A) -> return Meta(name, size, "application/x-msdownload", Kind.BINARY, com.handytools.app.I18n.t("Windows executable (PE)"), "can't run on Android — showing its bytes") // MZ
             startsWith(h, 0x7F, 0x45, 0x4C, 0x46) -> return Meta(name, size, "application/x-elf", Kind.BINARY, "ELF executable", null) // .ELF
@@ -117,11 +119,12 @@ object FileViewer {
             // .vob sent as application/octet-stream or with no name is still a video page (LegacyVideo converts it).
             // 26 Dec: Word 97-2003 and Excel 97-2003 by their first bytes, read on the page (OldOffice), never raw data.
             OldOffice.isCompound(h) -> {
-                val k = runCatching { ctx.contentResolver.openInputStream(uri)?.use { i -> if (size in 1L..80_000_000L) OldOffice.kind(i.readBytes()) else null } }.getOrNull() ?: ext.takeIf { it in setOf("doc", "xls", "ppt", "dot", "xlt") }
+                val k = runCatching { ctx.contentResolver.openInputStream(uri)?.use { i -> if (size in 1L..80_000_000L) OldOffice.kind(i.readBytes()) else null } }.getOrNull() ?: ext.takeIf { it in setOf("doc", "xls", "ppt", "dot", "xlt", "msg", "oft") }
                 return when (k) {
                     "doc", "dot" -> Meta(name, size, "application/msword", Kind.DOC, com.handytools.app.I18n.t("Word document"), null)
                     "xls", "xlt" -> Meta(name, size, "application/vnd.ms-excel", Kind.DOC, com.handytools.app.I18n.t("Excel spreadsheet"), null)
                     "ppt" -> Meta(name, size, "application/vnd.ms-powerpoint", Kind.BINARY, "PowerPoint deck", null)
+                    "msg" -> Meta(name, size, "application/vnd.ms-outlook", Kind.BINARY, "Outlook message", null)
                     else -> Meta(name, size, "application/x-ole-storage", Kind.BINARY, "${ext.uppercase().ifEmpty { "Office" }} file", null)
                 }
             }
@@ -226,6 +229,9 @@ object FileViewer {
             return Meta(name, size, "application/epub+zip", Kind.EBOOK, "EPUB book", null)
         // Office / OpenDocument files are ZIPs too, but people open them to READ them — pull the text out
         // and show it inline instead of listing the XML parts inside the container.
+        // 26 Dec (formats-100): Pages, Numbers and Keynote read as documents (their words, from Apple's IWA files).
+        if (ext in setOf("pages", "numbers", "key"))
+            return Meta(name, size, "application/x-iwork-$ext", Kind.DOC, mapOf("pages" to "Pages document", "numbers" to "Numbers spreadsheet", "key" to "Keynote deck").getValue(ext), null)
         if (ext in OFFICE_EXT)
             return Meta(name, size, OFFICE_MIME[ext] ?: "application/octet-stream", Kind.DOC, label, officeDetail(ctx, uri, ext))
         val count = try { zipEntries(ctx, uri).size } catch (_: Exception) { 0 }
@@ -326,6 +332,15 @@ object FileViewer {
                     else visit(displayName(ctx, uri).removeSuffix(".gz").removeSuffix(".GZ").removeSuffix(".gzip").ifEmpty { "file" }, -1, false, gz)
                 }
                 isTar(head) -> walkTar(bin, visit)
+                // 26 Dec (formats-100): BZ2 and XZ (a TAR inside, or one packed file), RAR 1.5-4 and ISO discs.
+                startsWith(head, 0x42, 0x5A, 0x68) || startsWith(head, 0xFD, 0x37, 0x7A, 0x58, 0x5A) -> {
+                    val inner = java.io.BufferedInputStream(if (head[0].toInt() == 0x42) org.apache.commons.compress.compressors.bzip2.BZip2CompressorInputStream(bin, true)
+                        else org.tukaani.xz.XZInputStream(bin), 64 * 1024)
+                    if (isTar(peek(inner, 512))) walkTar(inner, visit)
+                    else visit(displayName(ctx, uri).replace(Regex("(?i)\\.(bz2|bzip2|xz)$"), "").ifEmpty { "file" }, -1, false, inner)
+                }
+                startsWith(head, 0x52, 0x61, 0x72, 0x21) -> walkRar(ctx, uri, visit)
+                displayName(ctx, uri).lowercase().endsWith(".iso") || FormatReaders.isIso(header(ctx, uri, 32774)) -> walkIso(ctx, uri, visit)
                 SevenZip.is7z(head) -> { if (sizeOf(ctx, uri) > 400_000_000L) throw SevenZip.Unsupported("too big to unpack on the phone"); SevenZip.walk(bin.readBytes(), visit) }
                 else -> ZipInputStream(bin).use { zis ->
                     var e = zis.nextEntry
@@ -338,6 +353,55 @@ object FileViewer {
         }
     }
 
+    /** RAR 4 and RAR 5 through libarchive, read straight from the file (nothing copied). A locked one says so. */
+    private fun walkRar(ctx: Context, uri: Uri, visit: (String, Long, Boolean, java.io.InputStream) -> Boolean) {
+        val pfd = ctx.contentResolver.openFileDescriptor(uri, "r") ?: return
+        pfd.use {
+            val a = LibArchive.readNew()
+            try {
+                LibArchive.readSupportFilterAll(a); LibArchive.readSupportFormatAll(a)
+                LibArchive.readOpenFd(a, pfd.fd, 64 * 1024L)
+                while (true) {
+                    val e = LibArchive.readNextHeader(a)
+                    if (e == 0L) break
+                    if (LibEntry.isEncrypted(e)) throw SevenZip.Locked()
+                    val name = (LibEntry.pathnameUtf8(e) ?: LibEntry.pathname(e)?.let { String(it, Charsets.UTF_8) } ?: "file").replace('\\', '/')
+                    val dir = (LibEntry.filetype(e) and LibEntry.AE_IFMT) == LibEntry.AE_IFDIR
+                    val body = object : java.io.InputStream() {
+                        override fun read(): Int { val one = ByteArray(1); return if (read(one, 0, 1) <= 0) -1 else one[0].toInt() and 0xFF }
+                        override fun read(b: ByteArray, off: Int, len: Int): Int {
+                            if (len == 0) return 0
+                            val buf = java.nio.ByteBuffer.wrap(b, off, len); LibArchive.readData(a, buf)
+                            val n = buf.position() - off; return if (n <= 0) -1 else n
+                        }
+                    }
+                    if (!visit(name, LibEntry.size(e), dir, body)) break
+                }
+            } catch (e: SevenZip.Locked) { throw e
+            } catch (e: me.zhanghai.android.libarchive.ArchiveException) {
+                if ((e.message ?: "").contains("passphrase", true) || (e.message ?: "").contains("encrypt", true)) throw SevenZip.Locked()
+                throw SevenZip.Unsupported("this archive couldn't be unpacked: it may be damaged or only partly downloaded")
+            } finally { runCatching { LibArchive.free(a) } }
+        }
+    }
+
+    /** An ISO 9660 disc: each file on it read straight from its place on the disc. */
+    private fun walkIso(ctx: Context, uri: Uri, visit: (String, Long, Boolean, java.io.InputStream) -> Boolean) {
+        ctx.contentResolver.openFileDescriptor(uri, "r")?.use { pfd ->
+            java.io.FileInputStream(pfd.fileDescriptor).channel.use { ch ->
+                val files = FormatReaders.isoFiles({ off, len ->
+                    if (off < 0 || len <= 0 || off + len > ch.size()) null else {
+                        val buf = java.nio.ByteBuffer.allocate(len); ch.position(off); while (buf.hasRemaining() && ch.read(buf) > 0) {}; buf.array() }
+                }) ?: return
+                for (f in files) {
+                    val s = java.nio.channels.Channels.newInputStream(ch.position(f.offset))
+                    if (!visit(f.path, f.size, false, Bounded(s, f.size))) break
+                }
+            }
+        }
+    }
+
+    private fun rarLocked(ctx: Context, uri: Uri): Boolean = runCatching { walkArchive(ctx, uri) { _, _, _, _ -> false }; false }.getOrElse { it is SevenZip.Locked }
     private fun sevenLocked(ctx: Context, uri: Uri): Boolean = runCatching { walkArchive(ctx, uri) { _, _, _, _ -> false }; false }.getOrElse { it is SevenZip.Locked }
 
     private fun peek(b: java.io.BufferedInputStream, n: Int): ByteArray {
@@ -752,6 +816,14 @@ object FileViewer {
         return try {
             val ext = displayName(ctx, uri).substringAfterLast('.', "").lowercase()
             val names = zipEntries(ctx, uri).filter { !it.isDir }.map { it.name }
+            if (ext in setOf("pages", "numbers", "key")) {
+                val sb = StringBuilder()
+                names.filter { it.endsWith(".iwa", true) && !it.contains("Metadata", true) }.sortedBy { if (it.contains("Document", true)) 0 else 1 }.forEach { n ->
+                    zipEntryBytes(ctx, uri, n, 40_000_000)?.let { FormatReaders.iwa(it) }?.let { sb.append(FormatReaders.iworkText(it)).append("\n\n") }
+                    if (sb.length > 2_000_000) return sb.toString()
+                }
+                return sb.toString().trim().ifEmpty { "(no readable text found in this document — try “Open with” an office app)" }
+            }
             val parts: List<String> = when (ext) {
                 "docx" -> names.filter { it.equals("word/document.xml", true) }
                 "pptx" -> names.filter { it.startsWith("ppt/slides/slide", true) && it.endsWith(".xml", true) }

@@ -40,7 +40,7 @@ jobs:
     # 14 Dec: two dispatches on GitHub's Macs were cancelled after 15 min in the queue with no runner (zero steps) while
     # two other branches held the Macs; that limit is GitHub's and can't be raised here. A self-hosted job waits as
     # long as it needs, so a dispatch can ask for the Mac mini instead (runner: mac).
-    runs-on: macos-26   # this branch: GitHub-hosted only while 1.2.71 holds the mini (coordinator, 25 Dec)
+    runs-on: ${{ inputs.runner == 'mac' && fromJSON('["self-hosted","tenzy-mac"]') || 'macos-26' }}   # GitHub's Macs by default; runner=mac sends the lane's full run to the mini (26 Dec)
     timeout-minutes: 300  # headroom for the serial mini: compile (≤150) + unit (≤45) + smoke (≤60) + setup, each step capped on its own
     defaults:
       run: { working-directory: ios }
@@ -48,6 +48,7 @@ jobs:
       - name: Clean work folder on the mini (no sparse checkout left from another job; lesson iPhone 33)
         working-directory: .
         run: |
+          set +e   # git config --unset-all returns 5 when a key is absent; bash -e then killed this step (lesson iPhone 21)
           [ -d .git ] || exit 0
           git sparse-checkout disable 2>/dev/null || true
           git config --unset-all core.sparseCheckout 2>/dev/null; git config --unset-all core.sparseCheckoutCone 2>/dev/null; git config --unset-all extensions.worktreeConfig 2>/dev/null
@@ -139,7 +140,7 @@ jobs:
   # minutes; three tests ran in 75), so the tests run on Manan's Mac mini, as the release's do. It takes one job at a time.
   test:
     needs: [build]
-    runs-on: macos-26   # this branch: GitHub-hosted only while 1.2.71 holds the mini (coordinator, 25 Dec)
+    runs-on: ${{ inputs.runner == 'mac' && fromJSON('["self-hosted","tenzy-mac"]') || 'macos-26' }}   # GitHub's Macs by default; runner=mac sends the lane's full run to the mini (26 Dec)
     timeout-minutes: 300
     defaults:
       run: { working-directory: ios }
@@ -147,6 +148,7 @@ jobs:
       - name: Clean work folder on the mini (no sparse checkout left from another job; lesson iPhone 33)
         working-directory: .
         run: |
+          set +e   # git config --unset-all returns 5 when a key is absent; bash -e then killed this step (lesson iPhone 21)
           [ -d .git ] || exit 0
           git sparse-checkout disable 2>/dev/null || true
           git config --unset-all core.sparseCheckout 2>/dev/null; git config --unset-all core.sparseCheckoutCone 2>/dev/null; git config --unset-all extensions.worktreeConfig 2>/dev/null
