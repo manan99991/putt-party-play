@@ -9,7 +9,7 @@ import kotlin.math.abs
  */
 object ReceiptFix {
     private val lookAlike = mapOf('O' to '0', 'o' to '0', 'l' to '1', 'I' to '1', '|' to '1', 'S' to '5', 'B' to '8', 'Z' to '2')
-    private val junkPrice = Regex("""(?<![\w.,])([$€£₹¥]?\s?\d{1,6}[.,])([0-9OolI|SBZ]{1,2})([^\s\d$€£₹¥]*)""")
+    private val junkPrice = Regex("""(?<![\w.,])([$€£₹¥]?\s?\d{1,6}[.,])([0-9OolI|SBZ]{1,2})([^\s\d.,$€£₹¥]*)""")
     private val hasCents = Regex("""\d[.,]\d{2}\b""")
     private val leadingCode = Regex("""(?i)^\s*(?:#|sku\s*:?\s*|item\s*:?\s*)?(?:\d{4,14}|[A-Z]{1,4}-?\d{4,}[A-Z0-9-]*)\s+(?=(?:\d{1,3}\s+)?\S*[A-Za-zÀ-ÿ])""")
     private val middleCode = Regex("""(?<=[A-Za-zÀ-ÿ%)])\s+\d{6,14}(?=\s)""")

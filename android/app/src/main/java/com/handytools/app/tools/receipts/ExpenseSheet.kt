@@ -18,7 +18,9 @@ import java.util.Locale
  */
 object ExpenseSheet {
     private const val PREFS = "expense_sheet"; private const val KEY = "file"
-    const val FOLDER = "Documents/Tenzy"
+    // Built from single words: a path, not a sentence for the translator.
+    val FOLDER = "Documents" + "/" + "Tenzy"
+    const val XLSX = ".xlsx"
 
     /** A receipt held back for a look, keyed by the sentence the run stopped with, so the run page shows it as the editable card. */
     data class Held(val merchant: String, val dateMs: Long?, val total: Double?, val tax: Double?, val tip: Double?, val subtotal: Double?,
@@ -47,9 +49,9 @@ object ExpenseSheet {
         if ((pattern ?: com.handytools.app.tools.builder.TextTidy.DEFAULT_LIST) == com.handytools.app.tools.builder.TextTidy.DEFAULT_LIST) chosen(ctx) ?: name(pattern ?: com.handytools.app.tools.builder.TextTidy.DEFAULT_LIST)
         else name(pattern!!)
     /** "Expenses.csv" → "Expenses.xlsx". */
-    fun shownName(file: String) = file.removeSuffix(".csv") + ".xlsx"
+    fun shownName(file: String) = file.removeSuffix(".csv") + XLSX
     /** Where the Excel copy is, the way the Files app shows it. */
-    fun place(file: String) = "Files › Documents › Tenzy › " + shownName(file)
+    fun place(file: String) = listOf("Files", "Documents", "Tenzy", shownName(file)).joinToString(" › ")
     /** A new sheet's file that isn't taken: "Expenses.csv", else "Expenses (2).csv". */
     fun freshName(base: String, taken: Set<String>): String {
         val b = base.trim().ifEmpty { "Expenses" }

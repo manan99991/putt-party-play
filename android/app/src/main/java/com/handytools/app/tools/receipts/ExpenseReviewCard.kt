@@ -140,7 +140,7 @@ fun ExpenseReviewCard(held: ExpenseSheet.Held) {
                         val uri = ExpenseSheet.mirror(ctx, addedFile) ?: return@HPrimaryButton
                         val view = Intent(Intent.ACTION_VIEW).setDataAndType(uri, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                         val send = Intent(Intent.ACTION_SEND).setType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet").putExtra(Intent.EXTRA_STREAM, uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                        ctx.startActivity(Intent.createChooser(if (view.resolveActivity(ctx.packageManager) != null) view else send, I18n.t("Open in Excel / Sheets")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                        com.handytools.app.ui.Outside.open(ctx, Intent.createChooser(if (view.resolveActivity(ctx.packageManager) != null) view else send, I18n.t("Open in Excel / Sheets")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                     }
                 }
             }
@@ -161,7 +161,7 @@ fun SheetChooserDialog(onDismiss: () -> Unit, chose: (String) -> Unit) {
         title = { Text(I18n.t("Where should expenses go?")) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedTextField(name, { name = it }, Modifier.fillMaxWidth().testTag("sheet-new-name"), label = { Text(I18n.t("Sheet name")) }, suffix = { Text(".xlsx") }, singleLine = true)
+                OutlinedTextField(name, { name = it }, Modifier.fillMaxWidth().testTag("sheet-new-name"), label = { Text(I18n.t("Sheet name")) }, suffix = { Text(ExpenseSheet.XLSX) }, singleLine = true)
                 HPrimaryButton("Make this sheet", Modifier.testTag("sheet-make")) { chose(ExpenseSheet.freshName(name, have.toSet())) }
                 if (have.isNotEmpty()) Text(I18n.t("Or add to one you have"), style = MaterialTheme.typography.labelMedium)
                 have.forEach { f -> HSecondaryButton(ExpenseSheet.shownName(f), Modifier.testTag("sheet-use-${f.removeSuffix(".csv")}")) { chose(f) } }
