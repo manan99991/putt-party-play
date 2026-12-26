@@ -3,6 +3,7 @@ import PhotosUI
 import Photos
 import QuickLook
 import AVKit
+import PDFKit
 import UniformTypeIdentifiers
 
 /// Vault — notes, secrets (PINs, door codes, Wi‑Fi passwords), photos and documents, each encrypted
@@ -491,7 +492,9 @@ struct VaultViewer: View {
             case .picture:
                 if let picture { Image(uiImage: picture).resizable().scaledToFit().accessibilityIdentifier("vault-viewer-picture") }
             case .quickLook:
-                VaultQuickLook(url: r.url).accessibilityIdentifier("vault-viewer-doc")
+                // PDFs in PDFKit: Quick Look inside a sheet drew a blank grey page on the simulator (26 Dec matrix run).
+                if r.ext == "pdf" { VaultPDF(url: r.url).accessibilityIdentifier("vault-viewer-doc") }
+                else { VaultQuickLook(url: r.url).accessibilityIdentifier("vault-viewer-doc") }
             }
         case .failed(let f):
             ScrollView {
@@ -549,6 +552,15 @@ struct VaultViewer: View {
         c.queryItems = [URLQueryItem(name: "subject", value: "Tenzy iOS \(CrashReports.version): a Vault item didn't open"), URLQueryItem(name: "body", value: body)]
         if let u = c.url { UIApplication.shared.open(u) }
     }
+}
+
+private struct VaultPDF: UIViewRepresentable {
+    let url: URL
+    func makeUIView(context: Context) -> PDFView {
+        let v = PDFView(); v.autoScales = true; v.displayMode = .singlePageContinuous; v.displayDirection = .vertical
+        v.backgroundColor = .black; v.document = PDFDocument(url: url); return v
+    }
+    func updateUIView(_ v: PDFView, context: Context) {}
 }
 
 private struct VaultQuickLook: UIViewControllerRepresentable {
