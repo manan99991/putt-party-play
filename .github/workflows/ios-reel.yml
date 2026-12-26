@@ -20,6 +20,8 @@ jobs:
             only: "-only-testing:HandyToolsTests/ReelEngineTests/testEveryStyleMadeForRealLooksRight"
           - part: rest
             only: "-only-testing:HandyToolsTests/ReelEngineTests -skip-testing:HandyToolsTests/ReelEngineTests/testEveryStyleMadeForRealLooksRight -only-testing:HandyToolsTests/BeatReelTests -only-testing:HandyToolsTests/TrailerTests -only-testing:HandyToolsTests/WowShowTests"
+          - part: photo
+            only: "-only-testing:HandyToolsTests/PhotoMotionTests"
     defaults: { run: { working-directory: ios } }
     steps:
       - uses: actions/checkout@v4
