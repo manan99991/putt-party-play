@@ -1,41 +1,23 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.MenuLanguagesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.DamagedVideoOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=1
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.MenuLanguagesOnDeviceTest:
-INSTRUMENTATION_STATUS: test=menusInNineLanguagesAreRead
+com.handytools.app.DamagedVideoOnDeviceTest:
+INSTRUMENTATION_STATUS: test=damagedVideosGiveTheBestThereIsOrSaySo
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.MenuLanguagesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.DamagedVideoOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: menus read under 80%: [menu-hi-flat.jpg 5/10, menu-hi-photo.jpg 4/10, menu-ja-photo.jpg 7/10, menu-ru-photo.jpg 0/10, menu-th-flat.jpg 0/10, menu-th-photo.jpg 0/10, menu-vi-flat.jpg 6/10, menu-vi-photo.jpg 6/10, menu-zh-Hans-flat.jpg 4/10, menu-zh-Hans-photo.jpg 7/10, menu-zh-Hant-photo.jpg 3/10]
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.handytools.app.MenuLanguagesOnDeviceTest.menusInNineLanguagesAreRead(MenuLanguagesOnDeviceTest.kt:44)
-
-INSTRUMENTATION_STATUS: stream=
-Error in menusInNineLanguagesAreRead(com.handytools.app.MenuLanguagesOnDeviceTest):
-java.lang.AssertionError: menus read under 80%: [menu-hi-flat.jpg 5/10, menu-hi-photo.jpg 4/10, menu-ja-photo.jpg 7/10, menu-ru-photo.jpg 0/10, menu-th-flat.jpg 0/10, menu-th-photo.jpg 0/10, menu-vi-flat.jpg 6/10, menu-vi-photo.jpg 6/10, menu-zh-Hans-flat.jpg 4/10, menu-zh-Hans-photo.jpg 7/10, menu-zh-Hant-photo.jpg 3/10]
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.handytools.app.MenuLanguagesOnDeviceTest.menusInNineLanguagesAreRead(MenuLanguagesOnDeviceTest.kt:44)
-
-INSTRUMENTATION_STATUS: test=menusInNineLanguagesAreRead
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=damagedVideosGiveTheBestThereIsOrSaySo
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 613.159
-There was 1 failure:
-1) menusInNineLanguagesAreRead(com.handytools.app.MenuLanguagesOnDeviceTest)
-java.lang.AssertionError: menus read under 80%: [menu-hi-flat.jpg 5/10, menu-hi-photo.jpg 4/10, menu-ja-photo.jpg 7/10, menu-ru-photo.jpg 0/10, menu-th-flat.jpg 0/10, menu-th-photo.jpg 0/10, menu-vi-flat.jpg 6/10, menu-vi-photo.jpg 6/10, menu-zh-Hans-flat.jpg 4/10, menu-zh-Hans-photo.jpg 7/10, menu-zh-Hant-photo.jpg 3/10]
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.handytools.app.MenuLanguagesOnDeviceTest.menusInNineLanguagesAreRead(MenuLanguagesOnDeviceTest.kt:44)
+Time: 305.056
 
-FAILURES!!!
-Tests run: 1,  Failures: 1
+OK (1 test)
 
 
 INSTRUMENTATION_CODE: -1
