@@ -84,7 +84,9 @@ object HomeSearch {
             val firm = picks.filterIndexed { i, p -> i == 0 || p.score >= bar }.mapNotNull { p -> if (p.kind == com.handytools.app.tools.builder.Ask.Kind.FLOW) byId[p.id]?.let { Hit.Flow(it) } else byRoute[p.id]?.let { Hit.Tool(it) } }
             val planned = when (val sd = a.said) { is com.handytools.app.tools.builder.Describe.Said.Plan -> sd.chain.steps.map { it.block }.toSet(); else -> emptySet() }
             val same = if (planned.isEmpty()) emptyList() else flows.filter { f -> f.steps.size >= 2 && f.steps.map { it.block }.toSet() == planned }.map { Hit.Flow(it) }
-            (same + firm).ifEmpty { ranked.take(1) }
+            // One word: the tuned word list's own first answer is kept too ("medicine" -> Medicine reminders, which Ask's sentences don't name).
+            val word = if (raw.trim().split(Regex("\\s+")).size == 1) tools.take(1).map { Hit.Tool(it) } else emptyList()
+            (same + firm + word).ifEmpty { ranked.take(1) }
         } else {
             val lead = if (sentence) tools.take(1).map { Hit.Tool(it) } else emptyList()
             lead + if (MeaningSearch.core(raw).size <= 1 || ranked.isEmpty()) tools.map { Hit.Tool(it) } + ranked else ranked + tools.map { Hit.Tool(it) }
