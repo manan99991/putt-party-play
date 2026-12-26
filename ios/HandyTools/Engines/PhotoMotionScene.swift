@@ -72,7 +72,7 @@ extension PhotoMotion {
                     "inputBVector": CIVector(x: 0, y: 0, z: 0, w: 0), "inputAVector": CIVector(x: 0, y: 0, z: 0, w: 1),
                     "inputBiasVector": CIVector(x: 0.5, y: 0.5, z: 0.5, w: 0)])
                 return base.applyingFilter("CIDisplacementDistortion", parameters: [
-                    kCIInputDisplacementImageKey: map, kCIInputScaleKey: mag * len]).cropped(to: rect)
+                    "inputDisplacementImage": map, kCIInputScaleKey: mag * len]).cropped(to: rect)
             }
             let nearShift = PhotoDepth.parallaxShift(depth: 1, cam: CGPoint(x: cam.dx, y: cam.dy), k: st.parallax)
             let near = placed(p.image, fill: fill * cam.zoom, dx: nearShift.x, dy: nearShift.y)
