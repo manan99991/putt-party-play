@@ -13,3 +13,13 @@
 
 # Old-video reader (14 Dec): libtenzyff.so finds these by name.
 -keep class com.handytools.app.tools.power.LegacyNative { native <methods>; }
+
+# formats-100: archive readers. Optional codecs commons-compress can call but Tenzy doesn't ship.
+-dontwarn com.github.luben.zstd.**
+-dontwarn org.brotli.dec.**
+-dontwarn org.objectweb.asm.**
+-dontwarn org.osgi.**
+-dontwarn org.slf4j.**
+-dontwarn java.lang.invoke.**
+-dontwarn javax.crypto.**
+-keep class org.tukaani.xz.** { *; }

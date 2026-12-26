@@ -67,7 +67,7 @@ class FormatReadersTest {
         put(16 * S, b(1) + "CD001".toByteArray()); put(16 * S + 156, rec(18, S, true, b(0)))
         put(18 * S, rec(18, S, true, b(0)) + rec(18, S, true, b(1)) + rec(19, 18, false, "README.TXT;1".toByteArray()))
         val files = FormatReaders.isoFiles({ o, l -> if (o + l <= img.size) img.copyOfRange(o.toInt(), (o + l).toInt()) else null })!!
-        assertEquals(listOf(FormatReaders.DiscFile("README.TXT", 18)), files)
+        assertEquals(listOf(FormatReaders.DiscFile("README.TXT", 18, 19L * 2048)), files)
         assertTrue(FormatReaders.isIso(img.copyOf(32774)))
         assertNull(FormatReaders.isoFiles({ _, _ -> ByteArray(2048) }))
     }
@@ -81,5 +81,18 @@ class FormatReadersTest {
             listOf("a.ics", "a.vcf", "a.eml", "a.srt", "a.gpx", "a.kml").forEach { FormatReaders.readable(it, String(junk, Charsets.ISO_8859_1)) }
         }
         assertNotNull(FormatReaders.readable("a.vtt", "WEBVTT\n\n00:01.000 --> 00:02.000\nhi\n"))
+    }
+
+    @Test fun iworkWordsFromIwa() {
+        assertEquals("abcabcabc", String(FormatReaders.snappy(b(9, 8, 'a'.code, 'b'.code, 'c'.code, 9, 3))!!))
+        val words = "Hello from a Pages body.".toByteArray()
+        val inner = b(0x1A, words.size) + words                       // field 3, string
+        val msg = b(0x0A, inner.size) + inner + b(0x10, 5)              // field 1 (message), field 2 varint
+        val snap = b(msg.size, (msg.size - 1) shl 2) + msg               // one literal
+        val iwa = b(0, snap.size, 0, 0) + snap
+        assertEquals("Hello from a Pages body.", FormatReaders.iworkText(FormatReaders.iwa(iwa)!!))
+        assertNull(FormatReaders.iwa(b(1, 2, 3, 4, 5)))
+        val r = java.util.Random(3)
+        repeat(200) { val j = ByteArray(r.nextInt(3000)).also { r.nextBytes(it) }; FormatReaders.snappy(j); FormatReaders.iworkText(j); FormatReaders.iwa(b(0) + j) }
     }
 }
