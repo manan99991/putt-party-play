@@ -81,9 +81,9 @@ object ReelDirector {
         var s = 0.35 * l.sharp + 0.25 * min(1.0, l.motion * 2.2) - 0.25 * max(0.0, l.motion - 0.7)
         if (l.faces.isNotEmpty()) { val big = l.faces.maxOf { it.w * it.h }; s += 0.35 + 0.4 * min(1.0, big * 12) }
         s += 0.35 * l.smile + 0.25 * l.loud
-        if (l.bright < 0.13) s -= 0.9 else if (l.bright < 0.22) s -= 0.3
+        if (l.bright < 0.13) s -= 2.2 else if (l.bright < 0.22) s -= 0.3
         if (l.bright > 0.93) s -= 0.4
-        if (l.sharp < 0.12) s -= 0.6 else if (l.sharp < 0.22) s -= 0.2
+        if (l.sharp < 0.12) s -= 1.6 else if (l.sharp < 0.22) s -= 0.2
         s -= 0.6 * max(0.0, l.shake - 0.45)
         return s
     }
@@ -92,7 +92,7 @@ object ReelDirector {
         val inside = c.looks.filter { it.t >= from - 0.13 && it.t <= from + length + 0.13 }
         if (inside.isEmpty()) return if (c.looks.isEmpty()) 0.3 else score(c.looks.minBy { abs(it.t - (from + length / 2)) })
         val sc = inside.map(::score)
-        return 0.6 * sc.average() + 0.25 * sc.max() + 0.15 * sc.min()
+        return 0.5 * sc.average() + 0.2 * sc.max() + 0.3 * sc.min()
     }
 
     fun focus(c: Clip, from: Double, length: Double): Triple<Double, Double, Box?> {
@@ -115,7 +115,7 @@ object ReelDirector {
             if (style.speedsUp && b > n * 0.6) c = max(1, c / 2)
             if (dropBeat != null) {
                 if (b < dropBeat && b + c > dropBeat) c = dropBeat - b
-                if (b == dropBeat) c = max(c, style.beatsPerShot * 2)
+                if (b == dropBeat) c = max(c, 4)
             }
             if (clips == 1) c = max(c, 2)
             c = max(1, min(c, n - b))
