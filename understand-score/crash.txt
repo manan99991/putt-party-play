@@ -1,4 +1,26 @@
-SettingsSearchReindexService-2026-12-25-114921.ips {'codes': '0x0000000000000001, 0x00000001c1694914', 'rawCodes': [1, 7539869972], 'type': 'EXC_BREAKPOINT', 'signal': 'SIGTRAP'} {'flags': 0, 'code': 5, 'namespace': 'SIGNAL', 'indicator': 'Trace/BPT trap: 5', 'byProc': 'exc handler', 'byPid': 43798} None
+AppIntentsLiveEntityService-2026-12-26-000609.ips {'codes': '0x0000000000000001, 0x00000001c1694914', 'rawCodes': [1, 7539869972], 'type': 'EXC_BREAKPOINT', 'signal': 'SIGTRAP'} {'flags': 0, 'code': 5, 'namespace': 'SIGNAL', 'indicator': 'Trace/BPT trap: 5', 'byProc': 'exc handler', 'byPid': 42829} None
+   libswiftCore.dylib _assertionFailure(_:_:file:line:flags:)  
+   libswiftXPC.dylib __XPC_INTERNAL_CRASH__(_:file:line:)  
+   libswiftXPC.dylib __XPC_API_MISUSE__(_:file:line:)  
+   libswiftXPC.dylib static XPCPeerRequirement.hasEntitlement(_:)  
+   AppIntentsLiveEntityService None  
+   XPCDistributed closure #2 in XPCSystem.Session.handleReceivedRequest(_:replyUsing:)  
+   XPCDistributed <deduplicated_symbol>  
+   XPCDistributed <deduplicated_symbol>  
+   XPCDistributed <deduplicated_symbol>  
+   libswift_Concurrency.dylib completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*)  
+AppIntentsLiveEntityService-2026-12-26-000609.000.ips {'codes': '0x0000000000000001, 0x00000001c1694914', 'rawCodes': [1, 7539869972], 'type': 'EXC_BREAKPOINT', 'signal': 'SIGTRAP'} {'flags': 0, 'code': 5, 'namespace': 'SIGNAL', 'indicator': 'Trace/BPT trap: 5', 'byProc': 'exc handler', 'byPid': 42635} None
+   libswiftCore.dylib _assertionFailure(_:_:file:line:flags:)  
+   libswiftXPC.dylib __XPC_INTERNAL_CRASH__(_:file:line:)  
+   libswiftXPC.dylib __XPC_API_MISUSE__(_:file:line:)  
+   libswiftXPC.dylib static XPCPeerRequirement.hasEntitlement(_:)  
+   AppIntentsLiveEntityService None  
+   XPCDistributed closure #2 in XPCSystem.Session.handleReceivedRequest(_:replyUsing:)  
+   XPCDistributed <deduplicated_symbol>  
+   XPCDistributed <deduplicated_symbol>  
+   XPCDistributed <deduplicated_symbol>  
+   libswift_Concurrency.dylib completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*)  
+SettingsSearchReindexService-2026-12-26-000756.ips {'codes': '0x0000000000000001, 0x00000001c1694914', 'rawCodes': [1, 7539869972], 'type': 'EXC_BREAKPOINT', 'signal': 'SIGTRAP'} {'flags': 0, 'code': 5, 'namespace': 'SIGNAL', 'indicator': 'Trace/BPT trap: 5', 'byProc': 'exc handler', 'byPid': 46664} None
    libswiftCore.dylib _assertionFailure(_:_:file:line:flags:)  
    libswiftXPC.dylib __XPC_INTERNAL_CRASH__(_:file:line:)  
    libswiftXPC.dylib __XPC_API_MISUSE__(_:file:line:)  
@@ -8,24 +30,4 @@ SettingsSearchReindexService-2026-12-25-114921.ips {'codes': '0x0000000000000001
    XPCDistributed <deduplicated_symbol>  
    XPCDistributed <deduplicated_symbol>  
    XPCDistributed <deduplicated_symbol>  
-   libswift_Concurrency.dylib completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*)  
-intelligencetasksd-2026-12-25-115134.ips {'codes': '0x0000000000000001, 0x00000001c1694914', 'rawCodes': [1, 7539869972], 'type': 'EXC_BREAKPOINT', 'signal': 'SIGTRAP'} {'flags': 0, 'code': 5, 'namespace': 'SIGNAL', 'indicator': 'Trace/BPT trap: 5', 'byProc': 'exc handler', 'byPid': 49079} None
-   libswiftCore.dylib _assertionFailure(_:_:file:line:flags:)  
-   libswiftXPC.dylib __XPC_INTERNAL_CRASH__(_:file:line:)  
-   libswiftXPC.dylib __XPC_API_MISUSE__(_:file:line:)  
-   libswiftXPC.dylib static XPCPeerRequirement.hasEntitlement(_:)  
-   IntelligenceTasksEngine None  
-   IntelligenceTasksEngine None  
-   IntelligenceTasksEngine None  
-   IntelligenceTasksEngine None  
-   libswift_Concurrency.dylib completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*)  
-intelligencetasksd-2026-12-25-115655.ips {'codes': '0x0000000000000001, 0x00000001c1694914', 'rawCodes': [1, 7539869972], 'type': 'EXC_BREAKPOINT', 'signal': 'SIGTRAP'} {'flags': 0, 'code': 5, 'namespace': 'SIGNAL', 'indicator': 'Trace/BPT trap: 5', 'byProc': 'exc handler', 'byPid': 64870} None
-   libswiftCore.dylib _assertionFailure(_:_:file:line:flags:)  
-   libswiftXPC.dylib __XPC_INTERNAL_CRASH__(_:file:line:)  
-   libswiftXPC.dylib __XPC_API_MISUSE__(_:file:line:)  
-   libswiftXPC.dylib static XPCPeerRequirement.hasEntitlement(_:)  
-   IntelligenceTasksEngine None  
-   IntelligenceTasksEngine None  
-   IntelligenceTasksEngine None  
-   IntelligenceTasksEngine None  
    libswift_Concurrency.dylib completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*)  
