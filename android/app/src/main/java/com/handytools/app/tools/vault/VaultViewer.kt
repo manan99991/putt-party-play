@@ -8,8 +8,6 @@ import android.graphics.pdf.PdfRenderer
 import android.net.Uri
 import android.os.Build
 import android.os.ParcelFileDescriptor
-import android.widget.MediaController
-import android.widget.VideoView
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -133,15 +131,9 @@ fun VaultViewer(item: VaultStore.Item, onClose: () -> Unit) {
                     }
                     o is VaultStore.Opened.Ready -> when (o.show) {
                         VaultOpenLogic.Show.PICTURE -> picture?.let { Image(remember(it) { it.asImageBitmap() }, item.title, Modifier.fillMaxSize().testTag("vault-viewer-picture"), contentScale = ContentScale.Fit) }
-                        VaultOpenLogic.Show.PLAYER -> AndroidView(
-                            factory = { c -> VideoView(c).apply {
-                                val mc = MediaController(c); mc.setAnchorView(this); setMediaController(mc)
-                                setVideoPath(o.file.absolutePath)
-                                setOnPreparedListener { start(); mc.show(0) }
-                                setOnErrorListener { _, _, _ -> failed = "unsupported"; true }
-                            } },
-                            onRelease = { it.stopPlayback() },
-                            modifier = Modifier.fillMaxSize().testTag("vault-viewer-player"))
+                        VaultOpenLogic.Show.PLAYER -> Box(Modifier.fillMaxSize().testTag("vault-viewer-player")) {
+                            VaultPlayer(o.file, video = o.ext !in setOf("wav", "m4a", "aac", "mp3", "ogg", "flac", "amr")) { failed = "unsupported" }
+                        }
                         VaultOpenLogic.Show.PDF -> LazyColumn(Modifier.fillMaxSize().testTag("vault-viewer-doc"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             items(pages) { p -> Image(remember(p) { p.asImageBitmap() }, null, Modifier.fillMaxWidth(), contentScale = ContentScale.FillWidth) }
                             if (pageCount > pages.size) item { Text(I18n.f("Showing the first %d pages. Export it to see the rest.", pages.size), color = Color.White, modifier = Modifier.padding(16.dp)) }

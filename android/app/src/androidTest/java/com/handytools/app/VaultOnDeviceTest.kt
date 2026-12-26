@@ -8,6 +8,7 @@ import androidx.activity.ComponentActivity
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
@@ -89,6 +90,11 @@ class VaultOnDeviceTest {
             Thread.sleep(if (c.want == "vault-viewer-player") 3000 else 1200)   // the player starts and plays; pages draw
             // A failure page for a playable kind would show here: the player reports errors by swapping to it.
             if (c.want == "vault-viewer-player" && rule.onAllNodesWithTag("vault-viewer-failed").fetchSemanticsNodes().isNotEmpty()) { log("FAIL ${c.title}: the player couldn't play it"); bad++ }
+            if (c.want == "vault-viewer-player") {
+                val at = runCatching { rule.onNodeWithTag("vault-viewer-time").fetchSemanticsNode().config[SemanticsProperties.ContentDescription].first().toDouble() }.getOrDefault(0.0)
+                log("${c.title}: playing at $at s"); if (at < 0.8) { log("FAIL ${c.title}: didn't play ($at s)"); bad++ }
+                if (rule.onAllNodesWithTag("vault-viewer-close").fetchSemanticsNodes().isEmpty()) { log("FAIL ${c.title}: no Close over the player"); bad++ }
+            }
             InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()?.let { b ->
                 File(shots, String.format("%02d-%s.png", n, c.title.replace(' ', '-'))).outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }
             }
