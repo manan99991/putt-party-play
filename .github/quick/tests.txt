@@ -1,1 +1,3 @@
-HandyToolsTests/MeetingAudioMatrixTests
+HandyToolsTests/GigabytesRunTests
+HandyToolsTests/HomePicksTests
+HandyToolsTests/TryNewTests
