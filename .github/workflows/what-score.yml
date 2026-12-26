@@ -25,7 +25,7 @@ jobs:
           python3 -m venv v && v/bin/pip -q install pyarrow huggingface_hub pillow pypdfium2 && v/bin/python .github/what-lab/fetch.py real
           mkdir -p looks && swiftc -O .github/what-lab/look.swift -o look && ./look real looks/real.jsonl && ./look made looks/made.jsonl; rm -rf real
   score:
-    runs-on: xcode-27
+    runs-on: [self-hosted, tenzy-mac]   # test turn on the mini, allowed 26 Dec
     timeout-minutes: 90
     env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
     steps:
