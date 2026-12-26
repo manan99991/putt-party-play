@@ -1,41 +1,13 @@
-donotdisturbd-2026-12-25-191233.ips {'codes': '0x0000000000000000, 0x0000000000000000', 'rawCodes': [0, 0], 'type': 'EXC_CRASH', 'signal': 'SIGKILL'} {'flags': 6, 'code': 4, 'namespace': 'LIBXPC', 'indicator': 'XPC_EXIT_REASON_SIGTERM_TIMEOUT'} None
-   libsystem_kernel.dylib semaphore_wait_trap  
-   libdispatch.dylib _dispatch_sema4_wait  
-   libdispatch.dylib _dispatch_semaphore_wait_slow  
-   NanoRegistry -[NRRegistryClient syncGrabRegistryWithReadBlock:]  
-   NanoRegistry -[NRPairedDeviceRegistry initWithBoost:disconnected:]  
-   NanoRegistry __40+[NRPairedDeviceRegistry sharedInstance]_block_invoke  
-   libdispatch.dylib _dispatch_client_callout  
-   libdispatch.dylib _dispatch_once_callout  
-   NanoRegistry +[NRPairedDeviceRegistry sharedInstance]  
-   DoNotDisturbServer -[DNDSSyncSettingsProvider _lock_accessor]  
-   DoNotDisturbServer -[DNDSSyncSettingsProvider _lock_isPairSyncPreferenceEnabled]  
-   DoNotDisturbServer -[DNDSSyncSettingsProvider _lock_updatePairSyncPreferences]  
-   DoNotDisturbServer -[DNDSSyncSettingsProvider _updatePairSyncPreferences]  
-   DoNotDisturbServer -[DNDSSyncSettingsProvider init]  
-   DoNotDisturbServer -[DNDSSettingsManager initWithBackingStore:contactStore:]  
-   DoNotDisturbServer -[DNDSServer init]  
-   DoNotDisturbServer __DNDSRunServer_block_invoke  
-   libdispatch.dylib _dispatch_client_callout  
-   libdispatch.dylib _dispatch_once_callout  
-   DoNotDisturbServer DNDSRunServer  
-   donotdisturbd None  
-   dyld_sim start_sim  
-   dyld start  
-siriactionsd-2026-12-23-044818.ips {'codes': '0x0000000000000000, 0x0000000000000000', 'rawCodes': [0, 0], 'type': 'EXC_CRASH', 'signal': 'SIGKILL'} {'flags': 6, 'code': 4, 'namespace': 'LIBXPC', 'indicator': 'XPC_EXIT_REASON_SIGTERM_TIMEOUT'} None
-   libsystem_kernel.dylib mach_msg2_trap  
-   libsystem_kernel.dylib mach_msg2_internal  
-   libsystem_kernel.dylib mach_msg_overwrite  
-   libsystem_kernel.dylib mach_msg  
-   CoreFoundation __CFRunLoopServiceMachPort  
-   CoreFoundation __CFRunLoopRun  
-   CoreFoundation _CFRunLoopRunSpecificWithOptions  
-   Foundation -[NSRunLoop(NSRunLoop) runMode:beforeDate:]  
-   Foundation -[NSRunLoop(NSRunLoop) run]  
-   siriactionsd None  
-   siriactionsd None  
-   dyld_sim start_sim  
-   dyld start  
+intelligencetasksd-2026-12-19-175000.ips {'codes': '0x0000000000000001, 0x00000001c1694914', 'rawCodes': [1, 7539869972], 'type': 'EXC_BREAKPOINT', 'signal': 'SIGTRAP'} {'flags': 0, 'code': 5, 'namespace': 'SIGNAL', 'indicator': 'Trace/BPT trap: 5', 'byProc': 'exc handler', 'byPid': 47165} None
+   libswiftCore.dylib _assertionFailure(_:_:file:line:flags:)  
+   libswiftXPC.dylib __XPC_INTERNAL_CRASH__(_:file:line:)  
+   libswiftXPC.dylib __XPC_API_MISUSE__(_:file:line:)  
+   libswiftXPC.dylib static XPCPeerRequirement.hasEntitlement(_:)  
+   IntelligenceTasksEngine None  
+   IntelligenceTasksEngine None  
+   IntelligenceTasksEngine None  
+   IntelligenceTasksEngine None  
+   libswift_Concurrency.dylib completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*)  
 SettingsSearchReindexService-2026-12-20-193526.ips {'codes': '0x0000000000000001, 0x00000001c1694914', 'rawCodes': [1, 7539869972], 'type': 'EXC_BREAKPOINT', 'signal': 'SIGTRAP'} {'flags': 0, 'code': 5, 'namespace': 'SIGNAL', 'indicator': 'Trace/BPT trap: 5', 'byProc': 'exc handler', 'byPid': 12316} None
    libswiftCore.dylib _assertionFailure(_:_:file:line:flags:)  
    libswiftXPC.dylib __XPC_INTERNAL_CRASH__(_:file:line:)  
@@ -47,3 +19,37 @@ SettingsSearchReindexService-2026-12-20-193526.ips {'codes': '0x0000000000000001
    XPCDistributed <deduplicated_symbol>  
    XPCDistributed <deduplicated_symbol>  
    libswift_Concurrency.dylib completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*)  
+Runner.Worker-2026-12-25-221632.ips {'codes': '0x0000000000000000, 0x0000000000000000', 'rawCodes': [0, 0], 'type': 'EXC_CRASH', 'signal': 'SIGABRT'} {'flags': 0, 'code': 6, 'namespace': 'SIGNAL', 'indicator': 'Abort trap: 6', 'byProc': 'Runner.Worker', 'byPid': 3684} {'libsystem_c.dylib': ['abort() called']}
+   libsystem_kernel.dylib __pthread_kill  
+   libsystem_pthread.dylib pthread_kill  
+   libsystem_c.dylib abort  
+   libcoreclr.dylib PROCAbort  
+   libcoreclr.dylib TerminateProcess  
+   libcoreclr.dylib UnwindManagedExceptionPass1(PAL_SEHException&, _CONTEXT*)  
+   libcoreclr.dylib DispatchManagedException(PAL_SEHException&, bool)  
+   libcoreclr.dylib IL_Throw(Object*)  
+   None None  
+   None None  
+   None None  
+   None None  
+   None None  
+   None None  
+   None None  
+   None None  
+   None None  
+   None None  
+   None None  
+   libcoreclr.dylib CallDescrWorkerInternal  
+   libcoreclr.dylib MethodDescCallSite::CallTargetWorker(unsigned long long const*, unsigned long long*, int)  
+   libcoreclr.dylib RunMain(MethodDesc*, short, int*, PtrArray**)  
+   libcoreclr.dylib Assembly::ExecuteMainMethod(PtrArray**, int)  
+   libcoreclr.dylib CorHost2::ExecuteAssembly(unsigned int, char16_t const*, int, char16_t const**, unsigned int*)  
+   libcoreclr.dylib coreclr_execute_assembly  
+   libhostpolicy.dylib run_app_for_context(hostpolicy_context_t const&, int, char const**)  
+   libhostpolicy.dylib corehost_main  
+   libhostfxr.dylib fx_muxer_t::handle_exec_host_command(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, host_startup_info_t const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::unordered_map<known_options, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>>, known_options_hash, std::__1::equal_to<known_options>, std::__1::allocator<std::__1::pair<known_options const, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>>>>> const&, int, char const**, int, host_mode_t, bool, char*, int, int*)  
+   libhostfxr.dylib fx_muxer_t::execute(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, int, char const**, host_startup_info_t const&, char*, int, int*)  
+   libhostfxr.dylib hostfxr_main_startupinfo  
+   Runner.Worker exe_start(int, char const**)  
+   Runner.Worker main  
+   dyld start  

@@ -1,60 +1,65 @@
-Test Case '-[HandyToolsTests.WhatIsItHintsTests testModelMerge]' passed (0.004 seconds).
-Test Case '-[HandyToolsTests.WhatIsItHintsTests testNameReordersButNeverSure]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.WhatIsItHintsTests testNames]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.WhatIsItHintsTests testTaughtNeedsTwoAndNoReverse]' passed (0.001 seconds).
-	 Executed 4 tests, with 0 failures (0 unexpected) in 0.006 (0.010) seconds
-Test Case '-[HandyToolsTests.WhatIsItPageTests testAPhotoBecomesAPageForPDFToolsAndAPDFBecomesWords]' passed (0.208 seconds).
-Test Case '-[HandyToolsTests.WhatIsItPageTests testAPileIsNamedOnlyByWhatWasCounted]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.WhatIsItPageTests testEveryJobOnTheMapIsRealAndCanBeOpened]' passed (0.595 seconds).
-Test Case '-[HandyToolsTests.WhatIsItPageTests testEveryToolThatTakesATypeIsReachableOnce]' passed (0.007 seconds).
-SHOW|memory one photo|before 46 MB, most 123 MB, so 77 MB for the look|2508 ms|receipt
-SHOW|memory one photo again|before 109 MB, most 131 MB, so 22 MB for the look|1607 ms|receipt
-SHOW|memory the Share sheet's look|before 113 MB, most 127 MB, so 14 MB
+2026-12-25 22:03:00.238858-0600 HandyTools[3559:2908169] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNMetadataProviderErrorDomain Code=9004 "No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit" UserInfo={NSLocalizedDescription=No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit}
+Test Case '-[HandyToolsTests.WhatIsItHintsTests testModelMerge]' passed (0.025 seconds).
+Test Case '-[HandyToolsTests.WhatIsItHintsTests testNameReordersButNeverSure]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.WhatIsItHintsTests testNames]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.WhatIsItHintsTests testTaughtNeedsTwoAndNoReverse]' passed (0.002 seconds).
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.031 (0.660) seconds
+Test Case '-[HandyToolsTests.WhatIsItPageTests testAPhotoBecomesAPageForPDFToolsAndAPDFBecomesWords]' passed (0.643 seconds).
+Test Case '-[HandyToolsTests.WhatIsItPageTests testAPileIsNamedOnlyByWhatWasCounted]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.WhatIsItPageTests testEveryJobOnTheMapIsRealAndCanBeOpened]' passed (0.925 seconds).
+Test Case '-[HandyToolsTests.WhatIsItPageTests testEveryToolThatTakesATypeIsReachableOnce]' passed (0.012 seconds).
+2026-12-25 22:03:13.958254-0600 HandyTools[3559:2908315] [multimodal] End MultimodalSanitizer sanitize with error: InferenceError::operationNotAllowed::Simulator is not supported
+SHOW|memory one photo|before 53 MB, most 132 MB, so 79 MB for the look|9694 ms|receipt
+2026-12-25 22:03:18.460108-0600 HandyTools[3559:2909364] [multimodal] End MultimodalSanitizer sanitize with error: InferenceError::operationNotAllowed::Simulator is not supported
+SHOW|memory one photo again|before 128 MB, most 154 MB, so 26 MB for the look|4408 ms|receipt
+SHOW|memory the Share sheet's look|before 127 MB, most 138 MB, so 11 MB
 SHOW|fifty|50 photos
-SHOW|memory opening fifty photos|before 113 MB, most 133 MB, so 20 MB
-SHOW|memory fifty photos|before 132 MB, most 154 MB, so 22 MB for the look|5103 ms|receipt
-SHOW|film|30 minutes
-SHOW|memory 30-minute film|before 137 MB, most 137 MB, so 0 MB for the look|22 ms|-
-SHOW|memory|most ever 368 MB
-Test Case '-[HandyToolsTests.WhatIsItPageTests testHowMuchMemoryLookingTakes]' passed (51.450 seconds).
+SHOW|memory opening fifty photos|before 126 MB, most 136 MB, so 10 MB
+SHOW|memory fifty photos|before 135 MB, most 152 MB, so 17 MB for the look|7570 ms|receipt
+SHOW|film|30 minutes, 793 MB
+SHOW|memory 30-minute film|before 137 MB, most 138 MB, so 1 MB for the look|64 ms|-
+SHOW|memory|most ever 374 MB
+Test Case '-[HandyToolsTests.WhatIsItPageTests testHowMuchMemoryLookingTakes]' passed (90.821 seconds).
 Test Case '-[HandyToolsTests.WhatIsItPageTests testLongNamesGetTheirOwnRow]' passed (0.002 seconds).
 SHOW|reader|21 lines
 SHOW|film|true
 SHOW|bill-yes|start
 SHOW|bill-yes|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 12.0, right: 0.0)
+2026-12-25 22:04:44.326272-0600 HandyTools[3559:2914962] [multimodal] End MultimodalSanitizer sanitize with error: InferenceError::operationNotAllowed::Simulator is not supported
 SHOW|bill-yes|done
 SHOW|message-time|start
 SHOW|message-time|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 12.0, right: 0.0)
 SHOW|message-time|done
 SHOW|mixed|start
 SHOW|mixed|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 12.0, right: 0.0)
-2026-12-25 19:51:38.546031-0600 HandyTools[43624:2549786] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
-2026-12-25 19:51:38.546364-0600 HandyTools[43624:2549786] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
-2026-12-25 19:51:39.413169-0600 HandyTools[43624:2548665] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
-2026-12-25 19:51:39.413459-0600 HandyTools[43624:2548665] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
-2026-12-25 19:51:41.605833-0600 HandyTools[43624:2549776] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
-2026-12-25 19:51:41.606121-0600 HandyTools[43624:2549776] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
-2026-12-25 19:51:42.431457-0600 HandyTools[43624:2549762] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
-2026-12-25 19:51:42.431751-0600 HandyTools[43624:2549762] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
+2026-12-25 22:05:22.396249-0600 HandyTools[3559:2917463] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
+2026-12-25 22:05:22.403560-0600 HandyTools[3559:2917463] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
+2026-12-25 22:05:25.562739-0600 HandyTools[3559:2917430] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
+2026-12-25 22:05:25.563521-0600 HandyTools[3559:2917430] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
+2026-12-25 22:05:29.974586-0600 HandyTools[3559:2917430] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
+2026-12-25 22:05:29.974993-0600 HandyTools[3559:2917430] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
+2026-12-25 22:05:31.520984-0600 HandyTools[3559:2917446] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
+2026-12-25 22:05:31.521764-0600 HandyTools[3559:2917446] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
 SHOW|mixed|done
 SHOW|bill|start
 SHOW|bill|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 12.0, right: 0.0)
+2026-12-25 22:06:34.576516-0600 HandyTools[3559:2923326] [multimodal] End MultimodalSanitizer sanitize with error: InferenceError::operationNotAllowed::Simulator is not supported
 SHOW|bill|done
 SHOW|contract|start
 SHOW|contract|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 12.0, right: 0.0)
 SHOW|contract|done
 SHOW|receipts|start
 SHOW|receipts|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 12.0, right: 0.0)
-2026-12-25 19:53:20.913832-0600 HandyTools[43624:2552015] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
-2026-12-25 19:53:20.914898-0600 HandyTools[43624:2552015] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
-2026-12-25 19:53:21.780347-0600 HandyTools[43624:2551640] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
-2026-12-25 19:53:21.780678-0600 HandyTools[43624:2551640] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
-2026-12-25 19:53:22.815062-0600 HandyTools[43624:2552023] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
-2026-12-25 19:53:22.815343-0600 HandyTools[43624:2552023] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
-2026-12-25 19:53:23.719778-0600 HandyTools[43624:2552021] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
-2026-12-25 19:53:23.720075-0600 HandyTools[43624:2552021] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
-2026-12-25 19:53:24.555000-0600 HandyTools[43624:2552015] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
-2026-12-25 19:53:24.555311-0600 HandyTools[43624:2552015] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
+2026-12-25 22:07:13.058948-0600 HandyTools[3559:2926387] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
+2026-12-25 22:07:13.059714-0600 HandyTools[3559:2926387] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
+2026-12-25 22:07:15.029585-0600 HandyTools[3559:2926387] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
+2026-12-25 22:07:15.030488-0600 HandyTools[3559:2926387] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
+2026-12-25 22:07:16.540961-0600 HandyTools[3559:2926387] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
+2026-12-25 22:07:16.541346-0600 HandyTools[3559:2926387] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
+2026-12-25 22:07:18.746838-0600 HandyTools[3559:2926397] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
+2026-12-25 22:07:18.747680-0600 HandyTools[3559:2926397] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
+2026-12-25 22:07:21.646299-0600 HandyTools[3559:2926395] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
+2026-12-25 22:07:21.647795-0600 HandyTools[3559:2926395] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
 SHOW|receipts|done
 SHOW|message|start
 SHOW|message|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 12.0, right: 0.0)
@@ -64,22 +69,23 @@ SHOW|video|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 1
 SHOW|video|done
 SHOW|bill|start
 SHOW|bill|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 34.0, right: 0.0)
+2026-12-25 22:08:56.081644-0600 HandyTools[3559:2930421] [multimodal] End MultimodalSanitizer sanitize with error: InferenceError::operationNotAllowed::Simulator is not supported
 SHOW|bill|done
 SHOW|contract|start
 SHOW|contract|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 34.0, right: 0.0)
 SHOW|contract|done
 SHOW|receipts|start
 SHOW|receipts|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 34.0, right: 0.0)
-2026-12-25 19:55:36.734806-0600 HandyTools[43624:2561468] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
-2026-12-25 19:55:36.735171-0600 HandyTools[43624:2561468] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
-2026-12-25 19:55:37.571275-0600 HandyTools[43624:2561461] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
-2026-12-25 19:55:37.571616-0600 HandyTools[43624:2561461] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
-2026-12-25 19:55:38.399337-0600 HandyTools[43624:2561455] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
-2026-12-25 19:55:38.399703-0600 HandyTools[43624:2561455] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
-2026-12-25 19:55:39.312189-0600 HandyTools[43624:2561457] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
-2026-12-25 19:55:39.312509-0600 HandyTools[43624:2561457] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
-2026-12-25 19:55:40.191743-0600 HandyTools[43624:2561452] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
-2026-12-25 19:55:40.192049-0600 HandyTools[43624:2561452] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
+2026-12-25 22:09:30.331350-0600 HandyTools[3559:2934365] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
+2026-12-25 22:09:30.331980-0600 HandyTools[3559:2934365] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
+2026-12-25 22:09:31.245340-0600 HandyTools[3559:2934375] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
+2026-12-25 22:09:31.245711-0600 HandyTools[3559:2934375] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
+2026-12-25 22:09:32.249907-0600 HandyTools[3559:2932212] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
+2026-12-25 22:09:32.250323-0600 HandyTools[3559:2932212] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
+2026-12-25 22:09:33.326967-0600 HandyTools[3559:2934369] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
+2026-12-25 22:09:33.327254-0600 HandyTools[3559:2934369] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
+2026-12-25 22:09:34.490024-0600 HandyTools[3559:2934374] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
+2026-12-25 22:09:34.490459-0600 HandyTools[3559:2934374] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
 SHOW|receipts|done
 SHOW|message|start
 SHOW|message|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 34.0, right: 0.0)
@@ -89,17 +95,17 @@ SHOW|video|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 3
 SHOW|video|done
 SHOW|real-receipts|start
 SHOW|real-receipts|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 12.0, right: 0.0)
-2026-12-25 19:57:23.500913-0600 HandyTools[43624:2568848] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
-2026-12-25 19:57:23.501211-0600 HandyTools[43624:2568848] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
-2026-12-25 19:57:24.092509-0600 HandyTools[43624:2567453] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x10a1fae40> connection from pid 43624 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x10a1fae40> connection from pid 43624 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
-2026-12-25 19:57:26.504203-0600 HandyTools[43624:2568847] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
-2026-12-25 19:57:26.504538-0600 HandyTools[43624:2568847] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
-2026-12-25 19:57:27.899898-0600 HandyTools[43624:2561457] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
-2026-12-25 19:57:27.900216-0600 HandyTools[43624:2561457] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
+2026-12-25 22:11:20.514360-0600 HandyTools[3559:2939661] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
+2026-12-25 22:11:20.514702-0600 HandyTools[3559:2939661] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
+2026-12-25 22:11:21.455120-0600 HandyTools[3559:2939629] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x102538d20> connection from pid 3559 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x102538d20> connection from pid 3559 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
+2026-12-25 22:11:24.444185-0600 HandyTools[3559:2939617] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
+2026-12-25 22:11:24.444757-0600 HandyTools[3559:2939617] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
+2026-12-25 22:11:25.922423-0600 HandyTools[3559:2939620] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
+2026-12-25 22:11:25.922737-0600 HandyTools[3559:2939620] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
 SHOW|real-receipts|done
 SHOW|menu-de|start
 SHOW|menu-de|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 12.0, right: 0.0)
-2026-12-25 19:58:36.923581-0600 HandyTools[43624:2570591] [multimodal] End MultimodalSanitizer sanitize with error: InferenceError::operationNotAllowed::Simulator is not supported
+2026-12-25 22:12:33.809506-0600 HandyTools[3559:2943229] [multimodal] End MultimodalSanitizer sanitize with error: InferenceError::operationNotAllowed::Simulator is not supported
 SHOW|menu-de|done
 SHOW|form-ja|start
 SHOW|form-ja|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 12.0, right: 0.0)
@@ -107,16 +113,14 @@ SHOW|form-ja|done
 SHOW|scam|start
 SHOW|scam|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 12.0, right: 0.0)
 SHOW|scam|done
-Test Case '-[HandyToolsTests.WhatIsItPageTests testPagePictures]' passed (500.931 seconds).
+Test Case '-[HandyToolsTests.WhatIsItPageTests testPagePictures]' passed (521.173 seconds).
 OPEN|a.jpg
-2026-12-25 19:59:21.418943-0600 HandyTools[43624:2571519] [multimodal] End MultimodalSanitizer sanitize with error: InferenceError::operationNotAllowed::Simulator is not supported
 OPEN|a.png
-2026-12-25 19:59:22.152141-0600 HandyTools[43624:2571518] [multimodal] End MultimodalSanitizer sanitize with error: InferenceError::operationNotAllowed::Simulator is not supported
 OPEN|a.pdf
 OPEN|a.wav
 OPEN|a.txt
 OPEN|a.csv
-OPEN|sample-5DE351.mov
+OPEN|sample-C721E7.mov
 OPEN|empty jpg
 OPEN|junk jpg
 OPEN|empty heic
@@ -176,7 +180,6 @@ OPEN|conf.json
 OPEN|page.html
 OPEN|IMG_0042
 OPEN|sheet.xls
-2026-12-25 20:00:11.555053-0600 HandyTools[43624:2573084] [multimodal] End MultimodalSanitizer sanitize with error: InferenceError::operationNotAllowed::Simulator is not supported
 OPEN|report.zip
 OPEN|draw.svg
 OPEN|z25-mixed.zip
@@ -184,18 +187,18 @@ OPEN|note.jpg
 OPEN|report.doc
 OPEN|movie.jpg
 OPEN|sticker.webp
-2026-12-25 20:00:17.585474-0600 HandyTools[43624:2574690] [multimodal] End MultimodalSanitizer sanitize with error: InferenceError::operationNotAllowed::Simulator is not supported
+2026-12-25 22:14:27.910488-0600 HandyTools[3559:2951034] [multimodal] End MultimodalSanitizer sanitize with error: InferenceError::operationNotAllowed::Simulator is not supported
 OPEN|z25-one-word-stored.zip
 OPEN|archive.pdf
 OPEN|half.docx
 OPEN|beach.heic
-2026-12-25 20:00:20.622143-0600 HandyTools[43624:2574696] [multimodal] End MultimodalSanitizer sanitize with error: InferenceError::operationNotAllowed::Simulator is not supported
 OPEN|photo-really-webp.jpg
-2026-12-25 20:00:21.361515-0600 HandyTools[43624:2575848] [multimodal] End MultimodalSanitizer sanitize with error: InferenceError::operationNotAllowed::Simulator is not supported
+2026-12-25 22:14:31.820329-0600 HandyTools[3559:2949686] [multimodal] End MultimodalSanitizer sanitize with error: InferenceError::operationNotAllowed::Simulator is not supported
 OPEN|old.avi
+2026-12-25 22:14:32.525749-0600 HandyTools[3559:2951077] [multimodal] End MultimodalSanitizer sanitize with error: Operation was cancelled: Operation canceled::Operation canceled
 OPEN|photo-really-png.jpg
-2026-12-25 20:00:22.912298-0600 HandyTools[43624:2575844] [multimodal] End MultimodalSanitizer sanitize with error: InferenceError::operationNotAllowed::Simulator is not supported
 OPEN|book.epub
+2026-12-25 22:14:33.731401-0600 HandyTools[3559:2949686] [multimodal] End MultimodalSanitizer sanitize with error: Operation was cancelled: Operation canceled::Operation canceled
 OPEN|nokia.3gp
 OPEN|things.zip
 OPEN|z25-words-stored.zip
@@ -206,7 +209,6 @@ OPEN|book.bin
 OPEN|utf16.txt
 OPEN|backup.dat
 OPEN|shot.png
-2026-12-25 20:00:31.521307-0600 HandyTools[43624:2574695] [multimodal] End MultimodalSanitizer sanitize with error: InferenceError::operationNotAllowed::Simulator is not supported
 OPEN|half.zip
 OPEN|movie.bin
 OPEN|scan-of-paper.jpg
@@ -215,8 +217,8 @@ OPEN|track.opus
 OPEN|z25-real.docx
 OPEN|note.txt
 OPEN|moving.jpg
-2026-12-25 20:00:37.496169-0600 HandyTools[43624:2577277] [multimodal] End MultimodalSanitizer sanitize with error: InferenceError::operationNotAllowed::Simulator is not supported
 OPEN|web.webm
+2026-12-25 22:14:50.487139-0600 HandyTools[3559:2952416] [multimodal] End MultimodalSanitizer sanitize with error: Operation was cancelled: Operation canceled::Operation canceled
 OPEN|film.mkv
 OPEN|document
 OPEN|half.mp4
@@ -227,7 +229,6 @@ OPEN|nothing.pdf
 OPEN|z25-pdfs-stored.zip
 OPEN|site.webloc
 OPEN|holiday.jpg
-2026-12-25 20:00:46.348103-0600 HandyTools[43624:2574695] [multimodal] End MultimodalSanitizer sanitize with error: InferenceError::operationNotAllowed::Simulator is not supported
 OPEN|plan.odt
 OPEN|walk.pdf
 OPEN|locked.pdf
@@ -247,15 +248,14 @@ OPEN|camcorder.vob
 OPEN|half.pdf
 OPEN|fair.ics
 OPEN|scan.tiff
-2026-12-25 20:01:01.504155-0600 HandyTools[43624:2586758] [multimodal] End MultimodalSanitizer sanitize with error: InferenceError::operationNotAllowed::Simulator is not supported
 OPEN|photo-really-heic.jpg
-2026-12-25 20:01:02.202887-0600 HandyTools[43624:2578015] [multimodal] End MultimodalSanitizer sanitize with error: InferenceError::operationNotAllowed::Simulator is not supported
 OPEN|clip.mp4
+2026-12-25 22:15:16.507738-0600 HandyTools[3559:2954207] [multimodal] End MultimodalSanitizer sanitize with error: Operation was cancelled: Operation canceled::Operation canceled
 OPEN|z26-mp4-named.webm
 OPEN|z25-word-named-zip.zip
 OPEN|track.flac
 OPEN|old.bmp
-2026-12-25 20:01:06.170373-0600 HandyTools[43624:2578438] [multimodal] End MultimodalSanitizer sanitize with error: InferenceError::operationNotAllowed::Simulator is not supported
+2026-12-25 22:15:20.105761-0600 HandyTools[3559:2951079] [multimodal] End MultimodalSanitizer sanitize with error: InferenceError::operationNotAllowed::Simulator is not supported
 OPEN|phone.amr
 OPEN|odd.xyz
 OPEN|ringtone
@@ -264,7 +264,7 @@ OPEN|table.tsv
 OPEN|invoice.txt
 OPEN|mail.eml
 OPEN|party.gif
-2026-12-25 20:01:12.140032-0600 HandyTools[43624:2578014] [multimodal] End MultimodalSanitizer sanitize with error: InferenceError::operationNotAllowed::Simulator is not supported
+2026-12-25 22:15:26.190594-0600 HandyTools[3559:2955659] [multimodal] End MultimodalSanitizer sanitize with error: InferenceError::operationNotAllowed::Simulator is not supported
 OPEN|anna.vcf
 OPEN|oldplan-noend
 OPEN|z25-words-packed.zip
@@ -272,162 +272,161 @@ OPEN|clip.mov
 OPEN|oldplan.doc
 OPEN|song.mp3
 OPEN|picture.pdf
-2026-12-25 20:01:17.847235-0600 HandyTools[43624:2586757] [multimodal] End MultimodalSanitizer sanitize with error: InferenceError::operationNotAllowed::Simulator is not supported
 OPEN|talk
-SHOW|opened|151 of 152, most memory 368 MB
-Test Case '-[HandyToolsTests.WhatIsItPageTests testThePageOpensForEveryKindOfFile]' passed (118.825 seconds).
-Test Case '-[HandyToolsTests.WhatIsItPageTests testWhatAMessageHasInIt]' passed (0.182 seconds).
-Test Case '-[HandyToolsTests.WhatIsItPageTests testYesMakesItSureAtOnce]' passed (0.008 seconds).
+SHOW|opened|151 of 152, most memory 374 MB
+Test Case '-[HandyToolsTests.WhatIsItPageTests testThePageOpensForEveryKindOfFile]' passed (136.704 seconds).
+Test Case '-[HandyToolsTests.WhatIsItPageTests testWhatAMessageHasInIt]' passed (0.909 seconds).
+Test Case '-[HandyToolsTests.WhatIsItPageTests testYesMakesItSureAtOnce]' passed (0.052 seconds).
 SHOW|fifty at 900|10 held|-1 MB more
 SHOW|fifty at 900|20 held|-1 MB more
 SHOW|fifty at 900|30 held|-1 MB more
 SHOW|fifty at 900|40 held|0 MB more
 SHOW|fifty at 900|50 held|0 MB more
 SHOW|fifty at 2048|10 held|1 MB more
-SHOW|fifty at 2048|20 held|1 MB more
-SHOW|fifty at 2048|30 held|2 MB more
-SHOW|fifty at 2048|40 held|6 MB more
-SHOW|fifty at 2048|50 held|7 MB more
-Test Case '-[HandyToolsTests.WhatIsItPageTests testZFiftyPhotosAsBefore]' passed (3.329 seconds).
-	 Executed 11 tests, with 0 failures (0 unexpected) in 675.537 (675.545) seconds
-SCORE|newpage|addr1|ticket|false|0.405|ticket,address|chain-poster-to-event,chain-photo-words,tool-cards,tool-identify,tool-scan,tool-translate|false
-SCORE|newpage|addr2|address|true|0.884||chain-photo-words,tool-translate,chain-photo-listen,tool-scan|false
-SCORE|newpage|bill1|restaurant-bill|true|0.727||tool-billsplit,chain-receipt-run,tool-warranty,tool-scan,tool-translate,chain-photo-words|false
-SCORE|newpage|bill2|receipt|false|0.541|receipt,restaurant-bill|chain-receipt-run,tool-billsplit,tool-sorted,chain-photo-words,tool-warranty,tool-scan|true
-SCORE|newpage|bill3|restaurant-bill|true|0.956||tool-billsplit,chain-receipt-run,tool-warranty,tool-scan,tool-translate,chain-photo-words|true
-SCORE|newpage|bill4|medicine-label|false|0.209|medicine-label|tool-medreminder,chain-photo-words,tool-identify,tool-menu,chain-photo-listen,tool-translate|false
-SCORE|newpage|bill5|receipt|false|0.452|receipt,restaurant-bill|chain-receipt-run,tool-billsplit,tool-pricecheck,chain-photo-words,chain-poster-to-event,tool-warranty|false
-SCORE|newpage|bill6|restaurant-bill|true|0.962||tool-billsplit,chain-receipt-run,tool-warranty,tool-scan,tool-translate,chain-photo-words|true
-SCORE|newpage|book1|letter|false|0.315|letter,book-page|chain-photo-listen,chain-photo-words,tool-menu,tool-scan,tool-translate,tool-sorted|false
-SCORE|newpage|book2|writing|false|0.266|book-page|chain-photo-words,chain-photo-listen,tool-fixit,tool-pricecheck,tool-translate,tool-identify|false
-SCORE|newpage|book3|book-page|false|0.340|book-page,product|chain-photo-listen,tool-identify,chain-photo-words,tool-fixit,tool-pricecheck,tool-translate|false
-SCORE|newpage|book4|book-page|false|0.626|book-page|chain-photo-listen,chain-photo-words,tool-menu,tool-pdfform,tool-translate,tool-scan|false
-SCORE|newpage|card1|business-card|true|0.974||tool-cards,chain-photo-words,tool-translate,tool-scan|false
-SCORE|newpage|card2|business-card|true|0.952||tool-cards,chain-photo-words,tool-translate,tool-scan|false
-SCORE|newpage|card3|business-card|true|0.974||tool-cards,chain-photo-words,tool-translate,tool-scan|false
-SCORE|newpage|card4|business-card|false|0.729|business-card|tool-cards,tool-identify,chain-photo-words,tool-parksign,tool-pricecheck,tool-translate|false
-SCORE|newpage|card5|business-card|false|0.928|business-card|tool-cards,tool-identify,chain-poster-to-event,chain-photo-words,tool-pricecheck,tool-studio|false
-SCORE|newpage|chat1|chat|false|0.764|product,form|chain-photo-words,tool-identify,tool-pdfform,tool-translate,tool-pricecheck,tool-scan|false
-SCORE|newpage|chat2|chat|false|0.770|product,form|chain-photo-words,tool-identify,tool-pdfform,tool-translate,tool-pricecheck,tool-scan|false
-SCORE|newpage|chat3|chat|false|0.820|product,form|chain-photo-words,tool-identify,tool-pdfform,tool-parksign,tool-translate,tool-pricecheck|false
-SCORE|newpage|chat4|chat|false|0.765|product,form|chain-photo-words,tool-identify,tool-pdfform,tool-translate,tool-pricecheck,tool-scan|false
-SCORE|newpage|con1|contract|true|0.847||tool-terms,tool-pdfsign,tool-scan,chain-photo-listen,tool-translate,chain-photo-words|false
-SCORE|newpage|con2|contract|true|0.804||tool-terms,tool-pdfsign,tool-scan,chain-photo-listen,tool-translate,chain-photo-words|false
-SCORE|newpage|con3|writing|false|0.481|contract|chain-photo-words,tool-terms,tool-pdfform,tool-identify,tool-translate,tool-pdfsign|false
-SCORE|newpage|con4|contract|true|0.755||tool-terms,tool-pdfsign,tool-scan,chain-photo-listen,tool-translate,chain-photo-words|false
-SCORE|newpage|cv1|cv|true|0.679||tool-scan,chain-photo-words,tool-translate,tool-textstudio|false
-SCORE|newpage|cv2|business-card|false|0.482|business-card,cv|tool-cards,tool-scan,tool-vault,chain-photo-words,tool-pdfform,tool-translate|false
-SCORE|newpage|err1|error|false|0.717|product,price-tag|tool-fixit,tool-identify,chain-photo-words,tool-pricecheck,tool-translate,tool-studio|false
-SCORE|newpage|err2|error|false|0.897|product,form|tool-fixit,tool-identify,tool-pdfform,chain-photo-words,tool-pricecheck,tool-scan|false
-SCORE|newpage|err3|product|false|0.287|product|tool-identify,chain-photo-words,tool-translate,tool-pricecheck,tool-studio,chain-photo-listen|false
-SCORE|newpage|err4|error|false|0.691|product,whiteboard|tool-fixit,tool-identify,tool-planner,chain-photo-words,tool-pricecheck,tool-studio|false
-SCORE|newpage|exp1|expense-sheet|true|0.736||tool-datagrab,tool-scan,tool-sorted,chain-photo-words,tool-translate|true
-SCORE|newpage|exp2|expense-sheet|true|0.818||tool-datagrab,tool-scan,chain-photo-words,tool-translate|false
-SCORE|newpage|exp3|expense-sheet|false|0.569|expense-sheet,price-tag|tool-datagrab,tool-pricecheck,tool-identify,chain-photo-words,tool-scan,tool-studio|false
-SCORE|newpage|exp4|expense-sheet|false|0.422|expense-sheet,price-tag|tool-datagrab,tool-pricecheck,tool-identify,chain-photo-words,tool-scan,tool-studio|false
-SCORE|newpage|exp5|invoice|false|0.577|invoice,restaurant-bill|tool-sorted,tool-billsplit,chain-receipt-run,chain-photo-words,tool-warranty,tool-scan|true
-SCORE|newpage|food1|food-label|true|0.988||tool-translate,chain-photo-listen,tool-identify,chain-photo-words|false
-SCORE|newpage|food2|food-label|true|0.780||tool-translate,chain-photo-listen,tool-identify,chain-photo-words|false
-SCORE|newpage|food3|food-label|true|0.985||tool-translate,chain-photo-listen,tool-identify,chain-photo-words|false
-SCORE|newpage|food4|business-card|false|0.725|business-card|tool-cards,tool-translate,chain-photo-words,tool-identify,chain-photo-listen,tool-planner|false
-SCORE|newpage|form1|form|true|0.979||tool-pdfform,tool-scan,tool-pdfsign,tool-terms,tool-translate,chain-photo-listen|false
-SCORE|newpage|form2|form|true|0.963||tool-pdfform,tool-scan,tool-pdfsign,tool-terms,tool-translate,chain-photo-listen|false
-SCORE|newpage|form3|form|true|0.952||tool-pdfform,tool-scan,tool-pdfsign,tool-terms,tool-translate,chain-photo-listen|false
-SCORE|newpage|form4|form|true|0.974||tool-pdfform,tool-scan,tool-pdfsign,tool-terms,tool-translate,chain-photo-listen|false
-SCORE|newpage|hand1|business-card|false|0.429|business-card|tool-cards,chain-poster-to-event,chain-photo-words,tool-scan,tool-translate,tool-vault|false
-SCORE|newpage|hand2|product|false|0.124|product|tool-identify,tool-menu,tool-pricecheck,chain-photo-words,tool-cards,tool-translate|false
-SCORE|newpage|hand3|handwriting|false|0.307|handwriting,business-card|chain-photo-words,tool-cards,tool-planner,tool-pricecheck,chain-whiteboard-email,tool-identify|false
-SCORE|newpage|hand4|price-tag|false|0.347|price-tag,business-card|tool-pricecheck,tool-cards,chain-photo-words,tool-planner,tool-identify,chain-whiteboard-email|false
-SCORE|newpage|hand5|error|false|0.489|error|tool-fixit,chain-poster-to-event,tool-identify,chain-photo-words,tool-scan,tool-pricecheck|false
-SCORE|newpage|hw1|homework|true|0.856||tool-thinking,tool-scan,chain-photo-words,tool-translate|false
-SCORE|newpage|hw2|homework|true|0.658||tool-thinking,tool-scan,chain-photo-words,tool-translate|false
-SCORE|newpage|hw3|homework|true|0.790||tool-thinking,tool-scan,chain-photo-words,tool-translate|false
-SCORE|newpage|hw4|homework|true|0.861||tool-thinking,tool-scan,chain-photo-words,tool-translate|false
+SHOW|fifty at 2048|20 held|2 MB more
+SHOW|fifty at 2048|30 held|5 MB more
+SHOW|fifty at 2048|40 held|10 MB more
+SHOW|fifty at 2048|50 held|12 MB more
+Test Case '-[HandyToolsTests.WhatIsItPageTests testZFiftyPhotosAsBefore]' passed (3.922 seconds).
+	 Executed 11 tests, with 0 failures (0 unexpected) in 755.165 (755.210) seconds
+SCORE|newpage|addr1|ticket|false|0.378|ticket,address|chain-poster-to-event,chain-photo-words,tool-identify,tool-pricecheck,tool-scan,tool-translate|false
+SCORE|newpage|addr2|address|true|0.879||chain-photo-words,tool-translate,chain-photo-listen,tool-scan|false
+SCORE|newpage|bill1|restaurant-bill|false|0.645|restaurant-bill,receipt|tool-billsplit,chain-receipt-run,tool-identify,chain-photo-words,tool-pricecheck,tool-warranty|false
+SCORE|newpage|bill2|receipt|false|0.649|receipt,restaurant-bill|chain-receipt-run,tool-billsplit,tool-sorted,chain-photo-words,tool-warranty,tool-scan|true
+SCORE|newpage|bill3|restaurant-bill|true|0.905||tool-billsplit,chain-receipt-run,tool-warranty,tool-scan,tool-translate,chain-photo-words|true
+SCORE|newpage|bill4|medicine-label|false|0.212|medicine-label|tool-medreminder,chain-photo-words,tool-identify,chain-poster-to-event,chain-photo-listen,tool-translate|false
+SCORE|newpage|bill5|receipt|false|0.530|receipt,price-tag|chain-receipt-run,tool-pricecheck,tool-billsplit,chain-photo-words,chain-poster-to-event,tool-warranty|false
+SCORE|newpage|bill6|restaurant-bill|true|0.897||tool-billsplit,chain-receipt-run,tool-warranty,tool-scan,tool-translate,chain-photo-words|true
+SCORE|newpage|book1|book-page|false|0.430|book-page|chain-photo-listen,chain-photo-words,tool-pdfform,tool-scan,tool-translate,tool-pdfsign|false
+SCORE|newpage|book2|book-page|false|0.215|book-page|chain-photo-listen,chain-photo-words,tool-fixit,tool-identify,tool-translate,tool-pricecheck|false
+SCORE|newpage|book3|book-page|false|0.683|book-page|chain-photo-listen,tool-identify,tool-pricecheck,chain-photo-words,tool-parksign,tool-translate|false
+SCORE|newpage|book4|book-page|false|0.481|book-page|chain-photo-listen,chain-photo-words,tool-menu,tool-pdfform,tool-translate,tool-scan|false
+SCORE|newpage|card1|business-card|true|0.987||tool-cards,chain-photo-words,tool-translate,tool-scan|false
+SCORE|newpage|card2|business-card|true|0.972||tool-cards,chain-photo-words,tool-translate,tool-scan|false
+SCORE|newpage|card3|business-card|true|0.987||tool-cards,chain-photo-words,tool-translate,tool-scan|false
+SCORE|newpage|card4|business-card|false|0.773|business-card|tool-cards,tool-identify,tool-parksign,chain-photo-words,tool-pricecheck,tool-translate|false
+SCORE|newpage|card5|business-card|true|0.959||tool-cards,chain-photo-words,tool-translate,tool-scan|false
+SCORE|newpage|chat1|chat|false|0.808|product,form|chain-photo-words,tool-identify,tool-pdfform,tool-translate,tool-pricecheck,tool-scan|false
+SCORE|newpage|chat2|chat|false|0.810|product,form|chain-photo-words,tool-identify,tool-pdfform,tool-translate,tool-pricecheck,tool-scan|false
+SCORE|newpage|chat3|chat|false|0.845|product,form|chain-photo-words,tool-identify,tool-pdfform,tool-translate,tool-pricecheck,tool-scan|false
+SCORE|newpage|chat4|chat|false|0.805|product,form|chain-photo-words,tool-identify,tool-pdfform,tool-translate,tool-pricecheck,tool-scan|false
+SCORE|newpage|con1|contract|true|0.857||tool-terms,tool-pdfsign,tool-scan,chain-photo-listen,tool-translate,chain-photo-words|false
+SCORE|newpage|con2|contract|true|0.734||tool-terms,tool-pdfsign,tool-scan,chain-photo-listen,tool-translate,chain-photo-words|false
+SCORE|newpage|con3|contract|false|0.313|contract,form|tool-terms,chain-photo-words,tool-pdfform,tool-menu,tool-pdfsign,tool-translate|false
+SCORE|newpage|con4|contract|true|0.744||tool-terms,tool-pdfsign,tool-scan,chain-photo-listen,tool-translate,chain-photo-words|false
+SCORE|newpage|cv1|cv|false|0.571|cv,business-card|tool-scan,tool-cards,tool-pdfform,chain-photo-words,tool-menu,tool-translate|false
+SCORE|newpage|cv2|business-card|false|0.865|business-card|tool-cards,tool-scan,tool-identify,chain-photo-words,tool-pricecheck,tool-studio|false
+SCORE|newpage|err1|error|false|0.740|product,slides|tool-fixit,tool-identify,chain-photo-words,tool-pricecheck,tool-studio,tool-translate|false
+SCORE|newpage|err2|error|false|0.885|product,form|tool-fixit,tool-identify,tool-pdfform,chain-photo-words,tool-pricecheck,tool-scan|false
+SCORE|newpage|err3|product|false|0.250|product|tool-identify,chain-photo-words,chain-poster-to-event,tool-pricecheck,tool-studio,tool-translate|false
+SCORE|newpage|err4|error|false|0.616|error|tool-fixit,tool-identify,chain-photo-words,tool-parksign,tool-pricecheck,tool-scan|false
+SCORE|newpage|exp1|expense-sheet|true|0.676||tool-datagrab,tool-scan,tool-sorted,chain-photo-words,tool-translate|true
+SCORE|newpage|exp2|expense-sheet|true|0.781||tool-datagrab,tool-scan,chain-photo-words,tool-translate|false
+SCORE|newpage|exp3|price-tag|false|0.483|price-tag,expense-sheet|tool-pricecheck,tool-datagrab,tool-identify,chain-photo-words,tool-scan,tool-studio|false
+SCORE|newpage|exp4|expense-sheet|false|0.416|expense-sheet,price-tag|tool-datagrab,tool-pricecheck,tool-identify,chain-photo-words,tool-scan,tool-studio|false
+SCORE|newpage|exp5|invoice|false|0.599|invoice|tool-sorted,chain-receipt-run,tool-billsplit,chain-photo-words,tool-warranty,tool-scan|true
+SCORE|newpage|food1|food-label|true|0.983||tool-translate,chain-photo-listen,tool-identify,chain-photo-words|false
+SCORE|newpage|food2|food-label|false|0.615|food-label,ticket|tool-translate,chain-poster-to-event,tool-identify,chain-photo-words,chain-photo-listen,tool-scan|false
+SCORE|newpage|food3|food-label|true|0.978||tool-translate,chain-photo-listen,tool-identify,chain-photo-words|false
+SCORE|newpage|food4|business-card|false|0.821|business-card|tool-cards,tool-translate,chain-photo-words,chain-poster-to-event,chain-photo-listen,tool-planner|false
+SCORE|newpage|form1|form|true|0.983||tool-pdfform,tool-scan,tool-pdfsign,tool-terms,tool-translate,chain-photo-listen|false
+SCORE|newpage|form2|form|true|0.969||tool-pdfform,tool-scan,tool-pdfsign,tool-terms,tool-translate,chain-photo-listen|false
+SCORE|newpage|form3|form|true|0.959||tool-pdfform,tool-scan,tool-pdfsign,tool-terms,tool-translate,chain-photo-listen|false
+SCORE|newpage|form4|form|true|0.978||tool-pdfform,tool-scan,tool-pdfsign,tool-terms,tool-translate,chain-photo-listen|false
+SCORE|newpage|hand1|business-card|false|0.518|business-card|tool-cards,chain-poster-to-event,chain-photo-words,tool-scan,tool-translate,tool-vault|false
+SCORE|newpage|hand2|menu|false|0.133|menu|tool-menu,tool-cards,tool-identify,chain-photo-words,tool-translate,tool-pricecheck|false
+SCORE|newpage|hand3|handwriting|false|0.357|handwriting,business-card|chain-photo-words,tool-cards,tool-planner,tool-pricecheck,chain-whiteboard-email,tool-identify|false
+SCORE|newpage|hand4|price-tag|false|0.268|price-tag,handwriting|tool-pricecheck,chain-photo-words,tool-cards,tool-planner,tool-identify,chain-whiteboard-email|false
+SCORE|newpage|hand5|error|false|0.371|error,ticket|tool-fixit,chain-poster-to-event,tool-identify,chain-photo-words,tool-scan,tool-pricecheck|false
+SCORE|newpage|hw1|homework|true|0.832||tool-thinking,tool-scan,chain-photo-words,tool-translate|false
+SCORE|newpage|hw2|homework|false|0.627|homework|tool-thinking,tool-identify,chain-photo-words,tool-scan,tool-pricecheck,tool-planner|false
+SCORE|newpage|hw3|homework|true|0.779||tool-thinking,tool-scan,chain-photo-words,tool-translate|false
+SCORE|newpage|hw4|homework|true|0.841||tool-thinking,tool-scan,chain-photo-words,tool-translate|false
 SCORE|newpage|id1|id|true|0.990||tool-vault,tool-scan,tool-scrub,chain-photo-words|false
-SCORE|newpage|id2|id|true|0.794||tool-vault,tool-scan,tool-scrub,chain-photo-words|false
-SCORE|newpage|id3|id|true|0.820||tool-vault,tool-scan,tool-scrub,chain-photo-words|false
-SCORE|newpage|id4|ticket|false|0.446|ticket,price-tag|chain-poster-to-event,tool-pricecheck,tool-sorted,chain-photo-words,tool-vault,tool-scan|false
-SCORE|newpage|inv1|invoice|true|0.993||tool-sorted,chain-receipt-run,tool-scan,tool-datagrab,tool-pdfsign,tool-translate|true
-SCORE|newpage|inv2|invoice|true|0.990||tool-sorted,chain-receipt-run,tool-scan,tool-datagrab,tool-pdfsign,tool-translate|true
-SCORE|newpage|inv3|invoice|true|0.989||tool-sorted,chain-receipt-run,tool-scan,tool-datagrab,tool-pdfsign,tool-translate|true
-SCORE|newpage|inv4|invoice|true|0.992||tool-sorted,chain-receipt-run,tool-scan,tool-datagrab,tool-pdfsign,tool-translate|true
-SCORE|newpage|let1|letter|true|0.768||chain-photo-listen,tool-scan,tool-translate,chain-photo-words,tool-sorted,tool-shield|false
-SCORE|newpage|let2|letter|false|0.496|letter|chain-photo-listen,tool-menu,tool-terms,chain-photo-words,tool-fixit,tool-scan|false
-SCORE|newpage|let3|letter|false|0.401|letter|chain-photo-listen,chain-photo-words,tool-identify,tool-pdfform,tool-scan,tool-translate|false
-SCORE|newpage|let4|letter|true|0.718||chain-photo-listen,tool-scan,tool-translate,chain-photo-words,tool-sorted,tool-shield|false
-SCORE|newpage|look1|receipt|true|0.995||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-datagrab,tool-translate|true
-SCORE|newpage|look2|menu|false|0.564|menu,receipt|tool-menu,chain-receipt-run,tool-billsplit,chain-photo-words,tool-identify,tool-translate|false
-SCORE|newpage|look3|invoice|true|0.984||tool-sorted,chain-receipt-run,tool-scan,tool-datagrab,tool-pdfsign,tool-translate|true
-SCORE|newpage|look4|expense-sheet|true|0.852||tool-datagrab,tool-scan,chain-photo-words,tool-translate|false
-SCORE|newpage|look5|receipt|true|0.985||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-datagrab,tool-translate|true
-SCORE|newpage|look6|bill|true|0.912||tool-sorted,tool-scan,chain-receipt-run,tool-translate,chain-photo-listen,tool-shield|false
-SCORE|newpage|look7|invoice|false|0.191|invoice,expense-sheet|tool-sorted,tool-datagrab,chain-poster-to-event,chain-photo-words,chain-receipt-run,tool-scan|false
-SCORE|newpage|mail1|email|false|0.794|product,form|tool-textstudio,tool-identify,tool-pdfform,chain-photo-words,tool-pricecheck,tool-scan|false
-SCORE|newpage|mail2|email|false|0.779|product,form|tool-textstudio,tool-identify,chain-photo-words,tool-pricecheck,tool-translate,tool-studio|false
-SCORE|newpage|mail3|email|false|0.774|product,form|tool-textstudio,tool-identify,tool-pdfform,chain-photo-words,tool-pricecheck,tool-scan|false
-SCORE|newpage|mail4|email|false|0.547|email|tool-textstudio,chain-photo-listen,chain-photo-words,tool-pdfform,tool-scan,tool-translate|false
-SCORE|newpage|med1|medicine-label|false|0.939|medicine-label|tool-medreminder,tool-menu,tool-translate,chain-photo-words,chain-photo-listen,tool-identify|false
-SCORE|newpage|med2|medicine-label|true|0.972||tool-medreminder,chain-photo-listen,tool-translate,tool-identify,chain-photo-words|false
-SCORE|newpage|med3|medicine-label|true|0.979||tool-medreminder,chain-photo-listen,tool-translate,tool-identify,chain-photo-words|false
-SCORE|newpage|med4|medicine-label|false|0.918|medicine-label|tool-medreminder,tool-menu,tool-translate,chain-photo-words,chain-photo-listen,tool-identify|false
-SCORE|newpage|menu1|menu|true|0.980||tool-menu,tool-translate,chain-photo-listen,chain-photo-words|false
-SCORE|newpage|menu2|menu|false|0.642|menu|tool-menu,chain-photo-words,chain-poster-to-event,tool-sorted,tool-translate,tool-scan|false
-SCORE|newpage|menu3|menu|false|0.854|menu|tool-menu,tool-identify,tool-planner,chain-photo-words,tool-translate,tool-pricecheck|false
-SCORE|newpage|menu4|menu|false|0.404|menu|tool-menu,chain-photo-words,tool-identify,tool-pricecheck,tool-translate,chain-photo-listen|false
-SCORE|newpage|menu5|menu|false|0.864|menu|tool-menu,tool-identify,tool-sorted,chain-photo-words,tool-translate,tool-pricecheck|false
-SCORE|newpage|menu6|ticket|false|0.618|ticket|chain-poster-to-event,chain-photo-words,tool-vault,tool-pricecheck,tool-scan,tool-translate|false
-SCORE|newpage|park1|parking-sign|false|0.816|parking-sign|tool-parksign,tool-identify,tool-pricecheck,chain-photo-words,chain-poster-to-event,tool-translate|false
-SCORE|newpage|park2|parking-sign|false|0.887|parking-sign|tool-parksign,tool-identify,tool-pricecheck,chain-photo-words,tool-translate,tool-studio|false
-SCORE|newpage|park3|parking-sign|false|0.840|parking-sign|tool-parksign,tool-identify,tool-pricecheck,chain-photo-words,chain-poster-to-event,tool-translate|false
-SCORE|newpage|park4|parking-sign|false|0.660|parking-sign|tool-parksign,tool-identify,tool-pricecheck,chain-photo-words,tool-translate,tool-studio|false
-SCORE|newpage|post1|poster|false|0.855|poster|chain-poster-to-event,tool-identify,tool-parksign,chain-photo-words,tool-translate,tool-scan|false
-SCORE|newpage|post2|ticket|false|0.452|ticket,poster|chain-poster-to-event,tool-parksign,tool-identify,chain-photo-words,tool-scan,tool-translate|false
-SCORE|newpage|post3|poster|false|0.636|poster|chain-poster-to-event,tool-identify,tool-cards,chain-photo-words,tool-translate,tool-pricecheck|false
-SCORE|newpage|post4|poster|false|0.535|poster,ticket|chain-poster-to-event,tool-identify,tool-pricecheck,chain-photo-words,tool-translate,tool-scan|false
-SCORE|newpage|post5|parking-sign|false|0.749|parking-sign|tool-parksign,tool-identify,chain-poster-to-event,chain-photo-words,tool-translate,tool-pricecheck|false
-SCORE|newpage|price1|price-tag|false|0.470|price-tag,ticket|tool-pricecheck,chain-poster-to-event,tool-identify,chain-photo-words,chain-photo-listen,tool-scan|false
-SCORE|newpage|price2|price-tag|true|0.950||tool-pricecheck,tool-identify,tool-translate,chain-photo-words|false
-SCORE|newpage|price3|price-tag|false|0.783|price-tag|tool-pricecheck,tool-identify,chain-poster-to-event,chain-photo-words,chain-photo-listen,tool-scan|false
-SCORE|newpage|price4|price-tag|false|0.462|price-tag,product|tool-pricecheck,tool-identify,chain-poster-to-event,tool-cards,tool-scan,chain-photo-words|false
-SCORE|newpage|qr1|qr|true|0.850||tool-qrwifi,tool-shield,tool-identify,chain-photo-words|false
-SCORE|newpage|qr2|qr|true|0.864||tool-qrwifi,tool-shield,tool-identify,chain-photo-words|false
-SCORE|newpage|qr3|animal|false|0.382|animal,food|tool-sticker,tool-identify,tool-studio,tool-scrub,tool-meme,tool-collage|false
-SCORE|newpage|rec1|receipt|true|0.993||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-datagrab,tool-translate|true
-SCORE|newpage|rec2|receipt|true|0.974||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-datagrab,tool-translate|true
-SCORE|newpage|rec3|receipt|true|0.995||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-datagrab,tool-translate|true
-SCORE|newpage|rec4|receipt|true|0.961||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-datagrab,tool-translate|true
-SCORE|newpage|rec5|price-tag|false|0.417|price-tag,ticket|tool-pricecheck,chain-poster-to-event,chain-receipt-run,chain-photo-words,tool-identify,tool-scan|false
-SCORE|newpage|rec6|receipt|true|0.837||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-datagrab,tool-translate|false
-SCORE|newpage|rec7|receipt|true|0.987||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-datagrab,tool-translate|false
-SCORE|newpage|recipe1|recipe|true|0.897||tool-planner,chain-photo-words,tool-translate,chain-photo-listen,tool-scan|false
-SCORE|newpage|recipe2|recipe|false|0.183|recipe,ticket|tool-planner,chain-poster-to-event,tool-medreminder,chain-photo-words,tool-menu,tool-scan|false
+SCORE|newpage|id2|business-card|false|0.705|business-card|tool-cards,tool-vault,tool-identify,chain-photo-words,tool-scan,tool-pricecheck|false
+SCORE|newpage|id3|id|false|0.635|id,business-card|tool-vault,tool-cards,tool-menu,chain-photo-words,chain-poster-to-event,tool-scan|false
+SCORE|newpage|id4|ticket|false|0.519|ticket,price-tag|chain-poster-to-event,tool-pricecheck,tool-sorted,chain-photo-words,tool-identify,tool-scan|false
+SCORE|newpage|inv1|invoice|true|0.990||tool-sorted,chain-receipt-run,tool-scan,tool-datagrab,tool-pdfsign,tool-translate|true
+SCORE|newpage|inv2|invoice|true|0.986||tool-sorted,chain-receipt-run,tool-scan,tool-datagrab,tool-pdfsign,tool-translate|true
+SCORE|newpage|inv3|invoice|true|0.985||tool-sorted,chain-receipt-run,tool-scan,tool-datagrab,tool-pdfsign,tool-translate|true
+SCORE|newpage|inv4|invoice|true|0.988||tool-sorted,chain-receipt-run,tool-scan,tool-datagrab,tool-pdfsign,tool-translate|true
+SCORE|newpage|let1|letter|true|0.791||chain-photo-listen,tool-scan,tool-translate,chain-photo-words,tool-sorted,tool-shield|false
+SCORE|newpage|let2|letter|false|0.513|letter|chain-photo-listen,tool-menu,tool-terms,chain-photo-words,tool-fixit,tool-scan|false
+SCORE|newpage|let3|letter|false|0.275|letter|chain-photo-listen,chain-photo-words,tool-identify,tool-pdfform,tool-scan,tool-translate|false
+SCORE|newpage|let4|letter|true|0.687||chain-photo-listen,tool-scan,tool-translate,chain-photo-words,tool-sorted,tool-shield|false
+SCORE|newpage|look1|receipt|true|0.992||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-datagrab,tool-translate|true
+SCORE|newpage|look2|menu|false|0.526|menu,receipt|tool-menu,chain-receipt-run,tool-billsplit,chain-photo-words,tool-datagrab,tool-translate|false
+SCORE|newpage|look3|invoice|true|0.980||tool-sorted,chain-receipt-run,tool-scan,tool-datagrab,tool-pdfsign,tool-translate|true
+SCORE|newpage|look4|expense-sheet|true|0.837||tool-datagrab,tool-scan,chain-photo-words,tool-translate|false
+SCORE|newpage|look5|receipt|true|0.973||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-datagrab,tool-translate|true
+SCORE|newpage|look6|bill|true|0.916||tool-sorted,tool-scan,chain-receipt-run,tool-translate,chain-photo-listen,tool-shield|false
+SCORE|newpage|look7|invoice|false|0.233|invoice,expense-sheet|tool-sorted,tool-datagrab,chain-poster-to-event,chain-photo-words,chain-receipt-run,tool-scan|false
+SCORE|newpage|mail1|email|false|0.793|form,product|tool-textstudio,tool-pdfform,tool-identify,chain-photo-words,tool-scan,tool-pricecheck|false
+SCORE|newpage|mail2|email|false|0.764|product,ticket|tool-textstudio,chain-photo-words,tool-identify,chain-poster-to-event,tool-translate,tool-pricecheck|false
+SCORE|newpage|mail3|email|false|0.733|form,product|tool-textstudio,tool-pdfform,tool-identify,chain-photo-words,tool-scan,tool-pricecheck|false
+SCORE|newpage|mail4|email|false|0.371|email,letter|tool-textstudio,chain-photo-listen,chain-photo-words,tool-pdfform,tool-scan,tool-translate|false
+SCORE|newpage|med1|medicine-label|false|0.941|medicine-label|tool-medreminder,tool-menu,tool-translate,chain-photo-words,chain-photo-listen,tool-planner|false
+SCORE|newpage|med2|medicine-label|true|0.976||tool-medreminder,chain-photo-listen,tool-translate,tool-identify,chain-photo-words|false
+SCORE|newpage|med3|medicine-label|true|0.981||tool-medreminder,chain-photo-listen,tool-translate,tool-identify,chain-photo-words|false
+SCORE|newpage|med4|medicine-label|false|0.928|medicine-label|tool-medreminder,tool-menu,tool-translate,chain-photo-words,chain-photo-listen,tool-identify|false
+SCORE|newpage|menu1|menu|true|0.988||tool-menu,tool-translate,chain-photo-listen,chain-photo-words|false
+SCORE|newpage|menu2|menu|false|0.540|menu|tool-menu,chain-poster-to-event,tool-sorted,chain-photo-words,tool-pdfform,tool-translate|false
+SCORE|newpage|menu3|menu|false|0.913|menu|tool-menu,tool-identify,tool-planner,chain-photo-words,tool-translate,tool-pricecheck|false
+SCORE|newpage|menu4|writing|false|0.454|menu|chain-photo-words,tool-menu,tool-identify,tool-pdfform,tool-translate,tool-pricecheck|false
+SCORE|newpage|menu5|menu|false|0.849|menu|tool-menu,tool-sorted,tool-identify,chain-photo-words,tool-translate,tool-scan|false
+SCORE|newpage|menu6|ticket|false|0.405|ticket|chain-poster-to-event,chain-photo-words,tool-vault,tool-pricecheck,tool-scan,tool-translate|false
+SCORE|newpage|park1|parking-sign|false|0.840|parking-sign|tool-parksign,tool-identify,tool-pricecheck,chain-photo-words,tool-translate,tool-studio|false
+SCORE|newpage|park2|parking-sign|false|0.900|parking-sign|tool-parksign,tool-identify,tool-pricecheck,chain-photo-words,tool-translate,tool-studio|false
+SCORE|newpage|park3|parking-sign|false|0.861|parking-sign|tool-parksign,tool-identify,tool-pricecheck,chain-photo-words,chain-poster-to-event,tool-translate|false
+SCORE|newpage|park4|parking-sign|false|0.669|parking-sign|tool-parksign,tool-identify,tool-pricecheck,chain-photo-words,tool-translate,tool-studio|false
+SCORE|newpage|post1|poster|false|0.812|poster|chain-poster-to-event,tool-identify,tool-parksign,chain-photo-words,tool-translate,tool-scan|false
+SCORE|newpage|post2|ticket|false|0.568|ticket|chain-poster-to-event,tool-parksign,tool-identify,chain-photo-words,tool-scan,tool-translate|false
+SCORE|newpage|post3|poster|false|0.553|poster|chain-poster-to-event,tool-identify,tool-translate,chain-photo-words,tool-pricecheck,tool-scan|false
+SCORE|newpage|post4|poster|false|0.463|poster,ticket|chain-poster-to-event,tool-identify,tool-pricecheck,chain-photo-words,tool-translate,tool-scan|false
+SCORE|newpage|post5|parking-sign|false|0.798|parking-sign|tool-parksign,tool-identify,chain-poster-to-event,chain-photo-words,tool-translate,tool-pricecheck|false
+SCORE|newpage|price1|price-tag|false|0.509|price-tag,ticket|tool-pricecheck,chain-poster-to-event,tool-identify,chain-photo-words,chain-photo-listen,tool-scan|false
+SCORE|newpage|price2|price-tag|false|0.913|price-tag|tool-pricecheck,tool-identify,tool-planner,chain-photo-words,chain-whiteboard-email,tool-translate|false
+SCORE|newpage|price3|price-tag|false|0.657|price-tag|tool-pricecheck,tool-identify,chain-poster-to-event,chain-photo-words,chain-photo-listen,tool-scan|false
+SCORE|newpage|price4|price-tag|false|0.387|price-tag,product|tool-pricecheck,tool-identify,chain-poster-to-event,tool-cards,tool-scan,chain-photo-words|false
+SCORE|newpage|qr1|qr|true|0.828||tool-qrwifi,tool-shield,tool-identify,chain-photo-words|false
+SCORE|newpage|qr2|qr|true|0.850||tool-qrwifi,tool-shield,tool-identify,chain-photo-words|false
+SCORE|newpage|qr3|animal|false|0.409|animal,food|tool-sticker,tool-identify,tool-studio,tool-scrub,tool-meme,tool-collage|false
+SCORE|newpage|rec1|receipt|true|0.991||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-datagrab,tool-translate|true
+SCORE|newpage|rec2|receipt|true|0.968||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-datagrab,tool-translate|true
+SCORE|newpage|rec3|receipt|true|0.994||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-datagrab,tool-translate|true
+SCORE|newpage|rec4|receipt|true|0.938||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-datagrab,tool-translate|true
+SCORE|newpage|rec5|price-tag|false|0.460|price-tag,ticket|tool-pricecheck,chain-poster-to-event,chain-receipt-run,chain-photo-words,tool-identify,tool-scan|false
+SCORE|newpage|rec6|receipt|true|0.786||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-datagrab,tool-translate|false
+SCORE|newpage|rec7|receipt|true|0.979||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-datagrab,tool-translate|false
+SCORE|newpage|recipe1|recipe|true|0.884||tool-planner,chain-photo-words,tool-translate,chain-photo-listen,tool-scan|false
+SCORE|newpage|recipe2|ticket|false|0.203|ticket|chain-poster-to-event,tool-menu,tool-medreminder,chain-photo-words,tool-pricecheck,tool-scan|false
 SCORE|newpage|scam1|scam-like|true|0.950||tool-shield,chain-photo-words,tool-scrub,tool-translate|false
 SCORE|newpage|scam2|scam-like|true|0.950||tool-shield,chain-photo-words,tool-scrub,tool-translate|false
 SCORE|newpage|scam3|scam-like|true|0.950||tool-shield,chain-photo-words,tool-scrub,tool-translate|false
 SCORE|newpage|scam4|scam-like|true|0.950||tool-shield,chain-photo-words,tool-textstudio,tool-scrub,tool-translate|false
-SCORE|newpage|slide1|slides|false|0.799|slides|chain-photo-words,tool-pricecheck,tool-identify,tool-scan,tool-translate,chain-photo-sell|false
-SCORE|newpage|slide2|slides|false|0.522|slides,business-card|chain-photo-words,tool-cards,tool-identify,tool-scan,tool-pricecheck,tool-translate|false
-SCORE|newpage|stat1|statement|true|0.797||tool-subfinder,tool-datagrab,tool-vault,tool-scrub,tool-scan,tool-sorted|false
-SCORE|newpage|stat2|statement|true|0.814||tool-subfinder,tool-datagrab,tool-vault,tool-scrub,tool-scan,tool-sorted|false
-SCORE|newpage|stat3|statement|true|0.815||tool-subfinder,tool-datagrab,tool-vault,tool-scrub,tool-scan,tool-sorted|false
-SCORE|newpage|stat4|statement|false|0.400|statement,receipt|tool-subfinder,chain-receipt-run,tool-billsplit,chain-photo-words,tool-identify,tool-datagrab|false
-SCORE|newpage|tick1|ticket|true|0.959||chain-poster-to-event,tool-scan,tool-vault,tool-qrwifi,chain-photo-words,tool-datagrab|false
-SCORE|newpage|tick2|ticket|true|0.968||chain-poster-to-event,tool-scan,tool-vault,tool-qrwifi,chain-photo-words,tool-datagrab|false
-SCORE|newpage|tick3|ticket|false|0.866|ticket|chain-poster-to-event,tool-qrwifi,tool-identify,chain-photo-words,tool-pricecheck,tool-scan|false
-SCORE|newpage|tick4|ticket|true|0.974||chain-poster-to-event,tool-scan,tool-vault,tool-qrwifi,chain-photo-words,tool-datagrab|false
-SCORE|newpage|time1|timetable|true|0.888||tool-planner,tool-datagrab,chain-poster-to-event,tool-scan,chain-photo-words|false
-SCORE|newpage|time2|timetable|true|0.755||tool-planner,tool-datagrab,chain-poster-to-event,tool-scan,chain-photo-words|false
-SCORE|newpage|time3|timetable|true|0.884||tool-planner,tool-datagrab,chain-poster-to-event,tool-scan,chain-photo-words|false
-SCORE|newpage|time4|timetable|true|0.933||tool-planner,tool-datagrab,chain-poster-to-event,tool-scan,chain-photo-words|false
-SCORE|newpage|util1|bill|true|0.927||tool-sorted,tool-scan,chain-receipt-run,tool-translate,chain-photo-listen,tool-shield|false
-SCORE|newpage|util2|bill|true|0.948||tool-sorted,tool-scan,chain-receipt-run,tool-translate,chain-photo-listen,tool-shield|true
-SCORE|newpage|util3|bill|true|0.653||tool-sorted,tool-scan,chain-receipt-run,tool-translate,chain-photo-listen,tool-shield|true
-SCORE|newpage|util4|bill|true|0.924||tool-sorted,tool-scan,chain-receipt-run,tool-translate,chain-photo-listen,tool-shield|false
-SCORE|newpage|util5|bill|true|0.851||tool-sorted,tool-scan,chain-receipt-run,tool-translate,chain-photo-listen,tool-shield|false
-SCORE|newpage|wb1|slides|false|0.375|slides,business-card|chain-photo-words,tool-cards,tool-pricecheck,tool-planner,tool-scan,tool-identify|false
-SCORE|newpage|wb2|medicine-label|false|0.298|medicine-label,product|tool-medreminder,tool-identify,tool-parksign,chain-photo-words,tool-cards,chain-photo-listen|false
-SCORE|newpage|wb3|slides|false|0.179|slides|chain-photo-words,tool-identify,tool-cards,tool-scan,tool-pricecheck,tool-translate|false
-SCORE|newpage|wb4|writing|false|0.176|whiteboard|chain-photo-words,tool-planner,tool-identify,tool-pricecheck,tool-translate,chain-whiteboard-email|false
+SCORE|newpage|slide1|slides|false|0.848|slides|chain-photo-words,tool-pricecheck,tool-identify,tool-cards,tool-scan,tool-translate|false
+SCORE|newpage|slide2|slides|false|0.478|slides,business-card|chain-photo-words,tool-cards,tool-identify,tool-scan,tool-pricecheck,tool-translate|false
+SCORE|newpage|stat1|statement|true|0.676||tool-subfinder,tool-datagrab,tool-vault,tool-scrub,tool-scan,tool-sorted|false
+SCORE|newpage|stat2|statement|true|0.689||tool-subfinder,tool-datagrab,tool-vault,tool-scrub,tool-scan,tool-sorted|false
+SCORE|newpage|stat3|statement|true|0.777||tool-subfinder,tool-datagrab,tool-vault,tool-scrub,tool-scan,tool-sorted|false
+SCORE|newpage|stat4|statement|false|0.459|statement|tool-subfinder,chain-receipt-run,tool-identify,chain-photo-words,tool-billsplit,tool-datagrab|false
+SCORE|newpage|tick1|ticket|true|0.956||chain-poster-to-event,tool-scan,tool-vault,tool-qrwifi,chain-photo-words,tool-datagrab|false
+SCORE|newpage|tick2|ticket|true|0.962||chain-poster-to-event,tool-scan,tool-vault,tool-qrwifi,chain-photo-words,tool-datagrab|false
+SCORE|newpage|tick3|ticket|false|0.841|ticket|chain-poster-to-event,tool-qrwifi,tool-identify,chain-photo-words,tool-pdfform,tool-scan|false
+SCORE|newpage|tick4|ticket|true|0.981||chain-poster-to-event,tool-scan,tool-vault,tool-qrwifi,chain-photo-words,tool-datagrab|false
+SCORE|newpage|time1|timetable|true|0.879||tool-planner,tool-datagrab,chain-poster-to-event,tool-scan,chain-photo-words|false
+SCORE|newpage|time2|timetable|true|0.741||tool-planner,tool-datagrab,chain-poster-to-event,tool-scan,chain-photo-words|false
+SCORE|newpage|time3|timetable|true|0.876||tool-planner,tool-datagrab,chain-poster-to-event,tool-scan,chain-photo-words|false
+SCORE|newpage|time4|timetable|true|0.922||tool-planner,tool-datagrab,chain-poster-to-event,tool-scan,chain-photo-words|false
+SCORE|newpage|util1|bill|true|0.933||tool-sorted,tool-scan,chain-receipt-run,tool-translate,chain-photo-listen,tool-shield|false
+SCORE|newpage|util2|bill|true|0.899||tool-sorted,tool-scan,chain-receipt-run,tool-translate,chain-photo-listen,tool-shield|true
+SCORE|newpage|util3|bill|false|0.618|bill|tool-sorted,chain-receipt-run,tool-billsplit,chain-photo-words,tool-scan,tool-warranty|true
+SCORE|newpage|util4|bill|true|0.923||tool-sorted,tool-scan,chain-receipt-run,tool-translate,chain-photo-listen,tool-shield|false
+SCORE|newpage|util5|bill|true|0.821||tool-sorted,tool-scan,chain-receipt-run,tool-translate,chain-photo-listen,tool-shield|false
+SCORE|newpage|wb1|slides|false|0.326|slides,business-card|chain-photo-words,tool-cards,tool-pricecheck,tool-planner,tool-scan,tool-identify|false
+SCORE|newpage|wb2|medicine-label|false|0.581|medicine-label|tool-medreminder,tool-identify,tool-parksign,chain-photo-words,chain-photo-listen,tool-pricecheck|false
+SCORE|newpage|wb3|slides|false|0.157|slides,business-card|chain-photo-words,tool-cards,tool-identify,tool-pricecheck,tool-scan,tool-translate|false
+SCORE|newpage|wb4|writing|false|0.221|whiteboard,handwriting|chain-photo-words,tool-planner,tool-identify,tool-translate,chain-whiteboard-email,tool-pricecheck|false
 SCORE|newfile|IMG_0042|photo|jpg|fine
 SCORE|landed|IMG_0042|image|fine
 SCORE|newfile|README|text|txt|fine
@@ -614,9 +613,9 @@ SCORE|newfile|z25-words-stored.zip|zip|zip|fine
 SCORE|landed|z25-words-stored.zip|file|fine
 SCORE|newfile|z26-mp4-named.webm|video|mp4|damaged
 SCORE|landed|z26-mp4-named.webm|file|damaged
-SCORE|newtext|t1|address|true|0.99||chain-links-and-numbers,chain-text-to-qr,tool-translate,chain-short-summary,tool-textstudio,chain-listen-later
-SCORE|newtext|t2|address|false|0.66|address|chain-links-and-numbers,chain-short-summary,tool-shield,chain-text-to-qr,tool-textstudio,tool-translate
-SCORE|newtext|t3|writing|false|0.66||chain-short-summary,chain-links-and-numbers,tool-textstudio,chain-text-to-qr,tool-translate,chain-listen-later
+SCORE|newtext|t1|address|true|0.97||chain-links-and-numbers,chain-text-to-qr,tool-translate,chain-short-summary,tool-textstudio,chain-listen-later
+SCORE|newtext|t2|address|false|0.79|address|chain-links-and-numbers,chain-short-summary,tool-shield,chain-text-to-qr,tool-textstudio,tool-translate
+SCORE|newtext|t3|writing|false|0.64||chain-short-summary,chain-links-and-numbers,tool-textstudio,chain-text-to-qr,tool-translate,chain-listen-later
 SCORE|newtext|t4|phone|true|0.95||chain-whatsapp-no-save,tool-shield,chain-text-to-qr,chain-short-summary,tool-textstudio,tool-translate
 SCORE|newtext|t5|phone|true|0.95||chain-whatsapp-no-save,tool-shield,chain-text-to-qr,chain-short-summary,tool-textstudio,tool-translate
 SCORE|newtext|t6|web-link|true|0.95||chain-page-to-pdf,chain-text-to-qr,tool-shield,chain-clean-link,chain-short-summary,tool-textstudio
@@ -626,31 +625,31 @@ SCORE|newtext|t9|tracking-number|true|0.96||chain-links-and-numbers,chain-text-t
 SCORE|newtext|t10|code|true|0.95||chain-tidy-text,tool-textstudio,chain-short-summary,tool-translate,chain-listen-later
 SCORE|newtext|t11|code|true|0.95||chain-tidy-text,tool-textstudio,chain-short-summary,tool-translate,chain-listen-later
 SCORE|newtext|t12|list|false|0.48|list,menu|tool-untangle,chain-short-summary,tool-translate,tool-textstudio,chain-tidy-text,tool-thinking
-SCORE|newtext|t13|list|true|0.99||tool-untangle,tool-translate,chain-tidy-text,tool-thinking,chain-short-summary,tool-textstudio
-SCORE|newtext|t14|contract|false|0.48|contract,list|tool-terms,tool-untangle,tool-thinking,chain-short-summary,tool-translate,tool-textstudio
-SCORE|newtext|t15|message|true|0.89||tool-textstudio,tool-translate,chain-tidy-text,tool-shield,chain-short-summary,chain-listen-later
+SCORE|newtext|t13|list|true|0.98||tool-untangle,tool-translate,chain-tidy-text,tool-thinking,chain-short-summary,tool-textstudio
+SCORE|newtext|t14|list|false|0.48|list,contract|tool-untangle,tool-terms,tool-thinking,chain-short-summary,tool-translate,tool-textstudio
+SCORE|newtext|t15|message|true|0.88||tool-textstudio,tool-translate,chain-tidy-text,tool-shield,chain-short-summary,chain-listen-later
 SCORE|newtext|t16|message|true|0.88||tool-textstudio,tool-translate,chain-tidy-text,tool-shield,chain-short-summary,chain-listen-later
 SCORE|newtext|t17|message|true|0.88||tool-textstudio,tool-translate,chain-tidy-text,tool-shield,chain-short-summary,chain-listen-later
-SCORE|newtext|t18|question|false|0.67|question|tool-thinking,chain-short-summary,tool-textstudio,tool-translate,chain-tidy-text,chain-listen-later
-SCORE|newtext|t19|question|false|0.57|question|tool-thinking,chain-short-summary,tool-shield,tool-translate,tool-textstudio,chain-tidy-text
-SCORE|newtext|t20|question|false|0.62|question|tool-thinking,chain-short-summary,tool-textstudio,tool-translate,chain-tidy-text,chain-listen-later
+SCORE|newtext|t18|question|false|0.71|question|tool-thinking,chain-short-summary,tool-textstudio,tool-translate,chain-tidy-text,chain-listen-later
+SCORE|newtext|t19|question|false|0.61|question|tool-thinking,chain-short-summary,tool-textstudio,tool-translate,chain-tidy-text,chain-listen-later
+SCORE|newtext|t20|question|false|0.63|question|tool-thinking,chain-short-summary,tool-textstudio,tool-translate,chain-tidy-text,chain-listen-later
 SCORE|newtext|t21|event|false|0.69|event|chain-own-text-event,chain-short-summary,tool-textstudio,tool-translate,tool-untangle,chain-tidy-text
-SCORE|newtext|t22|event|true|0.96||chain-own-text-event,tool-translate,tool-untangle,chain-short-summary,tool-textstudio,chain-listen-later
-SCORE|newtext|t23|event|false|0.65|event|chain-own-text-event,chain-short-summary,tool-textstudio,tool-translate,tool-untangle,chain-tidy-text
-SCORE|newtext|t24|message|false|0.29|message,error|tool-textstudio,chain-short-summary,tool-terms,tool-translate,chain-tidy-text,tool-shield
-SCORE|newtext|t25|writing|false|0.95||chain-short-summary,tool-terms,tool-textstudio,tool-translate,chain-listen-later,chain-tidy-text
+SCORE|newtext|t22|event|true|0.97||chain-own-text-event,tool-translate,tool-untangle,chain-short-summary,tool-textstudio,chain-listen-later
+SCORE|newtext|t23|event|false|0.66|event|chain-own-text-event,chain-short-summary,tool-thinking,tool-translate,tool-textstudio,tool-untangle
+SCORE|newtext|t24|message|false|0.25|message,error|tool-textstudio,chain-short-summary,tool-terms,tool-translate,chain-tidy-text,tool-shield
+SCORE|newtext|t25|writing|false|0.97||chain-short-summary,tool-thinking,tool-textstudio,tool-translate,chain-listen-later,chain-tidy-text
 SCORE|newtext|t26|scam-like|true|0.95||tool-shield,tool-translate,chain-tidy-text,chain-short-summary,tool-textstudio,chain-listen-later
 SCORE|newtext|t27|scam-like|true|0.95||tool-shield,tool-translate,chain-tidy-text,chain-short-summary,tool-textstudio,chain-listen-later
-SCORE|newtext|t28|writing|false|0.99||chain-short-summary,tool-terms,tool-textstudio,tool-translate,chain-listen-later,chain-tidy-text
-SCORE|newtext|t29|writing|false|0.98||chain-short-summary,tool-terms,tool-textstudio,tool-translate,chain-tidy-text,chain-listen-later
-SCORE|newtext|t30|contract|true|0.82||tool-terms,chain-short-summary,tool-translate,tool-textstudio,chain-listen-later,chain-tidy-text
+SCORE|newtext|t28|writing|false|0.98||chain-short-summary,tool-terms,tool-thinking,tool-textstudio,tool-translate,chain-listen-later
+SCORE|newtext|t29|writing|false|0.93||chain-short-summary,tool-terms,tool-textstudio,tool-translate,chain-tidy-text,chain-listen-later
+SCORE|newtext|t30|contract|false|0.65|contract|tool-terms,chain-short-summary,tool-textstudio,tool-translate,chain-tidy-text,chain-listen-later
 SCORE|newtext|t31|table|true|0.95||chain-own-text-table,tool-translate,chain-short-summary,tool-textstudio,chain-listen-later,chain-tidy-text
 SCORE|newtext|t32|table|true|0.95||chain-own-text-table,tool-translate,chain-short-summary,tool-textstudio,chain-listen-later,chain-tidy-text
-SCORE|newtext|t33|receipt|true|0.98||chain-own-text-expense,tool-translate,chain-short-summary,tool-textstudio,chain-listen-later,chain-tidy-text
+SCORE|newtext|t33|receipt|true|0.96||chain-own-text-expense,tool-translate,chain-short-summary,tool-textstudio,chain-listen-later,chain-tidy-text
 SCORE|newtext|t34|message|true|0.88||tool-textstudio,tool-translate,chain-tidy-text,tool-shield,chain-short-summary,chain-listen-later
-SCORE|newtext|t35|error|false|0.34|error,scam-like|tool-shield,chain-short-summary,tool-translate,tool-textstudio,chain-tidy-text,chain-listen-later
-SCORE|newtext|t36|writing|false|0.80||chain-short-summary,tool-shield,tool-terms,tool-textstudio,tool-translate,chain-tidy-text
-Test Case '-[HandyToolsTests.WhatIsItScoreTests testTheOneEngine]' passed (4.090 seconds).
+SCORE|newtext|t35|error|false|0.31|error,scam-like|chain-short-summary,tool-shield,tool-textstudio,tool-translate,chain-tidy-text,chain-listen-later
+SCORE|newtext|t36|writing|false|0.89||chain-short-summary,tool-thinking,tool-shield,tool-textstudio,tool-translate,chain-tidy-text
+Test Case '-[HandyToolsTests.WhatIsItScoreTests testTheOneEngine]' passed (5.196 seconds).
 SCORE|file|IMG_0042|image|A photo||fine
 SCORE|file|README|file|A file||fine
 SCORE|file|anna.vcf|text|anna.vcf||fine
@@ -780,8 +779,8 @@ SCORE|text|t33|Some text|Receipt|lowRisk
 SCORE|text|t34|Some text|Text|lowRisk
 SCORE|text|t35|Some text|Text|lowRisk
 SCORE|text|t36|Some text|Text|lowRisk
-2026-12-25 20:01:26.802997-0600 HandyTools[43624:2586757] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x10a1fb520> connection from pid 43624 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x10a1fb520> connection from pid 43624 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
 SCORE|wish|w1|-|-|-|-|untangle
+2026-12-25 22:15:44.089305-0600 HandyTools[3559:2955697] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x106e78500> connection from pid 3559 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x106e78500> connection from pid 3559 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
 SCORE|wish|w2|-|-|-|-|page-summary,short-summary,identify,shield
 SCORE|wish|w3|-|-|-|identify|billsplit,brief
 SCORE|wish|w4|-|-|-|readText|receipt-run,sorted,return-by
@@ -900,7 +899,7 @@ SCORE|wish|x16|-|-|-|stripLocation|
 SCORE|wish|x17|-|-|-|-|trailer
 SCORE|wish|x18|-|-|-|-|pdfpages,findphone,lecture-summary,qr-safe
 SCORE|wish|x19|-|-|-|videoRotate|animate,video-gif,memo-to-tasks,photos-flipbook
-Test Case '-[HandyToolsTests.WhatIsItScoreTests testTodaysFilesAndWords]' passed (2.902 seconds).
+Test Case '-[HandyToolsTests.WhatIsItScoreTests testTodaysFilesAndWords]' passed (3.556 seconds).
 SCORE|page|addr1|studio
 SCORE|jobs|addr1|tool-studio
 SCORE|home|addr1|-
@@ -2005,7 +2004,7 @@ SCORE|paper|wb4|-
 SCORE|scan|wb4|other
 SCORE|grab|wb4|Text
 SCORE|receipts|wb4|-
-Test Case '-[HandyToolsTests.WhatIsItScoreTests testTodaysRecognisers]' passed (10.602 seconds).
+Test Case '-[HandyToolsTests.WhatIsItScoreTests testTodaysRecognisers]' passed (11.575 seconds).
 SCORE|newwish|w1|do|tool-billsplit,tool-scan|false|||
 SCORE|newwish|w2|do|tool-billsplit,tool-scan|true|||
 SCORE|newwish|w3|do|tool-billsplit,chain-receipt-run,tool-scan|true|||
@@ -2058,14 +2057,14 @@ SCORE|newwish|w49|do|tool-pdfsign,tool-pdfredact|false|||
 SCORE|newwish|w50|do|tool-fitit|true|||
 SCORE|newwish|w51|do|tool-video,tool-fitit,chain-video-gif|false|||
 SCORE|newwish|w52|do|tool-fitit,tool-audiocompress|true|||
-SCORE|newwish|w53|do|tool-celebrate|true|||
-SCORE|newwish|w54|do|tool-meetingnotes|true|||
+SCORE|newwish|w53|do|chain-reel-captions,tool-celebrate|false|||
+SCORE|newwish|w54|do|tool-meetingnotes,chain-video-words|true|videoAudio+speechText||
 SCORE|newwish|w55|do|tool-video,tool-audioconvert,tool-audiomix|true|||
 SCORE|newwish|w56|do|tool-video,tool-audioedit|false|||
 SCORE|newwish|w57|do|tool-post,chain-video-post|true|||
 SCORE|newwish|w58|do|tool-video|true|||
 SCORE|newwish|w59|do|tool-meetingnotes,tool-audiomix|false|||
-SCORE|newwish|w60|unclear|tool-meetingnotes,tool-audioclean|false|||
+SCORE|newwish|w60|unclear|chain-memo-to-notes,tool-meetingnotes|false|||
 SCORE|newwish|w61|do|tool-ringtone|true|||
 SCORE|newwish|w62|do|tool-audioclean|true|||
 SCORE|newwish|w63|do|tool-audioconvert|true|||
@@ -2183,14 +2182,14 @@ SCORE|newwish|f54|unclear|tool-studio,tool-sticker|false|||
 SCORE|newwish|f55|do|tool-video|true|||
 SCORE|newwish|f56|do|tool-translate|false|||
 SCORE|newwish|f57|do|chain-receipt-run,tool-warranty,chain-receipt-to-row|false|||
-SCORE|newwish|f58|unclear|tool-meetingnotes,tool-audioclean|false|||
+SCORE|newwish|f58|unclear|chain-memo-to-notes,tool-meetingnotes|false|||
 SCORE|newwish|f59|do|tool-scrub|true|||
 SCORE|newwish|f60|unclear|tool-fitit,tool-video|false|||
 SCORE|newwish|f61|unclear|tool-pdfsign,tool-pdfconvert|false|||
 SCORE|newwish|f62|do|tool-translate,tool-menu|true|readText+translate||
 SCORE|newwish|f63|unclear|tool-sorted,tool-scan|false|||
-Test Case '-[HandyToolsTests.WhatIsItScoreTests testWhatTheyWant]' passed (2.041 seconds).
-	 Executed 4 tests, with 0 failures (0 unexpected) in 19.635 (19.640) seconds
-	 Executed 19 tests, with 0 failures (0 unexpected) in 695.178 (695.211) seconds
-	 Executed 19 tests, with 0 failures (0 unexpected) in 695.178 (695.212) seconds
+Test Case '-[HandyToolsTests.WhatIsItScoreTests testWhatTheyWant]' passed (2.320 seconds).
+	 Executed 4 tests, with 0 failures (0 unexpected) in 22.648 (22.676) seconds
+	 Executed 19 tests, with 0 failures (0 unexpected) in 777.844 (778.590) seconds
+	 Executed 19 tests, with 0 failures (0 unexpected) in 777.844 (778.595) seconds
 ** TEST EXECUTE SUCCEEDED **
