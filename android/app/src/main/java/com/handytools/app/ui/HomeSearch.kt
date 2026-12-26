@@ -73,7 +73,10 @@ object HomeSearch {
             val firm = picks.filterIndexed { i, p -> i == 0 || p.score >= bar }.mapNotNull { p -> if (p.kind == com.handytools.app.tools.builder.Ask.Kind.FLOW) byId[p.id]?.let { Hit.Flow(it) } else byRoute[p.id]?.let { Hit.Tool(it) } }
             val planned = when (val sd = a.said) { is com.handytools.app.tools.builder.Describe.Said.Plan -> sd.chain.steps.map { it.block }.toSet(); else -> emptySet() }
             val same = if (planned.isEmpty()) emptyList() else flows.filter { f -> f.steps.size >= 2 && f.steps.map { it.block }.toSet() == planned }.map { Hit.Flow(it) }
-            (firm + same).ifEmpty { ranked.take(1) }
+            // Steps came first: the tool people name for this job leads the list (a PDF under a size -> Fit it), as the plan's one-tap way.
+            val named = if (a.best?.kind == com.handytools.app.tools.builder.Ask.Kind.STEPS) com.handytools.app.tools.builder.NearTools.ranked(com.handytools.app.tools.builder.Ask.english(raw))
+                .firstOrNull()?.takeIf { it.second >= 0.45 }?.let { byRoute[it.first] }?.let { listOf(Hit.Tool(it)) } ?: emptyList() else emptyList()
+            (named + same + firm).ifEmpty { ranked.take(1) }
         } else {
             val lead = if (sentence) tools.take(1).map { Hit.Tool(it) } else emptyList()
             lead + if (MeaningSearch.core(raw).size <= 1 || ranked.isEmpty()) tools.map { Hit.Tool(it) } + ranked else ranked + tools.map { Hit.Tool(it) }
