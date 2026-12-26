@@ -359,6 +359,8 @@ struct ReclaimView: View {
                 scanned = 0
                 stage = .scanning   // show progress the instant they tap; never a dead button
                 Task.detached(priority: .userInitiated) {
+                    // UI tests: a real heavy clip goes into the library first, so the whole run is proven on a real file.
+                    if Launch.uitest, Launch.args.contains("-seedheavyvideo") { await SmartRunsView.seedHeavyVideo() }
                     let photos = Shrinker.candidates(.photos) { n in Task { @MainActor in scanned = n } }
                     let videos = Shrinker.candidates(.videos) { n in Task { @MainActor in scanned = photos.count + n } }
                     // Merge and order with the SAME pure engine the Android screen uses, so the pick is identical and tested.

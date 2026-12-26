@@ -149,7 +149,8 @@ enum Shrinker {
                 tick()
             }
             fresh[id] = b
-            let floor = (m == .videos) ? 25_000_000 : 1_000_000
+            // UI tests (-seedheavyvideo) bring a real 5-second clip of about 19 MB; on a phone the floor is 25 MB.
+            let floor = (m == .videos) ? (Launch.uitest && Launch.args.contains("-seedheavyvideo") ? 5_000_000 : 25_000_000) : 1_000_000
             if b >= floor { if PhotoPlace.special(a) { left += 1 } else { out.append(Candidate(asset: a, bytes: b)) } }
         }
         saveCache(m, fresh); leftAlone[m] = left
