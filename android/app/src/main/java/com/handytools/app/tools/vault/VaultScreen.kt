@@ -115,7 +115,7 @@ fun VaultScreen() {
     var body by remember { mutableStateOf("") }
     var revealed by remember { mutableStateOf(setOf<String>()) }
     var toast by remember { mutableStateOf<String?>(null) }
-    var viewing by remember { mutableStateOf<Bitmap?>(null) }
+    var viewing by remember { mutableStateOf<VaultStore.Item?>(null) }
     var importing by remember { mutableStateOf<Pair<Int, Int>?>(null) }
     val prefs = remember { ctx.getSharedPreferences("vault", 0) }
     var moveOut by remember { mutableStateOf(prefs.getBoolean("moveOriginal", true)) }
@@ -324,24 +324,17 @@ fun VaultScreen() {
             VaultRow(item, thumbs[item.id], item.id in revealed, now,
                 onOpen = {
                     when (item.kind) {
-                        VaultStore.Kind.PHOTO -> scope.launch { viewing = withContext(Dispatchers.IO) { VaultStore.data(ctx, item)?.let { BitmapFactory.decodeByteArray(it, 0, it.size) } } }
+                        // 26 Dec: photos, videos and files open in Tenzy's own viewer (VaultViewer.kt), named for what they really are.
+                        VaultStore.Kind.PHOTO, VaultStore.Kind.VIDEO, VaultStore.Kind.DOCUMENT -> viewing = item
                         VaultStore.Kind.SECRET -> revealed = if (item.id in revealed) revealed - item.id else revealed + item.id
                         VaultStore.Kind.NOTE -> { copy(ctx, item.text, sensitive = false); toast = I18n.t("Note copied") }
-                        else -> scope.launch {
-                            val f = withContext(Dispatchers.IO) { VaultStore.tempFile(ctx, item) } ?: return@launch
-                            val u = FileProvider.getUriForFile(ctx, ctx.packageName + ".fileprovider", f)
-                            val type = android.webkit.MimeTypeMap.getSingleton().getMimeTypeFromExtension(item.ext.lowercase()) ?: "*/*"
-                            away = true
-                            runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW).setDataAndType(u, type).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)) }
-                                .onFailure { toast = I18n.t("No app on this phone opens this kind of file.") }
-                        }
                     }
                 },
                 onCopy = { copy(ctx, item.text, sensitive = true); toast = I18n.t("Copied — clears from the clipboard in 30 s") },
                 onExport = {
                     scope.launch {
-                        val f = withContext(Dispatchers.IO) { VaultStore.tempFile(ctx, item) } ?: return@launch
-                        com.handytools.app.tools.Share.file(ctx, f, android.webkit.MimeTypeMap.getSingleton().getMimeTypeFromExtension(item.ext.lowercase()) ?: "*/*")
+                        val f = withContext(Dispatchers.IO) { VaultStore.tempFile(ctx, item) } ?: run { toast = why("damaged", item.ext); return@launch }
+                        com.handytools.app.tools.Share.file(ctx, f, android.webkit.MimeTypeMap.getSingleton().getMimeTypeFromExtension(f.extension.lowercase()) ?: "application/octet-stream")
                     }
                 },
                 onExpiry = {
@@ -359,14 +352,7 @@ fun VaultScreen() {
             fontSize = 12.sp, color = Handy.palette.textSecondary)
     }
 
-    viewing?.let { b ->
-        Dialog(onDismissRequest = { viewing = null }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-            Box(Modifier.fillMaxSize().background(Color.Black).clickable { viewing = null }) {
-                Image(remember(b) { b.asImageBitmap() }, I18n.t("Photo"), Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
-                Text(I18n.t("Tap to close"), color = Color.White, fontSize = 13.sp, modifier = Modifier.align(Alignment.TopCenter).padding(top = 40.dp))
-            }
-        }
-    }
+    viewing?.let { VaultViewer(it) { viewing = null } }
 }
 
 @Composable

@@ -19,4 +19,7 @@ for u in 73472400 6CF32CC0 0198F645 226C8FDE 718660B5; do grep -q "$u" .github/t
 if [ -f .github/tools/old-art.sha256 ]; then
   while IFS= read -r f; do h=$( (sha256sum "$f" 2>/dev/null || shasum -a 256 "$f") | cut -c1-64); grep -qx "$h" .github/tools/old-art.sha256 && { say "old Tenzy artwork in $f"; bad=1; }; done < <(find ios -name "*.png" -not -path "*/ToolArt/*" -not -name "bg_*" 2>/dev/null)
 fi
+# 26: the Vault's bare "Couldn't open this item." sheet never comes back; its viewer loads what it shows itself
+if grep -rn "Couldn't open this item" ios/HandyTools --include=*.swift | grep -q .; then say "the bare Vault fallback line is back"; bad=1; fi
+grep -q "struct VaultViewer" ios/HandyTools/Tools/VaultView.swift || { say "VaultViewer is gone from VaultView.swift"; bad=1; }
 [ $bad -eq 0 ] && say "all lessons hold" || exit 1

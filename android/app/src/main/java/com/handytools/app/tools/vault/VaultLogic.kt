@@ -131,3 +131,68 @@ object VaultLogic {
     /** Bullets in place of a secret: never fewer than 6 or more than 14, so a short PIN looks like any other. */
     fun mask(secret: String) = "•".repeat(secret.length.coerceIn(6, 14))
 }
+
+/**
+ * Opening a Vault item inside Tenzy (26 Dec, from the iPhone report "Couldn't open this item." on a Vault video). Until now a
+ * video or file was handed to another app with the ending it was saved under ("" became ".bin" with no type), so a video
+ * saved without an ending, or one called wrong, opened nowhere; a failed decrypt did nothing at all; a big photo that couldn't
+ * be decoded at full size did nothing either. Now the real kind is read from the bytes and the item opens in Tenzy's own viewer.
+ */
+object VaultOpenLogic {
+    enum class Show { PICTURE, PLAYER, PDF, TEXT, NONE }
+
+    private val vague = setOf("", "img", "image", "bin", "dat", "data", "tmp", "file", "download", "part")
+    private val families = listOf(setOf("jpg", "jpeg", "jpe"), setOf("mp4", "m4v", "mov", "qt"), setOf("m4a", "m4b", "aac"), setOf("mkv", "webm"), setOf("3gp", "3g2"),
+        setOf("jpg", "jpeg", "png", "heic", "heif", "webp", "gif", "bmp"))
+    val pictures = setOf("jpg", "jpeg", "png", "heic", "heif", "webp", "gif", "bmp")
+    val media = setOf("mp4", "m4v", "mov", "3gp", "webm", "mkv", "m4a", "aac", "mp3", "wav", "ogg", "flac", "amr")
+    val texts = setOf("txt", "md", "csv", "json", "xml", "log")
+
+    /** The ending from the first bytes; null when they aren't known. */
+    fun sniff(b: ByteArray): String? {
+        fun w(from: Int, n: Int) = if (b.size >= from + n) String(b, from, n, Charsets.ISO_8859_1) else ""
+        fun u(i: Int) = if (i < b.size) b[i].toInt() and 0xFF else -1
+        return when {
+            w(0, 4) == "%PDF" -> "pdf"
+            u(0) == 0xFF && u(1) == 0xD8 && u(2) == 0xFF -> "jpg"
+            u(0) == 0x89 && w(1, 3) == "PNG" -> "png"
+            w(0, 4) == "GIF8" -> "gif"
+            w(0, 4) == "RIFF" && w(8, 4) == "WEBP" -> "webp"
+            w(0, 4) == "RIFF" && w(8, 4) == "WAVE" -> "wav"
+            w(4, 4) == "ftyp" -> { val br = w(8, 4); when { br.startsWith("heic") || br.startsWith("heix") || br.startsWith("mif1") || br.startsWith("heim") -> "heic"
+                br.startsWith("M4A") || br.startsWith("M4B") -> "m4a"; br.startsWith("3g") -> "3gp"; br == "qt  " -> "mov"; else -> "mp4" } }
+            w(0, 4) == "OggS" -> "ogg"
+            w(0, 4) == "fLaC" -> "flac"
+            w(0, 5) == "#!AMR" -> "amr"
+            w(0, 3) == "ID3" -> "mp3"
+            u(0) == 0x1A && u(1) == 0x45 && u(2) == 0xDF && u(3) == 0xA3 -> if (String(b, Charsets.ISO_8859_1).contains("webm")) "webm" else "mkv"
+            u(0) == 0xFF && (u(1) == 0xF1 || u(1) == 0xF9) -> "aac"
+            u(0) == 0xFF && u(1) in setOf(0xFB, 0xF3, 0xF2, 0xFA) -> "mp3"
+            else -> null
+        }
+    }
+
+    private fun sameFamily(a: String, b: String) = a == b || families.any { a in it && b in it }
+
+    /** The ending the file should carry: its own, unless that says nothing or the bytes say it's something else. */
+    fun realExt(stored: String, head: ByteArray): String {
+        val s = stored.lowercase().trim('.', ' ')
+        val sniffed = sniff(head)
+        if (sniffed != null && (s in vague || !sameFamily(s, sniffed))) return sniffed
+        if (s !in vague) return s
+        if (head.isNotEmpty() && head.none { it.toInt() == 0 } && runCatching { Charsets.UTF_8.newDecoder().decode(java.nio.ByteBuffer.wrap(head, 0, if (head.size > 8) head.size - 3 else head.size)) }.isSuccess) return "txt"
+        return s.ifEmpty { "bin" }
+    }
+
+    fun show(ext: String): Show = when (ext.lowercase()) {
+        in pictures -> Show.PICTURE
+        in media -> Show.PLAYER
+        "pdf" -> Show.PDF
+        in texts -> Show.TEXT
+        else -> Show.NONE
+    }
+
+    /** Lines for a "didn't open" email: never the file or its name. */
+    fun report(kind: String, ext: String, bytes: Long, why: String, version: String, os: Int) =
+        "Tenzy $version · Android $os\nVault item didn't open\nkind: $kind\nending: ${ext.ifEmpty { "none" }}\nsize: $bytes bytes\nwhy: $why"
+}

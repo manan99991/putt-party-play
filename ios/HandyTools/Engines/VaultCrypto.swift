@@ -128,10 +128,23 @@ enum VaultCrypto {
     }()
     private let folder: URL
     private var indexURL: URL { folder.appendingPathComponent("index.enc") }
-    init(folder: URL? = nil) { self.folder = folder ?? Self.dir }
+    init(folder: URL? = nil) { self.folder = folder ?? (Self.testMode ? Self.testDir : Self.dir); VaultOpen.clear() }
+
+    /// UI tests only: a Vault of its own (never the real one) opened with a fixed key, since Face ID can't be answered there.
+    nonisolated static var testMode: Bool { Launch.uitest && Launch.args.contains("-vaulttest") }
+    nonisolated static let testDir: URL = {
+        let d = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("VaultUITest", isDirectory: true)
+        try? FileManager.default.createDirectory(at: d, withIntermediateDirectories: true)
+        return d
+    }()
 
     func unlock() async {
         errorText = nil
+        if Self.testMode {
+            await open(with: SymmetricKey(data: Data(repeating: 7, count: 32)))
+            if Launch.args.contains("-vaultseed"), items.isEmpty { await VaultSeed.fill(self) }
+            return
+        }
         do {
             // Face ID / passcode (the system sheet; does not block main). Unlock must be INSTANT.
             let k = try await VaultCrypto.unlockKey()
@@ -160,7 +173,17 @@ enum VaultCrypto {
             for old in deleted where now.timeIntervalSince(old.deletedAt ?? now) > Self.keepDays * 86_400 { shred(old) }
     }
 
-    func lock() { key = nil; items = []; deleted = []; unlocked = false }
+    func lock() { key = nil; items = []; deleted = []; unlocked = false; VaultOpen.clear() }
+
+    /// The sealed file and the key that opens it, for the viewer (nil while locked or for a note).
+    func sealed(for item: Item) -> (url: URL, key: SymmetricKey)? {
+        guard let key, let f = item.file else { return nil }
+        return (folder.appendingPathComponent(f), key)
+    }
+    /// The item as a file another app can take; decrypted only when Share is tapped.
+    func shareable(_ item: Item) -> VaultSealedFile? {
+        sealed(for: item).map { VaultSealedFile(sealed: $0.url, key: $0.key, storedExt: item.fileExt, name: item.title) }
+    }
 
     /// True when the list on disk opens again as what was written.
     @discardableResult private func persist() -> Bool {
@@ -217,14 +240,6 @@ enum VaultCrypto {
     func data(for item: Item) -> Data? {
         guard let key, let f = item.file, let sealed = try? Data(contentsOf: folder.appendingPathComponent(f)) else { return nil }
         return try? VaultCrypto.open(sealed, with: key)
-    }
-
-    /// Decrypt a document to a temp file for viewing; the caller removes it when done.
-    func tempFile(for item: Item) -> URL? {
-        guard let d = data(for: item) else { return nil }
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("vault-\(item.id.uuidString.prefix(6))").appendingPathExtension(item.fileExt ?? "bin")
-        try? FileManager.default.removeItem(at: url)
-        return (try? d.write(to: url, options: [.completeFileProtection])) != nil ? url : nil
     }
 
     /// Out of the list, but kept (still encrypted) for 30 days in the Vault's own Recently deleted. Until 23 Dec one tap
