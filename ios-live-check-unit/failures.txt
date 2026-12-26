@@ -1,4 +1,4 @@
-passed: 1333
+passed: 1535
 	 Executed 1 test, with 1 failure (0 unexpected) in 33.388 (33.389) seconds
 	 Executed 11 tests, with 1 failure (0 unexpected) in 16.266 (16.270) seconds
 	 Executed 18 tests, with 2 failures (0 unexpected) in 2.186 (2.191) seconds

@@ -1,60 +1,60 @@
-Test Case '-[HandyToolsTests.ShowOnceReadTests testAgrees]' passed (0.011 seconds).
-Test Case '-[HandyToolsTests.ShowOnceReadTests testNothingFits]' started.
-Test Case '-[HandyToolsTests.ShowOnceReadTests testNothingFits]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.ShowOnceReadTests testPDFs]' started.
-Test Case '-[HandyToolsTests.ShowOnceReadTests testPDFs]' passed (0.029 seconds).
-Test Case '-[HandyToolsTests.ShowOnceReadTests testPhotos]' started.
-Test Case '-[HandyToolsTests.ShowOnceReadTests testPhotos]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.ShowOnceReadTests testVideosAndSound]' started.
-Test Case '-[HandyToolsTests.ShowOnceReadTests testVideosAndSound]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.ShowOnceReadTests testWords]' started.
-Test Case '-[HandyToolsTests.ShowOnceReadTests testWords]' passed (0.005 seconds).
-Test Case '-[HandyToolsTests.ShowOnceRunTests testAPhotoMadeSmaller]' started.
-Test Case '-[HandyToolsTests.ShowOnceRunTests testAPhotoMadeSmaller]' passed (25.651 seconds).
-Test Case '-[HandyToolsTests.ShowOnceRunTests testAPhotoTurnedIntoAPNG]' started.
-Test Case '-[HandyToolsTests.ShowOnceRunTests testAPhotoTurnedIntoAPNG]' passed (9.351 seconds).
-Test Case '-[HandyToolsTests.ShowOnceRunTests testATidiedLink]' started.
-Test Case '-[HandyToolsTests.ShowOnceRunTests testATidiedLink]' passed (0.197 seconds).
-Test Case '-[HandyToolsTests.ShowOnceRunTests testNothingInCommonIsSaid]' started.
-Test Case '-[HandyToolsTests.ShowOnceRunTests testNothingInCommonIsSaid]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.ShowOnceRunTests testSeeThroughIsMeasuredNotAssumed]' started.
-Test Case '-[HandyToolsTests.ShowOnceRunTests testSeeThroughIsMeasuredNotAssumed]' passed (0.048 seconds).
-Test Case '-[HandyToolsTests.ShowOnceRunTests testSomePagesOfAPDF]' started.
-Test Case '-[HandyToolsTests.ShowOnceRunTests testSomePagesOfAPDF]' passed (0.236 seconds).
-Test Case '-[HandyToolsTests.ShowOnceRunTests testWordsOutOfAPicture]' started.
-Test Case '-[HandyToolsTests.ShowOnceRunTests testWordsOutOfAPicture]' passed (9.693 seconds).
-Test Case '-[HandyToolsTests.ShrinkKeepsTests testALivePhotoIsNeverOfferedAsAStill]' started.
-2026-12-26 00:05:49.162766-0600 HandyTools[21880:3200824] [error] CoreData: error: XPC: synchronousRemoteObjectProxyWithErrorHandler: store 'file:///Users/mananshah/Library/Developer/CoreSimulator/Devices/4532F19D-D0BE-41A3-A9C3-E6CEE53F3CE3/data/Media/PhotoData/Photos.sqlite' encountered error: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service created from an endpoint was invalidated: Failed to check-in, peer may have been unloaded: mach_error=10000003." UserInfo={NSDebugDescription=The connection to service created from an endpoint was invalidated: Failed to check-in, peer may have been unloaded: mach_error=10000003.}
-CoreData: error: XPC: synchronousRemoteObjectProxyWithErrorHandler: store 'file:///Users/mananshah/Library/Developer/CoreSimulator/Devices/4532F19D-D0BE-41A3-A9C3-E6CEE53F3CE3/data/Media/PhotoData/Photos.sqlite' encountered error: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service created from an endpoint was invalidated: Failed to check-in, peer may have been unloaded: mach_error=10000003." UserInfo={NSDebugDescription=The connection to service created from an endpoint was invalidated: Failed to check-in, peer may have been unloaded: mach_error=10000003.}
-2026-12-26 00:05:49.385500-0600 HandyTools[21880:3200824] [error] CoreData: error: XPC: synchronousRemoteObjectProxyWithErrorHandler: store 'file:///Users/mananshah/Library/Developer/CoreSimulator/Devices/4532F19D-D0BE-41A3-A9C3-E6CEE53F3CE3/data/Media/PhotoData/Photos.sqlite' encountered error: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service created from an endpoint was invalidated: Failed to check-in, peer may have been unloaded: mach_error=10000003." UserInfo={NSDebugDescription=The connection to service created from an endpoint was invalidated: Failed to check-in, peer may have been unloaded: mach_error=10000003.}
-CoreData: error: XPC: synchronousRemoteObjectProxyWithErrorHandler: store 'file:///Users/mananshah/Library/Developer/CoreSimulator/Devices/4532F19D-D0BE-41A3-A9C3-E6CEE53F3CE3/data/Media/PhotoData/Photos.sqlite' encountered error: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service created from an endpoint was invalidated: Failed to check-in, peer may have been unloaded: mach_error=10000003." UserInfo={NSDebugDescription=The connection to service created from an endpoint was invalidated: Failed to check-in, peer may have been unloaded: mach_error=10000003.}
-Test Case '-[HandyToolsTests.ShrinkKeepsTests testALivePhotoIsNeverOfferedAsAStill]' passed (5.801 seconds).
-Test Case '-[HandyToolsTests.ShrinkKeepsTests testAShrunkPhotoKeepsItsHDRAndDepth]' started.
-Test Case '-[HandyToolsTests.ShrinkKeepsTests testAShrunkPhotoKeepsItsHDRAndDepth]' passed (1.549 seconds).
-Test Case '-[HandyToolsTests.ShrinkKeepsTests testTheSmallerCopyStaysInItsAlbums]' started.
-Test Case '-[HandyToolsTests.ShrinkKeepsTests testTheSmallerCopyStaysInItsAlbums]' passed (1.333 seconds).
-Test Case '-[HandyToolsTests.ShrinkNeverBiggerTests testABigPhotoStillGoesUnderTheChosenSize]' started.
-Test Case '-[HandyToolsTests.ShrinkNeverBiggerTests testABigPhotoStillGoesUnderTheChosenSize]' passed (0.201 seconds).
-Test Case '-[HandyToolsTests.ShrinkNeverBiggerTests testShrinkAimsAtTheStartingSizeWhenThePhotoStartedSmall]' started.
-Test Case '-[HandyToolsTests.ShrinkNeverBiggerTests testShrinkAimsAtTheStartingSizeWhenThePhotoStartedSmall]' passed (0.213 seconds).
-Test Case '-[HandyToolsTests.SignSpotsTests testALabelUnderALineIsSignedAbove]' started.
-Test Case '-[HandyToolsTests.SignSpotsTests testALabelUnderALineIsSignedAbove]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.SignSpotsTests testSignatureAndDateLinesAreFoundAndTheSpotIsAfterTheLabel]' started.
-Test Case '-[HandyToolsTests.SignSpotsTests testSignatureAndDateLinesAreFoundAndTheSpotIsAfterTheLabel]' passed (0.070 seconds).
-Test Case '-[HandyToolsTests.SignWhereAskedTests testTheSignatureAndDateLandOnTheFormsOwnLines]' started.
-Test Case '-[HandyToolsTests.SignWhereAskedTests testTheSignatureAndDateLandOnTheFormsOwnLines]' passed (3.414 seconds).
-Test Case '-[HandyToolsTests.SilentFinderTests testAJobThatEndsWithItsPageClosedIsInResults]' started.
-Test Case '-[HandyToolsTests.SilentFinderTests testAJobThatEndsWithItsPageClosedIsInResults]' passed (0.269 seconds).
-Test Case '-[HandyToolsTests.SilentFinderTests testAPhotoNobodyLookedAtIsNotAPhotoWithoutFaces]' started.
-Test Case '-[HandyToolsTests.SilentFinderTests testAPhotoNobodyLookedAtIsNotAPhotoWithoutFaces]' passed (3.766 seconds).
-Test Case '-[HandyToolsTests.SilentFinderTests testAScrubbedPhotoKeepsOnlyTheCoveredCopy]' started.
-Test Case '-[HandyToolsTests.SilentFinderTests testAScrubbedPhotoKeepsOnlyTheCoveredCopy]' passed (0.271 seconds).
-Test Case '-[HandyToolsTests.SilentFinderTests testAVideoIsNotCleanUntilEveryMomentWasLookedAt]' started.
-Test Case '-[HandyToolsTests.SilentFinderTests testAVideoIsNotCleanUntilEveryMomentWasLookedAt]' passed (4.607 seconds).
-Test Case '-[HandyToolsTests.SilentFinderTests testRedactNeitherFindsNorProvesWithoutAReader]' started.
-Test Case '-[HandyToolsTests.SilentFinderTests testRedactNeitherFindsNorProvesWithoutAReader]' passed (1.669 seconds).
-Test Case '-[HandyToolsTests.SilentFinderTests testTheLastResultOfEveryToolWaits]' started.
-Test Case '-[HandyToolsTests.SilentFinderTests testTheLastResultOfEveryToolWaits]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.SizeLimitTests testAPDFIsUnderWhatWasAsked]' started.
-Test Case '-[HandyToolsTests.SizeLimitTests testAPDFIsUnderWhatWasAsked]' passed (7.634 seconds).
-Test Case '-[HandyToolsTests.SizeLimitTests testAPhotoIsUnderWhatWasAsked]' started.
+Test Case '-[HandyToolsTests.StrengthFilesTests testNoLineOfTextIsCutBetweenPages]' passed (0.054 seconds).
+Test Case '-[HandyToolsTests.StrengthFilesTests testPhotosKeepTheirNameAndBecomeTheKindAsked]' started.
+unrecognised property keyTest Case '-[HandyToolsTests.StrengthFilesTests testPhotosKeepTheirNameAndBecomeTheKindAsked]' passed (0.586 seconds).
+Test Case '-[HandyToolsTests.StrengthFilesTests testSeeThroughPartsAreWhiteInAJPG]' started.
+Test Case '-[HandyToolsTests.StrengthFilesTests testSeeThroughPartsAreWhiteInAJPG]' passed (0.029 seconds).
+Test Case '-[HandyToolsTests.StrengthFilesTests testSeveralPhotosMakeOnePDFInOrder]' started.
+Test Case '-[HandyToolsTests.StrengthFilesTests testSeveralPhotosMakeOnePDFInOrder]' passed (0.041 seconds).
+Test Case '-[HandyToolsTests.StrengthFilesTests testSeveralRecordingsAreSavedUnderTheirNamesAndNoneReplacesAnother]' started.
+Test Case '-[HandyToolsTests.StrengthFilesTests testSeveralRecordingsAreSavedUnderTheirNamesAndNoneReplacesAnother]' passed (2.109 seconds).
+Test Case '-[HandyToolsTests.StrengthFilesTests testTheCartCountsHowManyAndTheTax]' started.
+Test Case '-[HandyToolsTests.StrengthFilesTests testTheCartCountsHowManyAndTheTax]' passed (0.032 seconds).
+Test Case '-[HandyToolsTests.StrengthFilesTests testTheVaultKeepsWhatWasDeletedForThirtyDaysStillLocked]' started.
+Test Case '-[HandyToolsTests.StrengthFilesTests testTheVaultKeepsWhatWasDeletedForThirtyDaysStillLocked]' passed (0.138 seconds).
+Test Case '-[HandyToolsTests.StrengthFilesTests testTheVaultOnlyCountsWhatOpensAgainWhole]' started.
+Test Case '-[HandyToolsTests.StrengthFilesTests testTheVaultOnlyCountsWhatOpensAgainWhole]' passed (0.042 seconds).
+Test Case '-[HandyToolsTests.StrengthFilesTests testTwentyShotsJoinIntoTheWholePage]' started.
+Test Case '-[HandyToolsTests.StrengthFilesTests testTwentyShotsJoinIntoTheWholePage]' passed (8.686 seconds).
+Test Case '-[HandyToolsTests.StrengthFormTests testAVideoWithNothingPrivateIsNotCalledHidden]' started.
+Test Case '-[HandyToolsTests.StrengthFormTests testAVideoWithNothingPrivateIsNotCalledHidden]' passed (3.735 seconds).
+Test Case '-[HandyToolsTests.StrengthFormTests testEachAnswerIsOnItsOwnLine]' started.
+Test Case '-[HandyToolsTests.StrengthFormTests testEachAnswerIsOnItsOwnLine]' passed (6.514 seconds).
+Test Case '-[HandyToolsTests.StrengthFormTests testHidingNothingSaysSo]' started.
+Test Case '-[HandyToolsTests.StrengthFormTests testHidingNothingSaysSo]' passed (1.968 seconds).
+Test Case '-[HandyToolsTests.StrengthFormTests testHidingSomethingDoesNot]' started.
+Test Case '-[HandyToolsTests.StrengthFormTests testHidingSomethingDoesNot]' passed (1.049 seconds).
+Test Case '-[HandyToolsTests.StrengthFormTests testOnEveryPageOneFindIsEnough]' started.
+Test Case '-[HandyToolsTests.StrengthFormTests testOnEveryPageOneFindIsEnough]' passed (3.795 seconds).
+Test Case '-[HandyToolsTests.StrengthFormTests testThePrintedBlanksAreFound]' started.
+Test Case '-[HandyToolsTests.StrengthFormTests testThePrintedBlanksAreFound]' passed (3.280 seconds).
+Test Case '-[HandyToolsTests.StrengthListsTests testAContactCodeIsFiledUnderTheRightName]' started.
+Test Case '-[HandyToolsTests.StrengthListsTests testAContactCodeIsFiledUnderTheRightName]' passed (0.197 seconds).
+Test Case '-[HandyToolsTests.StrengthListsTests testAContactWithCommasIsOneContact]' started.
+Test Case '-[HandyToolsTests.StrengthListsTests testAContactWithCommasIsOneContact]' passed (0.020 seconds).
+Test Case '-[HandyToolsTests.StrengthListsTests testACopiedTableKeepsItsCells]' started.
+Test Case '-[HandyToolsTests.StrengthListsTests testACopiedTableKeepsItsCells]' passed (0.005 seconds).
+Test Case '-[HandyToolsTests.StrengthListsTests testDeletedThingsComeBackWithTheirPicture]' started.
+Test Case '-[HandyToolsTests.StrengthListsTests testDeletedThingsComeBackWithTheirPicture]' passed (1.281 seconds).
+Test Case '-[HandyToolsTests.StrengthListsTests testEveryCodeOnThePrintedPagesScans]' started.
+Test Case '-[HandyToolsTests.StrengthListsTests testEveryCodeOnThePrintedPagesScans]' passed (0.982 seconds).
+Test Case '-[HandyToolsTests.StrengthListsTests testTheInsuranceListIsWholeAsAPDFAndAsASpreadsheet]' started.
+Test Case '-[HandyToolsTests.StrengthListsTests testTheInsuranceListIsWholeAsAPDFAndAsASpreadsheet]' passed (0.168 seconds).
+Test Case '-[HandyToolsTests.StrengthPaperTests testADrawnPageKeepsItsWordsWhereTheyAre]' started.
+Test Case '-[HandyToolsTests.StrengthPaperTests testADrawnPageKeepsItsWordsWhereTheyAre]' passed (0.381 seconds).
+Test Case '-[HandyToolsTests.StrengthPaperTests testAPDFMadeSmallerKeepsItsWordsAndItsTurnedPages]' started.
+Test Case '-[HandyToolsTests.StrengthPaperTests testAPDFMadeSmallerKeepsItsWordsAndItsTurnedPages]' passed (9.087 seconds).
+Test Case '-[HandyToolsTests.StrengthPaperTests testAPhotoOfAPageIsCutToThePageAndKeepsTheWholePhoto]' started.
+Test Case '-[HandyToolsTests.StrengthPaperTests testAPhotoOfAPageIsCutToThePageAndKeepsTheWholePhoto]' passed (2.234 seconds).
+Test Case '-[HandyToolsTests.StrengthPaperTests testAScanLeftHalfwayComesBackAsItWas]' started.
+Test Case '-[HandyToolsTests.StrengthPaperTests testAScanLeftHalfwayComesBackAsItWas]' passed (3.732 seconds).
+Test Case '-[HandyToolsTests.StrengthPaperTests testCornersSetByHandAreTheOnesUsed]' started.
+Test Case '-[HandyToolsTests.StrengthPaperTests testCornersSetByHandAreTheOnesUsed]' passed (0.066 seconds).
+Test Case '-[HandyToolsTests.StrengthPaperTests testEveryTuningIsTheRealOne]' started.
+Test Case '-[HandyToolsTests.StrengthPaperTests testEveryTuningIsTheRealOne]' passed (0.005 seconds).
+Test Case '-[HandyToolsTests.StrengthPaperTests testFiveMorningsAreWrittenAheadAndTheLastAsksForAVisit]' started.
+Test Case '-[HandyToolsTests.StrengthPaperTests testFiveMorningsAreWrittenAheadAndTheLastAsksForAVisit]' passed (0.021 seconds).
+Test Case '-[HandyToolsTests.StrengthPaperTests testTheWholeSplitGoesInOneMessageAndAddsUp]' started.
+Test Case '-[HandyToolsTests.StrengthPaperTests testTheWholeSplitGoesInOneMessageAndAddsUp]' passed (0.021 seconds).
+Test Case '-[HandyToolsTests.StrongPasswordTests testPasswordsAreWordsAndDigitsAndDiffer]' started.
+Test Case '-[HandyToolsTests.StrongPasswordTests testPasswordsAreWordsAndDigitsAndDiffer]' passed (0.005 seconds).
+Test Case '-[HandyToolsTests.StuckMediaTests testADamagedVideoNeverHangsATool]' started.
