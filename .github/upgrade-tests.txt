@@ -74,3 +74,5 @@ HandyToolsUITests/PurchaseScreenTests
 HandyToolsTests/ManyReceiptsTests
 HandyToolsUITests/FreshEyesUITests
 HandyToolsTests/PlanOppositesTests
+HandyToolsTests/DiaryUpgradeTests
+HandyToolsTests/DiarySafetyTests
