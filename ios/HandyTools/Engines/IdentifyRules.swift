@@ -29,7 +29,7 @@ extension Identifier {
         if has(["building", "landmark", "tower", "bridge", "monument", "church", "temple", "castle", "statue", "skyscraper", "mountain", "architecture", "palace", "cathedral", "lighthouse", "mosque", "pagoda", "fortress", "ruins", "arch", "dome"]) { return .place }
         if has(["painting", "sculpture", "artwork", "drawing", "mural", "fresco"]) { return .art }
         if has(["coin", "currency", "banknote", "cash", "stamp", "medal", "bill", "money"]) { return .money }
-        if has(["phone", "laptop", "camera", "headphone", "earbud", "watch", "appliance", "gadget", "device", "bottle", "shoe", "bag", "furniture", "chair", "lamp", "tool", "keyboard", "mouse", "speaker", "console", "controller", "television", "monitor", "computer", "tablet", "sneaker", "handbag", "backpack"]) { return .product }
+        if has(["phone", "laptop", "camera", "headphone", "earbud", "watch", "appliance", "gadget", "device", "bottle", "shoe", "bag", "furniture", "chair", "lamp", "tool", "keyboard", "mouse", "speaker", "console", "controller", "television", "monitor", "computer", "tablet", "sneaker", "handbag", "backpack", "kettle", "guitar", "armchair", "purse", "thermos", "teapot", "sofa", "couch", "luggage", "suitcase", "ukulele", "piano"]) { return .product }
         return .object
     }
 

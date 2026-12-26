@@ -70,7 +70,9 @@ enum Identifier {
         let isFood = foodWords.contains { (best[$0] ?? 0) >= 0.3 }
         let ranked = best.map { kv -> (id: String, conf: Double, score: Double) in
             let k = kv.key.lowercased()
-            var w = generic.contains(k) ? 0.3 : 1.0
+            // A broad word ("Plant", "Tree", "Animal") ties with the name under it ("Oak Tree", "Palm Tree", "Squirrel")
+            // at the same confidence; the name leads (26 Dec: trees came back only "Plant").
+            var w = generic.contains(k) ? 0.3 : (broad.contains(k) ? 0.85 : 1.0)
             if isFood { if tableware.contains(k) { w = 0.15 } else if foodWords.contains(k) { w = k == "food" ? 0.9 : 1.25 } }
             return (id: kv.key, conf: kv.value, score: kv.value * w)
         }
@@ -242,6 +244,11 @@ enum Identifier {
             return map.reduce(into: [:]) { out, kv in out[kv.key] = min(1, kv.value * (1 + min(0.15, 0.03 * Double((seen[kv.key] ?? 1) - 1)))) }
         }
     }
+
+    /// Words for a whole family of things; the specific name under them leads when it's as sure.
+    static let broad: Set<String> = ["plant", "tree", "flower", "decorative_plant", "foliage", "animal", "mammal", "bird", "insect", "arthropods",
+        "canine", "feline", "ungulates", "rodent", "building", "structure", "vehicle", "automobile", "music", "musical_instrument", "string_instrument",
+        "computer", "light", "utensil", "cookware", "arch", "luggage"]
 
     /// Vision's food labels — the specific ones lead a dish.
     static let foodWords: Set<String> = ["food", "seafood", "shellfish", "mussel", "clam", "oyster", "shrimp", "crab", "lobster", "fish", "sushi",
