@@ -16,6 +16,7 @@ struct PDFSearchableView: View {
     @State private var resultURL: URL?
     @State private var foundText = ""
     @State private var words = 0
+    @State private var left = 0
     @State private var working = false
     @State private var runTask: Task<Void, Never>?
     @State private var errorText: String?
@@ -63,7 +64,7 @@ struct PDFSearchableView: View {
             Text("\(pageCount) \(pageCount == 1 ? L("page") : L("pages"))")
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
             if alreadyText {
-                Label(L("This PDF already has searchable text. Running it again re-reads the pages — fine for a patchy scan."),
+                Label(L("This PDF already has searchable text. Tenzy reads every page again and adds only what is missing."),
                       systemImage: "info.circle")
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -82,9 +83,10 @@ struct PDFSearchableView: View {
 
     private func result(_ url: URL) -> some View {
         VStack(alignment: .leading, spacing: HandySpacing.s12) {
-            Label("\(L("Searchable now")) — \(words) \(L("words found"))", systemImage: "checkmark.circle.fill")
+            Label(words == 0 && left > 0 ? L("Every word can be found already, so nothing was changed.") : "\(L("Searchable now")) — \(words) \(L("words found"))", systemImage: "checkmark.circle.fill")
                 .font(HandyFont.caption).foregroundStyle(HandyColor.success)
-            Text(L("Here's the text it can now find and copy:")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+            if left > 0, words > 0 { Text(LF("%d pages had their words already and were left as they were.", left)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+            Text(L("The pages look exactly as before. Here's the text it can now find and copy:")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
             ScrollView {
                 Text(foundText.isEmpty ? L("(No readable words were found — the scan may be too faint or handwritten.)") : foundText)
                     .font(HandyFont.body).textSelection(.enabled)
@@ -130,9 +132,10 @@ struct PDFSearchableView: View {
     private func run() {
         guard let data = sourceData else { return }
         working = true; errorText = nil; progress = 0
+        let again = alreadyText
         let name = fileName.components(separatedBy: CharacterSet(charactersIn: "/\\:")).joined(separator: "-")
         runTask = Task {
-            let made = await PDFSearchable.make(data) { p in Task { @MainActor in progress = p } }
+            let made = await PDFSearchable.make(data, every: again) { p in Task { @MainActor in progress = p } }
             await MainActor.run {
                 if Task.isCancelled { return }
                 working = false
@@ -145,7 +148,7 @@ struct PDFSearchableView: View {
                 }
                 // Preview what the REAL output can now find.
                 foundText = String((doc.string ?? "").prefix(4000))
-                words = made.words
+                words = made.words; left = made.left
                 resultURL = url
                 HandyHaptics.success()
             }

@@ -63,8 +63,8 @@ struct VaultView: View {
                 showCamera = false
                 guard let data else { return }
                 let when = Date().formatted(date: .abbreviated, time: .shortened)
-                if video { vault.addBlob(data, kind: .video, title: "\(L("Video")) · \(when)", ext: "mov"); HandyHaptics.success() }
-                else if let id = vault.addBlob(data, kind: .photo, title: "\(L("Photo")) · \(when)", ext: "jpg") { HandyHaptics.success(); readExpiry(id, data) }
+                if video { if vault.addBlob(data, kind: .video, title: "\(L("Video")) · \(when)", ext: "mov") != nil { HandyHaptics.success() } else { toast = L("The recording couldn't be saved. The phone may be full.") } }
+                else if let id = vault.addBlob(data, kind: .photo, title: "\(L("Photo")) · \(when)", ext: "jpg") { HandyHaptics.success(); readExpiry(id, data) } else { toast = L("Couldn't save") }
             }.ignoresSafeArea()
         }
         .sheet(isPresented: Binding(get: { editing != nil }, set: { if !$0 { commitEdit() } })) {
@@ -76,7 +76,7 @@ struct VaultView: View {
         .fileImporter(isPresented: $showFiles, allowedContentTypes: [.item], allowsMultipleSelection: true) { res in
             if case .success(let urls) = res { for url in urls {
                 let ok = url.startAccessingSecurityScopedResource(); defer { if ok { url.stopAccessingSecurityScopedResource() } }
-                if let d = try? Data(contentsOf: url) { vault.addBlob(d, kind: VaultView.isVideo(url.pathExtension) ? .video : .document, title: VaultView.niceTitle(url.deletingPathExtension().lastPathComponent, ext: url.pathExtension), ext: url.pathExtension); HandyHaptics.success() }
+                if let d = try? Data(contentsOf: url), vault.addBlob(d, kind: VaultView.isVideo(url.pathExtension) ? .video : .document, title: VaultView.niceTitle(url.deletingPathExtension().lastPathComponent, ext: url.pathExtension), ext: url.pathExtension) != nil { HandyHaptics.success() } else { toast = L("Couldn't save") + ": " + url.lastPathComponent }
             } }
         }
         .sheet(item: $viewing) { item in
@@ -366,8 +366,8 @@ struct VaultView: View {
                 let isVideo = item.supportedContentTypes.contains { $0.conforms(to: .movie) }
                 let ext = item.supportedContentTypes.first { $0.conforms(to: isVideo ? .movie : .image) }?.preferredFilenameExtension ?? (isVideo ? "mov" : "jpg")
                 let when = Date().formatted(date: .abbreviated, time: .shortened)
+                let id = await vault.keepBlob(data, kind: isVideo ? .video : .photo, title: "\(L(isVideo ? "Video" : "Photo")) · \(when)", ext: ext)
                 let ok: Bool = await MainActor.run {
-                    let id = vault.addBlob(data, kind: isVideo ? .video : .photo, title: "\(L(isVideo ? "Video" : "Photo")) · \(when)", ext: ext)
                     if let id, !isVideo, items.count <= 5 { readExpiry(id, data) }
                     importing = (i + 1, items.count)
                     return id != nil

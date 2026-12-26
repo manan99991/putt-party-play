@@ -49,9 +49,20 @@ struct HeardWords: Equatable {
         return s.trimmingCharacters(in: .whitespaces)
     }
 
-    @Published private var said = HeardWords()
+    @Published private var said = HeardWords() { didSet { times.saw(said, at: max(0, clock - 0.8), exact: exactStart); exactStart = nil } }
     var live: String { get { said.live } set { said.live = newValue } }                     // current segment, updating as you speak
     var committed: [String] { get { said.committed } set { said.committed = newValue } }    // finished segments
+    /// When each finished stretch began, counted over all stretches of this recording.
+    private var times = SpokenTimes()
+    private var exactStart: Double?
+    private var before: TimeInterval = 0
+    private var clock: Double { RecordingClock.seconds(since: startedAt, before: recorded, now: Date()) }
+    var lines: [NoteLine] { times.lines(committed) + (live.isEmpty ? [] : [NoteLine(at: clock, text: live)]) }
+    /// Set by a page that keeps the sound with the words. The file (in SoundKeeper.folder) grows as it's spoken.
+    var keepsSound = false
+    private(set) var soundName: String?
+    nonisolated(unsafe) private var keeper: SoundKeeper?     // written by the realtime audio tap
+
     /// Stopped, and the recogniser still owes the last words: some give everything they heard only once the sound has ended.
     @Published private(set) var closing = false
     private var closeTimer: Task<Void, Never>?
@@ -136,12 +147,9 @@ struct HeardWords: Equatable {
     private func begin() {
         endClosing()
         let session = AVAudioSession.sharedInstance()
-        // Does another app already hold audio (a call, a recorder, music)? Captured before we activate
-        // so we can give an honest message if the mic never frees up.
-        let otherAudioBusy = session.isOtherAudioPlaying
         // Coexist with other audio instead of fighting for the session (.mixWithOthers), and don't duck it.
-        try? session.setCategory(.playAndRecord, mode: .measurement, options: [.defaultToSpeaker, .allowBluetooth, .mixWithOthers])
-        try? session.setActive(true, options: .notifyOthersOnDeactivation)
+        guard MicCheck.open(mode: .measurement, options: [.defaultToSpeaker, .allowBluetooth, .mixWithOthers]) else { errorText = MicCheck.text(.busy); return }
+        ear.hush = MicCheck.Hush()
         Task { @MainActor [weak self] in
             guard let self, !self.running else { return }
             // The input reports 0 Hz for a moment after activation (and while a call owns the mic): wait briefly.
@@ -154,9 +162,7 @@ struct HeardWords: Equatable {
                 tries += 1
             }
             guard format.sampleRate > 0 else {
-                self.errorText = MicCheck.onCall ? MicCheck.text(.onCall) : otherAudioBusy
-                    ? "Another app is using the microphone — likely a call. Live Captions listens through the mic, so it can't hear the other side of a call on a headset; put the call on speaker, then tap Start."
-                    : "The microphone didn't start. Close anything else that might be using it (a call or recorder), then tap Start again."
+                self.errorText = MicCheck.text(MicCheck.diagnose())
                 return
             }
             // The best engine first; the older recogniser only where it can't run.
@@ -173,9 +179,25 @@ struct HeardWords: Equatable {
                     try? session.setActive(false, options: .notifyOthersOnDeactivation); return
                 }
             }
+            if self.keepsSound {
+                let base = self.soundName ?? UUID().uuidString + ".aac"
+                let to = self.soundName == nil ? base : "next-" + base
+                self.keeper = SoundKeeper(SoundKeeper.url(to), format: format)
+                if self.keeper != nil { self.soundName = base }
+            }
+            self.before = self.recorded
+            if self.keepsSound {
+                let base = self.soundName ?? UUID().uuidString + ".aac"
+                self.keeper = SoundKeeper(SoundKeeper.url(self.soundName == nil ? base : "next-" + base), format: format)
+                if self.keeper != nil { self.soundName = base }
+            }
+            self.before = self.recorded
             if !self.tapInstalled {
                 input.installSendableTap(bufferSize: 2048, format: format) { [weak self] buffer, _ in
                     guard let self else { return }
+                    let top = MicCheck.loudest(buffer)
+                    Task { @MainActor in self.level(top) }
+                    self.keeper?.write(buffer)
                     if let feed = self.feed, let c = self.converter, let t = self.target {
                         if let out = SpeechStream.convert(buffer, with: c, to: t) { feed.yield(AnalyzerInput(buffer: out)) }
                     } else {
@@ -187,7 +209,7 @@ struct HeardWords: Equatable {
             self.engine.prepare()
             do { try self.engine.start() } catch {
                 self.errorText = MicCheck.text(MicCheck.diagnose())
-                self.endTranscriber()
+                self.endTranscriber(); self.endSound()
                 return
             }
             self.running = true; self.startedAt = Date()
@@ -195,7 +217,7 @@ struct HeardWords: Equatable {
             self.watch = MicCheck.watchInterruptions { [weak self] in
                 guard let self, self.running else { return }
                 self.stop()
-                self.errorText = "A call came in, so listening stopped. Everything heard before it is kept."
+                self.errorText = L(MicCheck.cut)
             }
             if self.bgStop == nil {
                 self.bgStop = NotificationCenter.default.addObserver(forName: MicCheck.stopAll, object: nil, queue: .main) { [weak self] _ in
@@ -204,6 +226,14 @@ struct HeardWords: Equatable {
             }
             if !longForm { self.newSegment() }
         }
+    }
+
+    private final class Ear { var hush = MicCheck.Hush() }
+    private let ear = Ear()
+    /// Nothing at all coming in is said while it lasts, instead of an empty page.
+    func level(_ dB: Float, at now: Date = Date()) {
+        let words = MicCheck.text(.silent)
+        if ear.hush.hears(dB, at: now) { errorText = words } else if dB > MicCheck.Hush.floor, errorText == words { errorText = nil }
     }
 
     /// Apple's long-form live transcriber: every word kept through pauses, the words updating as you speak. false when
@@ -234,7 +264,7 @@ struct HeardWords: Equatable {
                     await MainActor.run {
                         guard let self, self.generation == gen else { return }
                         // The words so far are replaced as the transcriber firms them up.
-                        if final { self.said.finished(text) } else if !self.closing { self.live = text }
+                        if final { self.exactStart = self.before + max(0, r.range.start.seconds); self.said.finished(text) } else if !self.closing { self.live = text }
                     }
                 }
             } catch {}
@@ -243,6 +273,11 @@ struct HeardWords: Equatable {
         return true
     }
 
+    private func endSound() {
+        guard let k = keeper else { return }
+        keeper = nil; k.close()
+        if let base = soundName { SoundKeeper.add(k.url, to: SoundKeeper.url(base)) }
+    }
     private func endTranscriber() {
         feed?.finish(); feed = nil; converter = nil; target = nil
         if let a = analyzer { Task { try? await a.finalizeAndFinishThroughEndOfInput() } }
@@ -329,6 +364,7 @@ struct HeardWords: Equatable {
         request?.endAudio(); request = nil
         if engine.isRunning { engine.stop() }
         if tapInstalled { engine.inputNode.removeTap(onBus: 0); tapInstalled = false }
+        endSound()
         running = false
         recorded = RecordingClock.seconds(since: startedAt, before: recorded, now: Date()); startedAt = nil
         if owed {
@@ -346,5 +382,5 @@ struct HeardWords: Equatable {
     /// Stops for good, the words as they are: they have just been used.
     func stopNow() { stop(); endClosing() }
 
-    func clear() { endClosing(); committed = []; live = ""; recorded = 0; if running { startedAt = Date() } }
+    func clear() { endClosing(); committed = []; live = ""; recorded = 0; times = SpokenTimes(); soundName = nil; if running { startedAt = Date() } }
 }

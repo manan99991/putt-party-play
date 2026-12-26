@@ -36,7 +36,7 @@ final class PermissionTextTests: XCTestCase {
     func testACallHoldingTheMicrophoneIsSaidInFullInEveryLanguage() {
         for code in ["es", "fr", "de", "it", "pt", "hi", "ja", "zh"] {
             inLanguage(code) {
-                for p in [MicCheck.Problem.onCall, .busy] {
+                for p in [MicCheck.Problem.silent, .busy] {
                     let said = MicCheck.text(p, meanwhile: "just tap Good or Bad for now")
                     for english in ["Try again when", "Close it, then", "Or just tap"] { XCTAssertFalse(said.contains(english), "\(code): \(said)") }
                 }

@@ -4,7 +4,7 @@ The biggest Tenzy yet.
 • Autoruns: once or twice a day, Tenzy gets the heavy work ready for you to check, like today's receipts in your expense sheet, heavy videos made smaller, the week's photos as a short film, or a weekly copy of your contacts
 • Tools are now helpers, and See all lists the ready-made ones for each section
 • Cleaner finds duplicate photos and videos across your whole library
-• Save where you parked from Control Center, or automatically when your phone leaves the car; the meter counts down on the Lock Screen
+• Save where you parked from Control Center; the meter counts down on the Lock Screen
 • Set it once, it just works: medicine reminders with refill counts and caregiver follow-ups, birthdays, a Daily Brief and a bedtime nudge, each with a Test run
 • New helpers: Price Watch, Contacts manager, Make a Zip, Ringtone, animated stickers, and a mileage log and price list for business
 • Pro Camera films video, with scene settings and tips as you shoot

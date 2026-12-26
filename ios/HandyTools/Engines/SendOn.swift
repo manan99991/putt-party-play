@@ -65,7 +65,11 @@ enum SendOn {
         var out: [URL] = []
         for (i, r) in plan.pieces.enumerated() {
             let whole = plan.pieces.count == 1 && r.lowerBound < 0.05 && r.upperBound > duration - 0.05
-            var piece: URL? = whole ? src : await VideoEngine.trim(src, start: r.lowerBound, end: r.upperBound)
+            var piece: URL? = whole ? (await VideoEngine.withoutHidden(src) ?? src) : await VideoEngine.trim(src, start: r.lowerBound, end: r.upperBound, strict: true)
+            if whole, let p = piece {
+                let copy = VideoEngine.tempURL(p.pathExtension.isEmpty ? "mp4" : p.pathExtension)
+                if (try? FileManager.default.copyItem(at: p, to: copy)) != nil { FilmTrace.wipe(copy, all: false); if HiddenPart.mayStay(p) { HiddenPart.mark(copy) }; piece = copy }
+            }
             if let t = plan.targetBytes, let p = piece, (SizeTarget.fileSize(p) ?? .max) > t {
                 let base = Double(i) / Double(plan.pieces.count), span = 1 / Double(plan.pieces.count)
                 piece = await SizeTarget.videoBestEffort(url: p, targetBytes: t, progress: { progress(base + $0 * span) })?.url

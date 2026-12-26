@@ -54,6 +54,26 @@ final class ReminderRealTests: XCTestCase {
         XCTAssertTrue(mag.contains { hour($0.next) == 21 }, "Magnesium isn't set for 9 PM: \(mag.map(\.next))")
     }
 
+    /// 25 Dec (Manan: no diary and no bedtime alert, though both were on): with 30 medicines, every autorun, the diary,
+    /// bedtime and the monthly review all on, every one of them is still held, within iPhone's 64.
+    func testEverySwitchedOnAlertKeepsItsPlace() {
+        open("medreminder", extra: ["-everythingon"], wait: 12)
+        sleep(4)
+        open("medreminder", wait: 6)     // the next launch books everything again, as on the phone
+        let app = open("pendingalerts", wait: 3)
+        let idsText = app.staticTexts["alerts-ids"]
+        _ = idsText.waitForExistence(timeout: 15); sleep(2)
+        let a = idsText.label.split(separator: ",").map { (id: String($0), next: "", title: "") }
+        let meds = a.filter { $0.id.hasPrefix("med-") }.count
+        print("ALERTS| everything on: \(a.count) held, \(meds) medicine, others: \(a.map(\.id).filter { !$0.hasPrefix("med-") })")
+        XCTAssertLessThanOrEqual(a.count, 64, "past 64 iPhone quietly drops some")
+        XCTAssertTrue(a.contains { $0.id == "daydiary-evening" }, "the diary alert lost its place")
+        XCTAssertTrue(a.contains { $0.id == "rest-bedtime" }, "the bedtime alert lost its place")
+        XCTAssertTrue(a.contains { $0.id == "daydiary-month-review" }, "the monthly review lost its place")
+        XCTAssertFalse(a.contains { $0.id.hasPrefix("smartrun.") }, "an autorun booked a 'Tap and Tenzy…' alert ahead")
+        XCTAssertGreaterThan(meds, 20, "medicines got too little room")
+    }
+
     /// iPhone keeps only the 64 soonest notifications an app asks for and silently drops the rest. After the reminder
     /// tools are set up, Tenzy must be within that, so nothing set is quietly lost.
     func testEverythingFitsInIPhonesLimit() {
@@ -67,7 +87,7 @@ final class ReminderRealTests: XCTestCase {
     /// Home. One page of each kind: a reminder, a finished job, a smart alert, a schedule.
     func testTappingAnAlertOpensItsOwnPage() {
         let sb = XCUIApplication(bundleIdentifier: "com.apple.springboard")
-        for page in ["medreminder", "planner", "results", "shrinkvideos", "sensors"] {
+        for page in ["medreminder", "planner", "results", "shrinkvideos", "sensors", "autorun-dayCollage", "autorun-receipts", "autorun-heavyVideos", "autorunresults"] {
             // The system starts Tenzy itself after a tap, which this test's own app object doesn't follow: stop whatever copy
             // is running through a fresh one, so the next alert fires while Tenzy is really closed.
             XCUIApplication(bundleIdentifier: "com.tenzy.toolkit").terminate(); sleep(1)
@@ -110,7 +130,9 @@ final class ReminderRealTests: XCTestCase {
             // exposed to the test, so the page itself is read.)
             // Tool pages are titled by their job, as on the tile (10 Dec).
             let heading = ["medreminder": "Medicine reminders", "planner": "Photo to checklist", "results": "Recent results",
-                           "shrinkvideos": "Shrink big videos", "sensors": "Instruments"][page] ?? page
+                           "shrinkvideos": "Shrink big videos", "sensors": "Instruments",
+                           // 24 Dec (Manan): an autorun's alert opens what it made, never the autoruns page.
+                           "autorun-dayCollage": "Your collage", "autorun-receipts": "Receipts waiting", "autorun-heavyVideos": "Smaller videos", "autorunresults": "Ready for you"][page] ?? page
             let onIt = live.staticTexts[heading].firstMatch
             let landed = onIt.waitForExistence(timeout: 25) || live.navigationBars[heading].firstMatch.exists
             print("ALERTS| \(page): opened on its page=\(landed)")

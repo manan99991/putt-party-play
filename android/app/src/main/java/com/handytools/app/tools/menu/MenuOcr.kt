@@ -13,6 +13,7 @@ import com.google.mlkit.vision.text.TextRecognizer
 import com.google.mlkit.vision.text.chinese.ChineseTextRecognizerOptions
 import com.google.mlkit.vision.text.japanese.JapaneseTextRecognizerOptions
 import com.google.mlkit.vision.text.korean.KoreanTextRecognizerOptions
+import com.google.mlkit.vision.text.devanagari.DevanagariTextRecognizerOptions
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import kotlinx.coroutines.tasks.await
 import kotlin.math.abs
@@ -30,6 +31,7 @@ object MenuOcr {
         "zh" -> ChineseTextRecognizerOptions.Builder().build()
         "ja" -> JapaneseTextRecognizerOptions.Builder().build()
         "ko" -> KoreanTextRecognizerOptions.Builder().build()
+        "hi" -> DevanagariTextRecognizerOptions.Builder().build()
         else -> TextRecognizerOptions.DEFAULT_OPTIONS
     })
 
@@ -60,10 +62,15 @@ object MenuOcr {
         val page = scaled(photo, 2400)
         var best = boxes(pass(page, "latin"), 0, 0, page.width.toFloat() / page.width, page.width, page.height)
         var script = "latin"
-        // A page in another script reads better with that script's reader (which also reads Latin letters).
-        val cjkHint = MenuReader.cjkShare(best.joinToString("") { it.text }) > 0.2 || best.size < 3
-        if (cjkHint || best.any { b -> b.text.any { it.code > 0x2E80 } }) {
-            for (s in listOf("zh", "ja", "ko")) {
+        // A page in another script reads better with that script's reader (which also reads Latin letters). 26 Dec: a
+        // Hindi menu read with the Latin reader gave scraps and was never tried in Devanagari, and a Chinese menu whose
+        // Latin read happened to give enough scraps never tried Chinese. Every reader is tried unless the page is plainly
+        // Latin; the one that reads the most wins.
+        val all = best.joinToString("") { it.text }
+        val letters = all.count { it.isLetter() }
+        val plainLatin = best.size >= 8 && letters > 0 && all.count { it.isLetter() && it.code < 0x250 }.toDouble() / letters > 0.97 && best.count { b -> b.text.any { it.isDigit() } } >= 3
+        if (!plainLatin) {
+            for (s in listOf("zh", "ja", "ko", "hi")) {
                 val next = boxes(pass(page, s), 0, 0, 1f, page.width, page.height)
                 if (score(next) > score(best) * 1.15) { best = next; script = s }
             }

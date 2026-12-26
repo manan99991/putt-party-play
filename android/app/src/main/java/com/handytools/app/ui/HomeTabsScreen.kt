@@ -519,7 +519,8 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
                 }
             }
             val premium by com.handytools.app.HandyApp.instance.billing.isPremium.collectAsState()
-            HomeShelves.mostLoved.chunked(3).forEach { row ->
+            val loved = remember { HomeShelves.mostLoved(ctx) }
+            loved.chunked(3).forEach { row ->
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     row.forEach { m ->
                         LovedTile(m, locked = !premium && ToolGate.isPro(m.route), modifier = Modifier.weight(1f)) { onOpen(m.route) }

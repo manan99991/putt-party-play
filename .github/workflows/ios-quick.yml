@@ -42,6 +42,8 @@ jobs:
       # 105 min with NO verdict — a timeout, not a code failure. Fix: do what ios.yml already proves — split the one
       # heavy compile from the test runs, each with its own budget, and reuse the built products (the .xctestrun in
       # DD/Build/Products) across the runs so the tests are fast and actually finish with a real pass/fail.
+      - name: Lessons hold (docs/memory/tenzy-lessons.md)
+        run: bash "$GITHUB_WORKSPACE/.github/tools/lessons-check.sh"
       - name: Build the app + tests once (DD) — the one heavy compile, on its own clock
         timeout-minutes: 150  # the serial mini's full compile; isolated here so it can finish and the test runs reuse it
         run: |
@@ -53,6 +55,16 @@ jobs:
           grep -E "\.swift:[0-9]+:[0-9]*:? error:|error: " build.log | sed 's#/Users/runner/work/[^/]*/[^/]*/##' | sort -u | head -20 | sed 's/^/::error::/' || true
           grep -q "TEST BUILD SUCCEEDED" build.log
           ls DD/Build/Products/*.xctestrun
+      - name: How busy the mini is (reads only)
+        run: |
+          echo "BUSY| load $(sysctl -n vm.loadavg) | cores $(sysctl -n hw.ncpu) | $(df -h / | tail -1 | awk '{print $4" free"}')"
+          sysctl -n vm.swapusage | sed 's/^/BUSY| swap /'; memory_pressure -Q 2>/dev/null | tail -1 | sed 's/^/BUSY| /'
+          pmset -g therm 2>/dev/null | grep -iE "limit|level" | sed 's/^/BUSY| heat /' || true
+          echo "BUSY| booted simulators: $(xcrun simctl list devices booted 2>/dev/null | grep -c Booted)"
+          ps -Ao pcpu,pmem,comm -r | head -12 | awk '{n=split($3,a,"/"); printf "BUSY| %5s%% cpu %5s%% mem %s\n",$1,$2,a[n]}'
+          ps -Ao comm | grep -ciE "xcodebuild|xctest" | sed 's/^/BUSY| xcodebuild or test processes: /'
+      - name: What is really in the built app
+        run: bash ../.github/tools/built-app.sh DD/Build/Products
       - name: Boot a clean simulator (once, reused by both test runs)
         run: |
           set -o pipefail
@@ -66,8 +78,10 @@ jobs:
           UDID=$(xcrun simctl list devices available -j | python3 -c '
           import json,sys
           d=json.load(sys.stdin)["devices"]
-          c=[x for k,v in d.items() if "iOS" in k for x in v if x["name"].startswith("iPhone")]
-          c.sort(key=lambda x:(not x["name"].startswith("iPhone 17 Pro"), not x["name"].startswith("iPhone 16 Pro"), "Duo" in x["name"] or "Fold" in x["name"], x["name"])); print(c[0]["udid"])')
+          c=[x for k,v in d.items() if "iOS" in k for x in v if x["name"].startswith("iPhone") and x["udid"]!="73472400-5570-4650-924A-AC2250737D25"]      # never the phone of the other project
+          c.sort(key=lambda x:(not x["name"].startswith("iPhone 17 Pro"), not x["name"].startswith("iPhone 16 Pro"), "Duo" in x["name"] or "Fold" in x["name"], x["name"])); print(" ".join(x["udid"] for x in c))')
+          ALL="$UDID"; UDID=""; for u in $ALL; do bash "$GITHUB_WORKSPACE/.github/tools/ours.sh" "$u" && { UDID=$u; break; }; done      # the first phone holding only our apps
+          [ -n "$UDID" ] || { echo "OURS| no simulated iPhone holds only our apps"; exit 1; }
           echo "simulator=$UDID"; echo "SIM_UDID=$UDID" >> "$GITHUB_ENV"
           # A unit test asked for photo access and the "Allow?" popup had nobody to tap it; a clean simulator with the
           # on-screen keyboard and every permission pre-granted (same setup as ios.yml) keeps the runs from stalling.

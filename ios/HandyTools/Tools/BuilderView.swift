@@ -1105,7 +1105,7 @@ struct BuilderView: View {
         // Pure scale ladder — no step changes the CONTENT. Earlier the last two steps flipped Most loved from 6 tiles
         // to 3 mid-fit, which Manan saw as the Home "drawing 6 then dropping to 3" flicker on a tab change.
         return FitSteps(steps: [(1.1, false), (1.0, false), (0.94, false), (0.88, false), (0.82, false), (0.76, false), (0.7, false)],
-                        minScale: 0.7, resetKey: "\(ask.isEmpty)|\(shownCards.count)|\(ready.count)|\(note ?? "")|\(canDictate)|\(quickAnswer != nil)", fill: true, freeze: askFocused) { k, compact in
+                        minScale: 0.7, resetKey: "\(ask.isEmpty)|\(shownCards.count)|\(ready.count)|\(note ?? "")|\(canDictate)|\(quickAnswer != nil)", fill: true, freeze: askFocused, keepSize: !ask.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty) { k, compact in
             pad(AnyView(homeFace(k, compact: compact)))
         }
         .frame(maxHeight: .infinity, alignment: .top)
@@ -1342,7 +1342,7 @@ struct BuilderView: View {
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(L("Set once — Tenzy does it every day")).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary).lineLimit(1).minimumScaleFactor(0.8)
-                        Text(L("Receipts, papers, drives, backups and more")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).lineLimit(1).minimumScaleFactor(0.8)
+                        Text(L("Receipts, papers, photos, backups and more")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).lineLimit(1).minimumScaleFactor(0.8)
                     }
                     Spacer(minLength: 0)
                     Image(systemName: "chevron.right").font(.nunito(size: 12, weight: .bold)).foregroundStyle(HandyColor.textSecondary)
@@ -1903,10 +1903,19 @@ struct BuilderView: View {
                 return h.kind == .tool ? ReadyNow.fits(tool: h.id, kinds: named)
                     : ReadyNow.fits(start: flows.first { $0.id == h.id }?.steps.first?.takes, kinds: named)
             }.prefix(4)
-            if !hits.isEmpty {
+            let receipts = BuilderView.aboutReceipts(q)
+            let shown = receipts ? Array(hits.filter { h in BuilderView.receiptJob(h, flows: flows) }) : Array(hits)
+            if !shown.isEmpty || receipts {
                 VStack(alignment: .leading, spacing: 8) {
                     SectionLabel(text: "Tools that do this", icon: "bolt.fill")
-                    ForEach(Array(hits), id: \.id) { h in
+                    if receipts {
+                        // Receipts into the expense sheet by themselves, every day: the autorun first (25 Dec, Manan).
+                        Button { Task { @MainActor in SmartRunsView.showKind = .receipts }; NotificationCenter.default.post(name: .openTool, object: "smartruns", userInfo: ["from": "builder"]); ask = "" } label: {
+                            ActionRow(icon: "doc.text.viewfinder", tint: Color(hex: 0x2FB57A), title: L("Add new receipts to my expense sheet every day"),
+                                      line: L("Finds receipt photos since the last run and adds each one as a row. Only new ones, never twice."))
+                        }.buttonStyle(.plain).accessibilityIdentifier("ready-runner-receipts")
+                    }
+                    ForEach(shown, id: \.id) { h in
                         if h.kind == .tool, let t = TOOLS.first(where: { $0.id == h.id }) {
                             Button { NotificationCenter.default.post(name: .openTool, object: t.id, userInfo: ["from": "builder"]); ask = "" } label: {
                                 ActionRow(icon: t.icon, tint: Color(hex: HomeShelves.shelf(of: t.id)?.hex ?? 0x7B5CFF), art: ToolArt.image(t.id),
@@ -1921,6 +1930,21 @@ struct BuilderView: View {
                 }
             }
         }
+    }
+
+    /// Receipts or expenses asked about: only receipt and expense jobs are offered (25 Dec: "scan my receipts… into my
+    /// Excel sheet" offered Watermark my ID and Hear the words in a photo).
+    nonisolated static func aboutReceipts(_ q: String) -> Bool {
+        q.range(of: #"(?i)\b(receipts?|expenses?|reimburs\w*|recibos?|gastos?|re[çc]us?|d[ée]penses?|quittungen?|belege?|ausgaben|ricevut\w+|spese|despesas?)\b"#, options: .regularExpression) != nil
+            // Hindi joins a vowel sign onto the last letter ("रसीदें"), so these are looked for code unit by code unit.
+            || ["रसीद", "खर्च", "レシート", "領収書", "経費", "收据", "发票", "报销", "支出"].contains { (q as NSString).range(of: $0, options: .literal).location != NSNotFound }
+    }
+    @MainActor static func receiptJob(_ h: MeaningSearch.Hit, flows: [Chain]) -> Bool {
+        let words: String
+        if h.kind == .tool, let t = TOOLS.first(where: { $0.id == h.id }) { words = t.id + " " + t.name + " " + t.blurb + " " + (HomeShelves.jobName(t.id) ?? "") }
+        else if let c = flows.first(where: { $0.id == h.id }) { words = c.name + " " + c.about }
+        else { return false }
+        return words.range(of: #"(?i)receipt|expense|invoice|spend"#, options: .regularExpression) != nil
     }
 
     /// Built-in tools and ready-made/saved tools, ranked by what the words mean. One result per job: when a tool and a
@@ -2026,6 +2050,7 @@ struct BuilderView: View {
     private func buildFromAsk() {
         if askVoice.running { askVoice.stop() }   // submitting is "done talking" — release the mic so the recording dot clears
         note = nil; setReminder = nil; reminderBlocked = false
+        if ReminderWords.isUnclear(ask) { note = L("It isn't clear which day is meant. Write the date itself, like “12 December”, and try again."); return }
         // "Remind me to call Mum at 6": set it now — one tap — and show exactly what was set, with Undo.
         if let r = ReminderWords.parse(ask) {
             var all = OwnReminders.load(); all.append(r)
@@ -3533,11 +3558,11 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
         .pickLine(busy: busy)
         .onDisappear { if speech.running { speech.stop() }; if recorder.running { _ = recorder.stop() } }
         .onChange(of: recorder.interrupted) { _, cut in
-            // A call came in mid-recording: run the tool on what was recorded before it, and say so.
+            // A call or another app took the microphone: run the tool on what was recorded before it, and say so.
             guard cut else { return }
             if let url = recorder.stop(), let d = try? Data(contentsOf: url), d.count > 4000 {
-                go(.file(d, ext: "m4a")); message = "A call came in, so the recording stopped. Tenzy used what you said before it."
-            } else { message = "A call came in, so the recording stopped before anything was said. Try again when the call ends." }
+                go(.file(d, ext: "m4a")); message = MicCheck.cut
+            } else { message = "A call or another app took the microphone before anything was said. Try again when it's free." }
         }
         .onAppear {
             if !memeLoaded, let words = chain.steps.first(where: { $0.block == .meme })?.settings {
@@ -3691,6 +3716,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                 }.frame(maxWidth: .infinity)
             }
                 .primaryButton().accessibilityIdentifier("run-record")
+            if recorder.running, recorder.silent { MicSilence() }
             Button { pickingPDF = true } label: { Label(L("Choose a recording"), systemImage: "waveform").frame(maxWidth: .infinity) }
                 .secondaryButton().disabled(recorder.running).accessibilityIdentifier("run-audio")
             Text(L(recorder.running ? "Recording… tap Stop when you're done." : "Record now, or pick a voice memo or any sound file. It never leaves this phone.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
@@ -4066,6 +4092,9 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
         if b.contains(.passportPhoto) { return .face }
         if b.contains(.readCode) { return .code }
         if !b.isDisjoint(with: [.emojiFaces, .hideSensitive]) { return .people }
+        if b.contains(.makeTable) { return .table }
+        if b.contains(.businessCard) { return .card }
+        if b.contains(.calendarEvent) { return .event }     // "Copy a table": photos with rows and columns, not any page of print
         if b.contains(.photoPdf) { return .document }
         if chain.name.lowercased().contains("screenshot") { return .screenshot }   // "Email today's screenshots…": today's first
         if BuilderView.pictureOnly(chain) { return .photo }   // photos you took, screenshots left out
@@ -4524,7 +4553,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                 HStack(alignment: .top, spacing: HandySpacing.s8) {
                     switch line.mark {
                     case .ran: Image(systemName: "checkmark.circle.fill").foregroundStyle(HandyColor.success)
-                    case .skipped, .notNeeded, .ranEmpty: Image(systemName: "minus.circle.fill").foregroundStyle(HandyColor.textSecondary)
+                    case .skipped, .notNeeded, .ranEmpty, .ranUnready: Image(systemName: "minus.circle.fill").foregroundStyle(HandyColor.textSecondary)
                     case .stopped: Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(HandyColor.amber)
                     }
                     VStack(alignment: .leading, spacing: 1) {
@@ -4533,6 +4562,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                             .font(HandyFont.caption).foregroundStyle(HandyColor.textPrimary)
                         switch line.mark {
                         case .ran: EmptyView()
+                        case .ranUnready: Text(L("Not ready to hand in yet.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
                         case .ranEmpty: Text(L("No faces or personal text found.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
                         case .skipped: Text(L("Found nothing here, so it was skipped — the next steps still ran.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
                         case .notNeeded(let r): Text("\(L("Not needed this time:")) \(r.label).").font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
@@ -4711,6 +4741,10 @@ struct FitSteps<Content: View>: View {
     /// While true (the search field has the keyboard), ignore the room shrinking: Home keeps its size and the keyboard
     /// just overlays the lower cards, instead of every font/tile scaling down to fit the squeezed space.
     var freeze = false
+    /// While true (words in the say-it box: typed, pasted or dictated), Home stays at full size and scrolls. 25 Dec,
+    /// Manan's TestFlight 1798233240: after the microphone filled the box, "Tools that do this" made Home taller and the
+    /// fit shrank every font and icon to keep it on one screen (the same as the old "everything gets smaller after search").
+    var keepSize = false
     @ViewBuilder var content: (CGFloat, Bool) -> Content
     @State private var step = 0
     @State private var natural: CGFloat = 0
@@ -4734,7 +4768,7 @@ struct FitSteps<Content: View>: View {
                     .scaleEffect(s, anchor: .topLeading)
                     .frame(width: g.size.width, height: natural * s, alignment: .topLeading)
             }
-            .scrollDisabled(natural * s <= g.size.height + 1)
+            .scrollDisabled(!keepSize && natural * s <= g.size.height + 1)
             .scrollDismissesKeyboard(.interactively)
             .overlay(alignment: .topLeading) {
                 // UI tests only: how the fit was worked out, so a Home that scrolls says why.
@@ -4746,6 +4780,8 @@ struct FitSteps<Content: View>: View {
             .onPreferenceChange(ShrinkHeightKey.self) { h in
                 guard abs(h - natural) > 0.5 else { return }
                 natural = h
+                // Words in the box: the size stays exactly as it was; what doesn't fit scrolls.
+                if keepSize { return }
                 // The room from state, not from `g`: this closure can hold an old `g` (5 Dec, from the test's own readout:
                 // natural 757 in 725 of room, still on the first step, because the height it saw was stale and settle
                 // did nothing), and nothing else came along to make it step down.
@@ -4766,7 +4802,9 @@ struct FitSteps<Content: View>: View {
             .onChange(of: g.size.height, initial: true) { _, r in
                 // Search focused: the keyboard squeezed the height. Hold the current fit (keep `room` as it was) so
                 // nothing shrinks; the keyboard overlays the lower cards and the inner ScrollView handles any reach.
-                if freeze, room > 0, r < room { return }
+                if (freeze || keepSize), room > 0, r < room { return }
+                // Words in the box: the keyboard going away doesn't re-fit either; the size stays as it was.
+                if keepSize, room > 0 { room = r; return }
                 let grew = room > 0 && r > room + 1   // the first measure is not "growing"
                 room = r
                 if grew {
@@ -4785,10 +4823,11 @@ struct FitSteps<Content: View>: View {
                     scale = nil; settle(r)
                 }
             }
-            .onChange(of: resetKey) { restart() }
+            .onChange(of: resetKey) { if !keepSize { restart() } }
+            .onChange(of: keepSize) { _, k in if !k { restart() } }
             .onChange(of: freeze) { _, nowFrozen in
                 // Keyboard just dismissed: the room grows back, so re-fit Home to the full height from the roomiest step.
-                if !nowFrozen { restart() }
+                if !nowFrozen, !keepSize { restart() }
             }
             .onChange(of: step) { _, _ in
                 // Two steps can lay out to the same height (spacing that bottoms out), and then no new height arrives to

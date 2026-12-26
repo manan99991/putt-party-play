@@ -108,6 +108,7 @@ struct GuideView: View {
         .task {
             Diagnostics.shared.crumb("Guide: \(given.label)")
             guard !Self.skip.contains("task") else { return }
+            if kind == .audio, let u = given.source ?? given.files.first, !(await AudioStream.plays(u)) { mute = AudioStream.whyNot(u) }
             guard isPhoto else { return }
             if isPhotos {
                 receipts.start(given.all)
@@ -139,6 +140,8 @@ struct GuideView: View {
         Diagnostics.shared.crumb("Page: chose \(id)")
         if id == "word" { path.append(.word) } else if let o = option(id) { open(o) }
     }
+    /// A recording this phone can't play: why, and what to do (from tenzy-upgrades-21dec).
+    @State private var mute: String?
 
     private var thePage: some View {
         ScrollView {
@@ -149,6 +152,7 @@ struct GuideView: View {
                     .accessibilityIdentifier(kind == .video ? "video-header" : "guide-file")
                 leftOutLine
                 if isPhotos { if receipts.unread > 0, receipts.count == 0, !receipts.reading { receiptsRow } else { leadRow } } else if receipts.count > 1 || receipts.entries.contains(where: { $0.block == DataGrab.typeIt }) { receiptsRow }     // the job that fits what was brought stands first, above Open
+                if let mute { Label(L(mute), systemImage: "exclamationmark.triangle.fill").font(HandyFont.body).foregroundStyle(HandyColor.amber).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("file-mute") }
                 compactOpen
                 if let f = found { FoundRow(found: f, text: eyes.seen?.text ?? "") }
                 jobGrid

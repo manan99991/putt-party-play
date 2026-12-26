@@ -31,6 +31,21 @@ struct SmartRunsView: View {
     @State private var photosDenied = false
     @State private var seeded = false   // UI tests: the test media is in the library
 
+    /// Auto into Photos needs Photos to let Tenzy add: asked here, once. Refused: it stays "Let me look first", and says so.
+    private func setAuto(_ k: SmartRuns.Kind, _ on: Bool) async {
+        var q = store.plan(k)
+        if on, k != .receipts {
+            var st = PHPhotoLibrary.authorizationStatus(for: .addOnly)
+            if st == .notDetermined { st = await PHPhotoLibrary.requestAuthorization(for: .addOnly) }
+            guard st == .authorized || st == .limited else {
+                noteFor = k; note = L("Photos won't let Tenzy save there, so your results wait in Tenzy for you. Allow it in Settings › Tenzy › Photos.")
+                q.auto = false; store.set(k, q); return
+            }
+        }
+        q.auto = on; store.set(k, q)
+        noteFor = k; note = on ? L(k == .receipts ? "New receipts will go straight into your expense sheet. You'll get one note saying how many." : "It will be saved in Photos for you. You'll get one note when it's there.") : nil
+    }
+
     var body: some View {
         ScrollViewReader { reader in
         ScrollView {
@@ -285,6 +300,12 @@ struct SmartRunsView: View {
             Toggle(isOn: Binding(get: { p.on }, set: { on in Task { await turn(k, on: on) } })) { Text(L("Do this for me")).font(HandyFont.bodyStrong) }
                 .tint(HandyColor.accent).accessibilityIdentifier("smartrun-on-\(k.rawValue)")
             if p.on {
+                if k.canAuto {
+                    // Review: made and waiting for a look. Auto: finished for you (into the sheet, into Photos).
+                    Segments(L("When it's made"), selection: Binding(get: { p.auto == true }, set: { a in Task { await setAuto(k, a) } })) {
+                        Text(L("Let me look first")).tag(false); Text(L(k == .receipts ? "Add it for me" : "Save it for me")).tag(true)
+                    }.accessibilityIdentifier("smartrun-auto-\(k.rawValue)")
+                }
                 if k.weekly {
                     // Which day of the week: seven chips that wrap, never a sideways scroller.
                     HandyFlow(spacing: 6) {

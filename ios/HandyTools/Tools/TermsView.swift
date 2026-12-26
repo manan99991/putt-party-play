@@ -14,6 +14,8 @@ struct TermsView: View {
     @State private var fromPaper = ""
     @State private var result: TermsExplainer.Explanation?
     @State private var note: String?
+    /// Everything that was read, the linked page too.
+    @State private var read = ""
     @FocusState private var typing: Bool
 
     var body: some View {
@@ -102,6 +104,7 @@ struct TermsView: View {
                 }.padding(.top, 6)
             }.font(HandyFont.bodyStrong).cardStyle(padding: HandySpacing.s12)
         }
+        if !r.noticeOnly { AskTextCard(lines: TermsExplainer.sentences(read), hint: "Can I cancel at any time?"); TermsLetterCard(result: r, terms: read) }
         if r.noticeOnly {
             Text(L("Tip: in the email, tap the link to the terms, then Share › Tenzy. That page has what you're actually agreeing to."))
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
@@ -184,7 +187,7 @@ struct TermsView: View {
             // Read off a photo, a scan or a PDF: it stays on the phone, like every paper.
             let r = await TermsExplainer.explain(body, previous: previous, cloud: fromPaper.isEmpty)
             if let who { TermsExplainer.save(body, company: who) }
-            result = r
+            read = body; result = r
             busy = false
         }
     }

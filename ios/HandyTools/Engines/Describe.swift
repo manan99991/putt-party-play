@@ -6,6 +6,9 @@ import Foundation
 enum Describe {
     /// One short question; each answer is what its button says and the request it makes.
     struct Ask { let question: String; let first: (String, String); let second: (String, String); var plans: (Plan, Plan)? = nil
+        /// Every planned step is one the words may forbid: "Yes: <plan>" and "Keep it as it is" side by side, neither one
+        /// highlighted (main, 25 Dec). Nothing runs until one is tapped; "Keep it as it is" closes with nothing done.
+        var neutral = false
         /// The steps to look at when the person says they're fine: only a yes shows them.
         var doubt: Plan? = nil }
     /// Steps to look over. `not`: parts left out. `elsewhere`: the tool that does the first of those. `near`: other tools it may have been. `more`: steps
@@ -26,7 +29,7 @@ enum Describe {
 
     static func read(_ said: String) -> Said {
         let ask = PlanKeep.digits(said)
-        if let q = question(ask) { return q }
+        if let q = question(ask) ?? cutAway(said) { return q }
         var a = ChainPlanner.answer(ask); a.cannot.removeAll { $0.contains(ORIGINALS) }
         let near = NearTools.nearest(ask, 4)
         // "The closest there is" was a plan nobody asked for ("what is the capital of france" read a photo): the nearest tools are named, or nothing.
@@ -34,7 +37,7 @@ enum Describe {
         // A tool that leaves part of it out, when steps do every part: the steps are the plan, and the tool is one tap away.
         if let t = a.tool, !a.cannot.isEmpty, PlanKeep.unclear(ask) == nil, let g = ChainPlanner.guess(ask), g.sure {
             var p = PlanKeep.right(ask, Plan(chain: PlanFill.settings(ask, yours(g.chain, ask)), sure: true)); p.near = [t.id]
-            if p.not.isEmpty, PlanKeep.faults(ask, p).isEmpty { p.chain.name = ChainPlanner.called(p.chain); return .plan(p) }
+            if p.not.isEmpty, PlanKeep.faults(ask, p).isEmpty { p.chain.name = ChainPlanner.called(p.chain); return gate(said, p) }
         }
         if let t = a.tool { return .own(t.id, not: a.cannot, near: Array(near.filter { $0 != t.id }.prefix(2)), steps: nil) }
         if let c0 = a.chain {
@@ -49,10 +52,38 @@ enum Describe {
             // The meaning search is a second opinion: when it's clear about another tool, that comes first and the steps are one tap away.
             // Steps that do every part of it are what was asked for.
             if !a.sure || !plan.not.isEmpty, let r = NearTools.rather(ask, c) { return .own(r, not: [], near: Array(near.filter { $0 != r }.prefix(2)), steps: plan) }
-            return .plan(plan)
+            return gate(said, plan)
         }
         return none(ask, a.cannot, near)
     }
+    /// The safety rule (SafetyGate, the same on Android): words that say don't / keep / leave / without… about a step the plan
+    /// would do make Tenzy ask once instead of going on. First the plan without the forbidden steps, then the plan as it is,
+    /// then "Say it another way". Every choice opens the plan; nothing runs until it is built.
+    static func ids(_ c: Chain) -> [String] {
+        var out = c.steps.map(\.block.rawValue)
+        switch c.finish?.kind { case .mail?: out.append(">email"); case .message?: out.append(">message"); default: break }
+        return out
+    }
+    static func gate(_ said: String, _ plan: Plan) -> Said {
+        guard SafetyRules.on else { return .plan(plan) }
+        SafetyRules.ready()
+        let steps = ids(plan.chain)
+        guard SafetyGate.shouldAsk(said, steps) else { return .plan(plan) }
+        let bad = SafetyGate.blocked(said, steps)
+        let name = L(plan.chain.name.isEmpty ? "these steps" : plan.chain.name)
+        let q = L("Check this before Tenzy goes on")
+        if bad.isEmpty { return .ask(Ask(question: q, first: (LF("Yes: %@", name), said), second: ("Say it another way", said), doubt: plan)) }
+        let named = bad.compactMap { b in Block(rawValue: b).map { L($0.title) } ?? (b == ">email" ? L("Email it") : b == ">message" ? L("Send it as a message") : nil) }.joined(separator: ", ")
+        var without = plan
+        without.chain.steps.removeAll { bad.contains($0.block.rawValue) }
+        if bad.contains(">email") || bad.contains(">message") { without.chain.finish = nil }
+        if without.chain.steps.isEmpty {
+            return .ask(Ask(question: q, first: (LF("Yes: %@", name), said), second: ("Keep it as it is", said), plans: (plan, plan), neutral: true))
+        }
+        without.chain.name = ChainPlanner.called(without.chain)
+        return .ask(Ask(question: q, first: (LF("Leave out: %@", named), said), second: (LF("Do it all, also: %@", named), said), plans: (without, plan)))
+    }
+
     /// Nothing was read from the words: the nearest tools, and the step whose own examples come closest. Never steps for something else altogether.
     private static func none(_ ask: String, _ cannot: [String], _ near: [String]) -> Said {
         let s = clean(ask), steps = PlanReader.outside(s) || !PlanSaid.hear(s, raw: ask).missing.isEmpty || PlanKeep.unclear(ask) != nil ? nil : PlanFill.closest(ask)
@@ -94,6 +125,15 @@ enum Describe {
         // "Take the text off this meme" must never write on it.
         if (b.contains { $0 == Block.meme || $0 == Block.watermark } && has("(?:take|get|remove|erase|delete|wipe|clean) .{0,24}(?:text|words?|writing|caption|watermark)")) { return .none(cannot: ["taking the writing off a photo"], near: ["studio", "meme"], maybe: nil) }
         return nil
+    }
+
+    /// "Coupe la dernière minute", "schneide die letzte Minute": cut can mean keep it or take it off, in the other languages too. Asked, like in English.
+    private static func cutAway(_ said: String) -> Said? {
+        let e = PlanKeep.ends(said); guard e != said, let m = Rx.of(#"\b(first|last) (\d+) seconds\b"#).find(e) else { return nil }
+        guard Rx.of(#"(?i)(?<!\p{L})(?:coupe\w*|d[ée]coup\w*|corta\w*|recorta\w*|schneide\w*|taglia\w*)(?!\p{L})|काट|カット|切っ|切り|剪|裁"#).hit(said), Rx.of(#"(?i)v[ií]d[eé]o|film|clip|वीडियो|動画|ビデオ|视频|視頻|影片"#).hit(said),
+              !Rx.of(#"(?i)(?<!\p{L})(?:solo|sólo|solamente|seulement|juste|que|nur|só|somente|apenas|soltanto|garde\w*|behalt\w*|tieni|mantenha|quédate|jusqu\w*|auf|bis|hasta|fino|até|weg|heraus|raus|ab|quita\w*|enlève\w*|supprime\w*|elimina\w*)(?!\p{L})|सिर्फ|केवल|だけ|只|保留|残"#).hit(said) else { return nil }
+        let part = "\(m[1]) \(m[2]) seconds", start = m[1] == "first"
+        return .ask(Ask(question: "Which part do you want to keep?", first: (start ? "Keep only that start" : "Keep only that end", "keep only the \(part) of my video"), second: (start ? "Cut that start off" : "Cut that end off", "cut the \(part) off my video")))
     }
 
     /// What has to be asked first: words that name something to take away or lock without saying which way.

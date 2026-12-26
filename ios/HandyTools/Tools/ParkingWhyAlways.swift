@@ -17,11 +17,11 @@ struct ParkingWhyAlways: View {
                 }.accessibilityLabel(L("Close")).accessibilityIdentifier("why-always-close")
             }
             Image(systemName: "car.side.arrowtriangle.down.fill").font(.nunito(size: 44)).foregroundStyle(HandyColor.accent)
-            Text(L("Find your car without lifting a finger")).font(HandyFont.title)
+            Text(L("Save where you parked, by itself")).font(HandyFont.title)
             VStack(alignment: .leading, spacing: HandySpacing.s12) {
-                row("location.fill", L("Why “Always”"), L("Your spot has to be saved the moment you park, even when Tenzy is closed. That only works with location set to Always."))
+                row("location.fill", L("Why “Always”"), L("iPhone tells Tenzy when you've arrived somewhere, even when Tenzy is closed. That only works with location set to Always."))
                 row("lock.shield.fill", L("It stays on your phone"), L("Your parking spot is kept on this phone and never sold. Tenzy has no servers that could see it."))
-                row("battery.100", L("Light on battery"), L("iPhone wakes Tenzy only when you start or stop driving. GPS isn't running in between."))
+                row("battery.100", L("Light on battery"), L("Tenzy asks for your location once, saves about where the car is, and stops. Nothing runs while you drive."))
                 row("hand.tap.fill", L("What to tap"), L("Choose “Allow While Using App”. When iPhone asks again, choose “Change to Always Allow”."))
             }
             Spacer(minLength: 0)

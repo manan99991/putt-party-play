@@ -13,6 +13,8 @@ enum SmartRuns {
     enum Kind: String, CaseIterable, Codable, Identifiable {
         case receipts, drives, overdueInvoices, heavyVideos, tidyPhotos, readyToPost, dayCollage, businessCards, paperPDFs, weekFilm, contactsBackup, voiceNotes
         var id: String { rawValue }
+        /// The autoruns that can finish the job by themselves.
+        var canAuto: Bool { [.receipts, .dayCollage, .weekFilm, .readyToPost].contains(self) }
 
         var title: String {
             switch self {
@@ -137,6 +139,9 @@ enum SmartRuns {
         var look: String?
         /// Weekly autoruns: the day of the week it comes back (1 = Sunday … 7 = Saturday, as Calendar counts).
         var weekday: Int?
+        /// "Do it for me" (25 Dec, Manan): the job is finished, not left for a look — receipts go into the sheet, the
+        /// collage, film and clips into Photos. nil/false: made and waiting for a look. Never deletes or replaces anything.
+        var auto: Bool?
 
         /// How a new autorun starts out: daily ones at 8 in the evening; the week's film on Sunday at 6, the contacts copy
         /// on Sunday at 9.

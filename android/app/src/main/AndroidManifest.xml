@@ -21,6 +21,11 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
     <!-- Sleep Sounds keeps playing with the screen locked (normal, install-time; started only from a tap). -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <!-- Free up gigabytes keeps shrinking at full speed after the person leaves (Android 15+: mediaProcessing; before: dataSync);
+         the CPU stays awake only while that run is going (released when it ends). -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROCESSING" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
     <!-- "If found, please call" sets the lock screen picture directly (normal, install-time). -->
     <uses-permission android:name="android.permission.SET_WALLPAPER" />
     <uses-permission android:name="android.permission.FLASHLIGHT" />
@@ -280,6 +285,12 @@
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
             </intent-filter>
         </receiver>
+
+        <!-- Free up gigabytes: the shrink run carries on with the app closed (ongoing notification with the bar). -->
+        <service
+            android:name=".tools.reclaim.ReclaimService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync|mediaProcessing" />
 
         <service
             android:name=".tools.findphone.FindPhoneService"

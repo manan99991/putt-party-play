@@ -11,10 +11,18 @@ struct FunnyMomentView: View {
     @State private var duration = 0.0
     @State private var pick: PhotosPickerItem?
     @State private var loading: Double?
-    @State private var kind = "scratch"
-    @State private var moment: Double?
-    @State private var autoMoment: Double?
-    @State private var words = ""
+    /// One joke on the page: `moment` is where it was put by hand, `auto` where Tenzy found it.
+    struct Draft: Identifiable, Hashable { let id = UUID(); var kind = "scratch"; var moment: Double?; var auto: Double?; var words = "" }
+    @State private var jokes = [Draft()]
+    @State private var on = 0
+    @State private var loud: [Double] = []
+    private var j: Draft { jokes[min(on, jokes.count - 1)] }
+    private func edit(_ f: (inout Draft) -> Void) { f(&jokes[min(on, jokes.count - 1)]) }
+    private var kind: String { get { j.kind } nonmutating set { edit { $0.kind = newValue } } }
+    private var moment: Double? { get { j.moment } nonmutating set { edit { $0.moment = newValue } } }
+    private var autoMoment: Double? { get { j.auto } nonmutating set { edit { $0.auto = newValue } } }
+    private var words: String { get { j.words } nonmutating set { edit { $0.words = newValue } } }
+    private func time(_ d: Draft) -> Double { d.kind == "rimshot" ? duration : d.moment ?? d.auto ?? duration * 0.6 }
     @State private var working = false
     @State private var progress = 0.0
     @State private var result: URL?
@@ -31,7 +39,7 @@ struct FunnyMomentView: View {
     private var k: FunnyMoment.Kind { FunnyMoment.kind(kind) }
 
     var body: some View {
-        ToolPage(title: "Funny Moments", subtitle: "One moment, one classic joke — with its sound.", working: working) {
+        ToolPage(title: "Funny Moments", subtitle: "The classic jokes in your video, with their sounds.", working: working) {
             if source == nil {
                 VStack(spacing: HandySpacing.s12) {
                     Text(L("Pick a video with a moment worth a laugh. Tenzy finds it for you.")).font(HandyFont.body)
@@ -55,10 +63,11 @@ struct FunnyMomentView: View {
                     Button { reset(); startAgain?() } label: { Label(L("Another video"), systemImage: "film").frame(maxWidth: .infinity) }.secondaryButton()
                 }
             } else {
+                if jokes.count > 1 { jokeRow }
                 Text(L("Which joke?")).font(HandyFont.cardTitle)
                 LazyVGrid(columns: cols, spacing: 8) {
                     ForEach(FunnyMoment.kinds) { c in
-                        Button { kind = c.id; words = c.words; moment = c.id == "rimshot" ? nil : moment } label: {
+                        Button { kind = c.id; words = c.words; if c.id == "rimshot" { moment = nil } } label: {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(c.emoji).font(.nunito(size: 28))
                                 Text(L(c.name)).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary).lineLimit(1).minimumScaleFactor(0.85)
@@ -86,17 +95,22 @@ struct FunnyMomentView: View {
                         }
                         Slider(value: Binding(get: { moment ?? autoMoment ?? duration * 0.6 }, set: { moment = $0 }), in: 0...max(0.1, duration - 0.1))
                             .tint(HandyColor.accent).accessibilityIdentifier("funny-moment")
-                        Text(L(moment == nil ? "Found for you: the loudest moment. Slide to move it." : "Your moment.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
+                        Text(L(moment == nil ? (on == 0 ? "Found for you: the loudest moment. Slide to move it." : "Found for you: the next loud moment. Slide to move it.") : "Your moment.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
                         if duration > 12 {
                             Toggle(L("Just the moment (about 8 seconds)"), isOn: $justMoment).font(HandyFont.caption).tint(HandyColor.accent)
                                 .accessibilityIdentifier("funny-justmoment")
                         }
                     }
                     .cardStyle(padding: HandySpacing.s12)
-                    .task(id: Int(((moment ?? autoMoment ?? duration * 0.6) * 4).rounded())) { await loadFrame() }
+                    .task(id: on * 1_000_000 + Int(((moment ?? autoMoment ?? duration * 0.6) * 4).rounded())) { await loadFrame() }
                 }
                 if k.freeze > 0, kind != "rimshot" {
-                    TextField(L("Words on the freeze (optional)"), text: $words).textFieldStyle(.handy).accessibilityIdentifier("funny-words")
+                    TextField(L("Words on the freeze (optional)"), text: Binding(get: { words }, set: { words = $0 })).textFieldStyle(.handy).accessibilityIdentifier("funny-words")
+                }
+                if let t = nextSpot {
+                    Button { jokes.append(Draft(kind: jokes.count % 2 == 1 ? "dramatic" : "boing", auto: t)); on = jokes.count - 1; HandyHaptics.light() } label: {
+                        Label(L("Add another joke"), systemImage: "plus").frame(maxWidth: .infinity)
+                    }.secondaryButton().disabled(working).accessibilityIdentifier("funny-add")
                 }
                 Button { make() } label: { Label(L("Make it"), systemImage: "theatermasks.fill").frame(maxWidth: .infinity) }
                     .primaryButton().disabled(working).accessibilityIdentifier("funny-make")
@@ -108,7 +122,7 @@ struct FunnyMomentView: View {
             }
             if let errorText { SayText(errorText).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
         }
-        .asksBeforeLeaving(source != nil && (moment != nil || !words.isEmpty), change: words)
+        .asksBeforeLeaving(source != nil && (moment != nil || !words.isEmpty || jokes.count > 1), change: jokes)
         .onChange(of: pick) { _, item in
             guard let item else { return }
             pick = nil; loading = 0; errorText = nil
@@ -126,21 +140,39 @@ struct FunnyMomentView: View {
     /// A video to work on: how long it is, and the moment found in it.
     private func use(_ url: URL) async {
         let d = (try? await AVURLAsset(url: url).load(.duration).seconds) ?? 0
-        let loud = await FunnyMoment.loudness(url)
+        let heard = await FunnyMoment.loudness(url)
         await MainActor.run {
-            source = url; duration = d; result = nil; moment = nil; errorText = nil
-            autoMoment = FunnyMoment.moment(loudness: loud, hop: 0.05, duration: d, kind: "scratch")
+            source = url; duration = d; loud = heard; result = nil; jokes = [Draft()]; on = 0; errorText = nil
+            autoMoment = FunnyMoment.moment(loudness: heard, hop: 0.05, duration: d, kind: "scratch")
             if words.isEmpty { words = k.words }
+        }
+    }
+
+    /// Where one more joke fits, or nil: five at most, 1.5 seconds apart.
+    private var nextSpot: Double? {
+        guard jokes.count < FunnyMoment.most, duration > 3 else { return nil }
+        return FunnyMoment.another(loudness: loud, hop: 0.05, duration: duration, taken: jokes.map(time))
+    }
+    /// The jokes in the video, in time order; tap one to change it.
+    private var jokeRow: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HandyFlow(spacing: 8) {
+                ForEach(jokes.indices.sorted { time(jokes[$0]) < time(jokes[$1]) }, id: \.self) { i in
+                    HChip(text: "\(FunnyMoment.kind(jokes[i].kind).emoji) \(VideoFacts.clock(time(jokes[i])))", selected: on == i) { on = i; momentFrame = nil }.accessibilityIdentifier("funny-joke-\(i)")
+                }
+            }
+            Button { let i = min(on, jokes.count - 1); on = 0; jokes.remove(at: i); momentFrame = nil } label: { Label(L("Take this joke out"), systemImage: "minus.circle") }
+                .textButton().font(HandyFont.caption).disabled(working).accessibilityIdentifier("funny-remove")
         }
     }
 
     private func make() {
         guard let url = source else { return }
         working = true; progress = 0; errorText = nil
-        let kindID = kind, at = kind == "rimshot" ? nil : (moment ?? autoMoment), w = words
-        let clip = justMoment && duration > 12 && kind != "rimshot"
+        let list = jokes.map { FunnyMoment.Joke(kind: $0.kind, at: time($0), words: $0.words) }
+        let clip = justMoment && duration > 12 && !jokes.contains { $0.kind == "rimshot" }
         runTask = Task {
-            let out = await FunnyMoment.make(url, kind: kindID, at: at, words: w, clip: clip) { p in Task { @MainActor in progress = p } }
+            let out = await FunnyMoment.make(url, jokes: list, clip: clip) { p in Task { @MainActor in progress = p } }
             await MainActor.run {
                 working = false
                 if Task.isCancelled { errorText = "Stopped."; return }
@@ -152,7 +184,7 @@ struct FunnyMomentView: View {
 
     private func reset() {
         runTask?.cancel(); player.pause(); player.replaceCurrentItem(with: nil)
-        source = nil; result = nil; moment = nil; autoMoment = nil; errorText = nil; momentFrame = nil
+        source = nil; result = nil; jokes = [Draft()]; on = 0; loud = []; errorText = nil; momentFrame = nil
     }
 
     /// The picture at the moment (after a short pause, so dragging the slider stays smooth).

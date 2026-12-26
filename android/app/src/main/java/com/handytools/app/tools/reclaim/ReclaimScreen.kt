@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -88,16 +89,24 @@ fun ReclaimScreen() {
     var note by remember { mutableStateOf<String?>(null) }
     var pendingKeep by remember { mutableStateOf<List<Pair<ShrinkEngine.Made, Boolean>>>(emptyList()) }
     val notifPerm = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
+    var freeNow by remember { mutableStateOf(ReclaimRun.freeBytes(ctx)) }
+    var saved by remember { mutableStateOf(if (!s.running && stage == "start") ReclaimRun.load(ctx)?.takeIf { ReclaimRun.unfinished(it) } else null) }
+    var comparing by remember { mutableStateOf<Pair<ShrinkEngine.Made, Boolean>?>(null) }
 
     // When the background run finishes (possibly while away), show the results.
     LaunchedEffect(s.finished) { if (s.finished && stage == "working") stage = "results" }
 
     val trash = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { r ->
         if (r.resultCode == Activity.RESULT_OK) {
-            reclaimed = pendingKeep.sumOf { it.first.saving }
+            reclaimed += pendingKeep.sumOf { it.first.saving }
             DeletedNotice.show(ctx, DeletedNotice.PHOTOS)
             pendingKeep.forEach { it.first.file.delete() }
-            stage = "done"
+            val ids = pendingKeep.map { it.first.item.uri.toString() }
+            s.kept.addAll(ids)
+            ReclaimRun.update(ctx) { it.copy(kept = (it.kept + ids).distinct()) }
+            freeNow = ReclaimRun.freeBytes(ctx)
+            // Kept while the rest are still being made: stay on the run. Everything decided: done.
+            if (!s.running && s.made.none { it.first.keepNew && it.first.item.uri.toString() !in s.kept }) { ReclaimRun.clear(ctx); stage = "done" }
         } else {
             reclaimed = 0
             note = I18n.t("Your originals were kept.") + " " + I18n.t("The smaller copies are in Photos too, next to them — delete either one in Photos.")
@@ -138,7 +147,7 @@ fun ReclaimScreen() {
 
     fun keep() {
         if (Build.VERSION.SDK_INT < 30) { note = I18n.t("Keeping smaller copies needs Android 11 or newer."); return }
-        val chosen = s.made.filter { it.first.keepNew }
+        val chosen = s.made.filter { it.first.keepNew && it.first.item.uri.toString() !in s.kept }
         scope.launch {
             val saved = withContext(Dispatchers.IO) { chosen.filter { ShrinkEngine.saveCopy(ctx, it.first, it.second) != null } }
             if (saved.isEmpty()) { note = I18n.t("Photos didn't take the new copies, so nothing changed. Try again."); return@launch }
@@ -153,6 +162,21 @@ fun ReclaimScreen() {
             "start" -> {
                 Text(I18n.t("Scan your phone for the biggest photos and videos, shrink a whole batch at once without losing the picture, and get the space back. You see every before and after first, and the originals go to the bin for 30 days — nothing is deleted for good."),
                      color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodySmall)
+                FreeLine(freeNow)
+                saved?.let { sv ->
+                    HCard(Modifier.fillMaxWidth()) {
+                        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text(I18n.t("Your last run stopped part way."), fontWeight = FontWeight.SemiBold)
+                            Text(I18n.t("%d ready to review, %d still to do.").replaceFirst("%d", sv.done.count { it.id !in sv.kept }.toString()).replaceFirst("%d", sv.todo.size.toString()),
+                                 style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                            HPrimaryButton(I18n.t("Carry on where it stopped"), Modifier.fillMaxWidth().testTag("reclaim-resume")) {
+                                if (Build.VERSION.SDK_INT >= 33) notifPerm.launch(Manifest.permission.POST_NOTIFICATIONS)
+                                saved = null; if (ReclaimJob.resume(ctx)) stage = if (s.running) "working" else "results"
+                            }
+                            HSecondaryButton(I18n.t("Start fresh")) { s.reset(ctx); saved = null }
+                        }
+                    }
+                }
                 HPrimaryButton(I18n.t("Find the biggest photos & videos"), Modifier.fillMaxWidth().testTag("reclaim-find")) { askAndScan() }
             }
             "picking" -> {
@@ -185,11 +209,22 @@ fun ReclaimScreen() {
                 }
             }
             "working" -> {
-                Text("${I18n.t("Item")} ${s.current + 1} ${I18n.t("of")} ${s.total}", fontWeight = FontWeight.SemiBold)
+                Text(I18n.t("%d of %d done").replaceFirst("%d", (s.made.size + s.skipped).toString()).replaceFirst("%d", s.total.toString()), fontWeight = FontWeight.SemiBold)
                 LinearProgressIndicator(progress = { s.progress }, modifier = Modifier.fillMaxWidth())
-                Text("${(s.progress * 100).toInt()}%" + (if (s.etaMs > 0) " · " + timeLeft(s.etaMs) else ""), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
-                Text(I18n.t("Keep going or leave — it carries on and tells you when it's done."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
-                HSecondaryButton(I18n.t("Stop")) { s.cancel(); stage = "results"; note = I18n.t("Stopped. Here's what was finished.") }
+                Row(Modifier.fillMaxWidth()) {
+                    Text(s.leftLine.ifEmpty { I18n.t("Working out the time left…") }, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f).testTag("reclaim-eta"))
+                    Text(I18n.t("%@ of %@").replaceFirst("%@", Reclaim.human((s.progress * s.totalBytes).toLong())).replaceFirst("%@", Reclaim.human(s.totalBytes)),
+                         style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                }
+                Text(I18n.t("It carries on if you leave Tenzy, at the same speed, and tells you when it's done. Each finished one is saved, so nothing is lost if it stops."),
+                     style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                HSecondaryButton(I18n.t("Stop")) { s.cancel(); ReclaimService.stop(ctx); stage = "results"; note = I18n.t("Stopped. Here's what was finished — tap Carry on next time to do the rest.") }
+                if (s.made.isNotEmpty()) {
+                    val ready = s.made.filter { it.first.keepNew && it.first.item.uri.toString() !in s.kept }
+                    Text(I18n.t("Ready so far: %@ back").replace("%@", Reclaim.human(ready.sumOf { it.first.saving })), fontWeight = FontWeight.SemiBold, modifier = Modifier.testTag("reclaim-live"))
+                    s.made.forEachIndexed { i, m -> ResultRow(s, i, m) { comparing = m } }
+                    if (ready.isNotEmpty()) HPrimaryButton(I18n.t("Keep these %d now").replace("%d", ready.size.toString()), Modifier.fillMaxWidth().testTag("reclaim-keep-now")) { keep() }
+                }
             }
             "results" -> {
                 val total2 = Reclaim.summary(s.made.filter { it.first.keepNew }.map {
@@ -199,47 +234,95 @@ fun ReclaimScreen() {
                      else I18n.t("You'll get back %@.").replace("%@", Reclaim.human(total2.reclaimed)), style = MaterialTheme.typography.titleMedium)
                 if (s.skipped > 0) Text("${s.skipped} ${I18n.t("left as they are — smaller copies would have looked different or saved too little.")}",
                                       style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
-                s.made.forEachIndexed { i, m ->
-                    HCard(Modifier.fillMaxWidth()) {
-                        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Thumb(m.first.item.uri, Modifier.clickable { preview(ctx, m.first, m.second) }.testTag("reclaim-preview"))
-                                Spacer(Modifier.width(10.dp))
-                                Column {
-                                    Text("${ShrinkEngine.human(m.first.item.bytes)} → ${ShrinkEngine.human(m.first.after)}", fontWeight = FontWeight.SemiBold)
-                                    Text(I18n.t("%@ smaller · looks the same").replace("%@", ShrinkEngine.human(m.first.saving)), color = HandyColors.Accent, style = MaterialTheme.typography.bodySmall)
-                                    TextButton({ preview(ctx, m.first, m.second) }) { Text(I18n.t("Preview the new copy")) }
-                                }
-                            }
-                            SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().testTag("reclaim-keep")) {
-                                SegmentedButton(m.first.keepNew, { s.made[i] = m.first.copy(keepNew = true) to m.second }, SegmentedButtonDefaults.itemShape(0, 2)) { Text(I18n.t("Keep new")) }
-                                SegmentedButton(!m.first.keepNew, { s.made[i] = m.first.copy(keepNew = false) to m.second }, SegmentedButtonDefaults.itemShape(1, 2)) { Text(I18n.t("Keep original")) }
-                            }
-                        }
-                    }
-                }
-                if (s.made.any { it.first.keepNew }) {
-                    HPrimaryButton("${I18n.t("Keep")} ${s.made.count { it.first.keepNew }} ${I18n.t("smaller copies")}", Modifier.fillMaxWidth().testTag("reclaim-keep-all")) { keep() }
+                s.made.forEachIndexed { i, m -> ResultRow(s, i, m) { comparing = m } }
+                if (s.made.any { it.first.keepNew && it.first.item.uri.toString() !in s.kept }) {
+                    HPrimaryButton("${I18n.t("Keep")} ${s.made.count { it.first.keepNew && it.first.item.uri.toString() !in s.kept }} ${I18n.t("smaller copies")}", Modifier.fillMaxWidth().testTag("reclaim-keep-all")) { keep() }
                     Text(I18n.t("The new copies go next to the originals with the same date. Android then asks to move the originals to the bin — they stay there 30 days."),
                          style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                 }
-                HSecondaryButton(I18n.t("Start over")) { s.reset(); stage = "start" }
+                HSecondaryButton(I18n.t("Start over")) { s.reset(ctx); stage = "start" }
             }
             "done" -> {
                 if (reclaimed > 0) {
                     Text(I18n.t("Done — %@ reclaimed.").replace("%@", Reclaim.human(reclaimed)), style = MaterialTheme.typography.titleMedium, color = HandyColors.Accent)
-                    Text(I18n.t("The originals are in the phone's bin for 30 days, so you can get them back."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                    Row(Modifier.fillMaxWidth().testTag("reclaim-before-after"), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                        Column { Text(I18n.t("Free before"), style = MaterialTheme.typography.labelSmall); Text(Reclaim.human(s.freeBefore), fontWeight = FontWeight.SemiBold) }
+                        Text("→", style = MaterialTheme.typography.titleMedium)
+                        Column { Text(I18n.t("Free now"), style = MaterialTheme.typography.labelSmall); Text(Reclaim.human(freeNow), fontWeight = FontWeight.SemiBold) }
+                    }
+                    Text(I18n.t("The originals are in the phone's bin for 30 days, so you can get them back. Space is freed when the bin is emptied."),
+                         style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, modifier = Modifier.testTag("reclaim-honest"))
                 }
-                HSecondaryButton(I18n.t("Free up more")) { s.reset(); scan() }
+                HSecondaryButton(I18n.t("Free up more")) { s.reset(ctx); scan() }
             }
         }
         note?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
     }
+    comparing?.let { c -> SideBySide(c.first, c.second) { comparing = null } }
 }
 
-private fun timeLeft(ms: Long): String {
-    val s = (ms / 1000).toInt()
-    return if (s >= 60) "about ${s / 60} min left" else "about $s sec left"
+@Composable
+private fun FreeLine(free: Long) {
+    Text(I18n.t("Free on this phone: %@").replace("%@", Reclaim.human(free)), style = MaterialTheme.typography.bodySmall,
+         fontWeight = FontWeight.SemiBold, color = Handy.palette.textSecondary, modifier = Modifier.testTag("reclaim-free"))
+}
+
+/** One result: its picture, the sizes, a side-by-side look, and keep new or keep original. */
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+@Composable
+private fun ResultRow(s: ReclaimJob.State, i: Int, m: Pair<ShrinkEngine.Made, Boolean>, compare: () -> Unit) {
+    val isKept = m.first.item.uri.toString() in s.kept
+    HCard(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Thumb(m.first.item.uri, Modifier.clickable { compare() }.testTag("reclaim-preview"))
+                Spacer(Modifier.width(10.dp))
+                Column(Modifier.weight(1f)) {
+                    Text("${ShrinkEngine.human(m.first.item.bytes)} → ${ShrinkEngine.human(m.first.after)}", fontWeight = FontWeight.SemiBold)
+                    Text(I18n.t("%@ smaller · looks the same").replace("%@", ShrinkEngine.human(m.first.saving)), color = HandyColors.Accent, style = MaterialTheme.typography.bodySmall, maxLines = 1)
+                    TextButton(compare) { Text(I18n.t("Compare with the original")) }
+                }
+                if (isKept) Text(I18n.t("Kept"), color = HandyColors.Accent, fontWeight = FontWeight.SemiBold)
+            }
+            if (!isKept) SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().testTag("reclaim-keep")) {
+                SegmentedButton(m.first.keepNew, { if (i < s.made.size) s.made[i] = m.first.copy(keepNew = true) to m.second }, SegmentedButtonDefaults.itemShape(0, 2)) { Text(I18n.t("Keep new")) }
+                SegmentedButton(!m.first.keepNew, { if (i < s.made.size) s.made[i] = m.first.copy(keepNew = false) to m.second }, SegmentedButtonDefaults.itemShape(1, 2)) { Text(I18n.t("Keep original")) }
+            }
+        }
+    }
+}
+
+/** The reduced copy next to the original (25 Dec, Manan): both play together, so the person sees both before keeping. */
+@Composable
+private fun SideBySide(m: ShrinkEngine.Made, video: Boolean, close: () -> Unit) {
+    androidx.compose.ui.window.Dialog(onDismissRequest = close, properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)) {
+        HCard(Modifier.fillMaxWidth().padding(12.dp).testTag("reclaim-compare")) {
+            Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(I18n.t("Compare"), style = MaterialTheme.typography.titleMedium)
+                Row(Modifier.fillMaxWidth().height(320.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Pane(m.item.uri, video, "${I18n.t("Original")} · ${ShrinkEngine.human(m.item.bytes)}", Modifier.weight(1f))
+                    Pane(Uri.fromFile(m.file), video, "${I18n.t("New")} · ${ShrinkEngine.human(m.after)}", Modifier.weight(1f))
+                }
+                HPrimaryButton(I18n.t("Done"), Modifier.fillMaxWidth().testTag("compare-done")) { close() }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Pane(uri: Uri, video: Boolean, label: String, modifier: Modifier) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        if (video) androidx.compose.ui.viewinterop.AndroidView(factory = { c ->
+            android.widget.VideoView(c).apply { setVideoURI(uri); setOnPreparedListener { p -> p.isLooping = true; p.setVolume(0f, 0f); start() } }
+        }, modifier = Modifier.fillMaxWidth().weight(1f).clip(RoundedCornerShape(10.dp)))
+        else {
+            val ctx = LocalContext.current
+            var bmp by remember(uri) { mutableStateOf<android.graphics.Bitmap?>(null) }
+            LaunchedEffect(uri) { bmp = withContext(Dispatchers.IO) { runCatching { ctx.contentResolver.openInputStream(uri)?.use { android.graphics.BitmapFactory.decodeStream(it, null, android.graphics.BitmapFactory.Options().apply { inSampleSize = 4 }) } }.getOrNull() } }
+            bmp?.let { Image(it.asImageBitmap(), null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxWidth().weight(1f)) } ?: Spacer(Modifier.weight(1f))
+        }
+        Text(label, style = MaterialTheme.typography.labelMedium, maxLines = 1)
+    }
 }
 
 @Composable

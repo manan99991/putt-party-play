@@ -60,9 +60,9 @@ final class SeeSayShootOutputTests: XCTestCase {
         for i in 0..<8 { cam.average(frame(i)) }
         cam.average(CIImage(color: .black).cropped(to: box))       // one too many: ignored
         let made = try XCTUnwrap(cam.finishLongExposure()), p = try pixels(XCTUnwrap(CIImage(image: made)))
-        XCTAssertEqual(p.w, 160); XCTAssertEqual(p.h, 80)
+        XCTAssertEqual(p.w, 320, "as big as what the camera sends"); XCTAssertEqual(p.h, 160)
         func at(_ x: Int, _ y: Int) -> Int { Int(p.px[(y * p.w + x) * 4]) }
-        let trail = (0..<8).map { at($0 * 20 + 10, 40) }, still = at(80, 8)
+        let trail = (0..<8).map { at($0 * 40 + 20, 80) }, still = at(160, 16)
         XCTAssertLessThan((trail.max() ?? 0) - (trail.min() ?? 0), 14, "every frame counts the same: \(trail)")
         for t in trail { XCTAssertGreaterThan(t, still + 8, "the light left a trail: \(trail), background \(still)") }
         XCTAssertEqual(Double(still), 128, accuracy: 14, "the background is as bright as one frame")

@@ -1,32 +1,38 @@
-APP PRIVACY LABEL (5.1.2(i)): this version has no ads, no ad SDK, no IDFA, no ATT prompt and collects no data. The label still shows Device ID used for tracking because live version 1.2.45 contains NSUserTrackingUsageDescription, and App Store Connect refuses the change until that version is replaced. We will set it to "Data Not Collected" as soon as this version is live.
+CHANGES FOR YOUR LAST TWO POINTS
+- Guideline 5 (CallKit): removed on every device. No CallKit framework, symbol or string is in the app or its extensions.
+- 2.5.4 (location): "location" is no longer in UIBackgroundModes. Tenzy never follows the user's location in the background. With the one opt-in feature below it asks for at most one location after iPhone reports an arrival.
 
-No account or login is required. Review devices use a sandbox receipt, so every tool opens without a purchase. To see and buy the subscriptions: Settings > "Tenzy Pro" opens the purchase screen with both plans. Home > "See all" lists every tool. Settings > "I run a small business" adds Business tools.
+APP PRIVACY (5.1.2(i)): no ads, no ad SDK, no IDFA, no ATT prompt, no data collected. The label still shows Device ID because live 1.2.45 has NSUserTrackingUsageDescription; we set "Data Not Collected" once this version is live.
 
-HOW THE APP WORKS
-Everyday tools are free (Flashlight, Find My Phone, QR & Wi-Fi, Measure, Cleaner, Translate, Vault, Scan, Sign a PDF and more). The rest are Tenzy Pro and show a lock for free users.
+No login. All tools open in review without a purchase. Home > "See all" lists every tool: type a name below to find it. Settings > "I run a small business" adds Business tools.
 
-TENZY PRO (in-app subscription)
-- Two plans in the "Tenzy Pro" group: monthly US$2.99 and yearly US$29.99, each with a 7-day free trial. Pro unlocks the Pro tools and removes limits.
-- The purchase screen (Settings > Tenzy Pro, or any Pro tool's unlock screen) shows the prices, trial terms, auto-renewal disclosure, and Terms of Use (EULA) and Privacy Policy links (3.1.2).
+TENZY PRO: monthly US$2.99, yearly US$29.99, 7-day free trial. Settings > "Tenzy Pro" shows prices, renewal terms, EULA and Privacy Policy.
 
-PERMISSIONS (processed on-device unless noted)
-- Contacts: merge duplicates, .vcf backup, copy between the user's own accounts.
-- Microphone: Audio Lab, Voice to Notes, Translate, video sound, Find My Phone. Only when started.
-- Camera: Scan, Measure, Pro Camera, Identify, See & Read, and photo and video tools. Only when tapped.
-- Photos: Cleaner, Photo Studio, Privacy Scrubber, Search My Photos and autoruns the user switches on.
-- Apple Music: "Add music" uses non-protected songs on the phone.
-- Motion: level and compass in Measure; when a drive ends, for automatic parking (if switched on).
-- Location (When In Use): compass, GPS Dashboard, parked car, Morning Summary weather (WeatherKit), travel times, street names and places nearby (Apple Maps). Always: one opt-in feature, below.
-- Speech Recognition: on-device only. A language with no on-device model is refused.
-- Background audio: Rest plays sleep sounds; Find My Phone, only after the user taps Turn on, listens on-device for a whistle (nothing recorded) and stops after the time chosen.
-- Face ID: Vault; stops Phone Guard.
+BACKGROUND MODES (iPhone and iPad)
+- audio: Sleep Sounds > play a sound > lock the screen: it goes on. Find My Phone > Turn on > lock > whistle: it rings. The whistle is heard on the device, nothing is recorded, and it stops after the hours chosen.
+- fetch: Price Watch > add a shop page: checked now and then; a price drop gives a notice. It also tops up Medicine Reminders.
+- processing: Search My Photos finishes its index, and Autoruns the user switched on run, while charging.
+- A video or PDF job the user started goes on after leaving, with its progress shown.
+
+LOCATION
+- When In Use: compass, GPS Dashboard, Find my car, Morning Summary weather (WeatherKit), travel times, places nearby.
+- Always: one feature, off by default, IPHONE ONLY: GPS Dashboard > Find my car > "Save my spot automatically". It was hard to find on your iPad: an iPad can't tell when a drive ends, and the page now says so there. On iPhone: switch it on > a page explains why > system prompt > Test run. iPhone's visit service (no background mode) tells Tenzy the phone has arrived; Tenzy asks for one location, saves about where the car is ("Parked near here"), notifies, and stops. If declined, only the last drive is looked at when Tenzy is opened.
+
+OTHER PERMISSIONS, asked only on use
+- Camera: Scan, Pro Camera, Measure, Identify.
+- Microphone: Voice → Notes, Audio Lab, video sound, Find My Phone. If a call or another app has the microphone, Tenzy says so.
+- Speech: Voice → Notes; on-device only.
+- Photos: Cleaner, Photo Studio, Search My Photos. Deleting always asks.
+- Contacts: Contacts (merge, backup file).
+- Calendar (add only) and Reminders: Plan My Day > add the plan; Scan > a dated letter.
+- Motion: level and compass in Measure; Phone Guard; end of a drive.
+- Apple Music: Video Studio > Add music (non-protected songs).
+- Face ID/Touch ID: Vault.
 - Notifications: only reminders the user turns on.
-- Background: Refresh runs alerts and Price Watch; Processing finishes the photo index while charging. Nothing is sent, added or deleted until the user taps.
-- Network: See & Read, "Read the page at a link" and Price Watch fetch only pages the user gives; What Am I Agreeing To? opens the terms page given or linked. Address lookups go to Apple Maps.
-- Calendar: plans open the system's event editor; nothing is read.
+An iPad without a flash or barometer says so on those pages.
 
-BACKGROUND LOCATION (Always): only for GPS Dashboard > Find my car > "Save my spot automatically", off by default. Always is asked only when the user switches that on, after a screen explaining why. With Always, iPhone wakes Tenzy on significant changes and visits, GPS runs only while driving, and the parked spot is saved on the phone with a notification. If declined, nothing runs in the background. To test: GPS Dashboard > Find my car > switch on "Save my spot automatically" > Test run.
+NETWORK: only pages the user gives (See & Read, Price Watch, terms link) and Apple Maps for addresses.
 
-CARTOONS (Comic Strip, Put Me In): Apple's Image Playground, only when the user starts it. iOS 26: on the phone. iOS 27: in Apple's own window, where the photo and words go to Apple's Private Cloud Compute, never to us.
+CARTOONS (Comic Strip, Put Me In): Apple's Image Playground, only when started by the user. iOS 26: on the phone. iOS 27: in Apple's own window; photo and words go to Apple's Private Cloud Compute, never to us.
 
-AI: Foundation Models. On iOS 27, text typed or pasted in Think it through, Build a helper, Text Studio and the thinking tools, terms pasted or linked, Meeting Notes transcripts and a story idea in Comic Strip may use Apple's Private Cloud Compute; Apple keeps nothing. Receipts, scans, documents, IDs and photos, and text read from them, stay on the device (except the cartoons above). Settings > "Use Apple's private cloud" turns it off.
+AI: Foundation Models. On iOS 27, text typed or pasted in Think it through, Build a helper, Text Studio and the thinking tools, terms pasted or linked, Meeting Notes transcripts and a Comic Strip story idea may use Private Cloud Compute; Apple keeps nothing. Receipts, scans, IDs and photos, and text read from them, stay on the device. Settings > "Use Apple's private cloud" turns it off.

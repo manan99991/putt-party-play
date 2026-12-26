@@ -176,9 +176,16 @@ enum SizeTarget {
     /// way: a 184 MB clip that only reaches 11 MB is still a real reduction, not a dead end. This is
     /// what the shrink tools should use so they never promise, fail, and block.
     static func videoBestEffort(url: URL, targetBytes: Int, progress: ((Double) -> Void)? = nil) async -> (url: URL, fits: Bool)? {
+        // Small enough already isn't enough when the part that was cut off is still in the file.
+        let was = url, url = await VideoEngine.withoutHidden(url) ?? was
         let asset = AVURLAsset(url: url)
         guard let duration = try? await asset.load(.duration).seconds, duration > 0 else { return nil }
-        if let src = fileSize(url), src <= targetBytes { return (url, true) }
+        if let src = fileSize(url), src <= targetBytes {
+            // Small enough as it is: a copy, without where and with what it was filmed, like every other result here. The person's own file isn't touched.
+            let copy = VideoEngine.tempURL(url.pathExtension.isEmpty ? "mp4" : url.pathExtension)
+            guard (try? FileManager.default.copyItem(at: url, to: copy)) != nil else { return (url, true) }
+            FilmTrace.wipe(copy, all: false); return (copy, true)
+        }
         // Longest source side, so we can shrink RELATIVE to it — an absolute cap bigger than the
         // source would never downscale, and very noisy content can't hit a small target at full res.
         var longest: CGFloat = 1920

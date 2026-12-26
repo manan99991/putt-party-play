@@ -318,6 +318,16 @@ enum MemoryEngine {
         return scored.sorted { $0.1 > $1.1 }.prefix(top).map { $0.0 }
     }
 
+    /// A search with a time in it ("beach last summer", "Rechnung März 2024"): only that time is looked through; a time alone gives
+    /// everything from it, newest first.
+    static func find(_ query: String, in entries: [Entry], top: Int = 200, now: Date = Date()) -> [Match] {
+        let (when, rest) = WhenWords.read(query, now: now)
+        guard let when else { return search(query, in: entries, top: top) }
+        let there = entries.filter { $0.date >= when.start && $0.date < when.end }
+        if tokens(rest).isEmpty { return there.sorted { $0.date > $1.date }.prefix(top).map { Match(entry: $0, reason: dateString($0.date)) } }
+        return search(rest, in: there, top: top)
+    }
+
     static func wordIn(_ text: String, _ w: String) -> Bool {
         text.range(of: "(?<![\\p{L}\\p{N}])" + NSRegularExpression.escapedPattern(for: w) + "(?![\\p{L}\\p{N}])", options: .regularExpression) != nil
     }

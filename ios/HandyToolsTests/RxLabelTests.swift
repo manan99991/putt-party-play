@@ -233,7 +233,7 @@ final class RxLabelTests: XCTestCase {
         }
     }
 
-    /// What gets saved: "as needed" is paused, a 10-day course ends on day 10, the label's words stay in the note.
+    /// What gets saved: "as needed" has no reminders, a 10-day course ends on day 10, the label's words stay in the note.
     func testSavedMedicine() {
         var cal = Calendar(identifier: .gregorian); cal.timeZone = TimeZone(identifier: "America/Chicago")!
         let start = cal.date(from: DateComponents(year: 2026, month: 12, day: 10, hour: 15))!
@@ -243,7 +243,7 @@ final class RxLabelTests: XCTestCase {
         XCTAssertEqual(cipro.supply, 20); XCTAssertEqual(cipro.perDose, 1); XCTAssertFalse(cipro.paused)
         XCTAssertTrue(cipro.note.contains("TAKE 1 TABLET BY MOUTH EVERY 12 HOURS FOR 10 DAYS"))
         let prn = RxLabel.med(RxLabel.read("IBUPROFEN 800 MG TABLET\nTAKE 1 TABLET BY MOUTH EVERY 8 HOURS AS NEEDED FOR PAIN")!, start: start, calendar: cal)
-        XCTAssertTrue(prn.paused, "as needed: no fixed reminders")
+        XCTAssertEqual(prn.pattern, .asNeeded); XCTAssertFalse(prn.paused, "it can be logged"); XCTAssertTrue(MedSchedule.plans([prn], now: start, cal: cal).plans.isEmpty, "as needed: no fixed reminders"); XCTAssertEqual(prn.gapHours, 8)
         let weekly = RxLabel.med(RxLabel.read("ALENDRONATE 70 MG TABLET\nTAKE 1 TABLET BY MOUTH ONCE A WEEK")!, start: start, calendar: cal)
         XCTAssertEqual(weekly.pattern, .weekdays); XCTAssertEqual(weekly.weekdays, [5], "the 10th is a Thursday")
     }

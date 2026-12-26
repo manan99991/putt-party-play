@@ -1,0 +1,505 @@
+>whatsapp	no whatsapp
+>whatsapp	no zap
+@animate	stop motion
+@ask	mai im
+@ask	mai merci
+@ask	mai pour
+@ask	mai s'il
+@ask	no mercado
+@audioclean	nahi deti
+@audioclean	no se me oye
+@audioclean	não me ouvem
+@audioclean	ohne rauschen
+@audiocompress	ne scelgo
+@audioedit	 不要
+@audioedit	keep the chorus
+@audioedit	leave out
+@audioedit	のいらない
+@audiomix	keep the pitch
+@audiomix	without changing
+@audiotags	ne scelgo
+@billsplit	ne scelgo
+@brief	no today
+@cleanup	don't need
+@cleanup	いらない
+@cleanup	りないで
+@collage	collage रखो
+@collage	saath रखो
+@collage	में रखो
+@collage	साथ-साथ रखो
+@contacts	without a number
+@findphone	keep losing
+@fixit	no painel
+@gifmaker	keep my gif
+@gifmaker	stop my gif
+@instruments	ne scelgo
+@invoice	ne scelgo
+@media	without losing
+@medicine	keep forgetting
+@menu	ohne nüsse
+@menu	sans gluten
+@mileage	keep track
+@parksign	leave the car
+@pdfpages	leave out
+@pdfpages	not the first
+@pdfpages	skip the first
+@pdfpages	skip the last
+@pdfpages	without page
+@pdfpages	のいらない
+@pdfprotect	 不用
+@pdfprotect	keep people
+@pdfprotect	kein passwort
+@pdfprotect	nahi chahiye
+@pdfprotect	ne demande
+@pdfprotect	ne scelgo
+@pdfprotect	no copying
+@pdfprotect	no pida
+@pdfprotect	non deve
+@pdfprotect	não peça
+@pdfprotect	ohne passwort
+@pdfprotect	sans mot
+@pdfprotect	sem senha
+@pdfprotect	senza password
+@pdfprotect	sin contraseña
+@pdfprotect	stop people
+@pdfprotect	without a password
+@pdfprotect	without asking
+@pdfprotect	without the password
+@pdfprotect	without typing
+@pdfprotect	बिना
+@pdfprotect	れないように
+@pdfprotect	ドなし
+@pdfprotect	不要
+@pdfsearchable	deixa meu
+@pdfsearchable	keep it a pdf
+@pdfsearchable	keep it a pfd
+@pricewatch	keep an eye
+@pricewatch	keep an rye
+@quick	no hotspot
+@receipts	garde le ticket
+@receipts	keep this receipt
+@receipts	keep this revrript
+@receipts	रसीद रखो
+@reclaim	bina delete
+@reclaim	do: बिना
+@reclaim	mujhe बिना
+@reclaim	ohne was
+@reclaim	sans rien
+@reclaim	sem apaagr
+@reclaim	sem apagar
+@reclaim	senza cancellare
+@reclaim	sin borrar
+@reclaim	without deleting
+@reclaim	without delteing
+@reclaim	कि बिना
+@reclaim	बिना
+@reclaim	मुझे बिना
+@reclaim	सुनो बिना
+@scancsv	no excel
+@scenes	ne la luna
+@seeread	no leo
+@seeread	no the leaflet
+@seeread	non riesco
+@seeread	não consigo
+@seeread	pas à
+@share	without internet
+@sorted	ne to pay
+@sorted	れないように
+@terms	有没有
+@textstudio	错别
+@thinking	don't know
+@vault	keep my passport
+@video	keep from
+@video	のいらない
+@video	をいらない
+@wallet	garde mes
+@wallet	keep my loyalty
+@wallet	tieni le ie
+@wallet	tieni le mei
+@wallet	tieni le mie
+@wallet	tieni le miie
+@wallet	tieni lr
+@wallet	में रखो
+addToList	keep adding
+artFilter	deixa como
+artFilter	deixa em
+artFilter	deixa essa
+artFilter	deixa isso em
+businessCard	garden image
+businessCard	keep the details
+calendarEvent	don't let
+calendarEvent	garde la date
+calendarEvent	garde ls
+calendarEvent	no calendario
+calendarEvent	no calendário
+chatLink	bina number
+chatLink	don't add
+chatLink	don't want
+chatLink	dont want
+chatLink	no whatsapp
+chatLink	ohne die nummer
+chatLink	ohne ihn
+chatLink	ohne kontakt
+chatLink	ohne sie
+chatLink	ohne zu
+chatLink	sans l'ajouter
+chatLink	sans l'enregistrer
+chatLink	sans l'enregistrrer
+chatLink	sans l'enregstrer
+chatLink	sem salvar
+chatLink	senza salvarlo
+chatLink	sin guardarlo
+chatLink	without saving
+chatLink	without storing
+chatLink	को बिना
+chatLink	しないで
+cleanLinks	not spy
+cleanLinks	ohne spionage
+cleanText	no repeated
+contactQr	让别
+convertImage	nahi kholta
+convertImage	nao abre
+convertImage	nicht brauche
+convertImage	nicht mach
+convertImage	nicht öffnen
+convertImage	no abre
+convertImage	non apre
+convertImage	não abre
+convertImage	pas le heic
+cutout	bachcha रखो
+cutout	deja sin
+cutout	insaan रखो
+cutout	keep only
+cutout	not the garden
+cutout	ohne den hintergrund
+cutout	ohne garten
+cutout	ohne hintergrund
+cutout	sans arrière
+cutout	sans le jardin
+cutout	sem fundo
+cutout	sem fuundo
+cutout	sem o jardim
+cutout	senza il giardino
+cutout	senza sfondo
+cutout	sin el jardín
+cutout	sin fondo
+cutout	आदमी रखो
+cutout	इंसान रखो
+cutout	का नहीं
+cutout	तस्वीर बिना
+cutout	बच्चा रखो
+cutout	बिना
+cutout	सामान रखो
+cutout	け残
+cutout	はいらない
+describe	no veo
+emojiFaces	emoji रखो
+emojiFaces	no rosto
+emojiFaces	smiley रखो
+emojiFaces	इमोजी रखो
+emojiFaces	स्माइली रखो
+emojiMosaic	garden with
+enhance	sem graça
+hideSensitive	deixa as pessoas
+hideSensitive	keep the faces
+hideSensitive	keep the numbers
+hideSensitive	keep the people
+hideSensitive	keep the picture
+hideSensitive	keep the text
+hideSensitive	keep the writing
+hideSensitive	leave the numbers
+hideSensitive	leave the people
+hideSensitive	leave the picture
+hideSensitive	leave the text
+hideSensitive	leave the writing
+hideSensitive	ne reconnaisse
+hideSensitive	ne voie
+hideSensitive	no one
+hideSensitive	no se me vea
+hideSensitive	no se reconozca
+hideSensitive	non si
+hideSensitive	non voglio
+hideSensitive	não quero
+hideSensitive	pas ma
+hideSensitive	visible in
+hideSensitive	without the names
+hideSensitive	नंबर मत
+hideSensitive	えないように
+hideSensitive	らないように
+hideSensitive	人看到
+hideSensitive	来别
+makeTable	no excel
+pageText	bina ads
+pageText	ohne werbung
+pageText	sans pub
+pageText	sem propaganda
+pageText	senza pubblicita
+pageText	senza pubblicità
+pageText	sin anuncios
+pageText	skip the popups
+pageText	without the ads
+pageText	告なし
+pdfLock	bina password
+pdfLock	keiner ohne
+pdfLock	ne doit
+pdfLock	ohne code
+pdfLock	sans code
+pdfLock	sem senha
+pdfLock	senza codice
+pdfLock	sin clave
+pdfLock	without a code
+pdfLock	けないように
+pdfLock	ドなし
+pdfPages	behalte nur
+pdfPages	garde la page
+pdfPages	garde les pages
+pdfPages	keep just
+pdfPages	keep only
+pdfPages	keep pages
+pdfPages	tieni la pagina
+pdfPages	tieni le pagine
+pdfPages	पेज रखो
+pdfPages	け残
+pdfShrink	deixa mais
+pdfShrink	ne scelgo
+pdfShrink	nicht zu
+photoPdf	kein bild
+photoPdf	not a picture
+photoPdf	真じゃなく
+postTo	deja listo
+postTo	no facebook
+postTo	no instagram
+pullDetails	ne scelgo
+pullReceipt	识别
+readCode	without opening
+readText	don't want
+readText	nicht abtippen
+readText	no quiero
+readText	non ho
+readText	não quero
+readText	pas envie
+readText	识别
+returnBy	don't let
+returnBy	dont let
+rewrite	deixa esse
+rewrite	deixa isso mais
+rewrite	deixa mais
+rewrite	のないように
+scamCheck	nahi yaar
+scamCheck	nicht betrug
+scamCheck	तो नहीं
+shrinkImage	deixa com
+shrinkImage	deixa mais
+shrinkImage	deja en
+shrinkImage	deja esto mas
+shrinkImage	deja la foto
+shrinkImage	deja mi
+shrinkImage	deja más
+shrinkImage	deja por
+shrinkImage	no more
+shrinkImage	no pase
+shrinkImage	pas plus
+speechText	garden clip
+speechText	nahi pa
+speechText	nahi sakta
+speechText	nicht hören
+speechText	no posso
+speechText	no puedo
+speechText	non posso
+speechText	não posso
+speechText	pas ecouter
+speechText	pas écouter
+speechText	सुन नहीं
+stamp	ne scelgo
+stamp	no formulário
+sticker	garden to a whatsapp
+stripLocation	don't want
+stripLocation	kein gps
+stripLocation	kein ort
+stripLocation	kein standort
+stripLocation	keiner soll
+stripLocation	ne révèle
+stripLocation	ne sache
+stripLocation	nicht verraten
+stripLocation	no coordinates
+stripLocation	no diga
+stripLocation	no location
+stripLocation	no se sepa
+stripLocation	non dica
+stripLocation	not the place
+stripLocation	not where
+stripLocation	não mosre
+stripLocation	não mostre
+stripLocation	ohne gps
+stripLocation	ohne ort
+stripLocation	ohne standort
+stripLocation	pas l'endroit
+stripLocation	pas où
+stripLocation	stay but
+stripLocation	stay just
+stripLocation	without the locatiion
+stripLocation	without the location
+stripLocation	らないように
+stripLocation	レないように
+stripLocation	点别
+summarize	don't have
+translate	don't speak
+translate	dont speak
+translate	nahi aata
+translate	nicht mach
+translate	no lo entiendo
+translate	non lo capisco
+translate	não entendo
+translate	pas mets
+translate	में मत
+videoAudio	awaaz रखो
+videoAudio	garde juste
+videoAudio	garde l'audio
+videoAudio	garde la musique
+videoAudio	garde le son
+videoAudio	garde seulement
+videoAudio	keep only
+videoAudio	keep the audio
+videoAudio	keep the song
+videoAudio	keep the sound
+videoAudio	kein bild
+videoAudio	nahi chahiye
+videoAudio	no es urgente
+videoAudio	no picture
+videoAudio	not the picture
+videoAudio	not the video
+videoAudio	pas l'image
+videoAudio	rakho se
+videoAudio	rakho इस
+videoAudio	rakho स
+videoAudio	tieni l'audio
+videoAudio	tieni solo
+videoAudio	tieni soltanto
+videoAudio	without watching
+videoAudio	आवाज़ रखो
+videoAudio	गाना रखो
+videoAudio	はいらない
+videoAudio	不要
+videoAudio	能不要
+videoAudio	面不要
+videoCaptions	no o vídeo
+videoCaptions	ohne ton
+videoCaptions	sans le son
+videoCaptions	sem som
+videoCaptions	senza audio
+videoCaptions	sin sonido
+videoCaptions	without sound
+videoCaptions	音なし
+videoGif	garden clip
+videoGif	without sound
+videoMute	bina aawaz
+videoMute	bina awaaz
+videoMute	bina awaz
+videoMute	deixa isso mudo
+videoMute	deixa meu
+videoMute	deixa mudo
+videoMute	deixa o clipe
+videoMute	deja mudo
+videoMute	deja sin
+videoMute	don't want
+videoMute	dont want
+videoMute	keep the picture
+videoMute	keinen ton
+videoMute	nahi chahiye
+videoMute	no audio
+videoMute	no noise
+videoMute	no se oiga
+videoMute	no sound
+videoMute	ohne audio
+videoMute	ohne geräusch
+videoMute	ohne grausch
+videoMute	ohne sound
+videoMute	ohne ton
+videoMute	sans audio
+videoMute	sans son
+videoMute	sem audio
+videoMute	sem som
+videoMute	sem áudio
+videoMute	senza audio
+videoMute	senza suono
+videoMute	sin audio
+videoMute	sin sonido
+videoMute	without any
+videoMute	without audio
+videoMute	without noise
+videoMute	without sound
+videoMute	आवाज़ बिना
+videoMute	बिना
+videoMute	不要
+videoMute	音なし
+videoRotate	garden video
+videoShrink	deixa com
+videoShrink	deixa mais
+videoShrink	deixa o vídeo
+videoShrink	deja en
+videoShrink	deja es muy
+videoShrink	deja más
+videoShrink	deja por
+videoShrink	garden clip
+videoShrink	nahi ja
+videoShrink	nicht zu
+videoShrink	no me deja
+videoShrink	non prende
+videoShrink	não aceita
+videoSpeed	ne scelgo
+videoTrim	behalt nur
+videoTrim	behalte nur
+videoTrim	deixa só
+videoTrim	deja a
+videoTrim	deja a los
+videoTrim	deja el video
+videoTrim	deja en
+videoTrim	deja en los
+videoTrim	deja solo
+videoTrim	garde au
+videoTrim	garde les de la
+videoTrim	garde les dernières
+videoTrim	garde les premières
+videoTrim	garde les une
+videoTrim	garde une
+videoTrim	keep just
+videoTrim	keep of
+videoTrim	keep only
+videoTrim	keep the end
+videoTrim	keep the first
+videoTrim	lascia solo
+videoTrim	leave of
+videoTrim	leave only
+videoTrim	ne doit
+videoTrim	no puede
+videoTrim	non deve
+videoTrim	não pode
+videoTrim	pas dépasser
+videoTrim	rakho क
+videoTrim	tieni gli
+videoTrim	tieni solo
+videoTrim	आखिरी रखो
+videoTrim	के रखो
+videoTrim	पहले रखो
+videoTrim	ही रखो
+videoTrim	け残
+videoTrim	を残
+videoVertical	deixa em
+videoVertical	deixa na
+videoVertical	deixa o clipe
+videoVertical	deixa o vídeo
+voiceChange	deixa minha
+voiceChange	nicht erkennen
+voiceChange	no me reconozcan
+voiceChange	no reconozcan
+voiceChange	らないように
+watermark	do not copy
+watermark	keiner klaut
+watermark	ne scelgo
+watermark	no me roben
+watermark	pas qu'on
+watermark	れないように
+watermark	怕别
+wifiQr	no meu
+wifiQr	ohne passwort
+wifiQr	without typing

@@ -9,12 +9,35 @@ enum PlanKeep {
     // MARK: numbers said as words
 
     private static let numbers: [String: Double] = ["one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10, "twelve": 12, "fifteen": 15, "twenty": 20, "thirty": 30, "forty": 40, "forty-five": 45, "forty five": 45, "fifty": 50, "sixty": 60, "ninety": 90, "a hundred": 100, "one hundred": 100]
+    /// "La dernière minute", "les 30 dernières secondes", "最後の1分", "最后30秒": which end and how long, before anything else reads the sentence.
+    /// (24 Dec: "the last minute" said in another language kept the first one.)
+    static func ends(_ ask: String) -> String {
+        let first = #"primer[oa]?s?|primeir[oa]s?|premi[eè]re?s?|erste[nrs]?|prim[oaie]|पहल[ाीे]|最初の?|第|前|开头的?|開頭的?"#
+        let last = #"[uú]ltim[oaie]s?|derni[eè]re?s?|letzte[nrs]?|आख़?िरी|आखि?री|अंतिम|最後の?|最后的?|最後的?"#
+        let sec = #"segundos?|secondes?|sekunden?|second[oi]|सेकंड|सेकेंड|秒钟?|秒間?"#, min = #"minutos?|minutes?|minuten?|minut[oi]|मिनट|分钟|分鐘|分間?"#
+        let count = ["un": 1, "una": 1, "une": 1, "eine": 1, "एक": 1, "一": 1, "dos": 2, "deux": 2, "zwei": 2, "due": 2, "dois": 2, "दो": 2, "两": 2, "二": 2]
+        func say(_ m: Rx.Hit, _ e: String, _ n: String, _ u: String) -> String {
+            let k = Int(n) ?? count[n.lowercased()] ?? (n.isEmpty ? 1 : 0); guard k > 0 else { return m.value }
+            return " \(Rx.of("(?i)^(?:" + last + ")$").hit(e) ? "last" : "first") \(Rx.of("(?i)^(?:" + min + ")$").hit(u) ? k * 60 : k) seconds "
+        }
+        let N = #"(\d+|un[ae]?|eine|dos|deux|zwei|due|dois|एक|दो|一|两|二)"#
+        // The number in front ("les 30 dernières secondes"), then the end in front.
+        let a = Rx.of("(?i)(?<![\\p{L}\\d])" + N + " (" + first + "|" + last + ") (" + sec + "|" + min + ")(?![\\p{L}\\p{M}])").replace(ask) { say($0, $0[2], $0[1], $0[3]) }
+        let b = Rx.of("(?i)(?<![\\p{Latin}\\p{Devanagari}\\d])(" + first + "|" + last + ") ?(?:" + N + " ?)?(" + sec + "|" + min + ")(?![\\p{Latin}\\p{Devanagari}\\p{M}])").replace(a) { say($0, $0[1], $0[2], $0[3]) }
+        return b
+    }
+
     /// "Ten seconds", "half a minute", "a minute and a half": the same as in figures.
     static func digits(_ ask: String) -> String {
         let n = "(" + numbers.keys.sorted { $0.count > $1.count }.joined(separator: "|") + ")"
-        var s = Rx.of(#"(?i)\bhalf a minute\b"#).replace(ask, "30 seconds")
+        var s = Rx.of(#"(?i)\bhalf a minute\b"#).replace(ends(ask), "30 seconds")
         s = Rx.of(#"(?i)\b(?:a|one) minute and a half\b|\b(?:one|1) and a half minutes\b"#).replace(s, "90 seconds")
+        s = Rx.of(#"(?i)\b(first|last) minute and a half\b"#).replace(s, "$1 90 seconds")
+        s = Rx.of(#"(?i)\b(\d+|one|two|three|four|five) and a half minutes\b"#).replace(s) { m in (Double(m[1]) ?? numbers[m[1].lowercased()]).map { "\(Int($0 * 60 + 30)) seconds" } ?? m.value }
+        s = Rx.of(#"(?i)\b(\d+|one|two|three|four|five) minutes?,? (?:and )?(\d+) seconds?\b"#).replace(s) { m in (Double(m[1]) ?? numbers[m[1].lowercased()]).map { "\(Int($0) * 60 + (Int(m[2]) ?? 0)) seconds" } ?? m.value }
+        if Rx.of(#"(?i)\b(?:trim|cut|keep|first|last|shorten)\b"#).hit(s) { s = Rx.of(#"(?i)\b(first|last|to|only) (\d{1,2}):([0-5]\d)\b(?! ?[ap]m)"#).replace(s) { m in "\(m[1]) \((Int(m[2]) ?? 0) * 60 + (Int(m[3]) ?? 0)) seconds" } }
         s = Rx.of(#"(?i)\b(first|last) (minute|second)\b(?!s)"#).replace(s, "$1 1 $2")
+        s = Rx.of(#"(?i)(?<!\p{L})(primer|[uú]ltimo|premi[eè]re|derni[eè]re|ersten?|letzten?|primo|primeiro|पहला|पहले|आख़िरी|आखिरी) (minuto|minute|मिनट)(?!\p{L})"#).replace(s, "$1 1 $2")
         s = Rx.of(#"(?i)\b(?:a|one) and a half (megabytes?|megs?|mb)\b"#).replace(s, "1.5 $1")
         return Rx.of(#"(?i)(?<=\b(?:first|last|to|under|below|than|only|just|for|by|within|over|exactly|about|the|in|into|at) )\#(n)[ -](seconds?|secs?|minutes?|mins?|mb|megabytes?|megs?|kb|kilobytes?|percent|sentences?|bullet ?points?|bullets?)\b"#).replace(s) { m in
             numbers[m[1].lowercased()].map { "\(ChainPlanner.text($0)) \(m[2])" } ?? m.value
@@ -222,6 +245,8 @@ enum PlanKeep {
             if has == nil, l == "en", !Rx.of(#"\btranslat|\binto english\b"#).hit(s), !c.steps.contains(where: { $0.block == .videoCaptions }) { continue }     // most likely what it's in already
             say("in " + n)
         }
+        // "The first few seconds": how many isn't said, so the plan says that its own number is a guess.
+        if step(.videoTrim) != nil, let m = Rx.of(#"\b(?:first|last) (?:few|couple of|several) (?:seconds?|minutes?)\b"#).find(s) { say(m.value) }
         // Every other number with a unit.
         let shown = Describe.lines(c).map(\.text).joined(separator: " ") + " " + c.steps.flatMap { $0.settings.values }.joined(separator: " ")
         let have = Set(Rx.of(#"\d+(?:\.\d+)?"#).all(shown).map(\.value))

@@ -25,6 +25,9 @@ enum DayDiary {
         var mood: Mood
         var notes: [Note] = []
         var updated: Date
+        /// 1 very hard, 2 hard, 4 good, 5 great; nil when only the one tap was made.
+        var level: Int?
+        var did: [String]?
     }
 
     // MARK: - Calendar keys (pure)
@@ -294,6 +297,7 @@ final class DiaryStore {
         // A day that's there but can't be opened right now is never written over: its notes would be gone.
         if had == nil, fm.fileExists(atPath: url(k).path) { return nil }
         var d = had ?? DayDiary.Day(key: k, mood: mood, updated: date)
+        if d.mood != mood { d.level = nil }
         d.mood = mood; d.updated = date
         if let note { d.notes.append(note) }
         guard let json = try? JSONEncoder().encode(d), let sealed = seal(json) else { return nil }

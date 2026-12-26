@@ -20,6 +20,11 @@ import UserNotifications
         var isEvent = false
         var source = ""
         var added = Date()
+        var repeats: Repeats?
+        /// An alert at its time.
+        var reminds: Bool?
+        /// The day of the month it's meant for (a 31st that had to be the 30th once).
+        var dayOfMonth: Int?
     }
 
     @Published private(set) var entries: [Entry] = []
@@ -42,6 +47,7 @@ import UserNotifications
     private func save() {
         if file.locked { read() }
         file.write(try? JSONEncoder().encode(entries))
+        Self.rescheduleAlerts(entries)
     }
 
     // MARK: adding
@@ -72,11 +78,26 @@ import UserNotifications
         return fresh.count
     }
 
-    func toggle(_ e: Entry) { if let i = entries.firstIndex(where: { $0.id == e.id }) { entries[i].done.toggle(); save() } }
+    /// Ticks it off, or back on. One that repeats moves on to its next day instead; that day is returned, to be said.
+    @discardableResult func toggle(_ e: Entry, now: Date = Date()) -> Date? {
+        guard let i = entries.firstIndex(where: { $0.id == e.id }) else { return nil }
+        guard let r = entries[i].repeats, !entries[i].done, let d = entries[i].due else { entries[i].done.toggle(); save(); Self.rescheduleMorning(entries); return nil }
+        let day = entries[i].dayOfMonth ?? Calendar.current.component(.day, from: d)
+        let next = r.next(after: d, now: now, day: r == .monthly ? day : nil)
+        entries[i].due = next; if r == .monthly { entries[i].dayOfMonth = day }
+        save(); Self.rescheduleMorning(entries); return next
+    }
     func remove(_ e: Entry) { AppBin.keep(.plan, title: e.text, item: e); entries.removeAll { $0.id == e.id }; save() }
     /// Back from Recently deleted.
     func restore(_ e: Entry) { if !entries.contains(where: { $0.id == e.id }) { entries.append(e); save() } }
-    func update(_ e: Entry) { if let i = entries.firstIndex(where: { $0.id == e.id }) { entries[i] = e; save() } }
+    func update(_ e: Entry) { if let i = entries.firstIndex(where: { $0.id == e.id }) { entries[i] = e; save(); Self.rescheduleMorning(entries) } }
+    /// A list in the order it was dragged into.
+    func reorder(_ ids: [UUID]) {
+        let at = entries.indices.filter { ids.contains(entries[$0].id) }, new = ids.compactMap { id in entries.first { $0.id == id } }
+        guard at.count == new.count else { return }
+        for (i, e) in zip(at, new) { entries[i] = e }
+        save()
+    }
 
     // MARK: views of it
 
@@ -118,6 +139,7 @@ import UserNotifications
             if let d = e.due {
                 r.dueDateComponents = Calendar.current.dateComponents(e.hasTime ? [.year, .month, .day, .hour, .minute] : [.year, .month, .day], from: d)
                 if e.hasTime { r.addAlarm(EKAlarm(absoluteDate: d)) }
+                if let w = e.repeats { r.addRecurrenceRule(w.rule) }
             }
             if let p = e.person { r.notes = "For \(p)" }
             try store.save(r, commit: false); n += 1
@@ -143,6 +165,18 @@ import UserNotifications
         }
         try store.commit()
         return n
+    }
+
+    /// Things with a beginning and an end (a planned day).
+    static func toCalendar(events: [(title: String, start: Date, end: Date, notes: String)]) async throws -> Int {
+        let store = EKEventStore()
+        guard (try? await store.requestWriteOnlyAccessToEvents()) ?? false else { throw SendError.denied }
+        guard let cal = store.defaultCalendarForNewEvents else { throw SendError.noList }
+        for e in events {
+            let ev = EKEvent(eventStore: store); ev.title = e.title; ev.calendar = cal; ev.startDate = e.start; ev.endDate = e.end; if !e.notes.isEmpty { ev.notes = e.notes }
+            try store.save(ev, span: .thisEvent, commit: false)
+        }
+        try store.commit(); return events.count
     }
 
     // MARK: morning summary (set once, with a Test run)
@@ -180,5 +214,17 @@ import UserNotifications
         c.body = today.isEmpty ? L("This is how your 8:00 note will look.") : today.prefix(4).map(\.text).joined(separator: " · ")
         c.sound = .default
         UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "planner.test", content: c, trigger: UNTimeIntervalNotificationTrigger(timeInterval: 5, repeats: false)))
+    }
+}
+
+extension PlannerStore.Repeats {
+    var rule: EKRecurrenceRule {
+        switch self {
+        case .daily: return EKRecurrenceRule(recurrenceWith: .daily, interval: 1, end: nil)
+        case .weekdays: return EKRecurrenceRule(recurrenceWith: .weekly, interval: 1, daysOfTheWeek: [2, 3, 4, 5, 6].compactMap { EKWeekday(rawValue: $0) }.map { EKRecurrenceDayOfWeek($0) }, daysOfTheMonth: nil, monthsOfTheYear: nil, weeksOfTheYear: nil, daysOfTheYear: nil, setPositions: nil, end: nil)
+        case .weekly: return EKRecurrenceRule(recurrenceWith: .weekly, interval: 1, end: nil)
+        case .monthly: return EKRecurrenceRule(recurrenceWith: .monthly, interval: 1, end: nil)
+        case .yearly: return EKRecurrenceRule(recurrenceWith: .yearly, interval: 1, end: nil)
+        }
     }
 }

@@ -2308,8 +2308,8 @@ final class EngineTests: XCTestCase {
             many.append(x)
         }
         let big = MedSchedule.plans(many, now: mon, cal: cal)
-        XCTAssertEqual(big.plans.count, MedSchedule.budget)
-        XCTAssertEqual(big.dropped, 140 - MedSchedule.budget)
+        XCTAssertEqual(big.plans.count, 14, "medicines due at the same moment share one alert"); XCTAssertEqual(big.dropped, 0)
+        for x in many { XCTAssertEqual(big.plans.filter { $0.medID == x.id || $0.also.contains(x.id) }.count, 14, "\(x.name) lost an alert") }
         XCTAssertTrue(MedSchedule.summary(many[0]).contains("at"))
     }
 

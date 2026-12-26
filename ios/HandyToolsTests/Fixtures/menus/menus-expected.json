@@ -1,0 +1,470 @@
+{
+ "zh-Hans": [
+  {
+   "name": "拍黄瓜",
+   "price": "12元",
+   "section": "凉菜"
+  },
+  {
+   "name": "口水鸡",
+   "price": "28元",
+   "section": "凉菜"
+  },
+  {
+   "name": "夫妻肺片",
+   "price": "32元",
+   "section": "凉菜"
+  },
+  {
+   "name": "宫保鸡丁",
+   "price": "38元",
+   "section": "热菜"
+  },
+  {
+   "name": "麻婆豆腐",
+   "price": "26元",
+   "section": "热菜"
+  },
+  {
+   "name": "鱼香肉丝",
+   "price": "32元",
+   "section": "热菜"
+  },
+  {
+   "name": "水煮牛肉",
+   "price": "58元",
+   "section": "热菜"
+  },
+  {
+   "name": "回锅肉",
+   "price": "36元",
+   "section": "热菜"
+  },
+  {
+   "name": "扬州炒饭",
+   "price": "18元",
+   "section": "主食"
+  },
+  {
+   "name": "担担面",
+   "price": "16元",
+   "section": "主食"
+  }
+ ],
+ "zh-Hant": [
+  {
+   "name": "蝦餃",
+   "price": "¥32",
+   "section": "點心"
+  },
+  {
+   "name": "燒賣",
+   "price": "¥28",
+   "section": "點心"
+  },
+  {
+   "name": "叉燒包",
+   "price": "¥24",
+   "section": "點心"
+  },
+  {
+   "name": "皮蛋瘦肉粥",
+   "price": "¥26",
+   "section": "粥麵"
+  },
+  {
+   "name": "雲吞麵",
+   "price": "¥30",
+   "section": "粥麵"
+  },
+  {
+   "name": "乾炒牛河",
+   "price": "¥42",
+   "section": "粥麵"
+  },
+  {
+   "name": "港式奶茶",
+   "price": "¥18",
+   "section": "飲品"
+  },
+  {
+   "name": "凍檸茶",
+   "price": "¥16",
+   "section": "飲品"
+  },
+  {
+   "name": "鴛鴦",
+   "price": "¥18",
+   "section": "飲品"
+  },
+  {
+   "name": "菠蘿包",
+   "price": "¥14",
+   "section": "飲品"
+  }
+ ],
+ "ja": [
+  {
+   "name": "とんかつ定食",
+   "price": "1200円",
+   "section": "定食"
+  },
+  {
+   "name": "焼き魚定食",
+   "price": "1100円",
+   "section": "定食"
+  },
+  {
+   "name": "唐揚げ定食",
+   "price": "980円",
+   "section": "定食"
+  },
+  {
+   "name": "醤油ラーメン",
+   "price": "850円",
+   "section": "麺類"
+  },
+  {
+   "name": "味噌ラーメン",
+   "price": "900円",
+   "section": "麺類"
+  },
+  {
+   "name": "天ぷらうどん",
+   "price": "950円",
+   "section": "麺類"
+  },
+  {
+   "name": "ざるそば",
+   "price": "780円",
+   "section": "麺類"
+  },
+  {
+   "name": "枝豆",
+   "price": "380円",
+   "section": "一品"
+  },
+  {
+   "name": "餃子",
+   "price": "450円",
+   "section": "一品"
+  },
+  {
+   "name": "たこ焼き",
+   "price": "500円",
+   "section": "一品"
+  }
+ ],
+ "ko": [
+  {
+   "name": "비빔밥",
+   "price": "9,000원",
+   "section": "식사"
+  },
+  {
+   "name": "김치찌개",
+   "price": "8,000원",
+   "section": "식사"
+  },
+  {
+   "name": "된장찌개",
+   "price": "8,000원",
+   "section": "식사"
+  },
+  {
+   "name": "불고기",
+   "price": "15,000원",
+   "section": "식사"
+  },
+  {
+   "name": "떡볶이",
+   "price": "5,000원",
+   "section": "분식"
+  },
+  {
+   "name": "김밥",
+   "price": "3,500원",
+   "section": "분식"
+  },
+  {
+   "name": "라면",
+   "price": "4,500원",
+   "section": "분식"
+  },
+  {
+   "name": "식혜",
+   "price": "2,000원",
+   "section": "음료"
+  },
+  {
+   "name": "콜라",
+   "price": "2,000원",
+   "section": "음료"
+  },
+  {
+   "name": "막걸리",
+   "price": "6,000원",
+   "section": "음료"
+  }
+ ],
+ "hi": [
+  {
+   "name": "पनीर बटर मसाला",
+   "price": "₹240",
+   "section": "मुख्य व्यंजन"
+  },
+  {
+   "name": "दाल मखनी",
+   "price": "₹180",
+   "section": "मुख्य व्यंजन"
+  },
+  {
+   "name": "छोले भटूरे",
+   "price": "₹150",
+   "section": "मुख्य व्यंजन"
+  },
+  {
+   "name": "आलू गोभी",
+   "price": "₹140",
+   "section": "मुख्य व्यंजन"
+  },
+  {
+   "name": "तंदूरी रोटी",
+   "price": "₹20",
+   "section": "रोटी"
+  },
+  {
+   "name": "बटर नान",
+   "price": "₹45",
+   "section": "रोटी"
+  },
+  {
+   "name": "लच्छा पराठा",
+   "price": "₹50",
+   "section": "रोटी"
+  },
+  {
+   "name": "गुलाब जामुन",
+   "price": "₹60",
+   "section": "मिठाई"
+  },
+  {
+   "name": "रसमलाई",
+   "price": "₹80",
+   "section": "मिठाई"
+  },
+  {
+   "name": "लस्सी",
+   "price": "₹70",
+   "section": "मिठाई"
+  }
+ ],
+ "th": [
+  {
+   "name": "ผัดไทย",
+   "price": "60 บาท",
+   "section": "อาหารจานเดียว"
+  },
+  {
+   "name": "ข้าวผัดกุ้ง",
+   "price": "70 บาท",
+   "section": "อาหารจานเดียว"
+  },
+  {
+   "name": "ผัดกะเพราหมู",
+   "price": "55 บาท",
+   "section": "อาหารจานเดียว"
+  },
+  {
+   "name": "ข้าวมันไก่",
+   "price": "50 บาท",
+   "section": "อาหารจานเดียว"
+  },
+  {
+   "name": "ต้มยำกุ้ง",
+   "price": "120 บาท",
+   "section": "ต้ม"
+  },
+  {
+   "name": "ต้มข่าไก่",
+   "price": "100 บาท",
+   "section": "ต้ม"
+  },
+  {
+   "name": "แกงเขียวหวาน",
+   "price": "90 บาท",
+   "section": "ต้ม"
+  },
+  {
+   "name": "ข้าวเหนียวมะม่วง",
+   "price": "80 บาท",
+   "section": "ของหวาน"
+  },
+  {
+   "name": "ชาเย็น",
+   "price": "35 บาท",
+   "section": "ของหวาน"
+  },
+  {
+   "name": "ส้มตำ",
+   "price": "50 บาท",
+   "section": "ของหวาน"
+  }
+ ],
+ "ru": [
+  {
+   "name": "Борщ",
+   "price": "350 ₽",
+   "section": "Супы"
+  },
+  {
+   "name": "Солянка",
+   "price": "390 ₽",
+   "section": "Супы"
+  },
+  {
+   "name": "Щи",
+   "price": "300 ₽",
+   "section": "Супы"
+  },
+  {
+   "name": "Пельмени",
+   "price": "420 ₽",
+   "section": "Горячее"
+  },
+  {
+   "name": "Бефстроганов",
+   "price": "560 ₽",
+   "section": "Горячее"
+  },
+  {
+   "name": "Котлета по-киевски",
+   "price": "520 ₽",
+   "section": "Горячее"
+  },
+  {
+   "name": "Блины с икрой",
+   "price": "650 ₽",
+   "section": "Горячее"
+  },
+  {
+   "name": "Морс",
+   "price": "150 ₽",
+   "section": "Напитки"
+  },
+  {
+   "name": "Квас",
+   "price": "120 ₽",
+   "section": "Напитки"
+  },
+  {
+   "name": "Чай",
+   "price": "90 ₽",
+   "section": "Напитки"
+  }
+ ],
+ "vi": [
+  {
+   "name": "Phở bò tái",
+   "price": "55.000đ",
+   "section": "Món chính"
+  },
+  {
+   "name": "Bún chả",
+   "price": "50.000đ",
+   "section": "Món chính"
+  },
+  {
+   "name": "Cơm tấm sườn",
+   "price": "45.000đ",
+   "section": "Món chính"
+  },
+  {
+   "name": "Bánh xèo",
+   "price": "40.000đ",
+   "section": "Món chính"
+  },
+  {
+   "name": "Gỏi cuốn",
+   "price": "30.000đ",
+   "section": "Món phụ"
+  },
+  {
+   "name": "Chả giò",
+   "price": "35.000đ",
+   "section": "Món phụ"
+  },
+  {
+   "name": "Bánh mì thịt",
+   "price": "25.000đ",
+   "section": "Món phụ"
+  },
+  {
+   "name": "Cà phê sữa đá",
+   "price": "25.000đ",
+   "section": "Đồ uống"
+  },
+  {
+   "name": "Trà đá",
+   "price": "5.000đ",
+   "section": "Đồ uống"
+  },
+  {
+   "name": "Nước mía",
+   "price": "15.000đ",
+   "section": "Đồ uống"
+  }
+ ],
+ "es": [
+  {
+   "name": "Patatas bravas",
+   "price": "6,50 €",
+   "section": "Tapas"
+  },
+  {
+   "name": "Croquetas de jamón",
+   "price": "8,00 €",
+   "section": "Tapas"
+  },
+  {
+   "name": "Gambas al ajillo",
+   "price": "12,50 €",
+   "section": "Tapas"
+  },
+  {
+   "name": "Pulpo a la gallega",
+   "price": "16,00 €",
+   "section": "Tapas"
+  },
+  {
+   "name": "Paella valenciana",
+   "price": "18,50 €",
+   "section": "Principales"
+  },
+  {
+   "name": "Tortilla española",
+   "price": "9,00 €",
+   "section": "Principales"
+  },
+  {
+   "name": "Pollo al ajillo",
+   "price": "14,00 €",
+   "section": "Principales"
+  },
+  {
+   "name": "Flan casero",
+   "price": "5,00 €",
+   "section": "Postres"
+  },
+  {
+   "name": "Churros con chocolate",
+   "price": "6,00 €",
+   "section": "Postres"
+  },
+  {
+   "name": "Crema catalana",
+   "price": "5,50 €",
+   "section": "Postres"
+  }
+ ]
+}

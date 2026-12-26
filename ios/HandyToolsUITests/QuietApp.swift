@@ -22,7 +22,8 @@ extension XCUIApplication {
         let left = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.firstMatch
         guard left.exists else { return }
         print("DIAG| alerts: left over from before: \(left.label)")
-        if left.buttons["Allow"].exists { left.buttons["Allow"].tap(); _ = left.waitForNonExistence(timeout: 5) }
+        // Two can lie on top of each other (24 Dec): each is answered.
+        for _ in 0..<4 { let yes = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.buttons.matching(NSPredicate(format: "label == 'Allow'")).firstMatch; guard yes.exists else { break }; yes.tap(); sleep(1) }
     }
 
     /// Closes the app between tools in the long real-file loops. 8 Dec: on a busy build machine the simulator

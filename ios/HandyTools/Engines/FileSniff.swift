@@ -22,6 +22,19 @@ enum FileSniff {
         return e == "jpeg" ? "jpg" : e
     }
 
+    /// The name says one kind and the bytes say another (an MP4 called .webm, a PNG called .jpg is fine: same family).
+    static func contradicts(name was: String, content real: String) -> Bool {
+        let was = was.lowercased(), real = real.lowercased()
+        guard !was.isEmpty, was != real else { return false }
+        let families: [Set<String>] = [["jpg", "jpeg", "jpe"], ["mp4", "m4v", "mov", "qt"], ["tif", "tiff"], ["aif", "aiff", "aifc"], ["m4a", "m4b", "aac"], ["mkv", "webm"], ["3gp", "3g2"]]
+        if families.contains(where: { $0.contains(was) && $0.contains(real) }) { return false }
+        // Pictures: any picture name for a picture is fine (the photo tools open them all the same).
+        if UTType(filenameExtension: was)?.conforms(to: .image) == true, UTType(filenameExtension: real)?.conforms(to: .image) == true { return false }
+        // Only names Tenzy knows as another kind of media or paper.
+        let known: Set<String> = ["mp4", "m4v", "mov", "webm", "mkv", "avi", "3gp", "mp3", "m4a", "wav", "aiff", "ogg", "flac", "caf", "amr", "aac", "pdf"]
+        return known.contains(was) || UTType(filenameExtension: was)?.conforms(to: .image) == true
+    }
+
     /// The ending this file should have, from its first bytes. nil when they aren't known.
     static func ext(of url: URL) -> String? {
         if let p = pictureExt(url) { return p }

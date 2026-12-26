@@ -12,7 +12,7 @@ enum ScamAnalyzer {
         static func == (a: Finding, b: Finding) -> Bool { a.title == b.title && a.detail == b.detail }
     }
     enum Verdict: String { case likelyScam = "Likely a scam", suspicious = "Suspicious", lowRisk = "Looks low-risk" }
-    struct Report { let score: Int; let verdict: Verdict; let findings: [Finding]; let links: [LinkCheck] }
+    struct Report { let score: Int; let verdict: Verdict; let findings: [Finding]; let links: [LinkCheck]; var senders: [Sender] = [] }
     struct LinkCheck: Identifiable, Equatable { let id = UUID(); let url: String; let host: String; let issues: [String]
         static func == (a: LinkCheck, b: LinkCheck) -> Bool { a.url == b.url && a.issues == b.issues } }
 
@@ -181,13 +181,18 @@ enum ScamAnalyzer {
         if !linkIssues.isEmpty { f.append(Finding(title: "Link looks wrong", detail: linkIssues.prefix(3).joined(separator: " "), weight: 3)) }
         else if !links.isEmpty, !creds.isEmpty || !urgency.isEmpty { f.append(Finding(title: "Link plus pressure", detail: "A link you didn't ask for, paired with urgency, is the phishing formula. Type the site address yourself instead.", weight: 2)) }
 
+        // 9b. who it says to call or write to
+        let from = senders(in: text, claims: !brands.isEmpty && (!urgency.isEmpty || !creds.isEmpty || railHit || !fakeCharge.isEmpty || linkAsk))
+        if let e = from.first(where: { $0.bad && $0.isEmail }) { f.append(Finding(title: "The address doesn't fit who it says it is", detail: e.value + ": " + e.note, weight: 3)) }
+        if let e = from.first(where: { $0.bad && !$0.isEmail }) { f.append(Finding(title: "The number doesn't fit who it says it is", detail: e.value + ": " + e.note, weight: 2)) }
+
         // 10. spelling / shouting (mild)
         let caps = text.filter { $0.isUppercase }.count, letters = text.filter { $0.isLetter }.count
         if letters > 40, Double(caps) / Double(letters) > 0.45 { f.append(Finding(title: "Shouting", detail: "Lots of capitals and exclamation marks are a pressure tactic.", weight: 1)) }
 
         // Corroboration: real scams stack several signals. A lone, ordinary-sounding keyword
         // should not raise an alarm — that is the main source of false "it's a scam" calls.
-        let strongTitles: Set<String> = ["Asks for an untraceable payment", "Tells you to keep it secret", "Wants remote access or an install", "Wants a code, password or personal details", "Link looks wrong", "Threatens you with legal trouble", "Job offer that's too good to be true", "A charge you didn't make, and a number to call", "Uses embarrassment so you act alone", "\"It's me, I need money\" from a number you don't know", "Wants you to pay or sign in through their link", "Says to reply so a link will work", "Promises big, fast profits", "\"It's me, new number\" — check before you reply"]
+        let strongTitles: Set<String> = ["The address doesn't fit who it says it is", "Asks for an untraceable payment", "Tells you to keep it secret", "Wants remote access or an install", "Wants a code, password or personal details", "Link looks wrong", "Threatens you with legal trouble", "Job offer that's too good to be true", "A charge you didn't make, and a number to call", "Uses embarrassment so you act alone", "\"It's me, I need money\" from a number you don't know", "Wants you to pay or sign in through their link", "Says to reply so a link will work", "Promises big, fast profits", "\"It's me, new number\" — check before you reply"]
         let hasStrong = f.contains { strongTitles.contains($0.title) && $0.weight >= 3 }
         var score = min(100, f.reduce(0) { $0 + $1.weight * 12 })
         if f.count <= 1 && !hasStrong { score = min(score, 18) }                            // one lone soft signal → low-risk
@@ -198,7 +203,7 @@ enum ScamAnalyzer {
         // A lone "is this Sarah?" from a stranger is worth a pause, not an all-clear.
         if f.count == 1, f[0].title == "Wrong-number opener" { score = max(score, 30) }
         let verdict: Verdict = score >= 55 ? .likelyScam : score >= 30 ? .suspicious : .lowRisk
-        return Report(score: score, verdict: verdict, findings: f.sorted { $0.weight > $1.weight }, links: links)
+        return Report(score: score, verdict: verdict, findings: f.sorted { $0.weight > $1.weight }, links: links, senders: from)
     }
 
     // MARK: links

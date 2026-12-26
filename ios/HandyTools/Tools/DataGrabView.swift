@@ -77,7 +77,7 @@ struct DataGrabView: View {
 
     /// What the smart picker should show first for the kind being grabbed.
     private var findKind: PhotoFinder.Kind {
-        switch kind { case .receipt: return .receipt; case .card: return .card; default: return .document }
+        switch kind { case .receipt: return .receipt; case .card: return .card; case .event: return .event; case .table, .text: return .table }
     }
 
     private func usePhoto(_ img: UIImage) {

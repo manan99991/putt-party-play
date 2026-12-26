@@ -88,6 +88,7 @@ struct VideoFinishCard: View {
             } else {
                 BusySpinner().frame(maxWidth: .infinity)
             }
+            if HiddenPart.mayStay(url) { Label(L(HiddenPart.words), systemImage: "exclamationmark.triangle").font(HandyFont.caption.weight(.semibold)).foregroundStyle(HandyColor.danger).fixedSize(horizontal: false, vertical: true) }
             if let note { SayText(note).font(HandyFont.caption).foregroundStyle(HandyColor.accent).fixedSize(horizontal: false, vertical: true) }
             KeepShare(url, lead: lead, tool: tool, original: original, originalBytes: originalBytes, record: record)
             // Straight on to TikTok, Reels, Shorts… made the right shape, length and size first.

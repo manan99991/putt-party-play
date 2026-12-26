@@ -180,6 +180,13 @@ It is the gate AGENTS.md points at. Keep it in sync with the actual pipeline and
   and in the Dynamic Island (`NSSupportsLiveActivities`, local only, no push), started when the person sets a meter and
   ended when it's cancelled or the car is cleared. Nothing is collected. Reviewer note before production: say the controls
   and the Shortcuts action open the app, and the Live Activity is the meter countdown.
+- **24 Dec 2026, App Review refused 1.2.69 for two things, both out since 1.2.71 and guarded by `.github/tools/no-tracking.py` and `built-app.sh`:**
+  CallKit (guideline 5, China) may not be in the app in any form: a busy microphone is told from the sound session refusing, an interruption or dead
+  silence (`MicCheck`). `location` in `UIBackgroundModes` (2.5.4) needs a feature that follows the way live, on a screen recording. Every background mode,
+  permission and entitlement needs a feature the reviewer finds in a minute on iPhone **and** iPad, with the steps in the review notes; where one can't
+  work on an iPad, its page says so there instead of showing nothing.
+- Automatic parking since 24 Dec: visits (Always, no background mode), the motion history and one single fix; "Parked near here" unless exact; iPhone only.
+  The GPS way below is history, kept in `ios/Parked`, with the drives-into-mileage autorun that needed it.
 - Automatic parking (25 Nov, Manan: "build around existing permissions"): GPS Dashboard > "Save my spot automatically", **off by
   default**. Uses only When In Use location and Motion & Fitness (both already declared; the two usage strings now name this
   use) plus `UIBackgroundModes: location` and a `CLBackgroundActivitySession` started when the person switches it on (iPhone

@@ -94,6 +94,60 @@ enum PDFPages {
         return first.dataRepresentation()
     }
 
+    /// Another file's pages put in after a place, with the plan that shows them there. For a blank page, photos or a second PDF.
+    static func added(_ extra: Data, to base: Data, plan: [Item], after: Int) -> (data: Data, plan: [Item])? {
+        guard let had = PDFDocument(data: base)?.pageCount, let more = PDFDocument(data: extra)?.pageCount, more > 0, let all = merge(base, extra) else { return nil }
+        var p = plan; p.insert(contentsOf: (had..<(had + more)).map { Item(index: $0) }, at: min(max(0, after), p.count))
+        return (all, p)
+    }
+
+    /// Several pages moved together to one place, in the order they stood. `to`: the gap they go into, counted before the move.
+    static func moved(_ items: [Item], _ picked: [Int], to: Int) -> [Item] {
+        let set = Set(picked), group = picked.sorted().map { items[$0] }
+        var rest = items.enumerated().filter { !set.contains($0.offset) }.map(\.element)
+        rest.insert(contentsOf: group, at: max(0, min(rest.count, to - picked.filter { $0 < to }.count)))
+        return rest
+    }
+
+    /// An empty page the size of the one beside it.
+    static func blank(_ size: CGSize) -> Data {
+        UIGraphicsPDFRenderer(bounds: CGRect(origin: .zero, size: size)).pdfData { c in c.beginPage(); UIColor.white.setFill(); c.fill(CGRect(origin: .zero, size: size)) }
+    }
+
+    /// Photos as pages, one a page, at their own size and hardly squeezed.
+    static func photos(_ imgs: [UIImage]) -> Data? {
+        guard !imgs.isEmpty else { return nil }
+        var o = DocEngine.PDFOptions(); o.searchable = false; o.maxWidth = 4000; o.quality = 0.92
+        return DocEngine.pdf(images: imgs, ocr: imgs.map { _ in nil }, options: o)
+    }
+
+    enum Numbers: Int, CaseIterable, Codable { case none, plain, ofAll
+        var title: String { ["None", "1, 2, 3", "1 / 12"][rawValue] } }
+    /// Page numbers at the bottom, in the middle. The page itself stays as it was.
+    static func numbered(_ data: Data, _ how: Numbers) -> Data? {
+        guard how != .none, let n = PDFDocument(data: data)?.pageCount else { return data }
+        return PDFOverlay.rewrite(data) { i, size, _ in
+            let t = (how == .plain ? "\(i + 1)" : "\(i + 1) / \(n)") as NSString
+            let a: [NSAttributedString.Key: Any] = [.font: UIFont.systemFont(ofSize: max(7, min(size.width, size.height) / 60)), .foregroundColor: UIColor(white: 0.25, alpha: 1)], w = t.size(withAttributes: a)
+            t.draw(at: CGPoint(x: (size.width - w.width) / 2, y: size.height - w.height - size.height * 0.022), withAttributes: a)
+        }
+    }
+
+    /// One PDF for every `every` pages: "Name – pages 1-5.pdf". The last one holds what's left.
+    static func split(_ data: Data, items: [Item], name: String, every: Int) -> [URL] {
+        guard every > 1 else { return split(data, items: items, name: name) }
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("split-\(UUID().uuidString.prefix(6))", isDirectory: true)
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        var out: [URL] = []
+        for from in stride(from: 0, to: items.count, by: every) {
+            let to = min(items.count, from + every)
+            let u = dir.appendingPathComponent(to - from == 1 ? "\(name) – page \(to).pdf" : "\(name) – pages \(from + 1)-\(to).pdf")
+            guard let one = build(data, items: Array(items[from..<to])), (try? one.write(to: u)) != nil else { return [] }
+            out.append(u)
+        }
+        return out
+    }
+
     /// Every page as its own PDF ("split"). Named "<name> – page N.pdf" in a fresh folder.
     static func split(_ data: Data, items: [Item], name: String) -> [URL] {
         let dir = FileManager.default.temporaryDirectory.appendingPathComponent("split-\(UUID().uuidString.prefix(6))", isDirectory: true)

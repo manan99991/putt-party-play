@@ -75,17 +75,13 @@ private fun t(s: String) = I18n.t(s)
 private val Amber = Color(0xFFF5A623)
 private val Ok = Color(0xFF34B37E)
 
-/** The photo's text, row by row: words on one line stay together, columns split by a tab. */
+/** The photo's text, row by row: words on one line stay together, columns split by a tab. A photo taken at an angle is read along
+ *  its own lean (TableShape.lean, 25 Dec): otherwise a tilted table's rows run into each other and cells land in the wrong row. */
 internal fun rowsText(vt: com.google.mlkit.vision.text.Text): String {
-    data class Cell(val text: String, val left: Int, val top: Int, val height: Int)
-    val cells = vt.textBlocks.flatMap { b -> b.lines.mapNotNull { l -> l.boundingBox?.let { r -> Cell(l.text.trim(), r.left, r.top, r.height()) } } }.filter { it.text.isNotBlank() }
-    if (cells.isEmpty()) return ""
-    val medianH = cells.map { it.height }.sorted()[cells.size / 2].toDouble().coerceAtLeast(1.0)
-    val sorted = cells.sortedBy { it.top + it.height / 2.0 }
-    val rows = ArrayList<MutableList<Cell>>(); var cur = mutableListOf(sorted[0]); var last = sorted[0].top + sorted[0].height / 2.0
-    for (c in sorted.drop(1)) { val cy = c.top + c.height / 2.0; if (cy - last > 0.6 * medianH) { rows += cur; cur = mutableListOf(c) } else cur += c; last = cy }
-    rows += cur
-    return rows.joinToString("\n") { r -> r.sortedBy { it.left }.joinToString("\t") { it.text } }
+    // Word by word (ML Kit's lines join neighbouring cells: "Customer Qty Amount" came back as one, 25 Dec on the emulator).
+    val words = vt.textBlocks.flatMap { b -> b.lines.flatMap { l -> l.elements.mapNotNull { e -> e.boundingBox?.let { r ->
+        TableShape.Word(e.text.trim(), r.left.toDouble(), r.top.toDouble(), r.width().toDouble(), r.height().toDouble()) } } } }
+    return TableShape.grid(words).joinToString("\n") { it.joinToString("\t") }
 }
 
 /** Kept between visits to the page (and set by tests with made-up text). */

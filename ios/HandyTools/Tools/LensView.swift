@@ -19,7 +19,10 @@ struct LensView: View {
 
     @State private var text = ""
     @State private var action: Action = .listen
-    @State private var photoItem: PhotosPickerItem?
+    @State private var pages: [PhotosPickerItem] = []
+    @State private var pageAt = 0.0
+    @State private var place = ReadingPlace.load()
+    static let mostPages = 20
     @State private var showFiles = false
     @State private var urlText = ""
     @State private var busy = false
@@ -45,10 +48,37 @@ struct LensView: View {
         .fileImporter(isPresented: $showFiles, allowedContentTypes: [.pdf]) { res in
             if case .success(let url) = res { busy = true; Task.detached { let t = ReadSource.fromPDF(url); await MainActor.run { busy = false; setText(t) } } }
         }
-        .onChange(of: photoItem) { _, item in
-            guard let item else { return }
-            busy = true
-            Task { if let d = await item.loadData(), let img = BigPhoto.open(d) { let t = await AIEngine.recognizeText(img); await MainActor.run { busy = false; setText(t) } } else { await MainActor.run { busy = false } } }
+        .onChange(of: pages) { _, items in guard !items.isEmpty else { return }; pages = []; read(items) }
+        .onChange(of: reader.index) { _, i in keepPlace(i) }
+        .onChange(of: reader.playing) { _, on in if !on { keepPlace(reader.index) } }
+    }
+    private func keepPlace(_ i: Int) {
+        guard !reader.sentences.isEmpty else { return }
+        let p = ReadingPlace(text: text, sentence: i, of: reader.sentences.count, date: Date())
+        Task.detached(priority: .utility) { ReadingPlace.save(p) }
+    }
+    /// Several photos are the pages of one text, in the order they were picked; a page taken now goes at the end.
+    private func read(_ items: [PhotosPickerItem]) {
+        busy = true; pageAt = 0; errorText = nil
+        Task {
+            var all: [String] = [], none = 0
+            for (i, item) in items.enumerated() {
+                var t = ""
+                if let d = await item.loadData(), let img = BigPhoto.open(d) { t = await AIEngine.recognizeText(img).trimmingCharacters(in: .whitespacesAndNewlines) }
+                if t.isEmpty { none += 1 } else { all.append(t) }
+                pageAt = Double(i + 1) / Double(items.count)
+            }
+            busy = false; setText(all.joined(separator: "\n\n"))
+            if none > 0, !all.isEmpty { errorText = LF("%d of the pages had no words Tenzy could read.", none) }
+        }
+    }
+    private func took(_ t: CameraTake) {
+        guard case .photo(let img) = t else { return }
+        busy = true; pageAt = 0
+        Task {
+            let t = await AIEngine.recognizeText(img).trimmingCharacters(in: .whitespacesAndNewlines); busy = false
+            guard !t.isEmpty else { errorText = "Couldn't find any text there."; return }
+            setText(hasText ? text + "\n\n" + t : t)
         }
     }
     @ViewBuilder private var content: some View {
@@ -62,8 +92,20 @@ struct LensView: View {
                 "Copy or share the result.",
             ])
 
+            if let p = place, !hasText {
+                HStack(spacing: HandySpacing.s12) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(L("Go on where you stopped")).font(HandyFont.bodyStrong)
+                        Text("\(p.opening)… · \(p.share)%").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).lineLimit(1)
+                    }
+                    Spacer(minLength: 0)
+                    Button { text = p.text; action = .listen; reader.load(p.text); reader.play(from: p.sentence); place = nil } label: { Label(L("Listen"), systemImage: "play.fill") }.compactButton().accessibilityIdentifier("lens-go-on")
+                    Button { ReadingPlace.forget(); place = nil } label: { Image(systemName: "xmark").frame(width: 32, height: 32) }.compactButton().accessibilityLabel(L("Forget it"))
+                }.cardStyle(padding: HandySpacing.s12)
+            }
             inputCard
-            if busy { HStack { BusySpinner(); Text(L("Reading the text…")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) } }
+            if busy, pageAt > 0 { ToolProgressBar(value: pageAt, label: "Reading the text…") }
+            else if busy { HStack { BusySpinner(); Text(L("Reading the text…")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) } }
 
             if hasText, LabelFirst.isLabel(text) {
                 let parts = LabelFirst.parts(text)
@@ -108,7 +150,8 @@ struct LensView: View {
                 .overlay(alignment: .topLeading) { if text.isEmpty { Text(L("Paste text, or bring it in below…")).foregroundStyle(HandyColor.textSecondary).padding(HandySpacing.s12).allowsHitTesting(false) } }
             HandyFlow(spacing: HandySpacing.s8) {
                 PasteTextButton { setText($0) }
-                PhotosPicker(selection: $photoItem, matching: .images) { Label(L("Photo"), systemImage: "camera.viewfinder") }.compactButton()
+                CameraButton(took: took) { Label(L(hasText ? "Add a page" : "Take a photo"), systemImage: "camera") }.compactButton().accessibilityIdentifier("tool-camera")
+                PhotosPicker(selection: $pages, maxSelectionCount: Self.mostPages, selectionBehavior: .ordered, matching: .images) { Label(L("Photos"), systemImage: "photo.on.rectangle") }.compactButton().accessibilityIdentifier("lens-pages")
                 Button { showFiles = true } label: { Label(L("PDF"), systemImage: "doc.fill") }.compactButton()
                 if hasText { Button(L("Clear")) { clearAll() }.textButton() }
             }
@@ -124,11 +167,22 @@ struct LensView: View {
 
     // MARK: Listen
 
+    /// The sentence being read, large, with the word being said marked.
+    private var saying: AttributedString {
+        guard reader.sentences.indices.contains(reader.index) else { return "" }
+        let t = reader.sentences[reader.index]; var a = AttributedString(t)
+        if let w = reader.word, let r = Range(w, in: t), let lo = AttributedString.Index(r.lowerBound, within: a), let hi = AttributedString.Index(r.upperBound, within: a) {
+            a[lo..<hi].backgroundColor = HandyColor.accent; a[lo..<hi].foregroundColor = HandyColor.onAccent
+        }
+        return a
+    }
+
     private var listenPanel: some View {
         VStack(spacing: HandySpacing.s12) {
             if reader.sentences.isEmpty {
                 Button { reader.load(text); reader.play() } label: { Label(L("Read it aloud"), systemImage: "play.fill").frame(maxWidth: .infinity) }.primaryButton()
             } else {
+                Text(saying).font(.nunito(size: 24, weight: .semibold)).frame(maxWidth: .infinity, alignment: .leading).fixedSize(horizontal: false, vertical: true).cardStyle(padding: HandySpacing.s12).accessibilityIdentifier("lens-saying")
                 ProgressView(value: reader.progress).tint(HandyColor.accent)
                 HStack { Text("\(reader.index + 1) / \(reader.sentences.count)").font(HandyFont.caption).monospacedDigit(); Spacer(); Text(L("~\(reader.remainingMinutes) min left")).font(HandyFont.caption) }.foregroundStyle(HandyColor.textSecondary)
                 HStack(spacing: HandySpacing.s16) {

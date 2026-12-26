@@ -198,6 +198,7 @@ struct VideoView: View {
                         Text("\(sendParts.count > 1 ? "\(L("Part")) \(i + 1): " : "")\(SizeTarget.format(SizeTarget.fileSize(u) ?? 0))\(sourceBytes > 0 ? " · \(L("was")) \(SizeTarget.format(sourceBytes))" : "")")
                             .font(HandyFont.caption.weight(.semibold))
                     }
+                    if sendParts.contains(where: { HiddenPart.mayStay($0) }) { Label(L(HiddenPart.words), systemImage: "exclamationmark.triangle").font(HandyFont.caption.weight(.semibold)).foregroundStyle(HandyColor.danger).fixedSize(horizontal: false, vertical: true) }
                     ShareButton(items: sendParts) { Label(L(sendParts.count > 1 ? "Send all parts" : "Send it"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }
                         .primaryButton()
                     Button {
@@ -564,7 +565,7 @@ struct VideoView: View {
             let out: URL? = await VideoEngine.backgrounded("tenzy.video") { () async -> URL? in
                 switch m {
                 case .shrink: return nil
-                case .trim: return await VideoEngine.trim(src, start: s, end: e)
+                case .trim: return await VideoEngine.trim(src, start: s, end: e, progress: report)
                 case .convert: return await VideoEngine.toMP4(src, progress: report)
                 case .mute: return await VideoEngine.mute(src)
                 case .audio: return await VideoEngine.extractAudio(src)

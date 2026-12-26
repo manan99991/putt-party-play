@@ -138,16 +138,12 @@ final class StallTests: XCTestCase {
 
     // MARK: 5. the reminder and the time left
 
-    func testOneReminderADayWhileReceiptsWait() {
+    func testNothingIsBookedAheadForAutoruns() {
         var p = SmartRuns.Plan(); p.on = true; p.twice = true
-        let waiting = SmartRunAlerts.requests(.receipts, p, waiting: 3), idle = SmartRunAlerts.requests(.receipts, p, waiting: 0)
-        XCTAssertEqual(waiting.count, 1, "said twice a day"); XCTAssertEqual(idle.count, 2, "with nothing waiting, both chosen times look again")
-        let t = waiting[0].trigger as? UNCalendarNotificationTrigger; XCTAssertEqual(t?.repeats, true); XCTAssertNil(t?.dateComponents.day); XCTAssertNil(t?.dateComponents.weekday); XCTAssertNotNil(t?.dateComponents.hour)
-        let first = t?.nextTriggerDate(); XCTAssertNotNil(first); XCTAssertLessThanOrEqual(first?.timeIntervalSinceNow ?? 1e9, 86_400 * 1.05)
-        XCTAssertTrue(waiting[0].content.body.hasPrefix("3 receipts waiting"), waiting[0].content.body); XCTAssertNil(waiting[0].content.body.range(of: "today|24 hours", options: [.regularExpression, .caseInsensitive]))
-        // The same name each time, so making it again replaces it instead of adding one more.
-        XCTAssertEqual(SmartRunAlerts.requests(.receipts, p, waiting: 4).map(\.identifier), waiting.map(\.identifier))
-        p.on = false; XCTAssertTrue(SmartRunAlerts.requests(.receipts, p, waiting: 3).isEmpty)
+        for k in SmartRuns.Kind.allCases {
+            XCTAssertTrue(SmartRunAlerts.requests(k, p, waiting: 3).isEmpty, "\(k) still books an alert ahead")
+            XCTAssertTrue(SmartRunAlerts.requests(k, p, waiting: 0).isEmpty, "\(k) still books a 'Tap and Tenzy…' alert")
+        }
     }
     func testTimeLeftIsTrue() {
         func run(_ pace: (Double) -> Double, check: (Double, Double) -> Void) {   // pace: share a second at a moment; told every 0.4 s
@@ -178,4 +174,71 @@ final class StallThenReadTests: XCTestCase {
     func testAStripIsStillNotThePage() throws { try PageCutTests().testAStripOfAPageIsNeverTakenForThePage() }
     func testAReceiptsReturnDateIsStillFound() async throws { try await SampleJobTests().testRecentReceiptGetsAReturnByReminder() }
     func testEveryPageOfAPDFKeepsItsWords() async throws { try await StepRuleTests().testAPhotoStepOnEveryPageOfAPDF() }
+}
+
+/// 25 Dec (Manan): six autorun alerts at once, "Tap and Tenzy…" nudges, taps that opened the autoruns page.
+final class AutorunAlertTapTests: XCTestCase {
+    func testOneAlertOpensWhatItMade() {
+        for k in SmartRuns.Kind.allCases {
+            let c = SmartRunAlerts.digest([(k, 2)])
+            XCTAssertEqual(c?.userInfo["open"] as? String, SmartRunAlerts.page(k), "\(k) must open its result")
+            XCTAssertNotEqual(c?.userInfo["open"] as? String, "smartruns")
+            XCTAssertEqual(c?.threadIdentifier, "autoruns")
+            XCTAssertNil(c?.body.range(of: "Tap and Tenzy"), "\(k): a result alert never asks for a tap to make it")
+        }
+        XCTAssertNil(SmartRunAlerts.digest([(.receipts, 0), (.dayCollage, 0)]), "nothing made, nothing said")
+        let many = SmartRunAlerts.digest([(.heavyVideos, 2), (.tidyPhotos, 20), (.readyToPost, 6), (.receipts, 0)])
+        XCTAssertEqual(many?.body, "2 videos can be smaller · 20 photos to tidy · 6 clips ready to post")
+        XCTAssertEqual(many?.userInfo["open"] as? String, "autorunresults", "several results open the list of them")
+        XCTAssertEqual(SmartRunAlerts.page(.dayCollage), "smartcollage")
+    }
+}
+
+/// 25 Dec (Manan): one note for the whole sweep, saying what was done and where it is.
+final class SweepNoteTests: XCTestCase {
+    func testOneNoteSaysWhatWasDoneAndWhatWaits() {
+        let c = SmartRunAlerts.digest([(.dayCollage, 0), (.heavyVideos, 3)], done: [.receipts: 11, .dayCollage: 1])
+        XCTAssertEqual(c?.title, "Today's sweep is done")
+        XCTAssertEqual(c?.body, "11 expenses added to your sheet · your collage is saved in Photos · 3 videos can be smaller")
+        XCTAssertEqual(c?.userInfo["open"] as? String, "autorunresults")
+        XCTAssertEqual(SmartRunAlerts.digest([], done: [.receipts: 2])?.userInfo["open"] as? String, "smartreceipts", "one result opens it")
+        XCTAssertNil(SmartRunAlerts.digest([(.receipts, 0)], done: [:]))
+    }
+    func testAutoIsKeptWithThePlan() throws {
+        var p = SmartRuns.Plan(); p.on = true; p.auto = true
+        let back = try JSONDecoder().decode(SmartRuns.Plan.self, from: JSONEncoder().encode(p))
+        XCTAssertEqual(back.auto, true)
+        let old = try JSONDecoder().decode(SmartRuns.Plan.self, from: Data(#"{"on":true,"twice":false,"hour":20,"minute":0}"#.utf8))
+        XCTAssertNil(old.auto, "a plan saved before this still loads, as Let me look first")
+        XCTAssertTrue(SmartRuns.Kind.receipts.canAuto); XCTAssertFalse(SmartRuns.Kind.heavyVideos.canAuto, "originals are never replaced on their own")
+    }
+}
+
+/// 25 Dec: "scan my receipts… into my Excel sheet" offered Watermark my ID and Hear the words in a photo.
+final class ReceiptOffersTests: XCTestCase {
+    func testReceiptWordsAreSeenInEveryLanguage() {
+        for s in ["scan my receipts and put them in excel", "track my expenses", "mis recibos de hoy", "mes reçus", "meine Quittungen", "le mie ricevute", "minhas despesas", "मेरी रसीदें", "レシートを読んで", "我的收据"] { XCTAssertTrue(BuilderView.aboutReceipts(s), s) }
+        for s in ["watermark my id", "read the words in my photo", "make a gif"] { XCTAssertFalse(BuilderView.aboutReceipts(s), s) }
+    }
+}
+
+/// 25 Dec (Manan): an MP4 named ".webm" was taken for a WebM; what a file is comes from its bytes.
+final class ContentNotNameTests: XCTestCase {
+    func testAnMP4CalledWebmIsAnMP4() throws {
+        let src = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "smp-redfilm", withExtension: "mp4"))
+        let fake = FileManager.default.temporaryDirectory.appendingPathComponent("holiday-\(UUID().uuidString.prefix(4)).webm")
+        try? FileManager.default.removeItem(at: fake); try FileManager.default.copyItem(at: src, to: fake)
+        let staged = try XCTUnwrap(FileLanding.stage(fake))
+        XCTAssertEqual(staged.pathExtension, "mp4", "still called \(staged.lastPathComponent)")
+        XCTAssertTrue(staged.lastPathComponent.hasPrefix("holiday-"), "the name was lost: \(staged.lastPathComponent)")
+    }
+    func testSameFamilyNamesAreLeftAlone() {
+        XCTAssertFalse(FileSniff.contradicts(name: "jpeg", content: "jpg"))
+        XCTAssertFalse(FileSniff.contradicts(name: "mov", content: "mp4"))
+        XCTAssertFalse(FileSniff.contradicts(name: "png", content: "jpg"), "a picture is a picture")
+        XCTAssertTrue(FileSniff.contradicts(name: "webm", content: "mp4"))
+        XCTAssertTrue(FileSniff.contradicts(name: "mp3", content: "wav"))
+        XCTAssertTrue(FileSniff.contradicts(name: "pdf", content: "mp4"))
+        XCTAssertFalse(FileSniff.contradicts(name: "txt", content: "pdf"), "only media and paper names are changed")
+    }
 }

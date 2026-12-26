@@ -109,7 +109,7 @@ struct QuietCard: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(L("Working quietly for you")).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
                     .lineLimit(1).minimumScaleFactor(0.8)
-                Text(L(running > 0 ? "Receipts, drives, backups — done each day" : "Set once — Tenzy does it every day"))
+                Text(L(running > 0 ? "Receipts, photos, backups — done each day" : "Set once — Tenzy does it every day"))
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).lineLimit(1).minimumScaleFactor(0.8)
             }
             Spacer(minLength: 0)
@@ -228,15 +228,55 @@ struct MakeTile: View {
 // MARK: - The Figma Home (12 Dec), the same on iPhone and Android
 
 /// Home's "Most loved": six everyday jobs, three across (Android's HomeShelves.mostLoved, in the same order).
+/// 25 Dec (Manan): it goes by what this person really uses, counted on the phone only. Until a tool has been opened at
+/// least twice the first three are Audio to transcript, Free up gigabytes and Contacts clean-up. The order is worked out
+/// again at most once a day, so tiles never jump around while someone is using Home.
 enum HomeLoved {
-    static let picks: [HomeStarters.Starter] = [
-        .init(id: "celebrate", title: "Add effects to a video", line: "Funny faces, music", icon: "sparkles.tv", art: "", badge: "", hex: 0x8B5CF6),
+    static let defaults: [HomeStarters.Starter] = [
+        .init(id: "voicenotes", title: "Audio to transcript", line: "Every word, written", icon: "waveform.badge.mic", art: "", badge: "", hex: 0x22C55E),
+        .init(id: "reclaim", title: "Free up gigabytes", line: "Shrink big videos", icon: "externaldrive.badge.minus", art: "", badge: "", hex: 0x3B82F6),
+        .init(id: "contacts", title: "Contacts clean-up", line: "Merge the doubles", icon: "person.crop.circle.badge.checkmark", art: "", badge: "", hex: 0x06B6D4),
         .init(id: "findphone", title: "Whistle to find your phone", line: "Even on silent", icon: "iphone.radiowaves.left.and.right", art: "", badge: "", hex: 0x14B8A6),
-        .init(id: "cleaner", title: "Free up space", line: "Duplicates, big videos", icon: "trash", art: "", badge: "", hex: 0x3B82F6),
         .init(id: "shield", title: "Is this a scam?", line: "Spot fake links", icon: "exclamationmark.shield", art: "", badge: "", hex: 0xEF4444),
-        .init(id: "fixit", title: "Fix a problem", line: "Photo of it → the fix", icon: "wrench.and.screwdriver", art: "", badge: "", hex: 0xF97316),
-        .init(id: "collage", title: "Make a collage", line: "Many photos, one", icon: "square.grid.2x2", art: "", badge: "", hex: 0xD946EF),
+        .init(id: "celebrate", title: "Add effects to a video", line: "Funny faces, music", icon: "sparkles.tv", art: "", badge: "", hex: 0x8B5CF6),
     ]
+    /// A tool counts as "really used" from this many opens.
+    static let enough = 2
+
+    /// Pure: the six to show. Tools opened `enough` times or more come first, most used first; the defaults fill the rest.
+    static func rank(uses: [String: Int], known: (String) -> HomeStarters.Starter?, count: Int = 6) -> [HomeStarters.Starter] {
+        var out: [HomeStarters.Starter] = []
+        let used = uses.filter { $0.value >= enough && $0.key != "settings" && $0.key != "myreminders" }
+            .sorted { $0.value != $1.value ? $0.value > $1.value : $0.key < $1.key }
+        for (id, _) in used where out.count < count {
+            if let s = defaults.first(where: { $0.id == id }) ?? known(id) { out.append(s) }
+        }
+        for d in defaults where out.count < count && !out.contains(where: { $0.id == d.id }) { out.append(d) }
+        return out
+    }
+
+    /// Pure: whether the stored order is still today's.
+    static func fresh(savedDay: Int, today: Int) -> Bool { savedDay == today }
+
+    private static let orderKey = "tenzy.loved.order", dayKey = "tenzy.loved.day"
+    static var today: Int { Calendar.current.ordinality(of: .day, in: .era, for: Date()) ?? 0 }
+
+    /// What Home shows: today's order, worked out from the phone's own counts once a day.
+    static var picks: [HomeStarters.Starter] {
+        let d = UserDefaults.standard
+        let known: (String) -> HomeStarters.Starter? = { id in
+            TOOLS.first { $0.id == id }.map { t in
+                .init(id: t.id, title: HomeShelves.jobName(t.id) ?? t.name, line: t.blurb, icon: t.icon, art: "", badge: "", hex: HomeShelves.shelf(of: t.id)?.hex ?? 0x7B5CFF)
+            }
+        }
+        if fresh(savedDay: d.integer(forKey: dayKey), today: today), let ids = d.stringArray(forKey: orderKey), ids.count == defaults.count {
+            let list = ids.compactMap { id in defaults.first { $0.id == id } ?? known(id) }
+            if list.count == ids.count { return list }
+        }
+        let list = rank(uses: HomePicks.uses, known: known)
+        d.set(list.map(\.id), forKey: orderKey); d.set(today, forKey: dayKey)
+        return list
+    }
 }
 
 /// "Try something new" (Manan, 12 Dec): one helpful tool this person hasn't opened lately, a different one each day.
@@ -256,7 +296,7 @@ enum TryNew {
         Pick(id: "inventory", title: "List what you own", why: "A photo list for insurance, room by room", art: "warranty"),
     ]
     /// Shown elsewhere on Home already, so never suggested here.
-    static let onHome: Set<String> = Set(HomeLoved.picks.map(\.id)).union(["medreminder", "gpsdash", "parked"])
+    static var onHome: Set<String> { Set(HomeLoved.picks.map(\.id)).union(["medreminder", "gpsdash", "parked"]) }
     static func suggestion(used: Set<String>, day: Int) -> Pick? {
         let left = list.filter { !used.contains($0.id) && !onHome.contains($0.id) }
         guard !left.isEmpty else { return nil }

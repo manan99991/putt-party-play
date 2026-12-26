@@ -385,7 +385,7 @@ enum ChainMedia {
         let out = VideoEngine.tempURL("m4a"); var file: AVAudioFile?, at = 0.0, tail: [Float] = []
         while at < whole - 0.02 {
             if Task.isCancelled { file = nil; try? FileManager.default.removeItem(at: out); return nil }
-            let end = at + part >= whole - part / 20 ? whole : quiet(url, near: at + part)
+            let end = at + part >= whole - part / 20 ? whole : max(at + part / 2, quiet(url, near: at + part))      // always onwards
             let ok: Bool = autoreleasepool {
                 guard let made = shaped(url, c, voice: voice ?? "", from: at, count: end - at) else { return false }
                 var x = made.0; let rate = made.1
@@ -823,12 +823,13 @@ enum Transcriber {
     }
 
     static func listen(to url: URL, locale: Locale = .current, detect: Bool = false) async -> Result<Heard, Problem> {
-        guard await opens(url) else { return .failure(.damaged) }
+        guard await opens(url), await AudioStream.plays(url) else { return .failure(.damaged) }
         var cantDo: [String] = []
         var also: SFSpeechRecognizer? = nil
         let asked = Once<SFSpeechRecognizerAuthorizationStatus>()
         Permission.speech { asked.finish($0) }
-        let status = await withCheckedContinuation { asked.wait($0) }  // waits: a person
+        // The phone's own question is on the screen for as long as a person needs. It can't be shown while Tenzy works in the background: then it ends here with the reason.
+        let status = await Deadline.run(120 * Deadline.scale) { await withCheckedContinuation { asked.wait($0) } }  // waits: a person
         guard status == .authorized else { return .failure(.denied) }
         var locale = locale
         // A language chosen by name is that language or nothing: never someone's Vietnamese forced through English.

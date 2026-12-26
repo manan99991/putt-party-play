@@ -51,6 +51,15 @@ struct TranslateView: View {
     private var overQuota: Bool { !Usage.hasRoom("translate", limit: Limits.freeTranslatePerDay) }
     // Translating a language into itself is a no-op — block it (and never spend a free turn on it).
     private var sameLang: Bool { fromCode == toCode }
+    /// Every language this phone can translate, asked of the phone. The short list only stands in until it answers (or where it can't).
+    @State private var offered: [String] = TranslateView.languages.map(\.code)
+    @ObservedObject private var kept = TranslateHistory.shared
+    @State private var showKept = false
+    @State private var foundLang: String?
+    @State private var photo: UIImage?
+    @State private var photoPieces: [PhotoTranslate.Piece] = []
+    @State private var photoMade: UIImage?
+    @State private var showOriginal = false
     static let languages: [(code: String, name: String)] = ["en", "es", "fr", "de", "it", "pt", "zh", "ja", "ko", "ar", "hi", "ru", "nl", "pl", "tr", "th", "vi", "id", "uk", "sv"].map { ($0, Locale.current.localizedString(forLanguageCode: $0) ?? $0) }
 
     var body: some View {
@@ -61,6 +70,10 @@ struct TranslateView: View {
                 ForEach(Mode.allCases, id: \.rawValue) { m in HChip(text: m.title, selected: mode == m) { mode = m; errorText = nil } }
             }
             languageBar
+            if let foundLang, mode == .text || mode == .photo {
+                Label(LF("This is in %@, so that's what Tenzy translated from.", name(foundLang)), systemImage: "sparkles").font(HandyFont.caption).foregroundStyle(HandyColor.accent)
+                    .frame(maxWidth: .infinity, alignment: .leading).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("translate-found")
+            }
             switch mode {
             case .text: textPanel
             case .talk: talkPanel
@@ -126,23 +139,29 @@ struct TranslateView: View {
             if case .text(let t) = p { input = t; translate(t, from: fromCode, to: toCode, speak: false) }
             else if let img = ToolHandoff.image(p) { let id = beginJob("Reading the photo…"); Task { await readPhoto(img, id) } }
         }
+        .task {
+            let ids = await LanguageAvailability().supportedLanguages.map(\.minimalIdentifier)
+            var seen = Set<String>(); let all = (ids + [fromCode, toCode]).filter { seen.insert($0).inserted }
+            if ids.count > 1 { offered = all }
+        }
+        .sheet(isPresented: $showKept) { TranslateKept(name: name) { i in input = i.text; output = i.result; fromCode = i.from; toCode = i.to; mode = .text; foundLang = nil; showKept = false } }
         .onAppear { if Launch.sample, input.isEmpty { input = "Where is the nearest pharmacy? My son has a fever." } }
         .onDisappear { speech.stop(); speaker.stop() }
         .sheet(item: $showPicker) { which in
-            LangList(selected: which == .from ? $fromCode : $toCode)
+            LangList(codes: offered, other: which == .from ? toCode : fromCode, selected: which == .from ? $fromCode : $toCode)
         }
     }
 
     private var howSteps: [String] {
         switch mode {
-        case .text: return ["Left: the language you write in. Right: the language you want.",
+        case .text: return ["Pick the language you want on the right. Tenzy works out what yours is.",
                             "Type or paste, then tap Translate.",
                             "Copy it, hear it, or tap Show to hold it up big for someone."]
         case .talk: return ["Left: your language. Right: theirs.",
                             "Tap your button and speak; tap again when you're done. They hear it in their language.",
                             "They tap their button to answer. Face to face splits the screen so you each read your half."]
         case .photo: return ["Left: the language on the sign or menu. Right: yours.",
-                             "Choose a photo — Tenzy reads the words and translates them."]
+                             "Take or choose a photo. The translation is put right on it, to save or send."]
         case .travel: return ["Right: the language of the place you're visiting.",
                               "Pick a topic, then tap any phrase. Tenzy says it out loud in that language.",
                               "Tap Show to hold it up big for the person you're talking to. Star the ones you'll need."]
@@ -176,7 +195,27 @@ struct TranslateView: View {
                     .primaryButton().disabled(input.trimmingCharacters(in: .whitespaces).isEmpty || busy || overQuota || sameLang)
             }
             if !output.isEmpty { resultCard(output) }
+            if !kept.items.isEmpty { earlier }
         }
+    }
+
+    /// The last three, and the way to all of them.
+    private var earlier: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                Text(L("Earlier")).font(HandyFont.bodyStrong)
+                Spacer()
+                Button(L("See all")) { showKept = true }.textButton().font(HandyFont.caption).accessibilityIdentifier("translate-kept")
+            }
+            ForEach(kept.items.prefix(3)) { i in
+                Button { input = i.text; output = i.result; fromCode = i.from; toCode = i.to; foundLang = nil } label: {
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(i.text).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).lineLimit(1)
+                        Text(i.result).font(HandyFont.body).foregroundStyle(HandyColor.textPrimary).lineLimit(1)
+                    }.frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
+                }.buttonStyle(.plain)
+            }
+        }.cardStyle(padding: HandySpacing.s12)
     }
 
     private func resultCard(_ s: String) -> some View {
@@ -278,26 +317,40 @@ struct TranslateView: View {
                 if let img = imgs.first { let id = beginJob("Reading the photo…"); Task { await readPhoto(img, id) } }
             }.disabled(overQuota)
             if !photoText.isEmpty { DisclosureGroup("Original text") { Text(photoText).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).textSelection(.enabled) }.font(HandyFont.caption) }
+            if let made = photoMade, let photo {
+                VStack(spacing: HandySpacing.s8) {
+                    Segments("", selection: $showOriginal) { Text(L("Translated")).tag(false); Text(L("Original")).tag(true) }
+                    Image(uiImage: showOriginal ? photo : made).resizable().scaledToFit().frame(maxWidth: .infinity, maxHeight: 460)
+                        .clipShape(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
+                        .accessibilityLabel(L(showOriginal ? "Original" : "Translated")).accessibilityIdentifier("translate-photo")
+                    if let jpg = madeFile { KeepShare(jpg, lead: .share, tool: "Translate") }
+                }.cardStyle(padding: HandySpacing.s12)
+            }
             if !output.isEmpty && mode == .photo { resultCard(output) }
             Text(L("For live camera translation, use Capture — tap a line there and choose Translate.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         }
     }
+
+    @State private var madeFile: URL?
 
     /// A photo of a sign, menu or page, taken or picked: read its words, then translate them. Reading is limited to
     /// 40 seconds; if the careful read runs long, a quick read is tried before giving up — never an endless wait.
     private func readPhoto(_ img: UIImage, _ id: Int) async {
         await MainActor.run { if id == jobID { stage = "Reading the photo…" } }
         nonisolated(unsafe) let small = img.resized(maxDimension: 3000)
+        await MainActor.run { if id == jobID { photo = small; photoPieces = []; photoMade = nil; madeFile = nil; output = ""; photoText = ""; foundLang = nil } }
         var timedOut = false
         var t = ""
-        if let first = await Deadline.run(40, { await AIEngine.recognizeText(small) }) { t = first }
+        var parts: [PhotoTranslate.Piece] = []
+        // With places first, so the translation can go where the words stand; the quick reading without them if that takes too long.
+        if let first = await Deadline.run(40, { await OffPool.run { PhotoTranslate.pieces(DocEngine.recognize(small)) } }) { parts = first; t = first.map(\.text).joined(separator: "\n") }
         else {
             timedOut = true
             if let quick = await Deadline.run(20, { await AIEngine.recognizeText(small, fast: true) }) { t = quick; timedOut = quick.isEmpty }
         }
         await MainActor.run {
             guard id == jobID else { return }
-            photoText = t; busy = false
+            photoText = t; busy = false; photoPieces = parts
             if t.isEmpty { errorText = timedOut ? L("Couldn't read that photo in time. Try a closer, brighter photo.") : L("No text found in that photo.") }
             else { translate(t, from: fromCode, to: toCode, speak: false) }
         }
@@ -307,7 +360,13 @@ struct TranslateView: View {
 
     private func translate(_ text: String, from: String, to: String, speak: Bool) {
         let t = text.trimmingCharacters(in: .whitespacesAndNewlines); guard !t.isEmpty else { return }
-        guard from != to else { errorText = "Pick two different languages — the From and To are the same."; return }
+        // Typed, pasted and photographed words say themselves what language they're in; a phrase or a turn in a talk is known already.
+        var (from, to) = (from, to)
+        if mode == .text || mode == .photo {
+            let way = TranslateWay.pick(t, from: from, to: to, offered: offered)
+            (from, to, foundLang) = (way.from, way.to, way.found)
+        }
+        guard TranslateWay.code(from) != TranslateWay.code(to) || from != to else { errorText = "Pick two different languages — the From and To are the same."; return }
         if mode != .talk { guard Usage.hasRoom("translate", limit: Limits.freeTranslatePerDay) else { return } }
         let id = beginJob("Translating…")
         jobTotal = t.components(separatedBy: "\n").filter { TranslateLines.worthTranslating($0) }.count
@@ -322,6 +381,19 @@ struct TranslateView: View {
         if mode == .talk, let side = talkingSide { exchanges.append((side, p.text, result)); talkingSide = nil; if charge { _ = Usage.use("translate", limit: Limits.freeTranslatePerDay) } } else { output = result; if charge { _ = Usage.use("translate", limit: Limits.freeTranslatePerDay) } }
         if p.speak { say(result, lang: p.to) }
         HandyHaptics.success()
+        if charge, mode == .text || mode == .photo { kept.add(.init(from: p.from, to: p.to, text: p.text, result: result)) }
+        if mode == .photo, let photo, !photoPieces.isEmpty, p.text == photoPieces.map(\.text).joined(separator: "\n") {
+            let words = result.components(separatedBy: "\n"), pieces = photoPieces, id = jobID
+            guard words.count == pieces.count else { return }
+            Task { @MainActor in
+                nonisolated(unsafe) let pic = photo
+                let made = await Task.detached(priority: .userInitiated) { () -> (UIImage, URL?) in
+                    let m = PhotoTranslate.draw(pic, pieces, words), u = ResultFile.spot("Translated photo.jpg")
+                    return (m, (try? m.jpegData(compressionQuality: 0.92)?.write(to: u)) != nil ? u : nil)
+                }.value
+                if id == jobID { photoMade = made.0; madeFile = made.1; showOriginal = false }
+            }
+        }
     }
 
     /// Lines made only of numbers and marks (a price column, a page number) are carried over as they are.
@@ -382,7 +454,8 @@ struct TranslateView: View {
         speaker.speak(u)
     }
     private func swap() { let f = fromCode; fromCode = toCode; toCode = f; if !output.isEmpty { input = output; output = "" } }
-    private func name(_ code: String) -> String { Locale.current.localizedString(forLanguageCode: code) ?? code }
+    private func name(_ code: String) -> String { TranslateView.named(code) }
+    static func named(_ code: String) -> String { (code.contains("-") ? Locale.current.localizedString(forIdentifier: code) : nil) ?? Locale.current.localizedString(forLanguageCode: code) ?? code }
 
     // MARK: travel phrasebook
 
@@ -489,16 +562,80 @@ private struct Phrasebook {
 }
 
 private struct LangList: View {
+    let codes: [String]
+    let other: String
     @Binding var selected: String
+    @State private var onPhone: Set<String> = []
+    @State private var look = ""
+    @Environment(\.dismiss) private var dismiss
+    private var rows: [(id: String, name: String)] {
+        let mine = Locale.preferredLanguages.map(TranslateWay.code)
+        func rank(_ c: String) -> Int { mine.firstIndex(of: TranslateWay.code(c)) ?? Int.max }
+        return codes.map { (id: $0, name: TranslateView.named($0)) }
+            .filter { look.isEmpty || $0.name.localizedStandardContains(look) }
+            .sorted { rank($0.id) != rank($1.id) ? rank($0.id) < rank($1.id) : $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
+    }
+    var body: some View {
+        NavigationStack {
+            List(rows, id: \.id) { l in
+                Button { selected = l.id; dismiss() } label: {
+                    HStack {
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text(l.name)
+                            if onPhone.contains(l.id) { Text(L("On this phone, works offline")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary) }
+                        }
+                        Spacer(); if l.id == selected { Image(systemName: "checkmark").foregroundStyle(HandyColor.accent) }
+                    }
+                }.foregroundStyle(HandyColor.textPrimary)
+            }
+            .searchable(text: $look, prompt: Text(L("Language")))
+            .navigationTitle(L("Language")).navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Done")) { dismiss() } } }
+            .task {
+                let a = LanguageAvailability()
+                for c in codes where c != other {
+                    if await a.status(from: Locale.Language(identifier: c), to: Locale.Language(identifier: other)) == .installed { onPhone.insert(c) }
+                }
+            }
+        }
+    }
+}
+
+/// Earlier translations: look one up, star it, use it again, copy it. Kept on this phone.
+private struct TranslateKept: View {
+    let name: (String) -> String
+    let use: (TranslateHistory.Item) -> Void
+    @ObservedObject private var kept = TranslateHistory.shared
+    @State private var look = ""
     @Environment(\.dismiss) private var dismiss
     var body: some View {
         NavigationStack {
-            List(TranslateView.languages, id: \.code) { l in
-                Button { selected = l.code; dismiss() } label: { HStack { Text(l.name); Spacer(); if l.code == selected { Image(systemName: "checkmark").foregroundStyle(HandyColor.accent) } } }.foregroundStyle(HandyColor.textPrimary)
+            List {
+                ForEach(kept.found(look)) { i in
+                    HStack(alignment: .top, spacing: 8) {
+                        Button { use(i) } label: {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("\(name(i.from)) → \(name(i.to))").font(HandyFont.micro).foregroundStyle(HandyColor.accent)
+                                Text(i.text).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).lineLimit(2)
+                                Text(i.result).font(HandyFont.body).foregroundStyle(HandyColor.textPrimary).lineLimit(3)
+                            }.frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
+                        }.buttonStyle(.plain)
+                        VStack(spacing: 2) {
+                            icon(i.star ? "star.fill" : "star", i.star ? "Unstar" : "Star") { kept.toggle(i) }
+                            icon("doc.on.doc", "Copy") { Copier.copy(i.result) }
+                            icon("trash", "Delete") { kept.delete(i) }
+                        }
+                    }
+                }
             }
-            .navigationTitle(L("Language")).navigationBarTitleDisplayMode(.inline)
+            .overlay { if kept.found(look).isEmpty { Text(L("Nothing found.")).font(HandyFont.body).foregroundStyle(HandyColor.textSecondary) } }
+            .searchable(text: $look, prompt: Text(L("Look up a translation")))
+            .navigationTitle(L("Earlier translations")).navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Done")) { dismiss() } } }
         }
+    }
+    private func icon(_ n: String, _ label: String, _ go: @escaping () -> Void) -> some View {
+        Button(action: go) { Image(systemName: n).frame(width: 40, height: 36) }.buttonStyle(.plain).foregroundStyle(HandyColor.accent).accessibilityLabel(L(label))
     }
 }
 

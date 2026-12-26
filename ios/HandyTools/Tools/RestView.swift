@@ -14,6 +14,8 @@ struct RestView: View {
     @State private var bedTime = Calendar.current.date(bySettingHour: RestNight.hour, minute: RestNight.minute, second: 0, of: Date()) ?? Date()
     @State private var bedNote: String?
     @State private var notifyOff = false
+    @State private var own = OwnMix.load()
+    @State private var ownGone: OwnMix?
 
     var body: some View {
         ToolPage(title: "Sleep Sounds", subtitle: "Rich sleep sounds you can mix — rain, waves, fire, birdsong, bowls and more — with a fading timer, a bedtime nudge, and a recorder that keeps only the noisy moments.") {
@@ -36,6 +38,15 @@ struct RestView: View {
         VStack(spacing: HandySpacing.s20) {
             mixCard
             VStack(alignment: .leading, spacing: HandySpacing.s8) {
+                if !own.isEmpty || ownGone != nil {
+                    shelf("Your mixes", "The ones you kept.")
+                    RestThreeUp(count: own.count) { i in
+                        let l = NoisePlayer.decode(own[i].code), m = NoiseSynth.Mix(id: "own-\(own[i].id)", title: l.map { L($0.kind.title) }.joined(separator: " + "), icon: "star.fill", layers: l.map { ($0.kind, $0.level) })
+                        mixTile(m).contextMenu { Button(role: .destructive) { forgetMix(i) } label: { Label(L("Remove"), systemImage: "trash") } }
+                            .overlay(alignment: .bottomTrailing) { Button { forgetMix(i) } label: { Image(systemName: "xmark").font(.nunito(size: 11, weight: .bold)).foregroundStyle(.white).frame(width: 36, height: 36) }.buttonStyle(.plain).accessibilityLabel(L("Remove")) }
+                    }
+                    if let g = ownGone { Button { own.append(g); OwnMix.save(own); ownGone = nil } label: { Label(L("Put it back"), systemImage: "arrow.uturn.backward") }.compactButton() }
+                }
                 shelf("Ready-made mixes", "One tap plays sounds that belong together.")
                 RestThreeUp(count: NoiseSynth.mixes.count) { i in mixTile(NoiseSynth.mixes[i]) }
             }
@@ -50,6 +61,9 @@ struct RestView: View {
             bedtimeCard
         }
     }
+
+    private func forgetMix(_ i: Int) { guard own.indices.contains(i) else { return }; ownGone = own.remove(at: i); OwnMix.save(own) }
+    private var canKeep: Bool { player.layers.count > 1 && !NoiseSynth.mixes.contains { player.isMix($0) } && OwnMix.adding(NoisePlayer.encode(player.layers), to: own) != nil }
 
     /// The hero: what's playing, each sound's own level, one big play button, volume and the sleep timer.
     private var mixCard: some View {
@@ -88,6 +102,11 @@ struct RestView: View {
                 Image(systemName: "speaker.wave.3")
             }
             .foregroundStyle(.white.opacity(0.8))
+            if canKeep {
+                Button { if let m = OwnMix.adding(NoisePlayer.encode(player.layers), to: own) { own = m; OwnMix.save(m); ownGone = nil; HandyHaptics.success() } } label: {
+                    Label(L("Keep this mix"), systemImage: "star").font(.nunito(size: 14, weight: .semibold)).foregroundStyle(.white).padding(.horizontal, 14).frame(minHeight: 36).background(.white.opacity(0.16), in: Capsule())
+                }.buttonStyle(.plain).accessibilityIdentifier("rest-keep-mix")
+            }
             timerRow
         }
         .padding(HandySpacing.s16)
@@ -252,6 +271,7 @@ struct RestView: View {
 
     private var recorderPanel: some View {
         VStack(spacing: HandySpacing.s12) {
+            Color.clear.frame(height: 0).task(id: "\(recorder.armed)-\(recorder.events.count)") { await recorder.nameClips() }
             VStack(spacing: HandySpacing.s8) {
                 HStack {
                     Circle().fill(recorder.armed ? (recorder.capturing ? HandyColor.danger : HandyColor.success) : HandyColor.border).frame(width: 12, height: 12)
@@ -276,16 +296,24 @@ struct RestView: View {
                 Text(L("Nothing captured yet. Plug the phone in, put it on the nightstand, start listening, and check back in the morning.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
             } else {
                 if let sm = RestNight.summary(recorder.events.map { (date: $0.date, seconds: $0.seconds, peakDB: $0.peakDB) }) { nightCard(sm) }
+                if nights.count > 1 { nightsCard }
                 HStack {
                     Text(L("\(recorder.events.count) moment\(recorder.events.count == 1 ? "" : "s") · \(GeoFormat.duration(recorder.events.reduce(0) { $0 + $1.seconds })) total")).font(HandyFont.bodyStrong)
                     Spacer()
                     Button(role: .destructive) { recorder.clearAll(); playingClip = nil } label: { Text(L("Clear all")) }.textButton()
                 }
-                ForEach(recorder.events.reversed()) { e in
+                if kinds.count > 1 {
+                    HandyFlow(spacing: HandySpacing.s8) {
+                        HChip(text: L("All"), selected: only == nil) { only = nil }
+                        ForEach(kinds, id: \.self) { k in HChip(text: "\(L(k.title)) \(recorder.events.filter { $0.kind == k }.count)", selected: only == k) { only = only == k ? nil : k } }
+                    }
+                }
+                ForEach(recorder.events.reversed().filter { only == nil || $0.kind == only }) { e in
                     HStack(spacing: HandySpacing.s12) {
                         Button { toggle(e) } label: { Image(systemName: playingClip == e.url ? "stop.circle.fill" : "play.circle.fill").accessibilityLabel(L("Play")).font(.nunito(size: 30)).foregroundStyle(HandyColor.accent) }.buttonStyle(.plain)
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(e.date.formatted(date: .abbreviated, time: .shortened)).font(HandyFont.bodyStrong)
+                            if let k = e.kind { Label(L(k.title), systemImage: k.icon).font(HandyFont.bodyStrong).accessibilityIdentifier("rest-kind") }
+                            Text(e.date.formatted(date: .abbreviated, time: .shortened)).font(e.kind == nil ? HandyFont.bodyStrong : HandyFont.caption)
                             Text(L("\(GeoFormat.duration(e.seconds)) · peak \(Int(e.peakDB)) dB")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                         }
                         Spacer()
@@ -296,6 +324,34 @@ struct RestView: View {
             }
             Text(L("Clips live only on this phone. A noisy night usually comes back as 5–40 short clips.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         }
+    }
+
+    @State private var only: NightSounds.Kind?
+    private var kinds: [NightSounds.Kind] { NightSounds.Kind.allCases.filter { k in recorder.events.contains { $0.kind == k } } }
+    private var nights: [NightRow] { NightRow.rows(recorder.events.map { ($0.date, $0.seconds, $0.kind == .snoring) }) }
+    /// Up to seven nights beside each other: all the noise, and the snoring in it.
+    private var nightsCard: some View {
+        let n = nights, top = max(1, n.map(\.seconds).max() ?? 1)
+        return VStack(alignment: .leading, spacing: HandySpacing.s8) {
+            Text(L("Night by night")).font(HandyFont.bodyStrong)
+            HStack(alignment: .bottom, spacing: 8) {
+                ForEach(n) { r in
+                    VStack(spacing: 3) {
+                        Text(GeoFormat.duration(r.seconds)).font(.nunito(size: 9)).monospacedDigit().foregroundStyle(HandyColor.textSecondary).lineLimit(1).minimumScaleFactor(0.6)
+                        ZStack(alignment: .bottom) {
+                            RoundedRectangle(cornerRadius: 4).fill(HandyColor.accent.opacity(0.35)).frame(height: max(4, 70 * r.seconds / top))
+                            if r.snoring > 0 { RoundedRectangle(cornerRadius: 4).fill(HandyColor.accent).frame(height: max(3, 70 * r.snoring / top)) }
+                        }
+                        Text(r.night.formatted(.dateTime.weekday(.abbreviated))).font(.nunito(size: 10)).foregroundStyle(HandyColor.textSecondary)
+                    }.frame(maxWidth: .infinity).accessibilityElement(children: .ignore)
+                    .accessibilityLabel("\(r.night.formatted(date: .abbreviated, time: .omitted)): \(GeoFormat.duration(r.seconds)), \(L("Snoring")) \(GeoFormat.duration(r.snoring))")
+                }
+            }
+            HStack(spacing: 12) {
+                Label(L("All sounds"), systemImage: "square.fill").foregroundStyle(HandyColor.accent.opacity(0.5)); Label(L("Snoring"), systemImage: "square.fill").foregroundStyle(HandyColor.accent)
+            }.font(HandyFont.micro)
+            Text(L("Names are a best guess from the sound, not a sleep test.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
+        }.cardStyle()
     }
 
     /// Last night at a glance: how many noisy moments, how long, and which hour was the worst.
@@ -685,6 +741,9 @@ enum NightClip {
 @MainActor final class NightRecorder: ObservableObject {
     struct Event: Identifiable, Codable, Equatable {
         var id = UUID(); var date: Date; var seconds: Double; var peakDB: Double; var file: String
+        /// What it is (NightSounds); nil: not listened to yet; "": nothing it knows.
+        var what: String?
+        var kind: NightSounds.Kind? { what.flatMap(NightSounds.Kind.init) }
         var url: URL { NightRecorder.dir.appendingPathComponent(file) }
     }
     @Published var armed = false
@@ -720,7 +779,6 @@ enum NightClip {
         }
     }
     private func begin() {
-        if MicCheck.onCall { MicCheck.announce(.onCall); return }
         detector = SoundEventDetector()
         startTime = Date(); gap = nil
         armed = listen()
@@ -745,9 +803,8 @@ enum NightClip {
 
     /// The microphone on, with this room's level going to `handle`. False when the phone won't give it.
     private func listen() -> Bool {
-        let session = AVAudioSession.sharedInstance()
-        try? session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker, .mixWithOthers, .allowBluetooth])
-        try? session.setActive(true)
+        guard MicCheck.open(options: [.defaultToSpeaker, .mixWithOthers, .allowBluetooth]) else { return false }
+        hush = MicCheck.Hush()
         let input = engine.inputNode
         input.removeTap(onBus: 0); engine.stop()
         let fmt = input.outputFormat(forBus: 0)
@@ -758,14 +815,23 @@ enum NightClip {
             let n = Int(buf.frameLength)
             for i in 0..<n { sum += ch[i] * ch[i] }
             let rms = sqrt(sum / Float(max(1, n)))
-            let power = Double(20 * log10(max(rms, 1e-6)))
+            let power = Double(20 * log10(max(rms, 1e-6))), dead = rms == 0
             nonisolated(unsafe) let b = buf
-            Task { @MainActor in self?.handle(power: power, buffer: b) }
+            Task { @MainActor in self?.still(dead); self?.handle(power: power, buffer: b) }
         }
         try? engine.start()
         RestAudio.listening = engine.isRunning
         return engine.isRunning
     }
+
+    private var hush = MicCheck.Hush()
+    /// Nothing at all coming in counts as a gap in the night, like a call does, until sound is back.
+    private func still(_ dead: Bool) {
+        guard armed else { return }
+        if hush.hears(dead ? -160 : 0) { interrupted(); MicCheck.announce(.silent); deaf = true }
+        else if deaf, !dead { deaf = false; gap = (gap?.from ?? Date(), Date()) }
+    }
+    private var deaf = false
 
     private func interrupted() {
         guard armed else { return }
@@ -774,7 +840,7 @@ enum NightClip {
     }
 
     private func resume() {
-        guard armed, !engine.isRunning, !MicCheck.onCall, listen() else { return }
+        guard armed, !engine.isRunning, listen() else { return }
         gap = (gap?.from ?? Date(), Date())
     }
 
@@ -801,6 +867,18 @@ enum NightClip {
         }
         file = nil; capturing = false
     }
+
+    /// Names the clips that have none yet, one by one, off the main thread; never while listening, so the night costs no more battery.
+    func nameClips() async {
+        guard !armed, !naming else { return }
+        naming = true; defer { naming = false }
+        for e in events.reversed() where e.what == nil {
+            if armed || Task.isCancelled { return }
+            let u = e.url, k = await Task.detached(priority: .utility) { NightSounds.pick(NightSounds.listen(u)) }.value
+            if let i = events.firstIndex(where: { $0.id == e.id }) { events[i].what = k?.rawValue ?? ""; Self.saveEvents(events) }
+        }
+    }
+    private var naming = false
 
     /// A clip still being recorded is kept, not dropped (22 Dec: stopping in the morning mid-snore lost it).
     private func endClip() {

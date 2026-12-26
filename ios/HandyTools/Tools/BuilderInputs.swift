@@ -169,6 +169,9 @@ struct ContactPickerSheet: UIViewControllerRepresentable {
     @Published private(set) var startedAt: Date?
     /// A call (or another app) took the microphone mid-recording; what was said before it is kept.
     @Published var interrupted = false
+    /// Nothing at all is coming in: said on screen while it goes on.
+    @Published private(set) var silent = false
+    private var hush = MicCheck.Hush(), meter: Timer?
     private var recorder: AVAudioRecorder?
     private var file: URL?
     private var watch: NSObjectProtocol?
@@ -181,7 +184,7 @@ struct ContactPickerSheet: UIViewControllerRepresentable {
     private var safety: AVAudioRecorder?
 
     /// Starts recording once the microphone is allowed and free. `failed` says why it couldn't:
-    /// not allowed, on a call, or another app holding the microphone.
+    /// not allowed, or a call or another app holding the microphone.
     func start(failed: @escaping (MicCheck.Problem) -> Void) {
         interrupted = false
         if let p = MicCheck.blocked() { failed(p); return }
@@ -191,26 +194,31 @@ struct ContactPickerSheet: UIViewControllerRepresentable {
                 guard self.begin() else { failed(MicCheck.diagnose()); return }
                 self.watch = MicCheck.watchInterruptions { [weak self] in
                     guard let self, self.running else { return }
-                    self.recorder?.stop(); self.keep(); RecordingSafety.end(self.safety); self.safety = nil; self.running = false; self.startedAt = nil; self.interrupted = true
+                    self.meter?.invalidate(); self.meter = nil; self.silent = false; self.recorder?.stop(); self.keep(); RecordingSafety.end(self.safety); self.safety = nil; self.running = false; self.startedAt = nil; self.interrupted = true
                 }
             }
         }
     }
 
     private func begin() -> Bool {
-        let session = AVAudioSession.sharedInstance()
-        try? session.setCategory(.playAndRecord, options: [.defaultToSpeaker])
-        try? session.setActive(true)
+        guard MicCheck.open(options: [.defaultToSpeaker]) else { return false }
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("tenzy-recording-\(UUID().uuidString).m4a")
         let settings: [String: Any] = [AVFormatIDKey: Int(kAudioFormatMPEG4AAC), AVSampleRateKey: 44100, AVNumberOfChannelsKey: 1, AVEncoderAudioQualityKey: AVAudioQuality.high.rawValue]
         guard let r = try? AVAudioRecorder(url: url, settings: settings), r.record() else { return false }
         recorder = r; file = url; running = true; startedAt = Date(); kept = false
         safety = RecordingSafety.begin(tag: tag)
+        r.isMeteringEnabled = true; hush = MicCheck.Hush(); silent = false
+        meter = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { [weak self] _ in MainActor.assumeIsolated { guard let self, let r = self.recorder, self.running else { return }; r.updateMeters(); self.heard(r.peakPower(forChannel: 0)) } }
         // Tenzy closed while recording: the file is finished and kept first.
         closing = NotificationCenter.default.addObserver(forName: UIApplication.willTerminateNotification, object: nil, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated { guard let self, self.running else { return }; self.recorder?.stop(); self.keep(); if self.keeps { RecordingSafety.end(self.safety) } }      // the diary's is picked up when Tenzy opens again
         }
         return true
+    }
+
+    /// The level just now: never records nothing without saying so.
+    func heard(_ dB: Float, at now: Date = Date()) {
+        if hush.hears(dB, at: now) { silent = true } else if silent, dB > MicCheck.Hush.floor { silent = false }
     }
 
     private var kept = false
@@ -224,6 +232,7 @@ struct ContactPickerSheet: UIViewControllerRepresentable {
     func stop() -> URL? {
         if let watch { NotificationCenter.default.removeObserver(watch) }; watch = nil
         if let closing { NotificationCenter.default.removeObserver(closing) }; closing = nil
+        meter?.invalidate(); meter = nil; silent = false
         recorder?.stop(); recorder = nil; keep(); RecordingSafety.end(safety); safety = nil; running = false; startedAt = nil
         try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
         return file

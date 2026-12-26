@@ -10,7 +10,7 @@ enum AppBin {
     static let days = 30
 
     enum Kind: String, Codable, CaseIterable {
-        case tool, result, voiceNote, receipt, letter, trip, priceItem, invoice, nightClip, sheet, measure, medicine, clip, plan, belonging, watch, reminder
+        case tool, result, voiceNote, receipt, letter, trip, priceItem, invoice, nightClip, gpsTrip, sheet, measure, medicine, clip, plan, belonging, watch, reminder, translation, subscription
 
         var label: String {
             switch self {
@@ -23,6 +23,7 @@ enum AppBin {
             case .priceItem: return "Price list item"
             case .invoice: return "Invoice"
             case .nightClip: return "Night sound"
+            case .gpsTrip: return "Trip"
             case .sheet: return "Sheet"
             case .measure: return "Measurement"
             case .medicine: return "Medicine"
@@ -31,6 +32,8 @@ enum AppBin {
             case .belonging: return "Home item"
             case .watch: return "Watched price"
             case .reminder: return "Reminder"
+            case .translation: return "Translation"
+            case .subscription: return "Subscription"
             }
         }
         var symbol: String {
@@ -44,6 +47,7 @@ enum AppBin {
             case .priceItem: return "tag.fill"
             case .invoice: return "doc.plaintext.fill"
             case .nightClip: return "moon.zzz.fill"
+            case .gpsTrip: return "point.topleft.down.to.point.bottomright.curvepath"
             case .sheet: return "tablecells"
             case .measure: return "ruler.fill"
             case .medicine: return "pills.fill"
@@ -52,6 +56,8 @@ enum AppBin {
             case .belonging: return "house.fill"
             case .watch: return "tag.circle.fill"
             case .reminder: return "bell.fill"
+            case .translation: return "character.bubble.fill"
+            case .subscription: return "arrow.triangle.2.circlepath"
             }
         }
     }
@@ -144,7 +150,7 @@ enum AppBin {
             RunHistory.restore(r); ok = true
         case .voiceNote:
             guard let n = item(e, as: VoiceNote.self) else { return false }
-            VoiceNoteStore().restore(n); ok = true
+            VoiceNoteStore.shared.restore(n); ok = true
         case .receipt:
             guard let r = item(e, as: Receipt.self) else { return false }
             ReceiptStore().restore(r); ok = true
@@ -160,6 +166,9 @@ enum AppBin {
         case .invoice:
             guard let d = item(e, as: Invoice.Doc.self) else { return false }
             InvoiceStore.shared.restore(d); ok = true
+        case .gpsTrip:
+            guard let d = item(e, as: SavedDrive.self) else { return false }
+            ok = TripLog.save(d)
         case .nightClip:
             guard let c = item(e, as: NightRecorder.Event.self) else { return false }
             NightRecorder.restore(c); ok = true
@@ -189,6 +198,12 @@ enum AppBin {
             var all = OwnReminders.load(); guard all.count < OwnReminders.limit || all.contains(where: { $0.id == r.id }) else { return false }
             if !all.contains(where: { $0.id == r.id }) { all.append(r) }
             OwnReminders.save(all); ok = true
+        case .subscription:
+            guard let s = item(e, as: SubFinder.Sub.self) else { return false }
+            SubStore.shared.put(s); ok = true
+        case .translation:
+            guard let t = item(e, as: TranslateHistory.Item.self) else { return false }
+            TranslateHistory.shared.restore(t); ok = true
         case .clip:
             // A clip had no list of its own: it comes back as a kept result (My stuff › Results), ready to save or share.
             let files = e.files.keys.sorted().map { folder(e).appendingPathComponent($0) }.filter { FileManager.default.fileExists(atPath: $0.path) }

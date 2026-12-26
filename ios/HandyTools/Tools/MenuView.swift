@@ -22,6 +22,9 @@ struct MenuView: View {
     @State private var picks: [String] = []
     @State private var picking = false
     @State private var sectionNames: [String: String] = [:]
+    /// How many of each dish.
+    @State private var order: [UUID: Int] = [:]
+    @State private var showCard = false
 
     private var diets: Set<MenuReader.Diet> { Set(dietsRaw.split(separator: ",").compactMap { MenuReader.Diet(rawValue: String($0)) }) }
     private var homeCurrency: String { Locale.current.currency?.identifier ?? "USD" }
@@ -137,6 +140,7 @@ struct MenuView: View {
                     ForEach(picks, id: \.self) { Text("• \($0)").font(HandyFont.body) }
                 }.cardStyle(padding: HandySpacing.s12)
             }
+            orderCard
             if !diets.isEmpty { Toggle(L("Only show what fits my diet"), isOn: $onlyFits).font(HandyFont.caption).tint(HandyColor.accent) }
             if let e = errorText { SayText(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
 
@@ -163,6 +167,26 @@ struct MenuView: View {
         .onChange(of: rateText) { _, v in
             if let c = menuCurrency { UserDefaults.standard.set(v, forKey: "menu.rate.\(c).\(homeCurrency)") }
         }
+    }
+
+    /// What you picked, what it comes to, and the card for the waiter.
+    private var orderCard: some View {
+        let mine = items.filter { (order[$0.id] ?? 0) > 0 }, sum = mine.reduce(0.0) { $0 + ($1.price ?? 0) * Double(order[$1.id] ?? 0) }
+        return VStack(alignment: .leading, spacing: 6) {
+            if !mine.isEmpty {
+                Text(L("Your order")).font(HandyFont.bodyStrong)
+                ForEach(mine) { i in
+                    HStack { Text("\(order[i.id] ?? 0) × " + ((translated[i.id].map { $0.components(separatedBy: " — ").first ?? $0 }) ?? i.name)).font(HandyFont.body); Spacer(); if let p = i.price { Text((p * Double(order[i.id] ?? 0)).formatted(.number.precision(.fractionLength(0...2)))).font(HandyFont.body).monospacedDigit() } }
+                }
+                HStack { Text(L("Total")).font(HandyFont.bodyStrong); Spacer(); Text(menuCurrency.map { sum.formatted(.currency(code: $0)) } ?? sum.formatted(.number.precision(.fractionLength(0...2)))).font(HandyFont.bodyStrong).monospacedDigit() }
+                if let r = rate, menuCurrency != homeCurrency { Text((sum * r).formatted(.currency(code: homeCurrency))).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).frame(maxWidth: .infinity, alignment: .trailing) }
+                if mine.contains(where: { $0.price == nil }) { Text(L("Without the dishes that show no price.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary) }
+            }
+            if mine.isEmpty, diets.isEmpty { Text(L("Tap + on a dish to put it on a card for the waiter, in their language.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) } else {
+                Button { showCard = true } label: { Label(L("Card for the waiter"), systemImage: "person.wave.2").frame(maxWidth: .infinity) }.secondaryButton().accessibilityIdentifier("menu-waiter")
+            }
+        }.cardStyle(padding: HandySpacing.s12)
+        .sheet(isPresented: $showCard) { WaiterCardPage(order: mine.map { ($0.name, order[$0.id] ?? 1) }, diets: diets, names: items.map(\.name)) }
     }
 
     /// A section heading in the reader's language when the menu's was translated.
@@ -229,6 +253,15 @@ struct MenuView: View {
             }
         }
         .cardStyle(padding: HandySpacing.s12)
+        .overlay(alignment: .bottomTrailing) {
+            HStack(spacing: 2) {
+                if let n = order[item.id], n > 0 {
+                    Button { order[item.id] = n == 1 ? nil : n - 1 } label: { Image(systemName: "minus.circle.fill").frame(width: 40, height: 40).contentShape(Rectangle()) }.accessibilityLabel(L("One less"))
+                    Text("\(n)").font(HandyFont.bodyStrong).monospacedDigit()
+                }
+                Button { order[item.id, default: 0] += 1; HandyHaptics.light() } label: { Image(systemName: "plus.circle.fill").frame(width: 40, height: 40).contentShape(Rectangle()) }.accessibilityLabel(L("Add to my order")).accessibilityIdentifier("menu-add")
+            }.buttonStyle(.plain).foregroundStyle(HandyColor.accent).font(.system(size: 22)).padding(4)
+        }
     }
 
     private func load(_ item: PhotosPickerItem?) {
@@ -247,7 +280,7 @@ struct MenuView: View {
 
     /// Every page in order, read as one menu (11 Dec: three photos of one menu only read the first).
     private func read(pages: [UIImage]) {
-        reading = true; errorText = nil; items = []; translated = [:]; sectionNames = [:]; picks = []
+        reading = true; errorText = nil; items = []; translated = [:]; sectionNames = [:]; picks = []; order = [:]
         Task {
             // A big menu gets a minute a page to read; after that the person is told, never left waiting.
             nonisolated(unsafe) let photos = Array(pages)

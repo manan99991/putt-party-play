@@ -53,9 +53,10 @@ enum SmartCollage {
     }
 
     /// The collage for one day. nil when there aren't at least three good photos of people.
-    static func make(in window: DateInterval, layout: CollageLayout? = nil, progress: ((Double, String) -> Void)? = nil) async -> Result? {
+    static func make(in window: DateInterval, layout: CollageLayout? = nil, skip: Set<String> = [], progress: ((Double, String) -> Void)? = nil) async -> Result? {
         progress?(0.05, L("Looking at your new photos…"))
-        let all = await found(in: window) { f, w in progress?(0.05 + 0.25 * f, w) }, patience = PhotoFinder.Patience()
+        // A photo already in a collage is never used again (25 Dec, Manan: only what's new since the last run).
+        let all = await found(in: window) { f, w in progress?(0.05 + 0.25 * f, w) }.filter { !skip.contains($0.0.id) }, patience = PhotoFinder.Patience()
         let picks = SmartRuns.collagePicks(all.map(\.0), limit: 10)
         guard picks.count >= 3 else { return nil }
         // The lead photo: most faces, then sharpest.

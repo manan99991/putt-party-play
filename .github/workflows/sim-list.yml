@@ -1,0 +1,26 @@
+name: Simulated phones, listed
+# Reads only: which simulated phones there are, how big, and which apps are on them. Changes nothing.
+on:
+  push:
+    branches: [tenzy-upgrades-21dec]
+    paths: ['.github/sim-list/**']
+permissions: { contents: read }
+jobs:
+  list:
+    runs-on: [self-hosted, tenzy-mac]
+    timeout-minutes: 10
+    steps:
+      - run: |
+          df -h / | tail -1 | awk '{print "SIMS| " $4 " free"}'
+          cd ~/Library/Developer/CoreSimulator/Devices || exit 0
+          for d in */; do u=${d%/}; [ -f "$u/device.plist" ] || continue
+            n=$(/usr/libexec/PlistBuddy -c "Print :name" "$u/device.plist"); r=$(/usr/libexec/PlistBuddy -c "Print :runtime" "$u/device.plist")
+            a=$(for i in "$u"/data/Containers/Bundle/Application/*/*.app/Info.plist; do [ -f "$i" ] && /usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$i"; done | sort -u | tr '\n' ' ')
+            echo "SIMS| $u | $n | ${r##*.} | $(du -sh "$u" 2>/dev/null | cut -f1) | made $(stat -f %SB -t %F "$u/device.plist") | used $(stat -f %Sm -t '%F %H:%M' "$u/data" 2>/dev/null) | apps: ${a:-none}"
+          done
+      # Tenzy's own build leftovers, by the project they were made from. Reads only.
+      - run: |
+          for d in ~/Library/Developer/Xcode/DerivedData/*/; do w=$(/usr/libexec/PlistBuddy -c "Print :WorkspacePath" "$d/info.plist" 2>/dev/null); echo "LEFT| $(du -sh "$d" 2>/dev/null | cut -f1) | $(basename "$d") | made from: ${w:-?} | used $(stat -f %Sm -t '%F %H:%M' "$d")"; done
+          for a in ~/Library/Developer/Xcode/Archives/*/*.xcarchive; do [ -d "$a" ] && echo "LEFT| $(du -sh "$a" 2>/dev/null | cut -f1) | archive | $(/usr/libexec/PlistBuddy -c "Print :ApplicationProperties:CFBundleIdentifier" "$a/Info.plist" 2>/dev/null) $(/usr/libexec/PlistBuddy -c "Print :ApplicationProperties:CFBundleShortVersionString" "$a/Info.plist" 2>/dev/null) | $(basename "$a")"; done
+          for r in "$(cd "$GITHUB_WORKSPACE/../.." && pwd)"/*/; do echo "LEFT| $(du -sh "$r" 2>/dev/null | cut -f1) | runner work | $r"; done
+          du -sh "$GITHUB_WORKSPACE" 2>/dev/null | sed 's/^/LEFT| this checkout /'; ls "$GITHUB_WORKSPACE/ios" 2>/dev/null | grep -E "DD|xcresult|\.tgz|journey|ipad|renders|log$" | sed 's/^/LEFT| in it: /' || true

@@ -178,7 +178,9 @@ object ChainRunner {
                 b == Block.VIDEO_MUTE && input is Payload.Clip ->
                     VideoSteps.mute(com.handytools.app.HandyApp.instance, input.uri)?.let { Outcome.Done(Payload.Clip(android.net.Uri.fromFile(it))) } ?: fail()
                 b == Block.VIDEO_STILL && input is Payload.Clip ->
-                    MediaEngine.videoFrame(com.handytools.app.HandyApp.instance, input.uri)?.let { Outcome.Done(Payload.Pic(it)) } ?: fail()
+                    // 25 Dec: the best MOMENT (smiles, open eyes, a well-shot face, the action, the loudest instant), not just the sharpest frame.
+                    (com.handytools.app.tools.power.MomentFinder.bestFrame(com.handytools.app.HandyApp.instance, input.uri)
+                        ?: MediaEngine.videoFrame(com.handytools.app.HandyApp.instance, input.uri))?.let { Outcome.Done(Payload.Pic(it)) } ?: fail()
                 b == Block.VIDEO_AUDIO && input is Payload.Clip ->
                     VideoSteps.audio(com.handytools.app.HandyApp.instance, input.uri)?.let { Outcome.Done(Payload.Doc(it, "m4a")) }
                         ?: Outcome.Stopped("Keep only the sound didn't find any sound in that video.")

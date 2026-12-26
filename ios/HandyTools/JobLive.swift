@@ -80,6 +80,23 @@ import ActivityKit
                 try? await Task.sleep(for: .seconds(1))
             }
             if Task.isCancelled { JobKeeper.end(); return }   // finished; stopped by iOS or the person: on with our own below
+            // iOS ended the background time while the job goes on: when Tenzy is opened again, ask once more ("Continuing").
+            while !Task.isCancelled, JobKeeper.paused {
+                try? await Task.sleep(for: .seconds(1))
+                if UIApplication.shared.applicationState == .active {
+                    JobKeeper.paused = false
+                    let gone = Date().timeIntervalSince(started)
+                    if await JobKeeper.begin(title: L(tool), line: L("Continuing"), gpu: gpu) {
+                        while !Task.isCancelled, JobKeeper.holding {
+                            let g = Date().timeIntervalSince(started), now = state(fraction: fraction(), elapsed: g)
+                            JobKeeper.report(title: L(tool), line: now.line, fraction: now.fraction, elapsed: g)
+                            try? await Task.sleep(for: .seconds(1))
+                        }
+                        if Task.isCancelled { JobKeeper.end(); return }
+                    }
+                    _ = gone
+                }
+            }
         }
         guard !Task.isCancelled, ActivityAuthorizationInfo().areActivitiesEnabled,
               UIApplication.shared.applicationState != .background else { return }
