@@ -1,0 +1,400 @@
+12-26 03:58:41.218 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@151bd57 in: STARTED
+12-26 03:58:41.220 I/PlayCore( 5652): UID: [10167]  PID: [5652] AppUpdateService : requestUpdateInfo(com.tenzy.toolkit)
+12-26 03:58:41.220 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@151bd57 in: RESUMED
+12-26 03:58:41.313 W/InputDispatcher(  494): Waiting because no window has focus but ActivityRecord{13653e u0 com.tenzy.toolkit/com.handytools.app.MainActivity t24} may eventually add a window when it finishes starting up. Will wait for 5000ms
+12-26 03:58:41.661 D/ArtManagerInternalImpl(  494): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-26 03:58:41.675 D/InputDispatcher(  494): Waiting to send key to Window{ef166fa u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:58:41.684 D/InputDispatcher(  494): Waiting to send key to Window{ef166fa u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:58:42.358 D/InputDispatcher(  494): Waiting to send key to Window{ef166fa u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:58:42.399 D/InputDispatcher(  494): Waiting to send key to Window{ef166fa u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:58:42.675 D/InputDispatcher(  494): Waiting to send key to Window{ef166fa u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:58:42.808 D/InputDispatcher(  494): Waiting to send key to Window{acd135f u0 AtchDlg:com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:58:43.068 D/InputDispatcher(  494): Waiting to send key to Window{acd135f u0 AtchDlg:com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:58:43.192 W/InputDispatcher(  494): Window Window{acd135f u0 AtchDlg:com.tenzy.toolkit/com.handytools.app.MainActivity} already unregistered input channel
+12-26 03:58:43.767 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@151bd57 in: PAUSED
+12-26 03:58:44.501 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@151bd57 in: STOPPED
+12-26 03:58:44.527 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@151bd57 in: DESTROYED
+12-26 03:58:51.811 I/AndroidRuntime( 7773): VM exiting with result code 0.
+12-26 03:58:51.818 I/ActivityTaskManager(  494): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-26 03:58:51.853 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@298c1a2 in: PRE_ON_CREATE
+12-26 03:58:51.893 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@298c1a2 in: CREATED
+12-26 03:58:51.895 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@298c1a2 in: STARTED
+12-26 03:58:51.895 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@298c1a2 in: RESUMED
+12-26 03:58:52.350 D/ArtManagerInternalImpl(  494): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-26 03:58:52.351 I/ActivityTaskManager(  494): Displayed com.tenzy.toolkit/com.handytools.app.MainActivity: +530ms
+12-26 03:58:54.865 D/AndroidRuntime( 7817): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:58:54.866 I/AndroidRuntime( 7817): Using default boot image
+12-26 03:58:54.866 I/AndroidRuntime( 7817): Leaving lock profiling enabled
+12-26 03:58:54.920 D/AndroidRuntime( 7817): Calling main entry com.android.commands.monkey.Monkey
+12-26 03:58:54.920 W/Monkey  ( 7817): args: [-p, com.tenzy.toolkit, --throttle, 120, --pct-syskeys, 0, --pct-appswitch, 0, --ignore-security-exceptions, -s, 23, 350]
+12-26 03:58:54.921 W/Monkey  ( 7817):  arg: "com.tenzy.toolkit"
+12-26 03:58:54.921 W/Monkey  ( 7817): data="com.tenzy.toolkit"
+12-26 03:58:54.932 I/ActivityTaskManager(  494): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity} from uid 2000
+12-26 03:58:54.934 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@298c1a2 in: PAUSED
+12-26 03:58:54.934 I/PlayCore( 5652): UID: [10167]  PID: [5652] AppUpdateService : requestUpdateInfo(com.tenzy.toolkit)
+12-26 03:58:54.934 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@298c1a2 in: RESUMED
+12-26 03:58:55.253 D/InputDispatcher(  494): Waiting to send key to Window{da48cf u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:58:55.470 D/InputDispatcher(  494): Waiting to send key to Window{da48cf u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:58:55.612 D/InputDispatcher(  494): Waiting to send key to Window{da48cf u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:58:55.828 D/InputDispatcher(  494): Waiting to send key to Window{da48cf u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:58:55.869 D/InputDispatcher(  494): Waiting to send key to Window{da48cf u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:58:56.197 D/InputDispatcher(  494): Waiting to send key to Window{da48cf u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:58:56.228 D/InputDispatcher(  494): Waiting to send key to Window{da48cf u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:58:56.239 W/InputDispatcher(  494): Waiting because no window has focus but ActivityRecord{ec83a00 u0 com.tenzy.toolkit/com.handytools.app.MainActivity t25} may eventually add a window when it finishes starting up. Will wait for 5000ms
+12-26 03:58:56.876 W/InputDispatcher(  494): Window Window{ff292b5 u0 AtchDlg:com.tenzy.toolkit/com.handytools.app.MainActivity} already unregistered input channel
+12-26 03:58:56.878 W/InputDispatcher(  494): Window Window{ff292b5 u0 AtchDlg:com.tenzy.toolkit/com.handytools.app.MainActivity} already unregistered input channel
+12-26 03:58:56.878 I/InputDispatcher(  494): Could not find connection for Window{ff292b5 u0 AtchDlg:com.tenzy.toolkit/com.handytools.app.MainActivity}
+12-26 03:58:57.149 W/InputDispatcher(  494): Waiting because no window has focus but ActivityRecord{ec83a00 u0 com.tenzy.toolkit/com.handytools.app.MainActivity t25} may eventually add a window when it finishes starting up. Will wait for 5000ms
+12-26 03:58:57.222 D/InputDispatcher(  494): Waiting to send key to Window{da48cf u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:58:57.451 D/InputDispatcher(  494): Waiting to send key to Window{da48cf u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:58:58.147 D/InputDispatcher(  494): Waiting to send key to Window{da48cf u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:58:58.624 D/InputDispatcher(  494): Waiting to send key to Window{4638f95 u0 AtchDlg:com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:58:58.665 D/InputDispatcher(  494): Waiting to send key to Window{4638f95 u0 AtchDlg:com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:58:59.044 D/InputDispatcher(  494): Waiting to send key to Window{da48cf u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:58:59.229 D/InputDispatcher(  494): Waiting to send key to Window{da48cf u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:58:59.574 D/InputDispatcher(  494): Waiting to send key to Window{da48cf u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:58:59.771 D/InputDispatcher(  494): Waiting to send key to Window{da48cf u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:59:00.113 D/InputDispatcher(  494): Waiting to send key to Window{da48cf u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:59:00.429 D/InputDispatcher(  494): Waiting to send key to Window{da48cf u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:59:00.567 D/InputDispatcher(  494): Waiting to send key to Window{da48cf u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:59:00.658 D/InputDispatcher(  494): Waiting to send key to Window{da48cf u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:59:00.802 W/InputDispatcher(  494): Waiting because no window has focus but ActivityRecord{ec83a00 u0 com.tenzy.toolkit/com.handytools.app.MainActivity t25} may eventually add a window when it finishes starting up. Will wait for 5000ms
+12-26 03:59:01.184 D/InputDispatcher(  494): Waiting to send key to Window{1b11c67 u0 AtchDlg:com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:59:01.251 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@298c1a2 in: PAUSED
+12-26 03:59:02.213 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@298c1a2 in: STOPPED
+12-26 03:59:02.619 I/NEWWORK ( 5652): NEWWORK|steady|HOLD audioedit: Modifier$Node.onDetach:328 < Modifier$Node.runDetachLifecycle$ui_release:282 < NodeChain.runDetachLifecycle$ui_release:359 < LayoutNode.detach$ui_release:542 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.onChildRemoved:368 < LayoutNode.removeAll$ui_release:354 < UiApplier.onClear:43 < AbstractApplier.clear:213 < CompositionImpl.dispose:785 < WrappedComposition.dispose:169 < WrappedComposition.onStateChanged:177 < LifecycleRegistry$ObserverWithState.dispatchEvent:320 < LifecycleRegistry.backwardPass:272 < LifecycleRegistry.sync:289 < LifecycleRegistry.moveToState:142 < LifecycleRegistry.handleLifecycleEvent:124 < ReportFragment$Companion.dispatch$lifecycle_runtime_release:190 < ReportFragment$LifecycleCallbacks.onActivityPreDestroyed:146 < Activity.dispatchActivityPreDestroyed:1498 < Activity.performDestroy:8235 < Instrumentation.callActivityOnDestroy:1344 < MonitoringInstrumentation.callActivityOnDestroy:753 < ActivityThread.performDestroyActivity:5096 < ActivityThread.handleDestroyActivity:5140 < DestroyActivityItem.execute:44 < TransactionExecutor.executeLifecycleState:176 < TransactionExecutor.execute:97 < ActivityThread$H.handleMessage:2066
+12-26 03:59:02.873 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@298c1a2 in: DESTROYED
+12-26 03:59:03.002 E/WindowManager( 5652): android.view.WindowLeaked: Activity com.handytools.app.MainActivity has leaked window DecorView@87aa9d8[MainActivity] that was originally added here
+12-26 03:59:10.881 I/AndroidRuntime( 7817): VM exiting with result code 0.
+12-26 03:59:11.009 I/ActivityTaskManager(  494): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-26 03:59:11.030 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@631c5a in: PRE_ON_CREATE
+12-26 03:59:11.065 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@631c5a in: CREATED
+12-26 03:59:11.067 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@631c5a in: STARTED
+12-26 03:59:11.067 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@631c5a in: RESUMED
+12-26 03:59:11.613 D/ArtManagerInternalImpl(  494): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-26 03:59:11.631 I/ActivityTaskManager(  494): Displayed com.tenzy.toolkit/com.handytools.app.MainActivity: +602ms
+12-26 03:59:14.019 I/NEWWORK ( 5652): NEWWORK|steady|audioedit longest hold 1522 ms at Modifier$Node.onDetach:328 < Modifier$Node.runDetachLifecycle$ui_release:282 < NodeChain.runDetachLifecycle$ui_release:359 < LayoutNode.detach$ui_release:542 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.onChildRemoved:368 < LayoutNode.removeAll$ui_release:354 < UiApplier.onClear:43 < AbstractApplier.clear:213 < CompositionImpl.dispose:785 < WrappedComposition.dispose:169 < WrappedComposition.onStateChanged:177 < LifecycleRegistry$ObserverWithState.dispatchEvent:320 < LifecycleRegistry.backwardPass:272 < Lif
+12-26 03:59:14.102 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@631c5a in: PAUSED
+12-26 03:59:14.366 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@631c5a in: STOPPED
+12-26 03:59:14.458 I/ActivityTaskManager(  494): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-26 03:59:17.931 D/AndroidRuntime( 7886): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:59:17.932 I/AndroidRuntime( 7886): Using default boot image
+12-26 03:59:17.932 I/AndroidRuntime( 7886): Leaving lock profiling enabled
+12-26 03:59:17.979 D/AndroidRuntime( 7886): Calling main entry com.android.commands.monkey.Monkey
+12-26 03:59:17.979 W/Monkey  ( 7886): args: [-p, com.tenzy.toolkit, --throttle, 120, --pct-syskeys, 0, --pct-appswitch, 0, --ignore-security-exceptions, -s, 11, 350]
+12-26 03:59:17.980 W/Monkey  ( 7886):  arg: "com.tenzy.toolkit"
+12-26 03:59:17.980 W/Monkey  ( 7886): data="com.tenzy.toolkit"
+12-26 03:59:17.994 I/ActivityTaskManager(  494): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity} from uid 2000
+12-26 03:59:18.020 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@631c5a in: DESTROYED
+12-26 03:59:18.076 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@13c2dbf in: PRE_ON_CREATE
+12-26 03:59:18.094 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@13c2dbf in: CREATED
+12-26 03:59:18.095 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@13c2dbf in: STARTED
+12-26 03:59:18.099 I/PlayCore( 5652): UID: [10167]  PID: [5652] AppUpdateService : requestUpdateInfo(com.tenzy.toolkit)
+12-26 03:59:18.099 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@13c2dbf in: RESUMED
+12-26 03:59:18.145 W/InputDispatcher(  494): Waiting because no window has focus but ActivityRecord{57a1db3 u0 com.tenzy.toolkit/com.handytools.app.MainActivity t26} may eventually add a window when it finishes starting up. Will wait for 5000ms
+12-26 03:59:18.526 D/ArtManagerInternalImpl(  494): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-26 03:59:18.536 D/InputDispatcher(  494): Waiting to send key to Window{d606dcd u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:59:18.556 D/InputDispatcher(  494): Waiting to send key to Window{d606dcd u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:59:18.901 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@13c2dbf in: PAUSED
+12-26 03:59:18.902 I/PlayCore( 5652): UID: [10167]  PID: [5652] AppUpdateService : requestUpdateInfo(com.tenzy.toolkit)
+12-26 03:59:18.902 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@13c2dbf in: RESUMED
+12-26 03:59:19.429 D/InputDispatcher(  494): Waiting to send key to Window{d606dcd u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:59:19.439 D/InputDispatcher(  494): Waiting to send key to Window{d606dcd u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:59:19.653 D/InputDispatcher(  494): Waiting to send key to Window{d606dcd u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:59:19.708 D/InputDispatcher(  494): Waiting to send key to Window{d606dcd u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:59:19.725 W/InputDispatcher(  494): Waiting because no window has focus but ActivityRecord{57a1db3 u0 com.tenzy.toolkit/com.handytools.app.MainActivity t26} may eventually add a window when it finishes starting up. Will wait for 5000ms
+12-26 03:59:19.864 D/InputDispatcher(  494): Waiting to send key to Window{ad7fc30 u0 AtchDlg:com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:59:20.108 D/InputDispatcher(  494): Waiting to send key to Window{ad7fc30 u0 AtchDlg:com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:59:20.879 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@13c2dbf in: PAUSED
+12-26 03:59:21.722 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@13c2dbf in: STOPPED
+12-26 03:59:21.845 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@13c2dbf in: DESTROYED
+12-26 03:59:29.096 I/AndroidRuntime( 7886): VM exiting with result code 0.
+12-26 03:59:29.118 I/ActivityTaskManager(  494): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-26 03:59:29.285 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@b65b724 in: PRE_ON_CREATE
+12-26 03:59:29.316 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@b65b724 in: CREATED
+12-26 03:59:29.317 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@b65b724 in: STARTED
+12-26 03:59:29.378 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@b65b724 in: RESUMED
+12-26 03:59:29.932 D/ArtManagerInternalImpl(  494): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-26 03:59:29.951 I/ActivityTaskManager(  494): Displayed com.tenzy.toolkit/com.handytools.app.MainActivity: +812ms
+12-26 03:59:32.185 D/AndroidRuntime( 7929): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:59:32.186 I/AndroidRuntime( 7929): Using default boot image
+12-26 03:59:32.186 I/AndroidRuntime( 7929): Leaving lock profiling enabled
+12-26 03:59:32.234 D/AndroidRuntime( 7929): Calling main entry com.android.commands.monkey.Monkey
+12-26 03:59:32.235 W/Monkey  ( 7929): args: [-p, com.tenzy.toolkit, --throttle, 120, --pct-syskeys, 0, --pct-appswitch, 0, --ignore-security-exceptions, -s, 23, 350]
+12-26 03:59:32.235 W/Monkey  ( 7929):  arg: "com.tenzy.toolkit"
+12-26 03:59:32.235 W/Monkey  ( 7929): data="com.tenzy.toolkit"
+12-26 03:59:32.246 I/ActivityTaskManager(  494): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity} from uid 2000
+12-26 03:59:32.248 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@b65b724 in: PAUSED
+12-26 03:59:32.248 I/PlayCore( 5652): UID: [10167]  PID: [5652] AppUpdateService : requestUpdateInfo(com.tenzy.toolkit)
+12-26 03:59:32.249 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@b65b724 in: RESUMED
+12-26 03:59:32.559 D/InputDispatcher(  494): Waiting to send key to Window{9bb007d u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:59:32.823 D/InputDispatcher(  494): Waiting to send key to Window{9bb007d u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:59:33.008 D/InputDispatcher(  494): Waiting to send key to Window{9bb007d u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:59:33.131 D/InputDispatcher(  494): Waiting to send key to Window{9bb007d u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:59:33.457 D/InputDispatcher(  494): Waiting to send key to Window{9bb007d u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:59:33.586 D/InputDispatcher(  494): Waiting to send key to Window{a0ed659 u0 AtchDlg:com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:59:34.214 D/InputDispatcher(  494): Waiting to send key to Window{9bb007d u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:59:34.257 D/InputDispatcher(  494): Waiting to send key to Window{9bb007d u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:59:34.432 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@b65b724 in: PAUSED
+12-26 03:59:34.432 I/PlayCore( 5652): UID: [10167]  PID: [5652] AppUpdateService : requestUpdateInfo(com.tenzy.toolkit)
+12-26 03:59:34.432 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@b65b724 in: RESUMED
+12-26 03:59:34.587 D/InputDispatcher(  494): Waiting to send key to Window{9bb007d u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:59:34.991 D/InputDispatcher(  494): Waiting to send key to Window{9bb007d u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:59:35.125 D/InputDispatcher(  494): Waiting to send key to Window{9bb007d u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:59:35.198 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@b65b724 in: PAUSED
+12-26 03:59:35.769 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@b65b724 in: STOPPED
+12-26 03:59:35.904 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@b65b724 in: DESTROYED
+12-26 03:59:35.909 E/WindowManager( 5652): android.view.WindowLeaked: Activity com.handytools.app.MainActivity has leaked window DecorView@2d34afb[MainActivity] that was originally added here
+12-26 03:59:46.140 I/AndroidRuntime( 7929): VM exiting with result code 0.
+12-26 03:59:46.262 I/ActivityTaskManager(  494): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-26 03:59:46.294 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@e777216 in: PRE_ON_CREATE
+12-26 03:59:46.328 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@e777216 in: CREATED
+12-26 03:59:46.334 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@e777216 in: STARTED
+12-26 03:59:46.334 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@e777216 in: RESUMED
+12-26 03:59:46.777 D/ArtManagerInternalImpl(  494): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-26 03:59:46.778 I/ActivityTaskManager(  494): Displayed com.tenzy.toolkit/com.handytools.app.MainActivity: +505ms
+12-26 03:59:49.271 I/NEWWORK ( 5652): NEWWORK|steady|audiomix longest hold 511 ms
+12-26 03:59:49.306 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@e777216 in: PAUSED
+12-26 03:59:49.354 I/ActivityTaskManager(  494): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-26 03:59:49.691 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@e777216 in: STOPPED
+12-26 03:59:53.241 D/AndroidRuntime( 7992): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:59:53.243 I/AndroidRuntime( 7992): Using default boot image
+12-26 03:59:53.243 I/AndroidRuntime( 7992): Leaving lock profiling enabled
+12-26 03:59:53.290 D/AndroidRuntime( 7992): Calling main entry com.android.commands.monkey.Monkey
+12-26 03:59:53.290 W/Monkey  ( 7992): args: [-p, com.tenzy.toolkit, --throttle, 120, --pct-syskeys, 0, --pct-appswitch, 0, --ignore-security-exceptions, -s, 11, 350]
+12-26 03:59:53.291 W/Monkey  ( 7992):  arg: "com.tenzy.toolkit"
+12-26 03:59:53.291 W/Monkey  ( 7992): data="com.tenzy.toolkit"
+12-26 03:59:53.302 I/ActivityTaskManager(  494): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity} from uid 2000
+12-26 03:59:53.309 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@e777216 in: DESTROYED
+12-26 03:59:53.317 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@d8faae1 in: PRE_ON_CREATE
+12-26 03:59:53.330 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@d8faae1 in: CREATED
+12-26 03:59:53.339 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@d8faae1 in: STARTED
+12-26 03:59:53.339 I/PlayCore( 5652): UID: [10167]  PID: [5652] AppUpdateService : requestUpdateInfo(com.tenzy.toolkit)
+12-26 03:59:53.339 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@d8faae1 in: RESUMED
+12-26 03:59:53.444 W/InputDispatcher(  494): Waiting because no window has focus but ActivityRecord{59bdbeb u0 com.tenzy.toolkit/com.handytools.app.MainActivity t28} may eventually add a window when it finishes starting up. Will wait for 5000ms
+12-26 03:59:53.816 D/InputDispatcher(  494): Waiting to send key to Window{21dabcb u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:59:53.836 D/InputDispatcher(  494): Waiting to send key to Window{21dabcb u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:59:53.923 D/ArtManagerInternalImpl(  494): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-26 03:59:54.556 D/InputDispatcher(  494): Waiting to send key to Window{21dabcb u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:59:55.328 D/InputDispatcher(  494): Waiting to send key to Window{21dabcb u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:59:55.361 W/InputDispatcher(  494): Waiting because no window has focus but ActivityRecord{59bdbeb u0 com.tenzy.toolkit/com.handytools.app.MainActivity t28} may eventually add a window when it finishes starting up. Will wait for 5000ms
+12-26 03:59:55.936 D/InputDispatcher(  494): Waiting to send key to Window{6d484c u0 AtchDlg:com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:59:55.952 D/InputDispatcher(  494): Waiting to send key to Window{6d484c u0 AtchDlg:com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:59:56.075 W/InputDispatcher(  494): Window Window{6d484c u0 AtchDlg:com.tenzy.toolkit/com.handytools.app.MainActivity} already unregistered input channel
+12-26 03:59:56.076 W/InputDispatcher(  494): Window Window{6d484c u0 AtchDlg:com.tenzy.toolkit/com.handytools.app.MainActivity} already unregistered input channel
+12-26 03:59:56.792 W/InputDispatcher(  494): Waiting because no window has focus but ActivityRecord{59bdbeb u0 com.tenzy.toolkit/com.handytools.app.MainActivity t28} may eventually add a window when it finishes starting up. Will wait for 5000ms
+12-26 03:59:57.538 D/InputDispatcher(  494): Waiting to send key to Window{21dabcb u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:59:57.697 D/InputDispatcher(  494): Waiting to send key to Window{ec0c829 u0 AtchDlg:com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:59:58.082 D/InputDispatcher(  494): Waiting to send key to Window{21dabcb u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:59:58.207 D/InputDispatcher(  494): Waiting to send key to Window{21dabcb u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:59:58.329 D/InputDispatcher(  494): Waiting to send key to Window{21dabcb u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:59:58.455 D/InputDispatcher(  494): Waiting to send key to Window{3fe41f8 u0 AtchDlg:com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:59:58.713 D/InputDispatcher(  494): Waiting to send key to Window{21dabcb u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:59:59.784 D/InputDispatcher(  494): Waiting to send key to Window{21dabcb u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:59:59.858 D/InputDispatcher(  494): Waiting to send key to Window{21dabcb u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 03:59:59.980 D/InputDispatcher(  494): Waiting to send key to Window{21dabcb u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 04:00:00.102 D/InputDispatcher(  494): Waiting to send key to Window{21dabcb u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 04:00:00.735 D/InputDispatcher(  494): Waiting to send key to Window{21dabcb u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 04:00:00.980 D/InputDispatcher(  494): Waiting to send key to Window{c43156c u0 AtchDlg:com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 04:00:01.472 D/InputDispatcher(  494): Waiting to send key to Window{21dabcb u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 04:00:01.628 D/InputDispatcher(  494): Waiting to send key to Window{21dabcb u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 04:00:01.923 D/InputDispatcher(  494): Waiting to send key to Window{e6b27f7 u0 AtchDlg:com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 04:00:02.048 W/InputDispatcher(  494): Window Window{e6b27f7 u0 AtchDlg:com.tenzy.toolkit/com.handytools.app.MainActivity} already unregistered input channel
+12-26 04:00:02.050 W/InputDispatcher(  494): Window Window{e6b27f7 u0 AtchDlg:com.tenzy.toolkit/com.handytools.app.MainActivity} already unregistered input channel
+12-26 04:00:02.425 D/InputDispatcher(  494): Waiting to send key to Window{21dabcb u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 04:00:03.978 D/InputDispatcher(  494): Waiting to send key to Window{21dabcb u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 04:00:04.277 D/InputDispatcher(  494): Waiting to send key to Window{21dabcb u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 04:00:04.285 W/InputDispatcher(  494): Waiting because no window has focus but ActivityRecord{59bdbeb u0 com.tenzy.toolkit/com.handytools.app.MainActivity t28} may eventually add a window when it finishes starting up. Will wait for 5000ms
+12-26 04:00:04.561 D/InputDispatcher(  494): Waiting to send key to Window{e129a39 u0 AtchDlg:com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 04:00:04.944 I/AndroidRuntime( 7992): VM exiting with result code 0.
+12-26 04:00:05.016 D/AndroidRuntime( 8018): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 04:00:05.017 I/AndroidRuntime( 8018): Using default boot image
+12-26 04:00:05.017 I/AndroidRuntime( 8018): Leaving lock profiling enabled
+12-26 04:00:05.079 D/AndroidRuntime( 8018): Calling main entry com.android.commands.monkey.Monkey
+12-26 04:00:05.079 W/Monkey  ( 8018): args: [-p, com.tenzy.toolkit, --throttle, 120, --pct-syskeys, 0, --pct-appswitch, 0, --ignore-security-exceptions, -s, 23, 350]
+12-26 04:00:05.079 W/Monkey  ( 8018):  arg: "com.tenzy.toolkit"
+12-26 04:00:05.079 W/Monkey  ( 8018): data="com.tenzy.toolkit"
+12-26 03:59:57.084 I/chatty  ( 5652): uid=10167(com.tenzy.toolkit) identical 7 lines
+12-26 04:00:05.090 I/ActivityTaskManager(  494): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity} from uid 2000
+12-26 04:00:05.091 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@d8faae1 in: PAUSED
+12-26 04:00:05.092 I/PlayCore( 5652): UID: [10167]  PID: [5652] AppUpdateService : requestUpdateInfo(com.tenzy.toolkit)
+12-26 04:00:05.092 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@d8faae1 in: RESUMED
+12-26 04:00:05.464 D/InputDispatcher(  494): Waiting to send key to Window{21dabcb u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 04:00:05.966 D/InputDispatcher(  494): Waiting to send key to Window{21dabcb u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 04:00:05.987 W/InputDispatcher(  494): Waiting because no window has focus but ActivityRecord{59bdbeb u0 com.tenzy.toolkit/com.handytools.app.MainActivity t28} may eventually add a window when it finishes starting up. Will wait for 5000ms
+12-26 04:00:07.065 D/InputDispatcher(  494): Waiting to send key to Window{21dabcb u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 04:00:07.419 D/InputDispatcher(  494): Waiting to send key to Window{21dabcb u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 04:00:07.905 D/InputDispatcher(  494): Waiting to send key to Window{21dabcb u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 04:00:08.350 D/InputDispatcher(  494): Waiting to send key to Window{21dabcb u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 04:00:08.931 D/InputDispatcher(  494): Waiting to send key to Window{21dabcb u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 04:00:08.935 W/InputDispatcher(  494): Waiting because no window has focus but ActivityRecord{59bdbeb u0 com.tenzy.toolkit/com.handytools.app.MainActivity t28} may eventually add a window when it finishes starting up. Will wait for 5000ms
+12-26 04:00:09.575 D/InputDispatcher(  494): Waiting to send key to Window{21dabcb u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 04:00:10.211 D/InputDispatcher(  494): Waiting to send key to Window{21dabcb u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 04:00:10.332 W/InputDispatcher(  494): Waiting because no window has focus but ActivityRecord{59bdbeb u0 com.tenzy.toolkit/com.handytools.app.MainActivity t28} may eventually add a window when it finishes starting up. Will wait for 5000ms
+12-26 04:00:10.339 D/InputDispatcher(  494): Waiting to send key to Window{27fc423 u0 AtchDlg:com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 04:00:10.606 D/InputDispatcher(  494): Waiting to send key to Window{27fc423 u0 AtchDlg:com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 04:00:10.971 D/InputDispatcher(  494): Waiting to send key to Window{21dabcb u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 04:00:13.703 D/InputDispatcher(  494): Waiting to send key to Window{21dabcb u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 04:00:14.087 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@d8faae1 in: PAUSED
+12-26 04:00:14.737 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@d8faae1 in: STOPPED
+12-26 04:00:14.833 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@d8faae1 in: DESTROYED
+12-26 04:00:20.291 I/AndroidRuntime( 8018): VM exiting with result code 0.
+12-26 04:00:20.422 I/ActivityTaskManager(  494): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-26 04:00:20.432 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@5e8b3b2 in: PRE_ON_CREATE
+12-26 04:00:20.487 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@5e8b3b2 in: CREATED
+12-26 04:00:20.498 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@5e8b3b2 in: STARTED
+12-26 04:00:20.499 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@5e8b3b2 in: RESUMED
+12-26 04:00:21.159 D/ArtManagerInternalImpl(  494): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-26 04:00:21.160 I/ActivityTaskManager(  494): Displayed com.tenzy.toolkit/com.handytools.app.MainActivity: +735ms
+12-26 04:00:23.438 I/NEWWORK ( 5652): NEWWORK|steady|audiostudio longest hold 593 ms
+12-26 04:00:23.472 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@5e8b3b2 in: PAUSED
+12-26 04:00:23.481 E/TestRunner( 5652): failed: randomTapsNeverFreezeTheScreen(com.handytools.app.ScreensSteadyOnDeviceTest)
+12-26 04:00:23.482 E/TestRunner( 5652): ----- begin exception -----
+12-26 04:00:23.482 E/TestRunner( 5652): java.lang.AssertionError: expected:<[]> but was:<[audioedit held 1522 ms: Modifier$Node.onDetach:328 < Modifier$Node.runDetachLifecycle$ui_release:282 < NodeChain.runDetachLifecycle$ui_release:359 < LayoutNode.detach$ui_release:542 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.onChildRe]>
+12-26 04:00:23.482 E/TestRunner( 5652): 	at org.junit.Assert.fail(Assert.java:89)
+12-26 04:00:23.482 E/TestRunner( 5652): 	at org.junit.Assert.failNotEquals(Assert.java:835)
+12-26 04:00:23.482 E/TestRunner( 5652): 	at org.junit.Assert.assertEquals(Assert.java:120)
+12-26 04:00:23.482 E/TestRunner( 5652): 	at org.junit.Assert.assertEquals(Assert.java:146)
+12-26 04:00:23.482 E/TestRunner( 5652): 	at com.handytools.app.ScreensSteadyOnDeviceTest.randomTapsNeverFreezeTheScreen(ScreensSteadyOnDeviceTest.kt:116)
+12-26 04:00:23.482 E/TestRunner( 5652): 	at java.lang.reflect.Method.invoke(Native Method)
+12-26 04:00:23.482 E/TestRunner( 5652): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-26 04:00:23.482 E/TestRunner( 5652): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-26 04:00:23.482 E/TestRunner( 5652): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-26 04:00:23.482 E/TestRunner( 5652): 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+12-26 04:00:23.482 E/TestRunner( 5652): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-26 04:00:23.482 E/TestRunner( 5652): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-26 04:00:23.482 E/TestRunner( 5652): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-26 04:00:23.482 E/TestRunner( 5652): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-26 04:00:23.482 E/TestRunner( 5652): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-26 04:00:23.482 E/TestRunner( 5652): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-26 04:00:23.482 E/TestRunner( 5652): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-26 04:00:23.482 E/TestRunner( 5652): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-26 04:00:23.482 E/TestRunner( 5652): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-26 04:00:23.482 E/TestRunner( 5652): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-26 04:00:23.482 E/TestRunner( 5652): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-26 04:00:23.482 E/TestRunner( 5652): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-26 04:00:23.482 E/TestRunner( 5652): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-26 04:00:23.482 E/TestRunner( 5652): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-26 04:00:23.482 E/TestRunner( 5652): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-26 04:00:23.482 E/TestRunner( 5652): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-26 04:00:23.482 E/TestRunner( 5652): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-26 04:00:23.482 E/TestRunner( 5652): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-26 04:00:23.482 E/TestRunner( 5652): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-26 04:00:23.482 E/TestRunner( 5652): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-26 04:00:23.482 E/TestRunner( 5652): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-26 04:00:23.482 E/TestRunner( 5652): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-26 04:00:23.482 E/TestRunner( 5652): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-26 04:00:23.482 E/TestRunner( 5652): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-26 04:00:23.482 E/TestRunner( 5652): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-26 04:00:23.482 E/TestRunner( 5652): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-26 04:00:23.482 E/TestRunner( 5652): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+12-26 04:00:23.482 E/TestRunner( 5652): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2205)
+12-26 04:00:23.482 E/TestRunner( 5652): ----- end exception -----
+12-26 04:00:23.483 I/TestRunner( 5652): finished: randomTapsNeverFreezeTheScreen(com.handytools.app.ScreensSteadyOnDeviceTest)
+12-26 04:00:23.504 I/MonitoringInstr( 5652): Finishing activity: com.handytools.app.MainActivity@5e8b3b2
+12-26 04:00:23.811 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@5e8b3b2 in: STOPPED
+12-26 04:00:23.854 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@5e8b3b2 in: DESTROYED
+12-26 04:00:23.860 I/TestRunner( 5652): started: sizesStayPut(com.handytools.app.ScreensSteadyOnDeviceTest)
+12-26 04:00:23.906 I/ActivityTaskManager(  494): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-26 04:00:27.220 D/UiDevice( 5652): Retrieving nodes with selector: BySelector [PKG='\Qcom.tenzy.toolkit\E'].
+12-26 04:00:29.846 I/ActivityTaskManager(  494): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 pkg=com.tenzy.toolkit cmp=com.tenzy.toolkit/com.handytools.app.MainActivity} from uid 10167
+12-26 04:00:32.347 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@b77dfbc in: PRE_ON_CREATE
+12-26 04:00:32.351 D/UiDevice( 5652): Retrieving nodes with selector: BySelector [PKG='\Qcom.tenzy.toolkit\E'].
+12-26 04:00:32.379 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@b77dfbc in: CREATED
+12-26 04:00:32.380 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@b77dfbc in: STARTED
+12-26 04:00:32.380 I/PlayCore( 5652): UID: [10167]  PID: [5652] AppUpdateService : requestUpdateInfo(com.tenzy.toolkit)
+12-26 04:00:32.380 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@b77dfbc in: RESUMED
+12-26 04:00:32.875 D/ArtManagerInternalImpl(  494): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-26 04:00:39.013 D/UiDevice( 5652): Retrieving nodes with selector: BySelector [PKG='\Qcom.tenzy.toolkit\E'].
+12-26 04:00:39.636 I/chatty  ( 5652): uid=10167(com.tenzy.toolkit) identical 15 lines
+12-26 04:00:39.652 I/chatty  ( 5652): uid=10167(com.tenzy.toolkit) identical 14 lines
+12-26 04:00:39.682 I/chatty  ( 5652): uid=10167(com.tenzy.toolkit) identical 14 lines
+12-26 04:00:39.692 I/chatty  ( 5652): uid=10167(com.tenzy.toolkit) identical 12 lines
+12-26 04:00:39.713 I/chatty  ( 5652): uid=10167(com.tenzy.toolkit) identical 22 lines
+12-26 04:00:39.728 I/chatty  ( 5652): uid=10167(com.tenzy.toolkit) identical 12 lines
+12-26 04:00:39.743 I/chatty  ( 5652): uid=10167(com.tenzy.toolkit) identical 24 lines
+12-26 04:00:39.770 I/chatty  ( 5652): uid=10167(com.tenzy.toolkit) identical 33 lines
+12-26 04:00:39.789 I/chatty  ( 5652): uid=10167(com.tenzy.toolkit) identical 19 lines
+12-26 04:00:39.804 I/chatty  ( 5652): uid=10167(com.tenzy.toolkit) identical 14 lines
+12-26 04:00:39.820 I/chatty  ( 5652): uid=10167(com.tenzy.toolkit) identical 22 lines
+12-26 04:00:39.835 I/chatty  ( 5652): uid=10167(com.tenzy.toolkit) identical 14 lines
+12-26 04:00:39.850 I/chatty  ( 5652): uid=10167(com.tenzy.toolkit) identical 23 lines
+12-26 04:00:39.853 I/chatty  ( 5652): uid=10167(com.tenzy.toolkit) identical 3 lines
+12-26 04:00:40.602 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@b77dfbc in: PAUSED
+12-26 04:00:40.779 I/ActivityTaskManager(  494): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-26 04:00:40.885 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@b77dfbc in: STOPPED
+12-26 04:00:44.354 D/UiDevice( 5652): Retrieving nodes with selector: BySelector [PKG='\Qcom.tenzy.toolkit\E'].
+12-26 04:00:44.515 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@b77dfbc in: DESTROYED
+12-26 04:00:46.053 I/ActivityTaskManager(  494): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 pkg=com.tenzy.toolkit cmp=com.tenzy.toolkit/com.handytools.app.MainActivity} from uid 10167
+12-26 04:00:48.554 D/UiDevice( 5652): Retrieving nodes with selector: BySelector [PKG='\Qcom.tenzy.toolkit\E'].
+12-26 04:00:49.475 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@af7ddc in: PRE_ON_CREATE
+12-26 04:00:49.481 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@af7ddc in: CREATED
+12-26 04:00:49.482 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@af7ddc in: STARTED
+12-26 04:00:49.482 I/PlayCore( 5652): UID: [10167]  PID: [5652] AppUpdateService : requestUpdateInfo(com.tenzy.toolkit)
+12-26 04:00:49.482 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@af7ddc in: RESUMED
+12-26 04:00:50.015 D/ArtManagerInternalImpl(  494): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-26 04:00:55.099 D/UiDevice( 5652): Retrieving nodes with selector: BySelector [PKG='\Qcom.tenzy.toolkit\E'].
+12-26 04:00:55.982 I/chatty  ( 5652): uid=10167(com.tenzy.toolkit) identical 331 lines
+12-26 04:00:56.904 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@af7ddc in: PAUSED
+12-26 04:00:56.976 I/ActivityTaskManager(  494): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-26 04:00:57.533 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@af7ddc in: STOPPED
+12-26 04:01:00.595 D/UiDevice( 5652): Retrieving nodes with selector: BySelector [PKG='\Qcom.tenzy.toolkit\E'].
+12-26 04:01:00.780 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@af7ddc in: DESTROYED
+12-26 04:01:02.289 I/ActivityTaskManager(  494): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 pkg=com.tenzy.toolkit cmp=com.tenzy.toolkit/com.handytools.app.MainActivity} from uid 10167
+12-26 04:01:04.790 D/UiDevice( 5652): Retrieving nodes with selector: BySelector [PKG='\Qcom.tenzy.toolkit\E'].
+12-26 04:01:05.726 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@8c04ca8 in: PRE_ON_CREATE
+12-26 04:01:05.729 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@8c04ca8 in: CREATED
+12-26 04:01:05.730 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@8c04ca8 in: STARTED
+12-26 04:01:05.730 I/PlayCore( 5652): UID: [10167]  PID: [5652] AppUpdateService : requestUpdateInfo(com.tenzy.toolkit)
+12-26 04:01:05.730 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@8c04ca8 in: RESUMED
+12-26 04:01:06.280 D/ArtManagerInternalImpl(  494): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-26 04:01:11.326 D/UiDevice( 5652): Retrieving nodes with selector: BySelector [PKG='\Qcom.tenzy.toolkit\E'].
+12-26 04:01:12.218 I/chatty  ( 5652): uid=10167(com.tenzy.toolkit) identical 274 lines
+12-26 04:01:12.985 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@8c04ca8 in: PAUSED
+12-26 04:01:13.358 I/ActivityTaskManager(  494): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-26 04:01:13.371 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@8c04ca8 in: STOPPED
+12-26 04:01:17.358 D/UiDevice( 5652): Retrieving nodes with selector: BySelector [PKG='\Qcom.tenzy.toolkit\E'].
+12-26 04:01:17.553 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@8c04ca8 in: DESTROYED
+12-26 04:01:18.999 I/ActivityTaskManager(  494): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 pkg=com.tenzy.toolkit cmp=com.tenzy.toolkit/com.handytools.app.MainActivity} from uid 10167
+12-26 04:01:21.500 D/UiDevice( 5652): Retrieving nodes with selector: BySelector [PKG='\Qcom.tenzy.toolkit\E'].
+12-26 04:01:22.482 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@3e04719 in: PRE_ON_CREATE
+12-26 04:01:22.500 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@3e04719 in: CREATED
+12-26 04:01:22.501 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@3e04719 in: STARTED
+12-26 04:01:22.505 I/PlayCore( 5652): UID: [10167]  PID: [5652] AppUpdateService : requestUpdateInfo(com.tenzy.toolkit)
+12-26 04:01:22.505 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@3e04719 in: RESUMED
+12-26 04:01:22.965 D/ArtManagerInternalImpl(  494): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-26 04:01:23.096 I/chatty  ( 5652): uid=10167(com.tenzy.toolkit) identical 1 line
+12-26 04:01:23.223 I/CameraService(  417): CameraService::connect call (PID -1 "com.tenzy.toolkit", camera ID 1) for HAL version default and Camera API version 2
+12-26 04:01:23.230 I/Camera2ClientBase(  417): Camera 1: Opened. Client: com.tenzy.toolkit (PID 5652, UID 10167)
+12-26 04:01:23.769 I/chatty  ( 5652): uid=10167(com.tenzy.toolkit) identical 1 line
+12-26 04:01:28.508 D/UiDevice( 5652): Retrieving nodes with selector: BySelector [PKG='\Qcom.tenzy.toolkit\E'].
+12-26 04:01:28.699 I/chatty  ( 5652): uid=10167(com.tenzy.toolkit) identical 3 lines
+12-26 04:01:29.028 I/chatty  ( 5652): uid=10167(com.tenzy.toolkit) identical 126 lines
+12-26 04:01:35.083 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@3e04719 in: PAUSED
+12-26 04:01:35.144 I/ActivityTaskManager(  494): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-26 04:01:36.468 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@3e04719 in: STOPPED
+12-26 04:01:38.703 D/UiDevice( 5652): Retrieving nodes with selector: BySelector [PKG='\Qcom.tenzy.toolkit\E'].
+12-26 04:01:38.811 I/Camera2ClientBase(  417): Closed Camera 1. Client was: com.tenzy.toolkit (PID 5652, UID 10167)
+12-26 04:01:38.867 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@3e04719 in: DESTROYED
+12-26 04:01:40.365 I/ActivityTaskManager(  494): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 pkg=com.tenzy.toolkit cmp=com.tenzy.toolkit/com.handytools.app.MainActivity} from uid 10167
+12-26 04:01:42.865 D/UiDevice( 5652): Retrieving nodes with selector: BySelector [PKG='\Qcom.tenzy.toolkit\E'].
+12-26 04:01:43.846 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@e2f589a in: PRE_ON_CREATE
+12-26 04:01:43.859 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@e2f589a in: CREATED
+12-26 04:01:43.863 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@e2f589a in: STARTED
+12-26 04:01:43.864 I/PlayCore( 5652): UID: [10167]  PID: [5652] AppUpdateService : requestUpdateInfo(com.tenzy.toolkit)
+12-26 04:01:43.864 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@e2f589a in: RESUMED
+12-26 04:01:44.325 D/ArtManagerInternalImpl(  494): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-26 04:01:44.384 I/CameraService(  417): CameraService::connect call (PID -1 "com.tenzy.toolkit", camera ID 1) for HAL version default and Camera API version 2
+12-26 04:01:44.384 I/Camera2ClientBase(  417): Camera 1: Opened. Client: com.tenzy.toolkit (PID 5652, UID 10167)
+12-26 04:01:49.739 D/UiDevice( 5652): Retrieving nodes with selector: BySelector [PKG='\Qcom.tenzy.toolkit\E'].
+12-26 04:01:50.066 I/chatty  ( 5652): uid=10167(com.tenzy.toolkit) identical 107 lines
+12-26 04:01:50.997 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@e2f589a in: PAUSED
+12-26 04:01:51.500 I/TestRunner( 5652): finished: sizesStayPut(com.handytools.app.ScreensSteadyOnDeviceTest)
+12-26 04:01:51.665 I/MonitoringInstr( 5652): Finishing activity: com.handytools.app.MainActivity@e2f589a
+12-26 04:01:51.707 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@e2f589a in: STOPPED
+12-26 04:01:51.721 I/TestRunner( 5652): run finished: 8 tests, 1 failed, 0 ignored
+12-26 04:01:51.860 D/LifecycleMonitor( 5652): Lifecycle status change: com.handytools.app.MainActivity@e2f589a in: DESTROYED
+12-26 04:01:51.918 I/ActivityManager(  494): Force stopping com.tenzy.toolkit appid=10167 user=0: finished inst
+12-26 04:01:51.929 I/AndroidRuntime( 5635): VM exiting with result code 0.
+12-26 04:01:51.952 I/ActivityManager(  494): Killing 5652:com.tenzy.toolkit/u0a167 (adj 0): stop com.tenzy.toolkit due to finished inst
+12-26 04:01:52.323 I/Camera2ClientBase(  417): Closed Camera 1. Client was: com.tenzy.toolkit (PID 5652, UID 10167)
