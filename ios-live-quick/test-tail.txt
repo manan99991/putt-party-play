@@ -1,40 +1,40 @@
-Test Case '-[HandyToolsTests.PlanCompleteTests testTheWordsOwnSettingsAreUsed]' started.
-Test Case '-[HandyToolsTests.PlanCompleteTests testTheWordsOwnSettingsAreUsed]' passed (0.022 seconds).
-Test Case '-[HandyToolsTests.PlanCompleteTests testWhatCantBeDoneIsSaid]' started.
-Test Case '-[HandyToolsTests.PlanCompleteTests testWhatCantBeDoneIsSaid]' passed (0.027 seconds).
-Test Suite 'PlanCompleteTests' passed at 2026-12-25 20:53:16.034.
-	 Executed 4 tests, with 0 failures (0 unexpected) in 0.125 (0.126) seconds
-Test Suite 'PlanKeepTests' started at 2026-12-25 20:53:16.034.
-Test Case '-[HandyToolsTests.PlanKeepTests testALockedPDFObeysEveryWord]' started.
-Test Case '-[HandyToolsTests.PlanKeepTests testALockedPDFObeysEveryWord]' passed (0.163 seconds).
-Test Case '-[HandyToolsTests.PlanKeepTests testAModelSuggestsWhatTheRulesCouldntPlace]' started.
-Test Case '-[HandyToolsTests.PlanKeepTests testAModelSuggestsWhatTheRulesCouldntPlace]' passed (0.037 seconds).
-Test Case '-[HandyToolsTests.PlanKeepTests testAModelThatAgreesIsThePlan]' started.
-Test Case '-[HandyToolsTests.PlanKeepTests testAModelThatAgreesIsThePlan]' passed (0.012 seconds).
-Test Case '-[HandyToolsTests.PlanKeepTests testAModelThatDoesTheOppositeIsCaught]' started.
-Test Case '-[HandyToolsTests.PlanKeepTests testAModelThatDoesTheOppositeIsCaught]' passed (0.023 seconds).
-Test Case '-[HandyToolsTests.PlanKeepTests testAnUnclearDontIsAskedAboutAndNeverBuilt]' started.
-Test Case '-[HandyToolsTests.PlanKeepTests testAnUnclearDontIsAskedAboutAndNeverBuilt]' passed (0.160 seconds).
-Test Case '-[HandyToolsTests.PlanKeepTests testAPartAStepDoesIsAStep]' started.
-Test Case '-[HandyToolsTests.PlanKeepTests testAPartAStepDoesIsAStep]' passed (0.043 seconds).
-Test Case '-[HandyToolsTests.PlanKeepTests testASlowOrSilentModelLeavesTheRules]' started.
-Test Case '-[HandyToolsTests.PlanKeepTests testASlowOrSilentModelLeavesTheRules]' passed (0.032 seconds).
-Test Case '-[HandyToolsTests.PlanKeepTests testAWrongAnswerIsNeverBuilt]' started.
-Test Case '-[HandyToolsTests.PlanKeepTests testAWrongAnswerIsNeverBuilt]' passed (0.184 seconds).
-Test Case '-[HandyToolsTests.PlanKeepTests testEveryValueSaidIsInThePlanOrMissing]' started.
-Test Case '-[HandyToolsTests.PlanKeepTests testEveryValueSaidIsInThePlanOrMissing]' passed (0.238 seconds).
-Test Case '-[HandyToolsTests.PlanKeepTests testItStartsWithWhatWasNamed]' started.
-Test Case '-[HandyToolsTests.PlanKeepTests testItStartsWithWhatWasNamed]' passed (0.123 seconds).
-Test Case '-[HandyToolsTests.PlanKeepTests testNoPlanStartsFromSomethingElse]' started.
-Test Case '-[HandyToolsTests.PlanKeepTests testNoPlanStartsFromSomethingElse]' passed (8.364 seconds).
-Test Case '-[HandyToolsTests.PlanKeepTests testNothingIsSentUnasked]' started.
-Test Case '-[HandyToolsTests.PlanKeepTests testNothingIsSentUnasked]' passed (0.121 seconds).
-Test Case '-[HandyToolsTests.PlanKeepTests testNothingReadFromPapersOrPhotosMayLeaveThePhone]' started.
-Test Case '-[HandyToolsTests.PlanKeepTests testNothingReadFromPapersOrPhotosMayLeaveThePhone]' passed (1.782 seconds).
-Test Case '-[HandyToolsTests.PlanKeepTests testNothingRunsThatThePlanDoesntShow]' started.
-Test Case '-[HandyToolsTests.PlanKeepTests testNothingRunsThatThePlanDoesntShow]' passed (7.778 seconds).
-Test Case '-[HandyToolsTests.PlanKeepTests testPicturesBecomeTheSameFilesAsInTheirOwnTools]' started.
-2026-12-25 20:53:37.412006-0600 HandyTools[53356:2678931] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-Test Case '-[HandyToolsTests.PlanKeepTests testPicturesBecomeTheSameFilesAsInTheirOwnTools]' passed (11.956 seconds).
-Test Case '-[HandyToolsTests.PlanKeepTests testStepsLeaveNothingOut]' started.
-2026-12-25 20:54:00.315075-0600 HandyTools[53356:2677301] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-25 21:03:33.276324-0600 HandyTools[53356:2695024] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-25 21:03:33.276346-0600 HandyTools[53356:2695024] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-25 21:03:33.280366-0600 HandyTools[53356:2695024] [AQ]        LoudnessManager.mm:1673  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 21:03:33.280408-0600 HandyTools[53356:2695024] [AQ]        LoudnessManager.mm:1673  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 21:03:33.283350-0600 HandyTools[53356:2695024] [AQ]        LoudnessManager.mm:1673  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 21:03:33.283382-0600 HandyTools[53356:2695024] [AQ]        LoudnessManager.mm:1673  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 21:03:33.287344-0600 HandyTools[53356:2701409] [AQ]        LoudnessManager.mm:1673  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 21:03:33.287384-0600 HandyTools[53356:2701409] [AQ]        LoudnessManager.mm:1673  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 21:03:33.287442-0600 HandyTools[53356:2701409] [AQ]        LoudnessManager.mm:1673  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 21:03:33.287509-0600 HandyTools[53356:2701409] [AQ]        LoudnessManager.mm:1673  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 21:03:33.304738-0600 HandyTools[53356:2699243] [] <<<< FigExportCommmon >>>> signalled err=-12785 at <>:8088
+AUDIT| SPEED sound 10× slower: 40.000 long, loud from 19.960 to 40.000, should be 20.000 to 40.000
+AUDIT| SPEED sound 10× slower: 219 Hz of 220
+Test Case '-[HandyToolsTests.SpeedTests testSoundKeepsItsPitchAtEverySpeed]' passed (0.993 seconds).
+Test Case '-[HandyToolsTests.SpeedTests testSpecialPhotosAndVideosAreLeftAlone]' started.
+Test Case '-[HandyToolsTests.SpeedTests testSpecialPhotosAndVideosAreLeftAlone]' passed (0.049 seconds).
+Test Case '-[HandyToolsTests.SpeedTests testTheLookAtEveryPictureOnTenMinutes]' started.
+2026-12-25 21:03:33.401407-0600 HandyTools[53356:2695027] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-25 21:03:33.402027-0600 HandyTools[53356:2695027] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-25 21:03:36.467967-0600 HandyTools[53356:2689973] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-25 21:03:36.468018-0600 HandyTools[53356:2689973] [] (Fig) signalled err=-12900 at <>:1250
+DIAG| pictures opened: 18000 of ?, to the end
+2026-12-25 21:03:42.492755-0600 HandyTools[53356:2689973] [] <<<< FigExportCommmon >>>> signalled err=-12785 at <>:4048
+2026-12-25 21:03:42.493741-0600 HandyTools[53356:2689973] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-25 21:03:42.493959-0600 HandyTools[53356:2689973] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-25 21:03:42.494922-0600 HandyTools[53356:2689973] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-25 21:03:42.494960-0600 HandyTools[53356:2689973] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-25 21:03:42.495536-0600 HandyTools[53356:2689973] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-25 21:03:42.495563-0600 HandyTools[53356:2689973] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-25 21:03:42.495603-0600 HandyTools[53356:2689973] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-25 21:03:42.495627-0600 HandyTools[53356:2689973] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-25 21:03:42.500312-0600 HandyTools[53356:2689973] [AQ]        LoudnessManager.mm:1673  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 21:03:42.500369-0600 HandyTools[53356:2689973] [AQ]        LoudnessManager.mm:1673  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 21:03:42.503085-0600 HandyTools[53356:2689973] [AQ]        LoudnessManager.mm:1673  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 21:03:42.503119-0600 HandyTools[53356:2689973] [AQ]        LoudnessManager.mm:1673  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 21:03:42.507302-0600 HandyTools[53356:2701694] [AQ]        LoudnessManager.mm:1673  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 21:03:42.507343-0600 HandyTools[53356:2701694] [AQ]        LoudnessManager.mm:1673  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 21:03:42.507410-0600 HandyTools[53356:2701694] [AQ]        LoudnessManager.mm:1673  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 21:03:42.507465-0600 HandyTools[53356:2701694] [AQ]        LoudnessManager.mm:1673  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 21:03:42.509794-0600 HandyTools[53356:2689973] [] (Fig) signalled err=-12900 at <>:2705
