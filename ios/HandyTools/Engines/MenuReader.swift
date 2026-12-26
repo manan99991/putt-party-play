@@ -263,10 +263,10 @@ enum MenuReader {
     static func lineHeight(_ b: Box) -> CGFloat { max(b.rect.height - abs(b.slope) * b.rect.width, b.rect.height * 0.35) }
 
     /// Whether two pieces sit on the same printed row, following the row's slope across the gap between them.
-    static func sameRow(_ a: Box, _ b: Box) -> Bool {
+    static func sameRow(_ a: Box, _ b: Box, tol: CGFloat = 0.5) -> Bool {
         let slope = (a.slope + b.slope) / 2
         let expected = a.rect.midY + slope * (b.rect.midX - a.rect.midX)
-        return abs(expected - b.rect.midY) < 0.5 * max(lineHeight(a), lineHeight(b))
+        return abs(expected - b.rect.midY) < tol * max(lineHeight(a), lineHeight(b))
     }
 
     /// The menu as lines in reading order (Manan, 23 Nov: a five-screen Indian board came back as 8 "dishes").
@@ -295,7 +295,8 @@ enum MenuReader {
         // every dotted menu in 9 languages lost its prices). Pieces with no letter or digit carry nothing.
         var parts = boxes.filter { $0.text.contains { $0.isLetter || $0.isNumber } }.flatMap(splitPriceThenDish)
         let prices = parts.indices.filter { isPriceOnly(parts[$0].text) }.sorted { parts[$0].rect.minX < parts[$1].rect.minX }
-        for pi in prices where !parts[pi].text.isEmpty {
+        // Second look, a little looser, only for a price still alone and a dish still without one (26 Dec).
+        for tol: CGFloat in [0.5, 0.9] { for pi in prices where !parts[pi].text.isEmpty {
             let price = parts[pi]
             var best: (i: Int, gap: CGFloat)?
             for ni in parts.indices where ni != pi && !parts[ni].text.isEmpty && !isPriceOnly(parts[ni].text) {
@@ -304,9 +305,9 @@ enum MenuReader {
                 // A price set flush right across the page (dotted leaders the camera doesn't read) is far from its dish:
                 // 26 Dec, every dotted menu lost its prices at 0.3. Nothing may sit between them (checked below).
                 let reach: CGFloat = price.rect.maxX > 0.7 ? 0.85 : 0.3
-                guard gap > -0.02, gap < reach, sameRow(name, price) else { continue }
+                guard gap > -0.02, gap < reach, sameRow(name, price, tol: tol) else { continue }
                 // A dish that already has its price only takes a second one right beside it (Single / Family).
-                if splitPrice(name.text) != nil, gap > 0.06 { continue }
+                if splitPrice(name.text) != nil, gap > 0.06 || tol > 0.5 { continue }
                 // The row it lines up with best, then the nearest: on a tight board the rows are barely a line apart.
                 let slope = (name.slope + price.slope) / 2
                 let off = abs(name.rect.midY + slope * (price.rect.midX - name.rect.midX) - price.rect.midY) / max(lineHeight(name), lineHeight(price))
@@ -324,7 +325,7 @@ enum MenuReader {
             parts[b.i].text += " " + price.text.trimmingCharacters(in: .whitespaces)
             parts[b.i].rect = parts[b.i].rect.union(price.rect)
             parts[pi].text = ""
-        }
+        } }
         parts = parts.filter { !$0.text.isEmpty }
         if let cards = dishCards(parts) { return cards }
         return xyCut(parts).flatMap(rows)

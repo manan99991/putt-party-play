@@ -193,10 +193,10 @@ object MenuReader {
 
     fun lineHeight(b: Box): Double = max(b.rect.h - abs(b.slope) * b.rect.w, b.rect.h * 0.35)
 
-    fun sameRow(a: Box, b: Box): Boolean {
+    fun sameRow(a: Box, b: Box, tol: Double = 0.5): Boolean {
         val slope = (a.slope + b.slope) / 2
         val expected = a.rect.midY + slope * (b.rect.midX - a.rect.midX)
-        return abs(expected - b.rect.midY) < 0.5 * max(lineHeight(a), lineHeight(b))
+        return abs(expected - b.rect.midY) < tol * max(lineHeight(a), lineHeight(b))
     }
 
     fun splitPriceThenDish(b: Box): List<Box> {
@@ -217,7 +217,9 @@ object MenuReader {
         // Leader dots read as their own piece stopped a dish and its price pairing (26 Dec). No letter or digit, nothing to keep.
         var parts = boxes.filter { b -> b.text.any { it.isLetterOrDigit() } }.flatMap { splitPriceThenDish(it) }.map { it.copy() }.toMutableList()
         val prices = parts.indices.filter { isPriceOnly(parts[it].text) }.sortedBy { parts[it].rect.minX }
-        for (pi in prices) {
+        // Second look, a little looser, only for a price still alone and a dish still without one (26 Dec: one dish in a
+        // column of ten missed its price by a hair of the row).
+        for (tol in listOf(0.5, 0.9)) for (pi in prices) {
             if (parts[pi].text.isEmpty()) continue
             val price = parts[pi]
             var bestI = -1; var bestKey = Double.MAX_VALUE
@@ -227,8 +229,8 @@ object MenuReader {
                 val gap = price.rect.minX - name.rect.maxX
                 // A price set flush right (unread dotted leaders) is far from its dish (26 Dec). Nothing may sit between.
                 val reach = if (price.rect.maxX > 0.7) 0.85 else 0.3
-                if (gap <= -0.02 || gap >= reach || !sameRow(name, price)) continue
-                if (splitPrice(name.text) != null && gap > 0.06) continue
+                if (gap <= -0.02 || gap >= reach || !sameRow(name, price, tol)) continue
+                if (splitPrice(name.text) != null && (gap > 0.06 || tol > 0.5)) continue
                 val slope = (name.slope + price.slope) / 2
                 val off = abs(name.rect.midY + slope * (price.rect.midX - name.rect.midX) - price.rect.midY) / max(lineHeight(name), lineHeight(price))
                 val key = off + gap * 2
