@@ -33,7 +33,12 @@ final class MomentTableRuleTests: XCTestCase {
     }
 
     func testTheOthersOfferedAreApartDifferentAndWorthALook() {
-        let f = (0..<20).map { frame(Double($0) * 0.25, faces: 1, smile: $0 < 4 || ($0 > 12 && $0 < 15) ? 1 : 0, eyes: 1, thumb: $0 < 10 ? 50 : 200) }
+        // Split up: as one expression the compiler gave up type-checking it on the mini (quick look 51869037792).
+        let f = (0..<20).map { (i: Int) in
+            let smiling: Bool = i < 4 || (i > 12 && i < 15)
+            let thumb: UInt8 = i < 10 ? 50 : 200
+            return frame(Double(i) * 0.25, faces: 1, smile: smiling ? 1.0 : 0.0, eyes: 1, thumb: thumb)
+        }
         let m = MomentPick.pick(f, length: 5)
         XCTAssertGreaterThanOrEqual(m.count, 2)
         for a in m { for b in m where a != b { XCTAssertGreaterThanOrEqual(abs(a.t - b.t), 0.5) } }
