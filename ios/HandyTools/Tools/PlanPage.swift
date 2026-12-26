@@ -98,13 +98,13 @@ struct PlanPage: View {
     @ViewBuilder private func own(_ id: String, _ not: [String], _ near: [String], _ steps: Describe.Plan?) -> some View {
         // A tool that opens already set up (a backup every 30 days, receipts each evening) keeps that.
         let b = PlanCheck.builtIn(words).flatMap { $0.id == id ? $0 : nil } ?? PlanCheck.tool(id)
-        head(L(b.cannot ?? "Tenzy has a tool for this"))
+        head(L(b.cannot ?? "Based on what you asked, here's what Tenzy can do"))
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
             Text(L(b.name)).font(HandyFont.cardTitle).foregroundStyle(HandyColor.textPrimary).accessibilityIdentifier("builtin-name")
             Text(L(b.why)).font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading).cardStyle(padding: HandySpacing.s16)
-        if !not.isEmpty { PlanLines.left(not) }
+        if !not.isEmpty { PlanLines.left(not); TellDeveloper(asked: words, missing: not) }
         Button { if b.id == "audiomix" { AudioMixView.wanted = AudioMixView.speed(in: words) }; onOpen(b) } label: { Label(b.action.map { L($0) } ?? L("Open it"), systemImage: "arrow.right.circle.fill").frame(maxWidth: .infinity) }
             .primaryButton().accessibilityIdentifier("builtin-open")
         if let steps {
@@ -122,6 +122,7 @@ struct PlanPage: View {
         let here = given.isEmpty ? Array(NearTools.ranked(ask).map(\.0).filter { Self.label($0) != nil }.prefix(2)) : given
         if here.isEmpty, maybe == nil {
             head(L("Tenzy can't do that yet"))
+            TellDeveloper(asked: words, missing: cannot)
             Text(L("Say what you have (a photo, a PDF, a video, a recording, a link or some text) and what should happen to it.")).font(HandyFont.body)
                 .fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("plan-none")
         } else {
@@ -131,6 +132,7 @@ struct PlanPage: View {
                     .fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("plan-none")
             }
             NearestTools(ids: here, title: nil, open: open)
+            if !cannot.isEmpty { TellDeveloper(asked: words, missing: cannot) }
             if let maybe {
                 Text(L("Or steps that may help:")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 Button { said = .plan(maybe) } label: {
@@ -139,6 +141,18 @@ struct PlanPage: View {
             }
         }
         Button { dismiss() } label: { Text(L("Tell me more")).frame(maxWidth: .infinity) }.textButton().accessibilityIdentifier("plan-back")
+    }
+}
+
+/// What was asked for and isn't in Tenzy yet goes to the developer in one tap, so it can come in an update.
+struct TellDeveloper: View {
+    let asked: String
+    let missing: [String]
+    var body: some View {
+        let v = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
+        Button { if let u = Ask.tellDeveloper(asked, missing: missing, version: v) { UIApplication.shared.open(u) } } label: {
+            Label(L("Tell the developer"), systemImage: "envelope").frame(maxWidth: .infinity)
+        }.textButton().accessibilityIdentifier("plan-tell-dev")
     }
 }
 
@@ -202,7 +216,7 @@ private struct PlanLines: View {
         let lines = Describe.lines(c), nothing = c.steps.isEmpty && lines.allSatisfy { $0.what == .when }
         let problem = c.steps.isEmpty ? nil : c.problem(starting: c.startsWith ?? .image)
         let waits = c.steps.contains(where: Describe.waits)
-        head(plan.sure ? "Here's the plan" : "Is this what you meant?", "plan-page")
+        head(plan.sure ? "Based on what you asked, here's what Tenzy can do" : "Is this what you meant?", "plan-page")
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
             Text(L("This will:")).font(HandyFont.cardTitle).foregroundStyle(HandyColor.textPrimary).accessibilityAddTraits(.isHeader)
             if nothing { Text(L("Nothing is left to do. Tap “No, something else” to change it or say it another way.")).font(HandyFont.body).accessibilityIdentifier("plan-empty") }
@@ -214,6 +228,7 @@ private struct PlanLines: View {
         .frame(maxWidth: .infinity, alignment: .leading).cardStyle(padding: HandySpacing.s16)
         if !plan.not.isEmpty {
             Self.left(plan.not)
+            TellDeveloper(asked: asked, missing: plan.not)
             if let r = partOf, let name = PlanPage.label(r) {
                 Button { onOpen(r) } label: { Text(String(format: L("For that part, open “%@”."), name)) }.textButton().accessibilityIdentifier("plan-elsewhere")
             }

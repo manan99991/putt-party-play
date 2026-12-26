@@ -20,6 +20,18 @@ struct MedRemindersView: View {
     @State private var early: (med: Med, why: String)?
     @State private var timing: MedReport.Dose?
 
+    // In parts: GitHub's Macs gave up type-checking these inside the view (25 Dec).
+    private var laterFromText: String {
+        guard let d = store.laterFrom else { return "—" }
+        let day: String = d.formatted(Date.FormatStyle(locale: Localizer.shared.locale).weekday(.abbreviated))
+        return day + " " + d.saidTime
+    }
+    private var laterNote: String {
+        let head: String = L("iPhone keeps only 64 alerts for an app. Every alert rings at the exact time; the later ones are added each time Tenzy opens.")
+        if store.laterNames.isEmpty { return head }
+        return head + " " + L("Next without an alert:") + " " + store.laterNames.joined(separator: ", ") + "."
+    }
+
     var body: some View {
         ToolPage(title: "Medicine Reminders",
                  subtitle: "Reminders for every medicine, with a Taken button and a week view.",
@@ -35,9 +47,9 @@ struct MedRemindersView: View {
                 CareCard(store: store)
                 if store.droppedAlerts > 0 {
                     VStack(alignment: .leading, spacing: 4) {
-                        Label(String(format: L("Doses from %@ on won't alert until you open Tenzy."), store.laterFrom.map { "\($0.formatted(Date.FormatStyle(locale: Localizer.shared.locale).weekday(.abbreviated))) \($0.saidTime)" } ?? "—"), systemImage: "exclamationmark.triangle.fill")
+                        Label(String(format: L("Doses from %@ on won't alert until you open Tenzy."), laterFromText), systemImage: "exclamationmark.triangle.fill")
                             .font(HandyFont.bodyStrong).foregroundStyle(HandyColor.danger).fixedSize(horizontal: false, vertical: true)
-                        Text(L("iPhone keeps only 64 alerts for an app. Every alert rings at the exact time; the later ones are added each time Tenzy opens.") + (store.laterNames.isEmpty ? "" : " " + L("Next without an alert:") + " " + store.laterNames.joined(separator: ", ") + "."))
+                        Text(laterNote)
                             .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
                     }
                     .accessibilityElement(children: .combine).accessibilityIdentifier("med-later")

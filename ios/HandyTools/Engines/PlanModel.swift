@@ -48,7 +48,8 @@ enum PlanModel {
     /// 279 and 47 questions, at 4.6 seconds a time. So the model is asked only when the rules find nothing at all, never for longer than six seconds, and
     /// what it says is a suggestion under the closest tools ("Or steps that may help"), after the same checks as every plan, never the answer itself.
     static func said(_ ask: String) async -> Describe.Said {
-        let rules = Describe.read(ask)
+        // The same understanding as search (Ask): the rules, with Ask's first tool in front when it put a tool first.
+        let rules = await MainActor.run { Ask.understand(ask).shown }
         guard case .none(let cannot, let near, nil) = rules, isThere, !ask.trimmingCharacters(in: .whitespaces).isEmpty, !PlanReader.outside(PlanKeep.clean(ask)) else { return rules }
         // Apple's bigger model at the same time, when this build has it and the person allows it. A password in the words never leaves the phone.
         async let phone = plan(ask, by: .phone)

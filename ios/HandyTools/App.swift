@@ -28,6 +28,7 @@ struct TenzyApp: App {
         if Launch.uitest { FreezeWatch.shared.start() }   // the "no freeze" gate: records the worst main-thread stall for the UI test to read
         Diagnostics.shared.start()
         CrashReports.start()                 // iPhone's own crash and freeze reports, kept on the phone (Settings › Help)
+        SafetyReader.start()   // Tenzy's own reader for the safety check, at low priority: the word lists decide until it's there
         ToolNotifications.shared.install()   // so a tapped tool reminder opens that tool
         SmartAlerts.registerBackground()      // "tell me when…" checks, when iPhone grants a background refresh
         MemoryIndex.registerBackground()      // the photo index finishes overnight while the phone charges
@@ -376,11 +377,36 @@ enum SearchSynonyms {
 /// typos and words close in meaning. The older letter-match ranking only answers when meaning finds nothing
 /// (a part-typed word like "flas").
 @MainActor func searchTools(_ raw: String) -> [Tool] {
+    // A request (two words or more, or Japanese, Chinese, Hindi): the tools Ask understood, nothing that only shares a word (same as Android).
+    if let l = Ask.listed(raw, flows: []) {
+        var t = l.filter { $0.kind == .tool }.compactMap { h in TOOLS.first { $0.id == h.id } }
+        // One word: the tuned word list's own first answer is kept too ("medicine" -> Medicine reminders). Same as Android.
+        if raw.split(whereSeparator: { $0.isWhitespace }).count == 1, let w = wordSearchTools(raw).first, !t.contains(where: { $0.id == w.id }) { t.append(w) }
+        if !t.isEmpty { return t }
+    }
+    return wordSearchTools(raw)
+}
+
+/// One word, or nothing understood: meaning first, the tuned letter ranking for plain words.
+@MainActor func wordSearchTools(_ raw: String) -> [Tool] {
     let docs = TOOLS.map { t in
         MeaningSearch.Doc(id: t.id, kind: .tool, title: (HomeShelves.jobName(t.id) ?? t.name) + " " + t.name, body: t.blurb, keywords: t.keywords)
     }
-    let hits = MeaningSearch.rank(raw, docs: docs, synonyms: { SearchSynonyms.expand($0) }, related: { MeaningSearch.related($0) })
-    let letters = letterSearchTools(raw)
+    var hits = MeaningSearch.rank(raw, docs: docs, synonyms: { SearchSynonyms.expand($0) }, related: { MeaningSearch.related($0) })
+    // A whole sentence: only what answers it well is listed, not every tool sharing one word with it (1.2.71 listed "Watermark my ID" and "Hear the
+    // words in a photo" under Manan's receipts-to-Excel request). Half the best score or more. Same as Android.
+    let long = MeaningSearch.core(PlanReader.english(raw)).count >= 4
+    if long, let top = hits.first?.score { hits = hits.filter { $0.score >= top * 0.5 } }
+    let letters = long ? Array(letterSearchTools(raw).prefix(2)) : letterSearchTools(raw)
+    // A sentence ("make my video smaller for whatsapp", "puedo traducir este menú"): the one understanding Describe uses leads (Ask),
+    // so search and Describe name the same tool first. Plain words keep the tuned rankings below.
+    if MeaningSearch.core(PlanReader.english(raw)).count >= 2 {
+        let lead = Ask.order(raw).prefix(1).compactMap { id in TOOLS.first { $0.id == id } }
+        if !lead.isEmpty {
+            let rest = (hits.compactMap { h in TOOLS.first { $0.id == h.id } } + letters).filter { t in !lead.contains { $0.id == t.id } }
+            var seen = Set<String>(); return (lead + rest).filter { seen.insert($0.id).inserted }
+        }
+    }
     if hits.isEmpty { return letters }
     // One plain word ("pdf", "hum"): the letter ranking is tuned tool by tool, so it leads and meaning adds the rest.
     if MeaningSearch.core(raw).count <= 1, !letters.isEmpty {
@@ -1018,8 +1044,11 @@ struct SearchField: View {
 struct SearchResults: View {
     let query: String
     private let cols = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
+    /// The full list once typing pauses (Ask reads the request); until then the quick word list, so a keystroke never waits.
+    @State private var full: (String, [Tool])?
     var body: some View {
-        let results = searchTools(query)
+        let results = full.flatMap { $0.0 == query ? $0.1 : nil } ?? wordSearchTools(query)
+        Group {
         ScrollView {
             if results.isEmpty {
                 VStack(spacing: HandySpacing.s8) {
@@ -1037,6 +1066,8 @@ struct SearchResults: View {
             }
         }
         .scrollDismissesKeyboard(.immediately)
+        }
+        .task(id: query) { full = nil; try? await Task.sleep(nanoseconds: 220_000_000); if !Task.isCancelled { full = (query, searchTools(query)) } }
     }
 }
 

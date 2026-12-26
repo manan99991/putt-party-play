@@ -1987,7 +1987,11 @@ struct BuilderView: View {
         let flowDocs = flows.map { c in
             MeaningSearch.Doc(id: c.id, kind: .flow, title: c.name, body: c.about + " " + c.steps.map { $0.block.title + " " + $0.block.does }.joined(separator: " "), keywords: flowKeywords(c))
         }
-        let hits = MeaningSearch.rank(q, docs: toolDocs + flowDocs, synonyms: { SearchSynonyms.expand($0) }, related: { MeaningSearch.related($0) })
+        var hits = MeaningSearch.rank(q, docs: toolDocs + flowDocs, synonyms: { SearchSynonyms.expand($0) }, related: { MeaningSearch.related($0) })
+        // A whole sentence (Manan, 25 Dec: a receipts-to-Excel request listed "Watermark my ID" and "Hear the words in a photo"): what Ask understood
+        // leads (a ready-made tool that is exactly those steps first), then only matches scoring half the best or more. Same as Android's HomeSearch.
+        // A request: what Ask understood is the list (same as Android's HomeSearch); one word keeps the meaning search.
+        if let l = Ask.listed(q, flows: flows) { hits = l }
         var seen: Set<String> = [], out: [MeaningSearch.Hit] = []
         for h in hits {
             // 11 Dec, "sticker": "Make a sticker" and the ready-made "Turn a photo into a sticker" both showed. A ready-made
@@ -2075,7 +2079,7 @@ struct BuilderView: View {
         }
         if w.want == .ask, w.answer != nil { planning = false; return }
         Task {
-            let said = await PlanModel.said(request)
+            let said = await Ask.judged(request, await PlanModel.said(request))
             await MainActor.run { planning = false; planned = Planned(ask: request, said: said) }
         }
     }

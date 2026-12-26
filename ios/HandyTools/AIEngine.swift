@@ -130,7 +130,8 @@ enum AIEngine {
     /// a test build: asked without Apple's permission in the signature, it stops the app.
     @available(iOS 26.0, *)
     static func cloudSession(instructions: String) -> LanguageModelSession? {
-        #if TENZY_PCC
+        // Apple's cloud model is only in Xcode 27's SDK (Swift 6.4): an older Xcode builds without it.
+        #if TENZY_PCC && compiler(>=6.4)
         #if targetEnvironment(simulator) || DEBUG
         let here = false
         #else
