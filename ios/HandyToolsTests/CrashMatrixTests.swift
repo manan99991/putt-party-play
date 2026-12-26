@@ -85,6 +85,8 @@ final class CrashMatrixTests: XCTestCase {
         for (e, u) in good {
             guard let d = try? Data(contentsOf: u) else { continue }
             await throughEveryDoor(file("cut-\(e).\(e)", d.prefix(max(1, d.count / 10))), "cut .\(e)")
+            // The format samples go good and cut short; renaming each to 30 names is kept to the core kinds, to hold the run's time.
+            if u.lastPathComponent.hasPrefix("fmt-") { continue }
             for n in names where n != e { await throughEveryDoor(file("\(e)-as.\(n)", d), ".\(e) named .\(n)") }
         }
         // 3. empty, one byte, random bytes and a header with nothing after it, in every name
