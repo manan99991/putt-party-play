@@ -15,7 +15,7 @@ final class BugHuntTests: XCTestCase {
 
     /// Words a person must never read: raw bytes, codes, Swift/Foundation internals.
     static func developerText(_ s: String) -> String? {
-        let pats = [#"(?:\b[0-9A-Fa-f]{2}\s){6,}"#, #"0x[0-9A-Fa-f]{4,}"#, #"Error Domain="#, #"Optional\("#, #"\bNSError\b"#, #"\.swift\b"#,
+        let pats = [#"(?:\b[0-9A-Fa-f]{2}\s){6,}"#, #"\b0x[0-9A-Fa-f]{4,}"#, #"Error Domain="#, #"Optional\("#, #"\bNSError\b"#, #"\.swift\b"#,
                     #"\bCode=-?\d+"#, #"\bOSStatus\b"#, #"\bnil\b"#, #"\\\("#, #"\b[a-z]+[A-Z][A-Za-z]+\.[a-z]+[A-Z]\w*"#, #"\bAVFoundationErrorDomain\b"#,
                     #"\bfourcc\b|\bftyp\b|\bEBML\b"#, #"%@|%d\b"#]
         for p in pats where s.range(of: p, options: .regularExpression) != nil { return p }

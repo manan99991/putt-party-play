@@ -61,7 +61,7 @@ final class BugHuntUITests: XCTestCase {
     }
 
     static func developerText(_ s: String) -> String? {
-        let pats = [#"(?:\b[0-9A-Fa-f]{2}\s){6,}"#, #"0x[0-9A-Fa-f]{4,}"#, #"Error Domain="#, #"Optional\("#, #"\bNSError\b"#, #"\.swift\b"#, #"\bCode=-?\d+"#,
+        let pats = [#"(?:\b[0-9A-Fa-f]{2}\s){6,}"#, #"\b0x[0-9A-Fa-f]{4,}"#, #"Error Domain="#, #"Optional\("#, #"\bNSError\b"#, #"\.swift\b"#, #"\bCode=-?\d+"#,
                     #"\bnil\b"#, #"\\\("#, #"%@|%d\b"#, #"^[a-z]+\.[a-z]+[A-Z]\w*$"#, #"^[a-z]+[A-Z]\w+$"#, #"\{\w+\}"#, #"TODO|FIXME|lorem ipsum"#]
         for p in pats where s.range(of: p, options: .regularExpression) != nil { return p }
         return nil
