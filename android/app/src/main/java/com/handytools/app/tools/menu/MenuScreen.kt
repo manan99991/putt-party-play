@@ -221,7 +221,7 @@ fun MenuScreen() {
             if (pages.isEmpty()) s.error = t("Couldn't open that photo.") else { picks = emptyList(); s.read(ctx, pages) }
         }
     }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(6)) { load(it) }
+    val picker = com.handytools.app.ui.rememberTenzyPicker(6) { load(it) }
     val camera = rememberCamera { load(listOf(it)) }
     val pdf = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { u ->
         if (u != null) scope.launch {
