@@ -46,8 +46,7 @@ object MemoryEngine {
         val raw = ctx.getSharedPreferences(PREF, Context.MODE_PRIVATE).getString(KEY, null) ?: return emptyList()
         return runCatching {
             val arr = JSONArray(raw)
-            (0 until arr.length()).map { i ->
-                val o = arr.getJSONObject(i)
+            com.handytools.app.data.SafeStore.each(arr) { o ->
                 val labs = o.optJSONArray("labels")?.let { la -> (0 until la.length()).map { j -> la.getJSONObject(j).let { MemLabel(it.getString("t"), it.getDouble("c").toFloat()) } } } ?: emptyList()
                 MemEntry(o.getLong("id"), o.getLong("date"), o.getString("text"), labs, o.optBoolean("video", false))
             }

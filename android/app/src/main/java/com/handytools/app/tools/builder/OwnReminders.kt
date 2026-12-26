@@ -79,8 +79,7 @@ object OwnReminders {
         val raw = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, null) ?: return emptyList()
         return runCatching {
             val a = JSONArray(raw)
-            (0 until a.length()).map { i ->
-                val o = a.getJSONObject(i)
+            com.handytools.app.data.SafeStore.each(a) { o ->
                 val days = o.optJSONArray("days")?.let { d -> (0 until d.length()).map { d.getInt(it) } } ?: emptyList()
                 Reminder(o.getString("id"), o.getString("text"), o.optBoolean("once"), if (o.has("at")) o.getLong("at") else null,
                     Schedule(o.optInt("hour", 9), o.optInt("minute", 0), days), o.optString("route", "builder"))

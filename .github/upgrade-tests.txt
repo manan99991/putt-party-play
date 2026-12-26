@@ -76,3 +76,4 @@ HandyToolsUITests/FreshEyesUITests
 HandyToolsTests/PlanOppositesTests
 HandyToolsTests/DiaryUpgradeTests
 HandyToolsTests/DiarySafetyTests
+HandyToolsTests/DataUpgradeTests

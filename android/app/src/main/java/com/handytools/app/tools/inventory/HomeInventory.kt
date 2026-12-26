@@ -47,8 +47,7 @@ object HomeInventory {
 
     fun load(ctx: Context): List<Item> = runCatching {
         val a = JSONArray(list(ctx).readText())
-        (0 until a.length()).map { k ->
-            val o = a.getJSONObject(k)
+        com.handytools.app.data.SafeStore.each(a) { o ->
             Item(o.getString("id"), o.getString("room"), o.getString("name"), if (o.has("value")) o.getDouble("value") else null,
                 o.getString("photo"), o.optString("serial"), o.optLong("added"))
         }

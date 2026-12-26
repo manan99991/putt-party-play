@@ -100,8 +100,7 @@ object PlannerStore {
         loaded = true
         entries = runCatching {
             val a = JSONArray(file(ctx).readText())
-            (0 until a.length()).map { i ->
-                val o = a.getJSONObject(i)
+            com.handytools.app.data.SafeStore.each(a) { o ->
                 Entry(o.getString("id"), o.getString("text"), o.optString("list"), o.optBoolean("done"),
                     o.optString("due").takeIf { it.isNotEmpty() }?.let { LocalDateTime.parse(it) }, o.optBoolean("hasTime"),
                     o.optString("person").takeIf { it.isNotEmpty() }, o.optString("place"), o.optBoolean("isEvent"), o.optString("source"))

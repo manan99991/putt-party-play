@@ -27,4 +27,15 @@ object SafeStore {
 
     /** The newest copy kept before the last change, for a reader that found the file unreadable. */
     fun previous(f: File): String? = listOf(".prev1", ".prev2").map { File(f.path + it) }.firstOrNull { it.exists() }?.readText()
+
+    /** A saved list kept in settings: the value as it was stays under "<key>.prev1" whenever it changes. */
+    fun putPrefs(p: android.content.SharedPreferences, key: String, text: String) {
+        val now = p.getString(key, null)
+        if (now == text) return
+        p.edit().apply { if (!now.isNullOrBlank() && now != "[]") putString("$key.prev1", now) }.putString(key, text).apply()
+    }
+
+    /** Each item read on its own: one that can't be read is skipped, never the whole list. */
+    inline fun <T> each(a: org.json.JSONArray, read: (org.json.JSONObject) -> T): List<T> =
+        (0 until a.length()).mapNotNull { i -> a.optJSONObject(i)?.let { o -> runCatching { read(o) }.getOrNull() } }
 }

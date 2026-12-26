@@ -29,8 +29,7 @@ object ReceiptStore {
         if (!f.exists()) return emptyList()
         return try {
             val arr = JSONArray(f.readText())
-            (0 until arr.length()).map { i ->
-                val o = arr.getJSONObject(i)
+            com.handytools.app.data.SafeStore.each(arr) { o ->
                 val items = o.optJSONArray("items")?.let { a -> (0 until a.length()).map { a.getString(it) } } ?: emptyList()
                 Receipt(
                     o.getLong("id"), o.getString("merchant"), o.getString("total"),

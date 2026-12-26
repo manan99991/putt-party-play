@@ -22,9 +22,9 @@ object MedStore {
 
     fun load(ctx: Context): Pair<List<Med>, List<DoseLog>> = runCatching {
         val o = JSONObject(file(ctx).readText())
-        val meds = MedCodec.meds(o.getJSONArray("meds"))
-        val log = o.getJSONArray("log").let { a -> (0 until a.length()).map { i -> a.getJSONObject(i).let {
-            DoseLog(it.getString("med"), it.getLong("at"), if (it.has("taken")) it.getLong("taken") else null) } } }
+        val meds = MedCodec.meds(o.optJSONArray("meds") ?: org.json.JSONArray())
+        val log = com.handytools.app.data.SafeStore.each(o.optJSONArray("log") ?: org.json.JSONArray()) {
+            DoseLog(it.getString("med"), it.getLong("at"), if (it.has("taken")) it.getLong("taken") else null) }
         meds to log
     }.getOrDefault(emptyList<Med>() to emptyList())
 
@@ -93,8 +93,7 @@ object MedCodec {
         }
     }
 
-    fun meds(a: JSONArray): List<Med> = (0 until a.length()).map { i ->
-        val o = a.getJSONObject(i)
+    fun meds(a: JSONArray): List<Med> = com.handytools.app.data.SafeStore.each(a) { o ->
         val t = o.optJSONArray("times") ?: JSONArray()
         val w = o.optJSONArray("weekdays") ?: JSONArray()
         Med(

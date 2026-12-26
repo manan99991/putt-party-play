@@ -21,6 +21,8 @@ class HandyApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        // 26 Dec: before anything reads saved data, a new version keeps a copy of it and runs its migrations (DataGuard).
+        com.handytools.app.data.DataGuard.onLaunch(this)
         instance = this
         // Load UI translations before any screen renders (small file; falls back to English on any error).
         I18n.load(this)

@@ -62,8 +62,7 @@ object AppBin {
     fun all(ctx: Context, now: Long = System.currentTimeMillis(), purge: Boolean = true): List<Entry> {
         val list = runCatching {
             val a = JSONArray(index(ctx).readText())
-            (0 until a.length()).map { i ->
-                val o = a.getJSONObject(i)
+            com.handytools.app.data.SafeStore.each(a) { o ->
                 val fo = o.optJSONObject("files") ?: JSONObject()
                 Entry(o.getString("id"), o.getString("kind"), o.getString("title"), o.getLong("date"), o.optString("store"),
                       o.optString("idKey", "id"), o.optString("item", "{}"), fo.keys().asSequence().associateWith { fo.getString(it) })

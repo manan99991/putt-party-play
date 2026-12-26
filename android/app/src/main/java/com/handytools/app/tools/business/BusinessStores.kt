@@ -19,7 +19,7 @@ object MileageStore {
 
     fun load(ctx: Context): List<Mileage.Trip> = runCatching {
         val a = JSONArray(file(ctx).readText())
-        (0 until a.length()).map { a.getJSONObject(it) }.map { o ->
+        com.handytools.app.data.SafeStore.each(a) { o ->
             Mileage.Trip(o.getString("id"), o.getLong("date"), o.optString("from"), o.optString("to"), o.optString("why"), o.getDouble("miles"),
                 o.optBoolean("roundTrip"), runCatching { Mileage.Purpose.valueOf(o.optString("purpose")) }.getOrDefault(Mileage.Purpose.BUSINESS))
         }.sortedByDescending { it.date }
@@ -55,7 +55,7 @@ object PriceListStore {
 
     fun load(ctx: Context): List<PriceList.Item> = runCatching {
         val a = JSONArray(file(ctx).readText())
-        (0 until a.length()).map { a.getJSONObject(it) }.map { PriceList.Item(it.getString("id"), it.getString("name"), it.getDouble("price"), it.optString("unit")) }
+        com.handytools.app.data.SafeStore.each(a) { PriceList.Item(it.getString("id"), it.getString("name"), it.getDouble("price"), it.optString("unit")) }
     }.getOrDefault(emptyList())
 
     fun save(ctx: Context, items: List<PriceList.Item>) {

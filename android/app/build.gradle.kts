@@ -47,7 +47,11 @@ android {
         }
     }
     // The Video Studio's face models (repo models/face, Apache 2.0) ship as assets under face/, uncompressed so LiteRT can map them.
-    sourceSets { getByName("main") { assets.srcDirs("src/main/assets", "../../models") } }
+    sourceSets {
+        getByName("main") { assets.srcDirs("src/main/assets", "../../models") }
+        // Room schemas for MigrationTestHelper (26 Dec: no saved thing lost on an update)
+        getByName("androidTest") { assets.srcDirs("$projectDir/schemas") }
+    }
     androidResources { noCompress += "tflite" }
 
     buildTypes {
@@ -78,6 +82,7 @@ dependencies {
     implementation("com.google.ai.edge.litert:litert:1.0.1")
     testImplementation("junit:junit:4.13.2")
     androidTestImplementation("androidx.test:runner:1.6.2")
+    androidTestImplementation("androidx.room:room-testing:2.6.1")
     androidTestImplementation("androidx.test.ext:junit:1.2.1")
     androidTestImplementation("junit:junit:4.13.2")
     // 14 Dec: the file-opening tests read the screen as a person sees it (every way a file comes in).

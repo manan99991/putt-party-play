@@ -43,7 +43,7 @@ object PageWatcher {
 
     fun load(ctx: Context): List<PageWatch> = runCatching {
         val a = JSONArray(prefs(ctx).getString("pages", "[]"))
-        (0 until a.length()).map { a.getJSONObject(it) }.map { o ->
+        com.handytools.app.data.SafeStore.each(a) { o ->
             val w = o.getJSONObject("watch"); val m = o.optJSONObject("memory") ?: JSONObject()
             PageWatch(o.getString("id"), o.getString("name"), o.getString("url"),
                 Watch(runCatching { Condition.valueOf(w.getString("condition")) }.getOrDefault(Condition.BELOW), w.optDouble("value", 0.0), w.optString("near")),
@@ -61,7 +61,7 @@ object PageWatcher {
                 .put("memory", JSONObject().apply { p.memory.last?.let { put("last", it) }; put("armed", p.memory.armed); p.memory.fired?.let { put("fired", it) } })
                 .apply { p.lastChecked?.let { put("checked", it) }; p.lastValue?.let { put("value", it) }; p.problem?.let { put("problem", it) }; p.etag?.let { put("etag", it) } })
         }
-        prefs(ctx).edit().putString("pages", a.toString()).apply()
+        com.handytools.app.data.SafeStore.putPrefs(prefs(ctx), "pages", a.toString())
         schedule(ctx, pages.isNotEmpty())
     }
 

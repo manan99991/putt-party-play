@@ -69,8 +69,7 @@ object InvoiceStore {
 
     fun load(ctx: Context): List<InvoiceLogic.Doc> = runCatching {
         val a = JSONArray(file(ctx).readText())
-        (0 until a.length()).map { i ->
-            val o = a.getJSONObject(i)
+        com.handytools.app.data.SafeStore.each(a) { o ->
             val ls = o.getJSONArray("lines")
             InvoiceLogic.Doc(
                 id = o.getString("id"), kind = InvoiceLogic.Kind.valueOf(o.getString("kind")), number = o.getString("number"),

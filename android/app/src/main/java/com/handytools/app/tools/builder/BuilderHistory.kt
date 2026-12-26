@@ -58,8 +58,7 @@ object RunHistory {
 
     fun all(ctx: Context): List<HistoryItem> = runCatching {
         val a = JSONArray(index(ctx).readText())
-        (0 until a.length()).map { i ->
-            val o = a.getJSONObject(i)
+        com.handytools.app.data.SafeStore.each(a) { o ->
             val f = o.optJSONArray("files")
             HistoryItem(o.getString("id"), o.optString("tool", "Tool"), o.optLong("when", 0L),
                 if (f == null) emptyList() else (0 until f.length()).map { f.getString(it) }, if (o.has("text")) o.getString("text") else null)

@@ -156,11 +156,11 @@ object WalletStore {
     private fun prefs(ctx: Context) = ctx.getSharedPreferences("wallet", 0)
     fun load(ctx: Context): List<Card> = runCatching {
         val arr = JSONArray(prefs(ctx).getString("cards", "[]"))
-        (0 until arr.length()).map { val o = arr.getJSONObject(it); Card(o.getString("name"), o.getString("code"), o.getBoolean("qr")) }
+        com.handytools.app.data.SafeStore.each(arr) { o -> Card(o.getString("name"), o.getString("code"), o.getBoolean("qr")) }
     }.getOrDefault(emptyList())
     fun save(ctx: Context, cards: List<Card>) {
         val arr = JSONArray()
         cards.forEach { arr.put(JSONObject().put("name", it.name).put("code", it.code).put("qr", it.qr)) }
-        prefs(ctx).edit().putString("cards", arr.toString()).apply()
+        com.handytools.app.data.SafeStore.putPrefs(prefs(ctx), "cards", arr.toString())
     }
 }

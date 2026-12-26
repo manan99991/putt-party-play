@@ -13,6 +13,9 @@ The rule, for every store on both platforms:
 - Data lives in Application Support / filesDir (backed up, never in Caches).
 - Android Room: exportSchema = true, schemas committed, no fallbackToDestructiveMigration; a version bump needs a Migration and a MigrationTestHelper test.
 - Upgrade tests seed exact data from earlier releases (DiaryUpgradeTests: 1.2.69 shapes and keys) and run in every build check; a red one blocks the ship.
+- Every new app version first copies every store (files, settings, databases) to Backups/<old version> (DataGuard, iOS and Android; last 2 kept), then runs each store's migration chain step by step; a failed step leaves the store and retries next launch.
+- A saved struct never gains a non-optional field without its own init(from:): .github/store-shapes/<release>.json snapshots every released shape and store-shapes.py fails the check otherwise. Snapshot each release: `python3 .github/tools/store-shapes.py snap <version> <commit>`.
+- No key iOS deletes with the passcode (no WhenPasscodeSet): the vault key now lives after-first-unlock, this device only, behind Face ID/passcode; the old item is kept.
 Enforced by .github/tools/lessons-check.sh (rule 0 block).
 
 Each line: what failed, why, the rule now (and the check that enforces it).
