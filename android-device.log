@@ -1,122 +1,41 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.OldKindsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.MenuLanguagesOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: numtests=1
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.OldKindsOnDeviceTest:
-INSTRUMENTATION_STATUS: test=theirPagesSayWhatTheyAre
+com.handytools.app.MenuLanguagesOnDeviceTest:
+INSTRUMENTATION_STATUS: test=menusInNineLanguagesAreRead
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.OldKindsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.MenuLanguagesOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=theirPagesSayWhatTheyAre
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.OldKindsOnDeviceTest
-INSTRUMENTATION_STATUS: current=2
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: menus read under 80%: [menu-ja-photo.jpg 7/10, menu-ru-photo.jpg 0/10, menu-th-flat.jpg 0/10, menu-th-photo.jpg 2/10, menu-zh-Hans-flat.jpg 6/10, menu-zh-Hant-photo.jpg 3/10]
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.MenuLanguagesOnDeviceTest.menusInNineLanguagesAreRead(MenuLanguagesOnDeviceTest.kt:51)
+
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=soundThePhoneCantPlayBecomesAnM4a
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.OldKindsOnDeviceTest
-INSTRUMENTATION_STATUS: current=2
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=soundThePhoneCantPlayBecomesAnM4a
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.OldKindsOnDeviceTest
-INSTRUMENTATION_STATUS: current=3
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=readableFilesAreNeverCalledDamaged
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.OldKindsOnDeviceTest
-INSTRUMENTATION_STATUS: current=3
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=readableFilesAreNeverCalledDamaged
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.OldKindsOnDeviceTest
-INSTRUMENTATION_STATUS: current=4
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=oldWordAndExcelAreRead
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.OldKindsOnDeviceTest
-INSTRUMENTATION_STATUS: current=4
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=oldWordAndExcelAreRead
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.OldKindsOnDeviceTest
-INSTRUMENTATION_STATUS: current=5
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=tiffAndDngOpenAsPhotos
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.OldKindsOnDeviceTest
-INSTRUMENTATION_STATUS: current=5
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=tiffAndDngOpenAsPhotos
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ScreensSteadyOnDeviceTest
-INSTRUMENTATION_STATUS: current=6
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stream=
-com.handytools.app.ScreensSteadyOnDeviceTest:
-INSTRUMENTATION_STATUS: test=sizesStayPutDarkBiggestText
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ScreensSteadyOnDeviceTest
-INSTRUMENTATION_STATUS: current=6
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=sizesStayPutDarkBiggestText
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ScreensSteadyOnDeviceTest
-INSTRUMENTATION_STATUS: current=7
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=randomTapsNeverFreezeTheScreen
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ScreensSteadyOnDeviceTest
-INSTRUMENTATION_STATUS: current=7
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=randomTapsNeverFreezeTheScreen
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ScreensSteadyOnDeviceTest
-INSTRUMENTATION_STATUS: current=8
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=sizesStayPut
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ScreensSteadyOnDeviceTest
-INSTRUMENTATION_STATUS: current=8
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=sizesStayPut
-INSTRUMENTATION_STATUS_CODE: 0
+Error in menusInNineLanguagesAreRead(com.handytools.app.MenuLanguagesOnDeviceTest):
+java.lang.AssertionError: menus read under 80%: [menu-ja-photo.jpg 7/10, menu-ru-photo.jpg 0/10, menu-th-flat.jpg 0/10, menu-th-photo.jpg 2/10, menu-zh-Hans-flat.jpg 6/10, menu-zh-Hant-photo.jpg 3/10]
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.MenuLanguagesOnDeviceTest.menusInNineLanguagesAreRead(MenuLanguagesOnDeviceTest.kt:51)
+
+INSTRUMENTATION_STATUS: test=menusInNineLanguagesAreRead
+INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_RESULT: stream=
 
-Time: 634.102
+Time: 506.308
+There was 1 failure:
+1) menusInNineLanguagesAreRead(com.handytools.app.MenuLanguagesOnDeviceTest)
+java.lang.AssertionError: menus read under 80%: [menu-ja-photo.jpg 7/10, menu-ru-photo.jpg 0/10, menu-th-flat.jpg 0/10, menu-th-photo.jpg 2/10, menu-zh-Hans-flat.jpg 6/10, menu-zh-Hant-photo.jpg 3/10]
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.MenuLanguagesOnDeviceTest.menusInNineLanguagesAreRead(MenuLanguagesOnDeviceTest.kt:51)
 
-OK (8 tests)
+FAILURES!!!
+Tests run: 1,  Failures: 1
 
 
 INSTRUMENTATION_CODE: -1
