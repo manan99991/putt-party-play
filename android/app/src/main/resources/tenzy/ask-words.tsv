@@ -1,0 +1,635 @@
+polite	\bi(?:'ve| have) been meaning to [a-z ]{0,40}?(?:for ages|for a while|forever)	
+polite	\b(?:and |but )?i'm not (?:very |that )?good with (?:phones|tech|technology|computers)	
+polite	\bif that makes sense	
+polite	\b(?:but )?basically	
+polite	^ *so 	
+polite	^ *um+ 	
+polite	^ *uh+ 	
+polite	\bhey tenzy,?	
+polite	^ *ok(?:ay)? so 	
+polite	\bi (?:want|need|would like|'d like) to 	
+polite	\bhelp me 	
+polite	\bcan you 	
+polite	\bcould you 	
+polite	\bwould you 	
+polite	\bcould you please	
+polite	\bcan you please	
+polite	\bwould you please	
+polite	\bplease	
+polite	\bkindly	
+polite	\bpor favor	
+polite	\bs'il (?:te|vous) pla[iî]t	
+polite	\bbitte	
+polite	\bper favore	
+polite	\bkripya	
+polite	कृपया	
+polite	お願い(?:します)?、?	
+polite	请	
+es	mi|mis|una|unos|del|el|los|las|hacer|haz|quiero|esta|este|por|para|con	
+fr	mon|ma|mes|une|du|le|la|les|faire|fais|je|ce|cette|pour|avec	
+de	mein|meine|ein|eine|der|die|das|und|ich|mir|mich|bitte|mit|f[uü]r	
+it	mio|mia|miei|una|il|della|dello|fare|fammi|che|questo|questa|per|con	
+pt	meu|minha|meus|uma|do|da|dos|fazer|faça|voc[eê]|n[aã]o|este|esta|para|com	
+es	poner contraseña|proteger con contraseña	put a password on
+es	recorda\w*|recu[eé]rda\w*	remember
+es	encend\w*|enciende	turn on
+es	v[ií]deos?|clips?	video
+es	fotos?|im[aá]gen(?:es)?|fotograf[ií]as?	photo
+es	pdfs?	pdf
+es	documentos?|papel(?:es)?	document
+es	grabaci[oó]n(?:es)?|audio	recording
+es	canci[oó]n(?:es)?	song
+es	fondo	background
+es	caras?|rostros?	faces
+es	ubicaci[oó]n	location
+es	contraseña|clave	password
+es	firma\w*	sign
+es	escane\w*	scan
+es	recort\w*|cort\w*	trim
+es	principio|inicio	start
+es	sonido|audio	sound
+es	silenci\w*	mute
+es	comprim\w*|reduc\w*|m[aá]s pequeñ\w*|tamaño	smaller
+es	mejor\w*|calidad|n[ií]tid\w*	improve quality
+es	pasaporte	passport photo
+es	pegatinas?|stickers?	sticker
+es	memes?	meme
+es	collage	collage
+es	ocult\w*|tap\w*|difumin\w*	hide
+es	convert\w*|pas\w* a	convert
+es	traduc\w*|traducir	translate
+es	men[uú]|carta	menu
+es	cartel(?:es)?|letreros?	sign board
+es	en voz alta|le\w* en voz alta	read aloud
+es	letra pequeña|letras? peque\w*	small print
+es	ampli\w*|agrand\w*	magnify
+es	nota de voz|notas de voz	voice memo
+es	texto	text
+es	reuni[oó]n(?:es)?	meeting
+es	resumen	summary
+es	ruido	noise
+es	tono de llamada|tono	ringtone
+es	voz	voice
+es	robot	robot
+es	estafa|fraude|timo	scam
+es	enlace|link	link
+es	c[oó]digo qr|qr	qr code
+es	wifi	wifi
+es	cuenta|factura	bill
+es	divid\w*|repart\w*	split
+es	recibos?|tickets?	receipts
+es	gastos	expenses
+es	hoja|excel|tabla	spreadsheet table
+es	tarjeta de visita	business card
+es	contactos	contacts
+es	almacenamiento|espacio|memoria	storage
+es	lleno	full
+es	capturas?(?: de pantalla)?	screenshots
+es	un\w* en una imagen larga|imagen larga	one long picture
+es	m[uú]sica	music
+es	planta	plant
+es	aparqu\w*|estacion\w*|coche	remember where I parked
+es	linterna	torch
+es	barat\w*|precio	cheaper price
+es	zip	zip
+es	privad\w*	private
+es	formulario	form
+es	rellen\w*	fill in
+es	datos bancarios	bank details
+es	tach\w*	black out
+es	ortograf[ií]a	spelling
+es	corregir|corrige	fix
+es	decid\w*|opciones	help me decide weigh options
+es	med\w* (?:esta|la) habitaci[oó]n|medir	measure
+es	gif	gif
+es	p[aá]gina	page
+es	borr\w*|elimin\w*|quit\w*	remove
+fr	mettre un mot de passe|prot[eé]ger par mot de passe	put a password on
+fr	rappel\w*|souvien\w*	remember
+fr	allum\w*	turn on
+fr	vid[eé]os?|clips?	video
+fr	photos?|images?	photo
+fr	pdfs?	pdf
+fr	documents?	document
+fr	enregistrements?|audio	recording
+fr	chansons?	song
+fr	arri[eè]re-plan|fond	background
+fr	visages?	faces
+fr	localisation|position	location
+fr	mot de passe	password
+fr	sign\w*	sign
+fr	scann\w*|num[eé]ris\w*	scan
+fr	coup\w*|rogn\w*	trim
+fr	d[eé]but	start
+fr	son	sound
+fr	muet	mute
+fr	compress\w*|r[eé]dui\w*|taille|plus petit\w*	smaller
+fr	am[eé]lior\w*|qualit[eé]	improve quality
+fr	photo d'identit[eé]|passeport	passport photo
+fr	autocollants?|stickers?	sticker
+fr	m[eè]mes?	meme
+fr	collage	collage
+fr	cach(?:e|er|ez|é|ent)\w*|flout\w*|masqu\w*	hide
+fr	convert\w*	convert
+fr	tradui\w*	translate
+fr	menu|carte	menu
+fr	panneaux?|pancartes?	sign board
+fr	[aà] voix haute	read aloud
+fr	petits caract[eè]res	small print
+fr	agrandi\w*|zoom\w*	magnify
+fr	note vocale|notes vocales|m[eé]mo vocal	voice memo
+fr	texte	text
+fr	transcri\w*	transcribe
+fr	r[eé]union	meeting
+fr	r[eé]sum[eé]	summary
+fr	bruit	noise
+fr	sonnerie	ringtone
+fr	voix	voice
+fr	robot	robot
+fr	arnaque|escroquerie	scam
+fr	lien	link
+fr	code qr|qr	qr code
+fr	wifi	wifi
+fr	addition|facture	bill
+fr	partag\w*|divis\w*	split
+fr	re[cç]us|tickets?	receipts
+fr	d[eé]penses	expenses
+fr	tableau|excel|tableur	spreadsheet table
+fr	carte de visite	business card
+fr	contacts	contacts
+fr	stockage|espace|m[eé]moire	storage
+fr	plein	full
+fr	captures? d'[eé]cran	screenshots
+fr	longue image	one long picture
+fr	diaporama	slideshow
+fr	musique	music
+fr	plante	plant
+fr	gar[eé]|stationn\w*|voiture	remember where I parked
+fr	lampe(?: torche)?	torch
+fr	moins cher|prix	cheaper price
+fr	zip	zip
+fr	priv[eé]es?	private
+fr	formulaire	form
+fr	rempli\w*	fill in
+fr	coordonn[eé]es bancaires	bank details
+fr	orthographe	spelling
+fr	corrig\w*	fix
+fr	choisir|options	help me decide weigh options
+fr	mesur\w*	measure
+fr	supprim\w*|enl[eè]v\w*	remove
+fr	page	page
+de	passwort (?:auf|f[uü]r) \w+ \w+ setzen|passwort setzen|mit passwort sch[uü]tzen	put a password on
+de	merk\w*|erinner\w*	remember
+de	einschalt\w*|anmachen|an machen	turn on
+de	videos?|clips?	video
+de	fotos?|bilder?|foto\w*	photo
+de	pdfs?	pdf
+de	dokument\w*	document
+de	aufnahme\w*|audio	recording
+de	lied\w*|songs?	song
+de	hintergrund\w*	background
+de	gesicht\w*	faces
+de	standort	location
+de	passwort|kennwort	password
+de	unterschreib\w*|signier\w*	sign
+de	scann\w*|einscann\w*	scan
+de	k[uü]rz\w*|abschneid\w*|schneid\w*	trim
+de	anfang	start
+de	ton	sound
+de	stumm\w*	mute
+de	verkleiner\w*|komprimier\w*|kleiner	smaller
+de	qualit[aä]t\w*|verbesser\w*|fotoqualit[aä]t	improve quality photo
+de	passfoto	passport photo
+de	sticker|aufkleber	sticker
+de	memes?	meme
+de	collage	collage
+de	versteck\w*|verpixel\w*|unkenntlich	hide
+de	umwandel\w*|konvertier\w*	convert
+de	[uü]bersetz\w*	translate
+de	speisekarte|men[uü]	menu
+de	schild\w*	sign board
+de	vorlesen|vorgelesen	read aloud
+de	kleingedruckte\w*	small print
+de	vergr[oö][sß]er\w*	magnify
+de	sprachnotiz\w*|sprachnachricht\w*	voice memo
+de	text	text
+de	besprechung|meeting|sitzung	meeting
+de	zusammenfassung	summary
+de	hintergrundger[aä]usch\w*|rauschen|l[aä]rm	noise
+de	klingelton	ringtone
+de	stimme	voice
+de	roboter	robot
+de	betrug	scam
+de	link	link
+de	qr-code|qr	qr code
+de	wlan|wifi	wifi
+de	rechnung	bill
+de	teil\w*	split
+de	quittung\w*|belege?|kassenbon\w*	receipts
+de	ausgaben\w*	expenses
+de	tabelle|excel	spreadsheet table
+de	visitenkarte	business card
+de	kontakte	contacts
+de	speicher	storage
+de	voll	full
+de	screenshots?|bildschirmfotos?	screenshots
+de	langen bild|langes bild	one long picture
+de	diashow	slideshow
+de	musik	music
+de	pflanze	plant
+de	geparkt|auto	remember where I parked
+de	taschenlampe	torch
+de	g[uü]nstiger|billiger|preis	cheaper price
+de	zip	zip
+de	privat\w*	private
+de	formular	form
+de	ausf[uü]ll\w*	fill in
+de	bankdaten	bank details
+de	schw[aä]rz\w*	black out
+de	rechtschreibung	spelling
+de	korrigier\w*	fix
+de	entscheid\w*|optionen	help me decide weigh options
+de	ausmessen|messen	measure
+de	entfern\w*|l[oö]sch\w*	remove
+de	seite	page
+de	gif	gif
+it	mettere una password|proteggere con password	put a password on
+it	ricord\w*	remember
+it	accend\w*	turn on
+it	video|clip	video
+it	foto|immagin\w*	photo
+it	pdf	pdf
+it	document\w*	document
+it	registrazion\w*|audio	recording
+it	canzon\w*	song
+it	sfondo	background
+it	volti|facce|viso	faces
+it	posizione	location
+it	password	password
+it	firm\w*	sign
+it	scansion\w*	scan
+it	tagli\w*	trim
+it	inizio	start
+it	audio|suono	sound
+it	muto	mute
+it	rimpicciol\w*|compriment\w*|comprim\w*|riduc\w*	smaller
+it	miglior\w*|qualit[aà]	improve quality
+it	foto tessera|passaporto	passport photo
+it	sticker|adesiv\w*	sticker
+it	meme	meme
+it	collage	collage
+it	nascond\w*|sfoc\w*|oscur\w*	hide
+it	convert\w*	convert
+it	tradur\w*|tradu\w*	translate
+it	men[uù]	menu
+it	cartell\w*	sign board
+it	ad alta voce	read aloud
+it	scritta piccola|caratteri piccoli	small print
+it	ingrand\w*	magnify
+it	nota vocale|note vocali	voice memo
+it	testo	text
+it	trascriv\w*	transcribe
+it	riunion\w*	meeting
+it	riassunto	summary
+it	rumore	noise
+it	suoneria	ringtone
+it	voce	voice
+it	robot	robot
+it	truffa	scam
+it	link	link
+it	codice qr|qr	qr code
+it	wifi	wifi
+it	conto	bill
+it	divid\w*	split
+it	ricevut\w*|scontrin\w*	receipts
+it	spese	expenses
+it	foglio|excel|tabella	spreadsheet table
+it	biglietto da visita	business card
+it	contatti	contacts
+it	memoria|spazio	storage
+it	piena	full
+it	screenshot	screenshots
+it	immagine lunga	one long picture
+it	slideshow|presentazione	slideshow
+it	musica	music
+it	pianta	plant
+it	parcheggi\w*|auto	remember where I parked
+it	torcia	torch
+it	costa meno|prezzo|economic\w*	cheaper price
+it	zip	zip
+it	privat\w*	private
+it	modulo	form
+it	compil\w*	fill in
+it	dati bancari	bank details
+it	ortografia	spelling
+it	corregg\w*	fix
+it	scegliere|opzioni	help me decide weigh options
+it	misur\w*	measure
+it	elimin\w*|togli\w*|rimuov\w*	remove
+it	pagina	page
+it	gif	gif
+pt	colocar senha|p[oô]r senha|proteger com senha	put a password on
+pt	lembr\w*	remember
+pt	lig\w*|acend\w*	turn on
+pt	v[ií]deos?|clipes?	video
+pt	fotos?|imagens?	photo
+pt	pdfs?	pdf
+pt	documentos?	document
+pt	grava[cç][aã]o|grava[cç][oõ]es|[aá]udio	recording
+pt	m[uú]sicas?	song
+pt	fundo	background
+pt	rostos?|caras?	faces
+pt	localiza[cç][aã]o	location
+pt	senha	password
+pt	assin\w*	sign
+pt	digitaliz\w*|escane\w*	scan
+pt	cort\w*	trim
+pt	in[ií]cio	start
+pt	som	sound
+pt	mudo	mute
+pt	diminu\w*|comprim\w*|reduz\w*|tamanho|menor	smaller
+pt	melhor\w*|qualidade	improve quality
+pt	passaporte	passport photo
+pt	figurinhas?|adesivos?	make a sticker
+pt	memes?	meme
+pt	colagem	collage
+pt	escond\w*|desfoc\w*|ocult\w*	hide
+pt	convert\w*	convert
+pt	traduz\w*	translate
+pt	card[aá]pio|menu	menu
+pt	placas?	sign board
+pt	em voz alta	read aloud
+pt	letra pequena	small print
+pt	ampli\w*	magnify
+pt	nota de voz|notas de voz	voice memo
+pt	texto	text
+pt	transcrev\w*	transcribe
+pt	reuni[aã]o	meeting
+pt	resumo	summary
+pt	ru[ií]do	noise
+pt	toque	ringtone
+pt	voz	voice
+pt	rob[oô]	robot
+pt	golpe|fraude	scam
+pt	link	link
+pt	c[oó]digo qr|qr	qr code
+pt	wifi	wifi
+pt	conta	bill
+pt	divid\w*	split
+pt	recibos?|notas fiscais	receipts
+pt	despesas	expenses
+pt	planilha|excel|tabela	spreadsheet table
+pt	cart[aã]o de visita	business card
+pt	contatos	contacts
+pt	armazenamento|espa[cç]o|mem[oó]ria	storage
+pt	cheio	full
+pt	capturas? de tela|prints?	screenshots
+pt	imagem longa	one long picture
+pt	m[uú]sica	music
+pt	planta	plant
+pt	estacion\w*|carro	remember where I parked
+pt	lanterna	torch
+pt	barat\w*|pre[cç]o	cheaper price
+pt	zip	zip
+pt	privad\w*	private
+pt	formul[aá]rio	form
+pt	preench\w*	fill in
+pt	dados banc[aá]rios	bank details
+pt	ortografia	spelling
+pt	corrig\w*	fix
+pt	decidir|op[cç][oõ]es	help me decide weigh options
+pt	med\w*	measure
+pt	apag\w*|remov\w*|tir\w*	remove
+pt	p[aá]gina	page
+pt	gif	gif
+hi	heic	heic
+hi	jpe?g	jpg
+hi	png	png
+hi	mp4	mp4
+hi	mov	mov
+hi	पासवर्ड लगाओ|पासवर्ड डालो	put a password on
+hi	याद	remember
+hi	जलाओ|चालू	turn on
+hi	वीडियो	video
+hi	फोटो|फ़ोटो|तस्वीर	photo
+hi	पीडीएफ|pdf	pdf
+hi	दस्तावेज़|दस्तावेज	document
+hi	रिकॉर्डिंग	recording
+hi	गाने|गाना	song
+hi	बैकग्राउंड|पृष्ठभूमि	background
+hi	चेहरे|चेहरा	faces
+hi	लोकेशन|स्थान	location
+hi	पासवर्ड	password
+hi	साइन|हस्ताक्षर	sign
+hi	स्कैन	scan
+hi	काटो|काट	trim
+hi	शुरुआत	start
+hi	आवाज़|आवाज	sound
+hi	छोटा|छोटी|कम करो|साइज़	smaller
+hi	क्वालिटी|बेहतर	improve quality
+hi	पासपोर्ट	passport photo
+hi	स्टिकर	sticker
+hi	मीम	meme
+hi	कोलाज	collage
+hi	छिपाओ|छुपाओ|धुंधला	hide
+hi	बदलो|कन्वर्ट	convert
+hi	अनुवाद	translate
+hi	मेन्यू|मेनू	menu
+hi	बोर्ड	sign board
+hi	ज़ोर से पढ़ो|जोर से पढ़ो|पढ़कर सुनाओ	read aloud
+hi	छोटे अक्षर	small print
+hi	बड़े करो|बड़ा करो	magnify
+hi	वॉइस नोट	voice memo
+hi	टेक्स्ट	text
+hi	मीटिंग	meeting
+hi	सारांश	summary
+hi	शोर	noise
+hi	रिंगटोन	ringtone
+hi	रोबोट	robot
+hi	धोखा|ठगी|स्कैम	scam
+hi	लिंक	link
+hi	क्यूआर|qr	qr code
+hi	वाईफाई|wifi	wifi
+hi	बिल	bill
+hi	बाँटो|बांटो	split
+hi	रसीदें|रसीद	receipts
+hi	खर्च	expenses
+hi	शीट|एक्सेल|टेबल	spreadsheet table
+hi	विज़िटिंग कार्ड|विजिटिंग कार्ड	business card
+hi	कॉन्टैक्ट	contacts
+hi	स्टोरेज	storage
+hi	भर गया	full
+hi	स्क्रीनशॉट	screenshots
+hi	लंबी तस्वीर	one long picture
+hi	म्यूज़िक|संगीत	music
+hi	पौधा	plant
+hi	पार्क	remember where I parked
+hi	टॉर्च	torch
+hi	सस्ता	cheaper price
+hi	ज़िप|ज़िप	zip
+hi	निजी	private
+hi	फॉर्म	form
+hi	भरो	fill in
+hi	बैंक डिटेल	bank details
+hi	गलतियाँ|गलती	mistakes fix
+hi	विकल्प|चुनने	help me decide weigh options
+hi	नापो|मापो	measure
+hi	हटाओ	remove
+hi	पेज	page
+hi	gif	gif
+ja	heic	heic
+ja	jpe?g	jpg
+ja	png	png
+ja	mp4	mp4
+ja	mov	mov
+ja	パスワードをかけて|パスワードを付けて	put a password on
+ja	覚えて	remember
+ja	つけて	turn on
+ja	動画|ビデオ	video
+ja	写真|画像	photo
+ja	pdf	pdf
+ja	書類|文書	document
+ja	録音	recording
+ja	曲	song
+ja	背景	background
+ja	顔	faces
+ja	位置情報	location
+ja	パスワード	password
+ja	署名|サイン	sign
+ja	スキャン	scan
+ja	カット|トリミング	trim
+ja	最初	start
+ja	音	sound
+ja	圧縮|小さく|サイズ	smaller
+ja	画質|きれいに	improve quality
+ja	パスポート	passport photo
+ja	ステッカー|スタンプ	sticker
+ja	ミーム	meme
+ja	コラージュ	collage
+ja	隠し|ぼかし	hide
+ja	変換	convert
+ja	翻訳	translate
+ja	メニュー	menu
+ja	看板	sign board
+ja	読み上げ	read aloud
+ja	小さい文字	small print
+ja	拡大	magnify
+ja	ボイスメモ	voice memo
+ja	文字|文章	text
+ja	会議	meeting
+ja	要約	summary
+ja	雑音	noise
+ja	着信音	ringtone
+ja	声	voice
+ja	ロボット	robot
+ja	詐欺	scam
+ja	リンク	link
+ja	qrコード|qr	qr code
+ja	wifi	wifi
+ja	割り勘	split the bill
+ja	レシート	receipts
+ja	経費	expenses
+ja	表|エクセル	spreadsheet table
+ja	名刺	business card
+ja	連絡先	contacts
+ja	ストレージ	storage
+ja	いっぱい	full
+ja	スクショ|スクリーンショット	screenshots
+ja	長い画像	one long picture
+ja	スライドショー	slideshow
+ja	音楽	music
+ja	植物	plant
+ja	駐車	remember where I parked
+ja	ライト	torch
+ja	安い	cheaper price
+ja	zip	zip
+ja	プライベート	private
+ja	フォーム	form
+ja	記入	fill in
+ja	口座情報	bank details
+ja	黒塗り	black out
+ja	スペル	spelling
+ja	直して	fix
+ja	選択肢|迷	help me decide weigh options
+ja	測って	measure
+ja	削除|消して	remove
+ja	ページ	page
+ja	gif	gif
+zh	heic	heic
+zh	jpe?g	jpg
+zh	png	png
+zh	mp4	mp4
+zh	mov	mov
+zh	加密码|设置密码	put a password on
+zh	记住	remember
+zh	打开	turn on
+zh	视频	video
+zh	照片|图片	photo
+zh	pdf	pdf
+zh	文件	document
+zh	录音	recording
+zh	歌	song
+zh	背景	background
+zh	脸	faces
+zh	位置	location
+zh	密码	password
+zh	签名	sign
+zh	扫描	scan
+zh	剪掉|剪辑|剪	trim
+zh	开头	start
+zh	静音	mute
+zh	压缩|变小	smaller
+zh	清晰度|画质	improve quality
+zh	护照	passport photo
+zh	贴纸	sticker
+zh	表情包	meme
+zh	拼成一张|拼图	collage
+zh	遮住|隐藏|打码	hide
+zh	转成|转换	convert
+zh	翻译	translate
+zh	菜单	menu
+zh	标志|招牌	sign board
+zh	朗读	read aloud
+zh	小字	small print
+zh	放大	magnify
+zh	语音备忘录	voice memo
+zh	文字	text
+zh	会议	meeting
+zh	总结	summary
+zh	噪音	noise
+zh	铃声	ringtone
+zh	声音	voice
+zh	机器人	robot
+zh	诈骗	scam
+zh	链接	link
+zh	二维码	qr code
+zh	wifi	wifi
+zh	账单	bill
+zh	分摊	split
+zh	收据	receipts
+zh	报销|费用	expenses
+zh	表格|excel	spreadsheet table
+zh	名片	business card
+zh	通讯录	contacts
+zh	存储	storage
+zh	满了	full
+zh	截图	screenshots
+zh	长图	one long picture
+zh	幻灯片	slideshow
+zh	音乐	music
+zh	植物	plant
+zh	停车	remember where I parked
+zh	手电筒	torch
+zh	便宜	cheaper price
+zh	zip|打包	make a zip
+zh	私密	private
+zh	表格	form
+zh	填写	fill in
+zh	银行信息	bank details
+zh	涂黑	black out
+zh	错别字	spelling
+zh	决定|选择	help me decide weigh options
+zh	测量	measure
+zh	删除|去掉	remove
+zh	页	page
+zh	gif	gif

@@ -418,7 +418,7 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
         reminderSet?.let { r -> ReminderSetCard(r) { reminderSet = null }; Spacer(Modifier.height(HandyTokens.Space8)) }
 
         if (query.isNotBlank()) {
-            val results = remember(query) { HomeSearch.find(query, com.handytools.app.tools.builder.ChainStore.load(ctx)) }
+            val results = rememberSearch(query, androidx.compose.runtime.remember { com.handytools.app.tools.builder.ChainStore.load(ctx) })
             // Asked for something this version doesn't have: say so plainly, with a way to tell the developer.
             NotYet.of(query)?.let { NotYetCard(it, query); return@Column }
             val remind = ReminderWords.asked(query) != null
@@ -599,10 +599,11 @@ fun AllHelpersScreen(onOpen: (String) -> Unit, onBack: () -> Unit) {
         )
         Spacer(Modifier.height(HandyTokens.Space12))
         val shelf = tabs.firstOrNull { it.id == open }
+        val mineAll = androidx.compose.runtime.remember { com.handytools.app.tools.builder.ChainStore.load(ctx) }
+        val found = rememberSearch(query.ifBlank { " " }, mineAll).takeIf { query.isNotBlank() } ?: emptyList()
         LazyColumn(Modifier.fillMaxSize().navigationBarsPadding().imePadding(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             reminder?.let { r -> item { ReminderSetCard(r) { reminder = null } } }
             if (query.isNotBlank()) {
-                val found = HomeSearch.find(query, com.handytools.app.tools.builder.ChainStore.load(ctx))
                 val said = ReminderWords.asked(query)
                 if (said != null) item { HPrimaryButton("Set this reminder", Modifier.testTag("allhelpers-remind")) { OwnReminders.set(ctx, said) { reminder = it; query = "" } } }
                 else if (found.isEmpty()) item { Text(I18n.t("No tool does that yet."), color = Handy.palette.textSecondary, modifier = Modifier.padding(top = HandyTokens.Space12)) }
