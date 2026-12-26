@@ -1249,7 +1249,7 @@ struct BuilderView: View {
                     gettingReady = true; note = nil
                     Task { await takePhotos(files, asked: files.count) }
                 }) { HaveTile(kind: "photo", title: "Photo", icon: "photo.on.rectangle.angled", hex: 0xF97316, height: h) }.buttonStyle(.plain).accessibilityIdentifier("have-photo")
-                PhotosPicker(selection: $anyVideos, maxSelectionCount: 20, selectionBehavior: .ordered, matching: .videos) { HaveTile(kind: "video", title: "Video", icon: "play.fill", hex: 0xEC4899, height: h) }
+                TenzyPhotosPicker(selection: $anyVideos, maxSelectionCount: 20, selectionBehavior: .ordered, matching: .videos) { HaveTile(kind: "video", title: "Video", icon: "play.fill", hex: 0xEC4899, height: h) }
                     .buttonStyle(.plain).accessibilityIdentifier("have-video")
                 Button { pickTypes = [.pdf]; pickingAny = true } label: { HaveTile(kind: "pdf", title: "PDF", icon: "doc.richtext.fill", hex: 0x8B5CF6, height: h) }
                     .buttonStyle(.plain).accessibilityIdentifier("have-pdf")

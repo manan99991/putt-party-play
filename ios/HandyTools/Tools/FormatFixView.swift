@@ -42,7 +42,7 @@ struct FormatFixView: View {
                 "Convert, preview the results, then save or share.",
             ])
             ReclaimDoor()
-            PhotosPicker(selection: $items, maxSelectionCount: maxPick, matching: .any(of: [.images, .videos])) {
+            TenzyPhotosPicker(selection: $items, maxSelectionCount: maxPick, matching: .any(of: [.images, .videos])) {
                 Label(L(loaded.isEmpty ? "Choose photos & videos" : "Choose a different batch"), systemImage: "photo.stack").frame(maxWidth: .infinity)
             }
             .secondaryButton()

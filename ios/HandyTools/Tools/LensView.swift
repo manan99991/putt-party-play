@@ -151,7 +151,7 @@ struct LensView: View {
             HandyFlow(spacing: HandySpacing.s8) {
                 PasteTextButton { setText($0) }
                 CameraButton(took: took) { Label(L(hasText ? "Add a page" : "Take a photo"), systemImage: "camera") }.compactButton().accessibilityIdentifier("tool-camera")
-                PhotosPicker(selection: $pages, maxSelectionCount: Self.mostPages, selectionBehavior: .ordered, matching: .images) { Label(L("Photos"), systemImage: "photo.on.rectangle") }.compactButton().accessibilityIdentifier("lens-pages")
+                TenzyPhotosPicker(selection: $pages, maxSelectionCount: Self.mostPages, selectionBehavior: .ordered, matching: .images) { Label(L("Photos"), systemImage: "photo.on.rectangle") }.compactButton().accessibilityIdentifier("lens-pages")
                 Button { showFiles = true } label: { Label(L("PDF"), systemImage: "doc.fill") }.compactButton()
                 if hasText { Button(L("Clear")) { clearAll() }.textButton() }
             }
