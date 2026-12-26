@@ -155,10 +155,10 @@ class BugHuntOnDeviceTest {
             } }
             device.findObject(By.clazz("android.widget.EditText"))?.let { box ->
                 box.click(); Thread.sleep(800); box.text = "receipts"; Thread.sleep(1_500); device.pressBack(); Thread.sleep(500)
-                device.findObject(By.clazz("android.widget.EditText"))?.text = ""; device.pressBack(); Thread.sleep(800)
+                device.findObject(By.clazz("android.widget.EditText"))?.let { it.click(); it.clear() }; device.pressBack(); Thread.sleep(800)
                 if (device.currentPackageName == ctx.packageName) compare(r, base, "typing and closing the keyboard") else open(r)
             }
-            device.findObject(By.desc(java.util.regex.Pattern.compile("(?i).*(micro|speak|dictat|voice input).*")))?.let { mic ->
+            device.findObject(By.desc(java.util.regex.Pattern.compile("(?i).*(microphone|dictat|voice input|speak now|say it).*")))?.let { mic ->
                 mic.click(); Thread.sleep(3_000)
                 if (device.currentPackageName != ctx.packageName) { device.pressBack(); Thread.sleep(800) }
                 device.findObject(By.desc(java.util.regex.Pattern.compile("(?i).*(stop|done|micro).*")))?.click(); Thread.sleep(2_000)
