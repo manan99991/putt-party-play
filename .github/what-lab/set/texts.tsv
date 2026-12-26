@@ -1,0 +1,36 @@
+t1		address	350 Fifth Avenue, New York, NY 10118
+t2	!	address	Calle Alcalá 42, 28014 Madrid
+t3		address	12 Rue de Rivoli, 75001 Paris, France
+t4		phone	(312) 555-0147
+t5	!	phone	+49 30 5550 1234
+t6		web-link	https://www.example.com/article?utm_source=news
+t7	!	web-link	example.org/recipes/soup
+t8		tracking-number	1Z999AA10123456784
+t9	!	tracking-number	9400 1000 0000 0000 0000 00
+t10		code	func total(_ a: [Int]) -> Int { return a.reduce(0, +) }
+t11	!	code	SELECT name, price FROM items WHERE price > 10 ORDER BY name;
+t12		list	milk\neggs\nbread\nbutter\ncoffee
+t13		list	- call the plumber\n- pay rent\n- book dentist
+t14	!	list	1. pasaporte\n2. cargador\n3. gafas de sol\n4. libro
+t15		message	Hi! Are you free on Saturday to help me move the sofa? Let me know, thanks
+t16	!	message	Hallo Jens, kannst du morgen die Kinder abholen? Ich stecke in einer Besprechung fest.
+t17		message	Dear Mr. Lee, thank you for your email. Could you please confirm the delivery date for our order? Kind regards, Ana
+t18		question	What is the capital of Australia?
+t19	!	question	how many ounces in a pound
+t20		question	¿Cuánto tiempo se cuece un huevo?
+t21		event	Dinner with Sam on Friday 15 January at 7:30 pm, Luigi's
+t22	!	event	Team meeting Tuesday 9am room 4
+t23		event	Concert le samedi 6 mars à 20h30, Salle Pleyel
+t24		recipe	Pancakes\n2 eggs\n1 cup flour\n1 cup milk\nWhisk everything, then fry in butter for 2 minutes each side.
+t25	!	recipe	Arroz con leche: 1 litro de leche, 100 g de arroz, 80 g de azúcar. Cocer a fuego lento 45 minutos y remover.
+t26		scam-like	Your package is on hold. Pay the $1.99 fee now at http://usps-parcel.top or it will be returned today
+t27	!	scam-like	Final warning: your Apple ID is suspended. Verify within 24 hours at http://apple-id-check.xyz
+t28		writing	The museum opened in 1923 in a former railway station. Its collection grew quickly after the war, when several families donated paintings. Today it receives about two hundred thousand visitors a year, most of them in summer.
+t29	!	writing	Le vieux moulin se trouve au bord de la rivière. Il fut construit au dix-huitième siècle et restauré il y a dix ans. On peut le visiter le dimanche. Le meunier raconte volontiers son histoire aux visiteurs.
+t30		contract	This Agreement is entered into between the Company and the User. The User agrees to indemnify and hold harmless the Company from any claims. This Agreement shall be governed by the laws of Delaware and may be terminated upon thirty days notice.
+t31	!	table	Name\tMon\tTue\nAnna\t4\t6\nBen\t7\t2\nCleo\t5\t5
+t32		table	Item,Qty,Price\nRope,3,4.50\nTape,5,2.25\nGlue,1,3.10
+t33		receipt	Corner Shop\n2 Dec 2026\nMilk 1.20\nBread 2.10\nTotal 3.30\nCash 5.00\nChange 1.70
+t34	!	message	Hey, running 10 min late, order me a flat white please
+t35		address	東京都新宿区西新宿2-8-1
+t36	!	event	お花見 4月3日(土) 11時 上野公園

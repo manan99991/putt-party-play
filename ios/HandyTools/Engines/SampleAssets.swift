@@ -229,9 +229,11 @@ enum SampleAssets {
         let fps: Int32 = 24, frames = Int(seconds * Double(fps))
         for i in 0..<frames {
             while !input.isReadyForMoreMediaData { try? await Task.sleep(nanoseconds: 5_000_000) }
-            guard let pool = adaptor.pixelBufferPool else { return nil }
+            // Each picture is let go before the next: a three-minute film kept them all and the phone closed the app.
+            let drawn = autoreleasepool { () -> Bool in
+            guard let pool = adaptor.pixelBufferPool else { return false }
             var pb: CVPixelBuffer?; CVPixelBufferPoolCreatePixelBuffer(nil, pool, &pb)
-            guard let buf = pb else { return nil }
+            guard let buf = pb else { return false }
             CVPixelBufferLockBaseAddress(buf, [])
             if let ctx = CGContext(data: CVPixelBufferGetBaseAddress(buf), width: Int(size.width), height: Int(size.height), bitsPerComponent: 8, bytesPerRow: CVPixelBufferGetBytesPerRow(buf), space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue) {
                 let t = CGFloat(i) / CGFloat(frames)
@@ -244,6 +246,9 @@ enum SampleAssets {
             }
             CVPixelBufferUnlockBaseAddress(buf, [])
             adaptor.append(buf, withPresentationTime: CMTime(value: CMTimeValue(i), timescale: fps))
+            return true
+            }
+            guard drawn else { return nil }
         }
         input.markAsFinished()
         await writer.finishWriting()

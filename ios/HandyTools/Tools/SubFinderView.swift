@@ -24,6 +24,7 @@ struct SubFinderView: View {
                 "See every subscription, what it costs a year, and how to cancel.",
             ])
             PictureIn(title: subs == nil ? "Pick statement screenshots" : "Pick other screenshots", id: "subfinder") { read($0) }
+                .handoffPhotos("subfinder") { read($0) }
             Button { editing = EditSub(sub: nil) } label: { Label(L("Add one by hand"), systemImage: "plus").frame(maxWidth: .infinity) }.secondaryButton().accessibilityIdentifier("subfinder-add")
             if subs == nil && !busy { example }
             if busy { ToolProgressBar(value: progress, label: "Reading your statement…") }

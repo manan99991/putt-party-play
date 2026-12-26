@@ -93,7 +93,9 @@ struct Given: Identifiable {
     private static func read(file url: URL) -> Given? {
         let scoped = url.startAccessingSecurityScopedResource()
         defer { if scoped { url.stopAccessingSecurityScopedResource() } }
-        let ext = url.pathExtension.lowercased()
+        // The bytes decide, not the name (26 Dec).
+        let named = url.pathExtension.lowercased(), real = RealType.of(url).ext
+        let ext = real.isEmpty || real == "txt" ? named : real
         let type = UTType(filenameExtension: ext)
         if ext == "pdf" || type?.conforms(to: .pdf) == true {
             return (try? Data(contentsOf: url)).map { Given(payload: .file($0, ext: "pdf"), label: "A PDF") }
@@ -990,6 +992,13 @@ struct BuilderView: View {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 1) { buildFromAsk() }
             }
         }
+        .onReceive(NotificationCenter.default.publisher(for: .buildThis)) { _ in
+            // "Every time I …" said on a file's page: the sentence is built here, once that page has closed.
+            guard let words = BuildThis.words else { return }
+            BuildThis.words = nil; ask = words
+            NotificationCenter.default.post(name: .showTab, object: RootTab.home.rawValue)
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { buildFromAsk() }
+        }
         .onReceive(NotificationCenter.default.publisher(for: .openTool)) { _ in
             // A tool opened from a link was saved before this arrived, so pick it up.
             let saved = ChainStore.load()
@@ -1043,7 +1052,7 @@ struct BuilderView: View {
     @MainActor private func takePhotos(_ picked: [(Data, String)], asked: Int) async {
         let made: [(UIImage, ChainPayload)] = await Task.detached(priority: .userInitiated) {
             picked.compactMap { d, ext -> (UIImage, ChainPayload)? in
-                guard let small = UIImage.downsampled(d, maxDimension: 2048) else { return nil }
+                guard let small = autoreleasepool(invoking: { UIImage.downsampled(d, maxDimension: FileLanding.shown(of: picked.count)) }) else { return nil }
                 return (small, ChainPayload.isPhoto(ext) ? .file(d, ext: ext) : .image(BigPhoto.open(d) ?? small))
             }
         }.value
@@ -2055,6 +2064,16 @@ struct BuilderView: View {
         }
         planning = true; askFocused = false
         let request = ask
+        // One decision for what the words want (Wish): something of theirs is looked up, a tool asked for by name opens, a sum is already answered
+        // above the box; everything else is planned as steps, as before.
+        let w = Wish.read(request, tools: BuilderView.meaningHits(Wish.named(request), flows: []).filter { $0.kind == .tool }.map { "tool-" + $0.id })
+        if w.want == .find || (w.want == .open && w.sure) {
+            planning = false; ask = ""
+            if w.want == .find { AskStuffView.from = request }
+            NotificationCenter.default.post(name: .openTool, object: w.want == .find ? "askstuff" : String(w.jobs[0].dropFirst(5)), userInfo: ["from": "builder"])
+            return
+        }
+        if w.want == .ask, w.answer != nil { planning = false; return }
         Task {
             let said = await PlanModel.said(request)
             await MainActor.run { planning = false; planned = Planned(ask: request, said: said) }

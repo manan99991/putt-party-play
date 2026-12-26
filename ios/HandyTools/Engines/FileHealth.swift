@@ -14,7 +14,9 @@ enum FileHealth {
         defer { try? h.close() }
         let size = Int((try? h.seekToEnd()) ?? 0)
         if size == 0 { return .empty }
-        let ext = u.pathExtension.lowercased(), type = UTType(filenameExtension: ext)
+        // What the bytes say, not the name (26 Dec): a misnamed file is checked as what it is.
+        let named = u.pathExtension.lowercased(), real = RealType.of(u).ext
+        let ext = real.isEmpty ? named : real, type = UTType(filenameExtension: ext)
         if FileReaders.legacyVideoExts.contains(ext) { return nil }
         if ["jpg", "jpeg", "png", "heic", "heif", "gif", "webp", "tif", "tiff", "bmp"].contains(ext) {
             guard let s = CGImageSourceCreateWithURL(u as CFURL, [kCGImageSourceShouldCache: false] as CFDictionary) else { return .damaged }

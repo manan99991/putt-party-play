@@ -1,0 +1,288 @@
+@ id1 id passport en flat scan,vault,scrub
+PASSPORT | UTOPIA
+Type P | Code UTO | Passport No. L898902C3
+Surname ERIKSSON
+Given names ANNA MARIA
+Nationality UTOPIAN
+Date of birth 12 AUG 1974 | Sex F
+Date of expiry 15 APR 2032
+P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<
+L898902C36UTO7408122F3204159ZE184226B<<<<<10
+@ id2 id card en crooked scan,vault,scrub
+STATE OF EXAMPLE
+DRIVER LICENSE
+DL X000-0000-0000 | CLASS D
+EXP 08/14/2029 | DOB 08/14/1990
+SAMPLE, JANE Q
+12 SPECIMEN ST
+SEX F  HGT 5-06  EYES BRN
+@! id3 id card de flat scan,vault,scrub
+BUNDESREPUBLIK MUSTERLAND
+PERSONALAUSWEIS / IDENTITY CARD
+Name MUSTERMANN
+Vornamen ERIKA
+Geburtsdatum 12.08.1983
+Staatsangehörigkeit MUSTER
+Gültig bis 01.08.2031
+Unterschrift der Inhaberin
+@! id4 id card en dark scan,vault,scrub
+HARBOR HEALTH PLAN
+Member ID HHP000000001
+Member name SAM SAMPLE
+Group no. 00000 | Plan PPO
+PCP copay $20 | Specialist $40 | ER $150
+RxBIN 000000 | RxPCN SAMPLE
+Customer service 1-800-555-0100
+@ card1 business-card card en flat cards
+# Priya Raman
+Senior Architect
+Fielding & Marsh
++1 (555) 013-4477
+priya@fieldingmarsh.example
+www.fieldingmarsh.example
+@ card2 business-card card de crooked cards
+Dr. Jonas Weber
+Geschäftsführer
+WeberTechnik GmbH
+Industriestr. 12, 70565 Stuttgart
+Tel. +49 711 5550 123
+j.weber@webertechnik.example
+@ card3 business-card card ja flat cards
+株式会社みどり設計
+営業部 課長
+# 佐藤 健一
+〒150-0002 東京都渋谷区渋谷1-2-3
+TEL 03-5550-1234
+sato@midori.example
+@! card4 business-card card en dark cards
+SUNNYSIDE PLUMBING
+Repairs - Installs - Emergencies
+Call Tony Reyes
+555-0171
+Licensed and insured
+@! card5 business-card card es crooked cards
+# Lucía Fernández
+Agente inmobiliaria
+Casas del Mar
+Móvil 600 555 012
+lucia@casasdelmar.example
+@ menu1 menu a4 en flat menu
+# Harbour Kitchen
+## Starters
+Soup of the day | 6.50
+Garlic prawns | 9.00
+Burrata, tomato, basil | 10.50
+## Mains
+Fish and chips | 16.00
+Roast chicken, lemon potatoes | 17.50
+Sirloin steak, pepper sauce | 24.00
+## Desserts
+Sticky toffee pudding | 7.50
+Lemon tart | 7.00
+A service charge of 10% is added for groups of six or more
+@ menu2 menu a4 it crooked menu
+# Trattoria da Nino
+Antipasti
+Bruschetta al pomodoro | 6
+Prosciutto e melone | 9
+Primi
+Spaghetti alle vongole | 14
+Lasagne della casa | 12
+Secondi
+Saltimbocca alla romana | 17
+Dolci
+Tiramisù | 6
+Coperto | 2
+@ menu3 menu board en dark menu
+# COFFEE
+Espresso | 3.00
+Americano | 3.50
+Flat White | 4.25
+Cold Brew | 4.50
+# BAKES
+Banana Bread | 3.75
+Almond Croissant | 4.50
+@! menu4 menu a4 zh flat menu
+# 川味小馆
+宫保鸡丁 | 38元
+麻婆豆腐 | 26元
+水煮牛肉 | 58元
+回锅肉 | 42元
+酸辣汤 | 18元
+扬州炒饭 | 22元
+米饭 | 3元
+@! menu5 menu a4 fr dark menu
+# Le Petit Quai
+Entrées
+Soupe à l'oignon | 8 €
+Terrine de campagne | 9 €
+Plats
+Moules frites | 16 €
+Confit de canard | 19 €
+Desserts
+Crème brûlée | 7 €
+Prix nets, service compris
+@! menu6 menu a4 hi flat menu
+# स्वाद रेस्टोरेंट
+पनीर बटर मसाला | ₹220
+दाल मखनी | ₹180
+मसाला डोसा | ₹120
+छोले भटूरे | ₹140
+तंदूरी रोटी | ₹20
+गुलाब जामुन | ₹60
+@ post1 poster poster en flat poster-to-event
+# SUMMER JAZZ NIGHT
+Saturday July 17, 2027
+Doors 7 PM
+Riverside Park Bandstand
+Free admission
+@ post2 poster poster es crooked poster-to-event
+Estás invitado
+# Cumpleaños de Mateo
+Sábado 23 de enero a las 16:00
+Salón Los Pinos, Calle Luna 8
+Confirmar asistencia: 555 010 220
+@ post3 poster poster en dark poster-to-event
+Together with their families
+# Nora & Felix
+request the pleasure of your company at their wedding
+Friday, the 4th of June 2027 at four o'clock
+Willow Barn, Ashford
+RSVP by April 30
+@! post4 poster poster de flat poster-to-event
+# Flohmarkt
+Sonntag, 14. März 2027
+10 bis 16 Uhr
+Marktplatz Altstadt
+Eintritt frei
+@! post5 poster poster en blur poster-to-event
+# Community Food Drive
+Sat Feb 6 | 9 am - 1 pm
+Lincoln Elementary gym
+Volunteers wanted!
+@ tick1 ticket card en flat scan,poster-to-event,datagrab
+BOARDING PASS
+SAMPLE/ALEX
+FROM CHICAGO ORD | TO SEATTLE SEA
+Flight XY 482 | Date 14 JAN
+Gate B12 | Boarding 07:35 | Seat 18C
+Group 3 | Zone 2
+%QR
+@ tick2 ticket card en crooked scan,poster-to-event,datagrab
+ADMIT ONE
+# The Paper Moons - Live
+Grand Theatre
+FRI 19 MAR 2027 8:00 PM
+SEC 104 | ROW G | SEAT 11
+Order 5519-203 | $58.00
+%BAR
+@! tick3 ticket shot fr flat scan,poster-to-event,datagrab
+Votre billet électronique
+# Paris Gare de Lyon - Lyon Part-Dieu
+Départ 08:02 | Arrivée 10:01
+12 janvier 2027
+Train 6607 | Voiture 7 | Place 54
+Voyageur : A. Exemple
+%QR
+@! tick4 ticket card de dark scan,poster-to-event,datagrab
+Kinokarte
+# Der lange Winter
+Saal 4 | Reihe 8 | Platz 12
+Sa 09.01.2027 20:15 Uhr
+Preis 11,50 €
+%QR
+@ med1 medicine-label label en flat medreminder
+WELLSPRING PHARMACY
+Rx 0042-118 | Dr. A. Said
+SAMPLE, PAT
+AMOXICILLIN 500 MG CAPSULE
+Take 1 capsule by mouth three times a day for 10 days
+Finish all medicine
+Qty 30 | Refills 0
+@ med2 medicine-label label en crooked medreminder
+Drug Facts
+Active ingredient (in each tablet) Ibuprofen 200 mg
+Purpose Pain reliever / fever reducer
+Adults: take 1 tablet every 4 to 6 hours while symptoms persist
+do not take more than 6 tablets in 24 hours
+Keep out of reach of children
+@! med3 medicine-label label es dark medreminder
+Paracetamol 650 mg
+Vía oral. 20 comprimidos
+Tomar 1 comprimido cada 8 horas
+No superar la dosis máxima diaria de 3 g
+Mantener fuera del alcance de los niños
+@! med4 medicine-label label de flat medreminder
+Hustensaft Thymian
+Zum Einnehmen
+Erwachsene: 3 x täglich 10 ml
+Kinder ab 6 Jahren: 3 x täglich 5 ml
+Arzneimittel für Kinder unzugänglich aufbewahren
+@ food1 food-label label en flat translate,photo-words,identify
+# Nutrition Facts
+8 servings per container
+Serving size 2/3 cup (55g)
+Calories | 230
+Total Fat 8g | 10%
+Sodium 160mg | 7%
+Total Sugars 12g
+Protein 3g
+INGREDIENTS: whole grain oats, sugar, almonds, honey, salt
+@ food2 food-label label fr crooked translate,photo-words,identify
+Biscuits au beurre
+Ingrédients : farine de blé, beurre 22%, sucre, oeufs, sel
+Allergènes : gluten, lait, oeufs. Peut contenir des fruits à coque
+Valeurs nutritionnelles pour 100 g
+Énergie 2050 kJ / 490 kcal
+À consommer de préférence avant le 03/2027
+@! food3 food-label label de dark translate,photo-words,identify
+Zutaten: Tomaten 68%, Wasser, Zucker, Branntweinessig, Salz, Gewürze
+Nährwerte je 100 ml
+Brennwert 436 kJ / 102 kcal
+Eiweiß 1,2 g | Salz 1,8 g
+Mindestens haltbar bis 11/2027
+@! food4 food-label label en blur translate,photo-words,identify
+Ingredients: Milk chocolate (sugar, cocoa butter, milk, cocoa mass, soy lecithin), peanuts, corn syrup
+Allergy information: contains milk, soy, peanuts
+Net wt 1.7 oz (48 g)
+@ price1 price-tag tag en flat pricecheck
+Creamy Peanut Butter
+16 oz
+# $3.49
+21.8 cents per oz
+SKU 0099213
+@ price2 price-tag tag en crooked pricecheck
+SALE
+Paper Towels 6 rolls
+# 2 for $11.00
+Was $7.49 each
+Unit price $0.92 / roll
+@! price3 price-tag tag fr flat pricecheck
+Café moulu 250 g
+# 3,29 €
+soit 13,16 € / kg
+Promotion jusqu'au 31/12
+@! price4 price-tag tag es dark pricecheck
+Detergente líquido 3 L
+# 8,95 €
+2,98 €/L
+OFERTA
+@ park1 parking-sign sign en flat parksign
+# 2 HOUR PARKING
+8 AM - 6 PM
+MON THRU FRI
+@ park2 parking-sign sign en crooked parksign
+# NO PARKING
+STREET CLEANING
+TUESDAY
+9 AM TO 11 AM
+@! park3 parking-sign sign en dark parksign
+# PERMIT PARKING ONLY
+ZONE 4
+7 AM - 9 PM DAILY
+@! park4 parking-sign sign de flat parksign
+# P
+Mo - Fr
+8 - 18 h
+2 Std.
+mit Parkscheibe

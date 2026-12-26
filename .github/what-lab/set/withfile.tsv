@@ -1,0 +1,64 @@
+photo 1 restaurant-bill	we were 4, who pays what	@billsplit
+photo 1 restaurant-bill	how much each for 4	@billsplit
+photo 1 receipt	keep it, the tv is under warranty	@receipts
+photo 1 receipt	last day to bring it back?	returnBy
+photo 1 receipt	how much was that	pullReceipt
+photo more receipt same-kind	total please	@receipts|pullReceipt
+photo 1 menu	i'm vegan	@menu
+photo 1 menu	read this to me in english	@menu|translate|translate+readAloud
+photo 1 contract	is this ok to sign	@terms
+pdf 1 contract typed-pdf	what's the catch	@terms
+pdf 1 contract typed-pdf	sign here please	@pdfsign
+pdf 1 typed-pdf letter	convert this file into doc	pdfText|@pdfconvert
+pdf 1 scanned-pdf	let me search in it	@pdfsearchable
+pdf 1 typed-pdf	half the size	pdfShrink
+pdf 1 typed-pdf	page 3 only	pdfPages
+pdf 1 form typed-pdf	i want to write my answers in it	@pdfform
+pdf 1 locked-pdf	stop asking me for the password	@pdfprotect
+pdf 1 typed-pdf	jpgs please	@pdfconvert
+photo 1 person	for my passport	passportPhoto
+photo 1 person	nobody should know it's me	hideSensitive|emojiFaces
+photo 1 plant	it has yellow leaves, what is it	identify|@fixit
+photo 1 plain-photo	too heavy for the form, 200 kb max	shrinkImage
+photo 1 product	white behind it for my shop	cutout|@media
+photo 1 chat	did my bank really write that	scamCheck
+screenshot 1 chat	names away before i post it	hideSensitive
+photo 1 business-card	new contact	businessCard
+photo 1 poster	don't let me miss it	calendarEvent
+photo 1 whiteboard	who does what	@planner|actionItems
+photo 1 handwriting recipe	what do i need to buy	@planner|actionItems
+photo 1 table	excel	@scancsv|makeTable
+photo 1 parking-sign	2 hours ok?	@parksign
+photo 1 qr	is this one safe	readCode+scamCheck|readCode|scamCheck
+photo 1 medicine-label	can't read the tiny letters	@seeread
+video 1 long	only the first 15 seconds	videoTrim
+video 1 none	no sound	videoMute
+video 1 none	mp3	videoAudio
+video 1 vertical	too large for whatsapp	videoShrink
+video 1 speech	i want to read what they say	speechText|videoCaptions
+audio 1 speech	i'm in a meeting, can't listen	speechText
+audio 1 song	when somebody calls me	@ringtone
+audio 1 speech	too quiet	@audioclean
+text 1 message	too rude?	rewrite|@textstudio
+text 1 message	auf deutsch	translate
+text 1 event	remind me	calendarEvent
+text 1 scam-like	real?	scamCheck
+link 1 none	just the article please	pageText
+link 1 none	so people can scan it	makeQr
+photo 2-5 plain-photo	one next to the other	@collage
+photo more place	film with a song	@animate
+photo 1 unsure receipt restaurant-bill	split it for 3	@billsplit
+photo 1 receipt	read this menu	@menu
+photo 1 menu	add this receipt to my expenses	@receipts|expenseRow|addToList
+pdf 1 unsure	kleiner	pdfShrink
+photo 1 letter	was wollen die von mir	summarize|actionItems|@terms|@sorted
+photo 1 person	sin fondo	cutout
+video 1 none	más corto, 10 segundos	videoTrim
+pdf 1 typed-pdf	en español	translate
+photo 1 receipt	mets-le avec mes dépenses	@receipts|expenseRow|addToList
+audio 1 speech	par écrit	speechText
+photo 1 plain-photo	日付と場所を消して	stripLocation
+video 1 none	静かにして	videoMute
+pdf 1 typed-pdf	太长了，讲重点	summarize
+photo 1 letter	翻译	translate
+photo 1 bill	कब तक भरना है	@sorted|calendarEvent|pullReceipt

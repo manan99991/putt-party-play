@@ -420,15 +420,6 @@ enum PhotoFinder {
     func stop() { task?.cancel() }
 }
 
-/// Whether the scene classifier works on this phone right now: after two failures in a row it's left alone for ten minutes.
-private final class ClassifierState: @unchecked Sendable {
-    static let shared = ClassifierState()
-    private let lock = NSLock(); private var fails = 0, until = Date.distantPast
-    var usable: Bool { lock.lock(); defer { lock.unlock() }; return Date() >= until }
-    func worked() { lock.lock(); fails = 0; lock.unlock() }
-    func failed() { lock.lock(); fails += 1; if fails >= 2 { until = Date().addingTimeInterval(600); fails = 0 }; lock.unlock() }
-}
-
 /// Photos an autorun couldn't look at because iCloud didn't hand them over: kept by job and looked at again next time, whatever period
 /// that run covers, so a card or a letter isn't missed for good.
 enum PhotosLeft {

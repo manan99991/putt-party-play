@@ -31,7 +31,7 @@ import Vision
     var ready: [SmartReceipts.Entry] { entries.filter(\.ready) }
     var unread: Int { found.filter { $0 == .unread }.count }
     /// Which photos couldn't be read, by their place in what was given, and a small picture of each.
-    var unreadPhotos: [Int] { found.indices.filter { found[$0] == .unread || (!reading && found[$0] == .waiting) }.map { $0 + 1 } }
+    var unreadPhotos: [Int] { found.indices.filter { found[$0] == .unread || (!reading && found[$0] == .waiting && !later.contains($0)) }.map { $0 + 1 } }
     @Published private(set) var unreadThumbs: [Int: UIImage] = [:]
     func showUnread() async {
         for n in unreadPhotos where unreadThumbs[n] == nil {
@@ -46,10 +46,19 @@ import Vision
     func start(_ all: [ChainPayload], single: Bool = false) {
         guard given.isEmpty, all.count > (single ? 0 : 1) else { return }
         given = all; found = all.map { _ in .waiting }
-        read(Array(all.indices))
+        later = Array(all.indices.dropFirst(Self.most))
+        read(Array(all.indices.prefix(Self.most)))
+    }
+    /// So many are looked at by themselves; the rest of a big pile once its receipts are opened ("30 of 120 looked at").
+    static let most = 30
+    private(set) var later: [Int] = []
+    var lookedAt: Int { found.filter { $0 != .waiting }.count }
+    func goOn() {
+        guard !reading, !later.isEmpty else { return }
+        let which = later; later = []; read(which)
     }
     func tryAgain() {
-        let which = found.indices.filter { found[$0] == .unread || found[$0] == .waiting }
+        let which = found.indices.filter { found[$0] == .unread || found[$0] == .waiting && !later.contains($0) }
         guard !reading, !which.isEmpty else { return }
         for i in which { found[i] = .waiting }
         read(which)
@@ -147,7 +156,9 @@ import Vision
             let answered = await OffPool.run { img.cgImage.map { VNImageRequestHandler(cgImage: $0).surely(VNDetectTextRectanglesRequest()) } ?? false }
             return answered ? .other : .unread
         }
-        guard DataGrab.looksLikeReceipt(text) else {
+        // Its words don't say receipt in a language the rules know: the page's own engine looks too, so the card and this row never disagree about one photo.
+        let plainly = DataGrab.looksLikeReceipt(text), surely = plainly ? true : await WhatIsItEyes.isReceipt(img, text)
+        guard surely else {
             // Priced lines and a shop's marks, but no word the reader knows: a receipt in a script it can't read. It's kept, with its photo, to type in.
             guard DataGrab.unreadableReceipt(text) else { return .other }
             var e = blank(id, taken: taken(p)); e.block = DataGrab.typeIt; e.currency = DataGrab.receipt(text).currency
@@ -163,7 +174,11 @@ import Vision
         let plain = ReceiptAI.plain(text)
         if plain.total != nil, AIEngine.isAvailable { await early(entry(plain), small.0) }
         let r = await ReceiptAI.read(text)
-        guard r.total != nil || !r.lines.isEmpty else { return .other }
+        guard r.total != nil || !r.lines.isEmpty else {
+            guard !plainly else { return .other }
+            // A receipt for certain, and nothing in it could be read: it's kept with its photo, to type in.
+            var e = blank(id, taken: known); e.block = DataGrab.typeIt; return .receipt(e, await OffPool.run { img.resized(maxDimension: 1600) })
+        }
         return .receipt(entry(r), small.0)
     }
 

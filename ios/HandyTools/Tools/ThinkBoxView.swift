@@ -55,6 +55,10 @@ struct ThinkBoxView: View {
         }
         .onChange(of: speech.transcript) { _, t in if speech.running || speech.closing, !t.isEmpty { input = t } }
         .onChange(of: shot) { _, item in readShot(item) }
+        .handoff("thinking") { p in
+            if case .text(let t) = p { input = t; ask(t) }
+            else if let img = ToolHandoff.image(p) { reading = true; Task { let t = await AIEngine.recognizeText(img); reading = false; if t.isEmpty { errorText = "Couldn't read any text in that picture — try a clearer screenshot." } else { talk.phoneOnly = true; input = t } } }
+        }
         .onDisappear { speech.stop() }
         .onAppear {
             // Screenshots and UI tests: a typical worried list, so the page shows the answer, not an empty box.

@@ -854,14 +854,14 @@ final class PromiseTests: XCTestCase {
         cam.tap()
         XCTAssertTrue(any["homecam-shutter"].firstMatch.waitForExistence(timeout: 10))
         any["homecam-shutter"].firstMatch.tap()
-        let suggested = any["guide-suggested"].firstMatch
+        let suggested = any["what-it-is"].firstMatch
         XCTAssertTrue(suggested.waitForExistence(timeout: 25), "no photo options after taking a photo")
         let s1 = XCTAttachment(screenshot: app.screenshot()); s1.name = "after a photo"; s1.lifetime = .keepAlways; add(s1)
         // The sheet doesn't always go on the first swipe on a busy simulator; swipe again until Home is back.
         // 1 Dec: the camera button also exists while the sheet is still open over Home, so "it exists" proved nothing and the
         // next tap landed on the sheet. Wait until the sheet itself is gone and the button can really be tapped.
-        for _ in 0..<5 where any["guide-suggested"].firstMatch.exists { app.swipeDown(velocity: .fast); sleep(2) }
-        XCTAssertFalse(any["guide-suggested"].firstMatch.exists, "the photo options didn't close")
+        for _ in 0..<5 where any["what-it-is"].firstMatch.exists { app.swipeDown(velocity: .fast); sleep(2) }
+        XCTAssertFalse(any["what-it-is"].firstMatch.exists, "the photo options didn't close")
         XCTAssertTrue(cam.waitForExistence(timeout: 15) && cam.isHittable, "Home's camera button isn't back")
         // A video.
         cam.tap()
@@ -1017,8 +1017,9 @@ final class PromiseTests: XCTestCase {
         let cam = app.descendants(matching: .any)["home-camera"].firstMatch
         XCTAssertTrue(cam.waitForExistence(timeout: 20), "Home has no camera button")
         cam.tap()
-        let suggested = app.descendants(matching: .any)["guide-suggested"].firstMatch
+        let suggested = app.descendants(matching: .any)["what-it-is"].firstMatch
         XCTAssertTrue(suggested.waitForExistence(timeout: 20), "no suggestion after the picture")
+        XCTAssertTrue(app.descendants(matching: .any)["job-chain-receipt-run"].firstMatch.waitForExistence(timeout: 20), "adding it to the expenses isn't offered")
         let words = (suggested.label + " " + app.staticTexts.allElementsBoundByIndex.map(\.label).joined(separator: " ")).lowercased()
         XCTAssertTrue(words.contains("receipt"), "the suggestion doesn't say it's a receipt: \(suggested.label)")
     }

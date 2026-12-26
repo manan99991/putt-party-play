@@ -128,7 +128,8 @@ enum FileReaders {
             return info(url, kind: "MIDI music", "This MIDI file has no notes Tenzy can play.")
         }
         // Matroska / WebM: moved into an MP4 as-is, or played as WebM — see Matroska.
-        if ["mkv", "mka", "mk3d", "webm"].contains(ext) || head.starts(with: Matroska.magic) {
+        // The bytes decide, never the name (26 Dec: an MP4 named .webm was called broken Matroska).
+        if head.starts(with: Matroska.magic) || (["mkv", "mka", "mk3d", "webm"].contains(ext) && head.count < 4) {
             switch Matroska.open(url) {
             case .web(let u): return .webVideo(u)
             case .mp4(let u, _): return .quickLook(u)
