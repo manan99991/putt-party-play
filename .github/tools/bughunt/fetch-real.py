@@ -26,12 +26,13 @@ def fetch(u):
             if e.code != 429 or t == 3: raise
             time.sleep(5 * (t + 1))
 def get(u): return json.loads(fetch(u))
+tsv = open(os.path.join(out, "real.tsv"), "w")
 rows = []
 for label, cats in SETS.items():
     os.makedirs(os.path.join(out, label), exist_ok=True); got = 0
     for c in cats:
         if got >= n: break
-        q = {"action": "query", "format": "json", "generator": "categorymembers", "gcmtitle": "Category:" + c, "gcmtype": "file", "gcmlimit": "40",
+        q = {"action": "query", "format": "json", "generator": "categorymembers", "gcmtitle": "Category:" + c, "gcmtype": "file", "gcmlimit": "20",
              "prop": "imageinfo", "iiprop": "url|mime", "iiurlwidth": "1200"}
         try: pages = get("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(q)).get("query", {}).get("pages", {})
         except Exception as e: print("REAL| category failed", c, e); continue
@@ -40,7 +41,7 @@ for label, cats in SETS.items():
             if got >= n or ii.get("mime") not in ("image/jpeg", "image/png"): continue
             try:
                 d = fetch(ii["thumburl"])
-                f = f"{label}/{got:02d}.jpg"; open(os.path.join(out, f), "wb").write(d); rows.append((f, label, ii.get("descriptionurl", ""))); got += 1
+                f = f"{label}/{got:02d}.jpg"; open(os.path.join(out, f), "wb").write(d); rows.append((f, label, ii.get("descriptionurl", ""))); tsv.write("\t".join(rows[-1]) + "\n"); tsv.flush(); got += 1
             except Exception as e: print("REAL| skip", p.get("title"), e)
-    print(f"REAL| {label}: {got}")
-open(os.path.join(out, "real.tsv"), "w").write("".join("\t".join(r) + "\n" for r in rows))
+    print(f"REAL| {label}: {got}", flush=True)
+tsv.close()
