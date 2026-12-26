@@ -1442,6 +1442,8 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
                 Image(r.bmp.asImageBitmap(), null, Modifier.heightIn(max = 320.dp))
                 // Fun photos: every other look one tap away on the same photo (the same as the iPhone's finish card).
                 val last = live().steps.lastOrNull()
+                // A still from a video: the other best moments, one tap away (the same as the iPhone's still card).
+                (runInput as? Payload.Clip)?.uri?.let { clip -> if (last?.block == Block.VIDEO_STILL) com.handytools.app.tools.power.BestMomentsRow(clip) { result = Payload.Pic(it) } }
                 val looks = when (last?.block) {
                     Block.EMOJI_MOSAIC -> TextTidy.MOSAIC_STYLES
                     Block.MEME -> TextTidy.MEME_STYLES
