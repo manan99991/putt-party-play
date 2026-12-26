@@ -496,3 +496,10 @@ MOMENTS| best %.2fs %s of %d
 I asked Tenzy: %@\n\nWhat it can't do yet: 
 You pick the one app tool that best does what a person asked. Answer with the number only.
 They asked: %@\n\nTools:\n
+MENU| tess %@: can't open the model
+MENU| tess %@: %@ lines, share %@, sure %@
+MENU| tess %@ failed: %@
+MENU| reader %@ (thai %@, cyrillic %@, accented %@)
+%@ plant care toxic to pets
+%@ breed facts temperament
+%@ animal facts
