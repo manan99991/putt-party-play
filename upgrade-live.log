@@ -1,4 +1,4 @@
-commit 6cf0cfe3bde48c650aa3643435b81de02659afb3 run 51924886233 (still running, 09:10:32)
+commit 6cf0cfe3bde48c650aa3643435b81de02659afb3 run 51924886233 (still running, 09:13:34)
 Test Case '-[HandyToolsTests.AlertWordsTests testADoseInEachLanguage]' started.
 Test Case '-[HandyToolsTests.AlertWordsTests testADoseInEachLanguage]' passed (0.729 seconds).
 Test Case '-[HandyToolsTests.AlertWordsTests testEveryBlankIsKept]' started.
@@ -579,3 +579,101 @@ UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
 UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
 UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
 ENTRY|formatfix|video|good|PASS|0.080|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|formatfix|video|damaged|PASS|0.003|• How to use / That file couldn't be opened. It may be damaged.
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|audiomix|video|good|PASS|0.025|
+ENTRY|audiomix|video|damaged|PASS|0.041|
+ENTRY|audioconvert|video|good|PASS|0.234|
+ENTRY|audioconvert|video|damaged|PASS|0.251|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|ringtone|video|good|PASS|0.187|
+ENTRY|ringtone|video|damaged|PASS|0.104|
+ENTRY|audioclean|video|good|PASS|0.175|
+ENTRY|audioclean|video|damaged|PASS|0.118|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|audioedit|video|good|PASS|0.285|
+ENTRY|audioedit|video|damaged|PASS|0.108|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|audiocompress|video|good|PASS|0.182|
+ENTRY|audiocompress|video|damaged|PASS|0.184|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|meetingnotes|video|good|PASS|0.202|
+ENTRY|meetingnotes|video|damaged|PASS|0.103|
+ENTRY|fileviewer|file|good|PASS|0.301|
+ENTRY|fileviewer|file|damaged|PASS|0.275|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|vault|file|good|FAIL|0.002|
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/EntryPointTests.swift:77: error: -[HandyToolsTests.EntryPointTests testEveryToolTakesEveryKindOfFileItIsOfferedFor] : XCTAssertTrue failed - vault showed nothing for a good file
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|vault|file|damaged|PASS|0.002|Open the Vault and it goes in.
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|zipmaker|file|good|PASS|0.084|
+ENTRY|zipmaker|file|damaged|PASS|0.084|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|textstudio|text|good|PASS|0.011|
+ENTRY|textstudio|text|damaged|PASS|0.041|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|translate|text|good|PASS|0.806|
+ENTRY|translate|text|damaged|PASS|0.036|
+ENTRY|shield|text|good|PASS|0.124|
+ENTRY|shield|text|damaged|PASS|0.107|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|terms|text|good|PASS|0.200|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|terms|text|damaged|PASS|0.018|That page has no words Tenzy can read. Copy the terms and / paste them here.
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|sorted|text|good|PASS|0.203|
+ENTRY|sorted|text|damaged|PASS|0.133|
+ENTRY|thinking|text|good|PASS|0.304|
+ENTRY|thinking|text|damaged|PASS|0.054|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|untangle|text|good|PASS|0.458|
+ENTRY|untangle|text|damaged|PASS|0.156|
+Test Case '-[HandyToolsTests.EntryPointTests testEveryToolTakesEveryKindOfFileItIsOfferedFor]' failed (615.148 seconds).
+Test Case '-[HandyToolsTests.EntryPointTests testLeavingMidJobAndComingBack]' started.
