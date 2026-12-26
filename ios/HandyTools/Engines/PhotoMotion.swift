@@ -11,6 +11,13 @@ enum PhotoMotion {
     static let fps = 30
     nonisolated(unsafe) static var lastProblem: String?
 
+    /// The writer callback can be called again and again; the frame counter persists and the continuation resumes once.
+    final class Held: @unchecked Sendable {
+        var frame = 0
+        private let lock = NSLock(); private var done = false
+        func finish() -> Bool { lock.lock(); defer { lock.unlock() }; if done { return false }; done = true; return true }
+    }
+
     struct Shape: Equatable { let w: Int, h: Int }
     static let tall = Shape(w: 1080, h: 1920), square = Shape(w: 1080, h: 1080), wide = Shape(w: 1920, h: 1080)
 
@@ -155,26 +162,31 @@ enum PhotoMotion {
         var pool: CVPixelBufferPool?
         CVPixelBufferPoolCreate(nil, nil, [kCVPixelBufferPixelFormatTypeKey: kCVPixelFormatType_32BGRA, kCVPixelBufferWidthKey: Int(size.width), kCVPixelBufferHeightKey: Int(size.height)] as CFDictionary, &pool)
         let queue = DispatchQueue(label: "tenzy.photomotion")
-        let ok: Bool = await withCheckedContinuation { cont in
-            var frame = 0
-            input.requestMediaDataWhenReady(on: queue) {
-                while input.isReadyForMoreMediaData {
-                    if frame >= total { input.markAsFinished(); cont.resume(returning: true); return }
-                    let t = Double(frame) / Double(fps)
-                    let img = scene.frame(t: t)
-                    var pb: CVPixelBuffer?
-                    if let pool { CVPixelBufferPoolCreatePixelBuffer(nil, pool, &pb) }
-                    guard let buffer = pb else { frame += 1; continue }
-                    ctx.render(img, to: buffer, bounds: CGRect(origin: .zero, size: size), colorSpace: CGColorSpace(name: CGColorSpace.sRGB))
-                    if !adaptor.append(buffer, withPresentationTime: CMTime(value: CMTimeValue(frame), timescale: CMTimeScale(fps))) {
-                        input.markAsFinished(); cont.resume(returning: false); return
+        // Each drawn frame counts as movement, so the writer is abandoned (never waited on for ever) if the encoder
+        // stalls; it keeps going while the app is in the background and reports steady progress.
+        let ok: Bool? = await Deadline.moving(for: .export) { beat in
+            await withCheckedContinuation { (cont: CheckedContinuation<Bool, Never>) in
+                let box = Held()
+                input.requestMediaDataWhenReady(on: queue) {
+                    while input.isReadyForMoreMediaData {
+                        if box.frame >= total { input.markAsFinished(); if box.finish() { cont.resume(returning: true) }; return }
+                        let t = Double(box.frame) / Double(fps)
+                        let img = scene.frame(t: t)
+                        var pb: CVPixelBuffer?
+                        if let pool { CVPixelBufferPoolCreatePixelBuffer(nil, pool, &pb) }
+                        guard let buffer = pb else { box.frame += 1; continue }
+                        ctx.render(img, to: buffer, bounds: CGRect(origin: .zero, size: size), colorSpace: CGColorSpace(name: CGColorSpace.sRGB))
+                        if !adaptor.append(buffer, withPresentationTime: CMTime(value: CMTimeValue(box.frame), timescale: CMTimeScale(fps))) {
+                            input.markAsFinished(); if box.finish() { cont.resume(returning: false) }; return
+                        }
+                        box.frame += 1
+                        beat.at(Double(box.frame))
+                        if box.frame % 6 == 0 { progress(Double(box.frame) / Double(total)) }
                     }
-                    frame += 1
-                    if frame % 6 == 0 { progress(Double(frame) / Double(total)) }
                 }
             }
         }
-        guard ok else { lastProblem = "Saving stopped part-way. Tap Make again — your photos and style are kept."; return nil }
+        guard ok == true else { lastProblem = "Saving stopped part-way. Tap Make again — your photos and style are kept."; writer.cancelWriting(); return nil }
         await writer.finishWriting()
         progress(1)
         return writer.status == .completed ? out : nil
