@@ -124,6 +124,13 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="tenzy" android:host="import" />
             </intent-filter>
+            <!-- A medicine list from another phone: the m.html page (or a QR) hands it to the app as tenzy://meds?d=... -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="tenzy" android:host="meds" />
+            </intent-filter>
             <!-- A reply to "Ask for details": the web page hands the answers to the app as tenzy://details?d=... -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />

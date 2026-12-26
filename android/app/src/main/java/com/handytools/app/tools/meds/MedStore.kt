@@ -16,6 +16,14 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
 
+/** What the page shows first: a tapped alert's medicine, or a list that came from another phone. */
+object MedFocus {
+    @Volatile var med: String? = null
+    @Volatile var at: Long = 0L
+    @Volatile var soon: Boolean = false
+    @Volatile var offered: List<Med>? = null
+}
+
 /** The medicines and the dose log, kept in the app's private files. Nothing leaves the phone. */
 object MedStore {
     private fun file(ctx: Context) = File(ctx.filesDir, "tenzy-meds.json")
@@ -36,6 +44,8 @@ object MedStore {
         file(ctx).writeText(o.toString())
         MedAlarms.sync(ctx)
     }
+
+    fun lastTaken(log: List<DoseLog>, m: Med): Long? = log.filter { it.medId == m.id }.mapNotNull { it.taken }.maxOrNull()
 
     fun isTaken(log: List<DoseLog>, m: Med, at: Long) = log.any { it.medId == m.id && Math.abs(it.scheduled - at) < 60_000 && it.taken != null }
 
@@ -89,6 +99,9 @@ object MedCodec {
                 m.end?.let { put("end", toApple(it)) }; m.followUp?.let { put("followUp", toApple(it)) }
                 put("followUpNote", m.followUpNote); put("paused", if (keepIds) m.paused else false)
                 m.supply?.let { put("supply", it) }; m.perDose?.let { put("perDose", it) }; m.refillAt?.let { put("refillAt", it) }
+                m.every?.let { put("every", it) }; m.dayOfMonth?.let { put("dayOfMonth", it) }; m.daysOn?.let { put("daysOn", it) }
+                m.daysOff?.let { put("daysOff", it) }; m.earlyDays?.let { put("earlyDays", it) }; m.strength?.let { put("strength", it) }
+                m.form?.let { put("form", it) }; m.gapHours?.let { put("gapHours", it) }; m.maxADay?.let { put("maxADay", it) }
             })
         }
     }
@@ -109,8 +122,22 @@ object MedCodec {
             followUpNote = o.optString("followUpNote", "Refill or check in with your doctor"), paused = o.optBoolean("paused"),
             supply = if (o.has("supply")) o.getInt("supply") else null, perDose = if (o.has("perDose")) o.getInt("perDose") else null,
             refillAt = if (o.has("refillAt")) o.getInt("refillAt") else null,
+            every = o.optIntOrNull("every"), dayOfMonth = o.optIntOrNull("dayOfMonth"), daysOn = o.optIntOrNull("daysOn"),
+            daysOff = o.optIntOrNull("daysOff"), earlyDays = o.optIntOrNull("earlyDays"),
+            strength = o.optString("strength").ifEmpty { null }, form = o.optString("form").ifEmpty { null },
+            gapHours = o.optIntOrNull("gapHours"), maxADay = o.optIntOrNull("maxADay"),
         )
     }
+
+    private fun JSONObject.optIntOrNull(k: String): Int? = if (has(k) && !isNull(k)) optInt(k) else null
+
+    /** 26 Dec: the list as a link, the same one the iPhone makes. The medicines ride after "#", which browsers never send to
+     *  a website, so nothing is uploaded; the page hands them to Tenzy (tenzy://meds?d=…) or says where to get it. */
+    const val LINK_PAGE = "https://manan99991.github.io/tenzy/m.html"
+    fun packed(meds: List<Med>): String = java.util.Base64.getUrlEncoder().withoutPadding().encodeToString(toJson(meds, keepIds = false).toString().toByteArray())
+    fun shareLink(meds: List<Med>): String = LINK_PAGE + "#" + packed(meds)
+    fun linkMessage(meds: List<Med>): String =
+        "Your medicine reminders — tap the link to add them to Tenzy:\n" + meds.joinToString("\n") { "• ${it.name} — ${MedLogic.summary(it)}" } + "\n" + shareLink(meds)
 
     fun shareText(meds: List<Med>): String =
         PREFIX + Base64.encodeToString(toJson(meds, keepIds = false).toString().toByteArray(), Base64.NO_WRAP)
@@ -121,10 +148,19 @@ object MedCodec {
 
     /** Medicines from a message someone sent, or null if it isn't a Tenzy medicine list. */
     fun imported(text: String): List<Med>? = runCatching {
-        val i = text.indexOf(PREFIX); if (i < 0) return null
-        val b64 = text.substring(i + PREFIX.length).trim().takeWhile { !it.isWhitespace() }
-        val list = meds(JSONArray(String(Base64.decode(b64, Base64.DEFAULT))))
-        if (list.isEmpty() || list.size > 40) null else list.map { it.copy(id = java.util.UUID.randomUUID().toString()) }
+        // The link (…/m.html#…, tenzy://meds?d=…) or the older "tenzy-meds:" code.
+        val marks = listOf("$LINK_PAGE#", "tenzy://meds?d=")
+        val m = marks.firstOrNull { text.contains(it) }
+        val json = if (m != null) {
+            val b = text.substring(text.indexOf(m) + m.length).takeWhile { !it.isWhitespace() }
+            String(java.util.Base64.getUrlDecoder().decode(b.replace('+', '-').replace('/', '_').trimEnd('=')))
+        } else {
+            val i = text.indexOf(PREFIX); if (i < 0) return null
+            val b64 = text.substring(i + PREFIX.length).trim().takeWhile { !it.isWhitespace() }
+            String(java.util.Base64.getMimeDecoder().decode(b64))
+        }
+        val list = meds(JSONArray(json))
+        if (list.isEmpty() || list.size > 40) null else list.map { it.copy(id = java.util.UUID.randomUUID().toString(), paused = false) }
     }.getOrNull()
 }
 
@@ -140,6 +176,7 @@ object MedAlarms {
     const val ACTION_TAKEN = "com.tenzy.med.TAKEN"
     const val ACTION_SNOOZE = "com.tenzy.med.SNOOZE"
     const val ACTION_FOLLOW = "com.tenzy.med.FOLLOW"
+    const val ACTION_SOON = "com.tenzy.med.SOON"
 
     fun followUpMinutes(ctx: Context) = ctx.getSharedPreferences("medcare", 0).getInt("followup", 0)
 
@@ -147,8 +184,8 @@ object MedAlarms {
         val am = ctx.getSystemService(AlarmManager::class.java) ?: return
         val prefs = ctx.getSharedPreferences(PREFS, 0)
         (prefs.getStringSet("armed", emptySet()) ?: emptySet()).forEach { key ->
-            val (kind, med, at) = key.split("|").let { Triple(it[0], it[1], it[2].toLong()) }
-            am.cancel(pending(ctx, kind, med, at))
+            val p = key.split("|")
+            am.cancel(pending(ctx, p[0], p[1], p[2].toLong(), p.getOrNull(3)?.toLongOrNull() ?: 0L))
         }
         val (meds, log) = MedStore.load(ctx)
         val now = System.currentTimeMillis()
@@ -156,14 +193,17 @@ object MedAlarms {
         MedLogic.upcoming(meds, now).forEach { (m, at) ->
             am.setWindow(AlarmManager.RTC_WAKEUP, at, 5 * 60_000L, pending(ctx, ACTION_DOSE, m.id, at)); armed += "$ACTION_DOSE|${m.id}|$at"
         }
+        MedLogic.headsUps(meds, now).forEach { (m, soon, dose) ->
+            am.setWindow(AlarmManager.RTC_WAKEUP, soon, 5 * 60_000L, pending(ctx, ACTION_SOON, m.id, dose, soon)); armed += "$ACTION_SOON|${m.id}|$dose|$soon"
+        }
         MedLogic.followUps(meds, { m, at -> MedStore.isTaken(log, m, at) }, followUpMinutes(ctx), now).forEach { (m, dose, at) ->
             am.setWindow(AlarmManager.RTC_WAKEUP, at, 5 * 60_000L, pending(ctx, ACTION_FOLLOW, m.id, dose)); armed += "$ACTION_FOLLOW|${m.id}|$dose"
         }
         prefs.edit().putStringSet("armed", armed).apply()
     }
 
-    private fun pending(ctx: Context, action: String, medId: String, at: Long): PendingIntent = PendingIntent.getBroadcast(
-        ctx, "$action$medId$at".hashCode(),
+    private fun pending(ctx: Context, action: String, medId: String, at: Long, salt: Long = 0L): PendingIntent = PendingIntent.getBroadcast(
+        ctx, "$action$medId$at${if (salt != 0L) salt else ""}".hashCode(),
         Intent(ctx, MedReceiver::class.java).setAction(action).putExtra("med", medId).putExtra("at", at),
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
 
@@ -180,12 +220,13 @@ object MedAlarms {
         if (!Permissions.canPostNotifications(ctx)) return
         val nm = channel(ctx) ?: return
         val open = PendingIntent.getActivity(ctx, notifId(m.id, at),
-            Intent(ctx, MainActivity::class.java).putExtra("route", "medreminder").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),
+            Intent(ctx, MainActivity::class.java).putExtra("route", "medreminder").putExtra("med", m.id).putExtra("at", at)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         val whenText = java.text.DateFormat.getTimeInstance(java.text.DateFormat.SHORT).format(java.util.Date(at))
         val title = if (followUp) "Did you take your ${m.name}?" else "Time for ${m.name}"
         val body = if (followUp) "It was due at $whenText. Tap Taken if you have."
-            else listOf(m.dose, m.note).filter { it.isNotBlank() }.joinToString(" · ").ifEmpty { "Due at $whenText" }
+            else m.alertBody.ifEmpty { "Due at $whenText" }
         val n = NotificationCompat.Builder(ctx, CHANNEL)
             .setSmallIcon(R.drawable.ic_notif).setContentTitle(title).setContentText(body)
             .setContentIntent(open).setAutoCancel(true).setCategory(NotificationCompat.CATEGORY_REMINDER)
@@ -193,6 +234,20 @@ object MedAlarms {
             .addAction(0, "Snooze 10 min", pending(ctx, ACTION_SNOOZE, m.id, at))
             .build()
         runCatching { nm.notify(notifId(m.id, at), n) }
+    }
+
+    /** The heads-up days before a long-gap dose: no Taken button (it isn't the dose); a tap opens that medicine. */
+    fun postSoon(ctx: Context, m: Med, dose: Long, title: (String) -> String = { com.handytools.app.I18n.t(it) }) {
+        if (!Permissions.canPostNotifications(ctx)) return
+        val nm = channel(ctx) ?: return
+        val open = PendingIntent.getActivity(ctx, "soon${m.id}$dose".hashCode(),
+            Intent(ctx, MainActivity::class.java).putExtra("route", "medreminder").putExtra("med", m.id).putExtra("at", dose).putExtra("soon", true)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+        val whenText = java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.MEDIUM, java.text.DateFormat.SHORT).format(java.util.Date(dose))
+        runCatching { nm.notify("soon${m.id}$dose".hashCode(), NotificationCompat.Builder(ctx, CHANNEL).setSmallIcon(R.drawable.ic_notif)
+            .setContentTitle(MedLogic.earlyTitle(m, m.earlyDays ?: 1, title)).setContentText(title("Due %@").replace("%@", whenText))
+            .setContentIntent(open).setAutoCancel(true).setCategory(NotificationCompat.CATEGORY_REMINDER).build()) }
     }
 
     fun postRefill(ctx: Context, m: Med) {
@@ -232,6 +287,7 @@ class MedReceiver : BroadcastReceiver() {
                 MedAlarms.ACTION_FOLLOW -> if (!MedStore.isTaken(log, m, at)) MedAlarms.postDose(ctx, m, at, followUp = true)
                 MedAlarms.ACTION_TAKEN -> MedStore.setTaken(ctx, medId, at, true)
                 MedAlarms.ACTION_SNOOZE -> MedAlarms.snooze(ctx, medId, at)
+                MedAlarms.ACTION_SOON -> if (!MedStore.isTaken(log, m, at)) MedAlarms.postSoon(ctx, m, at)
             }
         }
     }

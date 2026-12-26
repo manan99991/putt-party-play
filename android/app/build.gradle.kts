@@ -73,6 +73,7 @@ dependencies {
     // runtime, not MediaPipe Tasks or Play-services TFLite, so nothing is reported anywhere.
     implementation("com.google.ai.edge.litert:litert:1.0.1")
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20240303")   // 26 Dec: the medicine list codec and name list are tested on the computer (test only)
     androidTestImplementation("androidx.test:runner:1.6.2")
     androidTestImplementation("androidx.test.ext:junit:1.2.1")
     androidTestImplementation("junit:junit:4.13.2")
