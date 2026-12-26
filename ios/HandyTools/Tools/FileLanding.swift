@@ -94,7 +94,9 @@ enum FileLanding {
     }
 
     /// One file → its page: a video, a PDF, a recording, a photo, a document's words, a link — or any other file.
-    nonisolated static func given(for url: URL) -> Given {
+    nonisolated static func given(for picked: URL) -> Given {
+        // 26 Dec: what a file is comes from its bytes on every path (a ZIP called .pdf, a sound-only .mp4, an MP4 called .webm).
+        let url = stage(picked) ?? picked
         var g = opened(url)
         if let f = FileHealth.fault(url) { g = other(url); g.fault = f }
         return g

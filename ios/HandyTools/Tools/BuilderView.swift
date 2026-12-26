@@ -82,7 +82,9 @@ struct Given: Identifiable {
     }
 
     /// What a file from the Files app is, by its name. nil for a kind of file no tool takes.
-    static func from(file url: URL) -> Given? {
+    static func from(file picked: URL) -> Given? {
+        // Bytes first on every path (26 Dec): a file whose name lies is read as what it is.
+        let url = FileLanding.stage(picked) ?? picked
         guard var g = read(file: url) else { return nil }
         g.name = url.lastPathComponent
         return g

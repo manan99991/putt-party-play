@@ -104,4 +104,23 @@ final class CrashMatrixTests: XCTestCase {
         wav += Data([16, 0, 0, 0, 1, 0, 2, 0, 0x80, 0xBB, 0, 0, 0, 0xEE, 2, 0, 4, 0, 16, 0]); wav += Data("data".utf8); wav += Data([0xFF, 0xFF, 0xFF, 0x7F])
         await throughEveryDoor(file("liar.wav", wav), "lying wav header")
     }
+    /// Bytes first on every path (26 Dec): a ZIP called .pdf, a sound-only MP4, an MP4 called .webm and a WMA named .mp3 land as what they are.
+    func testMisnamedFilesLandAsWhatTheyAre() async throws {
+        let zip = file("letter.pdf", Data([0x50, 0x4B, 0x05, 0x06] + [UInt8](repeating: 0, count: 18)))
+        XCTAssertEqual(FileLanding.stage(zip)?.pathExtension, "zip")
+        let soundOnly = try XCTUnwrap(tone("m4a")), asMP4 = tmp.appendingPathComponent("memo.mp4")
+        try FileManager.default.copyItem(at: soundOnly, to: asMP4)
+        XCTAssertEqual(FileLanding.stage(asMP4)?.pathExtension, "m4a", "a sound-only MP4 is a recording")
+        if let mov = await SampleAssets.movie(seconds: 1) {
+            let asWebm = tmp.appendingPathComponent("clip.webm"); try FileManager.default.copyItem(at: mov, to: asWebm)
+            XCTAssertTrue(["mp4", "mov"].contains(FileLanding.stage(asWebm)?.pathExtension ?? ""), "an MP4 called .webm is a video")
+            let asMP4 = tmp.appendingPathComponent("real.mp4"); try FileManager.default.copyItem(at: mov, to: asMP4)
+            XCTAssertEqual(FileLanding.stage(asMP4)?.pathExtension, "mp4", "a real video stays a video")
+        }
+        let wma = file("song.mp3", Data([0x30, 0x26, 0xB2, 0x75, 0x8E, 0x66, 0xCF, 0x11] + [UInt8](repeating: 0, count: 64)))
+        XCTAssertEqual(FileLanding.stage(wma)?.pathExtension, "wma")
+        let docx = file("report.docx", Data([0x50, 0x4B, 0x03, 0x04] + [UInt8](repeating: 0, count: 60)))
+        XCTAssertEqual(FileLanding.stage(docx)?.pathExtension, "docx", "a Word file is a ZIP inside and keeps its name")
+    }
+
 }
