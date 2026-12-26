@@ -49,40 +49,68 @@ enum PngQuant {
         return (c(p[0]) << 24) | (c(p[1]) << 16) | (c(p[2]) << 8) | c(p[3])
     }
 
+    /// Every pixel to its palette colour, with Floyd–Steinberg dithering. 26 Dec (owner: under a second on a 12 MP picture):
+    /// raw buffers, whole-number error rows, and a 2^18-entry lookup from a pixel's 5-5-5-3 bit colour to its nearest
+    /// palette entry, filled the first time each colour is met, so the nearest search runs once per colour, not per pixel.
     static func map(_ rgba: [UInt8], w: Int, h: Int, palette pal: [UInt32], dither: Bool = true) -> [UInt8] {
         var out = [UInt8](repeating: 0, count: w * h)
-        var cache: [UInt32: Int] = [:]
-        let pc = pal.map { [Int($0 >> 24), Int($0 >> 16 & 0xFF), Int($0 >> 8 & 0xFF), Int($0 & 0xFF)] }
-        func nearest(_ v: [Int]) -> Int {
-            let key = UInt32(v[0]) << 24 | UInt32(v[1]) << 16 | UInt32(v[2]) << 8 | UInt32(v[3])
-            if let c = cache[key] { return c }
-            var best = 0, bd = Int.max
-            for (n, c) in pc.enumerated() {
-                let da = c[0] - v[0], dr = c[1] - v[1], dg = c[2] - v[2], db = c[3] - v[3]
-                let d = 2 * da * da + dr * dr + dg * dg + db * db
-                if d < bd { bd = d; best = n; if d == 0 { break } }
-            }
-            if cache.count < 200_000 { cache[key] = best }
-            return best
-        }
-        var cur = [[Float]](repeating: [Float](repeating: 0, count: w + 2), count: 4), next = cur
-        for y in 0..<h {
-            for x in 0..<w {
-                let o = (y * w + x) * 4
-                let ch = [Int(rgba[o + 3]), Int(rgba[o]), Int(rgba[o + 1]), Int(rgba[o + 2])]   // a, r, g, b
-                let v = (0..<4).map { k in min(255, max(0, Int(Float(ch[k]) + (dither ? cur[k][x + 1] : 0)))) }
-                let n = nearest(v)
-                out[y * w + x] = UInt8(n)
-                if dither {
-                    for k in 0..<4 {
-                        let e = Float(v[k] - pc[n][k])
-                        cur[k][x + 2] += e * 7 / 16; next[k][x] += e * 3 / 16; next[k][x + 1] += e * 5 / 16; next[k][x + 2] += e / 16
+        let pa = pal.map { Int32($0 >> 24) }, pr = pal.map { Int32($0 >> 16 & 0xFF) }, pg = pal.map { Int32($0 >> 8 & 0xFF) }, pb = pal.map { Int32($0 & 0xFF) }
+        var lut = [Int16](repeating: -1, count: 1 << 18)
+        let stride = w + 2
+        var e0 = [Int32](repeating: 0, count: stride * 4), e1 = [Int32](repeating: 0, count: stride * 4)   // errors x16, a r g b interleaved
+        rgba.withUnsafeBufferPointer { src in out.withUnsafeMutableBufferPointer { dst in lut.withUnsafeMutableBufferPointer { lt in
+            pa.withUnsafeBufferPointer { PA in pr.withUnsafeBufferPointer { PR in pg.withUnsafeBufferPointer { PG in pb.withUnsafeBufferPointer { PB in
+            let n = PA.count
+            var cur = e0, nxt = e1
+            for y in 0..<h {
+                cur.withUnsafeMutableBufferPointer { C in nxt.withUnsafeMutableBufferPointer { N in
+                for x in 0..<w {
+                    let o = (y * w + x) * 4, e = (x + 1) * 4
+                    var v = (Int32(src[o + 3]), Int32(src[o]), Int32(src[o + 1]), Int32(src[o + 2]))
+                    if dither {
+                        v.0 = min(255, max(0, v.0 + C[e] >> 4)); v.1 = min(255, max(0, v.1 + C[e + 1] >> 4))
+                        v.2 = min(255, max(0, v.2 + C[e + 2] >> 4)); v.3 = min(255, max(0, v.3 + C[e + 3] >> 4))
+                    }
+                    let key = Int(v.0 >> 5) << 15 | Int(v.1 >> 3) << 10 | Int(v.2 >> 3) << 5 | Int(v.3 >> 3)
+                    var best = Int(lt[key])
+                    if best < 0 {
+                        var bd = Int32.max; best = 0
+                        // The bucket's middle colour stands for the bucket.
+                        let ca = Int32(key >> 15) << 5 | 16, cr = Int32(key >> 10 & 31) << 3 | 4, cg = Int32(key >> 5 & 31) << 3 | 4, cb = Int32(key & 31) << 3 | 4
+                        for i in 0..<n {
+                            let da = PA[i] - ca, dr = PR[i] - cr, dg = PG[i] - cg, db = PB[i] - cb
+                            let d = 2 * da * da + dr * dr + dg * dg + db * db
+                            if d < bd { bd = d; best = i }
+                        }
+                        lt[key] = Int16(best)
+                    }
+                    dst[y * w + x] = UInt8(best)
+                    if dither {
+                        let q = (v.0 - PA[best], v.1 - PR[best], v.2 - PG[best], v.3 - PB[best])
+                        C[e + 4] += q.0 * 7; N[e - 4] += q.0 * 3; N[e] += q.0 * 5; N[e + 4] += q.0
+                        C[e + 5] += q.1 * 7; N[e - 3] += q.1 * 3; N[e + 1] += q.1 * 5; N[e + 5] += q.1
+                        C[e + 6] += q.2 * 7; N[e - 2] += q.2 * 3; N[e + 2] += q.2 * 5; N[e + 6] += q.2
+                        C[e + 7] += q.3 * 7; N[e - 1] += q.3 * 3; N[e + 3] += q.3 * 5; N[e + 7] += q.3
                     }
                 }
+                } }
+                swap(&cur, &nxt)
+                for i in 0..<nxt.count { nxt[i] = 0 }
             }
-            swap(&cur, &next); for k in 0..<4 { for i in next[k].indices { next[k][i] = 0 } }
-        }
+            e0 = cur; e1 = nxt
+            } } } }
+        } } }
         return out
+    }
+
+    /// Palette from a smaller copy (the palette doesn't need every pixel), then every pixel mapped.
+    static func sample(_ rgba: [UInt8], w: Int, h: Int, longest: Int = 800) -> [UInt8] {
+        let k = max(1, max(w, h) / longest)
+        guard k > 1 else { return rgba }
+        var s = [UInt8](); s.reserveCapacity((w / k + 1) * (h / k + 1) * 4)
+        var y = 0
+        while y < h { var x = 0; while x < w { let o = (y * w + x) * 4; s.append(contentsOf: rgba[o..<o + 4]); x += k }; y += k }
+        return s
     }
 
     /// The colours the palette PNG shows, as RGBA, for the same-picture check.
@@ -132,7 +160,8 @@ enum PngQuant {
     /// One call: palette PNG bytes for RGBA pixels, plus how alike it looks, in dB.
     static func encode(_ rgba: [UInt8], w: Int, h: Int) -> (png: Data, db: Double)? {
         guard w > 0, h > 0, rgba.count >= w * h * 4 else { return nil }
-        let pal = medianCut(rgba, count: w * h)
+        let small = sample(rgba, w: w, h: h)
+        let pal = medianCut(small, count: small.count / 4)
         let idx = map(rgba, w: w, h: h, palette: pal)
         guard let png = write(idx, w: w, h: h, palette: pal) else { return nil }
         return (png, psnr(rgba, decode(idx, palette: pal)))

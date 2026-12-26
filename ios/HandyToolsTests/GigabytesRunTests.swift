@@ -129,4 +129,19 @@ final class GigabytesRunTests: XCTestCase {
         XCTAssertEqual(img.colorSpace?.model, .indexed, "not a palette PNG")
         XCTAssertLessThan(q.png.count, w * h)
     }
+
+    /// Owner target: the palette step on a 12 MP picture in under a second on a phone (release build). The test build is
+    /// unoptimised, so it allows more and prints the time; the number is read from the log.
+    func testPaletteSpeedOn12MP() throws {
+        let w = 4000, h = 3000
+        var px = [UInt8](repeating: 255, count: w * h * 4)
+        px.withUnsafeMutableBufferPointer { b in
+            for y in 0..<h { for x in 0..<w { let o = (y * w + x) * 4; b[o] = UInt8(x % 256); b[o + 1] = UInt8(y % 256); b[o + 2] = UInt8((x + y) / 28 % 256) } }
+        }
+        let t = Date()
+        let q = try XCTUnwrap(PngQuant.encode(px, w: w, h: h))
+        let took = Date().timeIntervalSince(t)
+        print("PNGSPEED| 12 MP palette PNG in \(String(format: "%.2f", took)) s, \(q.png.count) bytes, \(String(format: "%.1f", q.db)) dB")
+        XCTAssertLessThan(took, 20, "far too slow even for a test build")
+    }
 }

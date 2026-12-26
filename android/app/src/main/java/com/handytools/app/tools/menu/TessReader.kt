@@ -28,7 +28,7 @@ object TessReader {
         val root = dataDir(ctx) ?: return emptyList()
         val api = TessBaseAPI()
         return try {
-            if (!api.init(root.absolutePath, lang)) return emptyList()
+            if (!api.init(root.absolutePath, lang)) { android.util.Log.w("MENULANG", "MENU| tess $lang: can't open the model"); return emptyList() }
             api.pageSegMode = TessBaseAPI.PageSegMode.PSM_AUTO
             api.setImage(bmp)
             api.utF8Text   // runs the recognition
@@ -45,8 +45,9 @@ object TessReader {
                 }
             } while (it.next(level))
             it.delete()
+            android.util.Log.i("MENULANG", "MENU| tess $lang: ${out.size} lines, share ${"%.2f".format(scriptShare(out, lang))}, sure ${"%.2f".format(out.map { b -> b.confidence }.average())}")
             out
-        } catch (_: Throwable) { emptyList() } finally { runCatching { api.recycle() } }
+        } catch (t: Throwable) { android.util.Log.w("MENULANG", "MENU| tess $lang failed: $t"); emptyList() } finally { runCatching { api.recycle() } }
     }
 
     /** Share of the letters that are in [lang]'s own script — a Latin page read as "Thai" is noise, not Thai. */

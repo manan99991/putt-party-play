@@ -115,7 +115,7 @@ enum MenuReader {
     // (元 円 원 € kr…). It may follow a space, a run of dots or dashes, or sit straight after a Chinese/Japanese
     // dish name with no space at all ("香辣鱼50元").
     private static let priceRE = try! NSRegularExpression(
-        pattern: #"(?:[.\-–—·_~…•]{2,}|…|\s[.\-–—·_~…•]?|^|(?<=[^\x00-\x7F]))((?:[€£$¥￥₹₩₺฿₽₫]|usd|eur|gbp|chf|rmb|cny|rs\.?)\s?)?(\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{1,2})?|\d{1,6}(?:[.,]\d{1,2})?)\s?(€|£|\$|¥|￥|₹|₩|₺|฿|₽|₫|đ|元|円|원|块|บาท|руб\.?|р\.|eur|usd|chf|kr|zł|rmb|yuan|tl|vnd|vnđ)?\s*$"#,
+        pattern: #"(?:[.\-–—·_~…•]{2,}|…|\s[.\-–—·_~…•]?|^|(?<=[^\x00-\x7F]))((?:[€£$¥￥₹₩₺฿₽₫]|usd|eur|gbp|chf|rmb|cny|rs\.?)\s?)?(\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{1,2})?|\d{1,6}(?:[.,]\d{1,2})?)\s?(€|£|\$|¥|￥|₹|₩|₺|฿|₽|₫|đ|d|元|円|원|块|บาท|руб\.?|р\.|eur|usd|chf|kr|zł|rmb|yuan|tl|vnd|vnđ)?[!%\'`´]?\s*$"#,
         options: [.caseInsensitive])
     private static let spacedDigits = try! NSRegularExpression(pattern: #"(?<=\d) (?=\d)"#)
 

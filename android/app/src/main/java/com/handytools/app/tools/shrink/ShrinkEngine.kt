@@ -143,6 +143,8 @@ object ShrinkEngine {
     }
 
     const val PNG_LONGEST = 4096
+    /** Why an item got no smaller copy, by uri, for its row (nothing is left out without a reason). */
+    val why = java.util.concurrent.ConcurrentHashMap<String, String>()
 
     /** A PNG, smaller and still PNG: 256-colour palette with dithering at the strongest deflate when it looks the same;
      *  else written again losslessly (scaled to 4096 px if huge); else a JPEG offered as a clear opt-in (type shown, off
@@ -171,12 +173,12 @@ object ShrinkEngine {
         } else if (scaled !== bmp) scaled.recycle()
         out.delete()
         // Still PNG won't get smaller: offer it as JPEG, clearly, and only if the person picks it.
-        if (bmp.hasAlpha()) return null    // a see-through PNG would lose its transparency as JPEG
+        if (bmp.hasAlpha()) { why[it.uri.toString()] = "Has see-through parts; already as small as it can be"; return null }   // JPEG would lose its transparency
         val jpg = File(outDir(ctx), "tenzy-${java.util.UUID.randomUUID()}.jpg")
         jpg.outputStream().use { o -> bmp.compress(Bitmap.CompressFormat.JPEG, 90, o) }
         val again = BitmapFactory.decodeFile(jpg.absolutePath)
         val db = again?.let { a -> psnr(gray(bmp, 640), gray(a, 640)).also { a.recycle() } } ?: 0.0
-        if (!photoWorthIt(it.bytes, jpg.length()) || db < SAME_PICTURE_DB) { jpg.delete(); return null }
+        if (!photoWorthIt(it.bytes, jpg.length()) || db < SAME_PICTURE_DB) { jpg.delete(); why[it.uri.toString()] = "Already as small as it can be"; return null }
         return Made(it, jpg, jpg.length(), db, keepNew = false, newType = "JPEG")
     }
 

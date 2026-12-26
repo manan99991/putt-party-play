@@ -204,6 +204,8 @@ enum Shrinker {
     }
 
     static let pngLongest = 4096
+    /// Why an item got no smaller copy, by id, in words for its row (so nothing is left out without a reason).
+    nonisolated(unsafe) static var why: [String: String] = [:]
 
     /// A PNG, smaller and still PNG: a 256-colour palette with dithering at the strongest deflate when it looks the same;
     /// else written again losslessly (4096 px at most); else HEIC offered as a clear opt-in (type shown, off until picked).
@@ -219,9 +221,9 @@ enum Shrinker {
         try? FileManager.default.removeItem(at: out)
         // Won't shrink as PNG: HEIC, only if the person picks it, and never for a see-through PNG (HEIC keeps alpha, but most apps don't show it).
         guard let src = CGImageSourceCreateWithData(data as CFData, nil), let img = CGImageSourceCreateImageAtIndex(src, 0, nil),
-              [.none, .noneSkipFirst, .noneSkipLast].contains(img.alphaInfo) else { return nil }
+              [.none, .noneSkipFirst, .noneSkipLast].contains(img.alphaInfo) else { why[c.id] = "Has see-through parts; already as small as it can be"; return nil }
         let heic = folder.appendingPathComponent("\(UUID().uuidString).heic")
-        guard HeicCopy.write(data, to: heic), let after = SizeTarget.fileSize(heic), photoWorthIt(original: before, smaller: after) else { try? FileManager.default.removeItem(at: heic); return nil }
+        guard HeicCopy.write(data, to: heic), let after = SizeTarget.fileSize(heic), photoWorthIt(original: before, smaller: after) else { try? FileManager.default.removeItem(at: heic); why[c.id] = "Already as small as it can be"; return nil }
         return Made(id: c.id, file: heic, before: before, after: after, worstDB: Reclaim.samePictureDB, keepNew: false, newType: "HEIC")
     }
 

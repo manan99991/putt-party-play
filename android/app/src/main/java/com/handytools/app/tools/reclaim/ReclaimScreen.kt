@@ -163,7 +163,8 @@ fun ReclaimScreen() {
         if (files.isNotEmpty()) scope.launch {
             val done = withContext(Dispatchers.IO) { files.filter { ReclaimFiles.keep(ctx, it.first) } }
             val ids = done.map { it.first.item.uri.toString() }
-            s.kept.addAll(ids); reclaimed += done.sumOf { it.first.saving }
+            s.kept.addAll(ids); reclaimed += done.filter { it.first.newType == null }.sumOf { it.first.saving }
+            done.firstOrNull { it.first.newType != null }?.let { note = I18n.t("Saved next to it as %@. The PNG is still there.").replace("%@", it.first.newType!!) }
             ReclaimRun.update(ctx) { it.copy(kept = (it.kept + ids).distinct()) }
             freeNow = ReclaimRun.freeBytes(ctx)
             if (done.size < files.size) note = I18n.t("Some files couldn't be replaced, so they were left as they were.")
@@ -260,6 +261,16 @@ fun ReclaimScreen() {
                 if (s.skipped > 0) Text("${s.skipped} ${I18n.t("left as they are — smaller copies would have looked different or saved too little.")}",
                                       style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                 s.made.forEachIndexed { i, m -> ResultRow(s, i, m) { comparing = m } }
+                s.left.forEach { l ->
+                    Row(Modifier.fillMaxWidth().testTag("reclaim-left"), verticalAlignment = Alignment.CenterVertically) {
+                        Thumb(l.first.uri); Spacer(Modifier.width(10.dp))
+                        Column {
+                            Text(I18n.t("Left as it is"), fontWeight = FontWeight.SemiBold)
+                            Text(I18n.t(ShrinkEngine.why[l.first.uri.toString()] ?: "A smaller copy would look different or save too little"),
+                                 style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                        }
+                    }
+                }
                 if (s.made.any { it.first.keepNew && it.first.item.uri.toString() !in s.kept }) {
                     HPrimaryButton("${I18n.t("Keep")} ${s.made.count { it.first.keepNew && it.first.item.uri.toString() !in s.kept }} ${I18n.t("smaller copies")}", Modifier.fillMaxWidth().testTag("reclaim-keep-all")) { keep() }
                     Text(I18n.t("The new copies go next to the originals with the same date. Android then asks to move the originals to the bin — they stay there 30 days."),
