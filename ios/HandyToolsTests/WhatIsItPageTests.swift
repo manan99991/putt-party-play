@@ -98,11 +98,12 @@ import AVFoundation
             let watch = Task { @MainActor in while !done { most = max(most, memory().now); try? await Task.sleep(for: .milliseconds(20)) } }
             await work(); done = true; await watch.value; print("SHOW|memory \(name)|before \(a.now) MB, most \(most) MB, so \(most - a.now) MB")
         }
-        func look(_ name: String, _ urls: [URL]) async {
+        @discardableResult func look(_ name: String, _ urls: [URL]) async -> WhatIsItEyes.Seen {
             let a = memory(); var most = a.now, done = false
             let watch = Task { @MainActor in while !done { most = max(most, memory().now); try? await Task.sleep(for: .milliseconds(20)) } }
             let t = Date(), g = await Task.detached { FileLanding.given(for: urls) }.value, s = await WhatIsItEyes.see(g); done = true; await watch.value
             print("SHOW|memory \(name)|before \(a.now) MB, most \(most) MB, so \(most - a.now) MB for the look|\(Int(Date().timeIntervalSince(t) * 1000)) ms|\(s.answer.subject?.rawValue ?? "-")")
+            return s
         }
         await look("one photo", [photos[0]]); await look("one photo again", [photos[1]])
         await lookOnce("the Share sheet's look") { _ = await WhatIsItEyes.photo(Carried(v: { UIImage.downsampled(big, maxDimension: 2000) }), png: nil) }
@@ -113,7 +114,14 @@ import AVFoundation
             let mix = AVMutableComposition(), a = AVURLAsset(url: short), d = try await a.load(.duration)
             for _ in 0..<30 { try await mix.insertTimeRange(CMTimeRange(start: .zero, duration: d), of: a, at: mix.duration) }
             let out = dir.appendingPathComponent("long.mov"), s = try XCTUnwrap(AVAssetExportSession(asset: mix, presetName: AVAssetExportPresetPassthrough)); s.outputURL = out; s.outputFileType = .mov
-            if await ExportGuard.run(s) { print("SHOW|film|\(Int(try await AVURLAsset(url: out).load(.duration).seconds / 60)) minutes"); await look("30-minute film", [out]) } else { print("SHOW|film|couldn't be made") }
+            // 26 Dec: the film must really be made and really looked at, or the step proves nothing.
+            let made = await ExportGuard.run(s); XCTAssertTrue(made, "the 30-minute film was made")
+            if made {
+                let mins = try await AVURLAsset(url: out).load(.duration).seconds / 60; print("SHOW|film|\(Int(mins)) minutes, \(((try? out.resourceValues(forKeys: [.fileSizeKey]))?.fileSize ?? 0) / 1_000_000) MB")
+                XCTAssertGreaterThan(mins, 29, "thirty minutes long")
+                let seen = await look("30-minute film", [out])
+                XCTAssertEqual(seen.answer.type, .video, "seen as a video"); XCTAssertGreaterThan(seen.seconds, 29 * 60, "its length was read")
+            }
         }
         print("SHOW|memory|most ever \(memory().most) MB")
     }
