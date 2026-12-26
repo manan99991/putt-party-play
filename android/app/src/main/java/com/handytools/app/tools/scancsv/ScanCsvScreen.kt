@@ -121,7 +121,12 @@ private fun again(bmp: android.graphics.Bitmap, x: IntRange, y: IntRange, eye: c
     val paper = px.map(::grey).sorted()[px.size / 2]; val ink = (0 until box.width()).filter { i -> (0 until box.height()).any { j -> kotlin.math.abs(grey(px[j * box.width() + i]) - paper) > 70 } }; if (ink.isEmpty()) return null
     val l = (ink.first() - 3).coerceAtLeast(0); val w = (ink.last() + 4).coerceAtMost(box.width()) - l; val k = 64f / box.height(); val cw = (w * k).toInt().coerceAtLeast(1)
     val one = android.graphics.Bitmap.createBitmap(bmp, box.left + l, box.top, w, box.height()); val out = android.graphics.Bitmap.createBitmap(cw * 3 + 80, 128, android.graphics.Bitmap.Config.ARGB_8888)
-    android.graphics.Canvas(out).apply { drawColor(px.sortedBy(::grey)[px.size / 2]); for (n in 0..2) drawBitmap(one, null, android.graphics.Rect(40 + n * cw, 32, 40 + (n + 1) * cw, 96), android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG)) }
+    // Light figures on a dark cell (a dark-mode sheet) are flipped to dark-on-light, the way the reader reads best (26 Dec, tbl-stock-dark):
+    // on the cell's own dark paper the three cut-outs were dark-on-dark and unreadable, so a whole dark table lost cells.
+    val dark = paper < 110
+    val paint = android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG)
+    if (dark) paint.colorFilter = android.graphics.ColorMatrixColorFilter(android.graphics.ColorMatrix(floatArrayOf(-1f, 0f, 0f, 0f, 255f, 0f, -1f, 0f, 0f, 255f, 0f, 0f, -1f, 0f, 255f, 0f, 0f, 0f, 1f, 0f)))
+    android.graphics.Canvas(out).apply { drawColor(if (dark) android.graphics.Color.WHITE else px.sortedBy(::grey)[px.size / 2]); for (n in 0..2) drawBitmap(one, null, android.graphics.Rect(40 + n * cw, 32, 40 + (n + 1) * cw, 96), paint) }
     return TablePlaces.thrice(com.google.android.gms.tasks.Tasks.await(eye.process(InputImage.fromBitmap(out, 0))).text)
 }
 
