@@ -6,7 +6,9 @@ on:
     paths: ['android/**', '.github/tools/android-crash-matrix.sh', '.github/workflows/android-crash-matrix.yml']
   workflow_dispatch:
 permissions: { contents: write }
-concurrency: { group: android-crash-matrix-${{ github.ref }}, cancel-in-progress: true }
+concurrency:
+  group: android-crash-matrix-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   matrix:
     runs-on: ubuntu-latest
