@@ -78,21 +78,10 @@ private val Ok = Color(0xFF34B37E)
 /** The photo's text, row by row: words on one line stay together, columns split by a tab. A photo taken at an angle is read along
  *  its own lean (TableShape.lean, 25 Dec): otherwise a tilted table's rows run into each other and cells land in the wrong row. */
 internal fun rowsText(vt: com.google.mlkit.vision.text.Text): String {
-    data class Cell(val text: String, val left: Int, val top: Int, val height: Int, val width: Int)
-    val raw = vt.textBlocks.flatMap { b -> b.lines.mapNotNull { l -> l.boundingBox?.let { r -> Cell(l.text.trim(), r.left, r.top, r.height(), r.width()) } } }.filter { it.text.isNotBlank() }
-    if (raw.isEmpty()) return ""
-    val x0 = raw.minOf { it.left }; val y0 = raw.minOf { it.top }
-    val fw = (raw.maxOf { it.left + it.width } - x0).coerceAtLeast(1).toDouble(); val fh = (raw.maxOf { it.top + it.height } - y0).coerceAtLeast(1).toDouble()
-    val slope = TableShape.lean(raw.map { TableShape.Box((it.left - x0) / fw, (it.top - y0) / fh, it.width / fw, it.height / fh) }) * fh / fw
-    val midX = x0 + fw / 2
-    // Heights measured along the page's lean.
-    fun y(c: Cell) = c.top + c.height / 2.0 - slope * (c.left + c.width / 2.0 - midX)
-    val medianH = raw.map { it.height }.sorted()[raw.size / 2].toDouble().coerceAtLeast(1.0)
-    val sorted = raw.sortedBy { y(it) }
-    val rows = ArrayList<MutableList<Cell>>(); var cur = mutableListOf(sorted[0]); var last = y(sorted[0])
-    for (c in sorted.drop(1)) { val cy = y(c); if (cy - last > 0.6 * medianH) { rows += cur; cur = mutableListOf(c) } else cur += c; last = cy }
-    rows += cur
-    return rows.joinToString("\n") { r -> r.sortedBy { it.left }.joinToString("\t") { it.text } }
+    // Word by word (ML Kit's lines join neighbouring cells: "Customer Qty Amount" came back as one, 25 Dec on the emulator).
+    val words = vt.textBlocks.flatMap { b -> b.lines.flatMap { l -> l.elements.mapNotNull { e -> e.boundingBox?.let { r ->
+        TableShape.Word(e.text.trim(), r.left.toDouble(), r.top.toDouble(), r.width().toDouble(), r.height().toDouble()) } } } }
+    return TableShape.grid(words).joinToString("\n") { it.joinToString("\t") }
 }
 
 /** Kept between visits to the page (and set by tests with made-up text). */

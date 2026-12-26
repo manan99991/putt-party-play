@@ -109,4 +109,49 @@ object TableShape {
         val lay = layoutScore(boxes); val grid = gridScore(lines)
         return min(1.0, max(lay, grid * 0.75) + if (lay > 0 && grid > 0) 0.25 else 0.0)
     }
+
+    /** A word read off the picture, in pixels. */
+    data class Word(val text: String, val x: Double, val y: Double, val w: Double, val h: Double)
+
+    /**
+     * The picture's writing as rows of cells. Words on one row (measured along the page's lean) that stand closer than a letter's
+     * height are one cell ("Wrench set"); farther apart, two. When it is a table (layoutScore), every cell goes under its own column,
+     * taken from the rows read whole, and a cell that wasn't read stays empty in its place, so nothing slides left. Marks a ruled
+     * line can be read as ("|") are not words.
+     */
+    fun grid(all: List<Word>): List<List<String>> {
+        val words = all.filter { it.text.isNotEmpty() && !Regex("[|│¦_—=\\-\\[\\]]+").matches(it.text) }
+        if (words.isEmpty()) return emptyList()
+        val fw = words.maxOf { it.x + it.w }.coerceAtLeast(1.0); val fh = words.maxOf { it.y + it.h }.coerceAtLeast(1.0)
+        val slope = lean(words.map { Box(it.x / fw, it.y / fh, it.w / fw, it.h / fh) }) * fh / fw; val mid = fw / 2
+        fun yc(w: Word) = w.y + w.h / 2 - slope * (w.x + w.w / 2 - mid)
+        val hMed = words.map { it.h }.sorted()[words.size / 2]
+        val rows = mutableListOf<MutableList<Word>>()
+        for (w in words.sortedBy { yc(it) }) { if (rows.isNotEmpty() && abs(yc(w) - yc(rows.last().last())) < 0.6 * hMed) rows.last() += w else rows += mutableListOf(w) }
+        val pieces = rows.map { r ->
+            val ps = mutableListOf<Word>()
+            for (w in r.sortedBy { it.x }) {
+                val p = ps.lastOrNull()
+                if (p != null && w.x - (p.x + p.w) < max(w.h, p.h)) ps[ps.size - 1] = Word(p.text + " " + w.text, p.x, min(p.y, w.y), w.x + w.w - p.x, max(p.h, w.h))
+                else ps += w
+            }
+            ps
+        }
+        val width = pieces.maxOf { it.size }
+        val isTable = layoutScore(pieces.flatten().map { Box(it.x / fw, it.y / fh, it.w / fw, it.h / fh) }) >= 0.6
+        if (width < 2 || !isTable) return pieces.map { ps -> ps.map { it.text } }
+        val whole = pieces.filter { it.size == width }
+        val cols = (0 until width).map { c -> whole.minOf { it[c].x } to whole.maxOf { it[c].x + it[c].w } }
+        return pieces.map { ps ->
+            if (ps.size == width || ps.size == 1) ps.map { it.text } else {
+                val cells = MutableList(width) { "" }
+                for (p in ps) {
+                    val c = (0 until width).maxWithOrNull(compareBy<Int> { max(0.0, min(p.x + p.w, cols[it].second) - max(p.x, cols[it].first)) }
+                        .thenBy { -abs(p.x + p.w / 2 - (cols[it].first + cols[it].second) / 2) })!!
+                    cells[c] = (cells[c] + " " + p.text).trim()
+                }
+                cells
+            }
+        }
+    }
 }
