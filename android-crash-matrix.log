@@ -1,6 +1,7 @@
+e: The daemon has terminated unexpectedly on startup attempt #1 with error code: 0. The daemon process output:
 e: Daemon compilation failed: null
 e: Daemon compilation failed: null
-BUILD SUCCESSFUL in 9m 36s
+BUILD SUCCESSFUL in 7m 58s
 == crash matrix
 INSTRUMENTATION_STATUS: test=emptyOneByteRandomAndHeaderOnly
 INSTRUMENTATION_STATUS_CODE: 1
@@ -12,5 +13,5 @@ INSTRUMENTATION_STATUS: test=everyFileGoodCutShortAndMisnamed
 INSTRUMENTATION_STATUS_CODE: 0
 OK (2 tests)
 == doors
-353
+373
 == app crashes
