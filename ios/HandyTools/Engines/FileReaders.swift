@@ -571,10 +571,11 @@ enum FileReaders {
     }
 
     static func decompress(_ src: Data, algorithm: compression_algorithm, expected: Int = 0) -> Data? {
+        guard !src.isEmpty else { return nil }
         var cap = max(expected, src.count * 6) + 4096
         for _ in 0..<4 {
             var dst = [UInt8](repeating: 0, count: cap)
-            let n = src.withUnsafeBytes { s in dst.withUnsafeMutableBufferPointer { compression_decode_buffer($0.baseAddress!, cap, s.bindMemory(to: UInt8.self).baseAddress!, src.count, nil, algorithm) } }
+            let n = src.withUnsafeBytes { s in dst.withUnsafeMutableBufferPointer { guard let d = $0.baseAddress, let sp = s.bindMemory(to: UInt8.self).baseAddress else { return 0 }; return compression_decode_buffer(d, cap, sp, src.count, nil, algorithm) } }
             if n > 0, n < cap { return Data(dst[0..<n]) }
             cap *= 4
             if cap > 400_000_000 { break }

@@ -122,10 +122,10 @@ struct PDFPreview: UIViewRepresentable {
     func makeCoordinator() -> Shown { Shown() }
     func makeUIView(context: Context) -> PDFView {
         let v = PDFView(); v.autoScales = true; v.displayMode = .singlePageContinuous
-        v.document = PDFDocument(data: data); context.coordinator.data = data; return v
+        v.document = Guarded.pdf(data: data); context.coordinator.data = data; return v
     }
     func updateUIView(_ v: PDFView, context: Context) {
         guard context.coordinator.data != data else { return }
-        context.coordinator.data = data; v.document = PDFDocument(data: data)
+        context.coordinator.data = data; v.document = Guarded.pdf(data: data)
     }
 }

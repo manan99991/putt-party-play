@@ -733,7 +733,7 @@ enum ThinkBrain {
         /// what the step is part of. Built-in breakdown when there's no model.
         func breakDown(_ step: Step) async -> [Step] {
             #if canImport(FoundationModels)
-            if #available(iOS 26.0, *), engine != .cloud || cloudAllowed, let session = self.session as? LanguageModelSession {
+            if #available(iOS 26.0, *), engine != .cloud || cloudAllowed, let session = self.session as? LanguageModelSession, !session.isResponding {
                 let prompt = "Break this step into smaller steps they can start right now. \(detail.prompt) Step: \(step.text)"
                 if let r = await AIEngine.ask(60, { try? await session.respond(to: prompt, generating: AIBreakdown.self).content }), !r.steps.isEmpty {
                     return r.steps.map { Step(text: $0.text, minutes: $0.minutes > 0 ? $0.minutes : nil) }
@@ -769,6 +769,8 @@ enum ThinkBrain {
                 var fresh = false
                 // Turned off in Settings partway through a talk: the next question stays on the phone.
                 if engine == .cloud, !cloudAllowed { self.session = nil }
+                // A kept session still busy with a question that ran out of time is never asked again (it stops the app): start fresh.
+                if let s = self.session as? LanguageModelSession, s.isResponding { self.session = nil }
                 if let s = self.session as? LanguageModelSession { session = s }
                 else {
                     guard let made = Self.makeSession(cloud: cloudAllowed) else { return nil }
@@ -780,7 +782,7 @@ enum ThinkBrain {
                 let prompt = (override ?? base) + "\n\n" + detail.prompt
                 do {
                     let r = try await AIEngine.ask(90) { () -> Result<AIAnswer, Error>? in do { return .success(try await session.respond(to: prompt, generating: AIAnswer.self).content) } catch { return .failure(error) } }?.get()
-                    guard let r else { Diagnostics.shared.crumb("Think: model timed out"); Self.lastFailure = "took too long"; return nil }
+                    guard let r else { Diagnostics.shared.crumb("Think: model timed out"); Self.lastFailure = "took too long"; self.session = nil; return nil }
                     var a = ThinkBrain.answer(from: r, engine: engine, asked: text)
                     if ThinkBrain.isPlaces(text) { a.kind = .places; a.places = ThinkBrain.placeQueries(text); a.options = [] }
                     return a

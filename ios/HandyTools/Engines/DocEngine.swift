@@ -389,14 +389,14 @@ enum DocEngine {
     /// 13 MB each): only for a tool that really keeps them all. To show or read pages, use `PageImages`.
     static func importPDF(_ url: URL, maxWidth: CGFloat = 1600) -> [UIImage] {
         let access = url.startAccessingSecurityScopedResource(); defer { if access { url.stopAccessingSecurityScopedResource() } }
-        guard let doc = PDFDocument(url: url), !doc.isLocked else { return [] }
+        guard let doc = Guarded.pdf(url: url), !doc.isLocked else { return [] }
         return (0..<doc.pageCount).compactMap { i in autoreleasepool { doc.page(at: i).map { renderPage($0, maxWidth: maxWidth) } } }
     }
 
     /// A PDF rebuilt from pictures of its pages, one page at a time so a long one never fills the memory.
     static func rebuilt(_ data: Data, maxWidth: CGFloat, searchable: Bool, read: ([OCRLine]) -> Void = { _ in }, progress: ((Double) -> Void)? = nil,
                         paint: (Int, CGSize, CGContext) -> Void = { _, _, _ in }) -> Data? {
-        guard let doc = PDFDocument(data: data), doc.pageCount > 0, !doc.isLocked else { return nil }
+        guard let doc = Guarded.pdf(data: data), doc.pageCount > 0, !doc.isLocked else { return nil }
         let out = PDFDocument()
         var opts = PDFOptions(); opts.searchable = searchable; opts.maxWidth = maxWidth
         for i in 0..<doc.pageCount {
@@ -408,7 +408,7 @@ enum DocEngine {
                 let lines = searchable ? recognize(img) : nil
                 if let lines { read(lines) }
                 guard let one = pdf(images: [img], ocr: [lines], options: opts),
-                      let made = PDFDocument(data: one)?.page(at: 0), let copy = made.copy() as? PDFPage else { return false }
+                      let made = Guarded.pdf(data: one)?.page(at: 0), let copy = made.copy() as? PDFPage else { return false }
                 out.insert(copy, at: out.pageCount)
                 return true
             }
@@ -422,7 +422,7 @@ enum DocEngine {
     /// Pull the text out of a PDF for the PDF → text converter: the embedded text layer when the PDF
     /// has one (fast and exact), otherwise OCR each rendered page so even a scanned PDF yields text.
     static func pdfText(_ data: Data, only: [Int]? = nil, progress: ((Double) -> Void)? = nil) -> String {
-        guard let doc = PDFDocument(data: data), doc.pageCount > 0 else { return "" }
+        guard let doc = Guarded.pdf(data: data), doc.pageCount > 0 else { return "" }
         // Page by page: a contract with typed pages and two scanned ones came back without the scanned ones (24 Dec). A page with next to nothing typed
         // on it (a number, a stamp) is looked at as a picture too. Every page, however many: "Read the PDF's words" stopped at 20.
         let typed = (0..<doc.pageCount).map { (doc.page(at: $0)?.string ?? "").trimmingCharacters(in: .whitespacesAndNewlines) }
@@ -456,7 +456,7 @@ enum DocEngine {
     static let imageSizes: [(label: String, width: CGFloat)] = [("Small, for email", 1000), ("Sharp, for sharing", 1600), ("For printing (300 dpi)", 2550)]
 
     static func pdfToImages(_ data: Data, png: Bool = false, maxWidth: CGFloat = 1600, quality: CGFloat = 0.9, only: [Int]? = nil, progress: ((Double) -> Void)? = nil) -> [Data] {
-        guard let doc = PDFDocument(data: data), doc.pageCount > 0 else { return [] }
+        guard let doc = Guarded.pdf(data: data), doc.pageCount > 0 else { return [] }
         var out: [Data] = []
         let wanted = (only ?? Array(0..<doc.pageCount)).filter { $0 >= 0 && $0 < doc.pageCount }
         for (n, i) in wanted.enumerated() {
@@ -475,7 +475,7 @@ enum DocEngine {
     /// Too long or too heavy for the share sheet's small memory: over 25 pages or 15 MB.
     static func needsTheApp(_ u: URL) -> Bool {
         let bytes = (try? u.resourceValues(forKeys: [.fileSizeKey]))?.fileSize ?? 0
-        return bytes > 15_000_000 || (PDFDocument(url: u)?.pageCount ?? 0) > 25
+        return bytes > 15_000_000 || (Guarded.pdf(url: u)?.pageCount ?? 0) > 25
     }
 
     /// True redaction (see PDFRedactor). `boxes[i]` are the regions to hide on page i, normalized top-left (0...1). nil only if the
@@ -487,7 +487,7 @@ enum DocEngine {
     /// The pages under each other in one tall picture, to send as one thing. More pages than fit in a picture that every phone opens
     /// (16,000 dots high) go on in a next one; none is left out.
     static func longPictures(_ data: Data, png: Bool = false, width: CGFloat = 1000, only: [Int]? = nil, tallest: CGFloat = 16_000, progress: ((Double) -> Void)? = nil) -> [Data] {
-        guard let doc = PDFDocument(data: data), doc.pageCount > 0, !doc.isLocked else { return [] }
+        guard let doc = Guarded.pdf(data: data), doc.pageCount > 0, !doc.isLocked else { return [] }
         let wanted = (only ?? Array(0..<doc.pageCount)).filter { $0 >= 0 && $0 < doc.pageCount }
         var groups: [[(page: Int, height: CGFloat)]] = [], used: CGFloat = 0
         for i in wanted {
@@ -538,7 +538,7 @@ enum DocEngine {
     /// guessed again. The page is now carried over as it is and the marks are drawn on top, inside the page (not a layer a reader can
     /// switch off). A scanned page without words of its own gets them, so it can be searched. nil if the PDF can't be read.
     static func annotate(_ data: Data, marks: [[Annotation]], progress: ((Double) -> Void)? = nil) -> Data? {
-        guard let doc = PDFDocument(data: data), doc.pageCount > 0, !doc.isLocked else { return nil }
+        guard let doc = Guarded.pdf(data: data), doc.pageCount > 0, !doc.isLocked else { return nil }
         let n = doc.pageCount
         return PDFOverlay.rewrite(data) { i, size, cg in
             autoreleasepool {
@@ -624,7 +624,7 @@ enum DocEngine {
 
     /// Split a finished PDF into the given 1-based inclusive page ranges ("1-3", "4", "5-").
     static func split(_ data: Data, ranges spec: String) -> [Data] {
-        guard let doc = PDFDocument(data: data), doc.pageCount > 0 else { return [] }
+        guard let doc = Guarded.pdf(data: data), doc.pageCount > 0 else { return [] }
         let n = doc.pageCount
         var parts: [ClosedRange<Int>] = []
         for piece in spec.split(separator: ",") {
@@ -733,14 +733,14 @@ enum PDFMerge {
     /// True when every file is a PDF that can be joined (2 or more, none locked with a password).
     static func canMerge(_ urls: [URL]) -> Bool {
         guard urls.count > 1, urls.allSatisfy({ $0.pathExtension.lowercased() == "pdf" }) else { return false }
-        return urls.allSatisfy { u in PDFDocument(url: u).map { !$0.isLocked && $0.pageCount > 0 } ?? false }
+        return urls.allSatisfy { u in Guarded.pdf(url: u).map { !$0.isLocked && $0.pageCount > 0 } ?? false }
     }
 
     /// The pages of every file, in order, as one PDF written next to them. Nil if any file can't be read.
     static func merge(_ urls: [URL], name: String) -> URL? {
         let out = PDFDocument()
         for u in urls {
-            guard let doc = PDFDocument(url: u), !doc.isLocked else { return nil }
+            guard let doc = Guarded.pdf(url: u), !doc.isLocked else { return nil }
             for i in 0..<doc.pageCount { if let p = doc.page(at: i)?.copy() as? PDFPage { out.insert(p, at: out.pageCount) } }
         }
         guard out.pageCount > 0, let dir = urls.first?.deletingLastPathComponent() else { return nil }
@@ -750,7 +750,7 @@ enum PDFMerge {
         return url
     }
 
-    static func pageCount(_ url: URL) -> Int { PDFDocument(url: url)?.pageCount ?? 0 }
+    static func pageCount(_ url: URL) -> Int { Guarded.pdf(url: url)?.pageCount ?? 0 }
 }
 
 /// A PDF's pages as pictures, made one at a time when asked for and only a few kept, so opening a 300-page PDF is
@@ -767,7 +767,7 @@ struct PageImages: RandomAccessCollection, @unchecked Sendable {
 
     /// nil when the PDF can't be read, is locked or has no pages (see `PDFOpen.problem`).
     init?(_ data: Data, maxWidth: CGFloat = 1600, keep: Int = 4) {
-        guard let d = PDFDocument(data: data), !d.isLocked, d.pageCount > 0 else { return nil }
+        guard let d = Guarded.pdf(data: data), !d.isLocked, d.pageCount > 0 else { return nil }
         store = Store(doc: d, data: data, fixed: [], width: maxWidth, keep: keep); count = d.pageCount
     }
     init(images: [UIImage]) { store = Store(doc: nil, data: nil, fixed: images, width: 0, keep: 1); count = images.count }
@@ -778,7 +778,7 @@ struct PageImages: RandomAccessCollection, @unchecked Sendable {
         if let had = store.cache.object(forKey: i as NSNumber) { return had }
         // An opened PDF keeps the pictures of every page it has drawn; opened again now and then, it lets go of them.
         store.drawn += 1
-        if store.drawn % 8 == 0 { autoreleasepool { if let again = PDFDocument(data: data), !again.isLocked { store.doc = again } } }
+        if store.drawn % 8 == 0 { autoreleasepool { if let again = Guarded.pdf(data: data), !again.isLocked { store.doc = again } } }
         let img = autoreleasepool { store.doc?.page(at: i).map { DocEngine.renderPage($0, maxWidth: store.width) } } ?? UIImage()
         store.cache.setObject(img, forKey: i as NSNumber)
         return img
@@ -788,7 +788,7 @@ struct PageImages: RandomAccessCollection, @unchecked Sendable {
 /// Why a PDF can't be opened, in words. The same everywhere, so no tool just stays as it was when handed a bad one.
 enum PDFOpen {
     static func problem(_ data: Data?) -> String {
-        guard let data, let d = PDFDocument(data: data) else { return "Couldn't open that PDF." }
+        guard let data, let d = Guarded.pdf(data: data) else { return "Couldn't open that PDF." }
         return d.isLocked ? "That PDF is password-locked — remove the password with Protect first." : "That PDF has no pages Tenzy can read."
     }
 }

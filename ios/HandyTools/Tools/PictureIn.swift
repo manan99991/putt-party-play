@@ -87,7 +87,7 @@ struct PictureIn: View {
             let scoped = url.startAccessingSecurityScopedResource()
             defer { if scoped { url.stopAccessingSecurityScopedResource() } }
             if url.pathExtension.lowercased() == "pdf" || UTType(filenameExtension: url.pathExtension)?.conforms(to: .pdf) == true {
-                guard let doc = PDFDocument(url: url) else { continue }
+                guard let doc = Guarded.pdf(url: url) else { continue }
                 for i in 0..<doc.pageCount where out.count < cap {
                     guard let page = doc.page(at: i) else { continue }
                     let box = page.bounds(for: .mediaBox)

@@ -19,4 +19,25 @@ for u in 73472400 6CF32CC0 0198F645 226C8FDE 718660B5; do grep -q "$u" .github/t
 if [ -f .github/tools/old-art.sha256 ]; then
   while IFS= read -r f; do h=$( (sha256sum "$f" 2>/dev/null || shasum -a 256 "$f") | cut -c1-64); grep -qx "$h" .github/tools/old-art.sha256 && { say "old Tenzy artwork in $f"; bad=1; }; done < <(find ios -name "*.png" -not -path "*/ToolArt/*" -not -name "bg_*" 2>/dev/null)
 fi
+# iPhone 32: every FoundationModels call goes through ModelLine (AIEngine.run/ask/generate) — a session asked while still answering stops the app
+while IFS= read -r hit; do f=${hit%%:*}; case "$f" in */AIEngine.swift) continue;; esac
+  n=${hit#*:}; n=${n%%:*}; prev=$(sed -n "$((n-1))p" "$f")
+  echo "$hit$prev" | grep -qE 'AIEngine\.(ask|run|generate)|model-line' || { say "a model call outside ModelLine: ${hit:0:140}"; bad=1; }
+done < <(grep -rnE '\.respond\((to|generating)|\.streamResponse\(' ios/HandyTools ios/Shared --include=*.swift 2>/dev/null)
+grep -rnE 'LanguageModelSession\(' ios/ShareExtension ios/StickyWidget ios/OutsideShared --include=*.swift 2>/dev/null | grep -q . && { say "a model session outside the app (no ModelLine there)"; bad=1; }
+# iPhone 33: no new crash points (try!, fatalError, as!, force unwraps) — counts may only fall; baseline in .github/tools/crash-points.txt
+if [ -f .github/tools/crash-points.txt ]; then
+  D="ios/HandyTools ios/Shared ios/ShareExtension ios/StickyWidget ios/OutsideShared"
+  count() { grep -rnE "$1" $D --include=*.swift 2>/dev/null | grep -vE '^[^:]+:[0-9]+:\s*//' | wc -l | tr -d ' '; }
+  while IFS=$'\t' read -r name rx max; do [ -z "$name" ] && continue; c=$(count "$rx"); [ "$c" -gt "$max" ] && { say "$name went up: $c (was $max) — handle the error instead"; bad=1; }; done < .github/tools/crash-points.txt
+fi
+# Both 30: Android's !! (a crash when the value is missing) may only fall; read from git so a sparse checkout counts too
+A=$(git grep -h '!!' HEAD -- 'android/app/src/main/*.kt' 2>/dev/null | wc -l | tr -d ' ')
+[ "$A" -gt 78 ] && { say "Android !! went up: $A (was 69) — handle the missing value instead"; bad=1; }
+# iPhone 34: settings saves never abort (ArraySlice/Set/Substring are made plain by SafeDefaults; setValue/setObject bypass it)
+grep -q 'func set<T>(_ value: ArraySlice<T>' ios/Shared/SafeDefaults.swift 2>/dev/null || { say "SafeDefaults overloads are gone"; bad=1; }
+if grep -rnE '(defaults|UserDefaults\.standard|AppGroup\.defaults)\.(setValue|setObject)\(' ios/HandyTools ios/Shared ios/ShareExtension ios/StickyWidget ios/OutsideShared --include=*.swift 2>/dev/null | grep -q .; then say "UserDefaults setValue/setObject skips SafeDefaults: use set or setSafe"; bad=1; fi
+if grep -rnE '\.set\([^)]*as (Any|AnyObject)[^)]*forKey' ios/HandyTools ios/Shared ios/ShareExtension ios/StickyWidget ios/OutsideShared --include=*.swift 2>/dev/null | grep -v SafeDefaults.swift | grep -q .; then say "a save cast to Any skips SafeDefaults: use setSafe"; bad=1; fi
+# iPhone 35: Apple's file openers go through Guarded (checks the file first); a raw one is a crash path
+if grep -rnE '\b(PDFDocument\((url|data):|AVAudioFile\(forReading:|AVAssetReader\(asset:)' ios/HandyTools ios/Shared ios/ShareExtension --include=*.swift 2>/dev/null | grep -v 'Shared/Guarded.swift' | grep -q .; then say "a raw PDFDocument/AVAudioFile/AVAssetReader opener: use Guarded.pdf / Guarded.audioFile / Guarded.reader"; bad=1; fi
 [ $bad -eq 0 ] && say "all lessons hold" || exit 1

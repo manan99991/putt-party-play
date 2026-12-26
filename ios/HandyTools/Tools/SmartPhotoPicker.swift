@@ -184,7 +184,7 @@ struct SmartPhotoPicker: View {
             let dx = max(f.minX - p.x, 0, p.x - f.maxX), dy = max(f.minY - p.y, 0, p.y - f.maxY)
             let d = dx * dx + dy * dy
             if d == 0 { return i }
-            if best == nil || d < best!.d { best = (i, d) }
+            if d < (best?.d ?? .infinity) { best = (i, d) }
         }
         guard let best, best.d < limit * limit else { return nil }
         return best.i

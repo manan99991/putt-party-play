@@ -11,7 +11,7 @@ enum WordFile {
     }
 
     static func make(_ data: Data, only: [Int]? = nil, progress: ((Double) -> Void)? = nil) -> (data: Data, words: Int)? {
-        guard let doc = PDFDocument(data: data), doc.pageCount > 0, !doc.isLocked else { return nil }
+        guard let doc = Guarded.pdf(data: data), doc.pageCount > 0, !doc.isLocked else { return nil }
         let wanted = (only ?? Array(0..<doc.pageCount)).filter { $0 >= 0 && $0 < doc.pageCount }
         var pages: [[Block]] = []
         for (n, i) in wanted.enumerated() {

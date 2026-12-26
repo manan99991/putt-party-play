@@ -313,8 +313,11 @@ enum Matroska {
                                                  blockAllocator: kCFAllocatorDefault, customBlockSource: nil, offsetToData: 0,
                                                  dataLength: f.size, flags: kCMBlockBufferAssureMemoryNowFlag, blockBufferOut: &block) == noErr,
               let block else { return nil }
-        let copied = d.withUnsafeBytes { raw in
-            CMBlockBufferReplaceDataBytes(with: raw.baseAddress! + f.offset, blockBuffer: block, offsetIntoDestination: 0, dataLength: f.size)
+        // A damaged file can name a frame past its own end: never read outside the data.
+        guard f.size > 0, f.offset >= 0, f.offset <= d.count - f.size else { return nil }
+        let copied = d.withUnsafeBytes { raw -> OSStatus in
+            guard let base = raw.baseAddress else { return -1 }
+            return CMBlockBufferReplaceDataBytes(with: base + f.offset, blockBuffer: block, offsetIntoDestination: 0, dataLength: f.size)
         }
         guard copied == noErr else { return nil }
         var timing = CMSampleTimingInfo(duration: duration, presentationTimeStamp: pts, decodeTimeStamp: dts)

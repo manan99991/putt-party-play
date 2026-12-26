@@ -271,7 +271,7 @@ struct PDFAnnotateView: View {
         guard lines[i] == nil, let data = sourceData else { return }
         let img = pages[i]
         let found = await Task.detached(priority: .userInitiated) { () -> [DocEngine.OCRLine] in
-            if let p = PDFDocument(data: data)?.page(at: i), PDFSearchable.letters(p) >= 20 { return SizeTarget.lines(p) }
+            if let p = Guarded.pdf(data: data)?.page(at: i), PDFSearchable.letters(p) >= 20 { return SizeTarget.lines(p) }
             return DocEngine.recognize(img)
         }.value
         if sourceData == data { lines[i] = found }

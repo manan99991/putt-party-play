@@ -159,10 +159,10 @@ object Zipper {
                 else if (strip && (isPhoto(it.name) || isVideo(it.name))) {
                     // A copy whose details alone are changed: the picture itself is never made again.
                     val c = File(tmp, "p$i." + it.name.substringAfterLast('.', "bin"))
-                    ctx.contentResolver.openInputStream(it.uri)!!.use { s -> c.outputStream().use { o -> s.copyTo(o) } }
+                    (ctx.contentResolver.openInputStream(it.uri) ?: throw java.io.FileNotFoundException("this file can\\'t be opened")).use { s -> c.outputStream().use { o -> s.copyTo(o) } }
                     if (hasPlace(c)) { if (dropPlace(c) && !hasPlace(c)) places.removed++ else places.kept++ }
                     c.inputStream().use { s -> s.copyTo(z) }; c.delete()
-                } else ctx.contentResolver.openInputStream(it.uri)!!.use { s -> s.copyTo(z) }
+                } else (ctx.contentResolver.openInputStream(it.uri) ?: throw java.io.FileNotFoundException("this file can\\'t be opened")).use { s -> s.copyTo(z) }
                 z.closeEntry()
                 progress((i + 1f) / items.size)
             }

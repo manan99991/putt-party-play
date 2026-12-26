@@ -64,7 +64,7 @@ extension Identifier {
         let bodies = VNDetectHumanRectanglesRequest(); bodies.upperBodyOnly = false
         let seg = VNGeneratePersonSegmentationRequest(); seg.qualityLevel = .balanced; seg.outputPixelFormat = kCVPixelFormatType_OneComponent8
         let one = VNImageRequestHandler(cgImage: cg, orientation: .up)
-        for r in [faces, bodies, seg] as [VNRequest] { try? one.perform([r]) }   // each alone: one failing model must not blank the rest
+        for r in [faces, bodies, seg] as [VNRequest] { try? one.perform([r]) }   // each alone: one failing model must not blank the rest. waits: called only through Deadline.blocking (Identifier), and by the Mac lab
         let fs = (faces.results ?? []).filter { $0.confidence > 0.5 }
         let faceArea = fs.map { Double($0.boundingBox.width * $0.boundingBox.height) }.max() ?? 0
         var pixels = 0.0

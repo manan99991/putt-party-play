@@ -66,7 +66,7 @@ enum IDCopyCheck {
         let isPDF = ext.lowercased() == "pdf"
         let meta = isPDF ? nil : Scrubber.metadata(in: data)
         return Facts(bytes: data.count,
-                     pages: isPDF ? PDFDocument(data: data)?.pageCount : nil,
+                     pages: isPDF ? Guarded.pdf(data: data)?.pageCount : nil,
                      hasLocation: meta?.hasGPS ?? false,
                      hasCamera: meta.map { $0.device != nil || $0.taken != nil } ?? false,
                      underTarget: targetBytes.map { data.count <= $0 })

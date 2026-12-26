@@ -5,7 +5,7 @@ import UIKit
 /// A PDF with a password, brought in any way: the password is asked for right there and the tool gets a copy that opens. 23 Dec: every PDF
 /// tool turned one away with "remove the password with Protect first". The original is never changed, and the password isn't kept.
 @MainActor enum LockedPDF {
-    nonisolated static func isLocked(_ u: URL) -> Bool { u.pathExtension.lowercased() == "pdf" && PDFDocument(url: u)?.isLocked == true }
+    nonisolated static func isLocked(_ u: URL) -> Bool { u.pathExtension.lowercased() == "pdf" && Guarded.pdf(url: u)?.isLocked == true }
 
     /// The same files, each locked PDF as an unlocked copy. One the person gives no password for stays as it is: its page then says it's locked.
     static func opened(_ urls: [URL]) async -> [URL] {
