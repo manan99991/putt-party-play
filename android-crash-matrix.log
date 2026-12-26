@@ -1,5 +1,6 @@
 e: Daemon compilation failed: null
-BUILD SUCCESSFUL in 7m 35s
+e: Daemon compilation failed: null
+BUILD SUCCESSFUL in 12m 5s
 == crash matrix
 INSTRUMENTATION_STATUS: test=emptyOneByteRandomAndHeaderOnly
 INSTRUMENTATION_STATUS_CODE: 1
@@ -11,5 +12,5 @@ INSTRUMENTATION_STATUS: test=everyFileGoodCutShortAndMisnamed
 INSTRUMENTATION_STATUS_CODE: 0
 OK (2 tests)
 == doors
-349
+353
 == app crashes
