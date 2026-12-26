@@ -1,4 +1,4 @@
-commit 6cf0cfe3bde48c650aa3643435b81de02659afb3 run 51924886233 (still running, 09:16:36)
+commit 6cf0cfe3bde48c650aa3643435b81de02659afb3 run 51924886233 (still running, 09:19:38)
 Test Case '-[HandyToolsTests.AlertWordsTests testADoseInEachLanguage]' started.
 Test Case '-[HandyToolsTests.AlertWordsTests testADoseInEachLanguage]' passed (0.729 seconds).
 Test Case '-[HandyToolsTests.AlertWordsTests testEveryBlankIsKept]' started.
@@ -958,3 +958,85 @@ MATRIX|video-post|PASS|0.0s|
 MATRIX|video-boomerang|PASS|0.6s|
 MATRIX|video-fast|PASS|0.2s|
 MATRIX|photo-sketch|PASS|0.9s|
+MATRIX|photo-comic|PASS|16.3s|
+MATRIX|voice-chipmunk|PASS|0.1s|
+MATRIX|voice-deep|PASS|0.1s|
+MATRIX|voice-helium|PASS|0.1s|
+MATRIX|voice-giant|PASS|0.1s|
+MATRIX|voice-robot|PASS|0.1s|
+MATRIX|voice-alien|PASS|0.1s|
+MATRIX|voice-monster|PASS|0.1s|
+MATRIX|voice-walkie|PASS|0.1s|
+MATRIX|voice-cave|PASS|0.1s|
+MATRIX|voice-ghost|PASS|0.1s|
+MATRIX|voice-autotune|PASS|0.2s|
+MATRIX|voice-announcer|PASS|0.1s|
+MATRIX|voice-radio|PASS|0.1s|
+MATRIX|voice-whisper|PASS|0.6s|
+MATRIX|video-voice|PASS|0.1s|
+MATRIX|before-after|PASS|0.0s|
+MATRIX|photo-sell|PASS|0.1s|
+MATRIX|letter-listen|UNPROVEN|0.6s|needs translation pack: invalid("Translate couldn\'t finish. Keep Tenzy open, and if the phone asks to download English, allow it once. After that it works with no connection.")
+MATRIX|lecture-summary|UNPROVEN|0.0s|needs someone to allow speech recognition
+MATRIX|meeting-email|UNPROVEN|0.0s|needs someone to allow speech recognition
+MATRIX|voice-spanish|UNPROVEN|0.0s|needs someone to allow speech recognition
+MATRIX|form-portal|UNPROVEN|1.1s|needs a saved signature: invalid("Sign and stamp needs your signature first. In Tenzy, open this tool and tap Draw my signature — it\'s kept for next time.")
+MATRIX|doc-portal|PASS|1.4s|
+MATRIX|id-portal|PASS|0.2s|
+MATRIX|reel-captions|UNPROVEN|0.0s|needs someone to allow speech recognition
+MATRIX|video-minute-email|PASS|0.0s|
+MATRIX|pdf-summary|PASS|0.4s|
+MATRIX|pdf-english|PASS|0.0s|
+MATRIX|pdf-listen|PASS|54.4s|
+MATRIX|page-listen|PASS|17.3s|
+MATRIX|whiteboard-email|PASS|1.0s|
+MATRIX|photo-words|PASS|0.6s|
+MATRIX|photo-listen|PASS|42.7s|
+MATRIX|chat-scam|PASS|0.6s|
+MATRIX|rewrite-clear|UNPROVEN|0.3s|needs Apple Intelligence: failed(HandyTools.Block.rewrite)
+MATRIX|signature-contact|PASS|0.0s|
+Test Case '-[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile]' passed (187.060 seconds).
+Test Case '-[HandyToolsTests.FlowMatrixTests testEveryStepAndTheCommonPairs]' started.
+MATRIX|step-convertImage|PASS|0.0s|
+MATRIX|step-describe|PASS|0.3s|
+MATRIX|step-videoRotate|PASS|0.4s|
+MATRIX|step-pdfLock|PASS|0.0s|
+MATRIX|step-emojiMosaic|PASS|0.1s|
+MATRIX|enhance+shrinkImage|PASS|0.1s|
+MATRIX|hideSensitive+shrinkImage|PASS|0.8s|
+MATRIX|watermark+photoPdf|PASS|1.1s|
+MATRIX|stripLocation+convertImage|PASS|0.0s|
+MATRIX|resizePhoto+convertImage|PASS|0.0s|
+MATRIX|enhance+watermark|PASS|0.1s|
+MATRIX|photoPdf+pdfLock|PASS|1.4s|
+MATRIX|photoPdf+pdfText|PASS|1.3s|
+MATRIX|readText+cleanText|PASS|0.6s|
+MATRIX|readText+textPdf|PASS|0.6s|
+MATRIX|readText+summarize|PASS|0.6s|
+MATRIX|readText+makeQr|PASS|0.6s|
+MATRIX|cleanText+textPdf|PASS|0.0s|
+MATRIX|cleanText+summarize|PASS|0.0s|
+MATRIX|cleanLinks+makeQr|PASS|0.0s|
+MATRIX|summarize+readAloud|PASS|10.7s|
+MATRIX|textPdf+pdfLock|PASS|0.0s|
+MATRIX|pdfPages+pdfShrink|PASS|0.0s|
+MATRIX|pdfText+cleanText|PASS|0.0s|
+MATRIX|videoTrim+videoGif|PASS|0.5s|
+MATRIX|videoTrim+videoMute|PASS|0.2s|
+MATRIX|videoMute+videoShrink|PASS|0.4s|
+MATRIX|videoVertical+videoShrink|PASS|0.3s|
+MATRIX|videoRotate+videoShrink|PASS|0.9s|
+MATRIX|videoStill+shrinkImage|PASS|1.4s|
+MATRIX|videoSpeed+videoShrink|PASS|0.4s|
+MATRIX|videoAudio+voiceChange|PASS|0.0s|
+MATRIX|videoTrim+videoAudio|PASS|0.2s|
+Test Case '-[HandyToolsTests.FlowMatrixTests testEveryStepAndTheCommonPairs]' passed (27.892 seconds).
+Test Case '-[HandyToolsTests.FlowMatrixTests testRunningFlowsAgainAndAgainStaysStable]' started.
+MATRIX|photo-under-2mb|repeat|948,948,948,948,948,948MB
+MATRIX|share-shield|repeat|962,955,955,955,955,955MB
+MATRIX|photo-to-pdf|repeat|971,971,971,971,972,972MB
+MATRIX|receipt-to-row|repeat|949,950,950,950,950,950MB
+MATRIX|tidy-text|repeat|950,950,950,950,950,950MB
+MATRIX|text-to-qr|repeat|950,950,950,950,950,950MB
+MATRIX|pdf-join|repeat|950,950,950,950,950,950MB
+MATRIX|photo-sketch|repeat|950,950,950,950,950,949MB
