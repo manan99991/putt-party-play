@@ -29,7 +29,7 @@ object Ask {
             }
         }
     }
-    private const val W_RULES = 3.0; private const val W_NEAR = 1.6; private const val W_WORDS = 1.0; private const val K = 2.0; private const val SPOT = 0.8
+    private const val W_RULES = 3.0; private const val W_NEAR = 1.6; private const val W_WORDS = 1.0; private const val K = 2.0; private const val SPOT = 0.8; private const val EXACT = 1.2
 
     /** `offered`: only these tools count (the jobs for a file in hand, "What now?"); null weighs every tool. */
     fun understand(request0: String, flows: List<Chain> = emptyList(), offered: Set<String>? = null): Answer {
@@ -43,10 +43,13 @@ object Ask {
         // Almost word for word what people say for one tool ("turn on the torch", "put text on a picture"): that beats a rule's guess about other words.
         val near = NearTools.ranked(request).take(3)
         val named = concepts(request0).let { if (it.isEmpty()) emptyList() else NearTools.ranked(it).take(3) }
-        val spot = (near + named).filter { it.second >= SPOT && it.first in tools }.maxByOrNull { it.second }?.first
+        val spotted = (near + named).filter { it.second >= SPOT && it.first in tools }.maxByOrNull { it.second }
+        val spot = spotted?.first
+        // Word for word with its pairs ("put text on a picture"): strong enough to beat even a sure plan about other words.
+        val exact = (spotted?.second ?: 0.0) >= EXACT
         when (said) {
             is Describe.Said.Own -> { if (said.route in tools) add(said.route, Kind.TOOL, 0, if (spot != null && near.none { it.first == said.route }) W_RULES * 0.5 else W_RULES * 2); said.near.forEachIndexed { i, n -> if (n in tools) add(n, Kind.TOOL, i + 1, W_RULES * 0.5) } }
-            is Describe.Said.Plan -> { planned = said.chain.steps.isNotEmpty() && (said.sure || spot == null || said.chain.steps.any { spot in NearTools.homes(it.block) }); said.near.forEachIndexed { i, n -> if (n in tools) add(n, Kind.TOOL, i + 1, W_RULES * 0.4) } }
+            is Describe.Said.Plan -> { planned = said.chain.steps.isNotEmpty() && (said.sure && !exact || spot == null || said.chain.steps.any { spot in NearTools.homes(it.block) }); said.near.forEachIndexed { i, n -> if (n in tools) add(n, Kind.TOOL, i + 1, W_RULES * 0.4) } }
             is Describe.Said.Ask -> planned = false
             is Describe.Said.None -> said.near.forEachIndexed { i, n -> if (n in tools) add(n, Kind.TOOL, i, W_RULES * 0.6) }
         }
