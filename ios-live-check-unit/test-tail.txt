@@ -1,40 +1,40 @@
-AUDIT| EIGHT 1 make my video 3 times slower: Change the speed: 3× slower NOT 
-AUDIT| EIGHT 1 make a gif of the first 8 seconds of my video: Keep only the first 8 seconds > Make a GIF of the first 8 seconds NOT 
-AUDIT| EIGHT 1 rotate my video 30 degrees: Turn it to the right NOT “30 degrees”
-AUDIT| EIGHT 1 split my pdf into 4 files: OWN scan NOT [] NEAR ["fileviewer", "pdfconvert"] STEPS false
-AUDIT| EIGHT 1 make 6 copies of this photo: NONE ["“make 6 copies of this photo”"] NEAR ["cleaner", "pdfconvert"] MAYBE false
-AUDIT| EIGHT 1 put 9 photos on one page: OWN collage NOT [] NEAR ["pdfconvert", "pdfpages"] STEPS false
-AUDIT| EIGHT 1 sum up my meeting recording in 120 words: Write out what is said > Sum it up in 3 sentences NOT “120 words”
-AUDIT| EIGHT 1 make my photo 800 by 600: Make it exactly 800 × 600 pixels NOT 
-AUDIT| EIGHT 1 cut the last 20 seconds off my video: OWN video NOT [] NEAR ["audioedit"] STEPS false
-AUDIT| EIGHT 1 translate this text and keep it under 50 words: ASK Check this before Tenzy goes on
-AUDIT| EIGHT 1 make 3 stickers from my photo: Make a sticker NOT “3 stickers”
-AUDIT| EIGHT 1 keep the first 2 minutes of my recording: ASK Check this before Tenzy goes on
-Test Case '-[HandyToolsTests.EightPointsTests testNoNumberIsLost]' passed (0.201 seconds).
-Test Case '-[HandyToolsTests.EightPointsTests testReadAloudIsWholeOrRefused]' started.
-2026-12-25 23:01:30.687880-0600 HandyTools[21880:3065803] [AXCommon] Potential Structural Swift Concurrency Issue: unsafeForcedSync called from Swift Concurrent context.
-DIAG| read-aloud voice: com.apple.voice.super-compact.en-US.Samantha in 0s
-2026-12-25 23:01:30.689665-0600 HandyTools[21880:3049362] [AXCommon] Potential Structural Swift Concurrency Issue: unsafeForcedSync called from Swift Concurrent context.
-2026-12-25 23:01:30.739654-0600 HandyTools[21880:3065803] [VoiceDBClient] Error fetching voices: DecodingError.dataCorrupted: Data was corrupted. Debug description: Invalid container metadata for _UnkeyedDecodingContainer, found keyedGraphEncodingNodeID. Using fallback voices.
-2026-12-25 23:01:43.323893-0600 HandyTools[21880:3067082] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-DIAG| read-aloud speech: 13/13 sentences, 26s of audio in 38s
-2026-12-25 23:02:08.983874-0600 HandyTools[21880:3065803] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 23:02:08.984001-0600 HandyTools[21880:3065803] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 23:02:08.993479-0600 HandyTools[21880:3065803] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-25 23:02:08.993549-0600 HandyTools[21880:3065803] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-25 23:02:08.993610-0600 HandyTools[21880:3065803] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-25 23:02:08.993645-0600 HandyTools[21880:3065803] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-25 23:02:08.994804-0600 HandyTools[21880:3072797] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 23:02:08.994855-0600 HandyTools[21880:3072797] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 23:02:09.031394-0600 HandyTools[21880:3065803] [] (Fig) signalled err=-12482 at <>:125
-2026-12-25 23:02:09.031471-0600 HandyTools[21880:3065803] [] (Fig) signalled err=-12482 at <>:125
-2026-12-25 23:02:09.031589-0600 HandyTools[21880:3065803] [] (Fig) signalled err=-12482 at <>:125
-2026-12-25 23:02:09.031638-0600 HandyTools[21880:3065803] [] (Fig) signalled err=-12482 at <>:125
-2026-12-25 23:02:09.031777-0600 HandyTools[21880:3065803] [] (Fig) signalled err=-12482 at <>:125
-2026-12-25 23:02:09.031822-0600 HandyTools[21880:3065803] [] (Fig) signalled err=-12482 at <>:125
-DIAG| read-aloud m4a: ok in 0s
-AUDIT| ALOUD 13 sentences, 26.65360544217687 s
-DIAG| read-aloud sentence 1, try 1: quiet after 0.0 s of sound for 40 letters
-DIAG| read-aloud sentence 1, try 2: quiet after 0.0 s of sound for 40 letters
-2026-12-25 23:02:16.538759-0600 HandyTools[21880:3071307] [VoiceDBClient] Error fetching voices: DecodingError.dataCorrupted: Data was corrupted. Debug description: Invalid container metadata for _UnkeyedDecodingContainer, found keyedGraphEncodingNodeID. Using fallback voices.
-2026-12-25 23:02:17.981602-0600 HandyTools[21880:3065804] [VoiceDBClient] Error fetching voices: DecodingError.dataCorrupted: Data was corrupted. Debug description: Invalid container metadata for _UnkeyedDecodingContainer, found keyedGraphEncodingNodeID. Using fallback voices.
+ENTRY|formatfix|image|damaged|PASS|0.099|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|studio|image|good|PASS|0.313|
+2026-12-25 23:06:11.182401-0600 HandyTools[21880:3078676] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+ENTRY|studio|image|damaged|PASS|0.061|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+2026-12-25 23:06:15.282262-0600 HandyTools[21880:3080560] [default] CSU exception: Failed to create espresso context.
+ENTRY|sticker|image|good|PASS|0.108|
+ENTRY|sticker|image|damaged|PASS|0.104|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|animate|image|good|PASS|0.235|
+ENTRY|animate|image|damaged|PASS|0.106|
+2026-12-25 23:06:24.856747-0600 HandyTools[21880:3079696] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-25 23:06:25.509672-0600 HandyTools[21880:3076197] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-25 23:06:25.543789-0600 HandyTools[21880:3076197] [] (Fig) signalled err=-12900 at <>:2705
+ENTRY|celebrate|image|good|PASS|0.204|
+ENTRY|celebrate|image|damaged|PASS|0.203|
+2026-12-25 23:06:28.043758-0600 HandyTools[21880:3082815] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-25 23:06:28.043815-0600 HandyTools[21880:3082815] [] (Fig) signalled err=-12900 at <>:1250
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+2026-12-25 23:06:31.430587-0600 HandyTools[21880:3082929] [player] <<<< FigFilePlayer >>>> signalled err=-12843 at <>:22765
+ENTRY|collage|image|good|PASS|0.283|
+2026-12-25 23:06:31.601635-0600 HandyTools[21880:3082930] [player] <<<< FigFilePlayer >>>> signalled err=-12843 at <>:22765
+ENTRY|collage|image|damaged|PASS|0.087|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
