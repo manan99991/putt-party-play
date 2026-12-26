@@ -136,7 +136,7 @@ struct PriceListView: View {
 
     private func makePDF() {
         guard let u = list.file(from: from, currency: currency, note: note) else { return }
-        if let page = PDFDocument(url: u)?.page(at: 0) {
+        if let page = Guarded.pdf(url: u)?.page(at: 0) {
             let box = page.bounds(for: .mediaBox)
             sendPage = page.thumbnail(of: CGSize(width: box.width * 1.5, height: box.height * 1.5), for: .mediaBox)
         }

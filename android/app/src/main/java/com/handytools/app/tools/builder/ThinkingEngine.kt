@@ -54,7 +54,7 @@ object ThinkingEngine {
     /** My Day: the same tasks laid out by time — the ones with a due time in order, then the rest. */
     fun myDay(dump: String, nowMs: Long, zone: java.util.TimeZone = java.util.TimeZone.getDefault()): List<Task> {
         val all = tasks(dump, nowMs, zone)
-        val timed = all.filter { it.due != null }.sortedBy { it.due!! }
+        val timed = all.filter { it.due != null }.sortedBy { it.due }
         return timed + all.filter { it.due == null }
     }
 

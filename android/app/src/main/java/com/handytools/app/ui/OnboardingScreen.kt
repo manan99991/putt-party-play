@@ -1,6 +1,10 @@
 package com.handytools.app.ui
 
 import android.content.Context
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -59,7 +63,7 @@ private val ILLOS = listOf(R.drawable.illo_clipboard, R.drawable.illo_alarm, R.d
 
 /** What the welcome's optional "What do you want help with?" offers, and the Home tab each opens (same as iPhone). */
 enum class WelcomeChoice(val title: String, val homeTab: String) {
-    PHOTOS("Photos and space", "photos"), DOCUMENTS("Documents and PDFs", "pdf"), DAILY("Daily life and health", "day"),
+    PHOTOS("Photos and space", "photos"), DOCUMENTS("Documents and PDFs", "pdf"), DAILY(com.handytools.app.tools.health.HealthTools.dailyLife, "day"),
     CAR("Car and travel", "phone"), CONTACTS("Contacts and phone", "phone"), WORDS("Words and messages", "words"),
     BUSINESS("Running a small business", "business");
     companion object {
@@ -85,56 +89,62 @@ fun OnboardingScreen(startPage: Int = 0, onDone: () -> Unit, onSeePro: () -> Uni
         WelcomeChoice.homeTab(picked)?.let { ctx.getSharedPreferences(HomeShelves.PREFS, 0).edit().putString(HomeShelves.TAB_KEY, it).apply() }
         onDone()
     }
-    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize().background(HandyColors.Accent)) {
-        val tall = maxHeight >= 720.dp
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
+        val tall = maxHeight >= 720.dp && androidx.compose.ui.platform.LocalConfiguration.current.fontScale < 1.3f
         Column(
             Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().padding(horizontal = HandyTokens.Space24, vertical = HandyTokens.Space16),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Row(Modifier.fillMaxWidth()) {
                 Spacer(Modifier.weight(1f))
-                HTextButtonOn(HandyColors.OnAccent, com.handytools.app.I18n.t("Skip"), Modifier) { finish() }
+                HTextButtonOn(Handy.palette.textSecondary, com.handytools.app.I18n.t("Skip"), Modifier) { finish() }
             }
+            // The words and the choices scroll when they don't fit; Start stays in reach under them.
+            Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.SpaceBetween) {
+            Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
             // Short phones leave the drawing out so the seven choices and Start still fit.
             if (tall) {
                 AnimatedContent(idx, transitionSpec = { fadeIn(tween(400)) togetherWith fadeOut(tween(400)) }, label = "illo") { i ->
-                    Image(painterResource(ILLOS[i]), null, Modifier.size(120.dp), colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(HandyColors.OnAccent))
+                    Image(painterResource(ILLOS[i]), null, Modifier.size(120.dp), colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(HandyColors.Accent))
                 }
                 Spacer(Modifier.height(HandyTokens.Space12))
             }
-            Text(com.handytools.app.I18n.t("Everyday jobs, done on your phone"), color = HandyColors.OnAccent, fontSize = 30.sp, lineHeight = 36.sp,
+            Text(com.handytools.app.I18n.t("Everyday jobs, done on your phone"), color = MaterialTheme.colorScheme.onBackground, fontSize = 30.sp, lineHeight = 36.sp,
                 fontWeight = FontWeight.Bold, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
             Spacer(Modifier.height(HandyTokens.Space8))
-            Text(com.handytools.app.I18n.t("Sign a PDF, shrink a video, find your car, remember your pills. Nothing is uploaded."),
-                color = HandyColors.OnAccent.copy(alpha = 0.85f), style = MaterialTheme.typography.bodyLarge, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
-            Spacer(Modifier.weight(1f))
-            Text(com.handytools.app.I18n.t("What do you want help with? (optional)"), color = HandyColors.OnAccent, fontWeight = FontWeight.SemiBold,
+            Text(com.handytools.app.I18n.t(com.handytools.app.tools.health.HealthTools.welcome),
+                color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodyLarge, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+            }
+            Column(Modifier.fillMaxWidth().padding(top = HandyTokens.Space12)) {
+            Text(com.handytools.app.I18n.t("What do you want help with? (optional)"), color = MaterialTheme.colorScheme.onBackground, fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.fillMaxWidth())
             Spacer(Modifier.height(HandyTokens.Space8))
             WelcomeChoice.values().toList().chunked(2).forEach { row ->
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     row.forEach { c ->
                         val on = c in picked
                         Text(
-                            (if (on) "✓  " else "") + com.handytools.app.I18n.t(c.title), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 2,
-                            color = if (on) HandyColors.Accent else HandyColors.OnAccent,
-                            modifier = Modifier.weight(1f).height(52.dp)
-                                .background(if (on) HandyColors.OnAccent else HandyColors.OnAccent.copy(alpha = 0.10f), androidx.compose.foundation.shape.RoundedCornerShape(14.dp))
-                                .border(1.dp, HandyColors.OnAccent.copy(alpha = if (on) 0f else 0.35f), androidx.compose.foundation.shape.RoundedCornerShape(14.dp))
+                            (if (on) "✓  " else "") + com.handytools.app.I18n.t(c.title), fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
+                            color = if (on) HandyColors.OnAccent else MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 52.dp)
+                                .background(if (on) HandyColors.Accent else MaterialTheme.colorScheme.surface, androidx.compose.foundation.shape.RoundedCornerShape(14.dp))
+                                .border(1.dp, if (on) Color.Transparent else Handy.palette.border, androidx.compose.foundation.shape.RoundedCornerShape(14.dp))
                                 .clickable { picked = if (on) picked - c else picked + c }
                                 .testTag("welcome-${c.name.lowercase()}")
-                                .wrapContentHeight(Alignment.CenterVertically).padding(horizontal = 12.dp),
+                                .wrapContentHeight(Alignment.CenterVertically).padding(horizontal = 12.dp, vertical = 6.dp),
                         )
                     }
                     if (row.size == 1) Spacer(Modifier.weight(1f))
                 }
                 Spacer(Modifier.height(8.dp))
             }
+            }
+            }
             Spacer(Modifier.height(HandyTokens.Space8))
             androidx.compose.material3.Button(
                 onClick = { finish() },
-                modifier = Modifier.fillMaxWidth().height(HandyTokens.PrimaryButtonHeight).testTag("welcome-start"),
-                colors = androidx.compose.material3.ButtonDefaults.buttonColors(containerColor = HandyColors.OnAccent, contentColor = HandyColors.Accent),
+                modifier = Modifier.fillMaxWidth().heightIn(min = HandyTokens.PrimaryButtonHeight).testTag("welcome-start"),
+                colors = androidx.compose.material3.ButtonDefaults.buttonColors(containerColor = HandyColors.Accent, contentColor = HandyColors.OnAccent),
             ) { Text(com.handytools.app.I18n.t("Start"), style = MaterialTheme.typography.labelLarge) }
         }
     }

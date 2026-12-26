@@ -18,12 +18,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.handytools.app.tools.bin.AppBin
-import com.handytools.app.tools.power.Bedtime
-import com.handytools.app.tools.power.NightRecorder
-import com.handytools.app.tools.power.NoiseSynth
-import com.handytools.app.tools.power.RestAudio
-import com.handytools.app.tools.power.RestToolScreen
-import com.handytools.app.tools.power.Wav
 import com.handytools.app.ui.HandyTheme
 import com.handytools.app.tools.power.ProSense
 import com.handytools.app.tools.power.ProShots
@@ -46,97 +40,7 @@ class PartialsOnDeviceTest {
     private val ctx get() = InstrumentationRegistry.getInstrumentation().targetContext
     private fun text(tag: String) = rule.onNodeWithTag(tag).fetchSemanticsNode().config[SemanticsProperties.Text].joinToString { it.text }
 
-    @Test fun sleepSoundsMixesTimesAndRecords() {
-        RestAudio.stop(ctx); RestAudio.layers.value = emptyList(); RestAudio.timerMinutes.value = 0
-        NightRecorder.read(ctx).forEach { NightRecorder.delete(ctx, it) }
-        rule.setContent { HandyTheme { RestToolScreen() } }
-
-        // A ready-made mix plays its sounds at their levels.
-        rule.onNodeWithTag("rest-mix-cabin").performScrollTo().performClick()
-        rule.waitUntil(5_000) { RestAudio.playing.value }
-        assertEquals(listOf(NoiseSynth.Kind.ROOF_RAIN, NoiseSynth.Kind.CAMPFIRE), RestAudio.layers.value.map { it.kind })
-        assertEquals("Roof rain + Campfire", text("rest-title"))
-        assertEquals(2, rule.onAllNodesWithTag("rest-layer").fetchSemanticsNodes().size)
-
-        // Add a third sound, then a fourth: the first one makes way and the page says so.
-        rule.onNodeWithTag("rest-sound-WIND").performScrollTo().performClick()
-        rule.onNodeWithTag("rest-sound-OCEAN").performScrollTo().performClick()
-        rule.waitForIdle()
-        assertEquals(listOf(NoiseSynth.Kind.CAMPFIRE, NoiseSynth.Kind.WIND, NoiseSynth.Kind.OCEAN), RestAudio.layers.value.map { it.kind })
-        rule.onNodeWithText("Roof rain made way — a mix holds three sounds.").performScrollTo().assertIsDisplayed()
-
-        // The mix as it's heard is real sound, never clipping.
-        val (l, r) = NoiseSynth.mixDown(RestAudio.layers.value, 44100)
-        val level = (NoiseSynth.rms(l) + NoiseSynth.rms(r)) / 2
-        assertTrue("the mix is heard ($level)", level > 0.03)
-        assertTrue("the mix never clips", l.all { kotlin.math.abs(it) <= 1f } && r.all { kotlin.math.abs(it) <= 1f })
-
-        // The sleep timer counts down from 15 minutes.
-        rule.onNodeWithTag("rest-timer-15").performScrollTo().performClick()
-        rule.waitUntil(3_000) { RestAudio.remaining.value != null }
-        val left = RestAudio.remaining.value!!
-        assertTrue("timer starts near 15 min ($left)", left in 890..900)
-        assertTrue(text("rest-left").startsWith("fades out in 14 min") || text("rest-left").startsWith("fades out in 15 min"))
-
-        // Pause stops it and lets go of the timer.
-        rule.onNodeWithTag("rest-play").performScrollTo().performClick()
-        rule.waitUntil(3_000) { !RestAudio.playing.value }
-        assertEquals(null, RestAudio.remaining.value)
-
-        // Bedtime nudge: on, then a Test run lands in the notifications and opens Sleep Sounds.
-        rule.onNodeWithContentDescription("Bedtime nudge").performScrollTo().performClick()
-        assertTrue(Bedtime.on(ctx))
-        rule.onNodeWithTag("rest-bedtime-on").performScrollTo().assertIsDisplayed()
-        rule.onNodeWithTag("rest-bedtime-test").performScrollTo().performClick()
-        val nm = ctx.getSystemService(NotificationManager::class.java)
-        rule.waitUntil(3_000) { nm.activeNotifications.any { it.id == 7365 } }
-        val note = nm.activeNotifications.first { it.id == 7365 }.notification
-        assertEquals("Test run · Time to wind down", note.extras.getCharSequence("android.title")?.toString())
-        assertTrue("tapping it opens Sleep Sounds", note.contentIntent != null)
-        Bedtime.set(ctx, false, 22, 0)
-
-        // Night recorder: a made-up loud moment (a 2 s tone) is listed, summed up by hour, and goes to Recently deleted.
-        rule.onNodeWithContentDescription("Night recorder").performScrollTo().performClick()
-        rule.waitForIdle()
-        rule.onNodeWithTag("rest-rec-state").assertExists()
-        val f = File(NightRecorder.dir(ctx), "rest-test.wav")
-        val pcm = ShortArray(22050 * 2) { (kotlin.math.sin(it * 2 * Math.PI * 440 / 22050) * 12000).toInt().toShort() }
-        f.writeBytes(Wav.header(22050, pcm.size * 2L) + Wav.le(pcm))
-        // 3 am today is always inside "last night" (6 pm → 2 pm), whenever the test runs — the same window as the iPhone.
-        val threeAm = java.time.LocalDate.now().atTime(3, 0).atZone(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli()
-        NightRecorder.add(ctx, NightRecorder.Event("t1", threeAm, 2.0, 68.0, f.name))
-        rule.waitForIdle()
-        assertEquals("1 moment · 2 s total", text("rest-rec-count"))
-        rule.onNodeWithTag("rest-night").performScrollTo().assertIsDisplayed()
-        rule.onNodeWithText("Noisiest around", substring = true).assertExists()
-        // It plays back.
-        rule.onNodeWithContentDescription("Play").performScrollTo().performClick()
-        rule.waitUntil(3_000) { NightRecorder.playingId.value == "t1" }
-        NightRecorder.stopPlayback()
-        // Deleted goes to Recently deleted, with its sound.
-        rule.onNodeWithContentDescription("Delete").performScrollTo().performClick()
-        rule.waitForIdle()
-        assertTrue(NightRecorder.read(ctx).isEmpty())
-        assertTrue(AppBin.all(ctx).any { it.kind == "nightClip" && it.files.isNotEmpty() })
-
-        // Listening starts and stops (the emulator's microphone is quiet).
-        // Listening starts and stops (the emulator's microphone is quiet). If the emulator has no microphone at all, the
-        // page must say why instead of quietly doing nothing.
-        rule.onNodeWithTag("rest-rec").performScrollTo().performClick()
-        rule.waitUntil(5_000) { NightRecorder.armed.value || NightRecorder.error.value != null }
-        Thread.sleep(800)
-        if (NightRecorder.error.value != null) {
-            rule.onNodeWithTag("rest-rec-error").assertExists()
-            log("rest recorder: no microphone on this emulator, the page says so")
-        } else {
-            rule.waitUntil(5_000) { text("rest-rec-state") == "Listening — quiet" }
-            rule.onNodeWithTag("rest-rec").performScrollTo().performClick()
-            rule.waitUntil(5_000) { !NightRecorder.armed.value }
-        }
-        log("rest mix=${RestAudio.layers.value.map { it.kind }} level=$level timer=$left")
-    }
-
-    @Test fun priceCheckDoesAllFiveJobs() {
+    @Test fun priceCheckDoesEveryJob() {
         rule.setContent { HandyTheme { com.handytools.app.tools.power.PriceCheckToolScreen() } }
         // Best deal across units: $3 for 500 g vs $5 for 1 kg — the kilo wins by 16%.
         rule.onNodeWithTag("price-0").performTextInput("3.00"); rule.onNodeWithTag("size-0").performTextInput("500 g")
@@ -180,11 +84,8 @@ class PartialsOnDeviceTest {
         val clip = (ctx.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager).primaryClip?.getItemAt(0)?.text?.toString() ?: ""
         assertTrue(clip, clip.contains("split 3 ways") && clip.contains("40.00"))
 
-        // Decode label: the reader's output for a made-up ingredients list.
-        val r = com.handytools.app.tools.power.PriceMath.decodeLabel("Ingredients: water, high fructose corn syrup, red 40. 6 servings per container. 150 calories per serving.")
-        assertEquals(2, r.flags.size)
-        rule.onNodeWithContentDescription("Decode label").performScrollTo().performClick()
-        rule.onNodeWithTag("label-camera").assertExists()
+        // The ingredients reader is a health tool: no build without them has its tab.
+        assertEquals(if (com.handytools.app.tools.health.HealthTools.ON) 1 else 0, rule.onAllNodesWithContentDescription("Decode label").fetchSemanticsNodes().size)
         log("pricecheck ok")
     }
 
@@ -316,17 +217,6 @@ class PartialsOnDeviceTest {
         assertTrue("trip ≈ 750 m ($d)", d in 700.0..800.0)
         assertEquals("750 m", com.handytools.app.tools.power.GpsMath.distanceText(750.0, true))
         assertTrue(text("gps-decimal").startsWith("41.70675, -88.20000"))
-        // Parking meter: 30 minutes, the countdown runs, the Test run lands and opens the dashboard.
-        rule.onNodeWithContentDescription("30 min").performScrollTo().performClick()
-        rule.waitForIdle()
-        assertTrue(com.handytools.app.tools.power.GpsMeter.ends(ctx)!! - System.currentTimeMillis() in 29 * 60_000L..30 * 60_000L)
-        rule.onNodeWithTag("gps-meter-left").assertExists()
-        val nm = ctx.getSystemService(NotificationManager::class.java); nm.cancelAll()
-        rule.onNodeWithTag("gps-meter-test").performScrollTo().performClick()
-        rule.waitUntil(3_000) { nm.activeNotifications.any { it.id == 7474 } }
-        assertEquals("Test run · Parking ends in 10 minutes", nm.activeNotifications.first { it.id == 7474 }.notification.extras.getCharSequence("android.title")?.toString())
-        rule.onNodeWithTag("gps-meter-cancel").performScrollTo().performClick()
-        assertEquals(null, com.handytools.app.tools.power.GpsMeter.ends(ctx))
         // The HUD: full screen, mirrored, and it closes.
         rule.onNodeWithTag("gps-hud").performScrollTo().performClick()
         rule.onNodeWithTag("gps-hud-screen").assertExists()
@@ -522,6 +412,23 @@ class PartialsOnDeviceTest {
         assertTrue("rows: $rows", rows.any { r -> r.any { it.contains("Apples") } && r.any { it.contains("3.20") } })
         val book = com.handytools.app.tools.scancsv.DataGrab.workbook(rows, "Tables")
         assertTrue(book != null && book.size > 500)
+    }
+
+    /** The meter is on the one parking page (it was on GPS Dashboard while the spot was kept elsewhere). */
+    @Test fun theParkingMeterIsOnTheParkingPage() {
+        rule.setContent { HandyTheme { com.handytools.app.tools.parked.ParkedScreen() } }
+        rule.waitForIdle()
+        // Parking meter: 30 minutes, the countdown runs, the Test run lands and opens the parking page.
+        rule.onNodeWithContentDescription("30 min").performScrollTo().performClick()
+        rule.waitForIdle()
+        assertTrue(com.handytools.app.tools.power.GpsMeter.ends(ctx)!! - System.currentTimeMillis() in 29 * 60_000L..30 * 60_000L)
+        rule.onNodeWithTag("gps-meter-left").assertExists()
+        val nm = ctx.getSystemService(NotificationManager::class.java); nm.cancelAll()
+        rule.onNodeWithTag("gps-meter-test").performScrollTo().performClick()
+        rule.waitUntil(3_000) { nm.activeNotifications.any { it.id == 7474 } }
+        assertEquals("Test run · Parking ends in 10 minutes", nm.activeNotifications.first { it.id == 7474 }.notification.extras.getCharSequence("android.title")?.toString())
+        rule.onNodeWithTag("gps-meter-cancel").performScrollTo().performClick()
+        assertEquals(null, com.handytools.app.tools.power.GpsMeter.ends(ctx))
     }
 
     @Test fun whereDidIParkSavesAndFindsForeground() {

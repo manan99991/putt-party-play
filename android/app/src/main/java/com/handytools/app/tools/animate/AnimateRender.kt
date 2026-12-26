@@ -64,14 +64,15 @@ object AnimateRender {
     }
 
     /** Draws one style's frames; created and used inside a current GL context. */
-    private class Painter(s: AnimatePlan.Settings, photos: List<Bitmap>, w: Int, h: Int) {
+    private class Painter(s: AnimatePlan.Settings, photos: List<Bitmap>, w: Int, h: Int, own: Int = photos.size) {
         val style = s.style
         val fadeIn = s.fadeIn
         val gl = if (style.is3D) GlStage(w, h) else null
         val stage = gl?.let { Stage3D(style, photos, it) }
         val fx = if (style.is3D) null else Fx2D(style, photos, w, h, s.framing)
-        fun draw(i: Int, tl: AnimatePlan.Timeline) { stage?.draw(i, tl) ?: fx?.draw(i, tl, fadeIn) }
-        fun release() { gl?.release(); fx?.release() }
+        val words = if (s.words.any { it.isNotBlank() }) WordsLayer(s, w, h, own) else null
+        fun draw(i: Int, tl: AnimatePlan.Timeline) { stage?.draw(i, tl) ?: fx?.draw(i, tl, fadeIn); words?.draw(i, tl) }
+        fun release() { words?.release(); gl?.release(); fx?.release() }
     }
 
     fun size(s: AnimatePlan.Settings, scale: Float) = Pair(AnimatePlan.even((s.format.width * scale).toInt()), AnimatePlan.even((s.format.height * scale).toInt()))
@@ -84,7 +85,7 @@ object AnimateRender {
         val tl = AnimatePlan.timeline(play.size, s)
         val egl = runCatching { Egl(null, w, h) }.getOrNull() ?: return null
         return try {
-            val p = Painter(s, play, w, h)
+            val p = Painter(s, play, w, h, photos.size)
             p.draw(min(tl.frameCount - 1, max(0, (tl.frameCount * fraction).toInt())), tl)
             GLES30.glFinish()
             val bmp = GlStage.read(w, h)
@@ -139,7 +140,7 @@ object AnimateRender {
             }
             page?.let { doc.finishPage(it) }
             out.parentFile?.mkdirs()
-            out.outputStream().use { doc.writeTo(it) }
+            out.outputStream().use { doc.writeTo(it) }; com.handytools.app.tools.fitit.PdfShrink.light(out)
             out.length() > 0
         } catch (e: Throwable) {
             android.util.Log.e("Animate", "flipbook failed", e); false
@@ -195,15 +196,17 @@ object AnimateRender {
             codec.start()
             muxer = MediaMuxer(out.path, MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4)
             egl = Egl(input, w, h)
-            painter = Painter(s, play, w, h)
+            painter = Painter(s, play, w, h, photos.size)
             val info = MediaCodec.BufferInfo(); var track = -1; var started = false
             fun drain(end: Boolean) {
+                val still = com.handytools.app.tools.StillMoving(); var steps = 0L
                 while (true) {
                     val i = codec.dequeueOutputBuffer(info, if (end) 10_000 else 0)
-                    if (i == MediaCodec.INFO_TRY_AGAIN_LATER) { if (!end) return else continue }
+                    if (i == MediaCodec.INFO_TRY_AGAIN_LATER) { if (!end) return; if (cancelled() || still.stuck(steps)) throw java.io.IOException("the encoder stands still"); continue }
                     if (i == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) { track = muxer!!.addTrack(codec.outputFormat); muxer!!.start(); started = true; continue }
                     if (i < 0) continue
-                    val buf = codec.getOutputBuffer(i)!!
+                    steps++
+                    val buf = codec.getOutputBuffer(i) ?: throw java.io.IOException("the media decoder gave no buffer")
                     if (info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG != 0) info.size = 0
                     if (info.size > 0 && started) { buf.position(info.offset); buf.limit(info.offset + info.size); muxer!!.writeSampleData(track, buf, info) }
                     codec.releaseOutputBuffer(i, false)

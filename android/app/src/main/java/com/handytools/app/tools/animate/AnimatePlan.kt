@@ -62,7 +62,36 @@ object AnimatePlan {
         val fadeIn: Boolean = true,
         /** When a song is added and "sync to the beat" is on: the beat length in seconds. Cuts snap to whole beats. */
         val beatPeriod: Double? = null,
+        /** How long each photo stays, chosen by the person; null lets the style and the number of photos decide. */
+        val secondsEach: Double? = null,
+        /** Words on each photo, by its place; missing or empty means none. */
+        val words: List<String> = emptyList(),
     )
+
+    /** Which of the person's photos is on at a frame, and how clear its words are (they come and go with it, never over a change). */
+    fun wordsAt(frame: Int, tl: Timeline, s: Settings, photos: Int): Pair<Int, Double>? {
+        if (s.words.isEmpty() || photos <= 0 || s.style == Style.BOOMERANG) return null
+        val ph = phase(frame, tl) as? Phase.Hold ?: return null
+        val p = ph.k % photos
+        if (p !in s.words.indices || s.words[p].isBlank()) return null
+        val t = ph.u * tl.hold; val soft = minOf(0.35, tl.hold * 0.25)
+        val a = if (ph.k == tl.count - 1) minOf(1.0, t / soft) else minOf(1.0, t / soft, (tl.hold - t) / soft)
+        return p to a.coerceIn(0.0, 1.0)
+    }
+
+    /**
+     * Settings shaped to the photos (the iPhone's Animate.settings(for:style:)): the format nearest the first photo's
+     * shape, and the whole photo shown when it is far from that shape. [sizes] are the photos' width and height.
+     */
+    fun settingsFor(sizes: List<Pair<Int, Int>>, style: Style): Settings {
+        val first = sizes.firstOrNull() ?: return Settings(style = style)
+        if (first.first <= 0 || first.second <= 0) return Settings(style = style)
+        val r = first.second.toDouble() / first.first
+        val id = if (r > 1.5) "reels" else if (r > 1.12) "portrait" else if (r > 0.85) "square" else "youtube"
+        val f = format(id)
+        val target = f.height.toDouble() / f.width
+        return Settings(style = style, format = f, framing = if (kotlin.math.abs(r - target) / target < 0.2) Framing.FILL else Framing.FIT)
+    }
 
     fun suggestedStyle(count: Int): Style = when {
         count <= 1 -> Style.KEN_BURNS
@@ -93,6 +122,8 @@ object AnimatePlan {
             Style.PAGE_TURN, Style.DOORS, Style.COPY_MACHINE, Style.LIGHT_LEAK, Style.RIPPLE, Style.DUST -> 1.05
             else -> 0.5
         } * f
+        // The person's own time a photo covers its rest and its change; a short one makes the change quicker too.
+        s.secondsEach?.let { each -> trans = minOf(trans, each * 0.45); hold = maxOf(0.1, each - (if (n > 1) trans else 0.0)) }
         // Music on the beat: make each photo last a whole number of beats, so every cut lands on the beat.
         val beat = s.beatPeriod
         if (beat != null && beat > 0.05) {

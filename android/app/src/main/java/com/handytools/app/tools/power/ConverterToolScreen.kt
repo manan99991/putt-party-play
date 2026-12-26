@@ -39,19 +39,16 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.media3.common.util.UnstableApi
-import androidx.media3.transformer.Composition
-import androidx.media3.transformer.ExportException
-import androidx.media3.transformer.ExportResult
-import androidx.media3.transformer.ProgressHolder
 import androidx.media3.transformer.Transformer
+import com.handytools.app.tools.comeIntoView
 import com.handytools.app.tools.Share
 import com.handytools.app.ui.ChipRow
 import com.handytools.app.ui.Handy
@@ -66,12 +63,18 @@ import com.handytools.app.ui.PowerToolPage
 import com.handytools.app.ui.SectionLabel
 import com.handytools.app.ui.SliderRow
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 
 private val IMAGE_FORMATS = listOf(ConverterEngine.ImageFormat.PNG, ConverterEngine.ImageFormat.JPEG, ConverterEngine.ImageFormat.WEBP)
+private fun isVideo(ctx: android.content.Context, u: Uri): Boolean = (ctx.contentResolver.getType(u) ?: "").startsWith("video/")
+
+/** What a finished file is, by its name; [fallback] when that says nothing. */
+internal fun mimeOf(f: File, fallback: String): String = when (f.extension.lowercase()) {
+    "jpg", "jpeg" -> "image/jpeg"; "png" -> "image/png"; "webp" -> "image/webp"; "pdf" -> "application/pdf"
+    "mp4" -> "video/mp4"; "m4a" -> "audio/mp4"; else -> fallback
+}
 private const val PDF_TARGET = 3 // index that means "Images -> one PDF"
 private val VIDEO_TARGETS = listOf("480p" to 480, "720p" to 720, "1080p" to 1080, "Original" to 0)
 
@@ -87,42 +90,43 @@ private val AUDIO_BITRATES = listOf("Small · 64 kbps" to 64_000, "Standard · 1
 @Composable
 fun ConverterToolScreen() {
     val ctx = LocalContext.current
-    val scope = rememberCoroutineScope()
+    // Kept by the app, so a job carries on when this page is closed.
+    val page = com.handytools.app.tools.rememberKeptPage("converter")
+    val scope = page.scope
 
-    var single by remember { mutableStateOf<ConverterEngine.Src?>(null) }
-    var batch by remember { mutableStateOf<List<Uri>?>(null) }
-    var skipped by remember { mutableIntStateOf(0) }   // non-image files dropped from a multi-pick
-    var inspecting by remember { mutableStateOf(false) }
+    var single by page.keep("single") { mutableStateOf<ConverterEngine.Src?>(null) }
+    var batch by page.keep("batch") { mutableStateOf<List<Uri>?>(null) }
+    var skipped by page.keep("skipped") { mutableIntStateOf(0) }   // non-image files dropped from a multi-pick
+    var inspecting by page.keep("inspecting") { mutableStateOf(false) }
 
-    var imgTarget by remember { mutableIntStateOf(1) }    // default JPEG
-    var pdfTarget by remember { mutableIntStateOf(0) }    // 0 = PNG, 1 = JPEG
-    var vidTarget by remember { mutableIntStateOf(1) }    // default 720p
-    var vidMode by remember { mutableIntStateOf(0) }      // 0 = MP4, 1 = audio only (M4A), 2 = muted MP4
-    var srcSizeText by remember { mutableStateOf<String?>(null) }
-    var quality by remember { mutableFloatStateOf(90f) }
-    var audioSel by remember { mutableStateOf(1) }
-    var pdfSharp by remember { mutableStateOf(1) }   // 0 = 150 dpi, 1 = 200 dpi, 2 = 300 dpi
+    var imgTarget by page.keep("imgTarget") { mutableIntStateOf(1) }    // default JPEG
+    var pdfTarget by page.keep("pdfTarget") { mutableIntStateOf(0) }    // 0 = PNG, 1 = JPEG
+    var vidTarget by page.keep("vidTarget") { mutableIntStateOf(1) }    // default 720p
+    var vidMode by page.keep("vidMode") { mutableIntStateOf(0) }      // 0 = MP4, 1 = audio only (M4A), 2 = muted MP4
+    var srcSizeText by page.keep("srcSizeText") { mutableStateOf<String?>(null) }
+    var quality by page.keep("quality") { mutableFloatStateOf(90f) }
+    var audioSel by page.keep("audioSel") { mutableStateOf(1) }
+    var pdfSharp by page.keep("pdfSharp") { mutableStateOf(1) }   // 0 = 150 dpi, 1 = 200 dpi, 2 = 300 dpi
 
-    var working by remember { mutableStateOf(false) }
-    var progress by remember { mutableStateOf<Float?>(null) } // null while working = indeterminate
-    var results by remember { mutableStateOf<List<File>?>(null) }
-    var resultMime by remember { mutableStateOf("*/*") }
-    var resultSummary by remember { mutableStateOf<String?>(null) }
-    var error by remember { mutableStateOf<String?>(null) }
-    var savedNote by remember { mutableStateOf<String?>(null) }
-    var transformer by remember { mutableStateOf<Transformer?>(null) }
+    var job by page.keep("job") { mutableStateOf<kotlinx.coroutines.Job?>(null) }
+    var working by page.keep("working") { mutableStateOf(false) }
+    var progress by page.keep("progress") { mutableStateOf<Float?>(null) } // null while working = indeterminate
+    var results by page.keep("results") { mutableStateOf<List<File>?>(null) }
+    page.hold { com.handytools.app.tools.KeptPage.Made(results.orEmpty()) }
+    var resultMime by page.keep("resultMime") { mutableStateOf("*/*") }
+    var resultSummary by page.keep("resultSummary") { mutableStateOf<String?>(null) }
+    var error by page.keep("error") { mutableStateOf<String?>(null) }
+    var savedNote by page.keep("savedNote") { mutableStateOf<String?>(null) }
 
     fun reset() { results = null; resultSummary = null; error = null; savedNote = null }
 
     // One file of ANY type (image / PDF / audio / video) — full per-type conversion options.
-    val pickOne = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { picked ->
+    val pickOne = com.handytools.app.tools.rememberLineFiles(setOf(com.handytools.app.tools.builder.Kind.PDF, com.handytools.app.tools.builder.Kind.AUDIO), busy = { working }) { picked ->
         if (picked != null) { reset(); batch = null; skipped = 0; single = ConverterEngine.Src(picked, "", ConverterEngine.Category.OTHER, "") }
     }
     // Several photos at once via the Android photo picker — reliable multi-select (checkboxes), unlike
     // the document picker which needed a long-press selection mode and often picked just one.
-    val pickPhotos = rememberLauncherForActivityResult(
-        ActivityResultContracts.PickMultipleVisualMedia(30)
-    ) { picked ->
+    val pickPhotos = com.handytools.app.tools.rememberManyPhotos(30, setOf(com.handytools.app.tools.builder.Kind.IMAGE, com.handytools.app.tools.builder.Kind.VIDEO)) { picked ->
         if (!picked.isNullOrEmpty()) {
             reset(); single = null; skipped = 0
             if (picked.size == 1) single = ConverterEngine.Src(picked[0], "", ConverterEngine.Category.OTHER, "")
@@ -148,7 +152,7 @@ fun ConverterToolScreen() {
                 val ok = withContext(Dispatchers.IO) {
                     runCatching { ctx.contentResolver.openOutputStream(dest)?.use { out -> file.inputStream().use { it.copyTo(out) } } }.isSuccess
                 }
-                savedNote = if (ok) "Saved to the location you chose." else "Couldn't write there — try Share instead."
+                if (ok) page.saved(); savedNote = if (ok) com.handytools.app.I18n.t("Saved to the location you chose.") else "Couldn't write there — try Share instead."
             }
         }
     }
@@ -164,13 +168,13 @@ fun ConverterToolScreen() {
                         val dirId = android.provider.DocumentsContract.getTreeDocumentId(tree)
                         val dir = android.provider.DocumentsContract.buildDocumentUriUsingTree(tree, dirId)
                         files.count { f ->
-                            val doc = android.provider.DocumentsContract.createDocument(cr, dir, resultMime, f.name)
+                            val doc = android.provider.DocumentsContract.createDocument(cr, dir, mimeOf(f, resultMime), f.name)
                             doc != null && cr.openOutputStream(doc)?.use { out -> f.inputStream().use { it.copyTo(out) } } != null
                         }
                     }.getOrDefault(0)
                 }
-                savedNote = if (n == files.size) "Saved all $n files to the folder you chose."
-                    else if (n > 0) "Saved $n of ${files.size} — try Share for the rest."
+                if (n == files.size) page.saved(); savedNote = if (n == files.size) com.handytools.app.I18n.f("Saved all %@ files to the folder you chose.", n)
+                    else if (n > 0) com.handytools.app.I18n.f("Saved %@ of %@ — try Share for the rest.", n, files.size)
                     else "Couldn't write there — try Share instead."
             }
         }
@@ -184,7 +188,7 @@ fun ConverterToolScreen() {
         resultSummary = when {
             files.isEmpty() -> null
             files.size == 1 -> "Done · ${ConverterEngine.humanSize(files[0].length())}"
-            else -> "Done · ${files.size} files"
+            else -> com.handytools.app.I18n.f("Done · %@ files", files.size)
         }
         error = if (files.isEmpty()) "Couldn't convert this one. The format may not be readable on this phone." else null
         working = false; progress = null
@@ -192,7 +196,7 @@ fun ConverterToolScreen() {
 
     fun convertImageLike(uris: List<Uri>) {
         working = true; progress = null; reset()
-        scope.launch {
+        job = page.long {
             if (imgTarget == PDF_TARGET) {
                 val pdf = withContext(Dispatchers.IO) { ConverterEngine.imagesToPdf(ctx, uris, quality.toInt()) }
                 showImages(listOfNotNull(pdf), "application/pdf")
@@ -207,34 +211,56 @@ fun ConverterToolScreen() {
     fun convertPdf(src: ConverterEngine.Src) {
         working = true; progress = null; reset()
         val fmt = if (pdfTarget == 1) ConverterEngine.ImageFormat.JPEG else ConverterEngine.ImageFormat.PNG
-        scope.launch {
+        job = page.long {
             val files = withContext(Dispatchers.IO) { ConverterEngine.pdfToImages(ctx, src.uri, fmt, quality.toInt(), when (pdfSharp) { 0 -> 1240; 2 -> 2480; else -> 1654 }) }
             showImages(files, fmt.mime)
         }
     }
 
-    fun runMedia(out: File, mime: String, start: (Transformer.Listener) -> Transformer) {
+    fun runMedia(from: Uri, out: File, mime: String, start: (Transformer.Listener) -> Transformer) {
         working = true; progress = 0f; reset()
-        val listener = object : Transformer.Listener {
-            override fun onCompleted(composition: Composition, exportResult: ExportResult) {
-                transformer = null; working = false; progress = null
-                results = listOf(out); resultMime = mime; resultSummary = "Done · ${ConverterEngine.humanSize(out.length())}"
-            }
-            override fun onError(composition: Composition, exportResult: ExportResult, exception: ExportException) {
-                transformer = null; working = false; progress = null
-                error = "Couldn't convert this (${exception.message?.take(80) ?: "the phone's codec refused it"})."
-            }
+        job = page.long {
+            val why = VideoJob.run(ctx, listOf(from), out, { progress = it }, start)
+            working = false; progress = null
+            if (why == null) { results = listOf(out); resultMime = mime; resultSummary = "Done · ${ConverterEngine.humanSize(out.length())}" }
+            else error = com.handytools.app.tools.PhoneRoom.why(ctx, com.handytools.app.I18n.f("Couldn't convert this (%@).", why))
         }
-        val t = try { start(listener) } catch (e: Exception) {
-            working = false; progress = null; error = "Couldn't start the conversion (${e.message?.take(80) ?: "unknown"})."; return
-        }
-        transformer = t
-        scope.launch {
-            val holder = ProgressHolder()
-            while (transformer === t) {
-                delay(300)
-                if (transformer === t && t.getProgress(holder) == Transformer.PROGRESS_STATE_AVAILABLE) progress = holder.progress / 100f
+    }
+
+    fun mediaOut(name: String): Pair<File, String> {
+        if (vidMode == 1) return ConverterEngine.fresh(ctx, ConverterEngine.baseName(name), "m4a") to "audio/mp4"
+        val h = VIDEO_TARGETS[vidTarget].second
+        val tag = if (vidMode == 2) "muted" else if (h > 0) "${h}p" else "mp4"
+        return ConverterEngine.fresh(ctx, ConverterEngine.baseName(name) + " ($tag)", "mp4") to "video/mp4"
+    }
+    fun startVideo(u: Uri, out: File, l: Transformer.Listener): Transformer =
+        if (vidMode == 1) ConverterEngine.startAudioExport(ctx, u, out, l, AUDIO_BITRATES[audioSel].second)
+        else ConverterEngine.startVideoExport(ctx, u, VIDEO_TARGETS[vidTarget].second.takeIf { it > 0 }, out, l, removeAudio = vidMode == 2)
+
+    /** Photos and videos picked together: each kind goes to its own format, one after another. One that fails never stops the rest. */
+    fun convertMixed(uris: List<Uri>) {
+        working = true; progress = 0f; reset()
+        job = page.long {
+            val out = ArrayList<File>(); val total = uris.size
+            val pics = uris.filterNot { isVideo(ctx, it) }; val vids = uris - pics.toSet()
+            var done = 0
+            if (pics.isNotEmpty() && imgTarget == PDF_TARGET) {
+                withContext(Dispatchers.IO) { ConverterEngine.imagesToPdf(ctx, pics, quality.toInt()) }?.let { out += it }
+                done = pics.size; progress = done / total.toFloat()
+            } else for (u in pics) {
+                withContext(Dispatchers.IO) { ConverterEngine.convertImage(ctx, u, IMAGE_FORMATS[imgTarget], quality.toInt()) }?.let { out += it }
+                done++; progress = done / total.toFloat()
             }
+            for (u in vids) {
+                val (f, _) = mediaOut(withContext(Dispatchers.IO) { MediaEngine.displayName(ctx, u) })
+                val base = done
+                if (VideoJob.run(ctx, listOf(u), f, { p -> progress = (base + p) / total }) { l -> startVideo(u, f, l) } == null && f.length() > 0) out += f
+                done++; progress = done / total.toFloat()
+            }
+            showImages(out, if (out.map { mimeOf(it, "*/*") }.distinct().size == 1) mimeOf(out[0], "*/*") else "*/*")
+            val wanted = vids.size + if (imgTarget == PDF_TARGET) minOf(1, pics.size) else pics.size
+            val failed = wanted - out.size
+            if (out.isNotEmpty() && failed > 0) error = com.handytools.app.tools.Trouble.take() ?: com.handytools.app.I18n.f("%@ of %@ couldn't be converted and were left out.", failed, wanted)
         }
     }
 
@@ -242,36 +268,27 @@ fun ConverterToolScreen() {
         val b = batch
         val s = single
         when {
-            b != null -> convertImageLike(b)
+            b != null -> if (b.any { isVideo(ctx, it) }) convertMixed(b) else convertImageLike(b)
             s != null && s.category == ConverterEngine.Category.IMAGE -> convertImageLike(listOf(s.uri))
             s != null && s.category == ConverterEngine.Category.PDF -> convertPdf(s)
             s != null && s.category == ConverterEngine.Category.AUDIO -> {
-                val out = File(ctx.cacheDir, "${ConverterEngine.baseName(s.name)}-audio-${System.currentTimeMillis()}.m4a")
-                runMedia(out, "audio/mp4") { l -> ConverterEngine.startAudioExport(ctx, s.uri, out, l, AUDIO_BITRATES[audioSel].second) }
+                val out = ConverterEngine.fresh(ctx, ConverterEngine.baseName(s.name), "m4a")
+                runMedia(s.uri, out, "audio/mp4") { l -> ConverterEngine.startAudioExport(ctx, s.uri, out, l, AUDIO_BITRATES[audioSel].second) }
             }
             s != null && s.category == ConverterEngine.Category.VIDEO -> {
-                if (vidMode == 1) {
-                    val out = File(ctx.cacheDir, "${ConverterEngine.baseName(s.name)}-audio-${System.currentTimeMillis()}.m4a")
-                    runMedia(out, "audio/mp4") { l -> ConverterEngine.startAudioExport(ctx, s.uri, out, l, AUDIO_BITRATES[audioSel].second) }
-                } else {
-                    val h = VIDEO_TARGETS[vidTarget].second
-                    val tag = if (vidMode == 2) "muted" else if (h > 0) "${h}p" else "mp4"
-                    val out = File(ctx.cacheDir, "${ConverterEngine.baseName(s.name)}-$tag-${System.currentTimeMillis()}.mp4")
-                    runMedia(out, "video/mp4") { l -> ConverterEngine.startVideoExport(ctx, s.uri, if (h > 0) h else null, out, l, removeAudio = vidMode == 2) }
-                }
+                val (out, mime) = mediaOut(s.name)
+                runMedia(s.uri, out, mime) { l -> startVideo(s.uri, out, l) }
             }
         }
     }
 
-    PowerToolPage("converter") {
-        val openReclaim = com.handytools.app.LocalOpenTool.current
-        HSecondaryButton(com.handytools.app.I18n.t("Free up space in bulk (photos + videos)")) { openReclaim?.invoke("reclaim") }
+    PowerToolPage("converter", compactHeader = single != null || batch != null) {
         HPrimaryButton("Choose a file", icon = Icons.Outlined.InsertDriveFile) { pickOne.launch(arrayOf("*/*")) }
         Spacer(Modifier.height(HandyTokens.Space8))
-        HSecondaryButton("Choose several photos (batch)") {
-            pickPhotos.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+        HSecondaryButton("Choose several photos or videos") {
+            pickPhotos.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo))
         }
-        NoteText(com.handytools.app.I18n.t("One file — image, PDF, audio or video — for the full conversion options, or several photos at once to batch-convert or combine into one PDF. Everything runs on your phone and costs nothing."))
+        NoteText(com.handytools.app.I18n.t("Photos, PDFs, sound and video. Everything stays on your phone."))
 
         if (inspecting) {
             Spacer(Modifier.height(HandyTokens.Space16))
@@ -284,17 +301,20 @@ fun ConverterToolScreen() {
         // ---- picked summary ----
         if (b != null) {
             Spacer(Modifier.height(HandyTokens.Space12))
-            val sub = "Convert each, or combine into one PDF" +
-                if (skipped > 0) " · $skipped non-image file${if (skipped == 1) "" else "s"} skipped — convert those one at a time" else ""
-            PickedCard("${b.size} image${if (b.size == 1) "" else "s"} selected", sub)
+            val sub = com.handytools.app.I18n.t("Convert each, or combine into one PDF") +
+                if (skipped > 0) com.handytools.app.I18n.f(" · Skipped, not pictures: %@. Convert those one at a time", skipped) else ""
+            val vids = b.count { isVideo(ctx, it) }
+            PickedCard(if (vids == 0) com.handytools.app.I18n.f("Pictures selected: %@", b.size) else if (vids == b.size) com.handytools.app.I18n.f("%@ videos selected", vids) else com.handytools.app.I18n.f("%@ photos and %@ videos selected", b.size - vids, vids),
+                if (vids == 0) sub else "Each one is converted on its own")
         } else if (s != null && s.typeLabel.isNotEmpty()) {
             Spacer(Modifier.height(HandyTokens.Space12))
             PickedCard(s.name, s.typeLabel + (srcSizeText?.let { " · $it" } ?: ""))
         }
 
         // ---- target chooser ----
+        val mixed = b != null && b.any { isVideo(ctx, it) } && b.any { !isVideo(ctx, it) }
         val category = when {
-            b != null -> ConverterEngine.Category.IMAGE
+            b != null -> if (b.all { isVideo(ctx, it) }) ConverterEngine.Category.VIDEO else ConverterEngine.Category.IMAGE
             s != null && s.typeLabel.isNotEmpty() -> s.category
             else -> null
         }
@@ -311,9 +331,9 @@ fun ConverterToolScreen() {
             Spacer(Modifier.height(HandyTokens.Space8))
         }
 
-        when (category) {
+        for (shownFor in if (mixed) listOf(ConverterEngine.Category.IMAGE, ConverterEngine.Category.VIDEO) else listOf(category)) when (shownFor) {
             ConverterEngine.Category.IMAGE -> {
-                SectionLabel("Convert to")
+                SectionLabel(if (mixed) "Photos to" else "Convert to")
                 ChipRow {
                     IMAGE_FORMATS.forEachIndexed { i, f -> HChip(f.label, imgTarget == i) { imgTarget = i; reset() } }
                     HChip(if (b != null) "Combine → PDF" else "PDF", imgTarget == PDF_TARGET) { imgTarget = PDF_TARGET; reset() }
@@ -347,7 +367,7 @@ fun ConverterToolScreen() {
                 }
             }
             ConverterEngine.Category.VIDEO -> {
-                SectionLabel("Convert to")
+                SectionLabel(if (mixed) "Videos to" else "Convert to")
                 ChipRow {
                     HChip("MP4 video", vidMode == 0) { vidMode = 0; reset() }
                     HChip("Muted MP4", vidMode == 2) { vidMode = 2; reset() }
@@ -365,7 +385,7 @@ fun ConverterToolScreen() {
             }
             ConverterEngine.Category.OTHER -> {
                 Spacer(Modifier.height(HandyTokens.Space8))
-                NoteText("I can't convert a \"${s?.typeLabel ?: "file"}\" yet — the converter handles images, PDFs, audio and video. Open it in the File Viewer to read it, or pick a different file.")
+                NoteText(com.handytools.app.I18n.f("I can't convert a \"%@\" yet — the converter handles images, PDFs, audio and video. Open it in the File Viewer to read it, or pick a different file.", s?.typeLabel ?: "file"))
             }
             null -> {}
         }
@@ -373,23 +393,22 @@ fun ConverterToolScreen() {
         // ---- convert button ----
         if (category != null && category != ConverterEngine.Category.OTHER) {
             Spacer(Modifier.height(HandyTokens.Space16))
-            HPrimaryButton(if (working) "Converting…" else "Convert", enabled = !working) { convert() }
+            if (results == null || working) HPrimaryButton(if (working) "Converting…" else "Convert", enabled = !working) { convert() }
+            else HSecondaryButton("Convert again", Modifier.fillMaxWidth()) { convert() }
         }
 
         // ---- progress ----
         if (working) {
             Spacer(Modifier.height(HandyTokens.Space12))
-            val p = progress
-            if (p != null) LinearProgressIndicator(progress = { p }, modifier = Modifier.fillMaxWidth(), color = HandyColors.Accent)
-            else LinearProgressIndicator(modifier = Modifier.fillMaxWidth(), color = HandyColors.Accent)
-            val pct = progress
-            if (pct != null) NoteText("${(pct * 100).toInt()}%")
+            val began = remember { System.currentTimeMillis() }
+            com.handytools.app.ui.WorkProgress("Converting…", ((progress ?: 0f) * 10_000).toInt(), if ((progress ?: 0f) > 0f) 10_000 else 0, began)
+            com.handytools.app.ui.HTextButton("Stop", Modifier.fillMaxWidth().testTag("convert-stop")) { job?.cancel(); job = null; working = false; progress = null }
         }
 
         // ---- error ----
         error?.let {
-            Spacer(Modifier.height(HandyTokens.Space12))
-            Text(it, style = MaterialTheme.typography.bodyMedium, color = HandyColors.Danger)
+            Spacer(Modifier.fillMaxWidth().comeIntoView(it, 90).height(HandyTokens.Space12))
+            Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodyMedium, color = HandyColors.Danger)
         }
 
         // ---- result ----
@@ -403,22 +422,25 @@ fun ConverterToolScreen() {
                         Spacer(Modifier.width(HandyTokens.Space12))
                         Column(Modifier.weight(1f)) {
                             Text(com.handytools.app.I18n.t("Converted"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
-                            resultSummary?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
+                            resultSummary?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
                         }
                     }
                     // Preview the actual output before saving/sharing — a thumbnail of the first result.
                     Spacer(Modifier.height(HandyTokens.Space12))
-                    ConvertedPreview(out.first(), resultMime, extra = out.size - 1)
+                    if (out.size == 1 && resultMime.startsWith("audio/")) com.handytools.app.tools.audio.PlayRow(out.first())
+                    else if (out.size == 1 && resultMime.startsWith("video/")) com.handytools.app.tools.studio.ResultPlayer(out.first(), "converted-video")
+                    else ConvertedPreview(out.first(), mimeOf(out.first(), resultMime), extra = out.size - 1)
                     Spacer(Modifier.height(HandyTokens.Space12))
                     if (out.size == 1) {
                         HPrimaryButton("Save", icon = Icons.Outlined.Download) { saver.launch(out.first().name) }
                     } else {
-                        HPrimaryButton("Save all ${out.size}", icon = Icons.Outlined.Download) { saveTree.launch(null) }
+                        HPrimaryButton(com.handytools.app.I18n.f("Save all %@", out.size), icon = Icons.Outlined.Download) { saveTree.launch(null) }
                     }
                     Spacer(Modifier.height(HandyTokens.Space8))
                     HSecondaryButton(if (out.size == 1) "Share" else "Share all ${out.size}") {
                         if (out.size == 1) Share.file(ctx, out.first(), resultMime) else Share.files(ctx, out, resultMime)
                     }
+                    if (out.size > 1) com.handytools.app.ui.HTextButton("See them all") { com.handytools.app.tools.LookFirst.show(out, resultMime) }
                     if (out.size > 1) NoteText(com.handytools.app.I18n.t("“Save all” writes every file to a folder you pick; Share hands them all over at once."))
                     savedNote?.let { NoteText(it) }
                 }
@@ -446,7 +468,7 @@ private fun ConvertedPreview(file: File, mime: String, extra: Int) {
         val b = bmp
         when {
             loading -> CircularProgressIndicator(color = HandyColors.Accent)
-            b != null -> Image(b.asImageBitmap(), "Converted preview", Modifier.fillMaxWidth().height(200.dp), contentScale = ContentScale.Fit)
+            b != null -> Image(b.asImageBitmap(), com.handytools.app.I18n.t("Converted preview"), Modifier.fillMaxWidth().height(200.dp), contentScale = ContentScale.Fit)
             mime.startsWith("audio/") -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Icon(Icons.Outlined.GraphicEq, null, Modifier.size(40.dp), tint = HandyColors.Accent)
                 Spacer(Modifier.height(HandyTokens.Space8))

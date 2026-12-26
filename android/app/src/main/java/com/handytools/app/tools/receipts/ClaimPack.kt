@@ -24,9 +24,9 @@ object ClaimPack {
     fun rows(r: Receipt, note: String, today: LocalDate = LocalDate.now()): List<Pair<String, String>> {
         val df = DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG)
         val out = mutableListOf(I18n.t("Bought from") to r.merchant)
-        out += I18n.t("Date of purchase") to ReceiptVault.day(r.purchaseMs).format(df)
+        if (r.dated) out += I18n.t("Date of purchase") to ReceiptVault.day(r.purchaseMs).format(df)
         if (r.total.isNotBlank()) out += I18n.t("Paid") to r.total
-        if (r.items.isNotEmpty()) out += I18n.t("Items") to r.items.take(6).joinToString(", ")
+        if (r.items.isNotEmpty()) out += I18n.t("Items") to r.items.joinToString(", ")
         r.warrantyEnds()?.let { end ->
             val days = r.daysLeftOnWarranty(today) ?: 0
             out += I18n.t("Warranty") to I18n.fmt("%1\$d months, until %2\$@", r.warrantyMonths, end.format(df)) +
@@ -67,7 +67,7 @@ object ClaimPack {
                 p.canvas.drawBitmap(img, null, dst, Paint(Paint.FILTER_BITMAP_FLAG))
                 doc.finishPage(p)
             }
-            out.outputStream().use { doc.writeTo(it) }
+            out.outputStream().use { doc.writeTo(it) }; com.handytools.app.tools.fitit.PdfShrink.light(out)
         } finally { doc.close() }
         true
     }.getOrDefault(false)

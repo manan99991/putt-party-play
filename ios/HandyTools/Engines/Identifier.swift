@@ -43,7 +43,7 @@ enum Identifier {
         // Who or what is in the photo, decided FIRST (26 Dec, Manan: a woman in a green sari came back "Plant 82%" with
         // "About this breed"). Person pixels come from Apple's person cut-out, which sees a whole draped figure where
         // the body box missed it; faces back it up.
-        let person = personSignals(cg)
+        let person = Deadline.blocking(for: .vision, 12) { personSignals(cg) } ?? (faces: 0, faceArea: 0, pixels: 0, bodies: 0)
         // Is it an animal? Apple recognises cats and dogs directly.
         let animal = recognisedAnimal(cg)
 

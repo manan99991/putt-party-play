@@ -1,7 +1,6 @@
 package com.handytools.app.tools
 
 import com.handytools.app.tools.lens.LensEngine
-import com.handytools.app.tools.meds.RxLabel
 import com.handytools.app.tools.power.SafetyEngine
 import com.handytools.app.tools.shield.ScamAnalyzer
 import com.handytools.app.tools.sorted.SortedEngine
@@ -42,8 +41,6 @@ class InputIntakeMatrixTest {
         },
         Intake("thinking", setOf(TEXT, PASTE_TEXT, PASTE_IMAGE, SHARE_IN),
             "Should I take the job in Boston or stay in Chicago near family?") { t -> ThinkBrain.kind(t).name.isNotBlank() },
-        Intake("meds", setOf(TEXT, PASTE_TEXT, PASTE_IMAGE, PHOTO),
-            "Amoxicillin 500 mg\nTake 1 tablet by mouth twice daily for 10 days") { t -> RxLabel.read(t) != null },
     )
 
     @Test fun everyInputTakingToolIngestsAndProducesAResult() {
@@ -59,7 +56,6 @@ class InputIntakeMatrixTest {
             "sorted" to TEXT, "sorted" to PASTE_TEXT, "sorted" to PASTE_IMAGE, "sorted" to SHARE_IN,
             "lens" to TEXT, "lens" to PASTE_TEXT, "lens" to PASTE_IMAGE, "lens" to PHOTO, "lens" to SHARE_IN,
             "thinking" to TEXT, "thinking" to PASTE_TEXT, "thinking" to PASTE_IMAGE, "thinking" to SHARE_IN,
-            "meds" to TEXT, "meds" to PASTE_TEXT, "meds" to PASTE_IMAGE, "meds" to PHOTO,
         )
         assertTrue("input-intake matrix dropped (tool × path) pairings: ${required - covered}", covered.containsAll(required))
     }

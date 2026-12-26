@@ -5,6 +5,12 @@ plugins {
     id("com.google.devtools.ksp")
 }
 
+// Set in gradle.properties, so every build (CI, the upload, a developer's own) gets the same; -PhealthTools=false builds without them.
+val healthTools = project.property("healthTools").toString().also { require(it == "true" || it == "false") { "healthTools is true or false" } } == "true"
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
+}
+
 android {
     namespace = "com.handytools.app"
     compileSdk = 36
@@ -18,13 +24,16 @@ android {
         // Auto-incrementing versionCode from the CI run number so every uploaded bundle is unique
         // and strictly increasing (Play rejects reused codes; a stale code leaves old bundles active).
         versionCode = (System.getenv("VERSION_CODE")?.toIntOrNull() ?: 3)
-        versionName = "1.0.21"
+        versionName = "1.0.27"
 
         // INTERNAL TESTING ONLY: -PinternalUnlock=true makes every install behave as Tenzy Pro —
         // no ads, no quotas, no paywall — so testers exercise every tool at full. Defaults to
         // false; CI sets it for the internal track. MUST be false for any production release
         // (a Pro-unlock backdoor in production is a store-rejection risk).
         buildConfigField("boolean", "INTERNAL_UNLOCK", (project.findProperty("internalUnlock")?.toString() ?: "false"))
+        // Medicine Reminders, Mood Diary and Sleep Sounds. Google takes health features only from an organization account (ours
+        // is one since December 2026). Off means not compiled in (see sourceSets below); qa/health_check.py proves either way.
+        buildConfigField("boolean", "HEALTH_TOOLS", "$healthTools")
     }
 
     // Upload key. CI decodes ANDROID_KEYSTORE_B64 into android/upload.jks; locally, put your
@@ -43,7 +52,19 @@ android {
         }
     }
     // The Video Studio's face models (repo models/face, Apache 2.0) ship as assets under face/, uncompressed so LiteRT can map them.
-    sourceSets { getByName("main") { assets.srcDirs("src/main/assets", "../../models") } }
+    sourceSets {
+        getByName("main") { assets.srcDirs("src/main/assets", "../../models") }
+        // The health tools' code, pictures, words, receivers and tests are in the build only when the flag is on.
+        val set = if (healthTools) "health" else "nohealth"
+        getByName("main").java.srcDirs("src/$set/java")
+        if (healthTools) {
+            getByName("main").res.srcDirs("src/health/res"); getByName("main").assets.srcDirs("src/health/assets")
+            listOf("debug", "release").forEach { getByName(it).manifest.srcFile("src/health/AndroidManifest.xml") }
+        }
+        getByName("test").java.srcDirs("src/${set}Test/java"); getByName("androidTest").java.srcDirs("src/${set}AndroidTest/java")
+        // Room schemas for MigrationTestHelper (26 Dec: no saved thing lost on an update)
+        getByName("androidTest") { assets.srcDirs("$projectDir/schemas") }
+    }
     androidResources { noCompress += "tflite" }
 
     buildTypes {
@@ -73,8 +94,9 @@ dependencies {
     // runtime, not MediaPipe Tasks or Play-services TFLite, so nothing is reported anywhere.
     implementation("com.google.ai.edge.litert:litert:1.0.1")
     testImplementation("junit:junit:4.13.2")
-    testImplementation("org.json:json:20240303")   // 26 Dec: the medicine list codec and name list are tested on the computer (test only)
+    testImplementation("org.json:json:20240303")          // the real one, so a saved file can be read back in a plain test
     androidTestImplementation("androidx.test:runner:1.6.2")
+    androidTestImplementation("androidx.room:room-testing:2.6.1")
     androidTestImplementation("androidx.test.ext:junit:1.2.1")
     androidTestImplementation("junit:junit:4.13.2")
     // 14 Dec: the file-opening tests read the screen as a person sees it (every way a file comes in).
@@ -103,11 +125,8 @@ dependencies {
     implementation("androidx.room:room-ktx:2.6.1")
     ksp("androidx.room:room-compiler:2.6.1")
 
-    // Monetization: subscriptions + AdMob (free tier only; Pro/trial = no ads). Re-added Dec 2026.
+    // Monetization: subscriptions only. No ad SDK and no advertising ID (the merged manifest is checked in CI).
     implementation("com.android.billingclient:billing-ktx:8.0.0")
-    // Google AdMob (publisher pub-2132194732587652) + UMP consent (EU/UK). App id in AndroidManifest meta-data.
-    implementation("com.google.android.gms:play-services-ads:25.6.0")
-    implementation("com.google.android.ump:user-messaging-platform:4.0.0")
     // Google Play's own "a newer version is ready" step, shown when the app opens. Keeps testers and users on the latest build.
     implementation("com.google.android.play:app-update:2.1.0")
     implementation("com.google.android.play:review:2.0.2")
@@ -140,7 +159,9 @@ dependencies {
     implementation("androidx.media3:media3-transformer:1.5.1")
     implementation("androidx.media3:media3-effect:1.5.1")
     implementation("androidx.media3:media3-common:1.5.1")
+    implementation("androidx.media3:media3-muxer:1.5.1")   // comes with transformer; VideoJob counts what is written through it
     implementation("androidx.exifinterface:exifinterface:1.3.7")
+    implementation("androidx.documentfile:documentfile:1.0.1")
     // Word Finder: PDF text extraction on-device
     implementation("com.tom-roush:pdfbox-android:2.0.27.0")
     implementation("androidx.camera:camera-camera2:1.4.1")

@@ -56,6 +56,8 @@ struct ReclaimView: View {
     @State private var resumable: ReclaimRun.State?
     @State private var keeping = false
     @State private var fileMade: [String: FileSpace.Made] = [:]
+    /// Items that got no smaller copy, with the reason shown on their row.
+    @State private var left: [String] = []
     /// How long the last run took, start to end (shown to UI tests, which time the same run in front and in the background).
     @State private var took: Double = 0
     private var fileRoots: [URL] { [FileSpace.own] + FileSpace.folders() }
@@ -90,7 +92,7 @@ struct ReclaimView: View {
         .sheet(item: $looking) { m in PhotoCompare(made: m) }
         .sheet(item: $comparing) { m in VideoSideBySide(made: m, originalFile: fileMade[m.id]?.item.url, roots: fileRoots) }
         .onAppear {
-            freeNow = ReclaimRun.freeBytes()
+            Task { @MainActor in freeNow = await OffPool.run { ReclaimRun.freeBytes() } }
             if stage == .start, job == nil { resumable = ReclaimRun.unfinished }
         }
         .onDisappear { if stage != .working { job?.cancel() } }
@@ -231,6 +233,18 @@ struct ReclaimView: View {
             Text(String(format: L("Ready so far: %@ back"), Reclaim.human(Reclaim.summary(outcomes(ready)).reclaimed))).font(HandyFont.bodyStrong)
                 .accessibilityIdentifier("reclaim-live")
             ForEach($made) { $m in row($m) }
+            ForEach(left, id: \.self) { id in
+                HStack(spacing: HandySpacing.s12) {
+                    thumb(id)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(L("Left as it is")).font(HandyFont.bodyStrong)
+                        Text(L(Shrinker.why[id] ?? FileSpace.whyFor[id] ?? "A smaller copy would look different or save too little")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+                    }
+                    Spacer(minLength: 0)
+                }
+                .padding(HandySpacing.s12).background(HandyColor.surface.opacity(0.6), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .accessibilityIdentifier("reclaim-left")
+            }
             if !ready.isEmpty {
                 Button { Task { await keep(ready) } } label: {
                     Label(String(format: L("Keep these %d now"), ready.count), systemImage: "checkmark").frame(maxWidth: .infinity)
@@ -254,6 +268,7 @@ struct ReclaimView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("\(Shrinker.size(it.before)) → \(Shrinker.size(it.after))").font(HandyFont.bodyStrong)
                     Text(it.savingLine).font(HandyFont.caption).foregroundStyle(HandyColor.success).lineLimit(1)
+                    if let t = it.newType { Text(String(format: L("Won't shrink as PNG. Pick Keep new to save it as %@."), t)).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true) }
                 }
                 Spacer(minLength: 0)
                 if kept.contains(it.id) { Label(L("Kept"), systemImage: "checkmark.circle.fill").font(HandyFont.caption.weight(.semibold)).foregroundStyle(HandyColor.success) }
@@ -411,7 +426,7 @@ struct ReclaimView: View {
         let state = ReclaimRun.State(todo: chosen.map(\.id), bytes: Dictionary(chosen.map { ($0.id, $0.bytes) }, uniquingKeysWith: { a, _ in a }),
                                      done: [], skipped: [], strength: strength.rawValue, started: Date())
         ReclaimRun.save(state)
-        made = []; skipped = 0; kept = []
+        made = []; skipped = 0; kept = []; left = []
         freeBefore = ReclaimRun.freeBytes()
         go(chosen)
     }
@@ -434,7 +449,9 @@ struct ReclaimView: View {
                                              } }) { it, part in
                     var r: Shrinker.Made?
                     if let f = it.file {
-                        if let m = await FileSpace.shrink(f, roots: roots, progress: part) {
+                        let m0 = await FileSpace.shrink(f, roots: roots, progress: part)
+                        if m0 == nil { FileSpace.whyFor[f.id] = FileSpace.why.isEmpty ? nil : FileSpace.why }
+                        if let m = m0 {
                             r = Shrinker.Made(id: f.id, file: m.copy, before: f.bytes, after: m.after, worstDB: Reclaim.samePictureDB)
                             await MainActor.run { fileMade[f.id] = m }
                         }
@@ -443,7 +460,7 @@ struct ReclaimView: View {
                     }
                     // Saved at once, so a stopped run carries on from here; and shown at once, so it can be kept now.
                     ReclaimRun.update { ReclaimRun.finish($0, id: it.id, made: r.map { ReclaimRun.Done(id: $0.id, file: $0.file.path, before: $0.before, after: $0.after, worstDB: $0.worstDB, isVideo: it.isVideo) }) }
-                    await MainActor.run { pending -= 1; if let r { made.append(r) } else { skipped += 1 } }
+                    await MainActor.run { pending -= 1; if let r { made.append(r) } else { skipped += 1; left.append(it.id) } }
                     return r
                 }
                 return out.compactMap { $0 }

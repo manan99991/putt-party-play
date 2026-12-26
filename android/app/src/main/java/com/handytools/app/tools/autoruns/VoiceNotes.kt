@@ -4,7 +4,6 @@ import android.content.Context
 import android.net.Uri
 import android.os.Build
 import android.provider.DocumentsContract
-import android.speech.SpeechRecognizer
 import com.handytools.app.tools.power.FileTranscriber
 import com.handytools.app.tools.power.VoiceText
 import kotlinx.coroutines.Dispatchers
@@ -33,8 +32,7 @@ object VoiceNotes {
     }
 
     /** Whether this phone can listen to a memo on its own (Android 13+ with an on-device recogniser). */
-    fun canListen(ctx: Context): Boolean = Build.VERSION.SDK_INT >= 33 && SpeechRecognizer.isRecognitionAvailable(ctx) &&
-        SpeechRecognizer.isOnDeviceRecognitionAvailable(ctx)
+    fun canListen(ctx: Context): Boolean = Build.VERSION.SDK_INT >= 33 && com.handytools.app.tools.PhoneSpeech.available(ctx)
 
     fun folder(ctx: Context): Uri? = ctx.getSharedPreferences(PREFS, 0).getString(KEY, null)?.let { Uri.parse(it) }
     fun setFolder(ctx: Context, tree: Uri) {
@@ -65,7 +63,7 @@ object VoiceNotes {
 
     /** A transcript written up. Pure, so it's tested. */
     fun writeUp(memo: Memo, transcript: String): Note =
-        Note(memo, VoiceText.summary(transcript), VoiceText.keyDetails(transcript).take(6), VoiceText.todos(transcript).take(8), transcript)
+        Note(memo, VoiceText.summary(transcript), VoiceText.keyDetails(transcript), VoiceText.todos(transcript), transcript)
 
     /** Each memo listened to and written up. [progress] runs 0…1. */
     suspend fun make(ctx: Context, window: LongRange, progress: (Double) -> Unit = {}): List<Note> = withContext(Dispatchers.Default) {
@@ -77,8 +75,8 @@ object VoiceNotes {
             try {
                 ctx.contentResolver.openInputStream(m.uri)?.use { input -> f.outputStream().use { input.copyTo(it) } } ?: return@mapIndexedNotNull null
                 val ms = com.handytools.app.tools.power.VoiceAudio.durationMs(f)
-                val text = FileTranscriber.transcribe(ctx, f, ms, onDeviceOnly = true)?.takeIf { it.isNotBlank() } ?: return@mapIndexedNotNull null
-                writeUp(m, text)
+                val text = FileTranscriber.transcribe(ctx, f, ms)?.takeIf { it.isNotBlank() } ?: return@mapIndexedNotNull null
+                writeUp(m, text + (FileTranscriber.stoppedEarly()?.let { "\n\n$it" } ?: ""))
             } finally { f.delete(); progress((i + 1).toDouble() / list.size) }
         }
     }

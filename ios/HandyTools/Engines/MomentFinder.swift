@@ -95,7 +95,7 @@ enum MomentFinder {
         nonisolated(unsafe) let a = asset, tr = track
         return await Deadline.run(20) { () -> [Double] in
             await OffPool.run { () -> [Double] in
-                guard let reader = try? AVAssetReader(asset: a) else { return [] }
+                guard let reader = try? Guarded.reader(asset: a) else { return [] }
                 let rate = 8000.0
                 let out = AVAssetReaderTrackOutput(track: tr, outputSettings: [AVFormatIDKey: kAudioFormatLinearPCM, AVLinearPCMBitDepthKey: 16,
                     AVLinearPCMIsFloatKey: false, AVLinearPCMIsBigEndianKey: false, AVNumberOfChannelsKey: 1, AVSampleRateKey: rate])

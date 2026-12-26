@@ -74,7 +74,7 @@ import Photos
     private var tidyURL: URL { folder.appendingPathComponent("tidy-v2.json") }
 
     init() {
-        if let d = AppGroup.defaults.data(forKey: plansKey), let p = try? JSONDecoder().decode([String: SmartRuns.Plan].self, from: d) {
+        if let d = AppGroup.defaults.data(forKey: plansKey), let p = try? SafeList.decodeMap([String: SmartRuns.Plan].self, from: d) {
             plans = Dictionary(uniqueKeysWithValues: p.compactMap { k, v in SmartRuns.Kind(rawValue: k).map { ($0, v) } })
         }
         if Launch.uitest, Launch.args.contains("-forgetreceipts") { try? FileManager.default.removeItem(at: dealtURL); try? FileManager.default.removeItem(at: receiptsURL) }
@@ -264,7 +264,7 @@ import Photos
             let used = Set(collages.flatMap(\.ids)).union(AppGroup.defaults.stringArray(forKey: "smartcollage.used") ?? [])
             if let r = await SmartCollage.make(in: window, skip: used, progress: reporter()) {
                 collages.removeAll { $0.id == r.id }; collages.insert(r, at: 0); saveCollages()
-                AppGroup.defaults.set(Array(used.union(r.ids)).suffix(5000), forKey: "smartcollage.used")
+                AppGroup.defaults.set(Array(Array(used.union(r.ids)).suffix(5000)), forKey: "smartcollage.used")
             }
             progress = (1, "Done")
         case .readyToPost:

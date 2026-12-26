@@ -37,8 +37,7 @@ object SpaceCleanerEngine {
         return try { pool.invokeAll(items.map { x -> Callable { f(x) } }).map { it.get() } } finally { pool.shutdown() }
     }
 
-    private const val LARGE = 20L * 1024 * 1024 // 20 MB
-    private const val SIMILAR_CAP = 1500        // cap perceptual hashing for responsiveness
+    private const val LARGE = 20_000_000L // 20 MB
 
     fun scan(ctx: Context): CleanReport {
         val cr = ctx.contentResolver
@@ -62,7 +61,7 @@ object SpaceCleanerEngine {
         }
         val total = images.sumOf { it.size }
 
-        // Exact duplicates: same size, confirmed by a content hash (first 1 MB).
+        // Exact duplicates: same size, confirmed by a content hash (the first and the last 1 MB).
         val exact = mutableListOf<CleanGroup>()
         val candidates = images.groupBy { it.size }.values.filter { it.size > 1 }
         val hashedBySize = parallelMap(candidates.flatten()) { m -> m to contentHash(ctx, m.uri) }.toMap()
@@ -70,7 +69,7 @@ object SpaceCleanerEngine {
             val byHash = hashMapOf<String, MutableList<MediaItem>>()
             sameSize.forEach { m -> hashedBySize[m]?.let { h -> byHash.getOrPut(h) { mutableListOf() }.add(m) } }
             byHash.values.filter { it.size > 1 }.forEach { g ->
-                exact.add(CleanGroup("${g.size} identical copies", g, g.drop(1).sumOf { it.size }))
+                exact.add(CleanGroup(com.handytools.app.I18n.f("%@ identical copies", g.size), g, g.drop(1).sumOf { it.size }))
             }
         }
         // Copies of the same video, across the whole library (26 Nov, the iPhone's bug report: two 31.1 MB copies of
@@ -78,43 +77,47 @@ object SpaceCleanerEngine {
         exact += videoCopies(ctx)
         val exactUris = exact.flatMap { it.items }.map { it.uri }.toHashSet()
 
-        // Look-alikes via difference-hash (dHash), excluding exact dupes already found. Three guards
-        // kill the false positives that made unrelated photos cluster together:
-        //  • skip the Screenshots bucket — flat UI shots have low-detail hashes that collide, and they
-        //    already have their own pile below;
-        //  • skip near-uniform hashes (mostly one tone) that would match almost anything;
-        //  • require a matching aspect ratio AND a tight hamming distance (≤ 4 of 64 bits).
-        val similar = mutableListOf<CleanGroup>()
-        val toHash = images.filter { it.uri !in exactUris && !it.bucket.equals("Screenshots", true) }
-            .take(SIMILAR_CAP)
-        // Require real information content: mostly-dark or mostly-bright shots (an almost all-0 or
-        // all-1 dHash) match nearly anything, which grouped unrelated dark photos/UI as "look-alikes".
-        val hashed = parallelMap(toHash) { m -> dHash(ctx, m.uri)?.let { fp -> if (fp.detail in 20..44) fp to m else null } }
-            .filterNotNull()
-        val used = hashSetOf<Uri>()
-        for (i in hashed.indices) {
-            val (f1, m1) = hashed[i]
-            if (m1.uri in used) continue
-            val cluster = mutableListOf(m1)
-            for (j in i + 1 until hashed.size) {
-                val (f2, m2) = hashed[j]
-                if (m2.uri in used) continue
-                val sameShape = kotlin.math.abs(f1.aspect - f2.aspect) <= 0.08f * maxOf(f1.aspect, f2.aspect)
-                // Two genuine look-alikes have comparable complexity AND a very tight hash distance.
-                // Tightened from ≤4 to ≤3 and added the complexity guard to stop false matches.
-                val sameComplexity = kotlin.math.abs(f1.detail - f2.detail) <= 6
-                if (sameShape && sameComplexity && hamming(f1.hash, f2.hash) <= 3) { cluster.add(m2); used.add(m2.uri) }
-            }
-            if (cluster.size > 1) { used.add(m1.uri); similar.add(CleanGroup("${cluster.size} look-alikes", cluster, cluster.drop(1).sumOf { it.size })) }
-        }
+        // The same picture saved again (a messenger does): other bytes, the same shape and every small patch the same (the iPhone's rule).
+        // Never look-alikes: two shots of one scene, or two screenshots with another number in them, are different pictures.
+        val copies = pictureCopies(ctx, images, exact.map { g -> g.items })
+        exact.clear(); exact += copies.map { g -> CleanGroup(com.handytools.app.I18n.f("%@ identical copies", g.size), g, g.drop(1).sumOf { it.size }) }
+        lastCopies = copies.map { g -> g.map { it.uri } }
+        val similar = emptyList<CleanGroup>()
 
         val shots = images.filter { it.bucket.equals("Screenshots", true) }
         val screenshots = if (shots.isNotEmpty()) CleanGroup("${shots.size} screenshots", shots, shots.sumOf { it.size }) else null
 
         val large = images.filter { it.size >= LARGE }.sortedByDescending { it.size }
-        val largeFiles = if (large.isNotEmpty()) CleanGroup("${large.size} large images", large, large.sumOf { it.size }) else null
+        val largeFiles = if (large.isNotEmpty()) CleanGroup(com.handytools.app.I18n.f("%@ large images", large.size), large, large.sumOf { it.size }) else null
 
         return CleanReport(total, exact, similar, screenshots, largeFiles)
+    }
+
+    /** The sets the last look found, for [wholeSets]: a copy saved again can't be told by its bytes. */
+    @Volatile private var lastCopies: List<List<Uri>> = emptyList()
+
+    /** [found] (sets alike to the byte) with every other copy of the same picture added, and the sets that only the picture shows. */
+    private fun pictureCopies(ctx: Context, images: List<MediaItem>, found: List<List<MediaItem>>): List<List<MediaItem>> {
+        val setOf = HashMap<Uri, Int>(); found.forEachIndexed { i, g -> g.forEach { setOf[it.uri] = i } }
+        // One of each set stands for all of it.
+        val one = found.mapNotNull { it.firstOrNull()?.uri }.toHashSet(); val look = images.filter { it.uri !in setOf || it.uri in one }
+        val size = HashMap<Uri, Pair<Int, Int>>()
+        runCatching { ctx.contentResolver.query(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, arrayOf(MediaStore.Images.Media._ID, MediaStore.Images.Media.WIDTH, MediaStore.Images.Media.HEIGHT), null, null, null)?.use { c ->
+            while (c.moveToNext()) size[ContentUris.withAppendedId(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, c.getLong(0))] = c.getInt(1) to c.getInt(2) } }
+        val hashed = parallelMap(look) { m -> SamePicture.hash(thumb(ctx, m.uri)) }.mapIndexedNotNull { i, h -> h?.let { look[i] to it } }
+        val grey = HashMap<Uri, IntArray?>()
+        fun same(a: MediaItem, b: MediaItem): Boolean {
+            val x = size[a.uri]; val y = size[b.uri]; if (x != null && y != null && !SamePicture.sameShape(x, y)) return false
+            fun g(u: Uri) = grey.getOrPut(u) { runCatching { com.handytools.app.SafeBitmap.decode(ctx, u, 320) }.getOrNull()?.let { b -> SamePicture.grey(b).also { b.recycle() } } }
+            val p = g(a.uri) ?: return false; val q = g(b.uri) ?: return false          // one that can't be read isn't called a copy
+            return p.size == q.size && SamePicture.sameContent(p, q)
+        }
+        val matches = SamePicture.nearPairs(hashed.map { it.second }).filter { (i, j) -> same(hashed[i].first, hashed[j].first) }
+        val groups = SamePicture.groups(hashed.size, matches).map { g -> g.map { hashed[it].first } }
+        val out = ArrayList<List<MediaItem>>(); val used = HashSet<Int>()
+        for (g in groups) { val all = LinkedHashSet<MediaItem>(); for (m in g) { val n = setOf[m.uri]; if (n != null) { used += n; all += found[n] } else all += m }; out += all.sortedByDescending { it.size } }
+        found.forEachIndexed { i, g -> if (i !in used) out += g }
+        return out
     }
 
     /** Every set of identical videos in the library (any age): same size to the byte, then the same content hash. */
@@ -138,8 +141,21 @@ object SpaceCleanerEngine {
         val hashed = parallelMap(sameSize.flatten()) { m -> m to contentHash(ctx, m.uri) }.toMap()
         return sameSize.flatMap { set ->
             set.groupBy { hashed[it] }.filterKeys { it != null }.values.filter { it.size > 1 }
-                .map { g -> CleanGroup("${g.size} copies of the same video", g, g.drop(1).sumOf { it.size }) }
+                .map { g -> CleanGroup(com.handytools.app.I18n.f("%@ copies of the same video", g.size), g, g.drop(1).sumOf { it.size }) }
         }
+    }
+
+    /** The sets of identical copies that would be gone altogether if [uris] went: every copy the phone has is among them. A photo with no copy isn't one. */
+    fun wholeSets(ctx: Context, uris: Collection<Uri>): List<List<Uri>> {
+        val going = uris.toHashSet()
+        fun of(base: Uri): List<Pair<Uri, Long>> {
+            val out = ArrayList<Pair<Uri, Long>>()
+            runCatching { ctx.contentResolver.query(base, arrayOf(MediaStore.MediaColumns._ID, MediaStore.MediaColumns.SIZE), null, null, null)?.use { c -> while (c.moveToNext()) out += ContentUris.withAppendedId(base, c.getLong(0)) to c.getLong(1) } }
+            return out
+        }
+        return (of(MediaStore.Images.Media.EXTERNAL_CONTENT_URI) + of(MediaStore.Video.Media.EXTERNAL_CONTENT_URI)).filter { it.second > 0 }.groupBy { it.second }.values
+            .filter { s -> s.count { it.first in going } > 1 }
+            .flatMap { s -> s.map { it.first }.groupBy { contentHash(ctx, it) }.filterKeys { it != null }.values }.filter { s -> s.size > 1 && s.all { it in going } } + lastCopies.filter { s -> s.size > 1 && s.all { it in going } }
     }
 
     /** Indexes grouped by identical size, only where two or more share it. Pure, unit-tested. */
@@ -151,25 +167,12 @@ object SpaceCleanerEngine {
             val md = MessageDigest.getInstance("MD5")
             val buf = ByteArray(1 shl 16); var n = 0; var read = 0L
             while (read < (1L shl 20) && ins.read(buf).also { n = it } > 0) { md.update(buf, 0, n); read += n }
+            // And its end: two clips can start alike and be the same size without being copies.
+            val left = ins.available().toLong() - (1L shl 20)
+            if (left > 0) { var gone = 0L; while (gone < left) { val k = ins.skip(left - gone); if (k <= 0) break; gone += k } }
+            while (ins.read(buf).also { n = it } > 0) md.update(buf, 0, n)
             md.digest().joinToString("") { "%02x".format(it) }
         }
-    }.getOrNull()
-
-    /** A perceptual fingerprint: the dHash bits, the source aspect ratio, and how many bits are set
-     *  (its "detail" — a near-uniform image sets very few/many bits and is unreliable to match on). */
-    private data class Fingerprint(val hash: Long, val aspect: Float, val detail: Int)
-
-    private fun dHash(ctx: Context, uri: Uri): Fingerprint? = runCatching {
-        val bmp = thumb(ctx, uri) ?: return null
-        val aspect = bmp.width.toFloat() / bmp.height.coerceAtLeast(1)
-        val small = Bitmap.createScaledBitmap(bmp, 9, 8, true)
-        var hash = 0L; var bit = 0
-        for (y in 0 until 8) for (x in 0 until 8) {
-            if (gray(small.getPixel(x, y)) > gray(small.getPixel(x + 1, y))) hash = hash or (1L shl bit)
-            bit++
-        }
-        bmp.recycle(); small.recycle()
-        Fingerprint(hash, aspect, java.lang.Long.bitCount(hash))
     }.getOrNull()
 
     /** A small bitmap for fingerprinting. Uses the system's cached thumbnail where available (fast),
@@ -185,13 +188,6 @@ object SpaceCleanerEngine {
         return com.handytools.app.SafeBitmap.decode(ctx, uri, 96)
     }
 
-    private fun gray(p: Int): Int {
-        val r = (p shr 16) and 0xff; val g = (p shr 8) and 0xff; val b = p and 0xff
-        return (r * 299 + g * 587 + b * 114) / 1000
-    }
-
-    private fun hamming(a: Long, b: Long): Int = java.lang.Long.bitCount(a xor b)
-
     /** Move to the system Trash — RECOVERABLE for ~30 days (not a hard delete). User confirms.
      *  Directly answers the #1 user fear with these tools: accidental/false-positive deletion. */
     fun trashRequest(ctx: Context, uris: List<Uri>): IntentSender? {
@@ -206,10 +202,5 @@ object SpaceCleanerEngine {
         return n
     }
 
-    fun humanSize(bytes: Long): String {
-        if (bytes < 1024) return "$bytes B"
-        val kb = bytes / 1024.0; if (kb < 1024) return "%.0f KB".format(kb)
-        val mb = kb / 1024.0; if (mb < 1024) return "%.1f MB".format(mb)
-        return "%.2f GB".format(mb / 1024.0)
-    }
+    fun humanSize(bytes: Long): String = com.handytools.app.tools.Bytes.said(bytes)
 }

@@ -30,7 +30,7 @@ struct PictureIn: View {
     var body: some View {
         VStack(spacing: 10) {
             if pickToo {
-                PhotosPicker(selection: $picks, maxSelectionCount: maxCount, matching: .images) {
+                TenzyPhotosPicker(selection: $picks, maxSelectionCount: maxCount, matching: .images) {
                     Label(L(title), systemImage: "photo.stack").frame(maxWidth: .infinity)
                 }
                 .primaryButton().accessibilityIdentifier(id + "-pick")
@@ -87,7 +87,7 @@ struct PictureIn: View {
             let scoped = url.startAccessingSecurityScopedResource()
             defer { if scoped { url.stopAccessingSecurityScopedResource() } }
             if url.pathExtension.lowercased() == "pdf" || UTType(filenameExtension: url.pathExtension)?.conforms(to: .pdf) == true {
-                guard let doc = PDFDocument(url: url) else { continue }
+                guard let doc = Guarded.pdf(url: url) else { continue }
                 for i in 0..<doc.pageCount where out.count < cap {
                     guard let page = doc.page(at: i) else { continue }
                     let box = page.bounds(for: .mediaBox)

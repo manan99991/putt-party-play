@@ -89,7 +89,7 @@ struct StudioLook: Codable, Equatable, Identifiable {
     var id = UUID(); var name: String; var recipe: VideoFX.Recipe
     static let most = 12
     private static let key = "studio.looks.v1"
-    static func load(_ d: UserDefaults = .standard) -> [StudioLook] { d.data(forKey: key).flatMap { try? JSONDecoder().decode([StudioLook].self, from: $0) } ?? [] }
+    static func load(_ d: UserDefaults = .standard) -> [StudioLook] { d.data(forKey: key).flatMap { try? SafeList.decode([StudioLook].self, from: $0) } ?? [] }
     static func save(_ l: [StudioLook], _ d: UserDefaults = .standard) { if let x = try? JSONEncoder().encode(l) { d.set(x, forKey: key) } }
     static func clean(_ r: VideoFX.Recipe) -> VideoFX.Recipe {
         var r = r; if r.background == "photo" { r.background = "none" }; if r.music == "file" { r.music = "original" }

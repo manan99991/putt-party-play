@@ -334,7 +334,7 @@ struct StudioView: View {
                 ToolProgressBar(value: at, label: "\(L("Photo")) \(min(batchOf, Int(at * Double(batchOf)) + 1)) \(L("of")) \(batchOf)")
                 Button(L("Stop")) { batchTask?.cancel() }.compactButton()
             } else {
-                PhotosPicker(selection: $more, maxSelectionCount: Self.most, selectionBehavior: .ordered, matching: .images, photoLibrary: .shared()) {
+                TenzyPhotosPicker(selection: $more, maxSelectionCount: Self.most, selectionBehavior: .ordered, matching: .images, photoLibrary: .shared()) {
                     Label(L("Do the same to more photos"), systemImage: "photo.stack").frame(maxWidth: .infinity)
                 }.secondaryButton().disabled(working).accessibilityIdentifier("studio-more")
                 PickUpTo(Self.most)

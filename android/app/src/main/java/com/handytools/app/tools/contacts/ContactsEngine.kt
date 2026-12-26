@@ -75,29 +75,54 @@ object ContactsEngine {
         }
 
         val all = byId.values.toList()
-        val groups = mutableListOf<List<ContactRec>>()
-        val seen = hashSetOf<Long>()
-
-        // Group by normalized display name.
-        all.filter { it.normName().isNotEmpty() }
-            .groupBy { it.normName() }
-            .values.filter { it.size > 1 }
-            .forEach { g -> groups.add(g); g.forEach { seen.add(it.contactId) } }
-
-        // Then group remaining by a shared normalized phone number.
-        val byNum = hashMapOf<String, MutableList<ContactRec>>()
-        all.filter { it.contactId !in seen }.forEach { rec ->
-            rec.normNumbers().forEach { n -> byNum.getOrPut(n) { mutableListOf() }.add(rec) }
-        }
-        byNum.values.forEach { recs ->
-            val uniq = recs.distinctBy { it.contactId }
-            if (uniq.size > 1 && uniq.none { it.contactId in seen }) {
-                groups.add(uniq); uniq.forEach { seen.add(it.contactId) }
-            }
-        }
-
+        val groups = duplicates(all)
         val incomplete = all.filter { !it.hasName || !it.hasNumber }
         return ContactsReport(all.size, groups, incomplete)
+    }
+
+    /** Could two names be one person: the same, "Kim" and "Kim Lou Wan", or "Sam Lee" and "Samuel Lee". A shared surname alone is never enough. Pure. */
+    fun sameName(a: String, b: String): Boolean {
+        fun words(s: String) = s.lowercase().split(Regex("[^\\p{L}\\p{N}]+")).filter { it.isNotEmpty() }
+        val p = words(a); val q = words(b)
+        if (p.isEmpty() || q.isEmpty()) return true
+        if (p == q || p.joinToString("") == q.joinToString("")) return true
+        val short = if (p.size <= q.size) p else q; val long = if (p.size <= q.size) q else p
+        if (short.size < long.size && long.take(short.size) == short) return true
+        return p.size > 1 && q.size > 1 && p.last() == q.last() && minOf(p[0].length, q[0].length) >= 3 && (p[0].startsWith(q[0]) || q[0].startsWith(p[0]))
+    }
+
+    /**
+     * The likely duplicates. The same name; or a shared number, but only between names that could be one person: a family
+     * on one landline, or colleagues on one office line, are different people and are never put together. Pure.
+     */
+    fun duplicates(all: List<ContactRec>): List<List<ContactRec>> {
+        val groups = ArrayList<List<ContactRec>>(); val seen = HashSet<Long>()
+        fun add(g: List<ContactRec>) { if (g.size > 1) { groups += g; g.forEach { seen += it.contactId } } }
+        all.filter { it.normName().isNotEmpty() }.groupBy { it.normName() }.values.forEach { add(it) }
+        val byNumber = LinkedHashMap<String, MutableList<ContactRec>>()
+        for (r in all) for (n in r.normNumbers()) byNumber.getOrPut(n) { mutableListOf() }.add(r)
+        for (sharing in byNumber.values) {
+            val everyone = sharing.distinctBy { it.contactId }
+            val people = ArrayList<MutableList<ContactRec>>()
+            for (r in everyone.filter { it.hasName }) (people.firstOrNull { g -> g.all { sameName(it.name, r.name) } } ?: mutableListOf<ContactRec>().also { people += it }).add(r)
+            // A number saved without a name belongs with its owner only when just one person uses that number.
+            val nameless = everyone.filter { !it.hasName }
+            if (people.size == 1) people[0] += nameless else if (people.isEmpty()) people += nameless.toMutableList()
+            people.forEach { g -> if (g.none { it.contactId in seen }) add(g) }
+        }
+        return groups
+    }
+
+    /** Safe to join without looking: they share a number or an email, or all but one hold nothing that disagrees. Two people with
+     *  the same name and different numbers are shown one group at a time, never swept up by "Merge all". Pure. */
+    fun sure(group: List<ContactRec>): Boolean {
+        val first = group.filter { it.hasNumber || it.emails.isNotEmpty() }
+        if (first.size < 2) return true
+        // Everyone with details must be linked to the rest through something shared.
+        val linked = hashSetOf(first[0]); var grew = true
+        fun keys(r: ContactRec) = r.normNumbers() + r.emails.map { it.lowercase() }
+        while (grew) { grew = false; for (r in first) if (r !in linked && linked.any { l -> keys(l).any { it in keys(r) } }) { linked += r; grew = true } }
+        return linked.size == first.size && group.all { a -> group.all { b -> sameName(a.name, b.name) } }
     }
 
     /** Merge a duplicate group by joining their raw contacts (keeps all data; nothing deleted). */

@@ -1,0 +1,20 @@
+name: FoundationModels guard probe
+# Runs the real on-device model on the Mac mini against ModelLine/ModelFit (ios/Shared/ModelLine.swift). Reads only; its files go in the job's temp folder.
+on:
+  push:
+    branches: [fmguard-26dec]
+    paths: ['.github/fmprobe/**', 'ios/Shared/ModelLine.swift']
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  probe:
+    runs-on: [self-hosted, tenzy-mac]
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - run: |
+          export DEVELOPER_DIR="$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer"
+          T="$RUNNER_TEMP/fm-probe"; mkdir -p "$T"
+          xcrun swiftc -O -parse-as-library -module-cache-path "$T/cache" -o "$T/probe" .github/fmprobe/main.swift ios/Shared/ModelLine.swift 2>&1 | grep -E "error" ; true
+          "$T/probe"; echo "FM| probe exit $?"; rm -rf "$T"

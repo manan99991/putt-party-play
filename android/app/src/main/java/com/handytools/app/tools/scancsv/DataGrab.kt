@@ -11,6 +11,12 @@ import kotlin.math.abs
  * and a printed total checked. Pure, unit-tested off the phone.
  */
 object DataGrab {
+    /** A tidied version is only used when every number in it was in the original, and none went missing. */
+    fun faithful(original: String, tidied: String): Boolean {
+        fun nums(s: String) = Regex("\\d+(?:[.,]\\d+)*").findAll(s).map { it.value.filter(Char::isDigit) }.sorted().toList()
+        return tidied.isNotBlank() && nums(original) == nums(tidied)
+    }
+
     enum class Kind(val title: String) { RECEIPT("Receipt"), CARD("Card"), EVENT("Event"), TABLE("Table"), TEXT("Text") }
 
     const val MONEY = """(?:[$€£₹¥₩]|USD|EUR|GBP|INR|CAD|AUD|IDR|Rp\.?)?\s?-?(?:(?<![\d.,/])\d{1,3}(?:[,.]?\d{3}){0,3}[.,]\d{2}\b(?![.,/]\d)|(?<![\d.,])\d{1,3}(?:[.,]\d{3})+(?![.,]?\d))"""
@@ -26,7 +32,9 @@ object DataGrab {
         val lower = text.lowercase()
         val lines = text.lines().map { it.trim() }.filter { it.isNotEmpty() }
         val moneyLines = lines.count { moneyRe.containsMatchIn(it) }
+        if (headedTable(lines)) return Kind.TABLE
         if (Regex("""\b(total|subtotal|amount due|balance due|change|cash|visa|mastercard|receipt|thank you for)\b""").containsMatchIn(lower) && moneyLines >= 2) return Kind.RECEIPT
+        com.handytools.app.tools.receipts.ReceiptMoney.let { m -> if (m.totalWord(text) && m.tillWords(text) >= 1 && com.handytools.app.tools.receipts.ReceiptRules.amounts(m.plain(text)) >= 2) return Kind.RECEIPT }
         val emails = emailRe.findAll(text).count()
         val ph = phones(text).size
         if (lines.size <= 14 && (emails > 0 || ph > 0) && moneyLines == 0 &&
@@ -35,6 +43,16 @@ object DataGrab {
         if (lines.size >= 3 && lines.count { columns(it).size >= 2 } >= (lines.size * 0.6).toInt()) return Kind.TABLE
         if ((emails > 0 || ph > 0) && lines.size <= 14) return Kind.CARD
         return Kind.TEXT
+    }
+
+    private val heads = setOf("item", "items", "qty", "quantity", "price", "unit price", "amount", "total", "description", "product", "name", "cost", "date", "category", "units", "sku", "order", "customer", "city", "name")
+    /** Straight columns under a heading row ("Item  Qty  Price  Total"), with nothing that only a till prints: a table, not a receipt (the iPhone's rule). */
+    fun headedTable(lines: List<String>): Boolean {
+        val h = lines.take(4).indexOfFirst { l -> l.none { it.isDigit() } && columns(l).map { it.lowercase() }.let { c -> c.size >= 3 && c.count { it in heads } >= 2 } }
+        if (h < 0) return false
+        val under = lines.drop(h + 1); val wide = columns(lines[h]).size
+        if (under.size < 2 || under.count { abs(columns(it).size - wide) <= 1 } < 0.6 * under.size) return false
+        return !Regex("\\b(subtotal|sales tax|visa|mastercard|amex|debit|cash|change due|receipt|invoice|thank you)\\b").containsMatchIn(lines.joinToString("\n").lowercase())
     }
 
     /** Split a line into columns on tabs, pipes, 2+ spaces, or commas (whichever the line uses). */
@@ -47,9 +65,17 @@ object DataGrab {
         return listOf(line.trim())
     }
 
+    /** "Supplies order - December" printed over a table's heading row, or null. */
+    fun title(text: String): String? {
+        val l = text.lines().map { it.trim() }.filter { it.isNotEmpty() }
+        return l.firstOrNull()?.takeIf { l.size > 3 && columns(it).size == 1 && it.any(Char::isLetter) && (columns(l[1]).let { c -> c.size >= 3 && c.count { x -> x.lowercase() in heads } >= 2 } || ('\t' !in it && l.drop(1).all { r -> r.count { x -> x == '\t' } == l[1].count { x -> x == '\t' } && '\t' in r })) }
+    }
+
     /** The table as rows of cells, padded to the same width; `ragged` counts rows that were short. */
     fun tableRows(text: String): Pair<List<List<String>>, Int> {
-        val rows = text.lines().filter { it.isNotBlank() }.map { columns(it) }.filter { it.isNotEmpty() }
+        val lines = text.lines().filter { it.isNotBlank() }
+        // A title over the heading row is the table's name ([title]), not its first row.
+        val rows = lines.drop(if (title(text) != null) 1 else 0).map { columns(it) }.filter { it.isNotEmpty() }
         val width = rows.maxOfOrNull { it.size } ?: 0
         return rows.map { it + List(maxOf(0, width - it.size)) { "" } } to rows.count { it.size < width }
     }
@@ -67,6 +93,13 @@ object DataGrab {
     data class Total(val column: Int, val printed: Double, val added: Double) { val ok: Boolean get() = abs(printed - added) < 0.011 }
     data class TableCheck(val numberColumns: List<Int>, val sums: Map<Int, Double>, val suspect: Set<Pair<Int, Int>>, val totals: List<Total>)
 
+    /** The cells to look at again, by name ("Door hinge · Price"): misread ones, and holes in a column of figures. [photo]: read off a picture. At most six. */
+    fun doubts(rows: List<List<String>>, photo: Boolean): List<String> {
+        if (rows.size < 3) return emptyList(); val c = tableCheck(rows, true)
+        val holes = if (!photo) emptyList() else c.numberColumns.flatMap { n -> rows.indices.drop(1).filter { r -> rows[r].getOrNull(n).isNullOrBlank() && rows[r].count { it.isNotBlank() } > 1 }.map { it to n } }
+        return (c.suspect + holes).distinct().sortedWith(compareBy({ it.first }, { it.second })).take(6).map { (r, n) -> listOf(rows[r].firstOrNull { x -> x.any { it.isLetter() } } ?: rows[r].firstOrNull { it.isNotBlank() }.orEmpty(), rows[0].getOrNull(n).orEmpty()).filter { it.isNotBlank() }.joinToString(" · ") }
+    }
+
     /** Columns that are mostly numbers and their sums, cells that look misread ("1O.00"), and whether a printed Total adds up. */
     fun tableCheck(rows: List<List<String>>, header: Boolean): TableCheck {
         val body = rows.withIndex().drop(if (header) 1 else 0)
@@ -81,8 +114,16 @@ object DataGrab {
             numCols += col
             for (x in cells) if (cellNumber(x.value[col]) == null && x.value[col].any { it.isDigit() } && !isTotal(x.value)) suspect += x.index to col
             val sum = nums.filter { !isTotal(it.value) }.sumOf { cellNumber(it.value[col]) ?: 0.0 }
-            sums[col] = sum
+            if (!header || !TablePlaces.isNumbering(rows[0].getOrNull(col).orEmpty(), cells.map { it.value[col] })) sums[col] = sum
             nums.firstOrNull { isTotal(it.value) }?.let { t -> cellNumber(t.value[col])?.let { totals += Total(col, it, sum) } }
+        }
+        // Two figures in one cell ("18.50 18.50", "18.5018.50"): one of them belongs elsewhere.
+        for (x in body) for (col in numCols) x.value.getOrNull(col)?.trim()?.let { v -> if (Regex("""\d([.,])\d{2} ?\D? ?\d+\1\d{2}$""").containsMatchIn(v) || Regex("""^(\S*\d\S*) \1$""").matches(v)) suspect += x.index to col }
+        // Units times price is the total in nearly every row: the row where it isn't was misread.
+        val whole = body.filter { !isTotal(it.value) }
+        for (a in numCols) for (b in numCols) if (a < b) for (c in numCols) if (c != a && c != b) {
+            val full = whole.mapNotNull { x -> val p = cellNumber(x.value.getOrElse(a) { "" }); val q = cellNumber(x.value.getOrElse(b) { "" }); val r = cellNumber(x.value.getOrElse(c) { "" }); if (p == null || q == null || r == null) null else x.index to (kotlin.math.abs(p * q - r) <= 0.011 + kotlin.math.abs(r) * 0.001) }
+            if (full.size >= 3 && full.count { it.second } * 10 >= full.size * 6 && whole.count { x -> x.value.getOrNull(a) != "1" } > 1) full.filter { !it.second }.forEach { (i, _) -> suspect += i to c }
         }
         return TableCheck(numCols, sums, suspect, totals)
     }

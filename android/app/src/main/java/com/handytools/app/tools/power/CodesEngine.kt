@@ -64,7 +64,7 @@ object CodesEngine {
      * error correction.
      */
     fun qrStyled(text: String, style: String?, correction: String = "M", scanMe: String = "Scan me"): Bitmap? {
-        val st = if (com.handytools.app.tools.builder.TextTidy.QR_STYLES.any { it.first == style }) style!! else "classic"
+        val st = (style?.takeIf { s -> com.handytools.app.tools.builder.TextTidy.QR_STYLES.any { it.first == s } } ?: "classic")
         if (st == "classic") return qr(text, correction = correction)
         val m = qrModules(text, if (st == "dots") (if (correction == "H") "H" else "Q") else correction) ?: return null
         val n = m.size; val cell = 24f; val quiet = 4 * cell
@@ -144,14 +144,8 @@ object CodesEngine {
         }
     }
 
-    fun vcardPayload(name: String, phone: String, email: String, org: String): String = buildString {
-        append("BEGIN:VCARD\nVERSION:3.0\n")
-        if (name.isNotBlank()) append("FN:").append(name.trim()).append('\n')
-        if (org.isNotBlank()) append("ORG:").append(org.trim()).append('\n')
-        if (phone.isNotBlank()) append("TEL:").append(phone.trim()).append('\n')
-        if (email.isNotBlank()) append("EMAIL:").append(email.trim()).append('\n')
-        append("END:VCARD")
-    }
+    fun vcardPayload(name: String, phone: String, email: String, org: String): String =
+        com.handytools.app.tools.VCard.of(name, org, phones = listOf(phone), emails = listOf(email))
 
     fun telPayload(phone: String): String = "tel:" + phone.trim()
 
@@ -261,7 +255,7 @@ object CodesEngine {
     // ------------------------------------------------------------------ clipboard / save / share
 
     fun copy(ctx: Context, label: String, text: String) {
-        (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText(label, text))
+        com.handytools.app.tools.LongCopy.copy(ctx, label, text)
         // Android 13+ shows its own "Copied" chip; below that, confirm the copy ourselves so it's never silent.
         if (Build.VERSION.SDK_INT < 33) android.widget.Toast.makeText(ctx, com.handytools.app.I18n.t("Copied"), android.widget.Toast.LENGTH_SHORT).show()
     }
@@ -331,9 +325,9 @@ object CodesEngine {
             }.getOrNull()
             runCatching { if (ndef.isConnected) ndef.close() }
             msg?.records?.forEach { records.add(decodeRecord(it)) }
-            if (records.isEmpty() && msg == null) records.add(NfcRecord("NDEF", "Empty or unreadable tag"))
+            if (records.isEmpty() && msg == null) records.add(NfcRecord("NDEF", com.handytools.app.I18n.t("Empty or unreadable tag")))
         } else if (records.isEmpty()) {
-            records.add(NfcRecord("Tag", "No NDEF data — this tag isn't text/URI formatted"))
+            records.add(NfcRecord("Tag", com.handytools.app.I18n.t("No NDEF data — this tag isn't text/URI formatted")))
         }
         return NfcTagInfo(id, tech, records)
     }

@@ -93,4 +93,23 @@ class ContactBookTest {
         assertEquals("+91 98765 43210", ContactBook.withCountryCode("98765 43210", "91"))
         assertEquals("+44", ContactBook.callingCode("gb"))
     }
+
+    @Test fun aPlannedVisitLeavesInTimeAndTheAlertSaysWhoAndWhere() {
+        val p = ContactBook.Person("1", "Ravi", "Mehta", phones = listOf(ContactBook.Labeled("Mobile", "+1 630 555 0100")),
+            addresses = listOf(ContactBook.Labeled("Home", "12 Oak St\nNaperville IL")))
+        val start = java.time.LocalDateTime.of(2026, 12, 15, 18, 0)
+        // Leave: the start less the drive less ten minutes to park.
+        assertEquals(java.time.LocalDateTime.of(2026, 12, 15, 17, 25), ContactBook.leaveBy(start, 25))
+        assertNull(ContactBook.leaveBy(start, null)); assertNull(ContactBook.leaveBy(start, 0))
+        val fmt = { t: java.time.LocalDateTime -> "%d:%02d".format(t.hour, t.minute) }
+        val call = ContactBook.planMessage(p, ContactBook.PlanKind.CALL, start, null, "ask about the results", false, fmt)
+        assertEquals("Time to call Ravi Mehta", call.first); assertEquals("ask about the results · Number: +1 630 555 0100", call.second)
+        val go = ContactBook.planMessage(p, ContactBook.PlanKind.VISIT, start, 25, "", true, fmt)
+        assertEquals("Leave now for Ravi Mehta — 25 min drive", go.first)
+        assertEquals("You're due at 18:00. 12 Oak St, Naperville IL · +1 630 555 0100", go.second)
+        assertEquals("Meeting with Ravi Mehta at 18:00", ContactBook.planMessage(p, ContactBook.PlanKind.MEETING, start, 25, "", false, fmt).first)
+        // The drive estimate: winding roads at town speeds, never zero.
+        assertEquals(3, ContactBook.driveMinutes(0.0))
+        assertEquals(26, ContactBook.driveMinutes(10.0))
+    }
 }

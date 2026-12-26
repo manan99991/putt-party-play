@@ -80,6 +80,48 @@ object WhatsAppPacks {
         } catch (_: Throwable) { d.deleteRecursively(); null }
     }
 
+    /**
+     * An animated sticker WhatsApp takes: 512 × 512 frames as one animated WebP under 500 KB, quality stepped down
+     * (then every other frame dropped, each shown twice as long) until it fits. Null if it can't be made.
+     */
+    @Suppress("DEPRECATION")
+    fun animatedWebp(frames: List<Bitmap>, delayMs: Int = StickerLogic.DELAY_CS * 10, limit: Int = StickerLogic.ANIMATED_LIMIT): ByteArray? {
+        if (frames.isEmpty()) return null
+        val fmt = if (Build.VERSION.SDK_INT >= 30) Bitmap.CompressFormat.WEBP_LOSSY else Bitmap.CompressFormat.WEBP
+        var use = frames.map { if (it.width == 512 && it.height == 512) it else square(it) }
+        var delay = delayMs
+        while (true) {
+            var q = 80
+            while (q >= 20) {
+                val stills = use.map { f -> ByteArrayOutputStream().also { f.compress(fmt, q, it) }.toByteArray() }
+                val made = AnimatedWebp.build(stills, 512, 512, delay) ?: return null
+                if (made.size <= limit) return made
+                q -= 15
+            }
+            if (use.size <= 4) return null
+            use = use.filterIndexed { i, _ -> i % 2 == 0 }; delay *= 2
+        }
+    }
+
+    /** A pack of animated stickers (WhatsApp keeps animated and still stickers in separate packs). */
+    fun writeAnimated(ctx: Context, name: String, stickers: List<List<Bitmap>>, emojis: List<List<String>>): String? {
+        if (stickers.size < StickerLogic.PACK_MIN) return null
+        val id = StickerLogic.packId(System.currentTimeMillis())
+        val d = File(dir(ctx), id).apply { mkdirs() }
+        return try {
+            val files = JSONArray()
+            stickers.take(StickerLogic.PACK_MAX).forEachIndexed { i, frames ->
+                val f = "a${i + 1}.webp"
+                File(d, f).writeBytes(animatedWebp(frames) ?: throw IllegalStateException("too big"))
+                files.put(JSONObject().put("file", f).put("emoji", JSONArray(emojis.getOrNull(i)?.take(3) ?: listOf("😀"))))
+            }
+            val tray = Bitmap.createScaledBitmap(square(stickers[0][0], 512, 8), 96, 96, true)
+            File(d, "tray.png").outputStream().use { tray.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            File(d, "pack.json").writeText(JSONObject().put("name", name.take(128)).put("version", "1").put("animated", true).put("stickers", files).toString())
+            id
+        } catch (_: Throwable) { d.deleteRecursively(); null }
+    }
+
     /** WhatsApp's own "Add to WhatsApp" step for the pack. */
     fun addIntent(ctx: Context, id: String, name: String, pkg: String): Intent =
         Intent("com.whatsapp.intent.action.ENABLE_STICKER_PACK").setPackage(pkg)
@@ -108,7 +150,7 @@ class StickerPackProvider : ContentProvider() {
                     "whatsapp_will_not_cache_stickers", "animated_sticker_pack"))
                 all.filter { seg.size < 2 || it.first == seg[1] }.forEach { (id, j) ->
                     c.addRow(arrayOf<Any>(id, j.optString("name", "Tenzy stickers"), WhatsAppPacks.PUBLISHER, "tray.png",
-                        "https://play.google.com/store/apps/details?id=" + ctx().packageName, "", "", "", "", "", j.optString("version", "1"), 0, 0))
+                        "https://play.google.com/store/apps/details?id=" + ctx().packageName, "", "", "", "", "", j.optString("version", "1"), 0, if (j.optBoolean("animated", false)) 1 else 0))
                 }
                 c
             }
@@ -118,7 +160,7 @@ class StickerPackProvider : ContentProvider() {
                     for (i in 0 until arr.length()) {
                         val s = arr.getJSONObject(i)
                         val em = s.optJSONArray("emoji")
-                        val list = (0 until (em?.length() ?: 0)).map { em!!.getString(it) }
+                        val list = (0 until (em?.length() ?: 0)).mapNotNull { em?.getString(it) }
                         c.addRow(arrayOf<Any>(s.getString("file"), list.joinToString(","), "Sticker"))
                     }
                 }

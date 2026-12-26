@@ -33,6 +33,11 @@ final class MultiPhotoTests: XCTestCase {
         start.press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.8, dy: 0.5)))
     }
 
+    /// "All tools for photos": every goal is on that page.
+    private func everything() {
+        let row = app.descendants(matching: .any)["all-tools"].firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 20), "no way to all the tools"); if !row.isHittable { app.swipeUp() }; row.tap(); sleep(1)
+    }
     private func goals() -> [String] {
         app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'goal-'")).allElementsBoundByIndex.map(\.identifier)
     }
@@ -41,7 +46,8 @@ final class MultiPhotoTests: XCTestCase {
     /// showed "Choose a photo or video" instead: the scrubber's face and text search held the screen before it could show).
     func testAPhotoHandedToTheScrubberShowsUp() {
         launch(photos: 1)
-        XCTAssertTrue(app.staticTexts["What would you like to do?"].waitForExistence(timeout: 90), "guide never opened")
+        XCTAssertTrue(app.staticTexts["What now?"].waitForExistence(timeout: 90), "guide never opened")
+        everything()
         let send = app.descendants(matching: .any)["goal-share"].firstMatch
         XCTAssertTrue(send.waitForExistence(timeout: 10), "no Send it")
         // 9 Dec: when Tenzy finishes looking at the photo, its guess moves to the top and the rows shift; a tap made
@@ -64,7 +70,7 @@ final class MultiPhotoTests: XCTestCase {
     func testPickingManyPhotosOpensTheGuide() {
         for n in [1, 2, 8, 20] {
             launch(photos: n)
-            XCTAssertTrue(app.staticTexts["What would you like to do?"].waitForExistence(timeout: 90), "guide never opened for \(n) photos")
+            XCTAssertTrue(app.staticTexts["What now?"].waitForExistence(timeout: 90), "guide never opened for \(n) photos")
             sleep(4)   // let the guess and the previews finish
             alive("\(n) photos, guide open")
             app.terminate()
@@ -73,8 +79,8 @@ final class MultiPhotoTests: XCTestCase {
 
     func testEveryChoiceForSixPhotosOpensWithoutClosingTheApp() {
         launch(photos: 6)
-        XCTAssertTrue(app.staticTexts["What would you like to do?"].waitForExistence(timeout: 90), "guide never opened")
-        sleep(3)
+        XCTAssertTrue(app.staticTexts["What now?"].waitForExistence(timeout: 90), "guide never opened")
+        sleep(3); everything()
         let ids = goals()
         XCTAssertFalse(ids.isEmpty, "no choices shown for 6 photos")
         for id in ids {
@@ -85,7 +91,7 @@ final class MultiPhotoTests: XCTestCase {
             sleep(3)
             alive("after choosing \(id)")
             // Open the first way to do it, wait for the tool to start on the photos, then come back.
-            let ways = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'guide-' AND identifier != 'guide-more' AND identifier != 'guide-suggested'"))
+            let ways = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'guide-' AND identifier != 'guide-more' AND identifier != 'guide-file'"))
             if ways.firstMatch.waitForExistence(timeout: 8) {
                 ways.firstMatch.tap()
                 sleep(6)

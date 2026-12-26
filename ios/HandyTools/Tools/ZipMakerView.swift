@@ -61,9 +61,9 @@ struct ZipMakerView: View {
                 Button { showFiles = true } label: {
                     Label(L("Files or folders"), systemImage: "folder").lineLimit(1).minimumScaleFactor(0.8).frame(maxWidth: .infinity)
                 }.secondaryButton()
-                PhotosPicker(selection: $photoPicks, maxSelectionCount: 100, matching: .any(of: [.images, .videos])) {
+                TenzyPhotosPicker(selection: $photoPicks, maxSelectionCount: 100, matching: .any(of: [.images, .videos])) {
                     Label(L("Add photos"), systemImage: "photo.on.rectangle").frame(maxWidth: .infinity)
-                }.secondaryButton()
+                }.secondaryButton().accessibilityIdentifier("zip-photos")
             }
             if loadingPhotos { ToolProgressBar(label: "Adding photos…", showsTime: false) }
             ForEach(folders, id: \.self) { f in folderRow(f) }

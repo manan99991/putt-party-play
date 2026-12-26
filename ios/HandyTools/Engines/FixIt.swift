@@ -318,6 +318,8 @@ enum FixIt {
         if let h = hint { ask = "It's a " + h.title.lowercased() + ". " }
         ask += "What is the problem in this photo?"
         if !text.isEmpty { ask += " Text the camera read: " + String(text.prefix(600)) }
+        // Photos to the model need Xcode 27's SDK (Swift 6.4); an older Xcode builds the rest and reads without the model.
+        #if compiler(>=6.4)
         do {
             let out = try await AIEngine.ask(25) { () -> Result<AIRead, Error>? in do { return .success(try await session.respond(generating: AIRead.self, options: GenerationOptions(samplingMode: .greedy)) { ask; Attachment(cg) }.content) } catch { return .failure(error) } }?.get()
             guard let out else { return nil }
@@ -329,6 +331,9 @@ enum FixIt {
             r.picked = [Answer(id: "ai", title: out.title, meaning: out.meaning, urgency: u, steps: Array(steps), guessed: true)]
             return r
         } catch { return nil }
+        #else
+        _ = (session, ask, cg); return nil
+        #endif
     }
     #endif
 }

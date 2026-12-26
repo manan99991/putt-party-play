@@ -1,0 +1,360 @@
+1-1	videoShrink+videoMute		get this video under 8 MB for discord and mute it
+1-2	videoMute+videoShrink		mute this video and get it under 8 MB for discord
+1-3	videoAudio	videoMute	keep the sound but drop the picture from my clip
+1-4	videoAudio+>message		turn the sound of my clip into an mp3 and text it to my sister
+1-5	readText+translate+readAloud		read this letter out loud to me in english, it's in german
+1-6	speechText+translate		write down what's in this voice memo and translate it to polish
+1-7	speechText+translate+textPdf		translate my voice memo to polish and give me a pdf
+1-8	@pdfsign+>email		sign this pdf, then email it to the landlord
+1-9	hideSensitive+>email|@pdfredact+>email		black out the account numbers on my bank statement and email it
+1-10	@pdfconvert		take the pictures out of this pdf
+1-11	@pdfconvert		turn my pdf pages into photos
+1-12	photoPdf+pdfLock		turn these photos back into a pdf and lock it
+1-13	pdfText|none|@pdfconvert		make a pdf I can edit into a word file
+1-14	@docs+@pdfsearchable|@pdfsearchable|@media+@pdfsearchable		fix the crooked scan and make the words searchable
+1-15	none		print my photo
+1-16	@media		crop my photo square and put a white border around it
+1-17	@media+enhance|enhance+@media|@media		straighten my photo and brighten it
+1-18	@media|none	enhance	make my photo darker, not brighter
+1-19	videoRotate		rotate my video, it's sideways
+1-20	@pdfpages		rotate every page of my pdf except the first
+1-21	videoGif|videoTrim+videoGif		make a gif from the first 3 seconds of my video
+1-22	none|@gifmaker|@video		stop my gif from looping
+1-23	@audiomix+@audioedit		join my three voice memos and cut the silences
+1-24	@audioedit+@audiomix		cut out the silences and then join my voice memos
+1-25	voiceChange|voiceChange+none		make my voice sound like a robot but keep the background music
+1-26	@cleanup		delete my old photos
+1-27	@contacts		back up my contacts
+1-28	@ringtone		make a ringtone from this song starting at 0:45
+1-29	@pdfprotect|watermark		put my logo on every page of this contract
+1-30	hideSensitive|emojiFaces|hideSensitive+postTo		hide the kids' faces and put the picture on instagram
+1-31	stripLocation	hideSensitive	don't hide the faces, only take out where it was taken
+1-32	convertImage		convert my iphone photo so my windows pc can open it
+1-33	none|@scancsv		turn this spreadsheet into a chart
+1-34	@texttools		put this list in alphabetical order without duplicates
+1-35	rewrite+>whatsapp|@textstudio+>whatsapp		make this message sound polite and send it on whatsapp
+1-36	summarize|@terms		summarize this contract and tell me the end date
+1-37	photoPdf+>email		haz un pdf con estas fotos y mándalo por correo
+1-38	@video+videoShrink		Schneide die ersten 10 Sekunden vom Video weg und mach es kleiner
+1-39	speechText+>message		transforme cette note vocale en texte et envoie-la par message
+1-40	cutout+convertImage		rimuovi lo sfondo dalla foto e salvala in png
+2-1	@pdfconvert		save the photos inside this pdf as separate pictures
+2-2	@stitch		make one long picture out of these screenshots
+2-3	@docs|@pdfpages		split my pdf into single pages
+2-4	pdfPages+>email		take pages 3 to 7 out of my report and email just those
+2-5	pdfPages+>email		email me pages 3 to 7 of my report
+2-6	@audioclean		make my recording louder and remove the hiss
+2-7	@audioclean		make my recording quieter
+2-8	readText		turn my recipe photo into text I can copy
+2-9	businessCard		make a contact from this email signature
+2-10	wifiQr		make a qr code for my wifi
+2-11	readCode+scamCheck|readCode		read this qr code and tell me if it's safe
+2-12	photoPdf		turn my chat screenshots into a pdf
+2-13	meme|watermark|@media		make a birthday card from my photo with the words happy birthday nana
+2-14	meme|watermark		write happy birthday nana on my photo
+2-15	none|@media		take the writing off my photo
+2-16	sticker+shrinkImage		make this photo a sticker, then shrink it
+2-17	shrinkImage+sticker		shrink this photo, then make it a sticker
+2-18	convertImage	shrinkImage	don't shrink it, just turn the photo into a png
+2-19	videoSpeed+videoMute		make my video slower and take out the sound
+2-20	videoMute+videoSpeed		take out the sound and make my video slower
+2-21	@animate		make a video from my photos with music
+2-22	speechText|videoStill+readText|videoCaptions		pull the text out of my video
+2-23	@receipts|pullReceipt|none		add up the totals on these receipts
+2-24	@billsplit		split this dinner receipt between four people
+2-25	@sorted|returnBy|calendarEvent		tell me when this milk expires
+2-26	none|summarize|@textstudio		make my cv fit on one page
+2-27	@pdfform+@pdfsign|@pdfform|stamp		fill in this form and sign it
+2-28	stamp		add my signature to this photo
+2-29	none|textPdf|@fileviewer|@docs		turn this word document into a pdf
+2-30	none|artFilter|@pdfpages|@pdfconvert		make this pdf black and white so it prints cheaper
+2-31	@pdfpages+pdfShrink|@pdfprotect+pdfShrink|none+pdfShrink		put page numbers on my pdf and shrink it
+2-32	none|@terms		compare these two contracts
+2-33	describe|@textstudio|none		write a caption for my photo
+2-34	@textstudio+summarize|@textstudio|rewrite|rewrite+summarize		fix the spelling in this email and make it shorter
+2-35	translate+readAloud		translate this text to french and read it aloud
+2-36	translate+readAloud		read it aloud in french, this english text
+2-37	speechText+translate		convierte este audio en texto y tradúcelo al inglés
+2-38	@gifmaker		mach aus diesen Fotos ein GIF
+2-39	stripLocation+artFilter		supprime le lieu de ma photo et mets-la en noir et blanc
+2-40	@docs+pdfLock|pdfPages+pdfLock|@pdfpages+pdfLock		junte estes pdfs e coloque uma senha
+3-1	@pdfredact		remove my address from this pdf before I send it
+3-2	stripLocation		take the metadata off my photos
+3-3	hideSensitive	stripLocation	keep the location but hide the licence plate
+3-4	hideSensitive|@pdfredact		hide everything except the total on this receipt
+3-5	pdfPages|@pdfpages		make a copy of this pdf without the last page
+3-6	photoPdf|@collage|watermark+photoPdf		put the two sides of my driving licence on one page
+3-7	@video|videoVertical		crop the black bars off my video
+3-8	none|@video		stabilise my shaky video
+3-9	none|@video|@converter|@animate		turn my live photo into a video
+3-10	@animate|@gifmaker|videoGif|none		turn my video into a flipbook
+3-11	videoStill|none		save every second of my video as a photo
+3-12	videoLoop|@videofx|none|@video		make my video play backwards
+3-13	@pdfpages		reverse the order of the pages in my pdf
+3-14	@audioclean+>whatsapp		make the voices clearer in my recording and send it on whatsapp
+3-15	videoCaptions+translate|videoCaptions|translate+videoCaptions		put subtitles on my video in spanish
+3-16	speechText		write down what is said in my video
+3-17	speechText+summarize|@meetingnotes		make my long recording into a short summary
+3-18	actionItems|@meetingnotes		make a list of who has to do what from this meeting recording
+3-19	actionItems|@planner		turn this whiteboard photo into a to do list
+3-20	calendarEvent		put this concert flyer in my calendar
+3-21	calendarEvent		add this appointment letter to my calendar and remind me the day before
+3-22	businessCard+>message|businessCard		turn this business card into a contact and text them hi
+3-23	videoShrink+@zipmaker|@zipmaker		shrink these videos and zip them
+3-24	@zipmaker		zip these videos then put a password on the zip
+3-25	@fileviewer|@zipmaker|none		unlock this zip
+3-26	artFilter+none|none|artFilter		make my photo look like a painting and print it on a mug
+3-27	resizePhoto+shrinkImage		make my photo 600 by 600 pixels and under 240 KB
+3-28	shrinkImage+resizePhoto|resizePhoto+shrinkImage		make my photo under 240 KB and 600 by 600
+3-29	scamCheck		is this email a scam
+3-30	cleanLinks+makeQr		clean the tracking bits off this link and make a qr code
+3-31	identify		tell me what plant this is and how to water it
+3-32	@ask|@receipts		how much did I spend at costco this month
+3-33	@audiomix		make this song slower without changing the pitch
+3-34	translate+readAloud		turn this english pdf into a spanish audio
+3-35	readText+readAloud		saca el texto de esta foto y léelo en voz alta
+3-36	stripLocation+watermark		borra la ubicación y pon una marca de agua
+3-37	cutout+shrinkImage		Entferne den Hintergrund und speichere es unter 100 KB
+3-38	@docs+>email|pdfPages+>email|@pdfpages+>email		mets ces deux pdf ensemble et envoie-les par mail
+3-39	videoShrink+videoMute		riduci il video e togli l'audio
+3-40	artFilter+shrinkImage		この写真を白黒にして小さくして
+4-1	speechText		get the audio out of this lecture video and write it out
+4-2	enhance|none|@media		make my selfie look less tired
+4-3	@audioedit		cut the first minute off this podcast episode
+4-4	voiceChange+>message|voiceChange+>whatsapp|voiceChange		turn my voice into a chipmunk and send it to my brother
+4-5	@collage		put these four photos in a grid
+4-6	postTo		make my wedding video fit on instagram stories
+4-7	pdfShrink		this pdf is too big for the school website, make it 1 MB
+4-8	@media+photoPdf|photoPdf		rotate this photo and save it as a pdf
+4-9	@menu|translate		translate this menu for me
+4-10	translate		what does this sign say in english
+4-11	pullDetails|readText+pullDetails		find the phone number in this screenshot
+4-12	@scancsv|makeTable		make this screenshot into an excel table
+4-13	cutout|@media		swap the background of my photo for plain white
+4-14	sticker		turn my dog photo into a whatsapp sticker
+4-15	summarize		shorten this text to one sentence
+4-16	summarize+>email		make bullet points out of this article and email them to me
+4-17	readAloud		read this web page to me
+4-18	pageText+textPdf		save this recipe website as a pdf
+4-19	@pdfpages+>email		delete the blank pages from my scan and email it
+4-20	photoPdf|@docs|@pdfpages		put my scans in one pdf with the newest first
+4-21	hideSensitive+shrinkImage		cover the phone number on my photo and make it smaller
+4-22	meme|@media|none		make a poster from my photo
+4-23	none		burn these files to a cd
+4-24	videoShrink+>message|videoShrink+>whatsapp|videoShrink|videoShrink+>email		send this video to my mum but smaller
+4-25	@videofx		add rain sounds to my video
+4-26	@videofx		replace the music in my video
+4-27	speechText		write down the lyrics of this song
+4-28	expenseRow+addToList|addToList|expenseRow|@receipts		turn this receipt into a row in my expense sheet
+4-29	@animate+videoShrink		make a slideshow of my photos and shrink it under 16 MB
+4-30	@pdfpages		crop this pdf
+4-31	none|convertImage|@fileviewer		open this heic file on my laptop
+4-32	hideSensitive|@scrubber|@videofx|emojiFaces		hide my kid's face in this video
+4-33	none		take a screenshot every hour
+4-34	passportPhoto		get this photo ready for my passport
+4-35	@pdfconvert		convierte este pdf en fotos
+4-36	@video+videoMute		corta los primeros cinco segundos del vídeo y quítale el sonido
+4-37	speechText+translate		Übersetze diese Sprachnachricht ins Englische
+4-38	summarize+readAloud		Fasse dieses PDF zusammen und lies es vor
+4-39	cutout+sticker|sticker		enlève le fond et transforme-la en autocollant
+4-40	videoGif		この動画をGIFにして
+5-1	readText+textPdf|photoPdf+@pdfsearchable|@pdfsearchable		turn this photo of my notes into a pdf with real text
+5-2	none|@seeread|@pdfpages		make this pdf bigger so I can read it
+5-3	videoAudio|@ringtone|videoAudio+@ringtone		take the sound from one video and save it as my ringtone
+5-4	videoGif|videoTrim+videoGif		make a gif of my cat video but only 2 seconds
+5-5	@audioedit		split my recording into two parts
+5-6	speechText+translate|translate		translate this voice message from my aunt
+5-7	@textstudio|rewrite		answer this email politely saying no
+5-8	pullDetails		make a list of the links in this email
+5-9	makeTable|@scancsv		turn this list of names into a spreadsheet
+5-10	@storage|@cleanup		sort my photos by size
+5-11	@cleanup		find blurry photos and delete them
+5-12	resizePhoto		make my pictures all the same size
+5-13	stamp|watermark		put a date stamp on my photo
+5-14	@pdfsign		sign the last page of this pdf
+5-15	@pdfform|stamp|@pdfsign		fill in my name on this form
+5-16	artFilter|@media		make this photo look old
+5-17	cutout+meme|meme		cut out my face and put it on a meme
+5-18	enhance		make the text in my photo sharper
+5-19	@pdfconvert|pdfPages+@pdfconvert		extract page 5 as a picture
+5-20	none		turn off the flash in my photo
+5-21	@audiomix+@audioclean|@audioclean+@audiomix		speed up my voice memo and make it louder
+5-22	priceCompare		tell me the price per ounce of these two cereals
+5-23	scamCheck		check this link before I open it
+5-24	@audioconvert+>email|>email|@audioconvert		save this voicemail as a file and send it by email
+5-25	@collage+hideSensitive|hideSensitive+@collage		make a collage of my trip and blur the faces
+5-26	@pdfredact		hide my bank details in this pdf
+5-27	readAloud		make this pdf into an audiobook
+5-28	shrinkImage|@reclaim		shrink all my photos but keep the originals
+5-29	cutout+@media|cutout		quita el fondo de la foto y ponle un borde
+5-30	summarize+>whatsapp		resume este texto y mándalo por whatsapp
+5-31	@trailer+videoCaptions		une estos vídeos y añade subtítulos
+5-32	shrinkImage		Mach das Foto kleiner aber nicht unscharf
+5-33	readAloud		Lies mir diesen Brief vor
+5-34	@pdfprotect|watermark		Setze ein Wasserzeichen auf das PDF
+5-35	videoTrim		découpe la vidéo aux 10 premières secondes
+5-36	hideSensitive+stripLocation|hideSensitive		cache les visages sur la photo et enlève la date
+5-37	speechText+translate		trascrivi questa registrazione e traducila in inglese
+5-38	photoPdf+>email		transforme esta foto em pdf e envie por email
+5-39	cutout		इस फोटो का बैकग्राउंड हटाओ
+5-40	photoPdf+pdfLock		把这张照片转成pdf并加密
+6-1	pullReceipt		take a photo of my receipt and tell me the total
+6-2	videoAudio		pull just the audio from my kid's concert video
+6-3	videoMute		get rid of the audio in my kid's concert video
+6-4	@pdfconvert		turn a pdf brochure into images I can post
+6-5	convertImage		change my heic photos to jpg
+6-6	@video		make this video start at the 30 second mark
+6-7	readAloud		make a voice note out of this letter
+6-8	speechText|speechText+textPdf|speechText+rewrite		turn this voice note into a letter
+6-9	readText|@pdfsearchable		make the writing in this scan easy to copy
+6-10	stamp|meme|watermark		add my name to the bottom of my photo
+6-11	@media		blur the background of my photo
+6-12	hideSensitive		blur the number plate on my car photo
+6-13	@textstudio|rewrite		reply to this message for me
+6-14	@textstudio|rewrite		make this message longer
+6-15	@docs|pdfPages|@pdfpages		merge my resume and cover letter into one file
+6-16	pdfPages+>email|pdfPages+>message|pdfPages		pull page 2 out of my pdf and send it to my boss
+6-17	@vault		lock these photos so my kids can't see them
+6-18	videoShrink+>email		send this big video by email
+6-19	enhance		make my old scanned photo brighter and sharper
+6-20	@textstudio|none		write a thank you note
+6-21	translate		what's in this ingredients list, translate it
+6-22	wifiQr		make a wifi code for my guests
+6-23	calendarEvent		make a poster into a calendar reminder
+6-24	none|@voice		record a phone call
+6-25	@media|cutout		crop my photo into a circle
+6-26	@animate|@trailer		make a stop motion video from my pictures
+6-27	@audioclean		turn down the wind noise in my recording
+6-28	priceCompare		find my cheapest option in this price list
+6-29	@texttools		count the words in this essay
+6-30	artFilter+photoPdf		make every photo black and white and put them in one pdf
+6-31	speechText+actionItems|@meetingnotes		convierte mi nota de voz en una lista de tareas
+6-32	videoRotate+videoMute		gira el vídeo y quítale el audio
+6-33	videoAudio		Mach aus dem Video nur eine Tondatei
+6-34	pdfLock+>email		Sperre dieses PDF mit einem Passwort und schick es per Mail
+6-35	translate		traduis cette photo en anglais
+6-36	shrinkImage+stripLocation		réduis la photo et enlève la position
+6-37	videoTrim		taglia il video ai primi 5 secondi
+6-38	pdfShrink+>whatsapp		diminua o pdf e envie por whatsapp
+6-39	speechText		この音声を文字にして
+6-40	videoMute		把视频的声音去掉
+7-1	none|@audioclean		strip the vocals and give me just the music
+7-2	@video		cut the middle out of my video
+7-3	@audioedit		trim the silence at the end of my recording
+7-4	@audioclean|@video|@videofx		make my video louder
+7-5	videoStill		take a still from my video at the best moment
+7-6	readText		save this chat screenshot as text
+7-7	readText		make this handwritten recipe typed up
+7-8	photoPdf|meme+photoPdf|watermark+photoPdf		put my photo on one page with a caption under it as a pdf
+7-9	@terms|summarize		make this 40 page contract short and tell me what matters
+7-10	@terms		is there anything bad in this contract
+7-11	none		send my location to my wife
+7-12	readText|@converter|priceCompare|none		turn this price tag photo into euros
+7-13	cutout|cutout+resizePhoto|@media|enhance|cutout+enhance		make my product photos ready for ebay
+7-14	@media|enhance		darken the sky in my photo
+7-15	cutout		make this logo transparent
+7-16	convertImage+>email		turn a png into a jpg and email it
+7-17	none|@texttools|cleanText|hideSensitive		remove the email addresses from this text
+7-18	@textstudio|rewrite		fix the grammar but don't change my words
+7-19	@texttools		make this text all capitals
+7-20	textPdf		make a pdf from this text message
+7-21	translate+readAloud		read my pdf out loud in spanish
+7-22	@pdfprotect|pdfLock		protect my pdf from printing
+7-23	stripLocation|@scrubber|hideSensitive+stripLocation		check what's hidden in this photo before I post it
+7-24	videoLoop|videoGif|@gifmaker		make a loop of my dog jumping
+7-25	@collage|photoPdf		join the front and back of my card into one picture
+7-26	@trailer		put my videos one after another with the oldest first
+7-27	speechText+rewrite|speechText+>email|speechText+@textstudio|speechText		turn this voice memo into an email
+7-28	@audioconvert		make my recording an mp3
+7-29	videoMute+videoShrink		quita el sonido y haz el vídeo más pequeño
+7-30	readAloud		lee este documento en voz alta
+7-31	actionItems|@planner		haz una lista de lo que hay que comprar de esta foto
+7-32	speechText+>whatsapp		Mach aus dieser Sprachnachricht einen Text und schick ihn per WhatsApp
+7-33	summarize		Kürze den Text auf drei Sätze
+7-34	artFilter+stripLocation		Mach das Bild schwarzweiß und entferne den Ort
+7-35	pdfLock+>email		mets un mot de passe sur ce pdf et envoie-le par mail
+7-36	videoGif		transforme cette vidéo en gif
+7-37	@docs+pdfShrink|pdfPages+pdfShrink|@pdfpages+pdfShrink		unisci questi pdf e riducili
+7-38	sticker|cutout+sticker		tira o fundo desta foto e faz uma figurinha
+7-39	translate		この写真の文字を英語に翻訳して
+7-40	videoShrink+videoMute		इस वीडियो को छोटा करो और आवाज़ हटाओ
+8-1	shrinkImage		shrink this photo so it's under 300 KB
+8-2	videoRotate+videoMute		my video is sideways, fix it and take the sound out
+8-3	translate		give me the words from this photo in french
+8-4	@receipts|expenseRow|makeTable|@scancsv|addToList		turn these receipts into a spreadsheet
+8-5	hideSensitive+>whatsapp		black out my address on this photo and send it on whatsapp
+8-6	pdfPages+pdfLock		keep only pages 2 and 3 of this pdf and lock it
+8-7	speechText+summarize|speechText+actionItems|@meetingnotes		make my voice memo into bullet points
+8-8	artFilter		make this photo look like a pencil sketch
+8-9	watermark+shrinkImage		put my shop name across this photo and shrink it
+8-10	pdfText+translate		turn this pdf into plain text and translate it to german
+8-11	sticker		make a sticker out of my cat photo
+8-12	videoTrim+videoGif		cut my video down to the first 20 seconds and make it a gif
+8-13	videoSpeed		slow this video to half speed
+8-14	stripLocation+photoPdf		take where and when out of my photo and turn it into a pdf
+8-15	videoAudio+speechText|speechText		save the sound of this video and write down what they say
+8-16	scamCheck		does this text from my bank look fake
+8-17	makeQr|contactQr		put my phone number into a qr code
+8-18	summarize+>email		sum up this web page and email it to me
+8-19	pdfShrink|pdfShrink+>email		make this invoice pdf small enough to email
+8-20	readAloud		read this document to me
+8-21	stamp|watermark|meme		write the date on my photo
+8-22	enhance+artFilter		make it brighter and black and white (it's a photo)
+8-23	passportPhoto+shrinkImage		make a passport photo and put it under 240 KB
+8-24	priceCompare		find the cheapest per ounce on this shelf photo
+8-25	actionItems+>message|@meetingnotes+>message		turn my meeting recording into a to do list and send it by message
+8-26	none		teach my dog to sit
+8-27	none		book me a table for two
+8-28	none|@media		remove the person behind me in this photo
+8-29	speechText+summarize		hazme un resumen de este audio
+8-30	translate		traduce este pdf al francés
+8-31	convertImage+stripLocation		convierte esta foto a png y quítale la ubicación
+8-32	videoRotate+videoShrink		Drehe das Video und mach es kleiner
+8-33	readAloud		Lies den Text aus diesem Foto vor
+8-34	actionItems|@planner		Mach aus dem Rezept-Foto eine Einkaufsliste
+8-35	videoSpeed		mets cette vidéo en vitesse deux fois plus rapide
+8-36	textPdf+pdfLock		transforme ce texte en pdf et protège-le avec un mot de passe
+8-37	makeQr		crea un codice qr da questo link
+8-38	videoTrim+videoMute		corta o vídeo nos primeiros 15 segundos e tira o som
+8-39	summarize		PDFを要約して
+8-40	readText		इस फोटो से टेक्स्ट निकालो
+9-1	shrinkImage+stripLocation		make this picture small enough for a 1 MB upload and take out the location
+9-2	enhance+photoPdf|@docs|photoPdf|@docs+photoPdf		clean up my scan and make it a pdf
+9-3	speechText+textPdf		take my voice note and make it a pdf
+9-4	readText+>email		email me the text in this photo
+9-5	cutout+convertImage		take the background off and save as png
+9-6	watermark+photoPdf		watermark every photo with DRAFT and make one pdf
+9-7	pdfPages		get the first page of this pdf as its own pdf
+9-8	videoMute+videoSpeed		mute my clip and speed it up
+9-9	videoLoop		make my boomerang from this video
+9-10	translate+textPdf		translate this text into japanese and make a pdf of it
+9-11	hideSensitive		hide the faces but leave the text alone
+9-12	hideSensitive		hide the text but leave the faces alone
+9-13	readText	translate	don't translate it, just read the text from the photo
+9-14	@pdfprotect		open my pdf without the password from now on
+9-15	pdfLock	pdfShrink	put a password on this pdf, don't shrink it
+9-16	@trailer+videoCaptions		join my clips into one video and add captions
+9-17	makeTable+addToList		turn this list into a table and save it to my running list
+9-18	rewrite+>message		rewrite this text so it sounds friendlier and text it
+9-19	businessCard		make a contact out of this email signature
+9-20	pdfText+pullDetails|pullDetails		get the links out of this pdf
+9-21	resizePhoto		make this photo exactly 1080 by 1080
+9-22	calendarEvent		put this event in my calendar from the poster
+9-23	artFilter+>email		make my photo a cartoon and send it by email
+9-24	readCode+scamCheck|readCode		where does the qr code in this photo go, is it dodgy
+9-25	@gifmaker		turn my photos into one moving gif
+9-26	none		do my taxes
+9-27	none		make my photo into a 3d print
+9-28	voiceChange		change the voice in my recording to a robot
+9-29	videoMute+videoGif		quítale el sonido a este vídeo y conviértelo en gif
+9-30	pdfText		pasa este pdf a texto
+9-31	artFilter+>email		haz la foto en blanco y negro y mándala por correo
+9-32	pdfPages		Nimm nur Seite 4 aus dem PDF
+9-33	translate		Übersetze den Text auf dem Foto ins Spanische
+9-34	hideSensitive		Mach die Gesichter auf dem Foto unkenntlich
+9-35	summarize		fais un résumé de ce pdf en trois phrases
+9-36	photoPdf+pdfShrink		mets la photo en pdf et réduis-la
+9-37	readAloud|translate+readAloud		leggi ad alta voce questo testo in inglese
+9-38	speechText+textPdf		converte este áudio em texto e faz um pdf
+9-39	speechText+translate		把这段录音转成文字并翻译成英文
+9-40	videoTrim		この動画を短くして最初の5秒だけにして

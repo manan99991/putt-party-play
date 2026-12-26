@@ -1,5 +1,6 @@
 package com.handytools.app.tools.builder
 
+import com.handytools.app.tools.SavedList
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -56,21 +57,18 @@ object RunHistory {
     /** The newest first, at most [limit]. Pure, so it is unit-tested. */
     fun kept(items: List<HistoryItem>, limit: Int = LIMIT): List<HistoryItem> = items.sortedByDescending { it.whenMs }.take(limit.coerceAtLeast(0))
 
-    fun all(ctx: Context): List<HistoryItem> = runCatching {
-        val a = JSONArray(index(ctx).readText())
-        (0 until a.length()).map { i ->
-            val o = a.getJSONObject(i)
+    fun all(ctx: Context): List<HistoryItem> = SavedList.read(index(ctx), this::one)
+    private fun one(o: JSONObject): HistoryItem {
             val f = o.optJSONArray("files")
-            HistoryItem(o.getString("id"), o.optString("tool", "Tool"), o.optLong("when", 0L),
+            return HistoryItem(o.getString("id"), o.optString("tool", "Tool"), o.optLong("when", 0L),
                 if (f == null) emptyList() else (0 until f.length()).map { f.getString(it) }, if (o.has("text")) o.getString("text") else null)
-        }
-    }.getOrDefault(emptyList())
+    }
 
     private fun save(ctx: Context, items: List<HistoryItem>) {
         runCatching {
-            index(ctx).writeText(JSONArray().also { a ->
+            SavedList.write(index(ctx), JSONArray().also { a ->
                 items.forEach { i -> a.put(JSONObject().put("id", i.id).put("tool", i.tool).put("when", i.whenMs).put("files", JSONArray(i.files)).also { o -> i.text?.let { o.put("text", it) } }) }
-            }.toString())
+            }, this::one)
         }
     }
 
@@ -86,7 +84,7 @@ object RunHistory {
                 val to = File(home(ctx, id).also { it.mkdirs() }, src.name)
                 if (runCatching { src.copyTo(to, overwrite = true) }.isSuccess) { names.add(src.name); total += src.length() }
             }
-            val words = text?.trim()?.take(50_000)?.takeIf { it.isNotEmpty() }
+            val words = text?.trim()?.takeIf { it.isNotEmpty() }
             if (names.isEmpty() && words == null) return
             val before = all(ctx)
             val now = kept(before + HistoryItem(id, tool.ifBlank { "Tool" }, System.currentTimeMillis(), names, words))
@@ -134,7 +132,7 @@ fun HistoryScreen(onBack: () -> Unit) {
     androidx.activity.compose.BackHandler { onBack() }
 
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(HandyTokens.Gutter), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
-        ToolHeader("Recent results", "The last ${RunHistory.LIMIT} things your tools made. They stay on this phone until you clear them.")
+        ToolHeader("Recent results", com.handytools.app.I18n.f("The last %@ things your tools made. They stay on this phone until you clear them.", RunHistory.LIMIT))
         if (items.isEmpty()) Text(com.handytools.app.I18n.t("Nothing yet. Run a tool and its result appears here."), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
         items.forEach { item ->
             val found = remember(item.id) { RunHistory.files(ctx, item) }
@@ -155,7 +153,7 @@ fun HistoryScreen(onBack: () -> Unit) {
                             Share.files(ctx, found, mime)
                         }) { Text(com.handytools.app.I18n.t("Save or share")) }
                         else item.text?.let { t ->
-                            TextButton({ (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText(com.handytools.app.I18n.t("Tenzy"), t)) }) { Text(com.handytools.app.I18n.t("Copy")) }
+                            TextButton({ com.handytools.app.tools.LongCopy.copy(ctx, com.handytools.app.I18n.t("Tenzy"), t) }) { Text(com.handytools.app.I18n.t("Copy")) }
                         }
                         TextButton({ RunHistory.remove(ctx, item); items = RunHistory.all(ctx) }) { Text(com.handytools.app.I18n.t("Remove")) }
                     }

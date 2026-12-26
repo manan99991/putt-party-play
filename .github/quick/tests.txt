@@ -1,4 +1,5 @@
-HandyToolsTests/WhatIsThisMenuTests
+HandyToolsTests/GigabytesRunTests
 HandyToolsTests/MomentTableRuleTests
 HandyToolsTests/MomentPickTests
 HandyToolsTests/TableFinderTests
+HandyToolsUITests/MediaGridUITests

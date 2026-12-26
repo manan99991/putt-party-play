@@ -67,7 +67,7 @@ final class PromoFilmTests: XCTestCase {
         tap("home-camera")
         sleep(2); mark("FILM-SHOT"); sleep(1)
         tap("homecam-shutter")
-        _ = appears(any["guide-suggested"].firstMatch, within: 40)
+        _ = appears(any["what-it-is"].firstMatch, within: 40)
         sleep(2); mark("FILM-SHOT"); sleep(2)
         mark("FILM-END")
     }

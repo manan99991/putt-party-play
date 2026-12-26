@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Merged in while healthTools is true (android/gradle.properties). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Sleep Sounds keeps playing with the screen locked (normal, install-time; started only from a tap). -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <application>
+        <!-- Medicine Reminders: dose alerts, follow-up nudges, and the Taken / Snooze buttons on each alert. -->
+        <receiver
+            android:name="com.handytools.app.tools.meds.MedReceiver"
+            android:exported="false" />
+
+        <!-- Mood Diary: the evening question with Good / Bad buttons on it; re-armed after a restart. -->
+        <receiver
+            android:name="com.handytools.app.tools.diary.DiaryReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Sleep Sounds: the mix and the night recorder keep going with the screen locked (ongoing notification with Stop). -->
+        <service
+            android:name="com.handytools.app.tools.power.RestService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback|microphone" />
+
+        <!-- Sleep Sounds: the nightly bedtime nudge (inexact, no exact-alarm permission); re-armed after a restart. -->
+        <receiver
+            android:name="com.handytools.app.tools.power.BedtimeReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

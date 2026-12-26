@@ -312,9 +312,11 @@ enum VideoFX {
     /// Beat times from loudness every `hop` seconds: where it jumps up clearly, at least 0.22 s apart. Pure.
     static func beats(loudness e: [Double], hop: Double) -> [Double] {
         guard e.count > 4 else { return [] }
-        let flux = (0..<e.count).map { i in i == 0 ? 0 : max(0, e[i] - e[i - 1]) }
-        let mean = flux.reduce(0, +) / Double(flux.count)
-        let sd = sqrt(flux.map { ($0 - mean) * ($0 - mean) }.reduce(0, +) / Double(flux.count))
+        // In parts: Xcode 26 gave up type-checking the one-line forms (26 Dec).
+        let flux: [Double] = (0..<e.count).map { (i: Int) -> Double in i == 0 ? 0 : max(0, e[i] - e[i - 1]) }
+        let mean: Double = flux.reduce(0, +) / Double(flux.count)
+        let squares: [Double] = flux.map { (x: Double) -> Double in (x - mean) * (x - mean) }
+        let sd: Double = (squares.reduce(0, +) / Double(flux.count)).squareRoot()
         let bar = mean + 1.2 * sd
         guard sd > 1e-6 else { return [] }
         var out: [Double] = [], last = -1.0
@@ -332,7 +334,7 @@ enum VideoFX {
     static func beats(_ url: URL) async -> [Double] {
         let asset = AVURLAsset(url: url)
         let dur = (try? await asset.load(.duration).seconds) ?? 0
-        guard let track = try? await asset.loadTracks(withMediaType: .audio).first, let reader = try? AVAssetReader(asset: asset) else { return steady(dur) }
+        guard let track = try? await asset.loadTracks(withMediaType: .audio).first, let reader = try? Guarded.reader(asset: asset) else { return steady(dur) }
         let rate = 8000.0, hop = 0.05
         let out = AVAssetReaderTrackOutput(track: track, outputSettings: [
             AVFormatIDKey: kAudioFormatLinearPCM, AVLinearPCMBitDepthKey: 16, AVLinearPCMIsFloatKey: false,

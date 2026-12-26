@@ -206,7 +206,7 @@ object PriceDeal {
         }
         val ranked = rank(entries).filter { it.perBase != null }.sortedBy { it.perBase }
         if (ranked.size < 2) return null
-        return (listOf("Best deal: ${ranked[0].entry.name}, ${perUnit(ranked[0], locale)}") + ranked.drop(1).map { "${it.entry.name}, ${perUnit(it, locale)}" }).joinToString("\n")
+        return (listOf(com.handytools.app.I18n.f("Best deal: %@, %@", ranked[0].entry.name, perUnit(ranked[0], locale))) + ranked.drop(1).map { "${it.entry.name}, ${perUnit(it, locale)}" }).joinToString("\n")
     }
 
     // MARK: describing a photo (Android has no on-device describer, so this is built from what the phone can detect)
@@ -215,13 +215,13 @@ object PriceDeal {
     fun describe(labels: List<String>, faces: Int, words: String): String {
         val things = labels.map { it.trim().lowercase() }.filter { it.isNotEmpty() }.distinct().take(4)
         val parts = ArrayList<String>()
-        if (things.isNotEmpty()) parts.add("This looks like " + when (things.size) {
+        if (things.isNotEmpty()) parts.add(com.handytools.app.I18n.f("This looks like %@.", when (things.size) {
             1 -> things[0]
-            else -> things.dropLast(1).joinToString(", ") + " and " + things.last()
-        } + ".")
-        if (faces == 1) parts.add("There is one person in it.") else if (faces > 1) parts.add("There are $faces people in it.")
+            else -> things.dropLast(1).joinToString(", ") + " " + com.handytools.app.I18n.t("and") + " " + things.last()
+        }))
+        if (faces == 1) parts.add(com.handytools.app.I18n.t("There is one person in it.")) else if (faces > 1) parts.add(com.handytools.app.I18n.f("There are %@ people in it.", faces))
         val w = words.split(Regex("\\s+")).filter { it.isNotEmpty() }
-        if (w.isNotEmpty()) parts.add("It has writing that starts: \"" + w.take(12).joinToString(" ") + (if (w.size > 12) "…" else "") + "\"")
+        if (w.isNotEmpty()) parts.add(com.handytools.app.I18n.f("It has writing that starts: \"%@\"", w.take(12).joinToString(" ") + (if (w.size > 12) "…" else "")))
         return parts.joinToString(" ")
     }
 

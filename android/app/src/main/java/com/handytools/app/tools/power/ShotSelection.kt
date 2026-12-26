@@ -15,6 +15,9 @@ internal object ShotSelection {
     /** Everything older than the newest [keep] of [shown] — the ones ready to delete with one button. */
     fun <T> olderThanNewest(shown: List<T>, keep: Int): List<T> = shown.drop(keep.coerceAtLeast(0))
 
+    /** Only what was really looked at may be ticked: a picture that couldn't be opened could be anything. */
+    fun <T> looked(items: List<T>, hasPeople: (T) -> Boolean?): List<T> = items.filter { hasPeople(it) != null }
+
     /** Parses the custom box: digits only, 0..99999; blank or junk means "no custom number". */
     fun parseKeep(text: String): Int? = text.trim().takeIf { it.isNotEmpty() && it.all(Char::isDigit) && it.length <= 5 }?.toInt()
 }

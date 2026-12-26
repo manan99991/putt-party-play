@@ -36,9 +36,9 @@ enum ReadyForYou {
     /// The card's words for one item.
     static func words(_ k: Kind) -> (title: String, line: String, button: String, icon: String) {
         switch k {
-        case .scam: return ("That screenshot looks like a scam", "Don't call or tap anything in it — see why", "See why", "exclamationmark.shield.fill")
+        case .scam: return ("That screenshot has signs of a scam", "Don't call or tap anything in it — see why", "See why", "exclamationmark.shield.fill")
         case .receipt: return ("A receipt you photographed", "Add it to your expenses in one tap", "Add it", "receipt")
-        case .event: return ("An event in a photo", "Put it in your calendar", "Add it", "calendar.badge.plus")
+        case .event: return ("Is this something to go to?", "Put it in your calendar", "Add it", "calendar.badge.plus")
         case .menu: return ("A menu you photographed", "Read it in your language, with picks", "Read it", "fork.knife")
         case .card: return ("A business card", "Save it to your contacts", "Save it", "person.crop.rectangle")
         }
@@ -98,10 +98,31 @@ enum ReadyForYou {
                 }
                 if let seen { cache[id] = seen }
             }
-            if let seen, let k = kind(seen) { out.append(Item(id: id, kind: k, taken: a.creationDate ?? now)) }
+            if let seen, let k = kind(seen), await stands(id, k, a) { out.append(Item(id: id, kind: k, taken: a.creationDate ?? now)) }
         }
         if fresh > 0 { PhotoFinder.saveCache(cache) }
         return ordered(out, done: done)
+    }
+
+    /// The quick read only picks what may be worth showing; the one engine has to agree, surely, before Home says what a photo is (24 Dec: the quick
+    /// read was wrong on 4 photos in 10). Its answer for a photo is kept, so each is looked at once.
+    private static func stands(_ id: String, _ k: Kind, _ a: PHAsset) async -> Bool {
+        let key = "ready.stands", was = UserDefaults.standard.dictionary(forKey: key) as? [String: String] ?? [:]
+        if let w = was[id] { return w == k.rawValue }
+        guard case .image(let img) = await PhotoFinder.load(a, side: 2000, cloud: false, wait: 5) else { return false }
+        let s = await WhatIsItEyes.see(.image(img), RealType.Found(type: .photo, ext: "jpg")), x = s.answer
+        let says: Kind?
+        switch x.subject {
+        case .scamLike where x.sure: says = .scam
+        case .receipt where x.sure, .restaurantBill where x.sure: says = .receipt
+        case .menu where x.sure: says = .menu
+        case .businessCard where x.sure: says = .card
+        // An event is asked, not stated, and only when a day was read.
+        case .poster, .ticket: says = DataGrab.event(s.text).start != nil ? .event : nil
+        default: says = nil
+        }
+        var now = was; if now.count > 200 { now = [:] }; now[id] = says?.rawValue ?? "-"; UserDefaults.standard.set(now, forKey: key)
+        return says == k
     }
 
     static func asset(_ id: String) -> PHAsset? { PHAsset.fetchAssets(withLocalIdentifiers: [id], options: nil).firstObject }

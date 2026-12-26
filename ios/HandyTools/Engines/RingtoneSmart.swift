@@ -10,7 +10,7 @@ enum RingtoneSmart {
         let asset = AVURLAsset(url: url)
         guard let tracks = try? await asset.loadTracks(withMediaType: .audio), !tracks.isEmpty,
               let dur = try? await asset.load(.duration), dur.seconds > 0,
-              let reader = try? AVAssetReader(asset: asset) else { return nil }
+              let reader = try? Guarded.reader(asset: asset) else { return nil }
         let rate = 8000.0   // the lowest rate the reader accepts (8–192 kHz); plenty for loudness
         let out = AVAssetReaderAudioMixOutput(audioTracks: tracks, audioSettings: [
             AVFormatIDKey: kAudioFormatLinearPCM, AVLinearPCMBitDepthKey: 16, AVLinearPCMIsFloatKey: false,

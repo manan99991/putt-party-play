@@ -7,8 +7,8 @@ package com.handytools.app.tools.builder
  */
 object PixelArt {
     val STYLES = listOf("sketch" to "Pencil sketch", "comic" to "Comic", "noir" to "Black and white", "pop" to "Pop art",
-        "watercolor" to "Watercolour", "oil" to "Oil paint", "neon" to "Neon glow", "film" to "Retro film", "halftone" to "Halftone print")
-    fun style(setting: String?): String = if (STYLES.any { it.first == setting }) setting!! else "sketch"
+        "watercolor" to "Watercolor", "oil" to "Oil paint", "neon" to "Neon glow", "film" to "Retro film", "halftone" to "Halftone print")
+    fun style(setting: String?): String = (setting?.takeIf { s -> STYLES.any { it.first == s } } ?: "sketch")
 
     /** How bright each pixel is, 0 (black) to 255 (white). */
     fun gray(px: IntArray): IntArray = IntArray(px.size) { i -> ((px[i] shr 16 and 0xFF) * 299 + (px[i] shr 8 and 0xFF) * 587 + (px[i] and 0xFF) * 114) / 1000 }

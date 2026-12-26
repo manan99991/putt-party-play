@@ -148,7 +148,7 @@ enum AccidentKit {
                 try? FileManager.default.removeItem(at: url)
                 var pages = 0
                 try writer(UIGraphicsPDFRenderer(bounds: CGRect(x: 0, y: 0, width: 612, height: 792)), url) { pages = draw(r, photos, $0) }
-                guard let made = PDFDocument(url: url), made.pageCount == pages, pages > 0 else { last = .cantWrite; continue }
+                guard let made = Guarded.pdf(url: url), made.pageCount == pages, pages > 0 else { last = .cantWrite; continue }
                 return .success(Made(url: url, photos: photos.count, leftOut: r.photos.count - photos.count, withoutPhotos: side == 0))
             } catch {
                 let e = error as NSError, under = e.userInfo[NSUnderlyingErrorKey] as? NSError

@@ -66,7 +66,7 @@ extension ShowOnce {
     }
     private static func pdf(_ d: Data, _ start: Facts) -> Facts {
         var f = start
-        guard let doc = PDFDocument(data: d) else { return f }
+        guard let doc = Guarded.pdf(data: d) else { return f }
         if doc.isLocked { f.locked = true; return f }
         f.pages = (0..<min(doc.pageCount, 300)).map { doc.page(at: $0)?.string ?? "" }
         f.text = String(f.pages.joined(separator: "\n").prefix(60_000)); f.lang = language(f.text)

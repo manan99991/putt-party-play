@@ -1,0 +1,17 @@
+From: Ana Sample <ana@example.com>
+To: you@example.com
+Subject: =?UTF-8?B?SGVsbG8gZnJvbSBUZW56eQ==?=
+Date: Sat, 26 Dec 2026 10:00:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="b1"
+
+--b1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Hi,=0D=0Athis is a plain mail.
+--b1
+Content-Type: text/html; charset=utf-8
+
+<p>Hi,<br>this is a <b>plain</b> mail.</p>
+--b1--

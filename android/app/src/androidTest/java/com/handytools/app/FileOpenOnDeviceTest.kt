@@ -53,6 +53,15 @@ class FileOpenOnDeviceTest {
 
     private fun find(text: String, ms: Long = 20_000): UiObject2? = device.wait(Until.findObject(By.text(text)), ms)
 
+    /** The same, further down the page: a person scrolls to it. */
+    private fun findDown(text: String): UiObject2? {
+        repeat(8) {
+            find(text, if (it == 0) 8_000 else 700)?.let { return it }
+            device.swipe(device.displayWidth / 2, device.displayHeight * 3 / 4, device.displayWidth / 2, device.displayHeight / 3, 30)
+        }
+        return find(text, 1_000)
+    }
+
     private fun assertNoCouldntOpen(where: String) {
         for (bad in listOf("couldn't open", "couldn’t open", "No tool takes this", "no tool for that kind")) {
             assertNull("a '$bad' line showed $where", device.findObject(By.textContains(bad)))
@@ -117,7 +126,9 @@ class FileOpenOnDeviceTest {
         val a = fixture("letter.pdf"); val b = fixture("bundle.zip")
         launch(Intent(Intent.ACTION_SEND_MULTIPLE).setType("*/*")
             .putParcelableArrayListExtra(Intent.EXTRA_STREAM, arrayListOf(content(a), content(b))))
-        assertFilePage("Share, PDF + ZIP", listOf("Share or save them all", "letter.pdf", "bundle.zip"))
+        assertFilePage("Share, PDF + ZIP", listOf("Share or save them all", "Each file"))
+        findDown("Each file")!!.click()                       // folded, and last
+        findDown("bundle.zip")
         assertNotNull("the two files aren't listed one by one", device.findObject(By.text("bundle.zip")))
         val open = find("Open")
         assertNotNull("two files: no Open row", open)
@@ -126,13 +137,15 @@ class FileOpenOnDeviceTest {
         assertNoCouldntOpen("after opening two files")
         device.pressBack()
         // One of the two on its own page, Open first again.
-        val zip = find("bundle.zip")
+        findDown("Each file")?.click()
+        val zip = findDown("bundle.zip")
         if (zip == null) android.util.Log.i("FILEOPEN", "FILEOPEN| after Back: " + device.findObjects(By.textContains("")).take(30).joinToString(" / ") { it.text ?: "" })
         assertNotNull("after Back from Open, the ZIP's row isn't there", zip)
         zip!!.click()
-        assertFilePage("one of two, the ZIP", listOf("Open with another app"))
-        openAndCheck("the ZIP on its own", "bundle.zip")
-        assertNotNull("the ZIP's files aren't shown", device.wait(Until.findObject(By.textContains("notes.txt")), 20_000))
+        // A zip has no other job here, so it opens straight away; if its page shows first, Open is on it.
+        if (device.wait(Until.findObject(By.textContains("notes.txt")), 10_000) == null) openAndCheck("the ZIP on its own", "bundle.zip")
+        val inside = device.wait(Until.findObject(By.textContains("notes.txt")), 20_000)
+        assertNotNull("the ZIP's files aren't shown; on screen: " + device.findObjects(By.textContains("")).take(40).joinToString(" / ") { it.text ?: "" }, inside)
     }
 
     @Test fun openWithAFileAddressAndNoTypeLandsOnTheFilePage() {

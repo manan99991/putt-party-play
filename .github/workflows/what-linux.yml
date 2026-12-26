@@ -1,0 +1,30 @@
+name: Understand on Linux
+# The pure half of "what is this" on a Linux machine: file types from bytes, words, and the made papers. No Mac used. Runs only when
+# .github/what-lab/linux changes on the branch.
+on:
+  push:
+    branches: [tenzy-understand]
+    paths: ['.github/what-lab/linux/**']
+permissions: { contents: write }
+concurrency: { group: understand-linux, cancel-in-progress: true }
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    container: swift:6.0
+    timeout-minutes: 20
+    steps:
+      - run: apt-get update -qq && apt-get install -y -qq python3 git >/dev/null
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "ios/HandyTools/Engines\nios/HandyTools/Resources\nios/HandyToolsTests\nios/HandyTools\n.github", fetch-depth: 1 }
+      - uses: actions/checkout@v4
+        with: { ref: understand-testset, path: made, fetch-depth: 1 }
+      - run: |
+          python3 .github/what-lab/linux.py /tmp/lab; mkdir -p set give; cp -r made/files made/made.jsonl made/made2.jsonl made/open2.jsonl .github/what-lab/set/*.tsv set/ || true
+          (cd /tmp/lab && swift build 2>&1 | grep -E "error|warning: unused|Compiling|Build" | head -60) | tee give/build.txt
+          /tmp/lab/.build/debug/lab set ios/HandyTools/Resources > give/linux.txt 2>&1; tail -3 give/linux.txt
+          python3 .github/what-lab/wish.py /tmp/wish 2>&1 | tail -5
+          (cd /tmp/wish && swift build 2>&1 | grep -E "^/.*error|Build" | sort -u | head -60) | tee give/wishbuild.txt
+          /tmp/wish/.build/debug/lab .github/what-lab/set > give/wish.txt 2>&1 || true; tail -3 give/wish.txt
+      - if: always()
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: git config --global --add safe.directory '*'; bash .github/publish-log.sh understand-linux give

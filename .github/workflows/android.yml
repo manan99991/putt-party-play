@@ -107,6 +107,22 @@ jobs:
           # breach AdMob policy). Real ads fill once the AdMob account finishes verifying.
           gradle --no-daemon bundleRelease -PinternalUnlock=$INTERNAL_UNLOCK -PliveAds=true --stacktrace --warning-mode none 2>&1 | tee -a build.log; exit ${PIPESTATUS[0]}
 
+      # 26 Dec (owner: never a crash on any file format): every file kind, good and broken, through every engine door on an
+      # emulator. No continue-on-error: a crash, throw or hang here stops every upload step below (they run only on success).
+      - name: Crash matrix — build the on-device tests
+        if: success()
+        run: gradle --no-daemon assembleDebug assembleDebugAndroidTest -PinternalUnlock=$INTERNAL_UNLOCK --warning-mode none 2>&1 | tee -a build.log; exit ${PIPESTATUS[0]}
+      - name: Crash matrix — enable KVM
+        if: success()
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Crash matrix — every file kind through every door
+        if: success()
+        working-directory: .
+        timeout-minutes: 60
+        run: bash .github/tools/android-crash-matrix.sh
+
       - name: Publish build log
         if: always()
         continue-on-error: true

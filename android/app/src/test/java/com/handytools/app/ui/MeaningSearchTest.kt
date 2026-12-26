@@ -43,7 +43,7 @@ class MeaningSearchTest {
         assertFalse(searchTools("Read aloud").take(3).any { it.route == "instruments" })
     }
     @Test fun freeUpFindsTheSpaceTools() {   // test report TZ-08
-        assertTrue(searchTools("free up").first().route in setOf("cleanup", "storage"))
+        assertTrue(searchTools("free up").first().route in setOf("cleanup", "storage", "reclaim"))
         assertTrue(searchTools("free up space").take(2).any { it.route == "cleanup" })
     }
 }

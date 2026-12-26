@@ -1,6 +1,5 @@
 package com.handytools.app.tools.sorted
 
-import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import java.util.regex.Pattern
@@ -9,57 +8,27 @@ import java.util.regex.Pattern
  *  Pure on-device text work — no model needed, so it runs on every phone. */
 object SortedEngine {
 
-    fun parse(text: String): Parsed {
-        val due = keyDate(text)
-        val amount = amount(text)
+    fun parse(text: String, today: java.time.LocalDate = java.time.LocalDate.now()): Parsed {
+        // A bill's labelled lines win: the day by "due" and the sum by "amount due", not the soonest day or the biggest number on the page.
+        val bill = com.handytools.app.tools.receipts.BillRules.read(text, today)
+        val due = bill?.due?.let { Date.from(it.atStartOfDay(java.time.ZoneId.systemDefault()).toInstant()) } ?: keyDate(text, today)
+        val sign = Regex("[$£€₹]").find(text)?.value.orEmpty()
+        // Written as the bill prints it, in its own currency (24 Dec: "1.234,56 €", "R$ 89,90", "CHF 40").
+        val amount = bill?.amount?.let { v -> BillMoney.all(text).firstOrNull { a -> BillMoney.split(a)?.second?.let { kotlin.math.abs(it - v) < 0.005 } == true } ?: (sign + String.format(Locale.US, "%,.2f", v)) } ?: amount(text)
         val summary = when {
             due != null && amount != null -> "Looks like something to pay by the date below — check the amount and the deadline."
             due != null -> "There's a date on this — add it to your calendar below."
             else -> "Pulled the key details from the scan."
         }
-        return Parsed(guessKind(text), titleGuess(text), amount, due, summary)
+        return Parsed(if (bill != null) "Bill" else guessKind(text), if (bill != null && bill.from.isNotEmpty()) bill.from else titleGuess(text), amount, due, summary)
     }
 
-    private val amountRe = Pattern.compile("[\\$£€]\\s?\\d[\\d,]*(?:\\.\\d{2})?")
-    fun amount(text: String): String? {
-        val m = amountRe.matcher(text)
-        var best: String? = null
-        var bestVal = -1.0
-        while (m.find()) {
-            val s = m.group()
-            val v = s.filter { it.isDigit() || it == '.' }.toDoubleOrNull() ?: 0.0
-            if (v > bestVal) { bestVal = v; best = s }
-        }
-        return best
-    }
+    /** The biggest amount printed with a currency, as printed. */
+    fun amount(text: String): String? = BillMoney.all(text).maxByOrNull { BillMoney.split(it)?.second ?: 0.0 }
 
-    private val datePatterns = listOf(
-        "MMMM d, yyyy", "MMM d, yyyy", "d MMMM yyyy", "d MMM yyyy",
-        "MM/dd/yyyy", "dd/MM/yyyy", "M/d/yyyy", "yyyy-MM-dd", "dd-MM-yyyy"
-    )
-    private val dateFinder = Pattern.compile(
-        "(\\d{4}-\\d{1,2}-\\d{1,2})" +
-            "|(\\d{1,2}[/-]\\d{1,2}[/-]\\d{2,4})" +
-            "|([A-Za-z]{3,9}\\s+\\d{1,2},?\\s+\\d{4})" +
-            "|(\\d{1,2}\\s+[A-Za-z]{3,9}\\s+\\d{4})"
-    )
-
-    /** Soonest future date found, else the latest date found. */
-    fun keyDate(text: String): Date? {
-        val found = mutableListOf<Date>()
-        val m = dateFinder.matcher(text)
-        while (m.find()) {
-            val cand = m.group().trim()
-            for (p in datePatterns) {
-                val fmt = SimpleDateFormat(p, Locale.US).apply { isLenient = false }
-                val d = runCatching { fmt.parse(cand) }.getOrNull()
-                if (d != null) { found.add(d); break }
-            }
-        }
-        if (found.isEmpty()) return null
-        val now = Date()
-        return found.filter { it.after(now) }.sorted().firstOrNull() ?: found.maxOrNull()
-    }
+    /** The day the paper is about, with its time when one is printed beside it: see [com.handytools.app.tools.receipts.PaperDates.key]. */
+    fun keyDate(text: String, today: java.time.LocalDate = java.time.LocalDate.now()): Date? = com.handytools.app.tools.receipts.PaperDates.key(text, today)
+        ?.let { f -> Date.from(f.day.atTime(f.time ?: java.time.LocalTime.MIDNIGHT).atZone(java.time.ZoneId.systemDefault()).toInstant()) }
 
     fun guessKind(text: String): String {
         val t = text.lowercase()
@@ -94,6 +63,6 @@ object SortedEngine {
     /** A caution line when a bill carries a link to pay, naming where it really goes. Null when there's no link. */
     fun payCaution(text: String): String? {
         val host = payLinkHost(text) ?: return null
-        return "This links to $host — before you pay, check it's your real biller, not a lookalike."
+        return com.handytools.app.I18n.f("This links to %@ — before you pay, check it's your real biller, not a lookalike.", host)
     }
 }

@@ -1,0 +1,60 @@
+name: Understand score (Intel)
+# Compiles the app and scores "what is this" in the simulator on the test set, on a GitHub Mac. Runs only when .github/what-lab/score changes on the
+# branch. The same as what-score.yml on the Intel Macs, which are free when the others are full. The photos are fetched by the job itself and deleted when it ends; only names and answers are printed, never what a picture says.
+on:
+  push:
+    branches: [tenzy-understand]
+    paths: ['.github/what-lab/intel/**']
+permissions: { contents: write }
+concurrency: { group: understand-intel, cancel-in-progress: true }
+jobs:
+  score:
+    runs-on: macos-26-intel
+    timeout-minutes: 150
+    env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/checkout@v4
+        with: { ref: understand-testset, path: made, fetch-depth: 1 }
+      - run: echo "DEVELOPER_DIR=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer" >> "$GITHUB_ENV"
+      # What Apple's reader saw comes from the other machine (the careful reader answers nothing on this one), through the jobs' own cache: it can't be downloaded from outside.
+      - uses: actions/cache/restore@v4
+        with: { path: looks, key: "what-looks-${{ hashFiles('.github/what-lab/set/photos.json', '.github/what-lab/look.swift', '.github/what-lab/fetch.py') }}" }
+      # Not there yet: only the made papers' read-out, which is public. The app is built and photographed all the same.
+      - run: mkdir -p set && { cp looks/*.jsonl set/ || cp made/made.jsonl set/; } && cp -r made/files .github/what-lab/set/*.tsv made/bill1.jpg made/bill2.jpg made/form1.jpg made/scam1.png made/menu1.jpg made/rec[123].jpg set/
+      # Five real receipts (CORD, CC BY 4.0) for the page's picture of several at once.
+      - run: python3 -m venv v && v/bin/pip -q install pyarrow huggingface_hub pillow && v/bin/python .github/what-lab/fetch.py set/receipts receipts || true
+      - run: xcodebuild -downloadComponent MetalToolchain || true
+      # This Mac has the Xcode before 27: the two readers that need 27 are left out of this build, and only this lab's own tests are built.
+      - run: |
+          sed -i '' 's/canImport(FoundationModels)/false/' ios/HandyTools/Engines/Understand.swift ios/HandyTools/Engines/FixIt.swift
+          sed -i '' 's/ TENZY_PCC"/"/' ios/project.yml
+          find ios/HandyToolsTests -name '*.swift' ! -name 'WhatIsIt*' -delete; xcodebuild -version
+      - name: Build
+        working-directory: ios
+        run: |
+          bash "$GITHUB_WORKSPACE/.github/tools/xcodegen.sh" generate && xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj -scheme HandyTools > /dev/null
+          xcodebuild build-for-testing -project HandyTools.xcodeproj -scheme HandyTools -destination 'generic/platform=iOS Simulator' -derivedDataPath DD ARCHS=x86_64 'OTHER_SWIFT_FLAGS=$(inherited) -Xfrontend -solver-expression-time-threshold=900 -Xfrontend -solver-scope-threshold=50000000 -Xfrontend -solver-memory-threshold=2000000000' \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO -skipPackagePluginValidation -skipMacroValidation -IDEBuildingContinueBuildingAfterErrors=YES > build.log 2>&1 || true
+          python3 ../.github/tools/compile-errors.py build.log | tee ../errors.txt || true
+          grep -q "TEST BUILD SUCCEEDED" build.log
+      - name: Score
+        working-directory: ios
+        run: |
+          D=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print([x['udid'] for k in sorted(d) for x in d[k] if x['name'] in ('iPhone 17','iPhone 16','iPhone 18')][-1])")
+          TEST_RUNNER_WHATSET="$GITHUB_WORKSPACE/set" perl -e 'alarm 3900; exec @ARGV' xcodebuild test-without-building -test-timeouts-enabled YES -default-test-execution-time-allowance 1200 -maximum-test-execution-time-allowance 1500 -xctestrun $(ls DD/Build/Products/*.xctestrun | head -1) -destination "id=$D" $(sed 's/^/-only-testing:/' ../.github/what-lab/intel/tests.txt) > test.log 2>&1 || true
+          tail -c 3000 test.log > ../tail.txt; { grep -E "^SCORE\||OPEN\||SHOW\||Test Case.*(passed|failed)|error:|Executed|\*\* TEST" test.log; } > ../score.txt; tail -3 ../score.txt
+          # Where it stopped, if the app closed: the reason and the top of the stack that did it.
+          python3 - > ../crash.txt <<'P' || true
+          import glob, json, os
+          for f in sorted(glob.glob(os.path.expanduser('~/Library/Logs/DiagnosticReports/*.ips')), key=os.path.getmtime)[-3:]:
+              t = open(f).read(); j = json.loads(t[t.index('\n'):]); print(f.split('/')[-1], j.get('exception'), j.get('termination'), j.get('asi'))
+              th = j['threads'][j.get('faultingThread', 0)]; im = j['usedImages']
+              for r in th['frames'][:45]: print('  ', im[r['imageIndex']].get('name'), r.get('symbol'), (r.get('sourceFile') or ''), r.get('sourceLine') or '')
+          P
+          [ -d "$GITHUB_WORKSPACE/set/shots" ] && cp -r "$GITHUB_WORKSPACE/set/shots" ../shots || true
+      - if: always()
+        run: |
+          mkdir -p give; cp score.txt errors.txt crash.txt tail.txt give/ 2>/dev/null; [ -d shots ] && cp -r shots give/; bash .github/publish-log.sh understand-intel give || true
+          rm -rf looks set made

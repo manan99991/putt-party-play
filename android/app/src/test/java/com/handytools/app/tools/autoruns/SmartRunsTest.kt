@@ -126,4 +126,23 @@ class SmartRunsTest {
         assertEquals(3, SmartRuns.Section.entries.size)
         assertTrue(SmartRuns.Kind.entries.all { SmartRuns.Kind.of(it.id) == it })
     }
+
+    /** 21 Dec: the smaller copy is aimed well under the original, whatever the original is, so it can't come out the same size. */
+    @Test fun aSmallerVideoIsAlwaysAimedWellUnderTheOriginal() {
+        for ((bytes, secs) in listOf(3_100_000_000L to 480.0, 60_000_000L to 30.0, 26_000_000L to 60.0, 30_000_000L to 200.0)) {
+            val total = bytes * 8 / secs
+            val tries = SmartRuns.smallerBitrates(bytes, secs)
+            assertTrue("$bytes in $secs s has something to try", tries.isNotEmpty())
+            assertEquals("best looking first", tries.sortedDescending(), tries)
+            tries.forEach { assertTrue("$it of ${total.toInt()} saves at least a fifth", (it + 128_000) * secs / 8 <= bytes * 0.8) }
+        }
+        assertTrue(SmartRuns.smallerBitrates(0, 10.0).isEmpty()); assertTrue(SmartRuns.smallerBitrates(5_000_000, 0.0).isEmpty())
+    }
+    /** Opening an autorun again the same evening still looks at today. */
+    @Test fun openedByHandItAlwaysLooksAtTheLastDay() {
+        val now = 1_795_460_400_000L; val hour = 3_600_000L
+        assertEquals(now - 24 * hour, SmartRuns.openedWindow(now - 60_000, now).first)
+        assertEquals(now - 30 * hour, SmartRuns.openedWindow(now - 30 * hour, now).first)
+        assertEquals("never more than a day and a half", now - 36 * hour, SmartRuns.openedWindow(now - 90 * hour, now).first)
+    }
 }

@@ -1,0 +1,75 @@
+# Texts that may keep a health word, in every build, and why. A new one belongs here only if it is about nobody's health.
+
+# another sense of the word in another language: 'diagnostics', 'treatment' of a photo, a toast, a mood of the day
+Tuner, tones, speaker test
+Moods
+Leaf spot, a fungal or bacterial infection.
+Your to-dos as a timed plan for how you feel
+Working on your photo…
+Prost!
+Tenzy no longer sends reminders for these.
+Diagnostics
+
+# plants, stains and places: nothing about a person's health
+A sick plant
+Ease it out of the pot and look at the roots: healthy ones are firm and pale.
+Blood
+Photograph a car warning light, an appliance error code, the router, a stain, a sick plant or a laundry label, or pick it from the list. See what it means, how urgent it is, and the steps to fix it, safest first.
+
+# names a person gives a spending or shop category, and samples of a to-do
+call the dentist, pick up a parcel from the post office at 3pm, email Sam, pay rent Friday
+Take my vitamins
+Health
+Pharmacy
+Medical
+"money, debts, overwhelmed", "should I take the new job?", "call mom, pay rent, book dentist"
+
+# reading a restaurant menu: which dishes to leave out, with the staff to be asked
+Only show what fits my diet
+Read from the menu's own words — dishes can hide ingredients. With an allergy, always ask the staff.
+With an allergy, wait for a clear answer before you eat.
+Snap a menu — dishes, prices in your money, what's in each, what fits your diet.
+Your diet
+Dishes, prices in your money, what fits your diet
+Your diet and your money
+
+# jokes in the comic and meme makers
+Diet: Day One
+Just looking. Looking is zero calories.
+Diet starts Monday. Which Monday? Unclear.
+
+# saying that Tenzy is not that, or what other companies collect
+They collect very personal details like your face, fingerprint, exact location or health. Check what you can switch off.
+General information to help you read the document — not legal, medical or financial advice.
+
+# telling people who used the health tools that this version has none
+Your saved medicine list
+Medicine reminders have stopped
+This version of Tenzy doesn't send medicine reminders. Don't rely on Tenzy for your doses: set them up somewhere else today. Your list is still on this phone.
+Medicines saved in Tenzy
+Medicine reminders aren't available on Android yet
+Please use another app for your doses, so none is missed.
+A mood diary isn't available on Android yet
+Sleep sounds aren't available on Android yet
+
+# a crisis line, shown to someone who writes that they want to die
+988 Suicide & Crisis Lifeline — free, 24/7
+9-8-8 Suicide Crisis Helpline — free, 24/7
+
+# everyday sleep: a bed for a trip, a night before an exam
+How you get there and where you sleep: they set the dates and most of the cost.
+Stop in time to sleep.
+Sleep. A tired hour late at night costs more than it gives
+
+# Think it through's everyday answers: a note to work that you won't be in, what to pack for a trip or a move (nobody's health is asked about, judged or tracked)
+Hi [name], I'm unwell and won't be in today. I'll let you know about tomorrow by [time].
+Medicines in the hand luggage, with the prescription
+Keys, papers, medicines and chargers in a bag that stays with you
+
+# english-on-purpose.txt: what a model is told, a phrase to translate, a company
+You write a short, warm monthly reflection for someone's private mood diary. Speak to them as "you", like a kind friend who has noticed how their month went. Use the facts given and nothing else — never invent events, people, numbers or feelings that aren't there. Keep it to 3–5 short sentences of plain, human language. Name the one or two things that mattered most and how the month felt overall. If the month was quiet or steady, say so gently — do not manufacture drama. No bullet points, no statistics dump, no advice unless it's a soft, obvious kindness. Warm, calm, honest.
+Rewrite this in short everyday words. Keep every number, dose, date and warning exactly.
+For each numbered restaurant dish, list the ingredients it is usually made with that matter for diets and 
+Diet: %@\nMenu:\n%@
+Where is the nearest pharmacy?
+Planet Fitness

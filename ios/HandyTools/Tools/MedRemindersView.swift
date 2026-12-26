@@ -15,10 +15,24 @@ import EventKitUI
 struct MedRemindersView: View {
     @ObservedObject private var store = MedStore.shared
     @State private var editing: Med?
+    /// A medicine label handed over from the file page: the new medicine opens reading it.
+    @State private var label: UIImage?
     @State private var blocked = false
     @State private var history = false
     @State private var early: (med: Med, why: String)?
     @State private var timing: MedReport.Dose?
+
+    // In parts: GitHub's Macs gave up type-checking these inside the view (25 Dec).
+    private var laterFromText: String {
+        guard let d = store.laterFrom else { return "—" }
+        let day: String = d.formatted(Date.FormatStyle(locale: Localizer.shared.locale).weekday(.abbreviated))
+        return day + " " + d.saidTime
+    }
+    private var laterNote: String {
+        let head: String = L("iPhone keeps only 64 alerts for an app. Every alert rings at the exact time; the later ones are added each time Tenzy opens.")
+        if store.laterNames.isEmpty { return head }
+        return head + " " + L("Next without an alert:") + " " + store.laterNames.joined(separator: ", ") + "."
+    }
 
     var body: some View {
         ToolPage(title: "Medicine Reminders",
@@ -37,9 +51,9 @@ struct MedRemindersView: View {
                 CareCard(store: store)
                 if store.droppedAlerts > 0 {
                     VStack(alignment: .leading, spacing: 4) {
-                        Label(String(format: L("Doses from %@ on won't alert until you open Tenzy."), store.laterFrom.map { "\($0.formatted(Date.FormatStyle(locale: Localizer.shared.locale).weekday(.abbreviated))) \($0.saidTime)" } ?? "—"), systemImage: "exclamationmark.triangle.fill")
+                        Label(String(format: L("Doses from %@ on won't alert until you open Tenzy."), laterFromText), systemImage: "exclamationmark.triangle.fill")
                             .font(HandyFont.bodyStrong).foregroundStyle(HandyColor.danger).fixedSize(horizontal: false, vertical: true)
-                        Text(L("iPhone keeps only 64 alerts for an app. Every alert rings at the exact time; the later ones are added each time Tenzy opens.") + (store.laterNames.isEmpty ? "" : " " + L("Next without an alert:") + " " + store.laterNames.joined(separator: ", ") + "."))
+                        Text(laterNote)
                             .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
                     }
                     .accessibilityElement(children: .combine).accessibilityIdentifier("med-later")
@@ -51,7 +65,7 @@ struct MedRemindersView: View {
             .padding(.vertical, HandySpacing.s12)
         }
         .sheet(item: $editing) { m in
-            MedEditor(med: m, isNew: !store.meds.contains { $0.id == m.id }) { saved in
+            MedEditor(med: m, isNew: !store.meds.contains { $0.id == m.id }, label: label) { saved in
                 store.save(saved); editing = nil; askPermission()
             } onDelete: { gone in
                 store.delete(gone); editing = nil
@@ -64,6 +78,8 @@ struct MedRemindersView: View {
             Button(L("Not now"), role: .cancel) { early = nil }
         } message: { Text(L("Tenzy only counts what you typed in. If you're unsure, ask your doctor or pharmacist.")) }
         .onChange(of: blocked) { _, off in resumeIfAllowed(off) }
+        .handoffEach("medreminder") { label = $0; editing = Med() }
+        .onChange(of: editing == nil) { _, closed in if closed { label = nil } }
         .onAppear {
             checkBlocked(); store.addSampleIfEmpty()
             // UI tests: the card a tapped alert opens, for the first medicine (-medfocus).
@@ -381,13 +397,15 @@ struct MedEditor: View {
         (.everyDays, "Every few days"), (.everyWeeks, "Every few weeks"), (.everyMonths, "Every few months"),
         (.monthDay, "Same date each month"), (.cycle, "Days on, days off"), (.once, "Just once"), (.asNeeded, "When I need it")]
 
-    init(med: Med, isNew: Bool, onSave: @escaping (Med) -> Void, onDelete: @escaping (Med) -> Void, onCancel: @escaping () -> Void) {
+    /// The label's photo it was opened with, read once.
+    private let label: UIImage?
+    init(med: Med, isNew: Bool, label: UIImage? = nil, onSave: @escaping (Med) -> Void, onDelete: @escaping (Med) -> Void, onCancel: @escaping () -> Void) {
         let split = MedNames.splitDose(med.dose)
         _amount = State(initialValue: split?.amount ?? "")
         _unit = State(initialValue: split.map { $0.unit.isEmpty ? (med.form.map(MedNames.unit(forForm:)) ?? "tablet") : $0.unit } ?? (med.form.map(MedNames.unit(forForm:)) ?? "tablet"))
         _freeDose = State(initialValue: split == nil ? med.dose : "")
         _med = State(initialValue: med)
-        self.isNew = isNew; self.onSave = onSave; self.onDelete = onDelete; self.onCancel = onCancel
+        self.label = label; self.isNew = isNew; self.onSave = onSave; self.onDelete = onDelete; self.onCancel = onCancel
         _hasEnd = State(initialValue: med.end != nil)
         _hasFollowUp = State(initialValue: med.followUp != nil)
     }
@@ -541,7 +559,7 @@ struct MedEditor: View {
                 }
             }
             .navigationTitle(isNew ? L("Add medicine") : med.name)
-            .onAppear { if asIs == nil { asIs = med } }
+            .onAppear { if asIs == nil { asIs = med; if let label { Task { await readLabel(label) } } } }
             .asksBeforeLeaving(asIs != nil && asIs != med, change: med.name, with: leaving) { onCancel() }
             .navigationBarTitleDisplayMode(.inline)
             .onChange(of: med.pattern) { _, p in defaults(for: p) }

@@ -1,0 +1,459 @@
+@ bill1 restaurant-bill roll en flat billsplit
+# THE COPPER POT
+> 214 Mill Street, Aurora
+Table 12 | Guests 4
+Server: Dana | 3 Dec 2026 19:42
+---
+2 House Burger | 25.00
+1 Grilled Salmon | 18.50
+1 Caesar Salad | 9.75
+3 Lemonade | 10.50
+---
+Subtotal | 63.75
+Sales Tax 8.25% | 5.26
+Total | $69.01
+> Suggested tip 18% 11.48  20% 12.75
+> Thank you! Come again
+@ bill2 restaurant-bill roll es crooked billsplit
+# TABERNA EL OLIVO
+> C/ Mayor 18, Sevilla
+Mesa 7 | Camarero: Luis
+12/11/2026 | 21:35
+2 Croquetas | 17,00
+1 Pulpo a la gallega | 18,50
+1 Botella Rioja | 22,00
+4 Pan | 6,00
+Base imponible | 57,73
+IVA 10% | 5,77
+TOTAL | 63,50 €
+> Gracias por su visita
+@ bill3 restaurant-bill roll fr dark billsplit
+# Chez Margot
+> 9 rue des Lilas, Lyon
+Table 4 | Couverts 2
+2 Menu du jour | 38,00
+1 Carafe vin rouge | 12,50
+2 Café | 5,00
+Total TTC | 55,50 EUR
+dont TVA 10% | 5,05
+Service compris
+> Merci et à bientôt
+@! bill4 restaurant-bill roll en blur billsplit
+> Guest Check
+# Blue Heron Grill
+Tbl 31 | Chk 8842
+Svr: Marcus | Gst 3
+1 Fish Tacos | 14.00
+1 Ribeye 12oz | 32.00
+1 Kids Pasta | 8.00
+2 IPA Draft | 15.00
+Food | 54.00
+Bev | 15.00
+Tax | 5.52
+Amount Due | 74.52
+Tip ________
+Total ________
+@! bill5 restaurant-bill roll de crooked billsplit
+# Gasthaus Zum Löwen
+> Marktplatz 3, Freiburg
+Tisch 9 | Bedienung: Anna
+2x Schnitzel Wiener Art | 33,80
+1x Käsespätzle | 13,90
+3x Pils 0,5l | 14,70
+Summe | 62,40 €
+inkl. 19% MwSt | 9,96
+> Es bediente Sie Anna
+> Vielen Dank für Ihren Besuch
+@! bill6 restaurant-bill roll ja flat billsplit
+# 居酒屋 さくら
+> 東京都中野区中野3-12-4
+テーブル 5 | 3名様
+2026/12/05 | 20:18
+生ビール x3 | ¥1,740
+焼き鳥盛り合わせ | ¥1,280
+刺身五点盛り | ¥2,200
+お通し x3 | ¥1,200
+小計 | ¥6,420
+消費税 10% | ¥642
+合計 | ¥7,062
+> ご来店ありがとうございました
+@ rec1 receipt roll en flat receipt-run,warranty
+# PINE HARDWARE
+> Store #0412  Tel 555-0142
+12/02/2026 14:22 | Reg 03
+CORDLESS DRILL 18V | 89.99
+WOOD SCREWS 50CT | 6.49
+SANDPAPER 5PK | 4.99
+SUBTOTAL | 101.47
+TAX 7.5% | 7.61
+TOTAL | 109.08
+VISA ****4821 | 109.08
+> RETURNS WITHIN 30 DAYS WITH RECEIPT
+@ rec2 receipt roll it dark receipt-run,warranty
+# SUPERMERCATO AURORA
+> Via Roma 44, Torino
+LATTE FRESCO 1L | 1,69
+PANE INTEGRALE | 2,35
+MELE GOLDEN KG | 2,98
+DETERSIVO PIATTI | 1,89
+SUBTOTALE | 8,91
+TOTALE EURO | 8,91
+CONTANTE | 10,00
+RESTO | 1,09
+> DOCUMENTO COMMERCIALE
+@ rec3 receipt roll en crooked receipt-run,warranty
+# GreenLeaf Market
+BANANAS 1.2 LB | 0.71
+GREEK YOGURT | 5.29
+CHICKEN BREAST | 11.84
+OLIVE OIL 500ML | 8.99
+EGGS LARGE 12 | 3.49
+TOTAL | 30.32
+DEBIT TEND | 30.32
+CHANGE DUE | 0.00
+# ITEMS SOLD 5
+@ rec4 receipt shot en flat receipt-run,warranty
+# Order receipt
+Northwind Shoes
+Order #NW-20391
+Trail Runner, size 10 | $94.00
+Wool socks (2) | $18.00
+Shipping | $6.50
+Tax | $8.96
+Total paid | $127.46
+Paid with Mastercard ending 0093
+@! rec5 receipt roll pt blur receipt-run,warranty
+# FARMÁCIA CENTRAL
+> Av. Paulista 900, São Paulo
+CNPJ 12.345.678/0001-90
+SHAMPOO 400ML | 18,90
+ESCOVA DENTAL | 9,50
+PROTETOR SOLAR FPS50 | 54,90
+SUBTOTAL | 83,30
+DESCONTO | -5,00
+TOTAL R$ | 78,30
+CARTAO CREDITO | 78,30
+> CUPOM FISCAL ELETRONICO
+@! rec6 receipt roll en dark receipt-run,warranty
+> WELCOME TO
+# FUELSTOP 88
+Pump 06 | Regular
+Gallons | 11.204
+Price/Gal | $3.299
+Fuel Sale | $36.96
+TOTAL | $36.96
+MASTERCARD xxxx7710
+Auth 004412
+> Thank you drive safely
+@! rec7 receipt roll zh crooked receipt-run,warranty
+# 永和超市
+> 上海市徐汇区天平路88号
+2026-12-06 18:03 | 收银员 07
+牛奶 1L | 12.80
+鸡蛋 10枚 | 15.90
+大米 5kg | 42.00
+洗衣液 | 29.90
+合计 | 100.60
+微信支付 | 100.60
+> 谢谢惠顾 请保留小票
+@ util1 bill a4 en flat sorted
+# NorthStar Energy
+Account number 4410-228-91 | Statement date Nov 28, 2026
+Service address: 18 Birch Lane
+## Your electricity bill
+Billing period Oct 27 - Nov 26
+Meter reading | 48,220 kWh to 48,871 kWh
+Usage | 651 kWh
+Energy charge | $78.12
+Delivery charge | $31.40
+Taxes and fees | $7.94
+Amount due | $117.46
+Payment due date | Dec 18, 2026
+Pay online, by phone, or return the slip below with your check.
+@ util2 bill a4 es crooked sorted
+# Aguas del Valle S.A.
+Factura de agua | Nº contrato 88210
+Periodo de facturación 01/10/2026 - 30/11/2026
+Lectura anterior 512 m3 | Lectura actual 538 m3
+Consumo 26 m3
+Cuota fija | 14,20 €
+Consumo de agua | 32,76 €
+Alcantarillado | 9,10 €
+IVA 10% | 5,61 €
+Importe total | 61,67 €
+Fecha de vencimiento | 20/12/2026
+Domiciliación bancaria
+@ util3 bill a4 en dark sorted
+# ClearWave Internet
+Hi Jordan, here is your December bill
+Account 77120093 | Bill date 12/01/2026
+Fiber 500 plan | $65.00
+Wi-Fi equipment | $10.00
+Autopay discount | -$5.00
+Regulatory fees | $3.18
+Total due by December 20 | $73.18
+Previous balance | $73.18
+Payment received - thank you | -$73.18
+Questions? Call 555-0188
+@! util4 bill a4 de flat sorted
+# Stadtwerke Mittelstadt
+Ihre Stromrechnung | Kundennummer 5502 118
+Abrechnungszeitraum 01.12.2025 - 30.11.2026
+Zählernummer 1EMH00 7731
+Verbrauch | 2.840 kWh
+Arbeitspreis | 903,12 €
+Grundpreis | 142,80 €
+Bereits gezahlte Abschläge | -960,00 €
+Nachzahlung | 85,92 €
+Bitte überweisen Sie den Betrag bis zum 21.12.2026
+Neuer monatlicher Abschlag 88,00 €
+@! util5 bill a4 en blur sorted
+# Lakeshore Water District
+Customer no. 30-1187 | Due 01/05/2027
+Water used this period: 4,200 gallons
+Water | 22.40
+Sewer | 31.15
+Storm water fee | 6.00
+Current charges | 59.55
+Past due | 0.00
+Please pay this amount | $59.55
+Detach and return this portion with your payment
+Late fee of 1.5% applies after the due date
+@ inv1 invoice a4 en flat sorted,receipt-run
+# INVOICE
+Harlow Design Studio | Invoice no. 1048
+Bill to: Fenwick & Co | Date: Nov 20, 2026
+Terms: Net 30 | Due: Dec 20, 2026
+Description | Qty | Rate | Amount
+Brand identity design | 1 | 1,800.00 | 1,800.00
+Website banners | 4 | 120.00 | 480.00
+Subtotal | 2,280.00
+Sales tax 0% | 0.00
+Balance due | $2,280.00
+Please make checks payable to Harlow Design Studio
+Bank transfer: routing 000000000 account 00000000
+@ inv2 invoice a4 de crooked sorted,receipt-run
+# Rechnung
+Malerbetrieb Krause GmbH | Rechnungsnummer 2026-311
+An: Familie Vogt | Rechnungsdatum 02.12.2026
+Pos | Leistung | Menge | Einzelpreis | Gesamt
+1 | Wände streichen | 42 m2 | 11,50 | 483,00
+2 | Material pauschal | 1 | 95,00 | 95,00
+Nettobetrag | 578,00 €
+zzgl. 19% USt | 109,82 €
+Rechnungsbetrag | 687,82 €
+Zahlbar innerhalb von 14 Tagen ohne Abzug
+IBAN DE00 0000 0000 0000 0000 00
+@! inv3 invoice a4 fr flat sorted,receipt-run
+# FACTURE N° F-2291
+Plomberie Dubois SARL | SIRET 000 000 000 00000
+Client : Mme Perrin | Date : 28/11/2026
+Désignation | Qté | PU HT | Total HT
+Remplacement chauffe-eau | 1 | 640,00 | 640,00
+Main d'oeuvre | 5 h | 48,00 | 240,00
+Total HT | 880,00 €
+TVA 10% | 88,00 €
+Net à payer | 968,00 €
+Règlement à réception de facture
+@! inv4 invoice a4 en dark sorted,receipt-run
+Bright Sparks Electrical Ltd
+Tax Invoice | INV-0577
+Customer: R. Osei | Issued 1 December 2026
+Rewire kitchen sockets | 3 hrs @ 55.00 | 165.00
+Consumer unit | 1 | 210.00
+Net | 375.00
+VAT 20% | 75.00
+Total to pay | £450.00
+Payment within 14 days of invoice date. Sort code 00-00-00
+@ stat1 statement a4 en flat subfinder,sorted
+# First Prairie Bank
+Checking account statement | Nov 1 - Nov 30, 2026
+Beginning balance | $2,140.77
+Date | Description | Withdrawals | Deposits | Balance
+11/02 | PAYROLL DIRECT DEP |  | 1,950.00 | 4,090.77
+11/03 | STREAMLY VIDEO | 15.99 |  | 4,074.78
+11/05 | GREENLEAF MARKET | 64.20 |  | 4,010.58
+11/09 | RENT OAKVIEW APTS | 1,450.00 |  | 2,560.58
+11/14 | CLOUDBOX STORAGE | 2.99 |  | 2,557.59
+11/16 | PAYROLL DIRECT DEP |  | 1,950.00 | 4,507.59
+Ending balance | $4,507.59
+@ stat2 statement a4 en crooked subfinder,sorted
+# Summit Rewards Card
+Statement closing date 11/24/2026 | Account ending 0021
+Previous balance | $412.09
+Payments and credits | -$412.09
+Purchases | $388.41
+New balance | $388.41
+Minimum payment due | $35.00
+Payment due date | 12/19/2026
+Credit limit $8,000 | Available credit $7,611
+Transactions
+Nov 02 | RIDEGO TRIP | 18.40
+Nov 06 | TUNEBOX PREMIUM | 10.99
+Nov 11 | HARBOR CAFE | 22.75
+Nov 20 | NORTHWIND SHOES | 127.46
+@! stat3 statement a4 es flat subfinder,sorted
+# Banco del Sur
+Extracto de cuenta corriente | Noviembre 2026
+Saldo inicial | 1.204,33
+Fecha | Concepto | Importe | Saldo
+02/11 | NOMINA EMPRESA | 1.620,00 | 2.824,33
+04/11 | RECIBO LUZ | -58,40 | 2.765,93
+07/11 | SUPERMERCADO SOL | -73,12 | 2.692,81
+12/11 | ALQUILER | -750,00 | 1.942,81
+21/11 | TRANSFERENCIA ENVIADA | -120,00 | 1.822,81
+Saldo final | 1.822,81
+@! stat4 statement shot en flat subfinder,sorted
+# Everyday Checking
+Available balance
+## $1,316.20
+Recent transactions
+Today
+Corner Bakery | -$8.45
+Yesterday
+Metro Transit | -$2.75
+Dec 21
+Payroll | +$1,204.00
+Dec 20
+Streamly Video | -$15.99
+City Gym | -$29.00
+@ exp1 expense-sheet a4 en flat datagrab
+# Trip expenses - October
+Date | Category | Notes | Amount
+Oct 3 | Hotel | 2 nights | 318.00
+Oct 3 | Taxi | Airport | 42.50
+Oct 4 | Meals | Client lunch | 67.80
+Oct 5 | Parking | Garage | 24.00
+Oct 5 | Meals | Dinner | 39.15
+Total |  |  | 491.45
+@ exp2 expense-sheet a4 fr crooked datagrab
+# Budget du mois
+Poste | Prévu | Réel | Écart
+Loyer | 820 | 820 | 0
+Courses | 400 | 436 | -36
+Transport | 90 | 84 | 6
+Loisirs | 120 | 155 | -35
+Épargne | 200 | 150 | 50
+Total | 1630 | 1645 | -15
+@ exp3 expense-sheet sheet en flat datagrab
+Item | Qty | Unit price | Total
+Folding chair | 40 | 12.00 | 480.00
+Table 6 ft | 8 | 45.00 | 360.00
+String lights | 12 | 9.50 | 114.00
+Tent rental | 1 | 650.00 | 650.00
+@! exp4 expense-sheet sheet en crooked datagrab
+Name | Jan | Feb | Mar | Q1
+North | 120 | 134 | 151 | 405
+South | 98 | 101 | 97 | 296
+East | 143 | 139 | 160 | 442
+West | 87 | 95 | 102 | 284
+@! exp5 expense-sheet a4 de dark datagrab
+# Reisekostenabrechnung
+Datum | Beleg | Kategorie | Betrag
+04.11. | 1 | Bahnfahrt | 89,90
+04.11. | 2 | Übernachtung | 112,00
+05.11. | 3 | Verpflegung | 28,00
+05.11. | 4 | Taxi | 17,60
+Summe |  |  | 247,50
+@ form1 form a4 en flat scan,pdfform,pdfsign
+# School Trip Permission Form
+Student name: ______________________
+Class: __________ | Date of birth: ___/___/____
+Parent or guardian: ______________________
+Emergency phone: ______________________
+Allergies: ______________________
+I give permission for my child to attend the trip.
+[ ] Yes   [ ] No
+Signature: __________________ | Date: __________
+@ form2 form a4 es crooked scan,pdfform,pdfsign
+# Solicitud de inscripción
+Nombre y apellidos: ______________________
+Dirección: ______________________
+Teléfono: ______________ | Correo: ______________
+Fecha de nacimiento: ____/____/______
+Marque una casilla: [ ] Mañana [ ] Tarde
+Firma del solicitante: __________________
+@! form3 form a4 en dark scan,pdfform,pdfsign
+# New Patient Information
+Please print clearly in black ink
+Last name ____________ First name ____________
+Address ______________________________
+Insurance company ______________________
+Do you smoke? [ ] Yes [ ] No
+Current medications ______________________
+Patient signature ________________ Date ________
+@! form4 form a4 de flat scan,pdfform,pdfsign
+# Anmeldung zum Sportverein
+Name, Vorname: ______________________
+Geburtsdatum: ______________
+Straße, Hausnummer: ______________________
+PLZ, Ort: ______________________
+Abteilung ankreuzen: [ ] Fußball [ ] Turnen [ ] Schwimmen
+Ort, Datum: ____________ Unterschrift: ______________
+@ con1 contract a4 en flat terms
+# RESIDENTIAL LEASE AGREEMENT
+This Agreement is made on December 1, 2026 between Oakview Properties LLC ("Landlord") and the undersigned ("Tenant").
+1. Term. The lease begins January 1, 2027 and ends December 31, 2027.
+2. Rent. Tenant shall pay $1,450 per month, due on the first day of each month.
+3. Security Deposit. Tenant shall deposit $1,450, refundable subject to the condition of the premises.
+4. Termination. Either party may terminate this Agreement with sixty (60) days written notice.
+5. Governing Law. This Agreement is governed by the laws of the State of Illinois.
+IN WITNESS WHEREOF the parties have executed this Agreement.
+@ con2 contract shot en flat terms
+# Terms of Service
+Last updated: December 4, 2026
+By creating an account you agree to these Terms and to our Privacy Policy.
+Your subscription renews automatically unless you cancel at least 24 hours before the end of the period.
+We may change these Terms at any time. Continued use means you accept the changes.
+You agree to resolve disputes through binding arbitration and waive any right to a class action.
+To the fullest extent permitted by law, we are not liable for indirect damages.
+@! con3 contract a4 fr flat terms
+# CONTRAT DE PRESTATION DE SERVICES
+Entre les soussignés : la société Atelier Nord, ci-après « le Prestataire », et Mme Claire Aubert, ci-après « le Client ».
+Article 1 - Objet. Le présent contrat a pour objet la rénovation de la cuisine.
+Article 2 - Durée. Le contrat prend effet à la date de signature.
+Article 3 - Prix. Le Client s'engage à verser un acompte de 30 %.
+Article 4 - Résiliation. Chaque partie peut résilier le contrat avec un préavis de trente jours.
+Fait en deux exemplaires originaux.
+@! con4 contract a4 en crooked terms
+# NON-DISCLOSURE AGREEMENT
+The Receiving Party shall hold all Confidential Information in strict confidence and shall not disclose it to any third party.
+Confidential Information does not include information that is or becomes publicly known.
+The obligations of this Agreement shall survive for a period of three (3) years.
+Neither party may assign this Agreement without prior written consent.
+If any provision is held unenforceable, the remaining provisions shall remain in effect.
+@ let1 letter a4 en flat scan,translate,photo-words
+Maple Ridge School District
+14 Learning Way
+November 30, 2026
+Dear Ms. Alvarez,
+We are pleased to let you know that your daughter has been selected for the spring music program. Rehearsals begin in February and run twice a week after school.
+Please reply by January 10 so we can hold her place. If you have any questions, call the office any weekday morning.
+Sincerely,
+Helen Brooks
+Principal
+@ let2 letter a4 fr crooked scan,translate,photo-words
+Mairie de Valmont
+Service de l'urbanisme
+Le 24 novembre 2026
+Madame, Monsieur,
+Nous vous informons que des travaux de voirie auront lieu dans votre rue du 4 au 15 janvier. Le stationnement sera interdit pendant cette période.
+Nous vous prions de bien vouloir nous excuser pour la gêne occasionnée.
+Veuillez agréer, Madame, Monsieur, l'expression de nos salutations distinguées.
+Le Maire
+@! let3 letter a4 de dark scan,translate,photo-words
+Hausverwaltung Berger
+Freiburg, den 1. Dezember 2026
+Sehr geehrte Frau Neumann,
+hiermit teilen wir Ihnen mit, dass die Heizungsanlage am 9. Dezember gewartet wird. Bitte sorgen Sie dafür, dass der Techniker zwischen 8 und 12 Uhr Zugang zur Wohnung hat.
+Für Rückfragen stehen wir Ihnen gerne zur Verfügung.
+Mit freundlichen Grüßen
+K. Berger
+@! let4 letter a4 en flat scan,translate,photo-words
+Riverside Heart Clinic
+December 2, 2026
+Re: Your recent visit
+Dear Mr. Tran,
+Thank you for coming to see us last week. Your test results are normal and no further treatment is needed at this time. We recommend a routine check in twelve months.
+Kind regards,
+Dr. Amira Said

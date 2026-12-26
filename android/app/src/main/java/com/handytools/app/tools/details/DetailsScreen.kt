@@ -104,16 +104,13 @@ fun DetailsScreen() {
             return@PowerToolPage
         }
         // The ask
-        Text(t("Ask a friend or contact for their birthday, number and more. They fill in only what they want; nothing is stored online."),
-            color = Handy.palette.textSecondary, fontSize = 14.sp)
-        Spacer(Modifier.height(10.dp))
         OutlinedTextField(to, { to = it }, label = { Text(t("Their name (optional)")) }, singleLine = true, modifier = Modifier.fillMaxWidth())
         OutlinedTextField(from, { from = it }, label = { Text(t("Your name")) }, singleLine = true, modifier = Modifier.fillMaxWidth().padding(top = 6.dp))
         Text(t("Ask for"), fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 12.dp, bottom = 6.dp))
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             DetailsAsk.fields.forEach { (k, label) -> HChip(t(label), selected = k in picked) { picked = if (k in picked) picked - k else picked + k } }
         }
-        Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        com.handytools.app.ui.ChipFlow(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             HChip(t("Personal"), selected = !work) { work = false }
             HChip(t("Work"), selected = work) { work = true }
         }

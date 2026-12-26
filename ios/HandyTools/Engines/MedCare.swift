@@ -128,7 +128,7 @@ enum MedCare {
         guard let raw = packed?.prefix(while: { !$0.isWhitespace }) else { return nil }
         var b64 = String(raw)
         if url { b64 = b64.replacingOccurrences(of: "-", with: "+").replacingOccurrences(of: "_", with: "/"); while b64.count % 4 != 0 { b64 += "=" } }
-        guard let d = Data(base64Encoded: b64), let meds = try? JSONDecoder().decode([Med].self, from: d), !meds.isEmpty, meds.count <= 40 else { return nil }
+        guard let d = Data(base64Encoded: b64), let meds = try? SafeList.decode([Med].self, from: d, aside: nil), !meds.isEmpty, meds.count <= 40 else { return nil }
         return meds.map { var m = $0; m.id = UUID(); m.paused = false; m.added = nil; return m }
     }
 

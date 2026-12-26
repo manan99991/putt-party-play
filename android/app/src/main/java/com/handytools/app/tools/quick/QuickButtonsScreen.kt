@@ -1,6 +1,5 @@
 package com.handytools.app.tools.quick
 
-import android.app.Activity
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -14,6 +13,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AddLink
 import androidx.compose.material.icons.filled.Cameraswitch
 import androidx.compose.material.icons.filled.FlashlightOn
 import androidx.compose.material.icons.filled.PhotoCamera
@@ -35,9 +35,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import com.handytools.app.ads.BannerAd
-import com.handytools.app.ads.Interstitials
 import com.handytools.app.ui.ToolHeader
 import com.handytools.app.ui.PowerToolPage
 import com.handytools.app.ui.HPrimaryButton
@@ -56,6 +55,7 @@ import com.handytools.app.ui.HandyTokens
 @Composable
 fun QuickButtonsScreen() {
     val ctx = LocalContext.current
+    val openTool = com.handytools.app.LocalOpenTool.current
     var torch by remember { mutableStateOf(QuickActions.torchOn) }
     val maxLevel = remember { QuickActions.flashlightMaxLevel(ctx) }
     var level by remember { mutableFloatStateOf(maxLevel.toFloat()) }
@@ -67,13 +67,13 @@ fun QuickButtonsScreen() {
         }
         Spacer(Modifier.height(12.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Big("Camera", Icons.Default.PhotoCamera, modifier = Modifier.weight(1f)) { QuickActions.openCamera(ctx); Interstitials.showIfReady(ctx as Activity) }
+            Big("Camera", Icons.Default.PhotoCamera, modifier = Modifier.weight(1f)) { QuickActions.openCamera(ctx) }
             Big("Video", Icons.Default.Videocam, modifier = Modifier.weight(1f)) { QuickActions.openVideo(ctx) }
         }
         Spacer(Modifier.height(12.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Big("Selfie", Icons.Default.Cameraswitch, modifier = Modifier.weight(1f)) { QuickActions.openSelfie(ctx) }
-            Spacer(Modifier.weight(1f))
+            Big(com.handytools.app.I18n.t("Web page"), Icons.Default.AddLink, modifier = Modifier.weight(1f).testTag("quick-web")) { openTool?.invoke("shortcut") }
         }
         if (maxLevel > 1) {
             Spacer(Modifier.height(12.dp))
@@ -81,7 +81,7 @@ fun QuickButtonsScreen() {
                 QuickActions.setFlashlightLevel(ctx, level.toInt()); torch = true
             }
         }
-        LimitNote("Hotspot: Android doesn't let apps flip it directly anymore, so this jumps straight to the toggle.")
+        LimitNote("Hotspot opens the phone's own switch.")
     }
 }
 
@@ -95,8 +95,8 @@ private fun Big(label: String, icon: ImageVector, active: Boolean = false, modif
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
         Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.SpaceBetween) {
-            Icon(icon, null, Modifier.height(32.dp), tint = if (active) androidx.compose.ui.graphics.Color.White else HandyColors.Accent)
-            Text(label, style = MaterialTheme.typography.titleMedium, color = if (active) androidx.compose.ui.graphics.Color.White else MaterialTheme.colorScheme.onSurface)
+            Icon(icon, null, Modifier.height(32.dp), tint = if (active) HandyColors.OnAccent else HandyColors.Accent)
+            Text(com.handytools.app.I18n.t(label), style = MaterialTheme.typography.titleMedium, color = if (active) HandyColors.OnAccent else MaterialTheme.colorScheme.onSurface)
         }
     }
 }

@@ -29,7 +29,7 @@ object ShrinkReminder {
     /** Fire now? On, past the limit, and not in the last 20 hours. Pure. */
     fun shouldFire(on: Boolean, count: Int, limit: Int, lastFired: Long, now: Long) = on && count >= limit && now - lastFired >= 20 * 3_600_000L
 
-    fun message(count: Int, limit: Int) = "You have $count videos over 1 GB" to "That's past your $limit. Tap to shrink them without losing quality — you choose which to keep."
+    fun message(count: Int, limit: Int) = com.handytools.app.I18n.f("You have %@ videos over 1 GB", count) to com.handytools.app.I18n.f("That's past your %@. Tap to shrink them without losing quality — you choose which to keep.", limit)
 
     fun check(ctx: Context, now: Long = System.currentTimeMillis()) {
         if (!on(ctx)) return
@@ -46,7 +46,7 @@ object ShrinkReminder {
         nm.createNotificationChannel(NotificationChannel(CHANNEL, I18n.t("Shrink Videos"), NotificationManager.IMPORTANCE_DEFAULT))
         val (title, body) = message(count, limit)
         val open = PendingIntent.getActivity(ctx, "shrink".hashCode(),
-            Intent(ctx, MainActivity::class.java).putExtra("route", "shrinkvideos").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),
+            Intent(ctx, MainActivity::class.java).putExtra("route", "shrinkvideos").putExtra("findBig", true).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         val n = NotificationCompat.Builder(ctx, CHANNEL).setSmallIcon(R.drawable.ic_notif)
             .setContentTitle((if (test) "Test · " else "") + title).setContentText(body)

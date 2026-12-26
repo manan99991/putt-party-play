@@ -138,7 +138,7 @@ enum VideoEngine {
         let bps = videoBps ?? min(16_000_000, max(1_500_000, outW * outH * 4))
 
         let out = tempURL("mp4")
-        guard let reader = try? AVAssetReader(asset: asset),
+        guard let reader = try? Guarded.reader(asset: asset),
               let writer = try? AVAssetWriter(outputURL: out, fileType: .mp4) else { return nil }
 
         let vOut = AVAssetReaderTrackOutput(track: vTrack, outputSettings: [

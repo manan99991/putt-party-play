@@ -34,6 +34,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -46,7 +47,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
-import com.handytools.app.ads.BannerAd
 import com.handytools.app.ui.Handy
 import com.handytools.app.ui.HandyColors
 import com.handytools.app.ui.HandyHaptics
@@ -59,7 +59,8 @@ import kotlin.math.roundToInt
 private const val PREFS = "parked_spot"
 
 /**
- * Where'd I Park. Drops a GPS pin where you leave the car (plus an optional note like a level or
+ * The one page for parking: Home, the launcher and GPS Dashboard's Find my car all open it, and a spot saved from any of them is
+ * the same spot. Drops a GPS pin where you leave the car (plus an optional note like a level or
  * row), then walks you back: live distance and a compass arrow that points at the spot as you
  * turn. Pin is stored locally in SharedPreferences — nothing leaves the phone. Degrades cleanly
  * if location is off or permission is denied: it says what to do instead of showing a dead screen.
@@ -163,14 +164,14 @@ fun ParkedScreen() {
                 Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                     Box(Modifier.size(140.dp), contentAlignment = Alignment.Center) {
                         Icon(
-                            Icons.Filled.Navigation, contentDescription = "Direction to car",
+                            Icons.Filled.Navigation, contentDescription = com.handytools.app.I18n.t("Direction to car"),
                             tint = HandyColors.Accent,
                             modifier = Modifier.size(120.dp).rotate(if (distM.isNaN()) 0f else arrowDeg)
                         )
                     }
                     Spacer(Modifier.size(12.dp))
                     Text(
-                        if (distM.isNaN()) "Finding you…" else formatDistance(distM),
+                        if (distM.isNaN()) com.handytools.app.I18n.t("Finding you…") else formatDistance(distM),
                         fontSize = 40.sp, fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onBackground
                     )
@@ -187,8 +188,7 @@ fun ParkedScreen() {
                         )
                     }
                     Text(
-                        if (distM.isNaN()) "Getting a GPS fix — step outside if it's slow."
-                        else "to your parking pin",
+                        com.handytools.app.I18n.t(if (distM.isNaN()) "Getting a GPS fix — step outside if it's slow." else "to your parking pin"),
                         color = Handy.palette.textSecondary, fontSize = 13.sp
                     )
                 }
@@ -199,10 +199,6 @@ fun ParkedScreen() {
                     HandyHaptics.light(ctx)
                 }
             } else {
-                Text(
-                    com.handytools.app.I18n.t("Park, then tap below to save this spot. Add a note if the lot has levels or rows."),
-                    color = Handy.palette.textSecondary
-                )
                 Spacer(Modifier.size(16.dp))
                 OutlinedTextField(
                     value = note, onValueChange = { note = it },
@@ -223,12 +219,14 @@ fun ParkedScreen() {
                         HandyHaptics.success(ctx)
                     }
                 }
-                if (here == null) {
-                    Spacer(Modifier.size(8.dp))
-                    Text(com.handytools.app.I18n.t("Getting a GPS fix… step outside if it's slow."), color = Handy.palette.textSecondary, fontSize = 13.sp)
-                }
+                // 26 Dec (bug hunt): the line keeps its room once the fix comes (or goes after turning the phone), so the page never jumps.
+                Spacer(Modifier.size(8.dp))
+                Text(com.handytools.app.I18n.t("Getting a GPS fix… step outside if it's slow."), color = if (here == null) Handy.palette.textSecondary else androidx.compose.ui.graphics.Color.Transparent, fontSize = 13.sp,
+                    modifier = if (here != null) Modifier.clearAndSetSemantics { } else Modifier)
             }
         }
+        Spacer(Modifier.size(20.dp))
+        com.handytools.app.tools.power.MeterCard()
     }
 }
 

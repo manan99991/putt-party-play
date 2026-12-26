@@ -54,6 +54,8 @@ enum FileSpace {
 
     /// Why the last item got no copy, said on the page.
     nonisolated(unsafe) static var why = ""
+    /// The same reason, kept by file, for Free up gigabytes' rows.
+    nonisolated(unsafe) static var whyFor: [String: String] = [:]
 
     /// A checked smaller copy in a folder of its own, or nil (and `why`). Old files are never shrunk, only shown.
     static func shrink(_ it: Item, roots: [URL], progress: ((Double) -> Void)? = nil) async -> Made? {
@@ -75,8 +77,8 @@ enum FileSpace {
             guard match >= VideoStrength.same.floor else { why = "The copy looked different."; return nil }
             made = dest.appendingPathExtension("mov"); try? FileManager.default.moveItem(at: u, to: made!); note = SmallerVideo.sound == "AAC" ? "Same picture · sound written again" : "Same picture"
         case .pdf:
-            guard let d = try? Data(contentsOf: it.url), let pages = PDFDocument(data: d)?.pageCount,
-                  let small = await SizeTarget.pdf(d, targetBytes: Int(Double(it.bytes) * 0.6)), PDFDocument(data: small)?.pageCount == pages else { why = "That PDF couldn't be made smaller without losing pages."; return nil }
+            guard let d = try? Data(contentsOf: it.url), let pages = Guarded.pdf(data: d)?.pageCount,
+                  let small = await SizeTarget.pdf(d, targetBytes: Int(Double(it.bytes) * 0.6)), Guarded.pdf(data: small)?.pageCount == pages else { why = "That PDF couldn't be made smaller without losing pages."; return nil }
             made = dest.appendingPathExtension("pdf"); try? small.write(to: made!); note = "\(pages) pages, all there"
         case .audio:
             let t = try? await AVURLAsset(url: it.url).loadTracks(withMediaType: .audio).first, f = try? await t?.load(.formatDescriptions).first
@@ -91,7 +93,7 @@ enum FileSpace {
             }
         }
         guard let m = made, let after = SizeTarget.fileSize(m) else { why = "The copy couldn't be saved."; return nil }
-        guard FileRules.worthIt(it.bytes, after) else { why = "It saved too little."; try? FileManager.default.removeItem(at: dir); return nil }
+        guard FileRules.worthIt(it.bytes, after) else { why = "It saved too little."; whyFor[it.id] = why; try? FileManager.default.removeItem(at: dir); return nil }
         return Made(item: it, copy: m, after: after, note: note)
     }
 

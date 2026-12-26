@@ -32,6 +32,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -44,6 +45,7 @@ import com.handytools.app.I18n
 import com.handytools.app.I18n.t
 import com.handytools.app.tools.builder.ExtraSteps
 import com.handytools.app.tools.builder.TextTidy
+import com.handytools.app.tools.comeIntoView
 import com.handytools.app.ui.HCard
 import com.handytools.app.ui.HCompactButton
 import com.handytools.app.ui.HPrimaryButton
@@ -69,6 +71,8 @@ fun TermsScreen() {
     var stage by remember { mutableStateOf("") }
     var note by remember { mutableStateOf<String?>(null) }
     var result by remember { mutableStateOf<TermsExplainer.Explanation?>(null) }
+    /** Everything that was read, the linked page too. */
+    var read by remember { mutableStateOf("") }
 
     fun explain() {
         focus.clearFocus(); note = null; busy = true; result = null
@@ -92,18 +96,18 @@ fun TermsScreen() {
             val previous = who?.let { withContext(Dispatchers.IO) { TermsExplainer.saved(ctx, it) } }
             val r = TermsExplainer.explain(body, previous) { I18n.t(it) }
             who?.let { withContext(Dispatchers.IO) { TermsExplainer.save(ctx, body, it) } }
-            result = r; busy = false
+            read = body; result = r; busy = false
         }
     }
-    val shots = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(10)) { uris: List<Uri> ->
-        if (uris.isEmpty()) return@rememberLauncherForActivityResult
+    val shots = com.handytools.app.tools.rememberManyPhotos(10) { uris: List<Uri> ->
+        if (uris.isEmpty()) return@rememberManyPhotos
         busy = true; stage = "Reading the screenshots…"
         scope.launch {
             val all = withContext(Dispatchers.IO) {
                 val parts = ArrayList<String>()
                 for (u in uris) {
                     val bmp = com.handytools.app.SafeBitmap.decode(ctx, u, 2560) ?: continue
-                    parts += runCatching { TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS).process(InputImage.fromBitmap(bmp, 0)).await().text }.getOrDefault("")
+                    parts += com.handytools.app.tools.ReadingOrder.of(bmp)
                 }
                 parts.joinToString("\n").trim()
             }
@@ -112,12 +116,17 @@ fun TermsScreen() {
         }
     }
     fun paste() {
-        val cm = ctx.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
-        val s = cm?.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(ctx)?.toString()?.trim() ?: return
-        if (s.startsWith("http") && !s.contains(" ")) link = s else text = s
+        note = null
+        scope.launch {
+            when (val s = com.handytools.app.tools.Pasted.words(ctx)) {
+                null -> note = com.handytools.app.tools.Pasted.EMPTY
+                "" -> note = com.handytools.app.tools.Pasted.NO_WORDS
+                else -> if (s.startsWith("http") && !s.contains(" ")) link = s else text = s
+            }
+        }
     }
 
-    PowerToolPage("terms") {
+    PowerToolPage("terms", compactHeader = result != null) {
         OutlinedTextField(text, { text = it }, label = { Text(t("Paste the email or terms here")) }, minLines = 4, maxLines = 10, modifier = Modifier.fillMaxWidth())
         Row(Modifier.padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             OutlinedTextField(link, { link = it }, label = { Text(t("…or the link to the terms")) }, singleLine = true,
@@ -135,7 +144,10 @@ fun TermsScreen() {
             Text(t(stage), fontSize = 13.sp, color = Handy.palette.textSecondary)
         }
         note?.let { Text(t(it), color = HandyColors.Danger, fontSize = 13.sp, modifier = Modifier.padding(top = 8.dp)) }
-        result?.takeIf { !busy }?.let { r -> Cards(r) }
+        result?.takeIf { !busy }?.let { r ->
+            androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth().comeIntoView(r, 380)); Cards(r)
+            if (!r.noticeOnly) { AskTextCard(remember(read) { TermsExplainer.sentences(read) }, "Can I cancel at any time?"); TermsLetterCard(r, read) }
+        }
         NoteText(t("This explains the text in everyday words. It isn't legal advice. For questions about your rights, ask a lawyer or the company."))
     }
 }
@@ -181,6 +193,7 @@ private fun Cards(r: TermsExplainer.Explanation) {
         s += "\n" + t("Not legal advice. Explained by Tenzy.")
         runCatching { ctx.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, s), null)) }
     }
+    if (r.chosen) Text(t("It is long, so the AI read the parts that matter most. Tenzy's own checks read all of it."), fontSize = 12.sp, color = com.handytools.app.ui.Handy.palette.textSecondary)
     Text(t(if (r.byAI) "Written by the AI on your phone from the text you gave." else "Found by Tenzy's checks on your phone."),
         fontSize = 11.sp, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = 6.dp))
 }
@@ -198,4 +211,76 @@ private fun Card(title: String, color: Color, content: @Composable () -> Unit) {
 @Composable
 private fun Bullet(s: String) {
     Row { Text("•  "); Text(s) }
+}
+
+/** Ask about these terms: answered with the very lines it comes from, or "I didn't find that in here." (twin of iOS AskTextCard). */
+@Composable
+internal fun AskTextCard(lines: List<String>, hint: String) {
+    var question by remember { mutableStateOf("") }
+    var answer by remember { mutableStateOf<List<Int>?>(null) }
+    val focus = LocalFocusManager.current
+    fun ask() { val q = question.trim(); if (q.isEmpty()) return; focus.clearFocus(); answer = AskText.find(q, lines) }
+    HCard(Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 8.dp)) {
+        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(t("Ask about it"), fontWeight = FontWeight.SemiBold)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                OutlinedTextField(question, { question = it }, placeholder = { Text(t(hint)) }, singleLine = true, modifier = Modifier.weight(1f).testTag("ask-field"),
+                    keyboardOptions = KeyboardOptions(imeAction = androidx.compose.ui.text.input.ImeAction.Search), keyboardActions = androidx.compose.foundation.text.KeyboardActions(onSearch = { ask() }))
+                Spacer(Modifier.size(8.dp))
+                HCompactButton(t("Ask")) { ask() }
+            }
+            answer?.let { a ->
+                if (a.isEmpty()) Text(t("I didn't find that in here."), modifier = Modifier.testTag("ask-none"))
+                else {
+                    Text(t("It says:"), fontSize = 12.sp, color = Handy.palette.textSecondary)
+                    a.forEach { i -> lines.getOrNull(i)?.let { Text("\u201C$it\u201D", modifier = Modifier.testTag("ask-line")) } }
+                }
+            }
+        }
+    }
+}
+
+/** "Write it for me": the letter that fits these terms, with your name in it, to mail or share; and a reminder before a deadline. */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@Composable
+private fun TermsLetterCard(r: TermsExplainer.Explanation, terms: String) {
+    val ctx = LocalContext.current
+    val prefs = remember { ctx.getSharedPreferences("terms", 0) }
+    var kind by remember { mutableStateOf<TermsLetter?>(null) }
+    var name by remember { mutableStateOf(prefs.getString("letter.name", "").orEmpty()) }
+    var account by remember { mutableStateOf("") }
+    var noted by remember { mutableStateOf(false) }
+    fun clause(k: TermsLetter): String? { val ids = when (k) { TermsLetter.OPT_OUT -> listOf("optout"); TermsLetter.CANCEL -> listOf("cancel", "autorenew"); else -> emptyList() }; return r.flags.firstOrNull { it.id in ids }?.quote }
+    val kinds = TermsLetter.fitting(r.flags)
+    if (kinds.isNotEmpty()) HCard(Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
+        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(t("Write it for me"), fontWeight = FontWeight.SemiBold)
+            androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                kinds.forEach { k -> com.handytools.app.ui.HChip(k.title, kind == k) { kind = if (kind == k) null else k } }
+            }
+            kind?.let { k ->
+                OutlinedTextField(name, { name = it; prefs.edit().putString("letter.name", it).apply() }, label = { Text(t("Your name")) }, singleLine = true, modifier = Modifier.fillMaxWidth().testTag("letter-name"))
+                OutlinedTextField(account, { account = it }, label = { Text(t("Your account's email or number")) }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                val words = k.text(r.company, name, account, clause(k)); val to = k.address(terms)
+                Text(words, modifier = Modifier.fillMaxWidth().testTag("letter-text"))
+                Text(if (to != null) com.handytools.app.I18n.f("The terms give this address: %@", to) else t("The terms give no email address. Look for where to send it on their site."), fontSize = 12.sp, color = Handy.palette.textSecondary)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    HPrimaryButton("Open in Mail", Modifier.weight(1f)) { com.handytools.app.ui.Outside.open(ctx, Intent(Intent.ACTION_SENDTO, k.mail(words, to))) }
+                    HSecondaryButton("Share", Modifier.weight(1f)) { com.handytools.app.tools.Share.text(ctx, words) }
+                }
+            }
+        }
+    }
+    val deadline = r.flags.firstOrNull { it.deadlineDays != null }
+    val days = deadline?.deadlineDays ?: 0
+    if (deadline != null && days > 1) {
+        HSecondaryButton(if (noted) "Reminder set" else com.handytools.app.I18n.f("Remind me before the %d days are up", days), Modifier.fillMaxWidth().testTag("terms-remind"), enabled = !noted) {
+            val day = java.time.LocalDate.now().plusDays(maxOf(1, days - 3).toLong()).atTime(9, 0)
+            val at = day.atZone(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli()
+            com.handytools.app.tools.builder.OwnReminders.add(ctx, com.handytools.app.tools.builder.OwnReminders.Reminder("terms-${r.company ?: "deadline"}-$days",
+                (r.company?.let { "$it: " } ?: "") + t(deadline.title), true, at, com.handytools.app.tools.builder.Schedule(day.hour, day.minute), route = "terms"))
+            noted = true
+        }
+        Text(t("Counted from today. If the terms count from another day, change it there."), fontSize = 11.sp, color = Handy.palette.textSecondary)
+    }
 }

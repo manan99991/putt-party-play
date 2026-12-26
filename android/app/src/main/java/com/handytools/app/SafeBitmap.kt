@@ -80,8 +80,13 @@ object SafeBitmap {
                 inPreferredConfig = Bitmap.Config.ARGB_8888
             }
             BitmapFactory.decodeByteArray(bytes, 0, bytes.size, opts)
+                ?: tiff(bytes, maxEdge)   // 26 Dec: TIFF, which the phone's readers don't take
         } catch (_: Throwable) { null } catch (_: OutOfMemoryError) { null }
     }
+
+    /** A TIFF read by Tenzy itself (TiffLite), as an Android picture. Null when it isn't one it can read. */
+    fun tiff(bytes: ByteArray, maxEdge: Int): Bitmap? = if (!com.handytools.app.tools.power.TiffLite.isTiff(bytes)) null else
+        com.handytools.app.tools.power.TiffLite.decode(bytes, maxEdge)?.let { p -> runCatching { Bitmap.createBitmap(p.argb, p.width, p.height, Bitmap.Config.ARGB_8888).copy(Bitmap.Config.ARGB_8888, true) }.getOrNull() }
 
     /**
      * BitmapFactory ignores EXIF orientation while ImageDecoder (the primary path) applies it. Rotate

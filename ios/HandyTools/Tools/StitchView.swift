@@ -40,12 +40,13 @@ struct StitchView: View {
                 HStack { if finding { BusySpinner().tint(.white) }; Label(L("Use the screenshots I just took"), systemImage: "sparkles.rectangle.stack") }.frame(maxWidth: .infinity)
             }
             .primaryButton().disabled(finding).accessibilityIdentifier("stitch-latest")
-            PhotosPicker(selection: $items, maxSelectionCount: StitchExtras.most, matching: .screenshots) {
+            TenzyPhotosPicker(selection: $items, maxSelectionCount: StitchExtras.most, matching: .screenshots) {
                 Label(L(shots.isEmpty ? "Choose screenshots (top to bottom)" : "Choose different screenshots"), systemImage: "rectangle.stack").frame(maxWidth: .infinity)
             }
             .secondaryButton()
             .onAppear { if Launch.sample, shots.isEmpty { shots = SampleAssets.screenshots() } }
             .onChange(of: items) { _, new in load(new) }
+            .handoffPhotos("stitch") { result = nil; shots = Array($0.prefix(StitchExtras.most)); ordered = false }
             PickUpTo(StitchExtras.most)
 
             if shots.isEmpty && result == nil {
@@ -194,7 +195,7 @@ struct StitchView: View {
             m.doubt = was.doubt; m.others = was.others; m.loose = was.loose; fix = m; seams = m.seams; result = m.image; resultPNG = nil; resultPDF = nil
             let out = m.image, png = await offMain { out.pngData() }, pdf = await offMain { StitchExtras.pdf(out) }
             if Task.isCancelled { return }
-            resultPNG = png; resultPDF = pdf; pages = pdf.flatMap { PDFDocument(data: $0)?.pageCount } ?? 0; working = false
+            resultPNG = png; resultPDF = pdf; pages = pdf.flatMap { Guarded.pdf(data: $0)?.pageCount } ?? 0; working = false
         }
     }
 
@@ -253,7 +254,7 @@ struct StitchView: View {
                 result = out; resultPNG = png
                 resultPDF = await offMain { StitchExtras.pdf(out) }
                 if Task.isCancelled { return }
-                pages = resultPDF.flatMap { PDFDocument(data: $0)?.pageCount } ?? 0
+                pages = resultPDF.flatMap { Guarded.pdf(data: $0)?.pageCount } ?? 0
                 working = false
                 HandyHaptics.success()
             } else {

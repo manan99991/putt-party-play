@@ -23,6 +23,13 @@ jobs:
           git sparse-checkout disable 2>/dev/null || true
           git reset -q --hard 2>/dev/null || true; git clean -ffdq -e DD 2>/dev/null || true
           echo "checkout folder: $(git status --short 2>/dev/null | wc -l | tr -d ' ') changed files left"
+      - name: Clean work folder on the mini (no sparse checkout left from another job; lesson iPhone 33)
+        working-directory: .
+        run: |
+          [ -d .git ] || exit 0
+          git sparse-checkout disable 2>/dev/null || true
+          git config --unset-all core.sparseCheckout 2>/dev/null; git config --unset-all core.sparseCheckoutCone 2>/dev/null; git config --unset-all extensions.worktreeConfig 2>/dev/null
+          rm -f .git/config.worktree .git/info/sparse-checkout .git/index.lock; true
       - uses: actions/checkout@v4
         with: { fetch-depth: 1 }
       - name: Room for it on this Mac?
@@ -139,3 +146,7 @@ jobs:
           [ -n "$SIM_UDID" ] && { xcrun simctl shutdown "$SIM_UDID" 2>/dev/null; xcrun simctl erase "$SIM_UDID"; } || true      # the one test iPhone, emptied
           for x in DD *.xcresult looks shots; do [ -e "$x" ] && du -sh "$x" | sed 's/^/ROOM removed /' && rm -rf "$x"; done
           df -h . | tail -1 | awk '{print "ROOM " $4 " free at the end"}'
+      # 26 Dec: the mini ran out of disk. After every job, Tenzy's own leftovers (and only those) are removed.
+      - name: Tidy the mini (Tenzy only)
+        if: always()
+        run: bash "$GITHUB_WORKSPACE/.github/tools/tenzy-tidy.sh" || true

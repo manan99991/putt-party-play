@@ -76,6 +76,10 @@ struct SortedView: View {
             }
         }
         .onChange(of: draft) { _, d in icsFile = d.flatMap { SortedEngine.icsURL(SortedEngine.Parsed(kind: $0.kind, title: $0.title, amount: $0.amount, due: $0.due, summary: $0.summary)) } }
+        .handoff("sorted") { p in
+            if case .text(let t) = p { text = t; run() }
+            else if let img = ToolHandoff.image(p) { busy = true; Task { let t = await AIEngine.recognizeText(img); busy = false; text = t; if hasText { run() } } }
+        }
         .onChange(of: photoItem) { _, item in
             guard let item else { return }
             busy = true; parsed = nil

@@ -1,4 +1,5 @@
 import SwiftUI
+import UniformTypeIdentifiers
 
 /// The expense sheet as a sheet, not "Photo 1 · 1 KB · CSV": every receipt as a row (date, shop, total, tax), the
 /// ones just added highlighted, anything that needs a look flagged, the month's total at the top, and the sheet
@@ -9,6 +10,8 @@ struct ExpenseSheetCard: View {
     var skipped: [String] = []
     @State private var text = ""
     @State private var removed = false
+    @State private var picking = false
+    @State private var excel: URL?
 
     private var rows: [[String]] { text.components(separatedBy: .newlines).filter { !$0.isEmpty }.map(RunningList.fields) }
     private var body_: [[String]] { Array(rows.dropFirst()) }
@@ -19,7 +22,13 @@ struct ExpenseSheetCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s12) {
             VStack(alignment: .leading, spacing: 2) {
-                Label((file as NSString).deletingPathExtension, systemImage: "tablecells").font(HandyFont.cardTitle)
+                Label(ExpenseSheet.shownName(file), systemImage: "tablecells").font(HandyFont.cardTitle)
+                if added == 1, !body_.isEmpty {
+                    // Said the way a spreadsheet counts: the header is row 1.
+                    Text(LF("Added to %1$@, row %2$d", ExpenseSheet.shownName(file), body_.count + 1)).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.success)
+                        .accessibilityIdentifier("sheet-added-row")
+                }
+                Text(ExpenseSheet.whereItIs(file)).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).accessibilityIdentifier("sheet-place")
                 Text("\(body_.count) \(L(body_.count == 1 ? "receipt" : "receipts")) · \(L("total")) \(currency)\(String(format: "%.2f", total))")
                     .font(HandyFont.bodyStrong).foregroundStyle(HandyColor.accent)
                 if added > 0 { Text("\(added) \(L("just added, highlighted below."))").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
@@ -36,11 +45,19 @@ struct ExpenseSheetCard: View {
             .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(HandyColor.border, lineWidth: 1))
 
-            if !rows.isEmpty {
+            if let excel {
+                // The real file in Files (the folder picked for it), so Excel or Numbers opens the same sheet every time.
+                ShareButton(item: excel) { Label(L("Open in Excel / Numbers"), systemImage: "tablecells.badge.ellipsis").frame(maxWidth: .infinity) }
+                    .primaryButton().accessibilityIdentifier("sheet-open-excel")
+            } else if !rows.isEmpty {
                 // The workbook is built when the Share sheet asks for it, not on every redraw.
                 ShareButton(item: XLSXFile(rows: rows, sheetName: "Expenses", fileName: (file as NSString).deletingPathExtension)) {
-                    Label(L("Open in Numbers or Excel"), systemImage: "tablecells.badge.ellipsis").frame(maxWidth: .infinity)
+                    Label(L("Open in Excel / Numbers"), systemImage: "tablecells.badge.ellipsis").frame(maxWidth: .infinity)
                 }.primaryButton()
+            }
+            if ExpenseSheet.folder == nil, RunningList.isExpenseHeader(rows.first.map { $0.joined(separator: ",") } ?? "") {
+                Button { picking = true } label: { Label(L("Keep Expenses.xlsx in Files too"), systemImage: "folder.badge.plus").frame(maxWidth: .infinity) }
+                    .secondaryButton().accessibilityIdentifier("sheet-pick-folder")
             }
             ShareButton(item: RunningList.url(file)) { Label(L("Share as CSV"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
             if !removed, added > 0 {
@@ -49,9 +66,15 @@ struct ExpenseSheetCard: View {
         }
         .cardStyle(padding: HandySpacing.s12)
         .onAppear(perform: load)
+        .fileImporter(isPresented: $picking, allowedContentTypes: [.folder]) { res in
+            if case .success(let u) = res { ExpenseSheet.remember(folder: u); load() }
+        }
     }
 
-    private func load() { text = RunningList.read(file) }
+    private func load() {
+        text = RunningList.read(file)
+        excel = file == ExpenseSheet.file && ExpenseSheet.folder != nil ? ExpenseSheet.excelFile(file) : nil
+    }
 
     @ViewBuilder private func row(_ c: [String], head: Bool, fresh: Bool) -> some View {
         let check = !head && (c[0].isEmpty || c[1].isEmpty || num(c[2]) == nil)

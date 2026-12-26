@@ -1,0 +1,566 @@
+@ tk1 ticket card es flat scan,poster-to-event,vault
+BOARDING PASS
+DOE/SAM
+FROM LONDON | TO MADRID
+Flight AC 135 | Date 28 MAR
+Gate C37 | Boarding 19:05 | Seat 38A
+%QR
+@ tk2 ticket card fr crooked scan,poster-to-event,vault
+E-TICKET
+Symphony No. 5
+17 MAY 2027 · Doors 19:00
+Section 231 | Row H | Seat 17
+Price $51.00
+%QR
+@! tk3 ticket card it dark scan,poster-to-event,vault
+BILLETE DE TREN
+AUSTIN → PARIS
+20 MAY · Dep 18:33 · Arr 12:26
+Coach 10 Seat 59 · 2nd class
+Fare 28.09 EUR
+%QR
+@ tk4 ticket card es blur scan,poster-to-event,vault
+CINEMA
+Moonfall Bay
+Screen 12 · 17 JUN · 13:15
+Row D Seat 19
+Adult · $14.50
+%BAR 5012345678900
+@! tk5 ticket card en flat scan,poster-to-event,vault
+BUS TICKET
+Single · Zone 4
+Valid 15 APR until 19:30
+Ticket no. 69362950
+Fare 2.80
+%QR
+@ tk6 ticket card en flat scan,poster-to-event,vault
+BOARDING PASS
+DOE/SAM
+FROM DELHI | TO ROMA
+Flight YK 118 | Date 6 JAN
+Gate D15 | Boarding 19:40 | Seat 5B
+%QR
+@ tk7 ticket card en crooked scan,poster-to-event,vault
+TICKET
+Symphony No. 5
+22 FEB 2027 · Doors 18:00
+Section 137 | Row F | Seat 7
+Price $67.00
+%QR
+@! tk8 ticket card it dark scan,poster-to-event,vault
+BILLET TRAIN
+DENVER → OSLO
+26 MAY · Dep 16:33 · Arr 17:59
+Coach 8 Seat 59 · 2nd class
+Fare 78.87 EUR
+%QR
+@ tk9 ticket card es blur scan,poster-to-event,vault
+CINEMA
+Moonfall Bay
+Screen 5 · 12 MAY · 19:30
+Row K Seat 1
+Adult · $14.50
+%BAR 5012345678900
+@ tk10 ticket card it flat scan,poster-to-event,vault
+BUS TICKET
+Single · Zone 1
+Valid 8 MAY until 12:30
+Ticket no. 79174412
+Fare 2.80
+%QR
+@! tk11 ticket card en flat scan,poster-to-event,vault
+BOARDING PASS
+SAMPLE/JORDAN
+FROM OSLO | TO ROMA
+Flight ZB 830 | Date 19 JAN
+Gate A18 | Boarding 11:40 | Seat 6A
+%QR
+@ tk12 ticket card es crooked scan,poster-to-event,vault
+ADMIT ONE
+City Derby
+23 JUN 2027 · Doors 18:00
+Section 170 | Row B | Seat 19
+Price $48.00
+%QR
+@ tk13 ticket card it dark scan,poster-to-event,vault
+BAHNTICKET
+DENVER → MADRID
+18 JUN · Dep 07:02 · Arr 06:44
+Coach 12 Seat 22 · 2nd class
+Fare 83.29 EUR
+%QR
+@ tk14 ticket card de blur scan,poster-to-event,vault
+CINEMA
+The Last Orchard
+Screen 1 · 23 JAN · 20:30
+Row K Seat 12
+Adult · $14.50
+%BAR 5012345678900
+@ tk15 ticket card de flat scan,poster-to-event,vault
+BUS TICKET
+Single · Zone 3
+Valid 2 FEB until 23:30
+Ticket no. 15293415
+Fare 2.80
+%QR
+@! tk16 ticket card fr flat scan,poster-to-event,vault
+BOARDING PASS
+SAMPLE/KIM
+FROM ROMA | TO LONDON
+Flight BC 588 | Date 10 JAN
+Gate A16 | Boarding 21:55 | Seat 24E
+%QR
+@! tk17 ticket card en crooked scan,poster-to-event,vault
+ADMIT ONE
+City Derby
+11 MAR 2027 · Doors 20:00
+Section 117 | Row D | Seat 2
+Price $49.00
+%QR
+@! tk18 ticket card en dark scan,poster-to-event,vault
+BAHNTICKET
+DENVER → TOKYO
+17 JAN · Dep 09:02 · Arr 16:44
+Coach 9 Seat 6 · 2nd class
+Fare 28.47 EUR
+%QR
+@ tk19 ticket card en blur scan,poster-to-event,vault
+CINEMA
+Moonfall Bay
+Screen 2 · 27 MAY · 20:00
+Row K Seat 3
+Adult · $14.50
+%BAR 5012345678900
+@ tk20 ticket card en flat scan,poster-to-event,vault
+BUS TICKET
+Single · Zone 4
+Valid 16 FEB until 22:30
+Ticket no. 31754143
+Fare 2.80
+%QR
+@ bc1 business-card card de flat cards
+# Ana Test
+Founder
+Lumen & Co
++1 (555) 018-2894
+ana@lumen.example
+www.lumen.example
+71 Market St, Suite 6
+@ bc2 business-card card en crooked cards
+# Ben Test
+Architect
+Orchard Labs
++1 (555) 018-4323
+ben@orchard.example
+www.orchard.example
+@ bc3 business-card card en dark cards
+# Chen Test
+Sales Lead
+Northwind
++1 (555) 011-8340
+chen@northwind.example
+www.northwind.example
+@ bc4 business-card card es blur cards
+# Dara Test
+Designer
+Peak Studio
++1 (555) 016-3974
+dara@peak.example
+www.peak.example
+819 Market St, Suite 9
+@! bc5 business-card card en flat cards
+# Eli Example
+Sales Lead
+Bluefield
++1 (555) 016-4296
+eli@bluefield.example
+www.bluefield.example
+@! bc6 business-card card de flat cards
+# Fatou Example
+Designer
+Lumen & Co
++1 (555) 014-4903
+fatou@lumen.example
+www.lumen.example
+@ bc7 business-card card en crooked cards
+# Gus Sample
+Sales Lead
+Bluefield
++1 (555) 010-6303
+gus@bluefield.example
+www.bluefield.example
+508 Market St, Suite 15
+@ bc8 business-card card de dark cards
+# Hana Example
+Sales Lead
+Arcwell
++1 (555) 019-8303
+hana@arcwell.example
+www.arcwell.example
+@ bc9 business-card card es blur cards
+# Ivo Sample
+Founder
+Northwind
++1 (555) 017-1768
+ivo@northwind.example
+www.northwind.example
+@! bc10 business-card card es flat cards
+# Jun Test
+Account Manager
+Northwind
++1 (555) 011-9915
+jun@northwind.example
+www.northwind.example
+410 Market St, Suite 17
+@! bc11 business-card card fr flat cards
+# Kai Test
+Account Manager
+Bluefield
++1 (555) 015-7854
+kai@bluefield.example
+www.bluefield.example
+@! bc12 business-card card fr crooked cards
+# Lena Example
+Account Manager
+Arcwell
++1 (555) 011-8050
+lena@arcwell.example
+www.arcwell.example
+@! bc13 business-card card fr dark cards
+# Malik Sample
+Account Manager
+Lumen & Co
++1 (555) 018-5378
+malik@lumen.example
+www.lumen.example
+404 Market St, Suite 1
+@ bc14 business-card card en blur cards
+# Nora Sample
+Founder
+Northwind
++1 (555) 013-2157
+nora@northwind.example
+www.northwind.example
+@! bc15 business-card card es flat cards
+# Omar Sample
+Account Manager
+Northwind
++1 (555) 017-1585
+omar@northwind.example
+www.northwind.example
+@ bc16 business-card card fr flat cards
+# Pia Sample
+Consultant
+Northwind
++1 (555) 018-5473
+pia@northwind.example
+www.northwind.example
+117 Market St, Suite 34
+@ dl1 id card en flat vault,scan,scrub
+PERMISO DE CONDUCIR
+SPECIMEN · NOT VALID
+DL E8215028
+LN SAMPLE  FN ANA
+DOB 09/12/1998  EXP 03/28/2039
+CLASS B  SEX F  HGT 5-01
+%BAR 1234567890128
+@! dl2 id card en crooked vault,scan,scrub
+PERMISO DE CONDUCIR
+SPECIMEN · NOT VALID
+DL D1812184
+LN SAMPLE  FN BEN
+DOB 09/15/1969  EXP 02/27/2035
+CLASS C  SEX M  HGT 5-01
+%BAR 1234567890128
+@ dl3 id card en dark vault,scan,scrub
+FÜHRERSCHEIN
+SPECIMEN · NOT VALID
+DL E8386078
+LN SAMPLE  FN CHEN
+DOB 09/14/1982  EXP 07/29/2038
+CLASS B  SEX M  HGT 5-02
+%BAR 1234567890128
+@ dl4 id card en blur vault,scan,scrub
+DRIVING LICENCE
+SPECIMEN · NOT VALID
+DL B9964545
+LN SAMPLE  FN DARA
+DOB 06/18/1962  EXP 03/24/2032
+CLASS C  SEX F  HGT 5-05
+%BAR 1234567890128
+@! dl5 id card en flat vault,scan,scrub
+PERMISO DE CONDUCIR
+SPECIMEN · NOT VALID
+DL D2971796
+LN SAMPLE  FN ELI
+DOB 08/18/1995  EXP 04/25/2030
+CLASS B  SEX F  HGT 5-01
+%BAR 1234567890128
+@ dl6 id card en flat vault,scan,scrub
+DRIVING LICENCE
+SPECIMEN · NOT VALID
+DL C5756952
+LN SAMPLE  FN FATOU
+DOB 02/16/1982  EXP 06/20/2031
+CLASS D  SEX M  HGT 5-01
+%BAR 1234567890128
+@ dl7 id card en crooked vault,scan,scrub
+PERMISO DE CONDUCIR
+SPECIMEN · NOT VALID
+DL D4297172
+LN SAMPLE  FN GUS
+DOB 03/10/1995  EXP 03/29/2030
+CLASS D  SEX F  HGT 5-06
+%BAR 1234567890128
+@! dl8 id card en dark vault,scan,scrub
+FÜHRERSCHEIN
+SPECIMEN · NOT VALID
+DL B5846138
+LN SAMPLE  FN HANA
+DOB 01/13/1961  EXP 08/26/2038
+CLASS C  SEX F  HGT 5-09
+%BAR 1234567890128
+@ dl9 id card en blur vault,scan,scrub
+DRIVER LICENSE
+SPECIMEN · NOT VALID
+DL C9242027
+LN SAMPLE  FN IVO
+DOB 07/19/1977  EXP 08/25/2034
+CLASS C  SEX M  HGT 5-07
+%BAR 1234567890128
+@! dl10 id card en flat vault,scan,scrub
+DRIVER LICENSE
+SPECIMEN · NOT VALID
+DL C3867574
+LN SAMPLE  FN JUN
+DOB 05/10/1999  EXP 07/23/2035
+CLASS D  SEX M  HGT 5-02
+%BAR 1234567890128
+@ ss1 chat chat es flat photo-words,translate
+# Ana
+L: are we still on for lunch?
+R: yes! where?
+L: the place on Main St
+R: see you at 2:30
+L: 👍
+@ ss2 chat shot de flat photo-words,translate
+# Notifications
+Bank · now  Your card was charged $65.95 at MARKET
+Weather · 5m  Rain expected at 2 pm
+Photos · 1h  You have a new memory
+Calendar · 2h  Dentist tomorrow 9:00
+@! ss3 ticket shot en flat poster-to-event,scan,photo-words
+# Booking confirmed
+Hotel Aurora
+Check-in 16 Mar · Check-out 8 Mar
+3 adults · 1 room
+Confirmation no. 493686230
+Total $790.00
+Manage booking
+@! ss4 writing shot en flat photo-words,translate
+# Settings
+Wi-Fi                Home-5G
+Bluetooth             On
+Notifications
+Battery                82%
+Display & Brightness
+General
+Privacy & Security
+@! ss5 product shot en flat pricecheck,identify,photo-words
+# Desk lamp
+$69.99  ★★★★☆ (147)
+Free delivery Tuesday
+In stock
+Add to cart
+Buy now
+Sold by Example Store
+@ ss6 chat chat de flat photo-words,translate
+# Fatou
+L: are we still on for lunch?
+R: yes! where?
+L: the place on the corner
+R: see you at 4:30
+L: 👍
+@! ss7 chat shot en flat photo-words,translate
+# Notifications
+Bank · now  Your card was charged $45.38 at CAFE
+Weather · 5m  Rain expected at 2 pm
+Photos · 1h  You have a new memory
+Calendar · 2h  Dentist tomorrow 9:00
+@! ss8 ticket shot de flat poster-to-event,scan,photo-words
+# Booking confirmed
+Hotel Aurora
+Check-in 11 Mar · Check-out 13 Mar
+2 adults · 1 room
+Confirmation no. 816480262
+Total $613.00
+Manage booking
+@ ss9 writing shot es flat photo-words,translate
+# Settings
+Wi-Fi                Home-5G
+Bluetooth             On
+Notifications
+Battery                82%
+Display & Brightness
+General
+Privacy & Security
+@ ss10 product shot en flat pricecheck,identify,photo-words
+# Running shoes
+$182.99  ★★★★☆ (300)
+Free delivery Tuesday
+In stock
+Add to cart
+Buy now
+Sold by Example Store
+@ ss11 chat chat en flat photo-words,translate
+# Kai
+L: are we still on for tonight?
+R: yes! where?
+L: the place on the corner
+R: see you at 4:30
+L: 👍
+@ ss12 chat shot en flat photo-words,translate
+# Notifications
+Bank · now  Your card was charged $7.24 at STORE
+Weather · 5m  Rain expected at 4 pm
+Photos · 1h  You have a new memory
+Calendar · 2h  Dentist tomorrow 9:00
+@ ss13 ticket shot de flat poster-to-event,scan,photo-words
+# Booking confirmed
+Seaside Inn
+Check-in 20 Mar · Check-out 3 Mar
+1 adults · 1 room
+Confirmation no. 861014867
+Total $224.00
+Manage booking
+@! ss14 writing shot de flat photo-words,translate
+# Settings
+Wi-Fi                Home-5G
+Bluetooth             On
+Notifications
+Battery                82%
+Display & Brightness
+General
+Privacy & Security
+@ ss15 product shot es flat pricecheck,identify,photo-words
+# Running shoes
+$187.99  ★★★★☆ (335)
+Free delivery Tuesday
+In stock
+Add to cart
+Buy now
+Sold by Example Store
+@! ss16 chat chat en flat photo-words,translate
+# Pia
+L: are we still on for Saturday?
+R: yes! where?
+L: the place on the corner
+R: see you at 7:30
+L: 👍
+@ ss17 chat shot en flat photo-words,translate
+# Notifications
+Bank · now  Your card was charged $84.41 at CAFE
+Weather · 5m  Rain expected at 4 pm
+Photos · 1h  You have a new memory
+Calendar · 2h  Dentist tomorrow 9:00
+@ ss18 ticket shot en flat poster-to-event,scan,photo-words
+# Booking confirmed
+Seaside Inn
+Check-in 11 Mar · Check-out 5 Mar
+3 adults · 1 room
+Confirmation no. 182347618
+Total $322.00
+Manage booking
+@! ss19 writing shot en flat photo-words,translate
+# Settings
+Wi-Fi                Home-5G
+Bluetooth             On
+Notifications
+Battery                82%
+Display & Brightness
+General
+Privacy & Security
+@ ss20 product shot es flat pricecheck,identify,photo-words
+# Backpack
+$57.99  ★★★★☆ (128)
+Free delivery Tuesday
+In stock
+Add to cart
+Buy now
+Sold by Example Store
+@ ss21 chat chat es flat photo-words,translate
+# Eli
+L: are we still on for Saturday?
+R: yes! where?
+L: the place on Main St
+R: see you at 6:30
+L: 👍
+@! ss22 chat shot de flat photo-words,translate
+# Notifications
+Bank · now  Your card was charged $45.81 at STORE
+Weather · 5m  Rain expected at 2 pm
+Photos · 1h  You have a new memory
+Calendar · 2h  Dentist tomorrow 9:00
+@! ss23 ticket shot es flat poster-to-event,scan,photo-words
+# Booking confirmed
+Hotel Aurora
+Check-in 15 Mar · Check-out 15 Mar
+2 adults · 1 room
+Confirmation no. 985933438
+Total $298.00
+Manage booking
+@ ss24 writing shot es flat photo-words,translate
+# Settings
+Wi-Fi                Home-5G
+Bluetooth             On
+Notifications
+Battery                82%
+Display & Brightness
+General
+Privacy & Security
+@ ss25 product shot en flat pricecheck,identify,photo-words
+# Wireless earbuds
+$160.99  ★★★★☆ (822)
+Free delivery Tuesday
+In stock
+Add to cart
+Buy now
+Sold by Example Store
+@! ss26 chat chat de flat photo-words,translate
+# Jun
+L: are we still on for tonight?
+R: yes! where?
+L: the place on 5th Ave
+R: see you at 2:30
+L: 👍
+@ ss27 chat shot en flat photo-words,translate
+# Notifications
+Bank · now  Your card was charged $16.34 at CAFE
+Weather · 5m  Rain expected at 8 pm
+Photos · 1h  You have a new memory
+Calendar · 2h  Dentist tomorrow 9:00
+@ ss28 ticket shot es flat poster-to-event,scan,photo-words
+# Booking confirmed
+Hotel Aurora
+Check-in 22 Mar · Check-out 8 Mar
+1 adults · 1 room
+Confirmation no. 664942862
+Total $376.00
+Manage booking
+@! ss29 writing shot en flat photo-words,translate
+# Settings
+Wi-Fi                Home-5G
+Bluetooth             On
+Notifications
+Battery                82%
+Display & Brightness
+General
+Privacy & Security
+@ ss30 product shot en flat pricecheck,identify,photo-words
+# Backpack
+$173.99  ★★★★☆ (42)
+Free delivery Tuesday
+In stock
+Add to cart
+Buy now
+Sold by Example Store

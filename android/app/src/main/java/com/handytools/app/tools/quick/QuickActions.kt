@@ -56,20 +56,20 @@ object QuickActions {
         val i = Intent(Intent.ACTION_MAIN).setClassName("com.android.settings", "com.android.settings.TetherSettings")
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         runCatching { ctx.startActivity(i) }.onFailure {
-            ctx.startActivity(Intent(Settings.ACTION_WIRELESS_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            com.handytools.app.ui.Outside.open(ctx, Intent(Settings.ACTION_WIRELESS_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         }
     }
 
     fun openCamera(ctx: Context) {
-        ctx.startActivity(Intent(MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        com.handytools.app.ui.Outside.open(ctx, Intent(MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }
 
     fun openVideo(ctx: Context) {
-        ctx.startActivity(Intent(MediaStore.INTENT_ACTION_VIDEO_CAMERA).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        com.handytools.app.ui.Outside.open(ctx, Intent(MediaStore.INTENT_ACTION_VIDEO_CAMERA).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }
 
     fun openSelfie(ctx: Context) {
-        ctx.startActivity(
+        com.handytools.app.ui.Outside.open(ctx, 
             Intent(MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA)
                 .putExtra("android.intent.extras.CAMERA_FACING", 1)
                 .putExtra("android.intent.extras.LENS_FACING_FRONT", 1)

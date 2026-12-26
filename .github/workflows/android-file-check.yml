@@ -52,6 +52,13 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
 
+      - name: Print the database schema (to commit as android/app/schemas)
+        if: ${{ always() }}
+        run: for f in $(find android/app/schemas -name '*.json' 2>/dev/null); do echo "SCHEMA-FILE $f"; base64 -w0 "$f"; echo; done
+      - name: Keep the database schema (committed as android/app/schemas)
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with: { name: room-schemas, path: android/app/schemas, if-no-files-found: warn }
       - name: Boot an emulator and run the file-opening tests
         run: |
           set -o pipefail
@@ -71,7 +78,7 @@ jobs:
           adb install -r -g android/app/build/outputs/apk/debug/app-debug.apk
           adb install -r -g android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
           adb logcat -c || true
-          adb shell am instrument -w -r -e class com.handytools.app.FileOpenOnDeviceTest,com.handytools.app.LegacyVideoOnDeviceTest \
+          adb shell am instrument -w -r -e class com.handytools.app.FileOpenOnDeviceTest,com.handytools.app.LegacyVideoOnDeviceTest,com.handytools.app.DiaryUpgradeOnDeviceTest,com.handytools.app.RoomUpgradeOnDeviceTest,com.handytools.app.StoreUpgradeOnDeviceTest \
             com.tenzy.toolkit.test/androidx.test.runner.AndroidJUnitRunner 2>&1 | tee device-tests.log
           { echo "== device tests"; grep -E "INSTRUMENTATION_STATUS: test=|INSTRUMENTATION_STATUS_CODE|INSTRUMENTATION_STATUS: stack=|Error|Exception|at com\.handytools|^OK \(|FAILURES|Tests run" device-tests.log | head -160 || true
             echo "== what each door showed"; adb logcat -d -v brief 2>/dev/null | grep -o -E "(FILEOPEN|LEGACY)\|.*" | head -120 || true

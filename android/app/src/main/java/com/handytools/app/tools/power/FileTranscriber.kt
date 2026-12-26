@@ -11,14 +11,12 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.os.ParcelFileDescriptor
-import androidx.annotation.RequiresApi
 import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
-import kotlinx.coroutines.withTimeoutOrNull
 import java.io.File
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
@@ -37,28 +35,52 @@ object FileTranscriber {
 
     /** True when this device can transcribe a file (needs Android 13+ and an available recognizer). */
     fun isSupported(ctx: Context): Boolean =
-        Build.VERSION.SDK_INT >= 33 && SpeechRecognizer.isRecognitionAvailable(ctx)
+        stand != null || Build.VERSION.SDK_INT >= 33 && com.handytools.app.tools.PhoneSpeech.available(ctx)
+
+    /** A stand-in for the phone's speech reader, for the tests: it is given what the real one would be, and answers as it does. */
+    internal var stand: ((RecognitionListener, Intent) -> Unit)? = null
 
     /**
-     * Recognition timeout for a clip of [durationMs]: ~2.5x its length, floored at 20s and capped at
-     * 15 min. The cap must stay well above a long memo's real on-device recognition time — the old
-     * 3-min cap silently dropped the WHOLE transcript of a 22-minute recording when recognition ran
-     * past it. A segmented session normally finishes on its own (onEndOfSegmentedSession), so this
+     * Recognition timeout for a clip of [durationMs]: ~2.5x its length, at least 20s, with
+     * no cap: one of 15 minutes cut an hour's recording short without a word. A reader that hears nothing new for [QUIET]
+     * is given up sooner, and then it is said that only part was written out. A segmented session normally finishes on its own (onEndOfSegmentedSession), so this
      * ceiling only bites a genuinely stuck run. Pure function so FileTranscriberTest can guard it.
      */
-    fun budgetMs(durationMs: Long): Long = (durationMs * 5 / 2).coerceIn(20_000L, 900_000L)
+    fun budgetMs(durationMs: Long): Long = (durationMs * 5 / 2).coerceAtLeast(20_000L)
 
     /** Decodes [file] + runs recognition. Null if unsupported or nothing decoded/recognised. */
-    suspend fun transcribe(ctx: Context, file: File, durationMs: Long, langTag: String? = null, onDeviceOnly: Boolean = false): String? {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || !SpeechRecognizer.isRecognitionAvailable(ctx)) return null
-        // Smart autoruns promise nothing is sent anywhere: with no recogniser on the phone itself, they don't listen.
-        if (onDeviceOnly && !SpeechRecognizer.isOnDeviceRecognitionAvailable(ctx)) return null
+    suspend fun transcribe(ctx: Context, file: File, durationMs: Long, langTag: String? = null): String? {
+        // Only ever the phone's own recogniser: with none on the phone, nothing is listened to and nothing is sent.
+        if (!isSupported(ctx)) return null
+        lastError = 0
         val pcm = try { withContext(Dispatchers.IO) { decodeToPcm(file) } } catch (_: Exception) { null } ?: return null
         try {
-            return withTimeoutOrNull(budgetMs(durationMs)) { recognise(ctx, pcm.file, pcm.sampleRate, langTag) }
+            return recognise(ctx, pcm.file, pcm.sampleRate, langTag, budgetMs(durationMs))
         } finally {
             try { pcm.file.delete() } catch (_: Exception) {}
         }
+    }
+
+    /** Recognises one piece of plain 16-bit mono sound already on disk (a caption's stretch of a video). Null if nothing was heard or it can't run. */
+    suspend fun recognisePcm(ctx: Context, pcm: File, sampleRate: Int, langTag: String? = null, timeoutMs: Long = 30_000): String? {
+        if (!isSupported(ctx)) return null
+        return recognise(ctx, pcm, sampleRate, langTag, timeoutMs)
+    }
+
+    /** How long the phone's reader may hear nothing new, before what it has is taken. The tests make it shorter. */
+    @Volatile internal var QUIET = 240_000L
+    @Volatile private var early = false
+    /** Said once with words that aren't the whole recording's. */
+    fun stoppedEarly(): String? = if (early) com.handytools.app.I18n.t("The phone's speech reader stopped before the end, so only the first part was written out.").also { early = false } else null
+
+    /** The recogniser's own error for the last file, or 0. */
+    @Volatile var lastError = 0; private set
+    /** [nothingSaid] only when the phone listened and heard nothing; otherwise what really stopped it. */
+    fun whyNot(nothingSaid: String): String = reason(lastError) ?: nothingSaid
+    internal fun reason(error: Int): String? = when (error) {
+        0, SpeechRecognizer.ERROR_NO_MATCH, SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> null
+        12, 13 -> "This phone can't write out this language by itself yet. Add its speech pack in the phone's Settings, then try again."
+        else -> "The phone's speech reader stopped before it could finish. The recording is fine. Try again in a moment."
     }
 
     private data class Pcm(val file: File, val sampleRate: Int)
@@ -79,7 +101,7 @@ object FileTranscriber {
         if (track < 0 || format == null) { extractor.release(); return null }
         extractor.selectTrack(track)
 
-        val mime = format.getString(MediaFormat.KEY_MIME)!!
+        val mime = format.getString(MediaFormat.KEY_MIME).orEmpty()
         val sampleRate = format.getInteger(MediaFormat.KEY_SAMPLE_RATE)
         val channels = if (format.containsKey(MediaFormat.KEY_CHANNEL_COUNT)) format.getInteger(MediaFormat.KEY_CHANNEL_COUNT) else 1
 
@@ -93,11 +115,14 @@ object FileTranscriber {
         var sawInputEnd = false
         var sawOutputEnd = false
         try {
+            val still = com.handytools.app.tools.StillMoving(); var steps = 0L
             while (!sawOutputEnd) {
+                if (still.stuck(steps)) throw java.io.IOException("the recording stands still")
                 if (!sawInputEnd) {
                     val inIx = codec.dequeueInputBuffer(10_000)
                     if (inIx >= 0) {
-                        val buf = codec.getInputBuffer(inIx)!!
+                        steps++
+                        val buf = codec.getInputBuffer(inIx) ?: throw java.io.IOException("the media decoder gave no buffer")
                         val size = extractor.readSampleData(buf, 0)
                         if (size < 0) {
                             codec.queueInputBuffer(inIx, 0, 0, 0, MediaCodec.BUFFER_FLAG_END_OF_STREAM)
@@ -110,8 +135,9 @@ object FileTranscriber {
                 }
                 var outIx = codec.dequeueOutputBuffer(info, 10_000)
                 while (outIx >= 0) {
+                    steps++
                     if (info.size > 0) {
-                        val buf = codec.getOutputBuffer(outIx)!!
+                        val buf = codec.getOutputBuffer(outIx) ?: throw java.io.IOException("the media decoder gave no buffer")
                         buf.position(info.offset); buf.limit(info.offset + info.size)
                         writeMonoPcm16(buf, channels, sink)
                     }
@@ -150,19 +176,16 @@ object FileTranscriber {
     }
 
     /** Runs the on-device recogniser against a PCM file, accumulating every segment it returns. */
-    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
-    private suspend fun recognise(ctx: Context, pcm: File, sampleRate: Int, langTag: String? = null): String? =
+    private suspend fun recognise(ctx: Context, pcm: File, sampleRate: Int, langTag: String?, timeoutMs: Long): String? =
         suspendCancellableCoroutine { cont ->
             val main = Handler(Looper.getMainLooper())
             main.post {
-                val recognizer = try {
-                    if (SpeechRecognizer.isOnDeviceRecognitionAvailable(ctx))
-                        SpeechRecognizer.createOnDeviceSpeechRecognizer(ctx)
-                    else SpeechRecognizer.createSpeechRecognizer(ctx)
-                } catch (_: Exception) { if (cont.isActive) cont.resume(null); return@post }
+                val fake = stand
+                val recognizer = if (fake != null) null else com.handytools.app.tools.PhoneSpeech.create(ctx) ?: run {
+                    lastError = SpeechRecognizer.ERROR_CLIENT; if (cont.isActive) cont.resume(null); return@post }
 
                 val pfd = try { ParcelFileDescriptor.open(pcm, ParcelFileDescriptor.MODE_READ_ONLY) } catch (_: Exception) {
-                    try { recognizer.destroy() } catch (_: Exception) {}
+                    try { recognizer?.destroy() } catch (_: Exception) {}
                     if (cont.isActive) cont.resume(null); return@post
                 }
 
@@ -181,39 +204,47 @@ object FileTranscriber {
                     putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
                 }
 
-                val acc = StringBuilder()
+                val acc = StringBuilder(); var heard = 0L; early = false
                 var done = false
                 fun finish() {
                     if (done) return
                     done = true
-                    try { recognizer.destroy() } catch (_: Exception) {}
+                    main.removeCallbacksAndMessages(null)
+                    try { recognizer?.destroy() } catch (_: Exception) {}
                     try { pfd.close() } catch (_: Exception) {}
                     if (cont.isActive) cont.resume(acc.toString().trim().ifEmpty { null })
                 }
-                fun add(b: Bundle?) {
+                fun add(b: Bundle?) { heard = android.os.SystemClock.uptimeMillis()
                     b?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()?.let {
                         if (it.isNotBlank()) { if (acc.isNotEmpty()) acc.append(' '); acc.append(it.trim()) }
                     }
                 }
 
-                recognizer.setRecognitionListener(object : RecognitionListener {
+                val ears = object : RecognitionListener {
                     override fun onReadyForSpeech(p: Bundle?) {}
                     override fun onBeginningOfSpeech() {}
                     override fun onRmsChanged(r: Float) {}
                     override fun onBufferReceived(b: ByteArray?) {}
                     override fun onEndOfSpeech() {}
-                    override fun onPartialResults(p: Bundle?) {}
+                    override fun onPartialResults(p: Bundle?) { heard = android.os.SystemClock.uptimeMillis() }
                     override fun onEvent(t: Int, p: Bundle?) {}
-                    override fun onResults(b: Bundle?) { add(b) }               // non-segmented fallback
+                    override fun onResults(b: Bundle?) { add(b); finish() }     // a reader without segments ends here: waiting on lost the words
                     override fun onSegmentResults(b: Bundle) { add(b) }          // one utterance of the file
                     override fun onEndOfSegmentedSession() { finish() }          // whole file consumed
                     override fun onError(code: Int) {
                         // ERROR_NO_MATCH / ERROR_SPEECH_TIMEOUT at EOF just means "that's all" — keep what we have.
+                        if (acc.isEmpty()) lastError = code else if (code != SpeechRecognizer.ERROR_NO_MATCH && code != SpeechRecognizer.ERROR_SPEECH_TIMEOUT) early = true
                         finish()
                     }
-                })
-                cont.invokeOnCancellation { main.post { try { recognizer.cancel(); recognizer.destroy() } catch (_: Exception) {}; try { pfd.close() } catch (_: Exception) {} } }
-                try { recognizer.startListening(intent) } catch (_: Exception) { finish() }
+                }
+                recognizer?.setRecognitionListener(ears)
+                // Out of time, or nothing new for a long while: what was heard so far is kept, and said to be a part.
+                val began = android.os.SystemClock.uptimeMillis(); heard = began
+                main.postDelayed(object : Runnable { override fun run() { if (done) return; val now = android.os.SystemClock.uptimeMillis()
+                    if (now - began < timeoutMs && now - heard < QUIET) { main.postDelayed(this, 500); return }
+                    if (acc.isEmpty()) lastError = SpeechRecognizer.ERROR_NETWORK_TIMEOUT else early = true; try { recognizer?.cancel() } catch (_: Exception) {}; finish() } }, 500)
+                cont.invokeOnCancellation { main.post { try { recognizer?.cancel(); recognizer?.destroy() } catch (_: Exception) {}; try { pfd.close() } catch (_: Exception) {} } }
+                try { if (fake != null) fake(ears, intent) else recognizer?.startListening(intent) } catch (_: Exception) { if (acc.isEmpty()) lastError = SpeechRecognizer.ERROR_CLIENT; finish() }
             }
         }
 }

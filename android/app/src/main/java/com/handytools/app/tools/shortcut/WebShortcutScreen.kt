@@ -4,7 +4,6 @@ import com.handytools.app.ui.HandyHaptics
 
 import androidx.compose.ui.draw.clip
 
-import android.app.Activity
 import android.content.ClipboardManager
 import android.content.Context
 import androidx.compose.foundation.Image
@@ -38,8 +37,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import com.handytools.app.ads.BannerAd
-import com.handytools.app.ads.Interstitials
+import com.handytools.app.ui.NavBarSpace
 import com.handytools.app.ui.ToolHeader
 import com.handytools.app.ui.HPrimaryButton
 import com.handytools.app.ui.HSecondaryButton
@@ -78,13 +76,12 @@ fun WebShortcutScreen(initialUrl: String? = null) {
     LaunchedEffect(initialUrl) { if (initialUrl != null) load(initialUrl) }
 
     Column(Modifier.fillMaxSize().statusBarsPadding().padding(20.dp)) {
-        ToolHeader("Web → Home", "Paste a link. We pick a name and icon. Tap Add. Done.")
-        OutlinedTextField(url, { url = it }, label = { Text(com.handytools.app.I18n.t("URL")) }, singleLine = true, modifier = Modifier.fillMaxWidth())
+        ToolHeader("Web page on Home screen", "Paste a link, and it gets its own icon.", art = "ui_alltools")
+        OutlinedTextField(url, { url = it }, label = { Text(com.handytools.app.I18n.t("Link")) }, singleLine = true, modifier = Modifier.fillMaxWidth())
         Spacer(Modifier.height(8.dp))
-        HPrimaryButton("Fetch", enabled = url.isNotBlank() && !loading) { load(url) }
+        HPrimaryButton("Find the page", enabled = url.isNotBlank() && !loading) { load(url) }
         HTextButton("Paste from clipboard") {
-            val cm = ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-            val t = cm.primaryClip?.getItemAt(0)?.coerceToText(ctx)?.toString()?.trim() ?: ""
+            val t = (com.handytools.app.tools.Pasted.read(ctx) as? com.handytools.app.tools.Pasted.Words)?.text.orEmpty()
             Regex("https?://\\S+|[\\w.-]+\\.[a-z]{2,}\\S*").find(t)?.value?.let { url = it; load(it) }
         }
         Spacer(Modifier.height(20.dp))
@@ -107,7 +104,6 @@ fun WebShortcutScreen(initialUrl: String? = null) {
                 done = ok
                 if (ok) {
                     com.handytools.app.ui.HandyHaptics.success(ctx)
-                    Interstitials.showIfReady(ctx as Activity)
                 }
             }
             if (done) Text(com.handytools.app.I18n.t("Added to your home screen."), style = MaterialTheme.typography.titleMedium,
@@ -116,7 +112,7 @@ fun WebShortcutScreen(initialUrl: String? = null) {
         Spacer(Modifier.height(16.dp))
         LimitNote("Tip: share any link to Tenzy from your browser and it lands here.")
         Spacer(Modifier.weight(1f))
-        BannerAd()
+        NavBarSpace()
     }
 }
 
@@ -155,6 +151,6 @@ private fun HomeIconMock(p: PagePreview, label: String) {
             }
         }
         Spacer(Modifier.height(6.dp))
-        Text(label, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurface)
+        Text(com.handytools.app.I18n.t(label), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurface)
     }
 }
