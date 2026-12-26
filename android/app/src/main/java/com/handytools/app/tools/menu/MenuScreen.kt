@@ -118,7 +118,7 @@ object MenuSession {
             val end = System.currentTimeMillis() + minOf(90_000L, 40_000L * count)
             val all = withTimeoutOrNull(120_000L + 30_000L * count) {
                 (0 until count).flatMap { i -> val p = page(i) ?: return@flatMap emptyList<String>()
-                    MenuReader.lines(MenuOcr.read(p, until = end) { boxes ->
+                    MenuReader.lines(MenuOcr.read(p, until = end, ctx = app) { boxes ->
                         some += MenuReader.lines(boxes); val d = dishes(some)
                         if (priced(d) >= 2) { kept = d; got = some.toList(); withContext(Dispatchers.Main) { show(got, kept) } }
                     })

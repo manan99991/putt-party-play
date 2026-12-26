@@ -13,6 +13,7 @@ import com.google.mlkit.vision.text.TextRecognizer
 import com.google.mlkit.vision.text.chinese.ChineseTextRecognizerOptions
 import com.google.mlkit.vision.text.japanese.JapaneseTextRecognizerOptions
 import com.google.mlkit.vision.text.korean.KoreanTextRecognizerOptions
+import com.google.mlkit.vision.text.devanagari.DevanagariTextRecognizerOptions
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import kotlinx.coroutines.tasks.await
 import kotlin.math.abs
@@ -30,6 +31,7 @@ object MenuOcr {
         "zh" -> ChineseTextRecognizerOptions.Builder().build()
         "ja" -> JapaneseTextRecognizerOptions.Builder().build()
         "ko" -> KoreanTextRecognizerOptions.Builder().build()
+        "hi" -> DevanagariTextRecognizerOptions.Builder().build()
         else -> TextRecognizerOptions.DEFAULT_OPTIONS
     })
 
@@ -58,24 +60,63 @@ object MenuOcr {
     /** Every piece of text on [photo], placed on the page. [first] hears what one look at the whole page gave, before the small print is read
      *  again closer up; that second look stops at [until] with what it has (23 Dec: a clear menu was thrown away because twelve close looks
      *  together took over a minute). */
-    suspend fun read(photo: Bitmap, tiles: Boolean = true, until: Long = Long.MAX_VALUE, first: suspend (List<MenuReader.Box>) -> Unit = {}): List<MenuReader.Box> {
-        val page = scaled(photo, 2400)
-        var best = boxes(pass(page, "latin"), 0, 0, page.width.toFloat() / page.width, page.width, page.height)
+    suspend fun read(photo: Bitmap, tiles: Boolean = true, until: Long = Long.MAX_VALUE, ctx: Context? = null, first: suspend (List<MenuReader.Box>) -> Unit = {}): List<MenuReader.Box> {
+        var page = scaled(photo, 2400)
+        var turned = false
+        var best = boxes(pass(page, "latin"), 0, 0, 1f, page.width, page.height)
+        // A photo a few degrees off is turned straight FIRST, from the lean of the Latin read's long lines, so every
+        // reader (Google's and Tesseract's) sees a level page — on a slant a dish and its far-right price sit a whole
+        // line apart and never pair (26 Dec, emulator: tilted Japanese, Thai, Russian and Traditional Chinese read 0-2/10).
+        val tilt0 = tiltDegrees(best, page.width, page.height)
+        if (abs(tilt0) in 0.6..12.0) {
+            page = Bitmap.createBitmap(page, 0, 0, page.width, page.height, android.graphics.Matrix().apply { setRotate(-tilt0.toFloat()) }, true)
+            best = boxes(pass(page, "latin"), 0, 0, 1f, page.width, page.height); turned = true
+        }
         var script = "latin"
-        // A page in another script reads better with that script's reader (which also reads Latin letters).
-        val cjkHint = MenuReader.cjkShare(best.joinToString("") { it.text }) > 0.2 || best.size < 3
-        if (cjkHint || best.any { b -> b.text.any { it.code > 0x2E80 } }) {
-            for (s in listOf("zh", "ja", "ko")) {
-                val next = boxes(pass(page, s), 0, 0, 1f, page.width, page.height)
-                if (score(next) > score(best) * 1.15) { best = next; script = s }
+        // Every reader is tried and the one that reads the most wins (26 Dec, emulator: a Chinese, Japanese or Hindi menu
+        // whose Latin read was only prices like "127t" counted as "plainly Latin" and never met its own reader).
+        for (s in listOf("zh", "ja", "ko", "hi")) {
+            val next = boxes(pass(page, s), 0, 0, 1f, page.width, page.height)
+            if (score(next) > score(best) * 1.15) { best = next; script = s }
+        }
+        // Thai and Russian have no Google reader: Tesseract's wins when most of its letters are really in that script,
+        // it is reasonably sure, and it reads about as much as the best so far. Google's reader turns Cyrillic and Thai
+        // into Latin look-alikes ("Bopщ"), so plain letter counts can't decide it.
+        // A Latin page with its own accents (Vietnamese, Spanish) is read right already; Tesseract's Thai or Russian
+        // would only be noise there (26 Dec: a Vietnamese menu was taken as "Thai").
+        val readText = best.joinToString(" ") { it.text }
+        val accentSet = "áàảãạăắằẳẵặâấầẩẫậéèẻẽẹêếềểễệíìỉĩịóòỏõọôốồổỗộơớờởỡợúùủũụưứừửữựýỳỷỹỵđñüçëïœ"
+        val accented = readText.lowercase().let { t -> val l = t.count { it.isLetter() }; l > 0 && t.count { it in accentSet }.toDouble() / l > 0.04 }
+        // A Korean or Japanese reader can "win" on a Thai page with a few made-up letters (26 Dec: "planeiwi11월"):
+        // a read with little of its own script counts as no native read at all.
+        val native = readText.filter { it.isLetter() }.let { t -> if (t.isEmpty()) 0.0 else t.count { c -> val v = c.code
+            when (script) { "ko" -> v in 0xAC00..0xD7AF; "hi" -> v in 0x0900..0x097F; "zh", "ja" -> isCjk(v); else -> true } }.toDouble() / t.length }
+        // Thai and Russian have no Google reader. Google's Latin reader leaves its own marks on them, and those decide
+        // which Tesseract model reads the page (26 Dec, emulator: Tesseract's own sureness was high for its Thai model on
+        // any page, even a Spanish one):
+        //  - Russian comes out as look-alikes with capitals inside words ("CoIAHKa", "IleTbMeHH") and "350 P" prices;
+        //  - Thai comes out as words opening with an accented capital ("Šnmannslng", "Äalng") and "60 nn" prices.
+        val words = readText.split(' ').filter { w -> w.count { it.isLetter() } >= 3 }
+        val cyr = words.count { w -> w.drop(1).any { it.isUpperCase() } && w.any { it.isLowerCase() } } >= maxOf(3, words.size / 5) ||
+            Regex("""\b\d{2,4}\s?[PР]\b""").findAll(readText).count() >= 3
+        val thai = words.count { w -> w.first() in "ŠÄŐÖÜÁÉÍÓÚÅŇŘŽČ" } >= 2 ||
+            Regex("""\b\d{2,4}\s+(?:[0-9]?[nNuUvVhH1][nNmM1]{1,3})\b""").findAll(readText).count() >= 3
+        val tries = listOfNotNull(if (thai) "tha" else null, if (cyr) "rus" else null)
+        if (ctx != null && !accented && (script == "latin" || native < 0.3) && tries.isNotEmpty()) {
+            for (l in tries) {
+                val next = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { TessReader.read(ctx, page, l) }
+                if (TessReader.scriptShare(next, l) > 0.6 && next.size >= 3) { best = next; script = "tess-$l"; break }
             }
         }
+        android.util.Log.i("MENULANG", "MENU| reader $script (thai $thai, cyrillic $cyr, accented $accented)")
         first(best)
+        if (script.startsWith("tess-")) return best
         val heights = best.map { MenuReader.lineHeight(it) }.sorted()
         val median = if (heights.isEmpty()) 1.0 else heights[heights.size / 2]
-        val full = scaled(photo, 4800)
+        val full = if (turned) page else scaled(photo, 4800)
         val W = full.width.toFloat(); val H = full.height.toFloat()
-        if (!tiles || !(best.size >= 30 || median < 0.02 || best.isEmpty()) || max(W, H) <= 1200) return best
+        // Chinese, Japanese, Korean and Hindi letters are dense: they're read again enlarged, like small print (26 Dec).
+        if (!tiles || !(best.size >= 30 || median < 0.02 || best.isEmpty() || script != "latin") || max(W, H) <= 1200) return best
         val side = min(max(max(W, H) / 3, 700f), 1400f)
         val cols = max(1, ceil(W / side).toInt()); val rows = max(1, ceil(H / side).toInt())
         val pad = side * 0.22f
@@ -109,6 +150,13 @@ object MenuOcr {
             if (!covered) kept.add(b)
         }
         return if (kept.size >= best.size / 2) kept else best
+    }
+
+    private fun isCjk(v: Int) = v in 0x3040..0x30FF || v in 0x3400..0x9FFF || v in 0xF900..0xFAFF
+
+    fun tiltDegrees(b: List<MenuReader.Box>, pw: Int, ph: Int): Double {
+        val long = b.filter { it.rect.w > 0.15 && it.slope != 0.0 }.map { Math.toDegrees(kotlin.math.atan(it.slope * ph / pw)) }.sorted()
+        return if (long.size < 3) 0.0 else long[long.size / 2]
     }
 
     private fun scaled(b: Bitmap, maxEdge: Int): Bitmap {
