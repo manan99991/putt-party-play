@@ -34,4 +34,8 @@ fi
 # Both 30: Android's !! (a crash when the value is missing) may only fall; read from git so a sparse checkout counts too
 A=$(git grep -h '!!' HEAD -- 'android/app/src/main/*.kt' 2>/dev/null | wc -l | tr -d ' ')
 [ "$A" -gt 78 ] && { say "Android !! went up: $A (was 78) — handle the missing value instead"; bad=1; }
+# iPhone 33: settings saves never abort (ArraySlice/Set/Substring are made plain by SafeDefaults; setValue/setObject bypass it)
+grep -q 'func set<T>(_ value: ArraySlice<T>' ios/Shared/SafeDefaults.swift 2>/dev/null || { say "SafeDefaults overloads are gone"; bad=1; }
+if grep -rnE '(defaults|UserDefaults\.standard|AppGroup\.defaults)\.(setValue|setObject)\(' ios/HandyTools ios/Shared ios/ShareExtension ios/StickyWidget ios/OutsideShared --include=*.swift 2>/dev/null | grep -q .; then say "UserDefaults setValue/setObject skips SafeDefaults: use set or setSafe"; bad=1; fi
+if grep -rnE '\.set\([^)]*as (Any|AnyObject)[^)]*forKey' ios/HandyTools ios/Shared ios/ShareExtension ios/StickyWidget ios/OutsideShared --include=*.swift 2>/dev/null | grep -v SafeDefaults.swift | grep -q .; then say "a save cast to Any skips SafeDefaults: use setSafe"; bad=1; fi
 [ $bad -eq 0 ] && say "all lessons hold" || exit 1
