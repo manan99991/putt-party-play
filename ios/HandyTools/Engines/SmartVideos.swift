@@ -67,7 +67,13 @@ enum SmartVideos {
         guard before > 0 else { note("size unknown"); return nil }
         guard let url = (src as? AVURLAsset)?.url else { note("no readable file for this video"); return nil }
         guard !PhotoPlace.special(asset) else { note("slow motion, cinematic or 3D: left as it is"); return nil }
-        guard await Respeed.playable(url) else { note("damaged: left alone (no pictures could be read)"); return nil }
+        // A picture that can't be read in the background (iOS refuses decoding there) or while busy isn't damage: then the shrink
+        // itself decides, and checks the copy frame by frame. Only a foreground file with no readable pictures is left alone.
+        if !(await Respeed.playable(url)) {
+            let away = await MainActor.run { UIApplication.shared.applicationState != .active }
+            guard away else { note("damaged: left alone (no pictures could be read)"); return nil }
+            note("couldn't check the pictures now (in the background); trying the shrink, which checks the copy")
+        }
         guard let made = await SmallerVideo.make(url, strength, progress: { p in progress?(0.2 + 0.8 * p) }) else {
             note("couldn't shrink this video"); return nil
         }
