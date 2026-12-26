@@ -105,6 +105,7 @@ jobs:
           case "$SWEEPS" in *audit*) for t in BugHuntTests/testRealPhotosGetTheRightAnswer BugHuntTests/testMeetingNotesHearsEveryFormat BugHuntTests/testMenusInEveryLanguage RealPhotoAccuracyTests; do ONLY="$ONLY -only-testing:HandyToolsTests/$t"; done;; esac
           case "$SWEEPS" in *requests*) ONLY="$ONLY -only-testing:HandyToolsTests/BugHuntTests/testEveryRequestFindsOnlyRelevantTools";; esac
           TEST_RUNNER_BUGHUNT=1 TEST_RUNNER_BUGHUNT_CORPUS="$PWD/corpus" TEST_RUNNER_BUGHUNT_REAL="$PWD/corpus/real" TEST_RUNNER_REAL_PHOTOS="$PWD/corpus/realset" xcodebuild test-without-building -xctestrun "$XCTESTRUN" -destination "id=$SIM_UDID" $ONLY 2>&1 | tee unit.log | grep -aE "BUGHUNT\|SUM|Executed|error: -" | tail -20
+          { echo "run $GITHUB_RUN_ID"; grep -aoE "BUGHUNT\|.*" unit.log; } > part.log; GITHUB_TOKEN="${{ secrets.GITHUB_TOKEN }}" bash ../.github/publish-small.sh bughunt-ios-files part.log || true
           exit 0
       - name: 3 Crawl (light, normal text)
         if: contains(env.SWEEPS, 'crawl')
@@ -113,6 +114,7 @@ jobs:
           set +e
           TEST_RUNNER_BUGHUNT=1 TEST_RUNNER_BUGHUNT_PASS=light TEST_RUNNER_BUGHUNT_SHOTS="$PWD/shots" xcodebuild test-without-building -xctestrun "$XCTESTRUN" -destination "id=$SIM_UDID" \
             $(for i in 01 02 03 04 05 06 07 08 09 10; do printf -- "-only-testing:HandyToolsUITests/BugHuntUITests/testCrawl%s " $i; done) 2>&1 | tee crawl-light.log | grep -aE "BUGHUNT\|FAIL|Executed" | tail -40
+          { echo "run $GITHUB_RUN_ID"; grep -aoE "BUGHUNT\|.*" crawl-light.log; } > part.log; GITHUB_TOKEN="${{ secrets.GITHUB_TOKEN }}" bash ../.github/publish-small.sh bughunt-ios-crawl-light part.log || true
           exit 0
       - name: 3 Crawl again (dark, biggest text)
         if: contains(env.SWEEPS, 'crawl')
@@ -123,6 +125,7 @@ jobs:
           TEST_RUNNER_BUGHUNT=1 TEST_RUNNER_BUGHUNT_PASS=dark-bigtext TEST_RUNNER_BUGHUNT_SHOTS="$PWD/shots" xcodebuild test-without-building -xctestrun "$XCTESTRUN" -destination "id=$SIM_UDID" \
             $(for i in 01 02 03 04 05 06 07 08 09 10; do printf -- "-only-testing:HandyToolsUITests/BugHuntUITests/testCrawl%s " $i; done) 2>&1 | tee crawl-dark.log | grep -aE "BUGHUNT\|FAIL|Executed" | tail -40
           xcrun simctl ui "$SIM_UDID" appearance light; xcrun simctl ui "$SIM_UDID" content_size large
+          { echo "run $GITHUB_RUN_ID"; grep -aoE "BUGHUNT\|.*" crawl-dark.log; } > part.log; GITHUB_TOKEN="${{ secrets.GITHUB_TOKEN }}" bash ../.github/publish-small.sh bughunt-ios-crawl-dark part.log || true
           exit 0
       - name: 4 Monkey
         if: contains(env.SWEEPS, 'monkey')
@@ -132,6 +135,7 @@ jobs:
           TEST_RUNNER_BUGHUNT=1 TEST_RUNNER_BUGHUNT_MONKEY_SECS="$MONKEY_SECS" TEST_RUNNER_BUGHUNT_SHOTS="$PWD/shots" xcodebuild test-without-building -xctestrun "$XCTESTRUN" -destination "id=$SIM_UDID" \
             $(for i in 01 02 03 04 05 06 07 08 09; do printf -- "-only-testing:HandyToolsUITests/BugHuntUITests/testMonkey%s " $i; done) 2>&1 | tee monkey.log | grep -aE "BUGHUNT\|(FAIL|MONKEY)|Executed" | tail -40
           ls ~/Library/Logs/DiagnosticReports 2>/dev/null | grep -i HandyTools | sed 's/^/BUGHUNT|FAIL|crash-report|simulator|/' >> monkey.log
+          { echo "run $GITHUB_RUN_ID"; grep -aoE "BUGHUNT\|.*" monkey.log; } > part.log; GITHUB_TOKEN="${{ secrets.GITHUB_TOKEN }}" bash ../.github/publish-small.sh bughunt-ios-monkey part.log || true
           exit 0
       - name: The short list
         if: always()
@@ -142,6 +146,7 @@ jobs:
           cat bughunt-ios.md >> "$GITHUB_STEP_SUMMARY"
           bash ../.github/publish-small.sh bughunt-ios bughunt-ios.log || true
           bash ../.github/publish-small.sh bughunt-ios-json bughunt-ios.json || true
+          if [ -d shots ]; then perl -e 'alarm 600; exec @ARGV' bash ../.github/publish-log.sh bughunt-ios-shots "$PWD/shots" || true; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
