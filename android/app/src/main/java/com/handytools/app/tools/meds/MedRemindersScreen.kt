@@ -163,13 +163,16 @@ fun MedRemindersScreen() {
             needed.forEach { m ->
                 val last = MedStore.lastTaken(log, m)
                 val todayCount = log.count { it.medId == m.id && it.taken != null && MedLogic.startOfDay(it.taken) == MedLogic.startOfDay(now) }
-                val tooSoon = m.gapHours?.let { g -> last != null && now - last < g * 3_600_000L } == true || m.maxADay?.let { todayCount >= it } == true
+                // What the label allows next, said calmly; never a warning for the one just written down.
+                val nextFrom = m.gapHours?.let { g -> last?.let { it + g * 3_600_000L } }?.takeIf { it > now }
+                val atMost = m.maxADay?.let { todayCount >= it } == true
                 Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text(m.name, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground, maxLines = 1)
                         Text(last?.let { I18n.t("Last one") + " " + agoText(now - it) + ", " + timeLabel(it, is24) } ?: I18n.t("None written down yet"), fontSize = 12.sp, color = Handy.palette.textSecondary)
                         if (todayCount > 0) Text(I18n.t("%d today").replace("%d", "$todayCount"), fontSize = 12.sp, color = Handy.palette.textSecondary)
-                        if (tooSoon) Text(I18n.t("Sooner or more than the label says. Ask your pharmacist if you're unsure."), fontSize = 12.sp, color = Color(0xFFF59E0B))
+                        if (nextFrom != null) Text(I18n.t("Next one from %@, by the label").replace("%@", timeLabel(nextFrom, is24)), fontSize = 12.sp, color = Handy.palette.textSecondary)
+                        if (atMost) Text(I18n.t("That's the most the label allows today. Ask your pharmacist if you're unsure."), fontSize = 12.sp, color = Color(0xFFF59E0B))
                     }
                     HSecondaryButton("I took one", Modifier.width(132.dp).testTag("med-took")) {
                         val t = System.currentTimeMillis(); MedStore.setTaken(ctx, m.id, t, true); reload(); HandyHaptics.success(ctx)
