@@ -180,21 +180,15 @@ fun IdentifyToolScreen() {
                     }
                     Spacer(Modifier.height(8.dp))
                 }
-<<<<<<< ours
+                // The buttons follow what the card decided the thing is, never the label text alone.
+                WhatIsThis.steps(r.labels.first().first, r.kind).forEach { st ->
+                    HSecondaryButton(com.handytools.app.I18n.t(st.title), Modifier.fillMaxWidth().testTag("identify-step")) { lookUp(st.query, st.maps) }
+                    Spacer(Modifier.height(8.dp))
+                }
                 HPrimaryButton("Get the exact name", Modifier.fillMaxWidth().testTag("identify-lens")) { exactName() }
                 NoteText(com.handytools.app.I18n.t("Opens Google Lens with this photo. The photo goes to Google when you do."))
                 Spacer(Modifier.height(8.dp))
                 HSecondaryButton(com.handytools.app.I18n.f("Search the web for \"%@\"", r.labels.first().first), Modifier.fillMaxWidth()) { lookUp(r.labels.first().first) }
-||||||| base
-                HSecondaryButton("Search the web for \"${r.labels.first().first}\"", Modifier.fillMaxWidth()) { lookUp(r.labels.first().first) }
-=======
-                // The buttons follow what the card decided the thing is, never the label text alone.
-                WhatIsThis.steps(r.labels.first().first, r.kind).forEach { st ->
-                    HPrimaryButton(com.handytools.app.I18n.t(st.title), Modifier.fillMaxWidth().testTag("identify-step")) { lookUp(st.query, st.maps) }
-                    Spacer(Modifier.height(8.dp))
-                }
-                HSecondaryButton("Search the web for \"${r.labels.first().first}\"", Modifier.fillMaxWidth()) { lookUp(r.labels.first().first) }
->>>>>>> theirs
             }
             if (r.barcode != null) {
                 Spacer(Modifier.height(16.dp))
