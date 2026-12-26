@@ -72,6 +72,14 @@ object HomeSearch {
             val picks = (listOfNotNull(a.best) + a.others).filter { it.kind != com.handytools.app.tools.builder.Ask.Kind.STEPS }
             // Steps came first: the best tool for them, and only what is nearly as strong (90%); a tool first: others at 60% of it.
             val bar = (picks.firstOrNull()?.score ?: 0.0) * (if (a.best?.kind == com.handytools.app.tools.builder.Ask.Kind.STEPS) 0.9 else 0.6)
+            // Steps came first: the tool people name for this, among the tools that do those steps ("sharpen a blurry picture" -> the photo
+            // studio, not Clean up, which shares the word "blurry").
+            val plannedBlocks = when (val sd = a.said) { is com.handytools.app.tools.builder.Describe.Said.Plan -> sd.chain.steps.map { it.block }; else -> emptyList() }
+            val doers = plannedBlocks.flatMap { com.handytools.app.tools.builder.NearTools.homes(it) }.toSet()
+            val lead = if (a.best?.kind == com.handytools.app.tools.builder.Ask.Kind.STEPS && doers.isNotEmpty())
+                com.handytools.app.tools.builder.NearTools.ranked(com.handytools.app.tools.builder.Ask.english(raw)).firstOrNull { it.first in doers && it.first in byRoute }?.first else null
+            if (lead != null) return (flows.filter { f -> f.steps.size >= 2 && f.steps.map { it.block }.toSet() == plannedBlocks.toSet() }.map { Hit.Flow(it) } +
+                listOfNotNull(byRoute[lead]?.let { Hit.Tool(it) })).distinctBy { it.key }.take(limit)
             val firm = picks.filterIndexed { i, p -> i == 0 || p.score >= bar }.mapNotNull { p -> if (p.kind == com.handytools.app.tools.builder.Ask.Kind.FLOW) byId[p.id]?.let { Hit.Flow(it) } else byRoute[p.id]?.let { Hit.Tool(it) } }
             val planned = when (val sd = a.said) { is com.handytools.app.tools.builder.Describe.Said.Plan -> sd.chain.steps.map { it.block }.toSet(); else -> emptySet() }
             val same = if (planned.isEmpty()) emptyList() else flows.filter { f -> f.steps.size >= 2 && f.steps.map { it.block }.toSet() == planned }.map { Hit.Flow(it) }

@@ -402,6 +402,11 @@ pt	med\w*	measure
 pt	apag\w*|remov\w*|tir\w*	remove
 pt	p[aá]gina	page
 pt	gif	gif
+hi	heic	heic
+hi	jpe?g	jpg
+hi	png	png
+hi	mp4	mp4
+hi	mov	mov
 hi	पासवर्ड लगाओ|पासवर्ड डालो	put a password on
 hi	याद	remember
 hi	जलाओ|चालू	turn on
@@ -472,6 +477,11 @@ hi	नापो|मापो	measure
 hi	हटाओ	remove
 hi	पेज	page
 hi	gif	gif
+ja	heic	heic
+ja	jpe?g	jpg
+ja	png	png
+ja	mp4	mp4
+ja	mov	mov
 ja	パスワードをかけて|パスワードを付けて	put a password on
 ja	覚えて	remember
 ja	つけて	turn on
@@ -545,6 +555,11 @@ ja	測って	measure
 ja	削除|消して	remove
 ja	ページ	page
 ja	gif	gif
+zh	heic	heic
+zh	jpe?g	jpg
+zh	png	png
+zh	mp4	mp4
+zh	mov	mov
 zh	加密码|设置密码	put a password on
 zh	记住	remember
 zh	打开	turn on
