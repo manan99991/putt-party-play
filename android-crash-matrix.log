@@ -1,4 +1,4 @@
-BUILD SUCCESSFUL in 6m 52s
+BUILD SUCCESSFUL in 4m 53s
 == crash matrix
 INSTRUMENTATION_STATUS: test=emptyOneByteRandomAndHeaderOnly
 INSTRUMENTATION_STATUS_CODE: 1
@@ -10,5 +10,5 @@ INSTRUMENTATION_STATUS: test=everyFileGoodCutShortAndMisnamed
 INSTRUMENTATION_STATUS_CODE: 0
 OK (2 tests)
 == doors
-353
+339
 == app crashes
