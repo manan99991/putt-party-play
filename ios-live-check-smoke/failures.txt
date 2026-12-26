@@ -1,5 +1,8 @@
 passed: 0
 <unknown>:0: error: -[HandyToolsUITests.FreezeGateTests testColdLaunchToFirstPaintNeverHangs] : Application 'com.tenzy.toolkit' does not have a process ID
 <unknown>:0: error: -[HandyToolsUITests.FreezeGateTests testFileOptionsNeverFreezes] : Application 'com.tenzy.toolkit' does not have a process ID
+<unknown>:0: error: -[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes] : Application 'com.tenzy.toolkit' does not have a process ID
+<unknown>:0: error: -[HandyToolsUITests.FreezeGateTests testHomeNeverFreezes] : Application 'com.tenzy.toolkit' does not have a process ID
 Test Case '-[HandyToolsUITests.FreezeGateTests testColdLaunchToFirstPaintNeverHangs]' failed (115.847 seconds).
 Test Case '-[HandyToolsUITests.FreezeGateTests testFileOptionsNeverFreezes]' failed (82.078 seconds).
+Test Case '-[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes]' failed (85.225 seconds).

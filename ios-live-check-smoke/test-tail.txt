@@ -1,18 +1,3 @@
-Command line invocation:
-    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test-without-building -derivedDataPath DD -xctestrun DD/Build/Products/HandyTools_iphonesimulator27.3-arm64.xctestrun -destination id=4532F19D-D0BE-41A3-A9C3-E6CEE53F3CE3 -resultBundlePath TestResults-smoke.xcresult "-only-testing:HandyToolsUITests/ToolSmokeTests" "-only-testing:HandyToolsUITests/SendSheetTests" "-only-testing:HandyToolsUITests/FreezeGateTests" "-only-testing:HandyToolsUITests/NoInstantTimerTests"
-
-Writing result bundle at path:
-	/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/TestResults-smoke.xcresult
-
-2026-12-26 00:34:08.071076-0600 HandyToolsUITests-Runner[38867:3273487] [Default] Running tests...
-objc[38867]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.3.64.0.3c1t01/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.3.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10a10c310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.3.64.0.3c1t01/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.3.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1057bc398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
-objc[38867]: Class AXSpringBoardUtilities is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.3.64.0.3c1t01/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.3.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle/SpringBoardUIServices (0x22dea1ea0) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.3.64.0.3c1t01/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.3.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardFoundation.axbundle/SpringBoardFoundation (0x10867c438). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
-Test Suite 'Selected tests' started at 2026-12-26 00:34:37.336.
-Test Suite 'HandyToolsUITests.xctest' started at 2026-12-26 00:34:37.472.
-Test Suite 'FreezeGateTests' started at 2026-12-26 00:34:37.476.
-Test Case '-[HandyToolsUITests.FreezeGateTests testColdLaunchToFirstPaintNeverHangs]' started.
-    t =     0.04s Start Test at 2026-12-26 00:34:37.511
-    t =     1.33s Set Up
     t =     1.54s Checking existence of `Alert (First Match)`
     t =     6.93s Open com.tenzy.toolkit
     t =     6.94s     Launch com.tenzy.toolkit
@@ -36,3 +21,20 @@ Test Case '-[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes]' sta
     t =     0.00s Start Test at 2026-12-26 00:37:55.452
     t =     0.33s Set Up
     t =     0.38s                 Checking existence of `Alert (First Match)`
+    t =     2.77s                 Open com.tenzy.toolkit
+    t =     2.77s                     Launch com.tenzy.toolkit
+2026-12-26 00:37:58.469 xcodebuild[38658:3270276] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 00:37:58.470 xcodebuild[38658:3270276] [MT] IDELaunchParametersSnapshot: no debugger version
+<unknown>:0: error: -[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes] : Application 'com.tenzy.toolkit' does not have a process ID
+    t =    84.79s Tear Down
+Test Case '-[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes]' failed (85.225 seconds).
+Test Case '-[HandyToolsUITests.FreezeGateTests testHomeNeverFreezes]' started.
+    t =     0.01s Start Test at 2026-12-26 00:39:20.683
+    t =     0.24s Set Up
+    t =     0.26s                         Checking existence of `Alert (First Match)`
+    t =     1.36s                         Open com.tenzy.toolkit
+    t =     1.37s                             Launch com.tenzy.toolkit
+2026-12-26 00:39:22.197 xcodebuild[38658:3270276] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 00:39:22.198 xcodebuild[38658:3270276] [MT] IDELaunchParametersSnapshot: no debugger version
+<unknown>:0: error: -[HandyToolsUITests.FreezeGateTests testHomeNeverFreezes] : Application 'com.tenzy.toolkit' does not have a process ID
+    t =    77.04s Tear Down
