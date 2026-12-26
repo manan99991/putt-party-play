@@ -1,1 +1,5 @@
-passed: 449
+passed: 583
+	 Executed 18 tests, with 2 failures (0 unexpected) in 2.186 (2.191) seconds
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/GuideMenuReceiptTests.swift:133: error: -[HandyToolsTests.GuideMenuReceiptTests testReceiptReadsShopDateNumberLinesAndTax] : XCTAssertEqual failed: ("nil") is not equal to ("Optional(6.25)")
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/GuideMenuReceiptTests.swift:136: error: -[HandyToolsTests.GuideMenuReceiptTests testReceiptReadsShopDateNumberLinesAndTax] : XCTAssertTrue failed
+Test Case '-[HandyToolsTests.GuideMenuReceiptTests testReceiptReadsShopDateNumberLinesAndTax]' failed (0.235 seconds).

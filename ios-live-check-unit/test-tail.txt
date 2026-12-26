@@ -1,40 +1,40 @@
-2026-12-25 23:07:21.924310-0600 HandyTools[21880:3084836] No Assistant asset for language zh-TW
-2026-12-25 23:07:21.929029-0600 HandyTools[21880:3084836] No Assistant asset for language fr-CA
-2026-12-25 23:07:21.933279-0600 HandyTools[21880:3084836] No Assistant asset for language wuu-CN
-2026-12-25 23:07:21.938555-0600 HandyTools[21880:3084836] No Assistant asset for language pl-PL
-2026-12-25 23:07:21.943054-0600 HandyTools[21880:3084836] No Assistant asset for language en-SG
-2026-12-25 23:07:21.947310-0600 HandyTools[21880:3084836] No Assistant asset for language ru-RU
-2026-12-25 23:07:24.928006-0600 HandyTools[21880:3084839] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-25 23:07:24.929346-0600 HandyTools[21880:3084839] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-25 23:07:24.929386-0600 HandyTools[21880:3084839] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-25 23:07:24.929415-0600 HandyTools[21880:3084839] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-25 23:07:24.954944-0600 HandyTools[21880:3084839] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 23:07:24.955044-0600 HandyTools[21880:3084839] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 23:07:24.957649-0600 HandyTools[21880:3085265] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 23:07:24.957764-0600 HandyTools[21880:3085265] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-ENTRY|meetingnotes|audio|good|PASS|0.244|
-2026-12-25 23:07:25.618753-0600 HandyTools[21880:3085258] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
-ENTRY|meetingnotes|audio|damaged|PASS|0.145|
-2026-12-25 23:07:27.569592-0600 HandyTools[21880:3049362] [BackgroundTask] Background Task 9 ("tenzy-tool"), was created over 30 seconds ago. In applications running in the background, this creates a risk of termination. Remember to call UIApplication.endBackgroundTask(_:) for your task in a timely manner to avoid this.
-2026-12-25 23:07:29.162019-0600 HandyTools[21880:3084839] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 23:07:29.413990-0600 HandyTools[21880:3084835] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-ENTRY|audioclean|audio|good|PASS|0.186|
-2026-12-25 23:07:30.830547-0600 HandyTools[21880:3085258] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
-ENTRY|audioclean|audio|damaged|PASS|0.136|
-2026-12-25 23:07:32.572155-0600 HandyTools[21880:3049362] [BackgroundTask] Background Task 10 ("tenzy-tool"), was created over 30 seconds ago. In applications running in the background, this creates a risk of termination. Remember to call UIApplication.endBackgroundTask(_:) for your task in a timely manner to avoid this.
-2026-12-25 23:07:35.315566-0600 HandyTools[21880:3084838] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-25 23:07:35.315614-0600 HandyTools[21880:3084838] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-25 23:07:35.315648-0600 HandyTools[21880:3084838] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-25 23:07:35.315678-0600 HandyTools[21880:3084838] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-25 23:07:35.316867-0600 HandyTools[21880:3084838] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 23:07:35.317010-0600 HandyTools[21880:3084838] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 23:07:35.318778-0600 HandyTools[21880:3085262] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 23:07:35.318880-0600 HandyTools[21880:3085262] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-ENTRY|audioedit|audio|good|PASS|0.309|
-2026-12-25 23:07:35.968397-0600 HandyTools[21880:3085552] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
-ENTRY|audioedit|audio|damaged|PASS|0.133|
-2026-12-25 23:07:37.574477-0600 HandyTools[21880:3049362] [BackgroundTask] Background Task 11 ("tenzy-tool"), was created over 30 seconds ago. In applications running in the background, this creates a risk of termination. Remember to call UIApplication.endBackgroundTask(_:) for your task in a timely manner to avoid this.
-ENTRY|audiocompress|audio|good|PASS|0.181|
-2026-12-25 23:07:41.247917-0600 HandyTools[21880:3085552] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
-ENTRY|audiocompress|audio|damaged|PASS|0.181|
-2026-12-25 23:07:42.576970-0600 HandyTools[21880:3049362] [BackgroundTask] Background Task 12 ("tenzy-tool"), was created over 30 seconds ago. In applications running in the background, this creates a risk of termination. Remember to call UIApplication.endBackgroundTask(_:) for your task in a timely manner to avoid this.
+2026-12-25 23:17:41.827476-0600 HandyTools[21880:3106855] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-25 23:17:41.831597-0600 HandyTools[21880:3106855] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 23:17:41.831636-0600 HandyTools[21880:3106855] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 23:17:41.834714-0600 HandyTools[21880:3106855] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 23:17:41.834761-0600 HandyTools[21880:3106855] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 23:17:41.839426-0600 HandyTools[21880:3108104] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 23:17:41.839471-0600 HandyTools[21880:3108104] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 23:17:41.839518-0600 HandyTools[21880:3108104] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 23:17:41.839579-0600 HandyTools[21880:3108104] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+AUDIT| CUT smp-redtrim, under 5 MB: shown red 0 green 120 blue 0 tone 0.00 s of 4.00 s; everything in the file red 0 green 119 blue 0 tone 0.00 s
+Test Case '-[HandyToolsTests.HiddenPartTests testAClipThatWasCutAlreadyNeverShowsTheRest]' passed (12.996 seconds).
+Test Case '-[HandyToolsTests.HiddenPartTests testACutIsAsSharpAndKeepsDatePlaceAndSound]' started.
+2026-12-25 23:17:41.897909-0600 HandyTools[21880:3108067] [] <<<< FMDR_UserData >>>> signalled err=-12609 at <>:2040
+2026-12-25 23:17:41.900365-0600 HandyTools[21880:3106855] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-25 23:17:41.900491-0600 HandyTools[21880:3106855] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-25 23:17:41.901128-0600 HandyTools[21880:3106855] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-25 23:17:41.901164-0600 HandyTools[21880:3106855] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-25 23:17:41.902154-0600 HandyTools[21880:3106855] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-25 23:17:41.902198-0600 HandyTools[21880:3106855] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-25 23:17:41.902262-0600 HandyTools[21880:3106855] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-25 23:17:41.902312-0600 HandyTools[21880:3106855] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-25 23:17:41.919414-0600 HandyTools[21880:3106855] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 23:17:41.919504-0600 HandyTools[21880:3106855] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 23:17:41.922856-0600 HandyTools[21880:3106855] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 23:17:41.922900-0600 HandyTools[21880:3106855] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 23:17:41.923678-0600 HandyTools[21880:3106855] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 23:17:41.923709-0600 HandyTools[21880:3106855] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 23:17:41.928552-0600 HandyTools[21880:3108229] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 23:17:41.928594-0600 HandyTools[21880:3108229] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 23:17:41.929209-0600 HandyTools[21880:3108229] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 23:17:41.929243-0600 HandyTools[21880:3108229] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 23:17:41.929327-0600 HandyTools[21880:3108229] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 23:17:41.929404-0600 HandyTools[21880:3108229] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 23:17:41.944965-0600 HandyTools[21880:3104541] [] <<<< FigExportCommmon >>>> signalled err=-12785 at <>:8158
+2026-12-25 23:17:42.206342-0600 HandyTools[21880:3102348] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-25 23:17:43.460364-0600 HandyTools[21880:3110391] [] <<<< FMDW_UserData >>>> signalled err=-12588 at <>:1205
+2026-12-25 23:17:43.487113-0600 HandyTools[21880:3105066] [] <<<< FigExportCommmon >>>> signalled err=-12785 at <>:4110
+2026-12-25 23:17:43.489560-0600 HandyTools[21880:3105066] [] <<<< FigExportCommmon >>>> signalled err=-12785 at <>:8287
+2026-12-25 23:17:43.493165-0600 HandyTools[21880:3102348] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-25 23:17:43.493216-0600 HandyTools[21880:3102348] [] (Fig) signalled err=-12900 at <>:1250
