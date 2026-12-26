@@ -1,1 +1,332 @@
-[]
+[
+ {
+  "class": "format",
+  "where": "light · portrait-1080x1920.mp4 (view)",
+  "why": "on screen: “portrait-1080x1920.mp4” (0x[0-9A-Fa-f]{4,})",
+  "shot": "light-portrait-1080x1920.mp4__view_-format-1.png"
+ },
+ {
+  "class": "slow",
+  "where": "light · portrait-1080x1920.mp4 (view)",
+  "why": "the page took over 15 s",
+  "shot": "light-portrait-1080x1920.mp4__view_-slow-10.png"
+ },
+ {
+  "class": "format",
+  "where": "light · audio-only.mp4",
+  "why": "seen as video/mp4, not audio — its tools are missing",
+  "shot": ""
+ },
+ {
+  "class": "format",
+  "where": "light · mpeg2.vob",
+  "why": "seen as application/octet-stream, not video — its tools are missing",
+  "shot": ""
+ },
+ {
+  "class": "format",
+  "where": "light · old.avi",
+  "why": "called “This video is damaged and can't be played.” but it's a readable avi",
+  "shot": ""
+ },
+ {
+  "class": "format",
+  "where": "light · old.avi (view)",
+  "why": "says “This video is damaged and can't be played.” for a readable avi",
+  "shot": "light-old.avi__view_-format-14.png"
+ },
+ {
+  "class": "format",
+  "where": "light · old.avi (send)",
+  "why": "says “This video is damaged and can't be played.” for a readable avi",
+  "shot": "light-old.avi__send_-format-15.png"
+ },
+ {
+  "class": "format",
+  "where": "light · flash.flv",
+  "why": "called “This video is damaged and can't be played.” but it's a readable flv",
+  "shot": ""
+ },
+ {
+  "class": "format",
+  "where": "light · flash.flv (view)",
+  "why": "says “This video is damaged and can't be played.” for a readable flv",
+  "shot": "light-flash.flv__view_-format-17.png"
+ },
+ {
+  "class": "format",
+  "where": "light · flash.flv (send)",
+  "why": "says “This video is damaged and can't be played.” for a readable flv",
+  "shot": "light-flash.flv__send_-format-18.png"
+ },
+ {
+  "class": "format",
+  "where": "light · tone.aiff",
+  "why": "called “This recording is damaged and can't be played.” but it's a readable aiff",
+  "shot": ""
+ },
+ {
+  "class": "format",
+  "where": "light · tone.aiff (view)",
+  "why": "says “This recording is damaged and can't be played.” for a readable aiff",
+  "shot": "light-tone.aiff__view_-format-20.png"
+ },
+ {
+  "class": "format",
+  "where": "light · tone.aiff (send)",
+  "why": "says “This recording is damaged and can't be played.” for a readable aiff",
+  "shot": "light-tone.aiff__send_-format-21.png"
+ },
+ {
+  "class": "format",
+  "where": "light · tone.caf",
+  "why": "seen as application/octet-stream, not audio — its tools are missing",
+  "shot": ""
+ },
+ {
+  "class": "format",
+  "where": "light · tone.caf",
+  "why": "shown as raw data (BINARY) — a readable caf",
+  "shot": ""
+ },
+ {
+  "class": "format",
+  "where": "light · tone.wma",
+  "why": "called “This recording is damaged and can't be played.” but it's a readable wma",
+  "shot": ""
+ },
+ {
+  "class": "format",
+  "where": "light · tone.wma (view)",
+  "why": "says “This recording is damaged and can't be played.” for a readable wma",
+  "shot": "light-tone.wma__view_-format-25.png"
+ },
+ {
+  "class": "format",
+  "where": "light · photo.tiff",
+  "why": "called “This photo is damaged and can't be opened.” but it's a readable tiff",
+  "shot": ""
+ },
+ {
+  "class": "format",
+  "where": "light · photo.tiff (view)",
+  "why": "says “This photo is damaged and can't be opened.” for a readable tiff",
+  "shot": "light-photo.tiff__view_-format-27.png"
+ },
+ {
+  "class": "format",
+  "where": "light · huge-48mp.jpg",
+  "why": "seen as video/mp4, not photo — its tools are missing",
+  "shot": ""
+ },
+ {
+  "class": "format",
+  "where": "light · camera.dng",
+  "why": "called “This photo is damaged and can't be opened.” but it's a readable dng",
+  "shot": ""
+ },
+ {
+  "class": "format",
+  "where": "light · camera.dng (view)",
+  "why": "says “This photo is damaged and can't be opened.” for a readable dng",
+  "shot": "light-camera.dng__view_-format-30.png"
+ },
+ {
+  "class": "format",
+  "where": "light · camera.dng (send)",
+  "why": "says “This photo is damaged and can't be opened.” for a readable dng",
+  "shot": "light-camera.dng__send_-format-31.png"
+ },
+ {
+  "class": "format",
+  "where": "light · letter.doc",
+  "why": "shown as raw data (BINARY) — a readable doc",
+  "shot": ""
+ },
+ {
+  "class": "format",
+  "where": "light · costs.xls",
+  "why": "shown as raw data (BINARY) — a readable xls",
+  "shot": ""
+ },
+ {
+  "class": "corpus",
+  "where": "light · bundle.tar.gz",
+  "why": "not in the test build",
+  "shot": ""
+ },
+ {
+  "class": "corpus",
+  "where": "light · log.txt.gz",
+  "why": "not in the test build",
+  "shot": ""
+ },
+ {
+  "class": "format",
+  "where": "light · bundle.7z",
+  "why": "shown as raw data (BINARY) — a readable 7z",
+  "shot": ""
+ },
+ {
+  "class": "format",
+  "where": "light · really-zip.pdf",
+  "why": "called “This PDF is damaged and can't be opened.” but it's a readable zip",
+  "shot": ""
+ },
+ {
+  "class": "format",
+  "where": "light · really-zip.pdf (view)",
+  "why": "says “This PDF is damaged and can't be opened.” for a readable zip",
+  "shot": "light-really-zip.pdf__view_-format-38.png"
+ },
+ {
+  "class": "size-change",
+  "where": "light · audiolab",
+  "why": "after using the microphone 42 things changed size: null #1 152×101→310×137; null #2 152×101→310×137; null #3 152×101→311×137; null #4 152×101→311×137",
+  "shot": "light-audiolab-size-change-1.png"
+ },
+ {
+  "class": "size-change",
+  "where": "light · audiolab",
+  "why": "after going to the background and back 42 things changed size: null #1 152×101→310×137; null #2 152×101→310×137; null #3 152×101→311×137; null #4 152×101→311×137",
+  "shot": "light-audiolab-size-change-2.png"
+ },
+ {
+  "class": "size-change",
+  "where": "light · audiolab",
+  "why": "after turning the phone and back 42 things changed size: null #1 152×101→310×137; null #2 152×101→310×137; null #3 152×101→311×137; null #4 152×101→311×137",
+  "shot": "light-audiolab-size-change-3.png"
+ },
+ {
+  "class": "size-change",
+  "where": "light · procam",
+  "why": "after turning the phone and back 6 things changed size: null #1 1080×2400→974×1299; null #2 1080×2400→974×1299; null #6 1080×2400→974×1299; null #3 1080×2400→974×1299",
+  "shot": "light-procam-size-change-4.png"
+ },
+ {
+  "class": "size-change",
+  "where": "light · accident",
+  "why": "after going to the background and back 13 things changed size: null Name#1 118×61→96×48; null Name#4 118×61→96×48; null Name#5 118×61→96×48; null Name#2 118×61→96×48",
+  "shot": "light-accident-size-change-1.png"
+ },
+ {
+  "class": "size-change",
+  "where": "light · accident",
+  "why": "after turning the phone and back 13 things changed size: null Name#1 118×61→96×48; null Name#4 118×61→96×48; null Name#5 118×61→96×48; null Name#2 118×61→96×48",
+  "shot": "light-accident-size-change-2.png"
+ },
+ {
+  "class": "size-change",
+  "where": "light · codes",
+  "why": "after turning the phone and back 6 things changed size: null #1 1080×2400→974×1299; null #2 1080×2400→974×1299; null #6 1080×2400→974×1299; null #3 1080×2400→974×1299",
+  "shot": "light-codes-size-change-1.png"
+ },
+ {
+  "class": "size-change",
+  "where": "dark-bigtext · parked",
+  "why": "after going to the background and back 8 things changed size: null #35 974×1102→974×1313; null #30 974×1102→974×1313; null #25 974×1102→974×1313; null #20 974×1102→974×1313",
+  "shot": "dark-bigtext-parked-size-change-1.png"
+ },
+ {
+  "class": "size-change",
+  "where": "dark-bigtext · parked",
+  "why": "after turning the phone and back 8 things changed size: null #35 974×1102→974×1313; null #30 974×1102→974×1313; null #25 974×1102→974×1313; null #20 974×1102→974×1313",
+  "shot": "dark-bigtext-parked-size-change-2.png"
+ },
+ {
+  "class": "size-change",
+  "where": "dark-bigtext · audiolab",
+  "why": "after using the microphone 11 things changed size: null #10 1080×2400→974×236; null #11 1080×2400→974×232; null #1 1080×2400→310×143; null #2 1080×2400→311×143",
+  "shot": "dark-bigtext-audiolab-size-change-3.png"
+ },
+ {
+  "class": "size-change",
+  "where": "dark-bigtext · audiolab",
+  "why": "after going to the background and back 11 things changed size: null #10 1080×2400→974×236; null #11 1080×2400→974×232; null #1 1080×2400→310×143; null #2 1080×2400→311×143",
+  "shot": "dark-bigtext-audiolab-size-change-4.png"
+ },
+ {
+  "class": "size-change",
+  "where": "dark-bigtext · audiolab",
+  "why": "after turning the phone and back 11 things changed size: null #10 1080×2400→974×236; null #11 1080×2400→974×232; null #1 1080×2400→310×143; null #2 1080×2400→311×143",
+  "shot": "dark-bigtext-audiolab-size-change-5.png"
+ },
+ {
+  "class": "size-change",
+  "where": "dark-bigtext · procam",
+  "why": "after going to the background and back 4 things changed size: null #11 1080×2400→974×1299; null #2 1080×2400→974×1299; null #5 1080×2400→974×1299; null #8 1080×2400→974×1299",
+  "shot": "dark-bigtext-procam-size-change-6.png"
+ },
+ {
+  "class": "size-change",
+  "where": "dark-bigtext · procam",
+  "why": "after turning the phone and back 6 things changed size: null #1 1080×2400→974×1299; null #2 1080×2400→974×1299; null #6 1080×2400→974×1299; null #3 1080×2400→974×1299",
+  "shot": "dark-bigtext-procam-size-change-7.png"
+ },
+ {
+  "class": "size-change",
+  "where": "dark-bigtext · codes",
+  "why": "after turning the phone and back 13 things changed size: null #19 974×122→1080×2400; null #16 974×122→974×1299; null #17 1080×2400→974×122; null #12 1080×2400→974×1299",
+  "shot": "dark-bigtext-codes-size-change-1.png"
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · accident",
+  "why": "the screen froze ~3 s (217 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · animate",
+  "why": "the screen froze ~2 s (172 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · audioclean",
+  "why": "the screen froze ~2 s (185 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · audiocompress",
+  "why": "the screen froze ~2 s (176 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · audioconvert",
+  "why": "the screen froze ~2 s (168 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · audioedit",
+  "why": "the screen froze ~2 s (166 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · audiolab",
+  "why": "the screen froze ~3 s (208 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · audiomix",
+  "why": "the screen froze ~2 s (164 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · audiostudio",
+  "why": "the screen froze ~2 s (147 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · audiotags",
+  "why": "the screen froze ~4 s (293 frames skipped)",
+  "shot": ""
+ }
+]
