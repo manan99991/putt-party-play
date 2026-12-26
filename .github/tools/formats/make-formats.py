@@ -249,14 +249,103 @@ def iso9660():
 write("disc.iso", iso9660(), "archive", note="ISO 9660, one file")
 # DMG: a real one needs Apple's tools; a UDIF stand-in (data + 'koly' trailer) must get a plain sentence, never raw data.
 write("installer.dmg", b"\x00" * 1024 + b"koly" + b"\x00" * 508, "archive", "honest", note="macOS disk image: describe + Open with")
-# RAR 5 header only (no free writer exists): must be named a RAR and get a plain sentence / unpack, never raw data.
-write("pack.rar", b"Rar!\x1a\x07\x01\x00" + b"\x00" * 64, "archive", "honest", note="RAR5 signature only")
+# RAR 4 and RAR 5 with stored (unpacked) files, written by hand from the published format notes (no RAR writer is free).
+import zlib
+
+
+def rar4(files):
+    def blk(t, flags, body, extra=b""):
+        size = 7 + len(body)
+        h = struct.pack("<BHH", t, flags, size) + body
+        return struct.pack("<H", zlib.crc32(h) & 0xFFFF) + h + extra
+    out = b"Rar!\x1a\x07\x00" + blk(0x73, 0, struct.pack("<HI", 0, 0))
+    for name, data in files:
+        nb = name.encode()
+        body = struct.pack("<IIBIIBBHI", len(data), len(data), 0, zlib.crc32(data), 0x5B9A0000, 20, 0x30, len(nb), 0x20) + nb
+        out += blk(0x74, 0x8000, body, data)
+    return out + blk(0x7B, 0x4000, b"")
+
+
+def vint(n):
+    o = b""
+    while True:
+        b = n & 0x7F; n >>= 7
+        o += bytes([b | (0x80 if n else 0)])
+        if not n: return o
+
+
+def rar5(files):
+    def hdr(body, data=b""):
+        h = vint(len(body)) + body
+        return struct.pack("<I", zlib.crc32(h)) + h + data
+    out = b"Rar!\x1a\x07\x01\x00" + hdr(vint(1) + vint(0) + vint(0))
+    for name, data in files:
+        nb = name.encode()
+        body = vint(2) + vint(0x0002) + vint(len(data)) + vint(0x0004) + vint(len(data)) + vint(0x20) + struct.pack("<I", zlib.crc32(data)) \
+            + vint(0) + vint(0) + vint(len(nb)) + nb
+        out += hdr(body, data)
+    return out + hdr(vint(5) + vint(0) + vint(0))
+
+
+rfiles = [("trip/note.txt", b"hello from rar\n"), ("trip/list.txt", b"pens\npaper\n")]
+write("pack4.rar", rar4(rfiles), "archive", note="RAR 4, stored")
+write("pack5.rar", rar5(rfiles), "archive", note="RAR 5, stored")
 
 # ---------------- apps (described, never run)
 z("app.apk", {"AndroidManifest.xml": b"\x03\x00\x08\x00" + b"\x00" * 60, "classes.dex": b"dex\n035\x00" + b"\x00" * 100}, "archive", note="describe only")
 z("app.ipa", {"Payload/Sample.app/Info.plist": '<?xml version="1.0"?><plist version="1.0"><dict><key>CFBundleName</key><string>Sample</string>'
               '<key>CFBundleShortVersionString</key><string>1.0</string></dict></plist>'}, "archive", note="describe only")
 write("old.ppt", b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1" + b"\x00" * 504, "office", "honest", note="PowerPoint 97 header only")
+
+
+
+# ---------------- Outlook .msg: a compound file written here (every stream padded past 4 KB, so no mini stream is needed)
+def cfb(streams):
+    S, END, FREE, FATSECT = 512, 0xFFFFFFFE, 0xFFFFFFFF, 0xFFFFFFFD
+    secs, fat, starts = [], [], []
+    for _, data in streams:
+        n = (len(data) + S - 1) // S
+        starts.append(len(secs))
+        for i in range(n):
+            secs.append(data[i * S:(i + 1) * S].ljust(S, b"\0")); fat.append(len(secs) if i < n - 1 else END)
+    def entry(name, typ, right, child, start, size):
+        nb = (name + "\0").encode("utf-16-le")
+        return nb.ljust(64, b"\0") + struct.pack("<HBBIII", len(nb), typ, 1, 0xFFFFFFFF, right, child) + bytes(16) + bytes(4) + bytes(16) \
+            + struct.pack("<IQ", start, size)
+    ents = [entry("Root Entry", 5, 0xFFFFFFFF, 1, END, 0)]
+    for i, (name, data) in enumerate(streams):
+        ents.append(entry(name, 2, i + 2 if i + 1 < len(streams) else 0xFFFFFFFF, 0xFFFFFFFF, starts[i], len(data)))
+    dirb = b"".join(ents); dirb = dirb.ljust((len(dirb) + S - 1) // S * S, b"\0")
+    dir_start = len(secs); nd = len(dirb) // S
+    for i in range(nd):
+        secs.append(dirb[i * S:(i + 1) * S]); fat.append(dir_start + i + 1 if i < nd - 1 else END)
+    nf = 1
+    while (len(fat) + nf) > nf * (S // 4): nf += 1
+    fat_start = len(secs); fat += [FATSECT] * nf
+    fatb = b"".join(struct.pack("<I", v) for v in fat).ljust(nf * S, b"\xff")
+    secs += [fatb[i * S:(i + 1) * S] for i in range(nf)]
+    difat = [fat_start + i for i in range(nf)] + [FREE] * (109 - nf)
+    hdr = b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1" + bytes(16) + struct.pack("<HHHHH", 0x3E, 3, 0xFFFE, 9, 6) + bytes(6) \
+        + struct.pack("<IIIIIIIII", 0, nf, dir_start, 0, 4096, END, 0, END, 0) + b"".join(struct.pack("<I", v) for v in difat)
+    return hdr + b"".join(secs)
+
+
+def u16(t): return t.encode("utf-16-le").ljust(4200, b"\0")
+write("note.msg", cfb([("__substg1.0_0037001F", u16("Lunch on Friday")), ("__substg1.0_0C1A001F", u16("Ana Sample")),
+                       ("__substg1.0_0E04001F", u16("Ben Sample")), ("__substg1.0_1000001F", u16("Hi Ben,\r\nLunch on Friday at noon?\r\nAna")),
+                       ("__properties_version1.0", bytes(4200))]), "text", note="Outlook message")
+
+# ---------------- iWork with real IWA text (Snappy literal + protobuf), so the body reader has words to find
+def iwa_of(text):
+    w = text.encode()
+    inner = b"\x1a" + vint(len(w)) + w
+    msg = b"\x0a" + vint(len(inner)) + inner
+    lit = vint(len(msg)) + (bytes([(len(msg) - 1) << 2]) if len(msg) <= 60 else bytes([61 << 2]) + struct.pack("<H", len(msg) - 1)) + msg
+    return b"\x00" + struct.pack("<I", len(lit))[:3] + lit
+
+
+for kind, words in [("pages", "A Pages letter with real words in it."), ("numbers", "Groceries budget for the week"), ("key", "Keynote title slide words")]:
+    z(f"real.{kind}", {"Index/Document.iwa": iwa_of(words), "Metadata/Properties.plist": "<plist/>"}, "office", note="iWork with IWA text")
 
 with open(p("manifest.tsv"), "a", encoding="utf-8") as m:
     for r in rows:

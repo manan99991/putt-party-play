@@ -23,3 +23,4 @@
 -dontwarn java.lang.invoke.**
 -dontwarn javax.crypto.**
 -keep class org.tukaani.xz.** { *; }
+-keep class me.zhanghai.android.libarchive.** { *; }

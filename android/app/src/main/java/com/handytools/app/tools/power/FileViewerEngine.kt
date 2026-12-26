@@ -9,6 +9,8 @@ import android.media.MediaMetadataRetriever
 import android.net.Uri
 import android.provider.OpenableColumns
 import java.io.File
+import me.zhanghai.android.libarchive.Archive as LibArchive
+import me.zhanghai.android.libarchive.ArchiveEntry as LibEntry
 import java.security.MessageDigest
 import java.util.zip.ZipInputStream
 
@@ -106,7 +108,6 @@ object FileViewer {
             // 26 Dec: 7-Zip is unpacked by Tenzy itself (SevenZip.kt); a locked one says so.
             startsWith(h, 0x37, 0x7A, 0xBC, 0xAF) -> return if (sevenLocked(ctx, uri)) Meta(name, size, "application/x-7z-compressed", Kind.BINARY, com.handytools.app.I18n.t("7-Zip archive"), com.handytools.app.I18n.t("Locked with a password"))
                 else archive(ctx, uri, name, size, "application/x-7z-compressed", com.handytools.app.I18n.t("7-Zip archive"))
-            startsWith(h, 0x52, 0x61, 0x72, 0x21) && h.size > 6 && h[6].toInt() == 1 -> return Meta(name, size, "application/vnd.rar", Kind.BINARY, "RAR archive", null) // RAR 5: plain sentence + Open with
             startsWith(h, 0x52, 0x61, 0x72, 0x21) -> return if (rarLocked(ctx, uri)) Meta(name, size, "application/vnd.rar", Kind.BINARY, "RAR archive", com.handytools.app.I18n.t("Locked with a password"))
                 else archive(ctx, uri, name, size, "application/vnd.rar", "RAR archive")
             startsWith(h, 0x42, 0x5A, 0x68) -> return archive(ctx, uri, name, size, "application/x-bzip2", com.handytools.app.I18n.t("Bzip2 archive"))
@@ -352,28 +353,36 @@ object FileViewer {
         }
     }
 
-    /** RAR 1.5-4 through junrar (copied to a private file first: junrar needs to seek). RAR5 isn't in junrar: said plainly. */
+    /** RAR 4 and RAR 5 through libarchive, read straight from the file (nothing copied). A locked one says so. */
     private fun walkRar(ctx: Context, uri: Uri, visit: (String, Long, Boolean, java.io.InputStream) -> Boolean) {
-        if (sizeOf(ctx, uri) > 400_000_000L) throw SevenZip.Unsupported("too big to unpack on the phone")
-        val h = header(ctx, uri, 8)
-        if (h.size >= 7 && (h[6].toInt() and 0xFF) == 1) throw SevenZip.Unsupported("this is a RAR 5 archive, which can't be unpacked in Tenzy yet")
-        val tmp = File(ctx.filesDir, "rar-" + java.util.UUID.randomUUID() + ".rar")
-        try {
-            ctx.contentResolver.openInputStream(uri)?.use { i -> tmp.outputStream().use { i.copyTo(it) } } ?: return
-            com.github.junrar.Archive(tmp).use { a ->
-                if (a.isEncrypted) throw SevenZip.Locked()
-                for (fh in a.fileHeaders) {
-                    if (fh.isEncrypted) throw SevenZip.Locked()
-                    val name = fh.fileName.replace('\\', '/')
-                    val keep = if (fh.isDirectory) visit(name, 0, true, java.io.ByteArrayInputStream(ByteArray(0)))
-                        else a.getInputStream(fh).use { visit(name, fh.fullUnpackSize, false, it) }
-                    if (!keep) break
+        val pfd = ctx.contentResolver.openFileDescriptor(uri, "r") ?: return
+        pfd.use {
+            val a = LibArchive.readNew()
+            try {
+                LibArchive.readSupportFilterAll(a); LibArchive.readSupportFormatAll(a)
+                LibArchive.readOpenFd(a, pfd.fd, 64 * 1024L)
+                while (true) {
+                    val e = LibArchive.readNextHeader(a)
+                    if (e == 0L) break
+                    if (LibEntry.isEncrypted(e)) throw SevenZip.Locked()
+                    val name = (LibEntry.pathnameUtf8(e) ?: LibEntry.pathname(e)?.let { String(it, Charsets.UTF_8) } ?: "file").replace('\\', '/')
+                    val dir = (LibEntry.filetype(e) and LibEntry.AE_IFMT) == LibEntry.AE_IFDIR
+                    val body = object : java.io.InputStream() {
+                        override fun read(): Int { val one = ByteArray(1); return if (read(one, 0, 1) <= 0) -1 else one[0].toInt() and 0xFF }
+                        override fun read(b: ByteArray, off: Int, len: Int): Int {
+                            if (len == 0) return 0
+                            val buf = java.nio.ByteBuffer.wrap(b, off, len); LibArchive.readData(a, buf)
+                            val n = buf.position() - off; return if (n <= 0) -1 else n
+                        }
+                    }
+                    if (!visit(name, LibEntry.size(e), dir, body)) break
                 }
-            }
-        } catch (e: SevenZip.Locked) { throw e
-        } catch (e: SevenZip.Unsupported) { throw e
-        } catch (e: com.github.junrar.exception.UnsupportedRarV5Exception) { throw SevenZip.Unsupported("this is a RAR 5 archive, which can't be unpacked in Tenzy yet")
-        } finally { tmp.delete() }
+            } catch (e: SevenZip.Locked) { throw e
+            } catch (e: me.zhanghai.android.libarchive.ArchiveException) {
+                if ((e.message ?: "").contains("passphrase", true) || (e.message ?: "").contains("encrypt", true)) throw SevenZip.Locked()
+                throw SevenZip.Unsupported("this archive couldn't be unpacked: it may be damaged or only partly downloaded")
+            } finally { runCatching { LibArchive.free(a) } }
+        }
     }
 
     /** An ISO 9660 disc: each file on it read straight from its place on the disc. */
