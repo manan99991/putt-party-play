@@ -11,7 +11,7 @@ import java.io.File
  * every Thai and Russian menu came back as Latin scraps. On-device; nothing is sent anywhere.
  */
 object TessReader {
-    val SCRIPTS = listOf("tha", "rus", "eng")
+    val SCRIPTS = listOf("tha", "rus")
 
     /** Copies the models out of the app's assets once, so Tesseract can open them as files. */
     private fun dataDir(ctx: Context): File? = runCatching {

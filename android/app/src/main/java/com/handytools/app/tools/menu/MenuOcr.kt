@@ -91,18 +91,24 @@ object MenuOcr {
         // a read with little of its own script counts as no native read at all.
         val native = readText.filter { it.isLetter() }.let { t -> if (t.isEmpty()) 0.0 else t.count { c -> val v = c.code
             when (script) { "ko" -> v in 0xAC00..0xD7AF; "hi" -> v in 0x0900..0x097F; "zh", "ja" -> isCjk(v); else -> true } }.toDouble() / t.length }
-        // Thai and Russian have no Google reader, and Google's Latin reader turns them into look-alikes ("Bopщ"), so
-        // letter counts can't tell. The same Tesseract engine reads the page as English, Thai and Russian; its own
-        // sureness is comparable between them, and Thai or Russian is used only when it beats English clearly
-        // (26 Dec, emulator: guesses by letter shape took a Spanish menu for Thai).
-        if (ctx != null && !accented && (script == "latin" || native < 0.3)) {
-            val reads = TessReader.SCRIPTS.associateWith { l -> kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { TessReader.read(ctx, page, l) } }
-            fun sure(b: List<MenuReader.Box>) = if (b.isEmpty()) 0.0 else b.sumOf { it.confidence.toDouble() * it.text.length } / b.sumOf { it.text.length }.coerceAtLeast(1)
-            val eng = sure(reads["eng"].orEmpty())
-            val pick = listOf("tha", "rus").map { it to reads[it].orEmpty() }.filter { (l, b) -> TessReader.scriptShare(b, l) > 0.6 }.maxByOrNull { sure(it.second) }
-            if (pick != null && sure(pick.second) > 0.35 && sure(pick.second) > eng + 0.1) { best = pick.second; script = "tess-${pick.first}" }
-            android.util.Log.i("MENULANG", "MENU| tess sure eng ${"%.2f".format(eng)} tha ${"%.2f".format(sure(reads["tha"].orEmpty()))} rus ${"%.2f".format(sure(reads["rus"].orEmpty()))} -> $script")
+        // Thai and Russian have no Google reader. Google's Latin reader leaves its own marks on them, and those decide
+        // which Tesseract model reads the page (26 Dec, emulator: Tesseract's own sureness was high for its Thai model on
+        // any page, even a Spanish one):
+        //  - Russian comes out as look-alikes with capitals inside words ("CoIAHKa", "IleTbMeHH") and "350 P" prices;
+        //  - Thai comes out as words opening with an accented capital ("Šnmannslng", "Äalng") and "60 nn" prices.
+        val words = readText.split(' ').filter { w -> w.count { it.isLetter() } >= 3 }
+        val cyr = words.count { w -> w.drop(1).any { it.isUpperCase() } && w.any { it.isLowerCase() } } >= maxOf(3, words.size / 5) ||
+            Regex("""\b\d{2,4}\s?[PР]\b""").findAll(readText).count() >= 3
+        val thai = words.count { w -> w.first() in "ŠÄŐÖÜÁÉÍÓÚÅŇŘŽČ" } >= 2 ||
+            Regex("""\b\d{2,4}\s+(?:[0-9]?[nNuUvVhH1][nNmM1]{1,3})\b""").findAll(readText).count() >= 3
+        val tries = listOfNotNull(if (thai) "tha" else null, if (cyr) "rus" else null)
+        if (ctx != null && !accented && (script == "latin" || native < 0.3) && tries.isNotEmpty()) {
+            for (l in tries) {
+                val next = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { TessReader.read(ctx, page, l) }
+                if (TessReader.scriptShare(next, l) > 0.6 && next.size >= 3) { best = next; script = "tess-$l"; break }
+            }
         }
+        android.util.Log.i("MENULANG", "MENU| reader $script (thai $thai, cyrillic $cyr, accented $accented)")
         first(best)
         if (script.startsWith("tess-")) return best
         val heights = best.map { MenuReader.lineHeight(it) }.sorted()
