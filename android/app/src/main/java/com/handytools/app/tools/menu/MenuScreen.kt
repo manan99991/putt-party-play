@@ -96,7 +96,7 @@ object MenuSession {
         scope.launch {
             // A big menu gets a minute a page (two at most); after that the person is told, never left waiting.
             val got = withTimeoutOrNull(minOf(120_000L, 60_000L * pages.size)) {
-                pages.take(6).flatMap { MenuReader.lines(MenuOcr.read(it)) }
+                pages.take(6).flatMap { MenuReader.lines(MenuOcr.read(it, ctx = app)) }
             }
             if (got == null) {
                 withContext(Dispatchers.Main) { reading = false; error = t("Reading this menu is taking too long. Try one page or column at a time, in good light.") }
