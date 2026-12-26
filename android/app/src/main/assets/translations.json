@@ -57098,5 +57098,17 @@
   "ja": "%@を保存できます — タップして残すものを選択。",
   "pt": "%@ prontos a guardar — toque para escolher o que manter.",
   "zh": "%@ 已可保存 — 轻点选择要保留的内容。"
- }
+ },
+"A person": {"de": "Eine Person", "es": "Una persona", "fr": "Une personne", "hi": "एक व्यक्ति", "it": "Una persona", "ja": "人物", "pt": "Uma pessoa", "zh": "一个人"},
+"A photo of people": {"de": "Ein Foto von Menschen", "es": "Una foto de personas", "fr": "Une photo de personnes", "hi": "लोगों की फ़ोटो", "it": "Una foto di persone", "ja": "人物の写真", "pt": "Uma foto de pessoas", "zh": "一张人物照片"},
+"About this animal": {"es": "Sobre este animal", "fr": "À propos de cet animal", "de": "Über dieses Tier", "it": "Su questo animale", "pt": "Sobre este animal", "hi": "इस जानवर के बारे में", "ja": "この動物について", "zh": "关于这种动物"},
+"About this breed": {"de": "Über diese Rasse", "es": "Sobre esta raza", "fr": "À propos de cette race", "hi": "इस नस्ल के बारे में", "it": "Su questa razza", "ja": "この品種について", "pt": "Sobre esta raça", "zh": "关于这个品种"},
+"Care & is it pet-safe": {"de": "Pflege & ist es haustiersicher", "es": "Cuidados y si es seguro para mascotas", "fr": "Entretien et sans danger pour les animaux ?", "hi": "देखभाल और क्या यह पालतू जानवरों के लिए सुरक्षित है", "it": "Cura e se è sicura per gli animali", "ja": "お手入れとペットへの安全性", "pt": "Cuidados e se é seguro para pets", "zh": "养护及是否对宠物安全"},
+"What it is & recipe": {"de": "Was es ist & Rezept", "es": "Qué es y receta", "fr": "Ce que c'est et recette", "hi": "यह क्या है और रेसिपी", "it": "Cos'è e ricetta", "ja": "正体とレシピ", "pt": "O que é e receita", "zh": "是什么及食谱"},
+"Where to buy": {"de": "Wo kaufen", "es": "Dónde comprar", "fr": "Où acheter", "hi": "कहाँ से खरीदें", "it": "Dove comprare", "ja": "買える場所", "pt": "Onde comprar", "zh": "在哪儿买"},
+"About this": {"de": "Darüber", "es": "Sobre esto", "fr": "À propos", "hi": "इसके बारे में", "it": "Informazioni", "ja": "これについて", "pt": "Sobre isto", "zh": "关于这个"},
+"Facts": {"de": "Fakten", "es": "Datos", "fr": "Faits", "hi": "तथ्य", "it": "Fatti", "ja": "事実", "pt": "Fatos", "zh": "事实"},
+"Identify & value": {"de": "Erkennen & bewerten", "es": "Identificar y valorar", "fr": "Identifier et estimer", "hi": "पहचानें और कीमत जानें", "it": "Identifica e valuta", "ja": "識別と査定", "pt": "Identificar e avaliar", "zh": "识别与估价"},
+"About this work": {"de": "Über dieses Werk", "es": "Sobre esta obra", "fr": "À propos de cette œuvre", "hi": "इस कृति के बारे में", "it": "Su quest'opera", "ja": "この作品について", "pt": "Sobre esta obra", "zh": "关于这件作品"},
+"A person. Tenzy never puts a name to a face. To name something else, get in close on just that thing.": {"es": "Una persona. Tenzy nunca pone nombre a una cara. Para identificar otra cosa, acércate solo a ella.", "fr": "Une personne. Tenzy ne met jamais de nom sur un visage. Pour nommer autre chose, rapprochez-vous de cette seule chose.", "de": "Eine Person. Tenzy gibt einem Gesicht nie einen Namen. Um etwas anderes zu benennen, geh nah an genau dieses Ding heran.", "it": "Una persona. Tenzy non dà mai un nome a un volto. Per riconoscere altro, avvicinati solo a quella cosa.", "pt": "Uma pessoa. O Tenzy nunca põe nome num rosto. Para identificar outra coisa, aproxime-se só dela.", "hi": "एक व्यक्ति। Tenzy किसी चेहरे को कभी नाम नहीं देता। कुछ और पहचानने के लिए सिर्फ़ उसी चीज़ के पास जाएँ।", "ja": "人物です。Tenzyは顔に名前を付けません。ほかの物を調べるには、その物だけに近づいて撮ってください。", "zh": "这是一个人。Tenzy 从不给人脸标名字。想识别别的东西，请只对准那样东西拍近一点。"}
 }

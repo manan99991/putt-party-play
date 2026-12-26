@@ -115,7 +115,7 @@ enum MenuReader {
     // (元 円 원 € kr…). It may follow a space, a run of dots or dashes, or sit straight after a Chinese/Japanese
     // dish name with no space at all ("香辣鱼50元").
     private static let priceRE = try! NSRegularExpression(
-        pattern: #"(?:[.\-–—·_~]{2,}|\s[.\-–—·_~]?|^|(?<=[^\x00-\x7F]))((?:[€£$¥￥₹₩₺฿]|usd|eur|gbp|chf|rmb|cny|rs\.?)\s?)?(\d{1,5}(?:[.,]\d{1,2})?)\s?(€|£|\$|¥|￥|₹|₩|₺|฿|元|円|원|块|eur|usd|chf|kr|zł|rmb|yuan|tl)?\s*$"#,
+        pattern: #"(?:[.\-–—·_~…•]{2,}|…|\s[.\-–—·_~…•]?|^|(?<=[^\x00-\x7F]))((?:[€£$¥￥₹₩₺฿₽₫]|usd|eur|gbp|chf|rmb|cny|rs\.?)\s?)?(\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{1,2})?|\d{1,6}(?:[.,]\d{1,2})?)\s?(€|£|\$|¥|￥|₹|₩|₺|฿|₽|₫|đ|元|円|원|块|บาท|руб\.?|р\.|eur|usd|chf|kr|zł|rmb|yuan|tl|vnd|vnđ)?\s*$"#,
         options: [.caseInsensitive])
     private static let spacedDigits = try! NSRegularExpression(pattern: #"(?<=\d) (?=\d)"#)
 
@@ -157,7 +157,7 @@ enum MenuReader {
             // A second price is written like the first ("$ 13.99 $ 39.99", "Full 90 / Half 50"); "Chicken 65 11.99" isn't two.
             if let f = firstHasCents, f != hasDecimals { break }
             firstHasCents = hasDecimals
-            guard let v = Double(num.replacingOccurrences(of: ",", with: ".")) else { break }
+            guard let v = priceValue(num) else { break }
             shownParts.insert(ns.substring(with: m.range).trimmingCharacters(in: CharacterSet(charactersIn: " .-–—_~·")), at: 0)
             value = v
             rest = ns.substring(to: m.range.location)
@@ -175,6 +175,17 @@ enum MenuReader {
         guard let v = value else { return nil }
         let name = rest.trimmingCharacters(in: CharacterSet(charactersIn: " .·-–—_~:|\t"))
         return (name, shownParts.joined(separator: " / "), v)
+    }
+
+    /// "9,000" (원), "55.000" (đ) and "1,200.50" are thousands; "12,50" is twelve and a half. 26 Dec: every Korean and
+    /// Vietnamese price was lost because a three-digit group after the mark wasn't a number at all.
+    static func priceValue(_ num: String) -> Double? {
+        var t = num
+        if t.range(of: #"^\d{1,3}([.,]\d{3})+$"#, options: .regularExpression) != nil { t = t.filter(\.isNumber) }
+        else if let r = t.range(of: #"[.,]\d{1,2}$"#, options: .regularExpression) {
+            t = String(t[..<r.lowerBound]).filter(\.isNumber) + "." + t[r].dropFirst()
+        }
+        return Double(t)
     }
 
     /// The camera's usual slips in a price at the end of a line: "S13.99" or "S 6.99" is $13.99 / $6.99, "S4" is 54,
@@ -216,7 +227,7 @@ enum MenuReader {
     static func strictPrices(_ lines: [String]) -> Bool {
         let priced = lines.compactMap { splitPrice($0) }
         guard priced.count >= 8 else { return false }
-        let styled = priced.filter { p in p.shown.contains { "$€£¥￥₹₩₺฿元円원".contains($0) } || p.shown.range(of: #"\d[.,]\d{2}\b"#, options: .regularExpression) != nil }
+        let styled = priced.filter { p in p.shown.contains { "$€£¥￥₹₩₺฿₽₫đ元円원".contains($0) } || p.shown.contains("บาท") || p.shown.range(of: #"\d[.,]\d{2}\b"#, options: .regularExpression) != nil }
         return Double(styled.count) >= 0.9 * Double(priced.count)
     }
 
@@ -868,7 +879,7 @@ enum MenuReader {
             guard letters >= 2 else { continue }
             let words = line.split(separator: " ").count
             let isCaps = line == line.uppercased() && letters >= 3
-            let looksHeading = (isCaps || words <= 3) && !line.hasSuffix(",") && line.first?.isUppercase == true && words <= 4
+            let looksHeading = (isCaps || words <= 3) && !line.hasSuffix(",") && (line.first?.isUppercase == true || line.first.map { $0.isLetter && !$0.isUppercase && !$0.isLowercase } == true) && words <= 4
             // A short capitalised line with no price is a section heading ("Tiffins / Dosas", "Tandoor"); if a lone price
             // follows it, it was a dish after all (handled above).
             if looksHeading {

@@ -1039,6 +1039,7 @@ enum ChainRunner {
                 if !rest.isEmpty { lines.append("Also: " + rest.joined(separator: ", ")) }
             }
             if let t = o.text { lines.append("Text: \(t)") }
+            if !lines.isEmpty { lines.append("Kind: \(o.category.rawValue)") }
             if let code = o.barcode { lines.append("Barcode: \(code)" + (o.symbology.map { " (\($0))" } ?? "")) }
             return lines.isEmpty ? .failure(.nothingFound(b)) : .success(.text(lines.joined(separator: "\n")))
 

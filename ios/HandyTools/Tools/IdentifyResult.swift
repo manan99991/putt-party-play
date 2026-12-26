@@ -73,7 +73,7 @@ struct IdentifyResult: View {
 
     private var scene: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
-            Label(L("A photo of people"), systemImage: "person.2").font(HandyFont.body)
+            Label(L(text.hasPrefix("A person") ? "A person" : "A photo of people"), systemImage: text.hasPrefix("A person") ? "person.fill" : "person.2").font(HandyFont.body)
             Text(text).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -105,7 +105,9 @@ struct IdentifyResult: View {
         return q.isEmpty ? nil : search(q)
     }
 
-    private var actions: [Identifier.Step] { label.map { Identifier.steps($0, text: ocr, barcode: barcode?.components(separatedBy: " ").first) } ?? [] }
+    /// The card's own decision about what the thing is drives the buttons, never the label text alone.
+    private var kind: Identifier.Category? { value("Kind:").flatMap(Identifier.Category.init(rawValue:)) }
+    private var actions: [Identifier.Step] { label.map { Identifier.steps($0, text: ocr, barcode: barcode?.components(separatedBy: " ").first, category: kind) } ?? [] }
 
     private func search(_ q: String) -> URL? {
         guard let s = q.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) else { return nil }
