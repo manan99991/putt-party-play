@@ -1,55 +1,23 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.SafetyReaderOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.VaultOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: numtests=1
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.SafetyReaderOnDeviceTest:
-INSTRUMENTATION_STATUS: test=loadsOffTheMainThreadFastAndSmall
+com.handytools.app.VaultOnDeviceTest:
+INSTRUMENTATION_STATUS: test=everyFormatOpensAfterARelaunch
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SafetyReaderOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.VaultOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: numtests=1
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=loadsOffTheMainThreadFastAndSmall
+INSTRUMENTATION_STATUS: test=everyFormatOpensAfterARelaunch
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SafetyReaderOnDeviceTest
-INSTRUMENTATION_STATUS: current=2
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=2
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=typingStaysQuick
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SafetyReaderOnDeviceTest
-INSTRUMENTATION_STATUS: current=2
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=2
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: a keystroke took 1930.182777 ms
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.handytools.app.SafetyReaderOnDeviceTest.typingStaysQuick(SafetyReaderOnDeviceTest.kt:42)
-
-INSTRUMENTATION_STATUS: stream=
-Error in typingStaysQuick(com.handytools.app.SafetyReaderOnDeviceTest):
-java.lang.AssertionError: a keystroke took 1930.182777 ms
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.handytools.app.SafetyReaderOnDeviceTest.typingStaysQuick(SafetyReaderOnDeviceTest.kt:42)
-
-INSTRUMENTATION_STATUS: test=typingStaysQuick
-INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_RESULT: stream=
 
-Time: 101.701
-There was 1 failure:
-1) typingStaysQuick(com.handytools.app.SafetyReaderOnDeviceTest)
-java.lang.AssertionError: a keystroke took 1930.182777 ms
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.handytools.app.SafetyReaderOnDeviceTest.typingStaysQuick(SafetyReaderOnDeviceTest.kt:42)
+Time: 48.607
 
-FAILURES!!!
-Tests run: 2,  Failures: 1
+OK (1 test)
 
 
 INSTRUMENTATION_CODE: -1
