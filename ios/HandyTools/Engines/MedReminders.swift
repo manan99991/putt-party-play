@@ -566,6 +566,9 @@ final class MedStore: ObservableObject {
         if focus?.med == medID { focus = nil }
     }
 
+    /// Medicines that came in a link (or were found on the clipboard), waiting for "Add all".
+    @Published var offered: [Med]?
+
     /// A tapped medicine alert: that medicine and dose, shown at the top of the page with Taken and Snooze.
     struct Focus: Equatable { let med: UUID; let dose: Date?; let soon: Bool }
     @Published var focus: Focus?

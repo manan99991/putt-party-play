@@ -26,6 +26,7 @@ struct MedRemindersView: View {
                  working: false) {
             VStack(alignment: .leading, spacing: HandySpacing.s16) {
                 NotificationsOffCard(isOff: $blocked)
+                if let list = store.offered { MedOfferCard(store: store, list: list) }
                 if let f = store.focus { MedDueCard(store: store, focus: f) }
                 if store.meds.isEmpty { emptyCard } else {
                     if store.meds.contains(where: { $0.pattern != .asNeeded }) { todayCard }
@@ -753,13 +754,15 @@ private struct CareCard: View {
     @State private var picking = false
     @State private var composing: TextDraft?
     @State private var notifOff = false
+    @State private var showQR = false
+    @State private var clipboardHasLink = false
 
     private var hasPhone: Bool { !phone.filter(\.isNumber).isEmpty }
     private var who: String { name.trimmingCharacters(in: .whitespaces).isEmpty ? L("them") : name }
     private var update: String {
         let w = store.week()
         let today = MedSchedule.today(store.meds).map { (name: $0.med.name, at: $0.at, taken: store.isTaken($0.med, at: $0.at)) }
-        return MedCare.update(to: name, meds: store.meds, taken: w.taken, due: w.due, missed: store.missedThisWeek(), today: today)
+        return MedCare.update(to: name, meds: store.meds, taken: w.taken, due: w.due, missed: store.missedThisWeek(), today: today, lastTaken: { store.taken($0).last })
     }
 
     var body: some View {
@@ -806,27 +809,24 @@ private struct CareCard: View {
                 }
 
                 step(3, "Set up medicines on someone else's phone") {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(L("1. Add their medicines here.")).font(HandyFont.caption)
-                        Text(L("2. Tap Send the list — they get the list and a code.")).font(HandyFont.caption)
-                        Text(L("3. On their phone: copy the whole message, open Tenzy → Medicine Reminders → Family & caregiver, tap Paste below. Their reminders start straight away.")).font(HandyFont.caption)
-                    }.foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
-                    Button { composing = TextDraft(to: [], body: MedCare.shareMessage(store.meds)) } label: {
-                        Label(L("Send the list"), systemImage: "paperplane.fill").frame(maxWidth: .infinity)
-                    }.secondaryButton().disabled(store.meds.isEmpty).accessibilityIdentifier("care-share")
-                    Text(L("Got a list from someone? Copy their message, then:")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
-                    PasteTextButton(wide: true) { t in
-                        if let found = MedCare.imported(t) { pasteFound = found } else { note = "That isn't a Tenzy medicine list. Copy the whole message they sent, then tap Paste." }
-                    }.accessibilityIdentifier("meds-import")
-                    if let found = pasteFound {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text("\(L("Add these")) \(found.count)?").font(HandyFont.caption.weight(.semibold))
-                            ForEach(found) { m in Text("• \(m.name) — \(MedSchedule.summary(m))").font(HandyFont.caption) }
-                            HStack {
-                                Button(L("Add them")) { store.add(found); pasteFound = nil; note = "Added \(found.count) — reminders are on." }.primaryButton()
-                                Button(L("Cancel")) { pasteFound = nil }.textButton()
+                    Text(L("Add their medicines here, then send the link. On their phone, one tap on it adds them all.")).font(HandyFont.caption)
+                        .foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+                    HStack(spacing: HandySpacing.s8) {
+                        ShareLink(item: MedCare.shareLink(store.meds), message: Text(MedCare.linkMessage(store.meds))) {
+                            Label(L("Send the list"), systemImage: "paperplane.fill").lineLimit(1).frame(maxWidth: .infinity)
+                        }.secondaryButton().disabled(store.meds.isEmpty).accessibilityIdentifier("care-share")
+                        Button { showQR = true } label: { Label(L("Show QR"), systemImage: "qrcode").lineLimit(1).frame(maxWidth: .infinity) }
+                            .secondaryButton().disabled(store.meds.isEmpty).accessibilityIdentifier("care-qr")
+                    }
+                    // Got one? A link that was copied shows up here by itself; iPhone's own Paste button reads it without a prompt.
+                    if clipboardHasLink {
+                        PasteButton(payloadType: String.self) { got in
+                            Task { @MainActor in
+                                if let found = got.lazy.compactMap(MedCare.imported).first { store.offered = found }
+                                else { note = "That isn't a Tenzy medicine list. Ask them to send it again." }
                             }
-                        }.cardStyle(padding: HandySpacing.s8)
+                        }.accessibilityIdentifier("meds-import")
+                        Text(L("Copied a medicine list? Paste it here.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
                     }
                 }
 
@@ -851,6 +851,9 @@ private struct CareCard: View {
                 note = on ? "On — every Sunday at 6 pm." : nil
             }
         }
+        .sheet(isPresented: $showQR) { MedQRSheet(url: MedCare.shareLink(store.meds), count: store.meds.count) }
+        .task { await checkClipboard() }
+        .onReceive(NotificationCenter.default.publisher(for: UIPasteboard.changedNotification)) { _ in Task { await checkClipboard() } }
         .sheet(isPresented: $picking) {
             PersonPicker { n, p in picking = false; if let n { name = n }; if let p { phone = p } }.ignoresSafeArea()
         }
@@ -869,6 +872,12 @@ private struct CareCard: View {
                 }
             }
         }
+    }
+
+    /// Looks (without reading it, so no paste prompt) whether the clipboard holds a link.
+    private func checkClipboard() async {
+        let found = (try? await UIPasteboard.general.detectedPatterns(for: [\UIPasteboard.DetectionPattern.probableWebURL])) ?? []
+        clipboardHasLink = !found.isEmpty
     }
 
     private func step<Content: View>(_ n: Int, _ title: String, @ViewBuilder _ content: () -> Content) -> some View {
@@ -1105,4 +1114,51 @@ struct MedDueCard: View {
 
 private extension String {
     var capitalizedFirst: String { prefix(1).uppercased() + dropFirst() }
+}
+
+/// "Add these medicines?" — a list that came in a link or from the clipboard. One tap adds them all, reminders on.
+struct MedOfferCard: View {
+    @ObservedObject var store: MedStore
+    let list: [Med]
+    var body: some View {
+        VStack(alignment: .leading, spacing: HandySpacing.s8) {
+            Text(list.count == 1 ? L("Add this medicine?") : LF("Add these %d medicines?", list.count)).font(HandyFont.cardTitle)
+            ForEach(list) { m in
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(m.name).font(HandyFont.bodyStrong).lineLimit(1)
+                    Text(MedSchedule.summary(m)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).lineLimit(2)
+                }
+            }
+            HStack(spacing: HandySpacing.s8) {
+                Button { store.add(list); store.offered = nil; HandyHaptics.success() } label: { Label(L("Add all"), systemImage: "plus").lineLimit(1).frame(maxWidth: .infinity) }
+                    .primaryButton().accessibilityIdentifier("offer-add")
+                Button { store.offered = nil } label: { Text(L("Not now")).lineLimit(1).frame(maxWidth: .infinity) }.secondaryButton()
+            }
+        }
+        .cardStyle(padding: HandySpacing.s12)
+        .accessibilityIdentifier("med-offer")
+    }
+}
+
+/// The list as a QR code, for setting up a phone in the same room: their camera opens the link.
+struct MedQRSheet: View {
+    let url: URL
+    let count: Int
+    @Environment(\.dismiss) private var dismiss
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: HandySpacing.s16) {
+                if let img = QRStyle.render(url.absoluteString, look: QRStyle.Look(), side: 900) {
+                    Image(uiImage: img).interpolation(.none).resizable().scaledToFit().frame(maxWidth: 300)
+                        .padding(12).background(Color.white, in: RoundedRectangle(cornerRadius: 16)).accessibilityIdentifier("care-qr-image")
+                }
+                Text(LF("Point their camera at this. Tapping the link adds %d medicines to Tenzy.", count)).font(HandyFont.body).multilineTextAlignment(.center)
+                Text(L("No Tenzy on their phone? The page shows how to get it.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
+                Spacer()
+            }
+            .padding(HandySpacing.gutter)
+            .navigationTitle(L("Show QR")).navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Done")) { dismiss() } } }
+        }
+    }
 }
