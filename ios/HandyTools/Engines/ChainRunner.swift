@@ -627,7 +627,10 @@ extension ChainStep {
 }
 
 enum ChainRunner {
-    enum Failure: Error, Equatable { case invalid(String), wrongInput(Block), nothingFound(Block), failed(Block) }
+    /// `review`: a receipt whose numbers need one look before it goes into a sheet (26 Dec). Never a dead end: the run page
+    /// shows the receipt as an editable card with both numbers to pick from and "Add to sheet" right there. The value is the
+    /// key the receipt is remembered under (DataGrab.recalled).
+    enum Failure: Error, Equatable { case invalid(String), wrongInput(Block), nothingFound(Block), failed(Block), review(String) }
 
     /// Runs every step in order. Each step does its best with what it is given; a step that cannot
     /// produce anything stops the chain with a reason naming it (never a silent empty result).
@@ -1085,7 +1088,7 @@ enum ChainRunner {
                 var rows: [String] = []
                 for p in papers {
                     var r = await ReceiptAI.read(p); guard let paid = r.total else { continue }
-                    if r.doubt || r.added || (!DataGrab.agrees(r) && !r.lines.isEmpty), let why = DataGrab.check(r) { return .failure(.invalid("\(L("Check this total.")) \(L(why)) \(L("Nothing was added yet. Open the photo with Read receipts to put it right and add it."))")) }
+                    if r.doubt || r.added || (!DataGrab.agrees(r) && !r.lines.isEmpty), DataGrab.check(r) != nil { return .failure(.review(DataGrab.held(r))) }
                     if ExpenseCheck.taxImpossible(r.tax, total: paid) { r.tax = nil }
                     let two = DataGrab.expenseRow(r).components(separatedBy: "\n"); rows += rows.isEmpty ? two : Array(two.dropFirst())
                 }
@@ -1097,8 +1100,9 @@ enum ChainRunner {
             guard r.total != nil, DataGrab.looksLikeReceipt(t) else {
                 return .failure(.invalid("That doesn't look like a receipt, so nothing was added to your sheet. Use a photo or screenshot of the receipt itself."))
             }
-            // A total that its own lines don't bear out never goes into the sheet unseen.
-            if r.doubt || r.added || (!DataGrab.agrees(r) && !r.lines.isEmpty), let why = DataGrab.check(r) { return .failure(.invalid("\(L("Check this total.")) \(L(why)) \(L("Nothing was added yet. Open the photo with Read receipts to put it right and add it."))")) }
+            // A total that its own lines don't bear out never goes into the sheet unseen, and never stops the person either:
+            // the run page shows the receipt to fix in place (both numbers one tap away) and adds it from there.
+            if r.doubt || r.added || (!DataGrab.agrees(r) && !r.lines.isEmpty), DataGrab.check(r) != nil { return .failure(.review(DataGrab.held(r))) }
             // A tax that can't be right isn't written; the result page says so and shows both numbers to check.
             var safe = r; if ExpenseCheck.taxImpossible(r.tax, total: r.total ?? 0) { safe.tax = nil }
             let row = DataGrab.expenseRow(safe)
@@ -2727,8 +2731,12 @@ enum RunningList {
         // A sheet that is there but can't be read right now reads as empty, and writing then would replace every row it holds.
         let u = folder.appendingPathComponent(fileName)
         if FileManager.default.fileExists(atPath: u.path), (try? String(contentsOf: u, encoding: .utf8)) == nil { return false }
-        return (try? text.write(to: folder.appendingPathComponent(fileName), atomically: true, encoding: .utf8)) != nil
+        let ok = (try? text.write(to: folder.appendingPathComponent(fileName), atomically: true, encoding: .utf8)) != nil
+        if ok { didWrite?(fileName) }
+        return ok
     }
+    /// Told after every sheet is written: the app keeps the visible Excel copy (Files › … › Expenses.xlsx) in step.
+    nonisolated(unsafe) static var didWrite: ((String) -> Void)?
     // The sheet as it was before rows were taken out, for a month: "Undo" still works tomorrow.
     private static func beforeURL(_ fileName: String) -> URL {
         let d = base.appendingPathComponent("ListsBefore", isDirectory: true); try? FileManager.default.createDirectory(at: d, withIntermediateDirectories: true); return d.appendingPathComponent(fileName)

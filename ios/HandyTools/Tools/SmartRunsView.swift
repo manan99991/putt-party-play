@@ -698,7 +698,17 @@ struct ReceiptEntryCard: View {
                     }
                 }.tint(HandyColor.accent).accessibilityIdentifier("smartreceipt-keep")
             }
-            if let b = entry.block {
+            if !entry.confirmed, let m = ReceiptFix.mismatch(entry.receipt) {
+                // Same as every receipt card (26 Dec): the mismatch on the total, both numbers one tap each.
+                Label(LF("Total looks off: the items add to %@.", entry.currency + String(format: "%.2f", m.fromLines)), systemImage: "exclamationmark.triangle.fill")
+                    .font(HandyFont.caption).foregroundStyle(HandyColor.amber).fixedSize(horizontal: false, vertical: true)
+                HStack(spacing: HandySpacing.s8) {
+                    Button { pick(m.printed) } label: { VStack(spacing: 0) { Text(entry.currency + String(format: "%.2f", m.printed)).font(HandyFont.bodyStrong).monospacedDigit(); Text(L("printed total")).font(HandyFont.micro) }.frame(maxWidth: .infinity) }
+                        .secondaryButton().accessibilityIdentifier("smartreceipt-use-printed")
+                    Button { pick(m.fromLines) } label: { VStack(spacing: 0) { Text(entry.currency + String(format: "%.2f", m.fromLines)).font(HandyFont.bodyStrong).monospacedDigit(); Text(L("items added up")).font(HandyFont.micro) }.frame(maxWidth: .infinity) }
+                        .secondaryButton().accessibilityIdentifier("smartreceipt-use-lines")
+                }
+            } else if let b = entry.block {
                 Label(L(b), systemImage: "exclamationmark.triangle.fill").font(HandyFont.caption).foregroundStyle(HandyColor.amber).fixedSize(horizontal: false, vertical: true)
                 Toggle(isOn: Binding(get: { entry.confirmed }, set: { var e = entry; e.confirmed = $0; keep(e) })) {
                     Text(L("I've checked it against the receipt, add it as shown")).font(HandyFont.caption)
@@ -712,6 +722,12 @@ struct ReceiptEntryCard: View {
         .onChange(of: total) { _, _ in save() }
         .onChange(of: tax) { _, _ in save() }
         .accessibilityElement(children: .contain).accessibilityIdentifier("smartreceipt-card")
+    }
+
+    /// The person tapped one of the two totals: it's theirs, and the receipt is ready to add.
+    private func pick(_ v: Double) {
+        var e = entry; e.total = v; e.confirmed = true; e.block = nil
+        total = String(format: "%.2f", v); keep(e)
     }
 
     /// "Return by Dec 25 · 1-year warranty reminder", from what the small print said.

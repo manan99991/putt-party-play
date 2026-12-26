@@ -5,6 +5,8 @@ import SwiftUI
 /// the result can go straight on to Messages, WhatsApp, Mail or anywhere else.
 final class ShareViewController: UIViewController {
     override func viewDidLoad() {
+        // A receipt added from here writes the Excel copy in the picked Files folder at once, so the sheet is never behind.
+        RunningList.didWrite = { ExpenseSheet.mirror($0) }
         super.viewDidLoad()
         let model = ShareModel()
         model.finish = { [weak self] in self?.extensionContext?.completeRequest(returningItems: nil) }
