@@ -36,11 +36,26 @@ final class GigabytesUITests: XCTestCase {
         XCTAssertTrue(preview.waitForExistence(timeout: 900), "no result was shown")
         shot(app, "result")
         for _ in 0..<4 where !preview.isHittable { app.swipeUp(velocity: .slow) }
-        preview.tap()
-        XCTAssertTrue(any["compare-original"].firstMatch.waitForExistence(timeout: 30), "the original isn't beside the new copy")
-        XCTAssertTrue(any["compare-new"].firstMatch.exists)
-        sleep(3); shot(app, "compare")
-        any["compare-done"].firstMatch.tap()
+        // Videos open side by side (original | new, playing together); photos open the New / Original look. A video row
+        // is looked for first, since the simulator's library also holds big photos.
+        let rows = any.matching(identifier: "reclaim-preview")
+        var sawVideo = false
+        for i in 0..<min(rows.count, 8) {
+            let r = rows.element(boundBy: i)
+            for _ in 0..<4 where !r.isHittable { app.swipeUp(velocity: .slow) }
+            guard r.isHittable else { continue }
+            r.tap()
+            if any["compare-original"].firstMatch.waitForExistence(timeout: 8) {
+                XCTAssertTrue(any["compare-new"].firstMatch.exists, "the new copy isn't beside the original")
+                sleep(3); shot(app, "compare-video"); sawVideo = true
+                any["compare-done"].firstMatch.tap()
+                break
+            }
+            if i == 0 { shot(app, "compare-photo") }
+            app.buttons["Done"].firstMatch.tap()
+            sleep(1)
+        }
+        XCTAssertTrue(sawVideo, "the heavy clip's side-by-side compare never opened")
         let keep = app.buttons.matching(NSPredicate(format: "identifier IN %@", ["reclaim-keep-all", "reclaim-keep-now"])).firstMatch
         XCTAssertTrue(keep.waitForExistence(timeout: 900), "Keep isn't offered")
         for _ in 0..<4 where !keep.isHittable { app.swipeUp(velocity: .slow) }
