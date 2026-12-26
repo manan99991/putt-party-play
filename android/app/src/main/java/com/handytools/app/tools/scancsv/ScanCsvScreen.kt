@@ -106,11 +106,44 @@ internal fun photoText(photo: android.graphics.Bitmap): String {
     }
     if (DataGrab.detect(slip) == DataGrab.Kind.RECEIPT && !(sheet != null && DataGrab.headedTable(sheet.text().lines()))) return slip
     if (sheet == null) return rowsText(seen)
-    sheet = sheet.copy(rows = sheet.rows.map { r -> r.map { TablePlaces.lettered(it) } })
-    val blanks = TablePlaces.blanks(sheet).take(200); if (blanks.isEmpty()) return sheet.text()
-    val rows = sheet.rows.map { it.toMutableList() }; val eye = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
-    try { for ((r, c) in blanks) runCatching { again(bmp, sheet.columns[c], sheet.lines[r], eye) }.getOrNull()?.let { rows[r][c] = it } } finally { eye.close() }
-    return sheet.copy(rows = rows).text()
+    // A table: every word under its own column (TableShape), each empty cell looked at again on its own — the proven reader (26 Dec:
+    // on the dark and the zebra sheets the TablePlaces re-read lost cells; TableShape got 31/32 and 32/32).
+    return readTable(bmp, seen)
+}
+
+/** Each word as its own piece, in picture pixels, for the column finder. */
+private fun wordsOf(vt: com.google.mlkit.vision.text.Text) = vt.textBlocks.flatMap { b -> b.lines.flatMap { l -> l.elements.mapNotNull { e -> e.boundingBox?.let { r ->
+    TableShape.Word(e.text.trim(), r.left.toDouble(), r.top.toDouble(), r.width().toDouble(), r.height().toDouble()) } } } }
+
+/** The table's rows (tab-separated cells), every word under its own column; an empty cell is cut out, enlarged, flipped if it's light-on-dark,
+ *  and read once more on its own — a lone letter or digit is what the reader misses. A cell still unread stays empty in its place. Blocking. */
+internal fun readTable(bmp: android.graphics.Bitmap, vt: com.google.mlkit.vision.text.Text): String {
+    val g = TableShape.layout(wordsOf(vt))
+    val todo = TableShape.missed(g).take(40)
+    if (todo.isEmpty()) return g.rows.joinToString("\n") { it.joinToString("\t") }
+    val rows = g.rows.map { it.toMutableList() }
+    val r = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
+    try {
+        for ((ri, c) in todo) {
+            val (x0, x1) = g.cols[c]; val (y0, y1) = g.rowY[ri]; val h = y1 - y0
+            val l = (x0 - h * 0.3).toInt().coerceIn(0, bmp.width - 1); val rr = (x1 + h * 0.3).toInt().coerceIn(l + 1, bmp.width)
+            val t = (y0 - h * 0.4).toInt().coerceIn(0, bmp.height - 1); val b = (y1 + h * 0.4).toInt().coerceIn(t + 1, bmp.height)
+            val crop = android.graphics.Bitmap.createBitmap(bmp, l, t, rr - l, b - t)
+            val k = maxOf(1.0, 96.0 / (b - t)); val big = android.graphics.Bitmap.createScaledBitmap(crop, ((rr - l) * k).toInt().coerceAtLeast(32), ((b - t) * k).toInt().coerceAtLeast(32), true)
+            val pad = android.graphics.Bitmap.createBitmap(big.width + 64, big.height + 64, android.graphics.Bitmap.Config.ARGB_8888)
+            // Light writing on a dark cell (a dark-mode sheet) is turned dark-on-light, the way the reader reads best.
+            val dark = run { var sum = 0L; val px = IntArray(big.width * big.height); big.getPixels(px, 0, big.width, 0, 0, big.width, big.height)
+                for (v in px) sum += ((v shr 16 and 0xff) + (v shr 8 and 0xff) + (v and 0xff)) / 3; sum / maxOf(1, px.size) < 110 }
+            val paint = if (dark) android.graphics.Paint().apply { colorFilter = android.graphics.ColorMatrixColorFilter(android.graphics.ColorMatrix(floatArrayOf(
+                -1f, 0f, 0f, 0f, 255f, 0f, -1f, 0f, 0f, 255f, 0f, 0f, -1f, 0f, 255f, 0f, 0f, 0f, 1f, 0f))) } else null
+            android.graphics.Canvas(pad).apply { drawColor(android.graphics.Color.WHITE); drawBitmap(big, 32f, 32f, paint) }
+            val got = runCatching { com.google.android.gms.tasks.Tasks.await(r.process(InputImage.fromBitmap(pad, 0))).text.replace("\n", " ").trim() }.getOrDefault("")
+            // A missed cell is one short piece; anything longer, or a piece of a neighbour ("ish" of "English"), is the next cell seen through the cut's edge.
+            val own = rows[ri].filterIndexed { i, v -> i != c && v.isNotEmpty() }.map { it.lowercase() }
+            if (got.isNotEmpty() && !got.contains(' ') && got.length <= 14 && !Regex("[|│¦_—=\\-\\[\\]]+").matches(got) && own.none { it.contains(got.lowercase()) }) rows[ri][c] = got
+        }
+    } finally { r.close() }
+    return rows.joinToString("\n") { it.joinToString("\t") }
 }
 /** One blank cell looked at by itself, bigger, three times side by side: a single figure is too short for the reader. */
 private fun again(bmp: android.graphics.Bitmap, x: IntRange, y: IntRange, eye: com.google.mlkit.vision.text.TextRecognizer): String? {
@@ -121,12 +154,7 @@ private fun again(bmp: android.graphics.Bitmap, x: IntRange, y: IntRange, eye: c
     val paper = px.map(::grey).sorted()[px.size / 2]; val ink = (0 until box.width()).filter { i -> (0 until box.height()).any { j -> kotlin.math.abs(grey(px[j * box.width() + i]) - paper) > 70 } }; if (ink.isEmpty()) return null
     val l = (ink.first() - 3).coerceAtLeast(0); val w = (ink.last() + 4).coerceAtMost(box.width()) - l; val k = 64f / box.height(); val cw = (w * k).toInt().coerceAtLeast(1)
     val one = android.graphics.Bitmap.createBitmap(bmp, box.left + l, box.top, w, box.height()); val out = android.graphics.Bitmap.createBitmap(cw * 3 + 80, 128, android.graphics.Bitmap.Config.ARGB_8888)
-    // Light figures on a dark cell (a dark-mode sheet) are flipped to dark-on-light, the way the reader reads best (26 Dec, tbl-stock-dark):
-    // on the cell's own dark paper the three cut-outs were dark-on-dark and unreadable, so a whole dark table lost cells.
-    val dark = paper < 110
-    val paint = android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG)
-    if (dark) paint.colorFilter = android.graphics.ColorMatrixColorFilter(android.graphics.ColorMatrix(floatArrayOf(-1f, 0f, 0f, 0f, 255f, 0f, -1f, 0f, 0f, 255f, 0f, 0f, -1f, 0f, 255f, 0f, 0f, 0f, 1f, 0f)))
-    android.graphics.Canvas(out).apply { drawColor(if (dark) android.graphics.Color.WHITE else px.sortedBy(::grey)[px.size / 2]); for (n in 0..2) drawBitmap(one, null, android.graphics.Rect(40 + n * cw, 32, 40 + (n + 1) * cw, 96), paint) }
+    android.graphics.Canvas(out).apply { drawColor(px.sortedBy(::grey)[px.size / 2]); for (n in 0..2) drawBitmap(one, null, android.graphics.Rect(40 + n * cw, 32, 40 + (n + 1) * cw, 96), android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG)) }
     return TablePlaces.thrice(com.google.android.gms.tasks.Tasks.await(eye.process(InputImage.fromBitmap(out, 0))).text)
 }
 
