@@ -221,6 +221,9 @@ final class CameraButtonTests: XCTestCase {
         XCTAssertTrue(appears(app.buttons["reel-make"].firstMatch, within: 60), "the recorded clip didn't reach Beat Reel — \(PromiseTests.onScreen(app))")
         tap(app, "reel-style-party")
         tap(app, "reel-make")
+        // 25 Dec: the edit plays first as a live preview; Save makes the file.
+        XCTAssertTrue(appears(app.descendants(matching: .any)["reel-preview"].firstMatch, within: 300), "no preview — \(PromiseTests.onScreen(app))")
+        tap(app, "reel-save")
         XCTAssertTrue(appears(app.descendants(matching: .any)["reel-result"].firstMatch, within: 300),
                       "no finished reel — \(PromiseTests.onScreen(app))")
     }
@@ -238,6 +241,9 @@ final class CameraButtonTests: XCTestCase {
         // 9 Dec (2nd): the picture pass alone ran past 12 min on the GPU-less runner, still moving (87%, "1:44 left").
         // So the bar is "never stuck", not a stopwatch: fail only if the stage and percent stop changing for 3 min
         // (or after 25 min overall), and still demand the finished trailer at the end.
+        // 25 Dec: the trailer plays first as a live preview; Save makes the file.
+        XCTAssertTrue(appears(app.descendants(matching: .any)["trailer-preview"].firstMatch, within: 600), "no preview — \(PromiseTests.onScreen(app))")
+        tap(app, "trailer-save")
         let result = app.descendants(matching: .any)["trailer-result"].firstMatch
         let stage = app.staticTexts["trailer-stage"].firstMatch
         var last = "", lastChange = Date()

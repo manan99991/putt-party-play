@@ -176,9 +176,9 @@ enum Synth {
     private static let minorProgression: [(chord: [Int], root: Int)] = [([57, 60, 64], 33), ([53, 57, 60], 41), ([48, 52, 55], 36), ([55, 59, 62], 43)]   // Am F C G
 
     /// A track in `style` lasting `seconds` (whole bars, ending on a hit), and the time of every beat in it.
-    static func track(_ styleID: String, seconds: Double) -> (samples: [Float], beats: [Double]) {
+    static func track(_ styleID: String, seconds: Double, bpm: Double? = nil) -> (samples: [Float], beats: [Double]) {
         let st = style(styleID)
-        let beat = 60 / st.bpm, bar = beat * 4
+        let beat = 60 / (bpm ?? st.bpm), bar = beat * 4
         let bars = max(2, Int((seconds / bar).rounded(.up)))
         let total = Double(bars) * bar + 1.5
         var out = [Float](repeating: 0, count: Int(total * rate))
