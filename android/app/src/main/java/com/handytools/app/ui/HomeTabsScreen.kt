@@ -514,7 +514,8 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
                 }
             }
             val premium = com.handytools.app.ToolsOpen.watch()
-            val loved = remember(business) { HomeShelves.lovedFor(prefs.getString(HomeShelves.TAB_KEY, null)?.takeIf { it != "business" || business } ?: if (business) "business" else null) }
+            // By real use (ToolDays), defaults until there's enough: Audio to transcript, Free up gigabytes, Contacts clean-up.
+            val loved = remember(business) { HomeShelves.mostLoved(ctx).take(3) }
             // Three, one row (as on the iPhone since 21 Dec): Home stays on one screen. The rest are under All helpers.
             val across = if (largeWords()) 1 else 3
             loved.chunked(across).forEach { row ->

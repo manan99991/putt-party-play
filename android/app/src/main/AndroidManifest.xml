@@ -17,6 +17,11 @@
          on-device, nothing recorded. Play Console needs the matching foreground-service declaration (microphone). -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <!-- Every long job (KeepGoing: Free up gigabytes, Shrink, audio jobs, videos) runs to the end at full speed with the app
+         closed: a foreground service (Android 15+: mediaProcessing; before: dataSync), the CPU awake only while one runs. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROCESSING" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
     <!-- "If found, please call" sets the lock screen picture directly (normal, install-time). -->
     <uses-permission android:name="android.permission.SET_WALLPAPER" />
     <uses-permission android:name="android.permission.INTERNET" />
@@ -317,6 +322,11 @@
             android:permission="android.permission.BIND_JOB_SERVICE" />
 
         <!-- Lets a job the person started (a video, a batch) finish after they switch apps. -->
+        <service
+            android:name=".tools.LongJobService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync|mediaProcessing" />
+
         <service
             android:name=".tools.KeepGoingJob"
             android:exported="false"

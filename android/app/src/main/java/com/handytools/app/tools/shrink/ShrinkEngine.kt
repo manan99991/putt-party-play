@@ -28,7 +28,8 @@ object ShrinkEngine {
     const val SAME_PICTURE_DB = 38.0
 
     data class Item(val uri: Uri, val bytes: Long, val name: String, val taken: Long, val durationMs: Long, val width: Int, val height: Int, val folder: String?, val mime: String)
-    data class Made(val item: Item, val file: File, val after: Long, val worstDb: Double, val keepNew: Boolean = true) {
+    /** [newType]: set when the copy is a different file type (a PNG offered as JPEG); then it's an opt-in, off until chosen. */
+    data class Made(val item: Item, val file: File, val after: Long, val worstDb: Double, val keepNew: Boolean = true, val newType: String? = null) {
         val saving: Long get() = maxOf(0L, item.bytes - after)
     }
 
@@ -43,7 +44,7 @@ object ShrinkEngine {
         if (videos) proj += MediaStore.Video.Media.DURATION
         if (Build.VERSION.SDK_INT >= 29) proj += MediaStore.MediaColumns.RELATIVE_PATH
         val min = if (videos) 25_000_000L else 1_000_000L
-        val sel = "${MediaStore.MediaColumns.SIZE} >= ?" + if (videos) "" else " AND ${MediaStore.MediaColumns.MIME_TYPE} = 'image/jpeg'"
+        val sel = "${MediaStore.MediaColumns.SIZE} >= ?" + if (videos) "" else " AND ${MediaStore.MediaColumns.MIME_TYPE} IN ('image/jpeg', 'image/png')"
         val out = ArrayList<Item>()
         runCatching {
             ctx.contentResolver.query(base, proj.toTypedArray(), sel, arrayOf(min.toString()), "${MediaStore.MediaColumns.SIZE} DESC")?.use { c ->
@@ -65,7 +66,8 @@ object ShrinkEngine {
         ctx.contentResolver.query(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, arrayOf(MediaStore.MediaColumns._ID), "${MediaStore.MediaColumns.SIZE} >= ?", arrayOf("1000000000"), null)?.use { it.count } ?: 0
     }.getOrDefault(0)
 
-    private fun outDir(ctx: Context) = File(ctx.cacheDir, "shrink").also { it.mkdirs() }
+    /** In the app's own files (not the cache, which Android may empty), so a stopped run finds its finished copies again. */
+    private fun outDir(ctx: Context) = File(ctx.filesDir, "shrink").also { it.mkdirs() }
 
     /** Whether a finished copy looks the same as its original, or only close (a video made smaller by design). Pure. */
     fun looksTheSame(db: Double) = db >= SAME_PICTURE_DB
@@ -101,7 +103,7 @@ object ShrinkEngine {
             var made = (if (refuseAsIs || soundAs == "AAC") null else make(false)) ?: if (com.handytools.app.tools.Trouble.now) break else null
             if (made != null && hadSound && !com.handytools.app.tools.power.Pace.look(ctx, Uri.fromFile(made)).sound) { made.delete(); made = null }
             if (made == null) { made = make(true) ?: if (com.handytools.app.tools.Trouble.now) break else continue; soundAs = "AAC" } else soundAs = "as it was"
-            val out = File(outDir(ctx), "tenzy-${System.nanoTime()}.mp4")
+            val out = File(outDir(ctx), "tenzy-${java.util.UUID.randomUUID()}.mp4")
             if (!made.renameTo(out)) { made.copyTo(out, overwrite = true); made.delete() }
             // A phone whose encoder stops below this size hands back a smaller picture: that isn't the same video.
             if (scale == null && shown != null && shown != sizeOf { r -> r.setDataSource(out.absolutePath) }) { out.delete(); continue }
@@ -130,7 +132,9 @@ object ShrinkEngine {
         val open = if (Keepsake.allowed(ctx)) read(Keepsake.whole(ctx, it.uri)) else null; val bytes = open ?: read(it.uri) ?: return@withContext null
         Keepsake.photoLoss(bytes, open != null || it.uri.authority != MediaStore.AUTHORITY)?.let { why -> left(why); return@withContext null }
         val bmp = BitmapFactory.decodeByteArray(bytes, 0, bytes.size) ?: return@withContext null
-        val out = File(outDir(ctx), "tenzy-${System.currentTimeMillis()}.jpg")
+        // 26 Dec: PNGs stay PNG (palette, then lossless, else JPEG as an opt-in), never silently left out.
+        if (it.mime == "image/png" || it.name.endsWith(".png", true)) return@withContext pngSmaller(ctx, it, bmp, left).also { bmp.recycle() }
+        val out = File(outDir(ctx), "tenzy-${java.util.UUID.randomUUID()}.jpg")
         val made = java.io.ByteArrayOutputStream().also { o -> bmp.compress(Bitmap.CompressFormat.JPEG, 85, o) }.toByteArray()
         out.writeBytes(Keepsake.withDetails(made, bytes))
         val after = out.length()
@@ -140,6 +144,43 @@ object ShrinkEngine {
         bmp.recycle(); again.recycle()
         if (db < SAME_PICTURE_DB) { out.delete(); return@withContext null }
         Made(it, out, after, db)
+    }
+
+    const val PNG_LONGEST = 4096
+
+    /** A PNG, smaller and still PNG: 256-colour palette with dithering at the strongest deflate when it looks the same;
+     *  else written again losslessly (4096 px at most); else a JPEG offered as a clear opt-in (type shown, off until
+     *  picked). Null with the reason told through [left] when none of these saves anything. */
+    private fun pngSmaller(ctx: Context, it: Item, bmp: Bitmap, left: (String) -> Unit): Made? {
+        val w = bmp.width; val h = bmp.height
+        if (w.toLong() * h <= 40_000_000L) {
+            val px = IntArray(w * h); bmp.getPixels(px, 0, w, 0, 0, w, h)
+            val pal = PngQuant.medianCut(px, 256); val idx = PngQuant.map(px, w, h, pal, true)
+            val db = PngQuant.psnrArgb(px, PngQuant.decodeIndices(idx, pal))
+            if (db >= SAME_PICTURE_DB) {
+                val bytes = PngQuant.write(idx, w, h, pal)
+                if (photoWorthIt(it.bytes, bytes.size.toLong())) {
+                    val out = File(outDir(ctx), "tenzy-${java.util.UUID.randomUUID()}.png"); out.writeBytes(bytes)
+                    return Made(it, out, out.length(), db)
+                }
+            }
+        }
+        val long = maxOf(w, h)
+        val scaled = if (long > PNG_LONGEST) Bitmap.createScaledBitmap(bmp, (w.toLong() * PNG_LONGEST / long).toInt().coerceAtLeast(1), (h.toLong() * PNG_LONGEST / long).toInt().coerceAtLeast(1), true) else bmp
+        val out = File(outDir(ctx), "tenzy-${java.util.UUID.randomUUID()}.png")
+        out.outputStream().use { o -> scaled.compress(Bitmap.CompressFormat.PNG, 100, o) }
+        if (photoWorthIt(it.bytes, out.length())) {
+            val db = psnr(gray(bmp, 640), gray(scaled, 640)); if (scaled !== bmp) scaled.recycle()
+            if (db >= SAME_PICTURE_DB) return Made(it, out, out.length(), db)
+        } else if (scaled !== bmp) scaled.recycle()
+        out.delete()
+        if (bmp.hasAlpha()) { left("Has see-through parts; already as small as it can be"); return null }
+        val jpg = File(outDir(ctx), "tenzy-${java.util.UUID.randomUUID()}.jpg")
+        jpg.outputStream().use { o -> bmp.compress(Bitmap.CompressFormat.JPEG, 90, o) }
+        val again = BitmapFactory.decodeFile(jpg.absolutePath)
+        val db = again?.let { a -> psnr(gray(bmp, 640), gray(a, 640)).also { a.recycle() } } ?: 0.0
+        if (!photoWorthIt(it.bytes, jpg.length()) || db < SAME_PICTURE_DB) { jpg.delete(); left("Already as small as it can be"); return null }
+        return Made(it, jpg, jpg.length(), db, keepNew = false, newType = "JPEG")
     }
 
     // MARK: checking
@@ -215,10 +256,11 @@ object ShrinkEngine {
         // On the same card as the original, and a favorite if it was one.
         val was = Keepsake.listed(ctx, m.item.uri); val card = was.volume?.takeIf { Build.VERSION.SDK_INT >= 29 }
         val base = if (card != null) (if (videos) MediaStore.Video.Media.getContentUri(card) else MediaStore.Images.Media.getContentUri(card)) else if (videos) MediaStore.Video.Media.EXTERNAL_CONTENT_URI else MediaStore.Images.Media.EXTERNAL_CONTENT_URI
-        val name = m.item.name.substringBeforeLast('.') + (if (videos) ".mp4" else ".jpg")
+        val png = m.file.extension.equals("png", true)
+        val name = m.item.name.substringBeforeLast('.') + (if (videos) ".mp4" else if (png) ".png" else ".jpg")
         val v = ContentValues().apply {
             put(MediaStore.MediaColumns.DISPLAY_NAME, name)
-            put(MediaStore.MediaColumns.MIME_TYPE, if (videos) "video/mp4" else "image/jpeg")
+            put(MediaStore.MediaColumns.MIME_TYPE, if (videos) "video/mp4" else if (png) "image/png" else "image/jpeg")
             val day = Keepsake.day(ctx, m.item.uri, m.item.taken); if (day > 0) put("datetaken", day)
             if (Build.VERSION.SDK_INT >= 29) {
                 put(MediaStore.MediaColumns.RELATIVE_PATH, m.item.folder ?: (if (videos) Environment.DIRECTORY_MOVIES else Environment.DIRECTORY_PICTURES))
