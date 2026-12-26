@@ -1,4 +1,1 @@
-HandyToolsTests/MomentTableRuleTests
-HandyToolsTests/MomentPickTests
-HandyToolsTests/TableFinderTests
-HandyToolsUITests/MediaGridUITests
+HandyToolsTests/GigabytesRunTests
