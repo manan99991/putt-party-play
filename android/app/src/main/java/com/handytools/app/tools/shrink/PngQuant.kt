@@ -144,7 +144,7 @@ object PngQuant {
             while (!d.finished()) { val n = d.deflate(buf); out.write(buf, 0, n) }
             d.end(); return out.toByteArray()
         }
-        val best = listOf(rows(0), rows(1)).map { deflate(it) }.minByOrNull { it.size }!!
+        val best = listOf(rows(0), rows(1)).map { deflate(it) }.minBy { it.size }
         chunk(o, "IDAT", best)
         chunk(o, "IEND", ByteArray(0))
         return o.toByteArray()

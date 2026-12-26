@@ -61,9 +61,9 @@ object ReclaimFiles {
         if (m.newType != null) return saveBeside(ctx, m)
         val staging = File(ctx.filesDir, "Reclaimed").also { it.mkdirs() }
         val orig = File(staging, m.item.name.ifBlank { "file" }.replace('/', '_'))
-        ctx.contentResolver.openInputStream(m.item.uri)!!.use { i -> orig.outputStream().use { i.copyTo(it) } }
+        (ctx.contentResolver.openInputStream(m.item.uri) ?: return false).use { i -> orig.outputStream().use { i.copyTo(it) } }
         if (orig.length() != m.item.bytes && m.item.bytes > 0) { orig.delete(); return false }
-        ctx.contentResolver.openOutputStream(m.item.uri, "wt")!!.use { o -> m.file.inputStream().use { it.copyTo(o) } }
+        (ctx.contentResolver.openOutputStream(m.item.uri, "wt") ?: return false).use { o -> m.file.inputStream().use { it.copyTo(o) } }
         AppBin.keep(ctx, "result", m.item.name, null, files = listOf(orig))
         m.file.delete()
         true

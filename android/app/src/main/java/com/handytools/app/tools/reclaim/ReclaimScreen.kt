@@ -164,7 +164,7 @@ fun ReclaimScreen() {
             val done = withContext(Dispatchers.IO) { files.filter { ReclaimFiles.keep(ctx, it.first) } }
             val ids = done.map { it.first.item.uri.toString() }
             s.kept.addAll(ids); reclaimed += done.filter { it.first.newType == null }.sumOf { it.first.saving }
-            done.firstOrNull { it.first.newType != null }?.let { note = I18n.t("Saved next to it as %@. The PNG is still there.").replace("%@", it.first.newType!!) }
+            done.firstNotNullOfOrNull { it.first.newType }?.let { t -> note = I18n.t("Saved next to it as %@. The PNG is still there.").replace("%@", t) }
             ReclaimRun.update(ctx) { it.copy(kept = (it.kept + ids).distinct()) }
             freeNow = ReclaimRun.freeBytes(ctx)
             if (done.size < files.size) note = I18n.t("Some files couldn't be replaced, so they were left as they were.")
