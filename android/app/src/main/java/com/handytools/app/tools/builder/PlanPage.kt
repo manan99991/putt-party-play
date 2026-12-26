@@ -83,7 +83,7 @@ internal fun PlanPage(plan: Describe.Said.Plan, said: String, files: String?, hi
     }
     // One page for every plan: what was asked, the steps, what's not in it, and two ways on.
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(HandyTokens.Gutter).testTag("plan-page"), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
-        ToolHeader(I18n.t(if (plan.sure) "Here's the plan" else "Is this what you meant?"), I18n.f("You asked: %@", said))
+        ToolHeader(I18n.t(if (plan.sure) "Based on what you asked, here's what Tenzy can do" else "Is this what you meant?"), I18n.f("You asked: %@", said))
         Text(I18n.t("This will:"), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onBackground)
         files?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary) }
         HCard(Modifier.fillMaxWidth()) {
@@ -114,6 +114,7 @@ internal fun PlanPage(plan: Describe.Said.Plan, said: String, files: String?, hi
         val left = plan.not.filter { n -> plan.more.none { m -> m.part == n && c.steps.any { it.block == m.step.block } } }
         if (left.isNotEmpty()) {
             Text(I18n.fmt("Not included: %@.", left.joinToString(", ") { I18n.t(it) }), Modifier.testTag("plan-not"), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
+            TellDeveloper(said, left)
         }
         // What was left out and a step does: one tap puts it in.
         plan.more.filter { m -> c.steps.none { it.block == m.step.block } }.forEachIndexed { k, m -> PlanFill.put(c, m.chain.steps.firstOrNull { it.block == m.step.block } ?: m.step)?.let { with ->
@@ -128,3 +129,16 @@ internal fun PlanPage(plan: Describe.Said.Plan, said: String, files: String?, hi
 /** The question page on its own, for the phone tests. */
 @Composable
 fun WhichWayForTest(q: Describe.Said.Ask, said: String, onPlan: (Describe.Said.Plan?) -> Unit) = WhichWay(q, said, onPick = { _, _ -> }, onPlan = onPlan) { }
+
+/** What was asked for and isn't in Tenzy yet goes to the developer in one tap (same as the iPhone). */
+@Composable
+internal fun TellDeveloper(asked: String, missing: List<String>) {
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    TextButton({
+        runCatching {
+            ctx.startActivity(android.content.Intent(android.content.Intent.ACTION_SENDTO, android.net.Uri.parse("mailto:$SUPPORT_EMAIL?subject=" +
+                android.net.Uri.encode("Tenzy Android ${com.handytools.app.BuildConfig.VERSION_NAME}: please add this") + "&body=" + android.net.Uri.encode(Ask.tellBody(asked, missing))))
+                .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+        }
+    }, Modifier.testTag("plan-tell-dev")) { Text(I18n.t("Tell the developer")) }
+}

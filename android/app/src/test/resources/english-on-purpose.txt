@@ -574,3 +574,6 @@ A usual range, not a promise. Add half again if it's your first time.
 Date,Merchant,Total,Tax,Currency,Category
 Tenzy Android %@: a Vault item didn't open
 Tenzy %@ · Android %@\nVault item didn't open\nkind: %@\nending: %@\nsize: %@ bytes\nwhy: %@
+I asked Tenzy: %@\n\nWhat it can't do yet: 
+You pick the one app tool that best does what a person asked. Answer with the number only.
+They asked: %@\n\nTools:\n
