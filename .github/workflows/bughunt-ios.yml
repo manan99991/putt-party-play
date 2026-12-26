@@ -13,6 +13,7 @@ on:
   workflow_dispatch:
     inputs:
       monkey_secs: { description: "random-tap seconds per tool", default: "45" }
+      runner: { description: "mac = the Mac mini (only when no release work is queued); empty = GitHub Macs", default: "" }
       sweeps: { description: "files,requests,audit,crawl,monkey", default: "files,requests,audit,crawl,monkey" }
 permissions: { contents: write }
 concurrency: { group: bughunt-ios, cancel-in-progress: true }
@@ -37,11 +38,12 @@ jobs:
           python3 .github/fetch-real-photos.py corpus/realset 12 || true
           python3 .github/tools/bughunt/make-speech.py corpus/realset corpus || true
           python3 .github/tools/bughunt/make-menus.py corpus || true
+          python3 .github/tools/bughunt/make-library.py corpus || true
       - uses: actions/upload-artifact@v4
         with: { name: bughunt-corpus, path: corpus, retention-days: 3 }
 
   build:
-    runs-on: xcode-27
+    runs-on: ${{ inputs.runner == 'mac' && fromJSON('["self-hosted","tenzy-mac"]') || 'xcode-27' }}
     timeout-minutes: 120
     defaults: { run: { working-directory: ios } }
     steps:
@@ -70,7 +72,7 @@ jobs:
 
   hunt:
     needs: [corpus, build]
-    runs-on: xcode-27
+    runs-on: ${{ inputs.runner == 'mac' && fromJSON('["self-hosted","tenzy-mac"]') || 'xcode-27' }}
     timeout-minutes: 340
     defaults: { run: { working-directory: ios } }
     steps:
@@ -101,10 +103,11 @@ jobs:
         timeout-minutes: 150
         run: |
           set +e
+          ls corpus/library >/dev/null 2>&1 && xcrun simctl addmedia "$SIM_UDID" corpus/library/* && echo "library filled: $(ls corpus/library | wc -l) items"
           ONLY=""; case "$SWEEPS" in *files*) ONLY="$ONLY -only-testing:HandyToolsTests/BugHuntTests/testEveryCorpusFileOpensHonestly";; esac
-          case "$SWEEPS" in *audit*) for t in BugHuntTests/testRealPhotosGetTheRightAnswer BugHuntTests/testMeetingNotesHearsEveryFormat BugHuntTests/testMenusInEveryLanguage RealPhotoAccuracyTests; do ONLY="$ONLY -only-testing:HandyToolsTests/$t"; done;; esac
+          case "$SWEEPS" in *audit*) for t in BugHuntTests/testRealPhotosGetTheRightAnswer BugHuntTests/testMeetingNotesHearsEveryFormat BugHuntTests/testMenusInEveryLanguage RealPhotoAccuracyTests BugHuntOutputTests; do ONLY="$ONLY -only-testing:HandyToolsTests/$t"; done;; esac
           case "$SWEEPS" in *requests*) ONLY="$ONLY -only-testing:HandyToolsTests/BugHuntTests/testEveryRequestFindsOnlyRelevantTools";; esac
-          TEST_RUNNER_BUGHUNT=1 TEST_RUNNER_BUGHUNT_CORPUS="$PWD/corpus" TEST_RUNNER_BUGHUNT_REAL="$PWD/corpus/real" TEST_RUNNER_REAL_PHOTOS="$PWD/corpus/realset" xcodebuild test-without-building -xctestrun "$XCTESTRUN" -destination "id=$SIM_UDID" $ONLY 2>&1 | tee unit.log | grep -aE "BUGHUNT\|SUM|Executed|error: -" | tail -20
+          TEST_RUNNER_BUGHUNT=1 TEST_RUNNER_BUGHUNT_CORPUS="$PWD/corpus" TEST_RUNNER_BUGHUNT_REAL="$PWD/corpus/real" TEST_RUNNER_REAL_PHOTOS="$PWD/corpus/realset" TEST_RUNNER_BUGHUNT_SHOTS="$PWD/shots" xcodebuild test-without-building -xctestrun "$XCTESTRUN" -destination "id=$SIM_UDID" $ONLY 2>&1 | tee unit.log | grep -aE "BUGHUNT\|SUM|Executed|error: -" | tail -20
           { echo "run $GITHUB_RUN_ID"; grep -aoE "BUGHUNT\|.*" unit.log; } > part.log; GITHUB_TOKEN="${{ secrets.GITHUB_TOKEN }}" bash ../.github/publish-small.sh bughunt-ios-files part.log || true
           exit 0
       - name: 3 Crawl (light, normal text)
