@@ -112,7 +112,9 @@ final class BugHuntUITests: XCTestCase {
                 if app.keyboards.firstMatch.exists { finding(app, "keyboard-stays", id, "tapping empty space didn't close the keyboard") }
                 // clear what was typed so the screen can go back to how it was
                 if let v = box.value as? String, !v.isEmpty, v != box.placeholderValue { box.tap(); box.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: v.count)); tapEmpty(app) }
-                sleep(1); compare(app, base, id, after: "typing and closing the keyboard")
+                sleep(1)
+                // The "Tools that do this" panel legitimately changes the layout while words are in the box, so the only
+                // size check here is the keyboard-gone one above; the microphone keeps its own size check (words shrinking is a real bug).
             }
             // the microphone
             let mic = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'micro' OR label CONTAINS[c] 'dictat' OR label CONTAINS[c] 'speak' OR label CONTAINS[c] 'say it' OR identifier CONTAINS[c] 'mic'")).firstMatch
@@ -131,15 +133,16 @@ final class BugHuntUITests: XCTestCase {
                 if sheet.exists { app.buttons.matching(NSPredicate(format: "label IN {'Close','Cancel'}")).firstMatch.tap() } else { app.swipeDown() }
                 sleep(2); compare(app, base, id, after: "opening and closing the Share sheet")
             }
-            // background and back
+            // background and back (compared against the settled screen, after any typing/mic, not the clean first look)
+            let settled = look(app)
             XCUIDevice.shared.press(.home); sleep(2); app.activate(); sleep(2)
             if app.state != .runningForeground { finding(app, "crash", id, "didn't come back from the background") }
-            else { compare(app, base, id, after: "going to the background and back") }
+            else { compare(app, settled, id, after: "going to the background and back") }
             // turning the phone
             XCUIDevice.shared.orientation = .landscapeLeft; sleep(2)
             if app.state != .runningForeground { finding(app, "crash", id, "crashed when the phone was turned") }
             XCUIDevice.shared.orientation = .portrait; sleep(2)
-            compare(app, base, id, after: "turning the phone and back")
+            compare(app, settled, id, after: "turning the phone and back")
             app.closeBetweenTools()
         } }
         XCTAssertEqual(found, 0, "\(found) screen findings — see BUGHUNT|FAIL lines")
