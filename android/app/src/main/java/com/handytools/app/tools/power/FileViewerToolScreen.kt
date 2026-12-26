@@ -186,7 +186,7 @@ private fun FileShown(u: Uri, m: FileViewer.Meta) {
                 FileViewer.Kind.EBOOK -> EbookRenderer(u)
                 FileViewer.Kind.DOC -> DocRenderer(u)
                 FileViewer.Kind.FONT -> FontRenderer(u, m.name)
-                FileViewer.Kind.BINARY -> BinaryRenderer(u, m.name, m.label)
+                FileViewer.Kind.BINARY -> BinaryRenderer(u, m.name, m.typeLabel)
             }
     }
 }
