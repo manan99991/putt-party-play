@@ -69,7 +69,8 @@ object MenuOcr {
         // line apart and never pair (26 Dec, emulator: tilted Japanese, Thai, Russian and Traditional Chinese read 0-2/10).
         val tilt0 = tiltDegrees(best, page.width, page.height)
         if (abs(tilt0) in 0.6..12.0) {
-            page = deskew(page, tilt0); best = boxes(pass(page, "latin"), 0, 0, 1f, page.width, page.height); turned = true
+            page = Bitmap.createBitmap(page, 0, 0, page.width, page.height, android.graphics.Matrix().apply { setRotate(-tilt0.toFloat()) }, true)
+            best = boxes(pass(page, "latin"), 0, 0, 1f, page.width, page.height); turned = true
         }
         var script = "latin"
         // Every reader is tried and the one that reads the most wins (26 Dec, emulator: a Chinese, Japanese or Hindi menu
@@ -156,16 +157,6 @@ object MenuOcr {
     fun tiltDegrees(b: List<MenuReader.Box>, pw: Int, ph: Int): Double {
         val long = b.filter { it.rect.w > 0.15 && it.slope != 0.0 }.map { Math.toDegrees(kotlin.math.atan(it.slope * ph / pw)) }.sorted()
         return if (long.size < 3) 0.0 else long[long.size / 2]
-    }
-
-    /** The page turned straight, on a white ground so OCR never sees the black corners rotation leaves (26 Dec: a
-     *  rotated Russian photo gave Tesseract zero lines). */
-    private fun deskew(src: Bitmap, degrees: Double): Bitmap {
-        val out = Bitmap.createBitmap(src.width, src.height, Bitmap.Config.ARGB_8888)
-        val c = Canvas(out); c.drawColor(Color.WHITE)
-        c.rotate(-degrees.toFloat(), src.width / 2f, src.height / 2f)
-        c.drawBitmap(src, 0f, 0f, null)
-        return out
     }
 
     private fun scaled(b: Bitmap, maxEdge: Int): Bitmap {
