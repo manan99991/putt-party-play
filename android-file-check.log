@@ -1,16 +1,16 @@
-w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/ConverterToolScreen.kt:267:63 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
-w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/ConverterToolScreen.kt:454:37 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
-w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/ConverterToolScreen.kt:503:37 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/ConverterToolScreen.kt:269:63 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/ConverterToolScreen.kt:456:37 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
+w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/ConverterToolScreen.kt:505:37 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
 w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/FileOptionsScreen.kt:258:38 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
 w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:207:108 'val Icons.Outlined.Article: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Article.
 w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:210:28 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
 w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:510:103 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
 w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/ui/ParityTools.kt:56:58 'val Icons.Outlined.EventNote: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.EventNote.
-BUILD SUCCESSFUL in 3m 54s
-Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libarcore_sdk_c.so, libarcore_sdk_jni.so, libavcodec.so, libavfilter.so, libavformat.so, libavutil.so, libbarhopper_v3.so, libdatastore_shared_counter.so, libface_detector_v2_jni.so, libimage_processing_util_jni.so, libjpeg.so, liblanguage_id_l2c_jni.so, libleptonica.so, libmlkit_google_ocr_pipeline.so, libmlkitcommonpipeline.so, libpngx.so, libsurface_util_jni.so, libswresample.so, libswscale.so, libtensorflowlite_jni.so, libtenzyff.so, libtesseract.so, libtranslate_jni.so, libxeno_native.so.
-BUILD SUCCESSFUL in 2m 47s
--rw-r--r-- 1 runner runner 426486489 Dec 26 02:30 app/build/outputs/apk/debug/app-debug.apk
-== APK size: 426486489 bytes
+BUILD SUCCESSFUL in 3m 52s
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libarcore_sdk_c.so, libarcore_sdk_jni.so, libavcodec.so, libavfilter.so, libavformat.so, libavutil.so, libbarhopper_v3.so, libdatastore_shared_counter.so, libface_detector_v2_jni.so, libimage_processing_util_jni.so, liblanguage_id_l2c_jni.so, libmlkit_google_ocr_pipeline.so, libmlkitcommonpipeline.so, libsurface_util_jni.so, libswresample.so, libswscale.so, libtensorflowlite_jni.so, libtenzyff.so, libtranslate_jni.so, libxeno_native.so.
+BUILD SUCCESSFUL in 2m 56s
+-rw-r--r-- 1 runner runner 394699407 Dec 26 02:41 app/build/outputs/apk/debug/app-debug.apk
+== APK size: 394699407 bytes
 == FFmpeg libs x86_64: 4544664 bytes (4544664 in the APK)
 == FFmpeg libs armeabi-v7a: 3160704 bytes (3160704 in the APK)
 == FFmpeg libs arm64-v8a: 4234856 bytes (4234856 in the APK)
@@ -77,7 +77,11 @@ INSTRUMENTATION_STATUS: test=wmvBecomesAPlayingMp4
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: test=wmvBecomesAPlayingMp4
 INSTRUMENTATION_STATUS_CODE: 0
-OK (15 tests)
+INSTRUMENTATION_STATUS: test=earlierShapesRead
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: test=earlierShapesRead
+INSTRUMENTATION_STATUS_CODE: 0
+OK (16 tests)
 == what each door showed
 FILEOPEN| Open with, file:// MKV, no type: page ok
 FILEOPEN| Open with, MKV: opened
@@ -123,15 +127,16 @@ FILEOPEN| Share, unknown .xyz: opened
 FILEOPEN| Open with, PDF: page ok
 FILEOPEN| Open with, PDF: opened
 LEGACY| Open: played on the fly (player reached Playing), no blocking convert
-LEGACY| dvd-ac3.vob → 92083 bytes, 720x480, 60 pictures (0 through the deinterlacer), 387072 bytes of sound, MP4 2007 ms, player 2007 ms (position after 1.5 s: 992), 31 progress steps, 1371 ms
-LEGACY| dvd-interlaced.vob → 602959 bytes, 720x576, 50 pictures (50 through the deinterlacer), 387072 bytes of sound, MP4 2010 ms, player 2010 ms (position after 1.5 s: 999), 31 progress steps, 973 ms
+LEGACY| dvd-ac3.vob → 92083 bytes, 720x480, 60 pictures (0 through the deinterlacer), 387072 bytes of sound, MP4 2007 ms, player 2007 ms (position after 1.5 s: 993), 31 progress steps, 1567 ms
+LEGACY| dvd-interlaced.vob → 602959 bytes, 720x576, 50 pictures (50 through the deinterlacer), 387072 bytes of sound, MP4 2010 ms, player 2010 ms (position after 1.5 s: 992), 31 progress steps, 978 ms
 LEGACY| reader: FFmpeg 7.1 (LGPL version 2.1 or later)
 LEGACY| bundle.zip › notes.txt: own page, Open first, opened
 LEGACY| bundle.tgz › list.txt: own page, Open first, opened
-LEGACY| dvd-mp2.vob → 358595 bytes, 720x480, 60 pictures (0 through the deinterlacer), 387072 bytes of sound, MP4 2012 ms, player 2012 ms (position after 1.5 s: 910), 58 progress steps, 946 ms
-LEGACY| clip.wmv → 155373 bytes, 320x240, 50 pictures (0 through the deinterlacer), 383408 bytes of sound, MP4 2030 ms, player 2030 ms (position after 1.5 s: 979), 14 progress steps, 554 ms
+LEGACY| dvd-mp2.vob → 358595 bytes, 720x480, 60 pictures (0 through the deinterlacer), 387072 bytes of sound, MP4 2012 ms, player 2012 ms (position after 1.5 s: 922), 58 progress steps, 981 ms
+LEGACY| clip.wmv → 155373 bytes, 320x240, 50 pictures (0 through the deinterlacer), 383408 bytes of sound, MP4 2030 ms, player 2030 ms (position after 1.5 s: 969), 14 progress steps, 589 ms
 == app errors
-E/FileSource( 5614): Failed to open file 'content://com.tenzy.toolkit.fileprovider/cache/fixtures/clip.avi'. (No such file or directory)
-E/FileSource( 5614): Failed to open file 'content://com.tenzy.toolkit.fileprovider/cache/fixtures/clip.wmv'. (No such file or directory)
-E/BufferQueueProducer(  362): [SurfaceView - com.tenzy.toolkit/com.handytools.app.MainActivity#0](id:16a0000005c,api:0,p:-1,c:362) disconnect: not connected (req=2)
-E/BufferQueueProducer(  362): [SurfaceView - com.tenzy.toolkit/com.handytools.app.MainActivity#0](id:16a00000079,api:0,p:-1,c:362) disconnect: not connected (req=2)
+E/FileSource( 5516): Failed to open file 'content://com.tenzy.toolkit.fileprovider/cache/fixtures/clip.avi'. (No such file or directory)
+E/FileSource( 5516): Failed to open file 'content://com.tenzy.toolkit.fileprovider/cache/fixtures/clip.wmv'. (No such file or directory)
+E/BufferQueueProducer(  351): [SurfaceView - com.tenzy.toolkit/com.handytools.app.MainActivity#0](id:15f0000005c,api:0,p:-1,c:351) disconnect: not connected (req=2)
+E/SurfaceFlinger(  351): [SurfaceView - com.tenzy.toolkit/com.handytools.app.MainActivity#0] rejecting buffer: bufWidth=974, bufHeight=548, front.active_legacy.{w=974, h=649}
+E/BufferQueueProducer(  351): [SurfaceView - com.tenzy.toolkit/com.handytools.app.MainActivity#0](id:15f00000079,api:0,p:-1,c:351) disconnect: not connected (req=2)
