@@ -29,6 +29,7 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -227,7 +228,10 @@ fun MediaGrid(items: List<MediaItem>, max: Int, photos: Boolean, videos: Boolean
                     thumbs[it.uri]?.let { b -> Image(b.asImageBitmap(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
                         ?: Box(Modifier.fillMaxSize().background(Color(android.graphics.Color.HSVToColor(floatArrayOf((i * 29 % 360).toFloat(), 0.5f, 0.85f)))))
                     if (it.video) Text("%d:%02d".format(it.seconds / 60, it.seconds % 60), color = Color.White, fontSize = 11.sp, modifier = Modifier.align(Alignment.BottomStart).padding(4.dp))
-                    if (max > 1) Box(Modifier.align(Alignment.TopEnd).padding(4.dp).clip(CircleShape).background(if (on) HandyColors.Accent else Color.White.copy(alpha = 0.7f)).padding(if (on) 6.dp else 6.dp)) {}
+                    if (max > 1) Box(Modifier.align(Alignment.TopEnd).padding(4.dp).size(22.dp).clip(CircleShape).background(if (on) HandyColors.Accent else Color.White.copy(alpha = 0.55f))
+                        .border(1.5.dp, Color.White, CircleShape), contentAlignment = Alignment.Center) {
+                        if (on) androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Filled.Check, null, tint = Color.Black, modifier = Modifier.size(16.dp))
+                    }
                 }
             }
         }
