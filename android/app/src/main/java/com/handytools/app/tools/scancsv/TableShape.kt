@@ -119,9 +119,14 @@ object TableShape {
      * taken from the rows read whole, and a cell that wasn't read stays empty in its place, so nothing slides left. Marks a ruled
      * line can be read as ("|") are not words.
      */
-    fun grid(all: List<Word>): List<List<String>> {
+    /** The rows of cells, and for a table where each column and row stands (pixels), so a cell that wasn't read can be looked at again. */
+    data class Grid(val rows: List<List<String>>, val cols: List<Pair<Double, Double>> = emptyList(), val rowY: List<Pair<Double, Double>> = emptyList())
+
+    fun grid(all: List<Word>): List<List<String>> = layout(all).rows
+
+    fun layout(all: List<Word>): Grid {
         val words = all.filter { it.text.isNotEmpty() && !Regex("[|│¦_—=\\-\\[\\]]+").matches(it.text) }
-        if (words.isEmpty()) return emptyList()
+        if (words.isEmpty()) return Grid(emptyList())
         val fw = words.maxOf { it.x + it.w }.coerceAtLeast(1.0); val fh = words.maxOf { it.y + it.h }.coerceAtLeast(1.0)
         val slope = lean(words.map { Box(it.x / fw, it.y / fh, it.w / fw, it.h / fh) }) * fh / fw; val mid = fw / 2
         fun yc(w: Word) = w.y + w.h / 2 - slope * (w.x + w.w / 2 - mid)
@@ -139,10 +144,11 @@ object TableShape {
         }
         val width = pieces.maxOf { it.size }
         val isTable = layoutScore(pieces.flatten().map { Box(it.x / fw, it.y / fh, it.w / fw, it.h / fh) }) >= 0.6
-        if (width < 2 || !isTable) return pieces.map { ps -> ps.map { it.text } }
+        if (width < 2 || !isTable) return Grid(pieces.map { ps -> ps.map { it.text } })
         val whole = pieces.filter { it.size == width }
         val cols = (0 until width).map { c -> whole.minOf { it[c].x } to whole.maxOf { it[c].x + it[c].w } }
-        return pieces.map { ps ->
+        val rowY = pieces.map { ps -> ps.minOf { it.y } to ps.maxOf { it.y + it.h } }
+        return Grid(pieces.map { ps ->
             if (ps.size == width || ps.size == 1) ps.map { it.text } else {
                 val cells = MutableList(width) { "" }
                 for (p in ps) {
@@ -152,6 +158,15 @@ object TableShape {
                 }
                 cells
             }
-        }
+        }, cols, rowY)
+    }
+
+    /** Empty cells worth a second look: in a row that has most of its cells, under a column most rows fill. */
+    fun missed(g: Grid): List<Pair<Int, Int>> {
+        if (g.cols.isEmpty()) return emptyList()
+        val w = g.cols.size; val full = g.rows.filter { it.size == w }
+        return g.rows.indices.flatMap { r -> val row = g.rows[r]
+            if (row.size != w || row.count { it.isEmpty() } > w / 2) emptyList()
+            else row.indices.filter { c -> row[c].isEmpty() && full.count { it[c].isNotEmpty() } * 2 > full.size }.map { r to it } }
     }
 }

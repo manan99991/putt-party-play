@@ -84,6 +84,34 @@ internal fun rowsText(vt: com.google.mlkit.vision.text.Text): String {
     return TableShape.grid(words).joinToString("\n") { it.joinToString("\t") }
 }
 
+private fun wordsOf(vt: com.google.mlkit.vision.text.Text) = vt.textBlocks.flatMap { b -> b.lines.flatMap { l -> l.elements.mapNotNull { e -> e.boundingBox?.let { r ->
+    TableShape.Word(e.text.trim(), r.left.toDouble(), r.top.toDouble(), r.width().toDouble(), r.height().toDouble()) } } } }
+
+/** The same rows, and every empty cell of a table looked at once more on its own, cut out and made large: a lone letter or digit is
+ *  what the reader misses most (25 Dec: the "L" of a league table and a stock count). A cell still unread stays empty in its place. */
+internal suspend fun readTable(bmp: android.graphics.Bitmap, vt: com.google.mlkit.vision.text.Text): String {
+    val g = TableShape.layout(wordsOf(vt))
+    val todo = TableShape.missed(g).take(40)
+    if (todo.isEmpty()) return g.rows.joinToString("\n") { it.joinToString("\t") }
+    val rows = g.rows.map { it.toMutableList() }
+    val r = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
+    try {
+        for ((ri, c) in todo) {
+            val (x0, x1) = g.cols[c]; val (y0, y1) = g.rowY[ri]; val h = y1 - y0
+            val l = (x0 - h * 0.3).toInt().coerceIn(0, bmp.width - 1); val rr = (x1 + h * 0.3).toInt().coerceIn(l + 1, bmp.width)
+            val t = (y0 - h * 0.4).toInt().coerceIn(0, bmp.height - 1); val b = (y1 + h * 0.4).toInt().coerceIn(t + 1, bmp.height)
+            val crop = android.graphics.Bitmap.createBitmap(bmp, l, t, rr - l, b - t)
+            val k = maxOf(1.0, 96.0 / (b - t)); val big = android.graphics.Bitmap.createScaledBitmap(crop, ((rr - l) * k).toInt().coerceAtLeast(32), ((b - t) * k).toInt().coerceAtLeast(32), true)
+            // A white margin round it: the reader skips writing that touches the edge.
+            val pad = android.graphics.Bitmap.createBitmap(big.width + 64, big.height + 64, android.graphics.Bitmap.Config.ARGB_8888)
+            android.graphics.Canvas(pad).apply { drawColor(android.graphics.Color.WHITE); drawBitmap(big, 32f, 32f, null) }
+            val got = runCatching { r.process(InputImage.fromBitmap(pad, 0)).await().text.replace("\n", " ").trim() }.getOrDefault("")
+            if (got.isNotEmpty() && !Regex("[|│¦_—=\\-\\[\\]]+").matches(got)) rows[ri][c] = got
+        }
+    } finally { r.close() }
+    return rows.joinToString("\n") { it.joinToString("\t") }
+}
+
 /** Kept between visits to the page (and set by tests with made-up text). */
 object DataGrabSession { var text by mutableStateOf(""); var photo: Uri? = null }
 
@@ -113,7 +141,7 @@ fun ScanCsvScreen() {
                 runCatching {
                     val bmp = SafeBitmap.decode(ctx, uri) ?: return@runCatching null
                     val r = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
-                    try { rowsText(r.process(InputImage.fromBitmap(bmp, 0)).await()) } finally { r.close() }
+                    try { readTable(bmp, r.process(InputImage.fromBitmap(bmp, 0)).await()) } finally { r.close() }
                 }.getOrNull()
             }
             busy = false

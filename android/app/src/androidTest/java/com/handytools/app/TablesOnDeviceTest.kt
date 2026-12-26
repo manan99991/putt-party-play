@@ -9,7 +9,7 @@ import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import com.handytools.app.tools.scancsv.DataGrab
 import com.handytools.app.tools.scancsv.TableShape
-import com.handytools.app.tools.scancsv.rowsText
+import com.handytools.app.tools.scancsv.readTable
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.tasks.await
 import org.json.JSONObject
@@ -40,7 +40,7 @@ class TablesOnDeviceTest {
                 val look = TableShape.layoutScore(boxes)
                 if (t.getBoolean("table") != (look >= 0.6)) bad += "$name: table finder says ${"%.2f".format(look)}"
                 if (!t.has("cells")) { Log.i("TABLES", "TABLES| $name: not a table, finder ${"%.2f".format(look)}"); continue }
-                val cells = t.getJSONArray("cells"); val got = DataGrab.tableRows(rowsText(vt)).first
+                val cells = t.getJSONArray("cells"); val got = DataGrab.tableRows(readTable(bmp, vt)).first
                 var right = 0; var n = 0
                 for (r in 0 until cells.length()) {
                     val row = cells.getJSONArray(r); val first = norm(row.getString(0))

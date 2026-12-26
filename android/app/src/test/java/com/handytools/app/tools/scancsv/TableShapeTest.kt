@@ -34,4 +34,13 @@ class TableShapeTest {
         assertEquals(TableShape.Lines(0, 0), TableShape.ruledLines(IntArray(w * h) { if (it / w < 45) 220 else 70 }, w, h))
         assertEquals(0.0, TableShape.score(emptyList(), TableShape.Lines(6, 6)), 0.0)
     }
+
+    @Test fun aCellNotReadStaysInItsPlaceAndIsAskedForAgain() {
+        fun w(t: String, x: Double, y: Double) = TableShape.Word(t, x, y, 60.0, 30.0)
+        val words = listOf("Team" to 40.0, "P" to 300.0, "W" to 400.0, "D" to 500.0, "Pts" to 700.0).map { w(it.first, it.second, 100.0) } +
+            (1..5).flatMap { r -> listOf("T$r" to 40.0, "10" to 300.0, "$r" to 400.0, "2" to 500.0, "1" to 600.0, "${r * 3}" to 700.0).map { w(it.first, it.second, 100.0 + r * 60) } }
+        val g = TableShape.layout(words)
+        assertEquals(listOf("Team", "P", "W", "D", "", "Pts"), g.rows[0])
+        assertEquals(listOf(0 to 4), TableShape.missed(g))
+    }
 }
