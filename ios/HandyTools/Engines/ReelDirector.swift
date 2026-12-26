@@ -90,9 +90,9 @@ enum ReelDirector {
             s += 0.35 + 0.4 * min(1, Double(biggest) * 12)
         }
         s += 0.35 * l.smile + 0.25 * l.loud
-        if l.bright < 0.13 { s -= 0.9 } else if l.bright < 0.22 { s -= 0.3 }
+        if l.bright < 0.13 { s -= 2.2 } else if l.bright < 0.22 { s -= 0.3 }
         if l.bright > 0.93 { s -= 0.4 }
-        if l.sharp < 0.12 { s -= 0.6 } else if l.sharp < 0.22 { s -= 0.2 }
+        if l.sharp < 0.12 { s -= 1.6 } else if l.sharp < 0.22 { s -= 0.2 }
         s -= 0.6 * max(0, l.shake - 0.45)
         return s
     }
@@ -102,8 +102,9 @@ enum ReelDirector {
         let inside = clip.looks.filter { $0.t >= from - 0.13 && $0.t <= from + length + 0.13 }
         guard !inside.isEmpty else { return clip.looks.isEmpty ? 0.3 : score(nearest(clip, from + length / 2)) }
         let scores = inside.map(score)
-        // The best moment counts a bit extra, the worst pulls down (one blurry second spoils a shot).
-        return 0.6 * scores.reduce(0, +) / Double(scores.count) + 0.25 * (scores.max() ?? 0) + 0.15 * (scores.min() ?? 0)
+        // The best moment counts a bit extra, the worst pulls down hard: one dark or blurry second spoils a shot, and showing
+        // a good moment again is better than showing a black or smeared one.
+        return 0.5 * scores.reduce(0, +) / Double(scores.count) + 0.2 * (scores.max() ?? 0) + 0.3 * (scores.min() ?? 0)
     }
     static func nearest(_ clip: Clip, _ t: Double) -> Look {
         clip.looks.min { abs($0.t - t) < abs($1.t - t) } ?? Look(t: t)
@@ -136,7 +137,7 @@ enum ReelDirector {
                 // A shot never runs across the drop: the drop always starts a shot.
                 if b < d && b + c > d { c = d - b }
                 // The drop shot (the hero) lasts a little longer so it can be savoured.
-                if b == d { c = max(c, style.beatsPerShot * 2) }
+                if b == d { c = max(c, 4) }
             }
             // Fewer clips than shots in a short reel is fine (moments repeat from other parts); but a single photo
             // shouldn't flicker: at least 2 beats.
