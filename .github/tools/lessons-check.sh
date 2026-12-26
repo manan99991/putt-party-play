@@ -19,6 +19,8 @@ if grep -rnE 'edit\(\)\.putString\("(pages|cards|items|sources|saved)"' android/
 [ -f android/app/schemas/com.handytools.app.data.AppDb/1.json ] || { say "Android: the released database schema (v1) is not committed"; bad=1; }
 # 13: no conflict markers in the app or its tests
 if grep -rlE '^(<<<<<<<|>>>>>>>) ' ios/HandyTools ios/HandyToolsTests ios/HandyToolsUITests ios/Shared ios/ShareExtension 2>/dev/null | head -5 | grep -q .; then say "conflict markers left in: $(grep -rlE '^(<<<<<<<|>>>>>>>) ' ios | head -5 | tr '\n' ' ')"; bad=1; fi
+# CI 4 (26 Dec): a union merge left a bare '||||||| base' line in an Android test list; every marker form, whole tree, both phones
+M=$(git grep -lE '^(<<<<<<<|>>>>>>>|\|\|\|\|\|\|\|)( |$)' -- ios android .github docs ':!*.png' ':!*.jpg' 2>/dev/null | head -5); [ -n "$M" ] && { say "conflict markers left in: $(echo $M)"; bad=1; }
 # 11: translations parse
 python3 -c "import json;json.load(open('ios/HandyTools/translations.json'))" || { say "translations.json doesn't parse"; bad=1; }
 # CallKit / background location never come back (Apple's two points on 1.2.69)
