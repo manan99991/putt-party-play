@@ -1,0 +1,1 @@
+SLOW| main thread busy at 21:46:27 (sample 3): 50% busy in: closure #1 in CameraButton.body.getter | static SampleAssets.photo(_:) | static SampleAssets.drawPhoto(_:) | closure #1 in static SampleAssets.drawPhoto(_:)

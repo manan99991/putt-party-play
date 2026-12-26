@@ -1,40 +1,40 @@
-    t =    43.21s     Find the "goal-fun" Button
-    t =    43.24s     Check for interrupting elements affecting "goal-fun" Button
-    t =    43.28s     Synthesize event
-    t =    43.57s     Wait for com.tenzy.toolkit to idle
-    t =    46.88s Waiting 8.0s for Any (First Match) to exist
-    t =    47.92s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
-    t =    47.92s         Checking existence of `Any (First Match)`
-    t =    47.96s Tap Any (First Match)
-    t =    47.96s     Wait for com.tenzy.toolkit to idle
-    t =    47.96s     Find the Any (First Match)
-    t =    47.98s     Check for interrupting elements affecting "guide-tool-sticker" Button
-    t =    48.01s     Synthesize event
-<unknown>:0: warning: -[HandyToolsUITests.MultiPhotoTests testEveryChoiceForSixPhotosOpensWithoutClosingTheApp] : [Internal] Thread running at User-interactive quality-of-service class waiting on a lower QoS thread running at Utility quality-of-service class. Investigate ways to avoid priority inversions
-    t =    48.30s     Wait for com.tenzy.toolkit to idle
-    t =    54.69s Checking existence of `Button (First Match)`
-    t =    54.71s Find the Button (First Match)
-    t =    54.73s Tap "page-back" Button
-    t =    54.73s     Wait for com.tenzy.toolkit to idle
-    t =    54.73s     Find the "page-back" Button
-    t =    54.74s     Check for interrupting elements affecting "page-back" Button
-    t =    54.77s     Synthesize event
-    t =    55.06s     Wait for com.tenzy.toolkit to idle
-    t =    56.37s Checking existence of `Button (First Match)`
-    t =    56.39s Find the Button (First Match)
-    t =    56.41s Tap "BackButton" Button
-    t =    56.41s     Wait for com.tenzy.toolkit to idle
-    t =    56.42s     Find the "BackButton" Button
-    t =    56.42s     Check for interrupting elements affecting "BackButton" Button
-    t =    56.45s     Synthesize event
-    t =    56.74s     Wait for com.tenzy.toolkit to idle
-    t =    58.05s Find the "goal-share" Any
-    t =    58.12s Waiting 10.0s for "goal-share" Button to exist
-    t =    59.18s     Checking `Expect predicate `existsNoRetry == 1` for object "goal-share" Button`
-    t =    59.18s         Checking existence of `"goal-share" Button`
-    t =    59.23s Tap "goal-share" Button
-    t =    59.23s     Wait for com.tenzy.toolkit to idle
-    t =    59.24s     Find the "goal-share" Button
-    t =    59.26s     Check for interrupting elements affecting "goal-share" Button
-    t =    59.30s     Synthesize event
-    t =    59.59s     Wait for com.tenzy.toolkit to idle
+    t =    69.85s Find the Alert (First Match)
+DIAG| alerts: left over from before: Allow “Tenzy” to use your location?
+    t =    69.86s Checking existence of `Button (First Match)`
+    t =    69.89s Open com.tenzy.toolkit
+    t =    69.89s     Launch com.tenzy.toolkit
+2026-12-25 21:52:05.574 xcodebuild[87395:2817566] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-25 21:52:05.574 xcodebuild[87395:2817566] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    70.10s         Setting up automation session
+    t =    73.13s         Wait for com.tenzy.toolkit to idle
+    t =    75.47s Wait for com.tenzy.toolkit to become Running Foreground
+    t =    79.48s Get number of matches for: Descendants matching type Any
+    t =    79.56s Terminate com.tenzy.toolkit:92659
+    t =    80.60s Checking existence of `Alert (First Match)`
+    t =    80.62s Find the Alert (First Match)
+DIAG| alerts: left over from before: Allow “Tenzy” to use your location?
+    t =    80.64s Checking existence of `Button (First Match)`
+    t =    80.66s Open com.tenzy.toolkit
+    t =    80.66s     Launch com.tenzy.toolkit
+2026-12-25 21:52:16.346 xcodebuild[87395:2817566] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-25 21:52:16.346 xcodebuild[87395:2817566] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    80.87s         Setting up automation session
+    t =    83.87s         Wait for com.tenzy.toolkit to idle
+    t =    86.19s Wait for com.tenzy.toolkit to become Running Foreground
+    t =    90.20s Get number of matches for: Descendants matching type Any
+    t =    90.27s Terminate com.tenzy.toolkit:92761
+    t =    91.31s Tear Down
+Test Case '-[HandyToolsUITests.LiveToolTests testHardwareToolsOpenLiveWithoutCrashing]' passed (91.522 seconds).
+Test Case '-[HandyToolsUITests.LiveToolTests testPlayingASleepSoundDoesNotCrash]' started.
+    t =     0.00s Start Test at 2026-12-25 21:52:27.213
+    t =     0.02s Set Up
+    t =     0.02s Checking existence of `Alert (First Match)`
+    t =     0.03s Find the Alert (First Match)
+DIAG| alerts: left over from before: Allow “Tenzy” to use your location?
+    t =     0.05s Checking existence of `Button (First Match)`
+    t =     0.07s Open com.tenzy.toolkit
+    t =     0.07s     Launch com.tenzy.toolkit
+2026-12-25 21:52:27.283 xcodebuild[87395:2817566] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-25 21:52:27.283 xcodebuild[87395:2817566] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     0.28s         Setting up automation session
+    t =     3.30s         Wait for com.tenzy.toolkit to idle
