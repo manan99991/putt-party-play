@@ -138,7 +138,9 @@ final class MedFrequencyTests: XCTestCase {
     func testPreviewLine() {
         let c = cal(); let m = med(.everyMonths, from: day(2026, 12, 25, 0, 0, c), every: 3, c)
         let line = MedSchedule.preview(m, now: day(2026, 12, 26, 10, 0, c), cal: c) ?? ""
-        XCTAssertTrue(line.contains("2027"), line); XCTAssertTrue(line.hasPrefix(LF("Next: %@", "").trimmingCharacters(in: .whitespaces)), line)
+        XCTAssertTrue(line.contains("2027"), line); XCTAssertFalse(line.contains(","+" then"), line)
+        XCTAssertEqual(MedSchedule.previewThen(m, now: day(2027, 1, 2, 10, 0, c), cal: c)?.contains("2027"), false, "no year when it's this year")
+        XCTAssertEqual(MedSchedule.previewThen(m, now: day(2026, 12, 26, 10, 0, c), cal: c)?.contains("2027"), true, "a year when it isn't"); XCTAssertTrue(line.hasPrefix(LF("Next: %@", "").trimmingCharacters(in: .whitespaces)), line)
         var gone = m; gone.end = day(2027, 1, 1, 0, 0, c)
         XCTAssertNil(MedSchedule.preview(gone, now: day(2026, 12, 26, 10, 0, c), cal: c), "no dose ahead: the page says so instead of a wrong date")
     }

@@ -163,16 +163,22 @@ enum MedSchedule {
         return out
     }
 
-    /// "Next: Mar 25, 2027 at 9:00 AM, then Jun 25 and Sep 25" — the live line under the schedule.
+    /// The row under it, short so it never wraps: "then Mar 25 · Jun 25" (a year only when it isn't this one).
+    static func previewThen(_ m: Med, now: Date = Date(), cal: Calendar = .current) -> String? {
+        let n = next(m, after: now, count: 3, cal: cal).dropFirst()
+        guard !n.isEmpty else { return nil }
+        let loc = Localizer.shared.locale
+        return LF("then %@", n.map { d in cal.isDate(d, equalTo: now, toGranularity: .year)
+            ? d.formatted(Date.FormatStyle(locale: loc).month(.abbreviated).day())
+            : d.formatted(Date.FormatStyle(locale: loc).month(.abbreviated).day().year()) }.joined(separator: " · "))
+    }
+
+    /// "Next: Mar 25, 2027 at 9:00 AM" — the live line under the schedule (the later ones go on their own row, `previewThen`).
     static func preview(_ m: Med, now: Date = Date(), cal: Calendar = .current) -> String? {
         let n = next(m, after: now, count: 3, cal: cal)
         guard let first = n.first else { return nil }
         let loc = Localizer.shared.locale
-        var s = LF("Next: %@", first.formatted(Date.FormatStyle(locale: loc).month(.abbreviated).day().year()) + " " + L("at") + " " + first.saidTime)
-        let rest = n.dropFirst().map { d in cal.isDate(d, equalTo: first, toGranularity: .year)
-            ? d.formatted(Date.FormatStyle(locale: loc).month(.abbreviated).day())
-            : d.formatted(Date.FormatStyle(locale: loc).month(.abbreviated).day().year()) }
-        if !rest.isEmpty { s += ", " + LF("then %@", rest.joined(separator: ", ")) }
+        let s = LF("Next: %@", first.formatted(Date.FormatStyle(locale: loc).month(.abbreviated).day().year()) + " " + L("at") + " " + first.saidTime)
         return s
     }
 

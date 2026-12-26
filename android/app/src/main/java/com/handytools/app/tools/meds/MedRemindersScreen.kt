@@ -445,10 +445,8 @@ private fun MedEditor(start: Med, is24: Boolean, onSave: (Med) -> Unit, onDelete
             val line = MedLogic.preview(m, System.currentTimeMillis(), is24) { I18n.t(it) }
             if (line == null) Text(I18n.t("No dose ahead with these dates. Check the start and last day."), fontSize = 13.sp, color = Color(0xFFE53935))
             else {
-                Text(line, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary, modifier = Modifier.testTag("med-preview"))
-                MedLogic.next(m, System.currentTimeMillis(), 3).forEach { at ->
-                    Text("📅 " + java.text.SimpleDateFormat("EEE MMM d, yyyy", java.util.Locale.getDefault()).format(java.util.Date(at)) + " · " + timeLabel(at, is24), fontSize = 12.sp, color = Handy.palette.textSecondary, maxLines = 1)
-                }
+                Text(line, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary, maxLines = 1, modifier = Modifier.testTag("med-preview"))
+                MedLogic.previewThen(m, System.currentTimeMillis()) { I18n.t(it) }?.let { Text(it, fontSize = 13.sp, color = MaterialTheme.colorScheme.primary, maxLines = 1) }
             }
             Text(MedLogic.summary(m, is24), fontSize = 12.sp, color = Handy.palette.textSecondary)
         }

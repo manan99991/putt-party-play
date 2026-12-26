@@ -133,7 +133,7 @@ enum MedNames {
         guard !a.isEmpty else { return "" }
         guard !unit.isEmpty else { return a }
         let one = a == "1" || a == "½" || a == "1/2" || a.hasPrefix("0.") || a.hasPrefix("0,")
-        let plural = one || ["mL", "mg", "g", "units"].contains(unit) ? unit : unit + "s"
+        let plural = one || ["mL", "mg", "g", "units"].contains(unit) ? unit : unit + (unit == "patch" ? "es" : "s")
         return "\(a) \(L(plural))"
     }
 }

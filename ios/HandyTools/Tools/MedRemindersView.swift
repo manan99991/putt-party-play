@@ -450,11 +450,10 @@ struct MedEditor: View {
                     if med.pattern != .asNeeded {
                         VStack(alignment: .leading, spacing: 4) {
                             if let line = MedSchedule.preview(med) {
-                                Text(line).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.accent).fixedSize(horizontal: false, vertical: true)
+                                Text(line).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.accent).lineLimit(1).minimumScaleFactor(0.8)
                                     .accessibilityIdentifier("med-preview")
-                                ForEach(Array(MedSchedule.next(med, after: Date(), count: 3).enumerated()), id: \.offset) { _, d in
-                                    Label(d.formatted(Date.FormatStyle(locale: Localizer.shared.locale).weekday(.abbreviated).month(.abbreviated).day().year()) + " · " + d.saidTime, systemImage: "calendar")
-                                        .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).lineLimit(1)
+                                if let then = MedSchedule.previewThen(med) {
+                                    Text(then).font(HandyFont.caption).foregroundStyle(HandyColor.accent).lineLimit(1).minimumScaleFactor(0.8)
                                 }
                             } else {
                                 Text(L("No dose ahead with these dates. Check the start and last day.")).font(HandyFont.caption).foregroundStyle(HandyColor.danger)

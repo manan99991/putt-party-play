@@ -145,12 +145,18 @@ object MedLogic {
         val n = next(m, now, 3); val first = n.firstOrNull() ?: return null
         val loc = java.util.Locale.getDefault()
         val full = java.text.SimpleDateFormat("MMM d, yyyy", loc)
-        val short = java.text.SimpleDateFormat("MMM d", loc)
         val c = Calendar.getInstance().apply { timeInMillis = first }
         var s = t("Next: %@").replace("%@", full.format(java.util.Date(first)) + " " + t("at") + " " + TimeOfDay(c.get(Calendar.HOUR_OF_DAY), c.get(Calendar.MINUTE)).label(is24))
-        val rest = n.drop(1).map { (if (Calendar.getInstance().apply { timeInMillis = it }.get(Calendar.YEAR) == c.get(Calendar.YEAR)) short else full).format(java.util.Date(it)) }
-        if (rest.isNotEmpty()) s += ", " + t("then %@").replace("%@", rest.joinToString(", "))
         return s
+    }
+
+    /** The second row under it, short and never wrapping: "then Mar 25 · Jun 25" (a year only when it isn't this one). */
+    fun previewThen(m: Med, now: Long, t: (String) -> String = { it }): String? {
+        val n = next(m, now, 3).drop(1); if (n.isEmpty()) return null
+        val loc = java.util.Locale.getDefault(); val year = Calendar.getInstance().apply { timeInMillis = now }.get(Calendar.YEAR)
+        return t("then %@").replace("%@", n.joinToString(" · ") { at ->
+            val y = Calendar.getInstance().apply { timeInMillis = at }.get(Calendar.YEAR)
+            java.text.SimpleDateFormat(if (y == year) "MMM d" else "MMM d, yyyy", loc).format(java.util.Date(at)) })
     }
 
     fun doses(m: Med, day: Long): List<Long> = if (!isDue(m, day)) emptyList() else clockTimes(m).map { at(day, it) }

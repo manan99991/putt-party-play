@@ -78,7 +78,9 @@ class MedFrequencyTest {
     @Test fun previewAndPills() {
         val m = med(Pattern.EVERY_MONTHS, day(2026, 12, 25), every = 3)
         val line = MedLogic.preview(m, day(2026, 12, 26, 10), false)!!
-        assertTrue(line, line.startsWith("Next: Mar 25, 2027 at 9:00 AM, then Jun 25, Sep 25"))
+        assertEquals("Next: Mar 25, 2027 at 9:00 AM", line)
+        assertEquals("then Jun 25, 2027 · Sep 25, 2027", MedLogic.previewThen(m, day(2026, 12, 26, 10)))
+        assertEquals("then Jun 25 · Sep 25", MedLogic.previewThen(m, day(2027, 1, 2, 10)))
         assertNull(MedLogic.preview(m.copy(end = day(2027, 1, 1)), day(2026, 12, 26, 10), false))
         assertEquals(365.0, MedLogic.daysLeft(m.copy(supply = 4, perDose = 1))!!.toDouble(), 3.0)
     }
