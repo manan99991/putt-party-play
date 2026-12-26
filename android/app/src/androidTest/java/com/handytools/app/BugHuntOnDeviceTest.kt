@@ -46,7 +46,7 @@ class BugHuntOnDeviceTest {
     }
 
     companion object {
-        private val dev = listOf("""(?:\b[0-9A-Fa-f]{2}\s){6,}""", """0x[0-9A-Fa-f]{4,}""", """Exception\b""", """\bnull\b""", """java\.|kotlin\.|android\.""",
+        private val dev = listOf("""(?:\b[0-9A-Fa-f]{2}\s){6,}""", """\b0x[0-9A-Fa-f]{4,}""", """Exception\b""", """\bnull\b""", """java\.|kotlin\.|android\.""",
             """\bat [a-z]+\.[a-z]""", """%[sd@]\b""", """\{\w+\}""", """TODO|FIXME|lorem ipsum""", """^[a-z]+_[a-z_]+$""", """^[a-z]+[A-Z]\w+$""").map(::Regex)
         fun developerText(s: String): String? = dev.firstOrNull { it.containsMatchIn(s) }?.pattern
         val damaged = Regex("(?i)damaged|corrupt|can.t be (read|opened|played)|couldn.t (open|read)|matroska|part of it is missing")

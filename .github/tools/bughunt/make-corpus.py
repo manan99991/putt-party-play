@@ -88,7 +88,7 @@ try:
         im.save(os.path.join(out, name), **kw); add(name, "photo", "open")
     ex = Image.Exif(); ex[0x0112] = 6
     im.save(os.path.join(out, "exif-rotated.jpg"), exif=ex); add("exif-rotated.jpg", "photo", "open", note="EXIF orientation 6 (taken upright)")
-    pic(8000, 6000).save(os.path.join(out, "huge-48mp.jpg"), quality=92); add("huge-48mp.jpg", "photo", "open", note="48 MP")
+    pic(8000, 6000).save(os.path.join(out, "big-48mp.jpg"), quality=92); add("big-48mp.jpg", "photo", "open", note="48 MP")
     Image.new("RGBA", (512, 512), (0, 0, 0, 0)).save(os.path.join(out, "transparent.png")); add("transparent.png", "photo", "open", note="all transparent")
     try:
         import pillow_heif; pillow_heif.register_heif_opener()
