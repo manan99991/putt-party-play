@@ -1,8 +1,17 @@
 BUGHUNT|CRAWL|light|home
+BUGHUNT|FAIL|size-change|light · home|after typing and closing the keyboard 160 things changed size: null #36 424×310→178×147; null #37 295×126→178×147; null #35 529×310→178×147; null #32 178×147→126×126|shot=light-home-size-change-1.png
+BUGHUNT|FAIL|size-change|light · home|after going to the background and back 145 things changed size: null #36 424×310→178×147; null #37 295×126→178×147; null #35 529×310→178×147; null #32 178×147→126×126|shot=light-home-size-change-2.png
+BUGHUNT|FAIL|size-change|light · home|after turning the phone and back 123 things changed size: null #36 424×310→529×310; null #37 295×126→424×310; null #35 529×310→178×147; null #30 178×147→126×126|shot=light-home-size-change-3.png
 BUGHUNT|CRAWL|light|media
 BUGHUNT|CRAWL|light|safety
+BUGHUNT|FAIL|size-change|light · safety|after typing and closing the keyboard 18 things changed size: null #34 974×137→890×183; null #27 1080×2400→890×183; null #25 974×137→1080×2400; null #21 1080×2400→974×137|shot=light-safety-size-change-4.png
+BUGHUNT|FAIL|size-change|light · safety|after going to the background and back 49 things changed size: null #20 1080×2400→890×183; null #18 974×137→1080×2400; null #19 974×137→1080×2400; null #16 974×137→1080×2400|shot=light-safety-size-change-5.png
+BUGHUNT|FAIL|size-change|light · safety|after turning the phone and back 49 things changed size: null #20 1080×2400→890×183; null #18 974×137→1080×2400; null #19 974×137→1080×2400; null #16 974×137→1080×2400|shot=light-safety-size-change-6.png
 BUGHUNT|CRAWL|light|scrubber
 BUGHUNT|CRAWL|light|parked
+BUGHUNT|FAIL|size-change|light · parked|after typing and closing the keyboard 46 things changed size: null #36 974×137→890×61; null #37 974×984→974×137; null #29 1080×2400→890×61; null #27 910×137→1080×2400|shot=light-parked-size-change-7.png
+BUGHUNT|FAIL|size-change|light · parked|after going to the background and back 89 things changed size: null #36 974×137→974×277; null #3 367×105→974×137; null #34 1080×2400→890×61; null #4 367×105→974×137|shot=light-parked-size-change-8.png
+BUGHUNT|FAIL|size-change|light · parked|after turning the phone and back 89 things changed size: null #36 974×137→974×277; null #3 367×105→974×137; null #34 1080×2400→890×61; null #4 367×105→974×137|shot=light-parked-size-change-9.png
 BUGHUNT|CRAWL|light|comicstrip
 BUGHUNT|CRAWL|light|inventory
 BUGHUNT|CRAWL|light|findphone
@@ -14,31 +23,44 @@ BUGHUNT|CRAWL|light|pdfconvert
 BUGHUNT|CRAWL|light|pdfredact
 BUGHUNT|CRAWL|light|vault
 BUGHUNT|CRAWL|light|pricelist
+BUGHUNT|FAIL|size-change|light · pricelist|after typing and closing the keyboard 40 things changed size: null #36 152×126→826×61; null #37 910×137→152×126; null #29 445×137→826×61; null #27 1080×2400→444×137|shot=light-pricelist-size-change-10.png
+BUGHUNT|FAIL|size-change|light · pricelist|after going to the background and back 106 things changed size: null #36 152×126→445×137; null #37 910×137→826×61; null #34 444×137→1080×2400; null #32 1080×2400→152×51|shot=light-pricelist-size-change-11.png
+BUGHUNT|FAIL|size-change|light · pricelist|after turning the phone and back 106 things changed size: null #36 152×126→445×137; null #37 910×137→826×61; null #34 444×137→1080×2400; null #32 1080×2400→152×51|shot=light-pricelist-size-change-12.png
 BUGHUNT|CRAWL|light|audiomix
 BUGHUNT|CRAWL|light|audiotags
 BUGHUNT|CRAWL|light|audiostudio
 BUGHUNT|CRAWL|light|cards
 BUGHUNT|CRAWL|light|audiolab
-BUGHUNT|FAIL|size-change|light · audiolab|after using the microphone 42 things changed size: null #1 152×101→310×137; null #2 152×101→310×137; null #3 152×101→311×137; null #4 152×101→311×137|shot=light-audiolab-size-change-1.png
-BUGHUNT|FAIL|size-change|light · audiolab|after going to the background and back 42 things changed size: null #1 152×101→310×137; null #2 152×101→310×137; null #3 152×101→311×137; null #4 152×101→311×137|shot=light-audiolab-size-change-2.png
-BUGHUNT|FAIL|size-change|light · audiolab|after turning the phone and back 42 things changed size: null #1 152×101→310×137; null #2 152×101→310×137; null #3 152×101→311×137; null #4 152×101→311×137|shot=light-audiolab-size-change-3.png
 BUGHUNT|CRAWL|light|medreminder
 BUGHUNT|CRAWL|light|sorted
+BUGHUNT|FAIL|size-change|light · sorted|after typing and closing the keyboard 18 things changed size: null #34 311×137→1080×2400; null #35 311×137→890×61; null #32 1080×2400→311×137; null #33 310×137→1080×2400|shot=light-sorted-size-change-13.png
+BUGHUNT|FAIL|size-change|light · sorted|after going to the background and back 25 things changed size: null #34 311×137→1080×2400; null #35 311×137→890×61; null #32 1080×2400→311×137; null #33 310×137→1080×2400|shot=light-sorted-size-change-14.png
+BUGHUNT|FAIL|size-change|light · sorted|after turning the phone and back 25 things changed size: null #34 311×137→1080×2400; null #35 311×137→890×61; null #32 1080×2400→311×137; null #33 310×137→1080×2400|shot=light-sorted-size-change-15.png
 BUGHUNT|CRAWL|light|gpsdash
 BUGHUNT|CRAWL|light|procam
-BUGHUNT|FAIL|size-change|light · procam|after turning the phone and back 6 things changed size: null #1 1080×2400→974×1299; null #2 1080×2400→974×1299; null #6 1080×2400→974×1299; null #3 1080×2400→974×1299|shot=light-procam-size-change-4.png
-BUGHUNT|FAIL lines expected:<0> but was:<4>
+BUGHUNT|FAIL|size-change|light · procam|after turning the phone and back 6 things changed size: null #1 1080×2400→974×1299; null #2 1080×2400→974×1299; null #6 1080×2400→974×1299; null #3 1080×2400→974×1299|shot=light-procam-size-change-16.png
+BUGHUNT|FAIL lines expected:<0> but was:<16>
 BUGHUNT|CRAWL|light|fileviewer
 BUGHUNT|CRAWL|light|cleanup
 BUGHUNT|CRAWL|light|share
 BUGHUNT|CRAWL|light|thinking
+BUGHUNT|FAIL|size-change|light · thinking|after typing and closing the keyboard 22 things changed size: null What's on your mind?#3 441×61→356×48; null What's on your mind?#2 441×61→356×48; null What's on your mind?#1 441×61→356×48; null What's on your mind?#7 441×61→356×48|shot=light-thinking-size-change-1.png
+BUGHUNT|FAIL|size-change|light · thinking|after going to the background and back 57 things changed size: null #1 974×137→974×61; null #2 974×137→974×61; null #3 974×137→974×61; null #4 974×137→974×61|shot=light-thinking-size-change-2.png
+BUGHUNT|FAIL|size-change|light · thinking|after turning the phone and back 57 things changed size: null #1 974×137→974×61; null #2 974×137→974×61; null #3 974×137→974×61; null #4 974×137→974×61|shot=light-thinking-size-change-3.png
 BUGHUNT|CRAWL|light|collage
 BUGHUNT|CRAWL|light|billsplit
 BUGHUNT|CRAWL|light|fixit
 BUGHUNT|CRAWL|light|invoice
+BUGHUNT|FAIL|size-change|light · invoice|after typing and closing the keyboard 26 things changed size: null #27 974×137→1080×2400; null #25 1080×2400→343×126; null #26 343×126→974×137; null #23 974×137→1080×2400|shot=light-invoice-size-change-4.png
+BUGHUNT|FAIL|size-change|light · invoice|after going to the background and back 54 things changed size: null #3 974×137→343×116; null #4 974×137→343×116; null #6 974×137→343×116; null #8 974×137→343×116|shot=light-invoice-size-change-5.png
+BUGHUNT|FAIL|size-change|light · invoice|after turning the phone and back 54 things changed size: null #3 974×137→343×116; null #4 974×137→343×116; null #6 974×137→343×116; null #8 974×137→343×116|shot=light-invoice-size-change-6.png
 BUGHUNT|CRAWL|light|storage
 BUGHUNT|CRAWL|light|beatreel
 BUGHUNT|CRAWL|light|texttools
+BUGHUNT|FAIL|size-change|light · texttools|after typing and closing the keyboard 24 things changed size: null #27 474×137→1080×2400; null #25 1080×2400→474×137; null #23 474×137→1080×2400; null #24 1080×2400→890×366|shot=light-texttools-size-change-7.png
+BUGHUNT|FAIL|size-change|light · texttools|after opening and closing the Share sheet 24 things changed size: null #27 474×137→1080×2400; null #25 1080×2400→474×137; null #23 474×137→1080×2400; null #24 1080×2400→890×366|shot=light-texttools-size-change-8.png
+BUGHUNT|FAIL|size-change|light · texttools|after going to the background and back 32 things changed size: null #20 1080×2400→890×366; null #18 474×137→1080×2400; null #19 474×137→1080×2400; null #17 1080×2400→890×366|shot=light-texttools-size-change-9.png
+BUGHUNT|FAIL|size-change|light · texttools|after turning the phone and back 32 things changed size: null #20 1080×2400→890×366; null #18 474×137→1080×2400; null #19 474×137→1080×2400; null #17 1080×2400→890×366|shot=light-texttools-size-change-10.png
 BUGHUNT|CRAWL|light|more
 BUGHUNT|CRAWL|light|pdfprotect
 BUGHUNT|CRAWL|light|pdfannotate
@@ -48,11 +70,24 @@ BUGHUNT|CRAWL|light|audioclean
 BUGHUNT|CRAWL|light|soundboard
 BUGHUNT|CRAWL|light|sticker
 BUGHUNT|CRAWL|light|textstudio
+BUGHUNT|FAIL|size-change|light · textstudio|after typing and closing the keyboard 17 things changed size: null #27 974×137→1080×2400; null #25 1080×2400→173×126; null #26 173×126→974×137; null #23 974×137→1080×2400|shot=light-textstudio-size-change-11.png
+BUGHUNT|FAIL|size-change|light · textstudio|after going to the background and back 64 things changed size: null #3 974×137→173×105; null Fix, selected#2 138×126→138×91; null Fix, selected#1 138×126→138×91; null #4 974×137→173×105|shot=light-textstudio-size-change-12.png
+BUGHUNT|FAIL|size-change|light · textstudio|after turning the phone and back 64 things changed size: null #3 974×137→173×105; null Fix, selected#2 138×126→138×91; null Fix, selected#1 138×126→138×91; null #4 974×137→173×105|shot=light-textstudio-size-change-13.png
 BUGHUNT|CRAWL|light|seeread
+BUGHUNT|FAIL|size-change|light · seeread|after typing and closing the keyboard 38 things changed size: null #36 974×206→476×137; null #34 1080×2400→974×206; null #35 974×522→890×61; null #32 477×137→1080×2400|shot=light-seeread-size-change-14.png
+BUGHUNT|FAIL|size-change|light · seeread|after going to the background and back 45 things changed size: null #36 974×206→476×137; null #34 1080×2400→974×206; null #35 974×522→890×61; null #32 477×137→1080×2400|shot=light-seeread-size-change-15.png
+BUGHUNT|FAIL|size-change|light · seeread|after turning the phone and back 45 things changed size: null #36 974×206→476×137; null #34 1080×2400→974×206; null #35 974×522→890×61; null #32 477×137→1080×2400|shot=light-seeread-size-change-16.png
 BUGHUNT|CRAWL|light|daydiary
 BUGHUNT|CRAWL|light|translate
+BUGHUNT|FAIL|size-change|light · translate|after typing and closing the keyboard 38 things changed size: null #36 974×137→268×126; null #37 268×126→1080×2400; null #34 125×126→890×183; null #35 424×143→974×137|shot=light-translate-size-change-17.png
+BUGHUNT|FAIL|size-change|light · translate|after going to the background and back 72 things changed size: null #36 974×137→125×126; null #37 268×126→424×143; null #3 974×137→105×105; null #34 125×126→1080×2400|shot=light-translate-size-change-18.png
+BUGHUNT|FAIL|size-change|light · translate|after turning the phone and back 72 things changed size: null #36 974×137→125×126; null #37 268×126→424×143; null #3 974×137→105×105; null #34 125×126→1080×2400|shot=light-translate-size-change-19.png
 BUGHUNT|CRAWL|light|pricecheck
+BUGHUNT|FAIL|size-change|light · pricecheck|after typing and closing the keyboard 33 things changed size: null #34 477×137→1080×2400; null #35 280×27→476×137; null #32 1080×2400→280×27; null #33 476×137→1080×2400|shot=light-pricecheck-size-change-20.png
+BUGHUNT|FAIL|size-change|light · pricecheck|after going to the background and back 59 things changed size: null #35 280×27→477×137; null #33 476×137→1080×2400; null #30 280×27→477×137; null #31 1080×2400→826×61|shot=light-pricecheck-size-change-21.png
+BUGHUNT|FAIL|size-change|light · pricecheck|after turning the phone and back 59 things changed size: null #35 280×27→477×137; null #33 476×137→1080×2400; null #30 280×27→477×137; null #31 1080×2400→826×61|shot=light-pricecheck-size-change-22.png
 BUGHUNT|CRAWL|light|rest
+BUGHUNT|FAIL lines expected:<0> but was:<22>
 BUGHUNT|CRAWL|light|docs
 BUGHUNT|CRAWL|light|converter
 BUGHUNT|CRAWL|light|network
@@ -60,8 +95,9 @@ BUGHUNT|CRAWL|light|voice
 BUGHUNT|CRAWL|light|meme
 BUGHUNT|CRAWL|light|subfinder
 BUGHUNT|CRAWL|light|accident
-BUGHUNT|FAIL|size-change|light · accident|after going to the background and back 13 things changed size: null Name#1 118×61→96×48; null Name#4 118×61→96×48; null Name#5 118×61→96×48; null Name#2 118×61→96×48|shot=light-accident-size-change-1.png
-BUGHUNT|FAIL|size-change|light · accident|after turning the phone and back 13 things changed size: null Name#1 118×61→96×48; null Name#4 118×61→96×48; null Name#5 118×61→96×48; null Name#2 118×61→96×48|shot=light-accident-size-change-2.png
+BUGHUNT|FAIL|size-change|light · accident|after typing and closing the keyboard 84 things changed size: null #36 900×126→816×61; null #37 900×137→1080×2400; null #34 900×126→359×126; null #35 900×126→345×126|shot=light-accident-size-change-1.png
+BUGHUNT|FAIL|size-change|light · accident|after going to the background and back 87 things changed size: null #36 900×126→816×61; null #37 900×137→1080×2400; null #34 900×126→359×126; null #35 900×126→345×126|shot=light-accident-size-change-2.png
+BUGHUNT|FAIL|size-change|light · accident|after turning the phone and back 87 things changed size: null #36 900×126→816×61; null #37 900×137→1080×2400; null #34 900×126→359×126; null #35 900×126→345×126|shot=light-accident-size-change-3.png
 BUGHUNT|CRAWL|light|shrinkvideos
 BUGHUNT|CRAWL|light|animate
 BUGHUNT|CRAWL|light|trailer
@@ -75,19 +111,31 @@ BUGHUNT|CRAWL|light|audiocompress
 BUGHUNT|CRAWL|light|meetingnotes
 BUGHUNT|CRAWL|light|menu
 BUGHUNT|CRAWL|light|planner
+BUGHUNT|FAIL|size-change|light · planner|after typing and closing the keyboard 16 things changed size: null #27 477×137→1080×2400; null #25 1080×2400→477×137; null #26 476×137→375×61; null #23 477×137→1080×2400|shot=light-planner-size-change-4.png
+BUGHUNT|FAIL|size-change|light · planner|after going to the background and back 23 things changed size: null #27 477×137→1080×2400; null #25 1080×2400→477×137; null #26 476×137→375×61; null #23 477×137→1080×2400|shot=light-planner-size-change-5.png
+BUGHUNT|FAIL|size-change|light · planner|after turning the phone and back 23 things changed size: null #27 477×137→1080×2400; null #25 1080×2400→477×137; null #26 476×137→375×61; null #23 477×137→1080×2400|shot=light-planner-size-change-6.png
 BUGHUNT|CRAWL|light|measure
 BUGHUNT|CRAWL|light|scancsv
 BUGHUNT|CRAWL|light|lens
+BUGHUNT|FAIL|size-change|light · lens|after typing and closing the keyboard 27 things changed size: null #32 1080×2400→974×206; null #33 974×206→890×61; null #30 477×137→1080×2400; null #25 1080×2400→890×61|shot=light-lens-size-change-7.png
+BUGHUNT|FAIL|size-change|light · lens|after going to the background and back 34 things changed size: null #32 1080×2400→974×206; null #33 974×206→890×61; null #30 477×137→1080×2400; null #25 1080×2400→890×61|shot=light-lens-size-change-8.png
+BUGHUNT|FAIL|size-change|light · lens|after turning the phone and back 34 things changed size: null #32 1080×2400→974×206; null #33 974×206→890×61; null #30 477×137→1080×2400; null #25 1080×2400→890×61|shot=light-lens-size-change-9.png
 BUGHUNT|CRAWL|light|stitch
-BUGHUNT|FAIL lines expected:<0> but was:<2>
+BUGHUNT|FAIL lines expected:<0> but was:<9>
 BUGHUNT|CRAWL|light|scansort
 BUGHUNT|CRAWL|light|instruments
 BUGHUNT|CRAWL|light|codes
 BUGHUNT|FAIL|size-change|light · codes|after turning the phone and back 6 things changed size: null #1 1080×2400→974×1299; null #2 1080×2400→974×1299; null #6 1080×2400→974×1299; null #3 1080×2400→974×1299|shot=light-codes-size-change-1.png
 BUGHUNT|CRAWL|light|memory
+BUGHUNT|FAIL|size-change|light · memory|after typing and closing the keyboard 13 things changed size: null #19 225×126→649×61; null #15 1080×2400→649×61; null #12 1080×2400→225×126; null #13 225×126→1080×2400|shot=light-memory-size-change-2.png
+BUGHUNT|FAIL|size-change|light · memory|after going to the background and back 20 things changed size: null #19 225×126→649×61; null #15 1080×2400→649×61; null #12 1080×2400→225×126; null #13 225×126→1080×2400|shot=light-memory-size-change-3.png
+BUGHUNT|FAIL|size-change|light · memory|after turning the phone and back 20 things changed size: null #19 225×126→649×61; null #15 1080×2400→649×61; null #12 1080×2400→225×126; null #13 225×126→1080×2400|shot=light-memory-size-change-4.png
 BUGHUNT|CRAWL|light|faceemoji
 BUGHUNT|CRAWL|light|parksign
 BUGHUNT|CRAWL|light|terms
+BUGHUNT|FAIL|size-change|light · terms|after typing and closing the keyboard 33 things changed size: null #34 476×137→1080×2400; null #35 477×137→890×244; null #32 1080×2400→477×137; null #33 203×126→1080×2400|shot=light-terms-size-change-5.png
+BUGHUNT|FAIL|size-change|light · terms|after going to the background and back 48 things changed size: null #34 476×137→1080×2400; null #35 477×137→890×244; null #32 1080×2400→477×137; null #33 203×126→1080×2400|shot=light-terms-size-change-6.png
+BUGHUNT|FAIL|size-change|light · terms|after turning the phone and back 48 things changed size: null #34 476×137→1080×2400; null #35 477×137→890×244; null #32 1080×2400→477×137; null #33 203×126→1080×2400|shot=light-terms-size-change-7.png
 BUGHUNT|CRAWL|light|shrinkphotos
 BUGHUNT|CRAWL|light|gifmaker
 BUGHUNT|CRAWL|light|funny
@@ -96,23 +144,37 @@ BUGHUNT|CRAWL|light|pdfpages
 BUGHUNT|CRAWL|light|pdfform
 BUGHUNT|CRAWL|light|fitit
 BUGHUNT|CRAWL|light|mileage
+BUGHUNT|FAIL|size-change|light · mileage|after typing and closing the keyboard 26 things changed size: null #27 910×27→1080×2400; null #25 1080×2400→137×126; null #26 137×126→910×27; null #23 910×27→1080×2400|shot=light-mileage-size-change-8.png
+BUGHUNT|FAIL|size-change|light · mileage|after going to the background and back 54 things changed size: null #20 1080×2400→468×61; null #18 137×126→1080×2400; null #19 910×27→1080×2400; null #17 1080×2400→468×61|shot=light-mileage-size-change-9.png
+BUGHUNT|FAIL|size-change|light · mileage|after turning the phone and back 54 things changed size: null #20 1080×2400→468×61; null #18 137×126→1080×2400; null #19 910×27→1080×2400; null #17 1080×2400→468×61|shot=light-mileage-size-change-10.png
 BUGHUNT|CRAWL|light|ringtone
 BUGHUNT|CRAWL|light|audioconvert
 BUGHUNT|CRAWL|light|speechnotes
 BUGHUNT|CRAWL|light|contacts
+BUGHUNT|FAIL|size-change|light · contacts|after typing and closing the keyboard 81 things changed size: null #36 974×171→476×56; null #37 476×126→477×56; null #34 477×56→476×126; null #35 1080×2400→477×126|shot=light-contacts-size-change-11.png
+BUGHUNT|FAIL|size-change|light · contacts|after going to the background and back 59 things changed size: null #36 974×171→890×61; null #37 476×126→476×111; null #34 477×56→1080×2400; null #35 1080×2400→974×171|shot=light-contacts-size-change-12.png
+BUGHUNT|FAIL|size-change|light · contacts|after turning the phone and back 59 things changed size: null #36 974×171→890×61; null #37 476×126→476×111; null #34 477×56→1080×2400; null #35 1080×2400→974×171|shot=light-contacts-size-change-13.png
 BUGHUNT|CRAWL|light|untangle
+BUGHUNT|FAIL|size-change|light · untangle|after going to the background and back 7 things changed size: null #1 1080×2072→1080×1252; null #2 1080×2072→1080×1252; null #3 1080×2072→1080×1252; null #4 1080×2072→1080×1252|shot=light-untangle-size-change-14.png
+BUGHUNT|FAIL|size-change|light · untangle|after turning the phone and back 7 things changed size: null #1 1080×2072→1080×1252; null #2 1080×2072→1080×1252; null #3 1080×2072→1080×1252; null #4 1080×2072→1080×1252|shot=light-untangle-size-change-15.png
 BUGHUNT|CRAWL|light|video
 BUGHUNT|CRAWL|light|receipts
 BUGHUNT|CRAWL|light|identify
 BUGHUNT|CRAWL|light|colorvision
-BUGHUNT|FAIL lines expected:<0> but was:<1>
+BUGHUNT|FAIL lines expected:<0> but was:<15>
 BUGHUNT|CRAWL|dark-bigtext|home
+BUGHUNT|FAIL|size-change|dark-bigtext · home|after going to the background and back 80 things changed size: null #36 314×185→1080×2400; null #37 1080×2400→126×126; null #34 314×185→1080×2400; null #35 314×185→1080×2400|shot=dark-bigtext-home-size-change-1.png
+BUGHUNT|FAIL|size-change|dark-bigtext · home|after turning the phone and back 80 things changed size: null #36 314×185→1080×2400; null #37 1080×2400→126×126; null #34 314×185→1080×2400; null #35 314×185→1080×2400|shot=dark-bigtext-home-size-change-2.png
 BUGHUNT|CRAWL|dark-bigtext|media
 BUGHUNT|CRAWL|dark-bigtext|safety
+BUGHUNT|FAIL|size-change|dark-bigtext · safety|after typing and closing the keyboard 18 things changed size: null #34 974×143→890×318; null #27 1080×2400→890×318; null #25 974×143→1080×2400; null #21 1080×2400→974×143|shot=dark-bigtext-safety-size-change-3.png
+BUGHUNT|FAIL|size-change|dark-bigtext · safety|after going to the background and back 41 things changed size: null #20 1080×2400→890×318; null #18 974×143→1080×2400; null #19 974×143→1080×2400; null #16 974×143→1080×2400|shot=dark-bigtext-safety-size-change-4.png
+BUGHUNT|FAIL|size-change|dark-bigtext · safety|after turning the phone and back 41 things changed size: null #20 1080×2400→890×318; null #18 974×143→1080×2400; null #19 974×143→1080×2400; null #16 974×143→1080×2400|shot=dark-bigtext-safety-size-change-5.png
 BUGHUNT|CRAWL|dark-bigtext|scrubber
 BUGHUNT|CRAWL|dark-bigtext|parked
-BUGHUNT|FAIL|size-change|dark-bigtext · parked|after going to the background and back 8 things changed size: null #35 974×1102→974×1313; null #30 974×1102→974×1313; null #25 974×1102→974×1313; null #20 974×1102→974×1313|shot=dark-bigtext-parked-size-change-1.png
-BUGHUNT|FAIL|size-change|dark-bigtext · parked|after turning the phone and back 8 things changed size: null #35 974×1102→974×1313; null #30 974×1102→974×1313; null #25 974×1102→974×1313; null #20 974×1102→974×1313|shot=dark-bigtext-parked-size-change-2.png
+BUGHUNT|FAIL|size-change|dark-bigtext · parked|after typing and closing the keyboard 46 things changed size: null #36 589×148→890×106; null #34 974×143→1080×2400; null #35 974×1102→1080×2400; null #32 1080×2400→974×1370|shot=dark-bigtext-parked-size-change-6.png
+BUGHUNT|FAIL|size-change|dark-bigtext · parked|after going to the background and back 72 things changed size: null #36 589×148→974×550; null #3 589×148→974×143; null #34 974×143→890×106; null #4 589×148→974×143|shot=dark-bigtext-parked-size-change-7.png
+BUGHUNT|FAIL|size-change|dark-bigtext · parked|after turning the phone and back 72 things changed size: null #36 589×148→974×550; null #3 589×148→974×143; null #34 974×143→890×106; null #4 589×148→974×143|shot=dark-bigtext-parked-size-change-8.png
 BUGHUNT|CRAWL|dark-bigtext|comicstrip
 BUGHUNT|CRAWL|dark-bigtext|inventory
 BUGHUNT|CRAWL|dark-bigtext|findphone
@@ -124,6 +186,9 @@ BUGHUNT|CRAWL|dark-bigtext|pdfconvert
 BUGHUNT|CRAWL|dark-bigtext|pdfredact
 BUGHUNT|CRAWL|dark-bigtext|vault
 BUGHUNT|CRAWL|dark-bigtext|pricelist
+BUGHUNT|FAIL|size-change|dark-bigtext · pricelist|after typing and closing the keyboard 84 things changed size: null #36 209×148→826×106; null #37 910×99→209×148; null #31 910×99→910×143; null #7 910×99→910×143|shot=dark-bigtext-pricelist-size-change-9.png
+BUGHUNT|FAIL|size-change|dark-bigtext · pricelist|after going to the background and back 65 things changed size: null #36 209×148→826×106; null #30 209×148→445×232; null #31 910×99→826×106; null #5 209×148→444×232|shot=dark-bigtext-pricelist-size-change-10.png
+BUGHUNT|FAIL|size-change|dark-bigtext · pricelist|after turning the phone and back 65 things changed size: null #36 209×148→826×106; null #30 209×148→445×232; null #31 910×99→826×106; null #5 209×148→444×232|shot=dark-bigtext-pricelist-size-change-11.png
 BUGHUNT|CRAWL|dark-bigtext|audiomix
 BUGHUNT|CRAWL|dark-bigtext|audiotags
 BUGHUNT|CRAWL|dark-bigtext|audiostudio
@@ -131,21 +196,33 @@ BUGHUNT|CRAWL|dark-bigtext|cards
 BUGHUNT|CRAWL|dark-bigtext|audiolab
 BUGHUNT|CRAWL|dark-bigtext|medreminder
 BUGHUNT|CRAWL|dark-bigtext|sorted
+BUGHUNT|FAIL|size-change|dark-bigtext · sorted|after typing and closing the keyboard 26 things changed size: null #34 311×137→1080×2400; null #35 311×143→890×106; null #32 1080×2400→311×143; null #33 310×143→1080×2400|shot=dark-bigtext-sorted-size-change-12.png
+BUGHUNT|FAIL|size-change|dark-bigtext · sorted|after going to the background and back 33 things changed size: null #34 311×137→1080×2400; null #35 311×143→890×106; null #32 1080×2400→311×143; null #33 310×143→1080×2400|shot=dark-bigtext-sorted-size-change-13.png
+BUGHUNT|FAIL|size-change|dark-bigtext · sorted|after turning the phone and back 33 things changed size: null #34 311×137→1080×2400; null #35 311×143→890×106; null #32 1080×2400→311×143; null #33 310×143→1080×2400|shot=dark-bigtext-sorted-size-change-14.png
 BUGHUNT|CRAWL|dark-bigtext|gpsdash
 BUGHUNT|CRAWL|dark-bigtext|procam
-BUGHUNT|FAIL|size-change|dark-bigtext · procam|after turning the phone and back 6 things changed size: null #1 1080×2400→974×1299; null #2 1080×2400→974×1299; null #6 1080×2400→974×1299; null #3 1080×2400→974×1299|shot=dark-bigtext-procam-size-change-3.png
-BUGHUNT|FAIL lines expected:<0> but was:<3>
+BUGHUNT|FAIL|size-change|dark-bigtext · procam|after turning the phone and back 6 things changed size: null #1 1080×2400→974×1299; null #2 1080×2400→974×1299; null #6 1080×2400→974×1299; null #3 1080×2400→974×1299|shot=dark-bigtext-procam-size-change-15.png
+BUGHUNT|FAIL lines expected:<0> but was:<15>
 BUGHUNT|CRAWL|dark-bigtext|fileviewer
 BUGHUNT|CRAWL|dark-bigtext|cleanup
 BUGHUNT|CRAWL|dark-bigtext|share
 BUGHUNT|CRAWL|dark-bigtext|thinking
+BUGHUNT|FAIL|size-change|dark-bigtext · thinking|after typing and closing the keyboard 9 things changed size: null What's on your mind?#3 772×106→682×90; null What's on your mind?#2 772×106→682×90; null What's on your mind?#1 772×106→682×90; null What's on your mind?#7 772×106→682×90|shot=dark-bigtext-thinking-size-change-1.png
+BUGHUNT|FAIL|size-change|dark-bigtext · thinking|after going to the background and back 41 things changed size: null Tiny steps#4 428×126→428×88; null Tiny steps#5 428×126→428×88; null Tiny steps#6 428×126→428×88; null Tiny steps#7 428×126→428×88|shot=dark-bigtext-thinking-size-change-2.png
+BUGHUNT|FAIL|size-change|dark-bigtext · thinking|after turning the phone and back 41 things changed size: null Tiny steps#4 428×126→428×88; null Tiny steps#5 428×126→428×88; null Tiny steps#6 428×126→428×88; null Tiny steps#7 428×126→428×88|shot=dark-bigtext-thinking-size-change-3.png
 BUGHUNT|CRAWL|dark-bigtext|collage
 BUGHUNT|CRAWL|dark-bigtext|billsplit
 BUGHUNT|CRAWL|dark-bigtext|fixit
 BUGHUNT|CRAWL|dark-bigtext|invoice
+BUGHUNT|FAIL|size-change|dark-bigtext · invoice|after typing and closing the keyboard 87 things changed size: null Add a line#1 344×101→344×54; null #3 974×124→974×75; null Add a line#2 344×101→344×54; null #4 974×124→974×75|shot=dark-bigtext-invoice-size-change-4.png
+BUGHUNT|FAIL|size-change|dark-bigtext · invoice|after going to the background and back 74 things changed size: null #3 974×124→544×148; null #4 974×124→544×148; null #6 974×124→544×148; null #8 974×124→544×148|shot=dark-bigtext-invoice-size-change-5.png
+BUGHUNT|FAIL|size-change|dark-bigtext · invoice|after turning the phone and back 74 things changed size: null #3 974×124→544×148; null #4 974×124→544×148; null #6 974×124→544×148; null #8 974×124→544×148|shot=dark-bigtext-invoice-size-change-6.png
 BUGHUNT|CRAWL|dark-bigtext|storage
 BUGHUNT|CRAWL|dark-bigtext|beatreel
 BUGHUNT|CRAWL|dark-bigtext|texttools
+BUGHUNT|FAIL|size-change|dark-bigtext · texttools|after typing and closing the keyboard 24 things changed size: null #27 474×36→1080×2400; null #25 1080×2400→474×32; null #23 474×36→1080×2400; null #24 1080×2400→890×636|shot=dark-bigtext-texttools-size-change-7.png
+BUGHUNT|FAIL|size-change|dark-bigtext · texttools|after going to the background and back 48 things changed size: null UPPERCASE#2 507×126→507×6; null UPPERCASE#1 507×126→507×6; null UPPERCASE#4 507×126→507×6; null UPPERCASE#3 507×126→507×6|shot=dark-bigtext-texttools-size-change-8.png
+BUGHUNT|FAIL|size-change|dark-bigtext · texttools|after turning the phone and back 48 things changed size: null UPPERCASE#2 507×126→507×6; null UPPERCASE#1 507×126→507×6; null UPPERCASE#4 507×126→507×6; null UPPERCASE#3 507×126→507×6|shot=dark-bigtext-texttools-size-change-9.png
 BUGHUNT|CRAWL|dark-bigtext|more
 BUGHUNT|CRAWL|dark-bigtext|pdfprotect
 BUGHUNT|CRAWL|dark-bigtext|pdfannotate
@@ -155,11 +232,24 @@ BUGHUNT|CRAWL|dark-bigtext|audioclean
 BUGHUNT|CRAWL|dark-bigtext|soundboard
 BUGHUNT|CRAWL|dark-bigtext|sticker
 BUGHUNT|CRAWL|dark-bigtext|textstudio
+BUGHUNT|FAIL|size-change|dark-bigtext · textstudio|after typing and closing the keyboard 17 things changed size: null #27 974×143→1080×2400; null #25 1080×2400→253×148; null #26 253×148→974×143; null #23 974×143→1080×2400|shot=dark-bigtext-textstudio-size-change-10.png
+BUGHUNT|FAIL|size-change|dark-bigtext · textstudio|after going to the background and back 32 things changed size: null #3 974×143→253×148; null #4 974×143→253×148; null #6 974×143→253×148; null #8 974×143→253×148|shot=dark-bigtext-textstudio-size-change-11.png
+BUGHUNT|FAIL|size-change|dark-bigtext · textstudio|after turning the phone and back 32 things changed size: null #3 974×143→253×148; null #4 974×143→253×148; null #6 974×143→253×148; null #8 974×143→253×148|shot=dark-bigtext-textstudio-size-change-12.png
 BUGHUNT|CRAWL|dark-bigtext|seeread
+BUGHUNT|FAIL|size-change|dark-bigtext · seeread|after typing and closing the keyboard 46 things changed size: null #36 974×296→476×143; null #34 1080×2400→974×296; null #35 974×713→890×106; null #32 477×143→1080×2400|shot=dark-bigtext-seeread-size-change-13.png
+BUGHUNT|FAIL|size-change|dark-bigtext · seeread|after going to the background and back 53 things changed size: null #36 974×296→476×143; null #34 1080×2400→974×296; null #35 974×713→890×106; null #32 477×143→1080×2400|shot=dark-bigtext-seeread-size-change-14.png
+BUGHUNT|FAIL|size-change|dark-bigtext · seeread|after turning the phone and back 53 things changed size: null #36 974×296→476×143; null #34 1080×2400→974×296; null #35 974×713→890×106; null #32 477×143→1080×2400|shot=dark-bigtext-seeread-size-change-15.png
 BUGHUNT|CRAWL|dark-bigtext|daydiary
 BUGHUNT|CRAWL|dark-bigtext|translate
+BUGHUNT|FAIL|size-change|dark-bigtext · translate|after typing and closing the keyboard 38 things changed size: null #36 974×143→414×148; null #37 414×148→1080×2400; null #34 125×126→890×318; null #35 424×232→974×143|shot=dark-bigtext-translate-size-change-16.png
+BUGHUNT|FAIL|size-change|dark-bigtext · translate|after going to the background and back 48 things changed size: null #36 974×143→125×126; null #37 414×148→424×232; null #3 974×143→105×105; null #34 125×126→1080×2400|shot=dark-bigtext-translate-size-change-17.png
+BUGHUNT|FAIL|size-change|dark-bigtext · translate|after turning the phone and back 48 things changed size: null #36 974×143→125×126; null #37 414×148→424×232; null #3 974×143→105×105; null #34 125×126→1080×2400|shot=dark-bigtext-translate-size-change-18.png
 BUGHUNT|CRAWL|dark-bigtext|pricecheck
+BUGHUNT|FAIL|size-change|dark-bigtext · pricecheck|after typing and closing the keyboard 25 things changed size: null Name (optional)#1 571×106→504×91; null Name (optional)#2 571×106→504×91; null Name (optional)#5 571×106→504×91; null Name (optional)#7 571×106→504×91|shot=dark-bigtext-pricecheck-size-change-19.png
+BUGHUNT|FAIL|size-change|dark-bigtext · pricecheck|after going to the background and back 37 things changed size: null Name (optional)#1 571×106→504×91; null Name (optional)#2 571×106→504×91; null Name (optional)#3 571×106→504×91; null Name (optional)#4 571×106→504×91|shot=dark-bigtext-pricecheck-size-change-20.png
+BUGHUNT|FAIL|size-change|dark-bigtext · pricecheck|after turning the phone and back 37 things changed size: null Name (optional)#1 571×106→504×91; null Name (optional)#2 571×106→504×91; null Name (optional)#3 571×106→504×91; null Name (optional)#4 571×106→504×91|shot=dark-bigtext-pricecheck-size-change-21.png
 BUGHUNT|CRAWL|dark-bigtext|rest
+BUGHUNT|FAIL lines expected:<0> but was:<21>
 BUGHUNT|CRAWL|dark-bigtext|docs
 BUGHUNT|CRAWL|dark-bigtext|converter
 BUGHUNT|CRAWL|dark-bigtext|network
@@ -180,18 +270,30 @@ BUGHUNT|CRAWL|dark-bigtext|audiocompress
 BUGHUNT|CRAWL|dark-bigtext|meetingnotes
 BUGHUNT|CRAWL|dark-bigtext|menu
 BUGHUNT|CRAWL|dark-bigtext|planner
+BUGHUNT|FAIL|size-change|dark-bigtext · planner|after going to the background and back 15 things changed size: null ✓ A whiteboard of to-do lists — tic 910×273→910×261; null ✓ A whiteboard of to-do lists — tic 910×273→910×261; null ✓ A whiteboard of to-do lists — tic 910×273→910×261; null ✓ A whiteboard of to-do lists — tic 910×273→910×261|shot=dark-bigtext-planner-size-change-1.png
+BUGHUNT|FAIL|size-change|dark-bigtext · planner|after turning the phone and back 15 things changed size: null ✓ A whiteboard of to-do lists — tic 910×273→910×261; null ✓ A whiteboard of to-do lists — tic 910×273→910×261; null ✓ A whiteboard of to-do lists — tic 910×273→910×261; null ✓ A whiteboard of to-do lists — tic 910×273→910×261|shot=dark-bigtext-planner-size-change-2.png
 BUGHUNT|CRAWL|dark-bigtext|measure
 BUGHUNT|CRAWL|dark-bigtext|scancsv
 BUGHUNT|CRAWL|dark-bigtext|lens
+BUGHUNT|FAIL|size-change|dark-bigtext · lens|after typing and closing the keyboard 35 things changed size: null #32 1080×2400→974×296; null #33 974×296→890×106; null #30 477×143→1080×2400; null #29 476×232→477×143|shot=dark-bigtext-lens-size-change-3.png
+BUGHUNT|FAIL|size-change|dark-bigtext · lens|after going to the background and back 42 things changed size: null #32 1080×2400→974×296; null #33 974×296→890×106; null #30 477×143→1080×2400; null #29 476×232→477×143|shot=dark-bigtext-lens-size-change-4.png
+BUGHUNT|FAIL|size-change|dark-bigtext · lens|after turning the phone and back 42 things changed size: null #32 1080×2400→974×296; null #33 974×296→890×106; null #30 477×143→1080×2400; null #29 476×232→477×143|shot=dark-bigtext-lens-size-change-5.png
 BUGHUNT|CRAWL|dark-bigtext|stitch
+BUGHUNT|FAIL lines expected:<0> but was:<5>
 BUGHUNT|CRAWL|dark-bigtext|scansort
 BUGHUNT|CRAWL|dark-bigtext|instruments
 BUGHUNT|CRAWL|dark-bigtext|codes
 BUGHUNT|FAIL|size-change|dark-bigtext · codes|after turning the phone and back 13 things changed size: null #19 974×122→1080×2400; null #16 974×122→974×1299; null #17 1080×2400→974×122; null #12 1080×2400→974×1299|shot=dark-bigtext-codes-size-change-1.png
 BUGHUNT|CRAWL|dark-bigtext|memory
+BUGHUNT|FAIL|size-change|dark-bigtext · memory|after typing and closing the keyboard 13 things changed size: null #19 332×137→542×106; null #15 1080×2400→542×106; null #12 1080×2400→332×137; null #13 332×137→1080×2400|shot=dark-bigtext-memory-size-change-2.png
+BUGHUNT|FAIL|size-change|dark-bigtext · memory|after going to the background and back 20 things changed size: null #19 332×137→542×106; null #15 1080×2400→542×106; null #12 1080×2400→332×137; null #13 332×137→1080×2400|shot=dark-bigtext-memory-size-change-3.png
+BUGHUNT|FAIL|size-change|dark-bigtext · memory|after turning the phone and back 20 things changed size: null #19 332×137→542×106; null #15 1080×2400→542×106; null #12 1080×2400→332×137; null #13 332×137→1080×2400|shot=dark-bigtext-memory-size-change-4.png
 BUGHUNT|CRAWL|dark-bigtext|faceemoji
 BUGHUNT|CRAWL|dark-bigtext|parksign
 BUGHUNT|CRAWL|dark-bigtext|terms
+BUGHUNT|FAIL|size-change|dark-bigtext · terms|after typing and closing the keyboard 41 things changed size: null #34 476×143→1080×2400; null #35 477×140→890×424; null #32 1080×2400→477×140; null #33 289×137→1080×2400|shot=dark-bigtext-terms-size-change-5.png
+BUGHUNT|FAIL|size-change|dark-bigtext · terms|after going to the background and back 60 things changed size: null #3 476×143→289×137; null #4 476×143→289×137; null #9 477×140→289×137; null #5 477×140→289×137|shot=dark-bigtext-terms-size-change-6.png
+BUGHUNT|FAIL|size-change|dark-bigtext · terms|after turning the phone and back 60 things changed size: null #3 476×143→289×137; null #4 476×143→289×137; null #9 477×140→289×137; null #5 477×140→289×137|shot=dark-bigtext-terms-size-change-7.png
 BUGHUNT|CRAWL|dark-bigtext|shrinkphotos
 BUGHUNT|CRAWL|dark-bigtext|gifmaker
 BUGHUNT|CRAWL|dark-bigtext|funny
@@ -200,13 +302,21 @@ BUGHUNT|CRAWL|dark-bigtext|pdfpages
 BUGHUNT|CRAWL|dark-bigtext|pdfform
 BUGHUNT|CRAWL|dark-bigtext|fitit
 BUGHUNT|CRAWL|dark-bigtext|mileage
+BUGHUNT|FAIL|size-change|dark-bigtext · mileage|after typing and closing the keyboard 31 things changed size: null Your own rate#8 337×212→337×182; null Your own rate#9 337×212→337×182; null Your own rate#6 337×212→337×182; null Your own rate#7 337×212→337×182|shot=dark-bigtext-mileage-size-change-8.png
+BUGHUNT|FAIL|size-change|dark-bigtext · mileage|after going to the background and back 38 things changed size: null Your own rate#8 337×212→337×182; null Your own rate#9 337×212→337×182; null Your own rate#6 337×212→337×182; null Your own rate#7 337×212→337×182|shot=dark-bigtext-mileage-size-change-9.png
+BUGHUNT|FAIL|size-change|dark-bigtext · mileage|after turning the phone and back 38 things changed size: null Your own rate#8 337×212→337×182; null Your own rate#9 337×212→337×182; null Your own rate#6 337×212→337×182; null Your own rate#7 337×212→337×182|shot=dark-bigtext-mileage-size-change-10.png
 BUGHUNT|CRAWL|dark-bigtext|ringtone
 BUGHUNT|CRAWL|dark-bigtext|audioconvert
 BUGHUNT|CRAWL|dark-bigtext|speechnotes
 BUGHUNT|CRAWL|dark-bigtext|contacts
+BUGHUNT|FAIL|size-change|dark-bigtext · contacts|after typing and closing the keyboard 80 things changed size: null #36 477×220→477×3; null #37 476×147→1080×2400; null #34 974×443→477×220; null #35 476×220→476×3|shot=dark-bigtext-contacts-size-change-11.png
+BUGHUNT|FAIL|size-change|dark-bigtext · contacts|after going to the background and back 51 things changed size: null #27 477×220→974×443; null #28 476×147→890×106; null #25 974×443→1080×2400; null #26 476×220→1080×2400|shot=dark-bigtext-contacts-size-change-12.png
+BUGHUNT|FAIL|size-change|dark-bigtext · contacts|after turning the phone and back 51 things changed size: null #27 477×220→974×443; null #28 476×147→890×106; null #25 974×443→1080×2400; null #26 476×220→1080×2400|shot=dark-bigtext-contacts-size-change-13.png
 BUGHUNT|CRAWL|dark-bigtext|untangle
+BUGHUNT|FAIL|size-change|dark-bigtext · untangle|after going to the background and back 33 things changed size: null #1 974×143→974×121; null #2 974×143→974×121; null #3 974×143→974×121; null #4 974×143→974×121|shot=dark-bigtext-untangle-size-change-14.png
+BUGHUNT|FAIL|size-change|dark-bigtext · untangle|after turning the phone and back 33 things changed size: null #1 974×143→974×121; null #2 974×143→974×121; null #3 974×143→974×121; null #4 974×143→974×121|shot=dark-bigtext-untangle-size-change-15.png
 BUGHUNT|CRAWL|dark-bigtext|video
 BUGHUNT|CRAWL|dark-bigtext|receipts
 BUGHUNT|CRAWL|dark-bigtext|identify
 BUGHUNT|CRAWL|dark-bigtext|colorvision
-BUGHUNT|FAIL lines expected:<0> but was:<1>
+BUGHUNT|FAIL lines expected:<0> but was:<15>
