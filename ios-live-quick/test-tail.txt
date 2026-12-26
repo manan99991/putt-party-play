@@ -1,6 +1,40 @@
-Command line invocation:
-    /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun DD/Build/Products/HandyTools_iphonesimulator27.3-arm64-x86_64.xctestrun -destination id=60A4A74A-640F-4600-ABC5-2D85354622DE "-only-testing:HandyToolsTests" -resultBundlePath TestResults.xcresult
-
-Writing result bundle at path:
-	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults.xcresult
-
+ENTRY|pdfpages|pdf|damaged|PASS|0.115|
+2026-12-25 20:12:01.041878-0600 HandyTools[53356:2602170] [API] cannot add handler to 0 from 0 - dropping
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+2026-12-25 20:12:04.178187-0600 HandyTools[53356:2602170] [API] cannot add handler to 0 from 0 - dropping
+ENTRY|pdfconvert|pdf|good|PASS|0.276|
+2026-12-25 20:12:05.001983-0600 HandyTools[53356:2602170] [API] cannot add handler to 0 from 0 - dropping
+ENTRY|pdfconvert|pdf|damaged|PASS|0.114|
+2026-12-25 20:12:05.915543-0600 HandyTools[53356:2602170] [API] cannot add handler to 0 from 0 - dropping
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+2026-12-25 20:12:08.922557-0600 HandyTools[53356:2602170] [API] cannot add handler to 0 from 0 - dropping
+ENTRY|pdfsearchable|pdf|good|PASS|0.194|
+2026-12-25 20:12:09.817437-0600 HandyTools[53356:2602170] [API] cannot add handler to 0 from 0 - dropping
+ENTRY|pdfsearchable|pdf|damaged|PASS|0.092|
+2026-12-25 20:12:10.749645-0600 HandyTools[53356:2602170] [API] cannot add handler to 0 from 0 - dropping
+2026-12-25 20:12:10.757793-0600 HandyTools[53356:2602170] [API] cannot add handler to 0 from 0 - dropping
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+2026-12-25 20:12:13.751644-0600 HandyTools[53356:2602170] [API] cannot add handler to 0 from 0 - dropping
+2026-12-25 20:12:13.760984-0600 HandyTools[53356:2602170] [API] cannot add handler to 0 from 0 - dropping
+ENTRY|pdfprotect|pdf|good|PASS|0.371|
+2026-12-25 20:12:14.611856-0600 HandyTools[53356:2602170] [API] cannot add handler to 0 from 0 - dropping
+2026-12-25 20:12:14.612746-0600 HandyTools[53356:2602170] [API] cannot add handler to 0 from 0 - dropping
+ENTRY|pdfprotect|pdf|damaged|PASS|0.094|
+2026-12-25 20:12:15.543368-0600 HandyTools[53356:2602170] [API] cannot add handler to 0 from 0 - dropping
+2026-12-25 20:12:18.488249-0600 HandyTools[53356:2602170] [API] cannot add handler to 0 from 0 - dropping
+ENTRY|fitit|pdf|good|PASS|0.227|
+2026-12-25 20:12:19.388288-0600 HandyTools[53356:2602170] [API] cannot add handler to 0 from 0 - dropping
+ENTRY|fitit|pdf|damaged|PASS|0.227|
+2026-12-25 20:12:20.274284-0600 HandyTools[53356:2602170] [API] cannot add handler to 0 from 0 - dropping
+2026-12-25 20:12:20.280157-0600 HandyTools[53356:2602170] [API] cannot add handler to 0 from 0 - dropping
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
