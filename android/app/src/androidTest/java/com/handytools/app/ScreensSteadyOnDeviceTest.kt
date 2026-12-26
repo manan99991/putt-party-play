@@ -37,6 +37,8 @@ class ScreensSteadyOnDeviceTest {
         val seen = HashMap<String, Int>(); val out = HashMap<String, Pair<Int, Int>>()
         for (o in device.findObjects(By.pkg(ctx.packageName)).flatMap { all(it) }) runCatching {
             val b = o.visibleBounds; if (b.width() < 2 || b.height() < 2) return@runCatching
+            // The window's own full-screen layers come and go while a page is rebuilt (dark mode, a new task): not the page.
+            if (b.width() >= device.displayWidth && b.height() >= device.displayHeight - 4) return@runCatching
             val k = "${o.className}|${o.resourceName}|${(o.text ?: o.contentDescription ?: "").take(40)}"; val n = seen.merge(k, 1, Int::plus)!!
             out["$k#$n"] = b.width() to b.height()
         }
@@ -71,6 +73,7 @@ class ScreensSteadyOnDeviceTest {
     @Test fun sizesStayPut() = sizes("light")
     @Test fun sizesStayPutDarkBiggestText() {
         sh("cmd uimode night yes"); sh("settings put system font_scale 2.0"); Thread.sleep(2_000)
+        open("home"); Thread.sleep(3_000)   // let the switch to dark and big text settle before the first page is measured
         try { sizes("dark-bigtext") } finally { sh("cmd uimode night no"); sh("settings put system font_scale 1.0") }
     }
 
@@ -79,12 +82,14 @@ class ScreensSteadyOnDeviceTest {
         private val main = Handler(Looper.getMainLooper()); @Volatile private var beat = System.nanoTime(); @Volatile var on = true
         var longest = 0L; var stack = ""
         private val ping = Runnable { beat = System.nanoTime() }
+        var route = ""
         val t = Thread {
             var caught = false
             while (on) {
                 main.post(ping); Thread.sleep(50)
                 val held = (System.nanoTime() - beat) / 1_000_000
                 if (held > 700 && !caught) { caught = true; stack = Looper.getMainLooper().thread.stackTrace.take(40).joinToString(" < ") { "${it.className.substringAfterLast('.')}.${it.methodName}:${it.lineNumber}" } }
+                if (caught && held in 701..799) android.util.Log.i("NEWWORK", "NEWWORK|steady|HOLD $route: $stack")   // written at once: an ANR may end the test
                 if (held < 200) caught = false
                 if (held > longest) { longest = held; if (held > 700 && stack.isEmpty()) stack = Looper.getMainLooper().thread.stackTrace.take(40).joinToString(" < ") { "${it.className.substringAfterLast('.')}.${it.methodName}:${it.lineNumber}" } }
             }
@@ -96,7 +101,7 @@ class ScreensSteadyOnDeviceTest {
         val bad = ArrayList<String>()
         for (r in listOf("audiotags", "accident", "audiolab", "animate", "audioclean", "audiocompress", "audioconvert", "audioedit", "audiomix", "audiostudio")) {
             open(r); Shots.save("freeze-$r-0")
-            val w = Watch()
+            val w = Watch().also { it.route = r }
             for (seed in listOf(11, 23)) {
                 sh("monkey -p ${ctx.packageName} --throttle 120 --pct-syskeys 0 --pct-appswitch 0 --ignore-security-exceptions -s $seed 350")
                 if (device.currentPackageName != ctx.packageName) open(r)

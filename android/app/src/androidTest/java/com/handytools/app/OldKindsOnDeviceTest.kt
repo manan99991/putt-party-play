@@ -79,14 +79,16 @@ class OldKindsOnDeviceTest {
             val u = uri(name)
             ctx.startActivity(Intent(Intent.ACTION_VIEW).setDataAndType(u, type).setPackage(ctx.packageName)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_GRANT_READ_URI_PERMISSION))
-            device.waitForIdle(8_000); Thread.sleep(3_000)
+            device.waitForIdle(8_000)
+            device.wait(androidx.test.uiautomator.Until.hasObject(By.pkg(ctx.packageName).text(java.util.regex.Pattern.compile(".*\\Q${name}\\E.*"))), 12_000); Thread.sleep(1_000)
             val texts = device.findObjects(By.pkg(ctx.packageName)).flatMap { all(it) }.mapNotNull { runCatching { it.text ?: it.contentDescription }.getOrNull() }.filter { it.isNotBlank() }
             Shots.save("oldkinds-" + name.replace('.', '-'))
             log("$name page: " + texts.take(14).joinToString(" | ").take(400))
             texts.firstOrNull { damaged.containsMatchIn(it) }?.let { bad += "$name says “$it”" }
             texts.firstOrNull { Regex("""(?:\b[0-9A-Fa-f]{2}\s){6,}""").containsMatchIn(it) }?.let { bad += "$name shows bytes: $it" }
             if (texts.any { it in DamagedFile.KINDS } && texts.none { it.contains("Open with another app") }) bad += "$name: a kind it can't play with no way on"
-            device.pressHome()
+            // Not Home between files: Android won't let a test start Tenzy again from behind the home screen.
+            if (texts.none { name in it }) bad += "$name: its page didn't open"
         }
         assertEquals(emptyList<String>(), bad)
     }
