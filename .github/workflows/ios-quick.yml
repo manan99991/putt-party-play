@@ -13,6 +13,16 @@ jobs:
     timeout-minutes: 230
     defaults: { run: { working-directory: ios } }
     steps:
+      # 26 Dec: checkout stopped with "Path '…' not uptodate; will not remove" — another branch's run left changed files in this
+      # repo's own checkout folder on the mini. That folder is ours alone: put it back to clean before checking out.
+      - name: Our checkout folder starts clean
+        working-directory: /
+        run: |
+          cd "$GITHUB_WORKSPACE" 2>/dev/null || exit 0
+          git rev-parse --git-dir >/dev/null 2>&1 || exit 0
+          git sparse-checkout disable 2>/dev/null || true
+          git reset -q --hard 2>/dev/null || true; git clean -ffdq -e DD 2>/dev/null || true
+          echo "checkout folder: $(git status --short 2>/dev/null | wc -l | tr -d ' ') changed files left"
       - uses: actions/checkout@v4
         with: { fetch-depth: 1 }
       - name: Room for it on this Mac?
