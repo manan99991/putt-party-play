@@ -45,7 +45,7 @@ jobs:
           PKG="$HOME/Documents/zzzwarm/zz-app.tgz"; [ -f "$PKG" ] || fail "missing $PKG"
           mkdir -p "$W/src" && tar -xzf "$PKG" -C "$W/src" && cd "$W/src" || fail "unpack"
           grep -o 'window.ZZ_APP={[^<]*' www/index.html | head -c 200; echo
-          grep -q '^commit 5078657a050c5fd03abb2bace796d1a9df1745cf$' www/built-from.txt && echo "source commit as expected" || fail "the pack is not the version that passed the phone check"
+          grep -q '^commit 70de08807601b7a72ab74bb2750d06dce06c9f71$' www/built-from.txt && echo "source commit as expected" || fail "the pack is not the version that passed the phone check"
           step "npm ci + cap sync ios"
           npm ci --no-audit --no-fund > "$W/npm.log" 2>&1 || { tail -30 "$W/npm.log"; fail "npm ci"; }
           npx cap sync ios 2>&1 | tail -15 || fail "cap sync"
