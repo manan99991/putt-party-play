@@ -6,7 +6,7 @@ List built from the common-extension lists at fileinfo.com (Common File Types), 
 D = done (real preview from the bytes, the right tools, a sensible conversion). P = partial (real preview or plain sentence, but no conversion or no rich view yet). M = missing (only the plain "can't show this yet" page with Open with and Ask us to support this). Never a hex dump on any of them.
 
 **93 kinds.** Before (26 Dec): iPhone 82 done / 6 partial / 5 missing; Android 67 done / 15 partial / 11 missing.  
-After formats-100: iPhone 86 done / 6 partial / 1 missing; Android 77 done / 10 partial / 6 missing.
+After formats-100: iPhone 86 done / 6 partial / 1 missing; Android 85 done / 6 partial / 2 missing.
 
 | Kind | Group | Open / preview | Convert to | Tools | iPhone before | iPhone now | Android before | Android now |
 |---|---|---|---|---|---|---|---|---|
@@ -25,9 +25,9 @@ After formats-100: iPhone 86 done / 6 partial / 1 missing; Android 77 done / 10 
 | md | Documents | Text view | PDF | Text tools | D | D | D | D |
 | csv | Documents | Table | XLSX, PDF | Sheet tools | D | D | D | D |
 | tsv | Documents | Table | CSV, XLSX | Sheet tools | D | D | D | D |
-| pages | Documents | QuickLook / preview picture | PDF | - | D | D | P | P |
-| numbers | Documents | QuickLook / preview picture | PDF | - | D | D | P | P |
-| key | Documents | QuickLook / preview picture | PDF | - | D | D | P | P |
+| pages | Documents | QuickLook / its words (IWA) | PDF | - | D | D | P | D |
+| numbers | Documents | QuickLook / its words (IWA) | PDF | - | D | D | P | D |
+| key | Documents | QuickLook / its words (IWA) | PDF | - | D | D | P | D |
 | epub | Documents | Book reader | text | Reader | D | D | D | D |
 | mobi | Documents | Book reader | text | Reader | D | D | D | D |
 | azw3 | Documents | Book reader (no DRM) | text | Reader | D | D | D | D |
@@ -77,13 +77,13 @@ After formats-100: iPhone 86 done / 6 partial / 1 missing; Android 77 done / 10 
 | mpg/vob | Video | Converted to MP4 | MP4 | Video tools | D | D | D | D |
 | ts/m2ts | Video | Converted to MP4 | MP4 | Video tools | D | D | D | D |
 | zip | Archives | File list, each opens | - | Unzip | D | D | D | D |
-| rar | Archives | File list (iOS) / plain sentence | unzip | Unzip | D | D | M | M |
+| rar | Archives | File list, each opens (RAR 4 and 5) | unzip | Unzip | D | D | M | D |
 | 7z | Archives | File list, each opens | unzip | Unzip | D | D | D | D |
 | tar | Archives | File list | unzip | Unzip | D | D | D | D |
 | gz | Archives | File list / the file inside | unzip | Unzip | D | D | D | D |
-| bz2 | Archives | The file inside (iOS) / sentence | unzip | Unzip | D | D | M | M |
-| xz | Archives | The file inside (iOS) / sentence | unzip | Unzip | D | D | M | M |
-| iso | Archives | Disc file list | - | - | M | D | M | P |
+| bz2 | Archives | The file inside / TAR list | unzip | Unzip | D | D | M | D |
+| xz | Archives | The file inside / TAR list | unzip | Unzip | D | D | M | D |
+| iso | Archives | Disc file list, each opens | - | - | M | D | M | D |
 | dmg | Archives | Plain sentence + Open with | - | - | M | M | M | M |
 | json | Data/web | Pretty text | CSV | Text tools | D | D | D | D |
 | xml | Data/web | Text | - | Text tools | D | D | D | D |
@@ -92,7 +92,7 @@ After formats-100: iPhone 86 done / 6 partial / 1 missing; Android 77 done / 10 
 | ics | Data/web | Events as cards | Add to Calendar | - | D | D | P | D |
 | vcf | Data/web | Contacts as cards | Add to Contacts | - | D | D | P | D |
 | eml | Data/web | Readable mail | PDF, text | Text tools | D | D | P | D |
-| msg | Data/web | Readable mail (iOS) / name only | text | - | D | D | M | M |
+| msg | Data/web | Readable mail | text | - | D | D | M | D |
 | srt/vtt | Data/web | Subtitle lines with times | text | Text tools | P | P | P | D |
 | kml/gpx | Data/web | Places + track length | Show on the map | - | P | P | P | D |
 | sqlite | Data/web | Tables | CSV | - | D | D | D | D |
@@ -105,11 +105,9 @@ After formats-100: iPhone 86 done / 6 partial / 1 missing; Android 77 done / 10 
 | ipa | Apps | Listed (describe only) | - | - | D | D | P | P |
 
 ## Still to do
-- RAR, BZ2, XZ on Android: unpack in Tenzy (iPhone already does). Needs a small Java/Kotlin reader (RAR5 is licence-restricted: use the free unrar-free/junrar only for RAR4, or Open with).
 - DMG on both: Apple's disk image needs Apple's tools; stays a plain sentence + Open with.
 - JPEG XL on Android: no decoder in Android; stays a plain sentence until a small LGPL/BSD decoder is worth its size.
-- ISO on Android lists files but doesn't open them one by one yet.
-- msg (Outlook) on Android, pptx slide pictures, iWork bodies (Apple-private format; the preview picture inside is shown).
+- Numbers shows its cell words as lines, not a real grid (the IWA cell tables need a full TST reader). pptx slide pictures.
 - AMR on iPhone 17+ plays only through the converter path.
 
 ## Samples and tests
