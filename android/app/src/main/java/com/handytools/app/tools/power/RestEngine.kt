@@ -248,7 +248,7 @@ object NightRecorder {
     private fun save(ctx: Context, list: List<Event>) {
         val a = JSONArray()
         list.forEach { a.put(JSONObject().put("id", it.id).put("date", it.millis).put("seconds", it.seconds).put("peakDB", it.peakDB).put("file", it.file)) }
-        runCatching { index(ctx).writeText(a.toString()) }
+        runCatching { com.handytools.app.data.SafeStore.write(index(ctx), a.toString()) }
         events.value = list
     }
 

@@ -493,7 +493,7 @@ extension ContactBook {
 enum ContactTags {
     private static let key = "contacts.tags"
     static func load() -> [String: Set<ContactBook.Tag>] {
-        guard let d = UserDefaults.standard.data(forKey: key), let m = try? JSONDecoder().decode([String: Set<ContactBook.Tag>].self, from: d) else { return [:] }
+        guard let d = UserDefaults.standard.data(forKey: key), let m = try? SafeList.decodeMap([String: Set<ContactBook.Tag>].self, from: d) else { return [:] }
         return m
     }
     static func save(_ m: [String: Set<ContactBook.Tag>]) {

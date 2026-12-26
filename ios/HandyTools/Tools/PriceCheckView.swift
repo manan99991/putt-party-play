@@ -195,7 +195,7 @@ private struct CartPanel: View {
                 }
             }
         }
-        .onAppear { if !loaded { loaded = true; if let was = try? JSONDecoder().decode([PriceMath.CartLine].self, from: kept), !was.isEmpty { lines = was } } }
+        .onAppear { if !loaded { loaded = true; if let was = try? SafeList.decode([PriceMath.CartLine].self, from: kept), !was.isEmpty { lines = was } } }
         .onChange(of: lines) { _, now in kept = (try? JSONEncoder().encode(now)) ?? Data() }
     }
 }

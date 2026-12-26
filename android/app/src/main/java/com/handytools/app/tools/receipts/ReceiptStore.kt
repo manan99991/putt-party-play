@@ -51,7 +51,7 @@ object ReceiptStore {
                 put("rawText", r.rawText); put("items", JSONArray(r.items)); r.returnDays?.let { put("returnDays", it) }; put("addedMs", r.addedMs)
             })
         }
-        try { file(ctx).writeText(arr.toString()) } catch (_: Exception) {}
+        try { com.handytools.app.data.SafeStore.write(file(ctx), arr.toString()) } catch (_: Exception) {}
         ReceiptAlerts.arm(ctx)
     }
 }

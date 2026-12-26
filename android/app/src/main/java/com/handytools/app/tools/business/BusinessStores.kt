@@ -29,7 +29,7 @@ object MileageStore {
         val a = JSONArray()
         trips.forEach { t -> a.put(JSONObject().put("id", t.id).put("date", t.date).put("from", t.from).put("to", t.to).put("why", t.why)
             .put("miles", t.miles).put("roundTrip", t.roundTrip).put("purpose", t.purpose.name)) }
-        runCatching { file(ctx).writeText(a.toString()) }
+        runCatching { com.handytools.app.data.SafeStore.write(file(ctx), a.toString()) }
     }
 
     fun add(ctx: Context, t: Mileage.Trip) = save(ctx, (load(ctx) + t).sortedByDescending { it.date })
@@ -61,7 +61,7 @@ object PriceListStore {
     fun save(ctx: Context, items: List<PriceList.Item>) {
         val a = JSONArray()
         items.forEach { i -> a.put(JSONObject().put("id", i.id).put("name", i.name).put("price", i.price).put("unit", i.unit)) }
-        runCatching { file(ctx).writeText(a.toString()) }
+        runCatching { com.handytools.app.data.SafeStore.write(file(ctx), a.toString()) }
     }
 
     fun remove(ctx: Context, i: PriceList.Item) {

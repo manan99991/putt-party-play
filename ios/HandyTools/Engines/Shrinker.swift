@@ -104,7 +104,7 @@ enum Shrinker {
         return d.appendingPathComponent("shrink-scan-\(m.rawValue).json")
     }
     private static func loadCache(_ m: Media) -> [String: Int] {
-        guard let d = try? Data(contentsOf: cacheURL(m)), let c = try? JSONDecoder().decode([String: Int].self, from: d) else { return [:] }
+        guard let d = try? Data(contentsOf: cacheURL(m)), let c = try? SafeList.decodeMap([String: Int].self, from: d) else { return [:] }
         return c
     }
     private static func saveCache(_ m: Media, _ c: [String: Int]) {

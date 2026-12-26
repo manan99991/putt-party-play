@@ -69,7 +69,7 @@ struct OwnMix: Codable, Equatable, Identifiable {
     var id = UUID(); var code: String
     static let most = 9
     private static let key = "rest.own.mixes"
-    static func load(_ d: UserDefaults = .standard) -> [OwnMix] { d.data(forKey: key).flatMap { try? JSONDecoder().decode([OwnMix].self, from: $0) } ?? [] }
+    static func load(_ d: UserDefaults = .standard) -> [OwnMix] { d.data(forKey: key).flatMap { try? SafeList.decode([OwnMix].self, from: $0) } ?? [] }
     static func save(_ m: [OwnMix], _ d: UserDefaults = .standard) { if let x = try? JSONEncoder().encode(m) { d.set(x, forKey: key) } }
     /// nil when it's there already, empty, or there are nine.
     static func adding(_ code: String, to m: [OwnMix]) -> [OwnMix]? { code.isEmpty || m.count >= most || m.contains { $0.code == code } ? nil : m + [OwnMix(code: code)] }

@@ -60,7 +60,7 @@ object HomeInventory {
             put("id", i.id); put("room", i.room); put("name", i.name); i.value?.let { put("value", it) }
             put("photo", i.photo); put("serial", i.serial); put("added", i.added)
         }) }
-        runCatching { list(ctx).writeText(a.toString()) }
+        runCatching { com.handytools.app.data.SafeStore.write(list(ctx), a.toString()) }
     }
 
     fun store(ctx: Context, bmp: Bitmap): String? = runCatching {

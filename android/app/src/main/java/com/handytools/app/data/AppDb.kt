@@ -115,7 +115,7 @@ interface NoteDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun save(n: Note)
 }
 
-@Database(entities = [Clip::class, Alarm::class, NotifEntry::class, Note::class], version = 1, exportSchema = false)
+@Database(entities = [Clip::class, Alarm::class, NotifEntry::class, Note::class], version = 1, exportSchema = true)
 abstract class AppDb : RoomDatabase() {
     abstract fun clips(): ClipDao
     abstract fun alarms(): AlarmDao
@@ -125,9 +125,24 @@ abstract class AppDb : RoomDatabase() {
     companion object {
         @Volatile private var inst: AppDb? = null
         fun get(ctx: Context): AppDb = inst ?: synchronized(this) {
-            inst ?: Room.databaseBuilder(ctx.applicationContext, AppDb::class.java, "handytools.db")
-                .fallbackToDestructiveMigration()
-                .build().also { inst = it }
+            inst ?: run {
+                // 26 Dec owner rule: no saved thing is ever lost on an update. No destructive fallback: a schema change
+                // needs a written, tested Migration. A copy of the database is kept per app version (the last 3) first.
+                backup(ctx.applicationContext)
+                Room.databaseBuilder(ctx.applicationContext, AppDb::class.java, "handytools.db").build().also { inst = it }
+            }
+        }
+
+        private fun backup(ctx: Context) = runCatching {
+            val db = ctx.getDatabasePath("handytools.db"); if (!db.exists()) return@runCatching
+            val v = ctx.packageManager.getPackageInfo(ctx.packageName, 0).let { androidx.core.content.pm.PackageInfoCompat.getLongVersionCode(it) }
+            val dir = java.io.File(ctx.filesDir, "db-backup").apply { mkdirs() }
+            val mine = java.io.File(dir, "handytools-v$v.db")
+            if (!mine.exists()) {
+                for (ext in listOf("", "-wal", "-shm")) java.io.File(db.path + ext).takeIf { it.exists() }?.copyTo(java.io.File(mine.path + ext), overwrite = true)
+                (dir.listFiles() ?: emptyArray()).filter { it.name.endsWith(".db") }.sortedByDescending { it.lastModified() }.drop(3)
+                    .forEach { old -> listOf("", "-wal", "-shm").forEach { java.io.File(old.path + it).delete() } }
+            }
         }
     }
 }

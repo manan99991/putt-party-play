@@ -92,7 +92,7 @@ object InvoiceStore {
                 put("lines", JSONArray().apply { d.lines.forEach { l -> put(JSONObject().put("what", l.what).put("qty", l.qty).put("price", l.price)) } })
             })
         }
-        file(ctx).writeText(a.toString())
+        com.handytools.app.data.SafeStore.write(file(ctx), a.toString())
     }
 
     fun add(ctx: Context, d: InvoiceLogic.Doc) {

@@ -96,7 +96,7 @@ object MeasureStore {
         (0 until a.length()).map { a.getJSONObject(it).let { o -> Saved(o.getString("id"), o.getString("name"), o.getString("value"), o.optLong("date")) } }
     }.getOrDefault(emptyList())
     private fun store(ctx: Context, l: List<Saved>) = runCatching {
-        file(ctx).writeText(JSONArray().apply { l.forEach { put(JSONObject().put("id", it.id).put("name", it.name).put("value", it.value).put("date", it.date)) } }.toString())
+        com.handytools.app.data.SafeStore.write(file(ctx), JSONArray().apply { l.forEach { put(JSONObject().put("id", it.id).put("name", it.name).put("value", it.value).put("date", it.date)) } }.toString())
     }
     fun add(ctx: Context, name: String, value: String) {
         store(ctx, listOf(Saved(UUID.randomUUID().toString(), name.trim().ifEmpty { "Measurement" }, value, System.currentTimeMillis())) + load(ctx))

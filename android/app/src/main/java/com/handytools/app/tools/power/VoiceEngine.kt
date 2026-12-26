@@ -59,7 +59,7 @@ object VoiceNotes {
             arr.put(JSONObject().put("id", n.id).put("title", n.title).put("path", n.path)
                 .put("durationMs", n.durationMs).put("createdAt", n.createdAt).put("transcript", n.transcript))
         }
-        try { index(ctx).writeText(arr.toString()) } catch (_: Exception) {}
+        try { com.handytools.app.data.SafeStore.write(index(ctx), arr.toString()) } catch (_: Exception) {}
     }
 
     /** Copies [source] into the library and records it. Returns the new note. */

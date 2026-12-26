@@ -68,7 +68,7 @@ object RunHistory {
 
     private fun save(ctx: Context, items: List<HistoryItem>) {
         runCatching {
-            index(ctx).writeText(JSONArray().also { a ->
+            com.handytools.app.data.SafeStore.write(index(ctx), JSONArray().also { a ->
                 items.forEach { i -> a.put(JSONObject().put("id", i.id).put("tool", i.tool).put("when", i.whenMs).put("files", JSONArray(i.files)).also { o -> i.text?.let { o.put("text", it) } }) }
             }.toString())
         }

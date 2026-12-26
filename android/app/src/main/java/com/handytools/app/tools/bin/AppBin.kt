@@ -129,6 +129,6 @@ object AppBin {
             a.put(JSONObject().put("id", e.id).put("kind", e.kind).put("title", e.title).put("date", e.date).put("store", e.store)
                 .put("idKey", e.idKey).put("item", e.item).put("files", JSONObject(e.files as Map<*, *>)))
         }
-        runCatching { index(ctx).writeText(a.toString()) }
+        runCatching { com.handytools.app.data.SafeStore.write(index(ctx), a.toString()) }
     }
 }

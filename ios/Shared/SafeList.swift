@@ -16,6 +16,13 @@ enum SafeList {
         return try JSONDecoder().decode([Maybe<T>].self, from: data).compactMap(\.value)
     }
 
+    /// The same for a saved dictionary (26 Dec): each value read on its own, the file as it was put aside first.
+    static func decodeMap<V: Decodable>(_ type: [String: V].Type, from data: Data, aside: URL? = asideFolder) throws -> [String: V] {
+        if let all = try? JSONDecoder().decode(type, from: data) { return all }
+        if let aside { putAside(data, name: "map-" + String(describing: V.self), in: aside) }
+        return try JSONDecoder().decode([String: Maybe<V>].self, from: data).compactMapValues(\.value)
+    }
+
     static var asideFolder: URL? {
         FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first?.appendingPathComponent("Unreadable", isDirectory: true)
     }

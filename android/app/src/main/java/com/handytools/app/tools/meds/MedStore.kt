@@ -33,7 +33,7 @@ object MedStore {
         val o = JSONObject().put("meds", MedCodec.toJson(meds, keepIds = true)).put("log", JSONArray().apply {
             log.filter { it.scheduled >= cutoff }.forEach { put(JSONObject().put("med", it.medId).put("at", it.scheduled).apply { it.taken?.let { t -> put("taken", t) } }) }
         })
-        file(ctx).writeText(o.toString())
+        com.handytools.app.data.SafeStore.write(file(ctx), o.toString())
         MedAlarms.sync(ctx)
     }
 

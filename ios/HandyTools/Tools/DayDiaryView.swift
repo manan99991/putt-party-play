@@ -376,6 +376,7 @@ struct DiaryReviewGate<Destination: View>: View {
 struct DiaryCalendarView: View {
     @State private var month: Date = Date()
     @State private var days: [String: DayDiary.Day] = [:]
+    @State private var locked: [String] = []
     @State private var picked: DayDiary.Day?
     @State private var showMonthReview = false
     @State private var insight: DayDiary.Insight?
@@ -403,6 +404,12 @@ struct DiaryCalendarView: View {
                     HStack(spacing: 6) {
                         ForEach(0..<7, id: \.self) { i in cell(week[i], c) }
                     }
+                }
+                if !locked.isEmpty {
+                    // 26 Dec: honest, and nothing is removed. The days stay on the phone in case their key comes back.
+                    Text(LF("%d earlier days are still on this phone but locked with an older key. They are kept, not deleted.", locked.count))
+                        .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("diary-locked")
                 }
                 let t = DayDiary.tally(Array(days.values))
                 VStack(spacing: HandySpacing.s8) {
@@ -450,6 +457,7 @@ struct DiaryCalendarView: View {
         }
         .onAppear(perform: load)
         // The look-back insight decrypts every logged day, so it's computed off the main thread (never freeze).
+        .task { let l = await Task.detached { DiaryStore.shared.recoverOldDays(); return DiaryStore.shared.lockedDays() }.value; locked = l; load() }
         .task { if insight == nil { let all = await Task.detached { DiaryStore.shared.allDays() }.value; insight = DayDiary.insight(all); together = DayDiary.together(all); whole = all.isEmpty ? "" : DayDiary.text(all) } }
         .sheet(item: Binding(get: { picked.map { DayBox(day: $0) } }, set: { picked = $0?.day })) { DiaryDayView(day: $0.day) }
     }

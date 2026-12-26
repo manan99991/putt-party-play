@@ -120,7 +120,7 @@ enum MedCare {
         let t = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard let r = t.range(of: sharePrefix) else { return nil }
         let b64 = t[r.upperBound...].prefix { !$0.isWhitespace }
-        guard let d = Data(base64Encoded: String(b64)), let meds = try? JSONDecoder().decode([Med].self, from: d), !meds.isEmpty, meds.count <= 40 else { return nil }
+        guard let d = Data(base64Encoded: String(b64)), let meds = try? SafeList.decode([Med].self, from: d), !meds.isEmpty, meds.count <= 40 else { return nil }
         return meds.map { var m = $0; m.id = UUID(); return m }
     }
 

@@ -70,9 +70,39 @@ object DiaryStore {
     }
 
     private fun seal(ctx: Context, b: ByteArray): ByteArray { val c = Cipher.getInstance("AES/GCM/NoPadding"); c.init(Cipher.ENCRYPT_MODE, key(ctx)); return c.iv + c.doFinal(b) }
-    private fun open(ctx: Context, b: ByteArray): ByteArray? = runCatching {
-        val c = Cipher.getInstance("AES/GCM/NoPadding"); c.init(Cipher.DECRYPT_MODE, key(ctx), GCMParameterSpec(128, b.copyOfRange(0, 12))); c.doFinal(b, 12, b.size - 12)
+    private fun openWith(k: SecretKey, b: ByteArray): ByteArray? = runCatching {
+        val c = Cipher.getInstance("AES/GCM/NoPadding"); c.init(Cipher.DECRYPT_MODE, k, GCMParameterSpec(128, b.copyOfRange(0, 12))); c.doFinal(b, 12, b.size - 12)
     }.getOrNull()
+
+    /** 26 Dec: a day is tried with today's key, then with every earlier key file set aside (".key-…", never deleted). */
+    private fun open(ctx: Context, b: ByteArray): ByteArray? = openWith(key(ctx), b) ?: oldKeys(ctx).firstNotNullOfOrNull { openWith(it, b) }
+
+    private fun oldKeys(ctx: Context): List<SecretKey> {
+        val hw = runCatching { hardwareKey() }.getOrNull() ?: return emptyList()
+        return (dir(ctx).listFiles() ?: emptyArray()).filter { it.name.startsWith(".key-") }.mapNotNull { f ->
+            runCatching { val b = f.readBytes(); val c = Cipher.getInstance("AES/GCM/NoPadding")
+                c.init(Cipher.DECRYPT_MODE, hw, GCMParameterSpec(128, b.copyOfRange(0, 12))); SecretKeySpec(c.doFinal(b, 12, b.size - 12), "AES") }.getOrNull()
+        }
+    }
+
+    /** At launch: days sealed with an earlier key are sealed again with today's; the file as it was is kept in Before/. */
+    fun recoverOldDays(ctx: Context): Int {
+        val k = runCatching { key(ctx) }.getOrNull() ?: return 0
+        var back = 0
+        for (name in allKeys(ctx)) {
+            val f = file(ctx, name); val raw = runCatching { f.readBytes() }.getOrNull() ?: continue
+            if (openWith(k, raw) != null) continue
+            val plain = oldKeys(ctx).firstNotNullOfOrNull { openWith(it, raw) } ?: continue
+            val before = File(dir(ctx), "Before").apply { mkdirs() }
+            val copy = File(before, "$name.day"); if (!copy.exists()) runCatching { copy.writeBytes(raw) }
+            if (!copy.exists()) continue
+            if (runCatching { val t = File(dir(ctx), "$name.day.tmp"); t.writeBytes(seal(ctx, plain)); t.renameTo(f) }.getOrDefault(false)) back++
+        }
+        return back
+    }
+
+    /** Days on the phone that no key opens: counted for the page, never deleted. */
+    fun lockedDays(ctx: Context): List<String> = allKeys(ctx).filter { n -> runCatching { open(ctx, file(ctx, n).readBytes()) == null }.getOrDefault(false) }.sorted()
 
     private fun file(ctx: Context, key: String) = File(dir(ctx), "$key.day")
 
@@ -81,14 +111,18 @@ object DiaryStore {
             .apply { n.audio?.let { put("audio", it) }; n.transcript?.let { put("transcript", it) } }) }
     })
 
-    private fun fromJson(o: JSONObject): Day {
+    /** Field by field: anything missing or odd gets its default, so no day is ever dropped (26 Dec). */
+    internal fun fromJson(o: JSONObject, fileKey: String = ""): Day {
+        fun mood(x: String?) = runCatching { DayDiary.Mood.valueOf(x ?: "") }.getOrNull()
         val a = o.optJSONArray("notes") ?: JSONArray()
-        return Day(o.getString("key"), DayDiary.Mood.valueOf(o.getString("mood")), (0 until a.length()).map { a.getJSONObject(it) }.map { n ->
-            Note(n.getString("id"), n.getLong("at"), DayDiary.Mood.valueOf(n.getString("mood")), n.optString("audio").ifEmpty { null }, n.optDouble("seconds", 0.0), n.optString("transcript").ifEmpty { null })
-        }, o.optLong("updated"))
+        val notes = (0 until a.length()).mapNotNull { a.optJSONObject(it) }.map { n ->
+            Note(n.optString("id").ifEmpty { java.util.UUID.randomUUID().toString() }, n.optLong("at"), mood(n.optString("mood")) ?: DayDiary.Mood.values().first(),
+                n.optString("audio").ifEmpty { null }, n.optDouble("seconds", 0.0).let { if (it.isNaN()) 0.0 else it }, n.optString("transcript").ifEmpty { null })
+        }
+        return Day(o.optString("key").ifEmpty { fileKey }, mood(o.optString("mood")) ?: notes.lastOrNull()?.mood ?: DayDiary.Mood.values().first(), notes, o.optLong("updated"))
     }
 
-    fun day(ctx: Context, key: String): Day? = file(ctx, key).takeIf { it.exists() }?.let { f -> open(ctx, f.readBytes())?.let { runCatching { fromJson(JSONObject(String(it))) }.getOrNull() } }
+    fun day(ctx: Context, key: String): Day? = file(ctx, key).takeIf { it.exists() }?.let { f -> open(ctx, f.readBytes())?.let { runCatching { fromJson(JSONObject(String(it)), key) }.getOrNull() } }
 
     fun allKeys(ctx: Context): Set<String> = (dir(ctx).list() ?: emptyArray()).filter { it.endsWith(".day") }.map { it.removeSuffix(".day") }.toSet()
 

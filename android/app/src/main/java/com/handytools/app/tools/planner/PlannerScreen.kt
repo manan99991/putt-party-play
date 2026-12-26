@@ -114,7 +114,7 @@ object PlannerStore {
             .put("hasTime", e.hasTime).put("person", e.person ?: "").put("place", e.place).put("isEvent", e.isEvent).put("source", e.source)) }
     }.toString()
 
-    private fun save(ctx: Context) { runCatching { file(ctx).writeText(json(entries)) }; arm(ctx) }
+    private fun save(ctx: Context) { runCatching { com.handytools.app.data.SafeStore.write(file(ctx), json(entries)) }; arm(ctx) }
 
     /** Adds new entries, skipping exact repeats (the same board read twice). How many were new. */
     fun add(ctx: Context, new: List<Entry>): Int {
