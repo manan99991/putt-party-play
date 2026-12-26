@@ -28,11 +28,13 @@ enum AIEngine {
         case unavailable
         case empty
         case timeout
+        case tooLong
         var errorDescription: String? {
             switch self {
             case .unavailable: return "On-device AI isn't available on this iPhone."
             case .empty: return "There was nothing to work with."
             case .timeout: return "On-device AI took too long and was stopped."
+            case .tooLong: return "That was too long for on-device AI in one go."
             }
         }
     }
@@ -85,17 +87,23 @@ enum AIEngine {
         guard !trimmed.isEmpty else { throw AIError.empty }
         #if canImport(FoundationModels)
         if #available(iOS 26, *), isAvailable {
-            // 23 Dec: a race inside a task group waits for its loser too, so a model that never answered held the tool all the same.
+            // 26 Dec: one question to the model at a time, app-wide (ModelLine); a timed-out one keeps the line until it really ends.
             guard Deadline.Pause.shared.open(.intelligence) else { throw AIError.timeout }
-            let r = await Deadline.wait(for: .intelligence, timeout) { () -> Result<String, Error> in
+            guard ModelFit.fits(instructions: instructions, prompt: trimmed, window: cloud && cloudOn ? 32_000 : 4096) else { throw AIError.tooLong }
+            let r = await ModelLine.shared.ask(seconds: timeout * Deadline.scale) { () -> Result<String, Error>? in
+                if Deadline.hanging.contains(.intelligence) { try? await Task.sleep(for: .seconds(3600)); return nil }
                 if permissive {
                     let session = LanguageModelSession(model: SystemLanguageModel(guardrails: .permissiveContentTransformations), instructions: instructions)
                     do { return .success(try await session.respond(to: trimmed).content) } catch { return .failure(error) }
                 }
                 // Cloud first (when switched on), then the phone's own model if the cloud one fails.
                 var lastError: Error = AIError.unavailable
-                for session in bestSessions(instructions: instructions, cloud: cloud) {
-                    do { return .success(try await session.respond(to: trimmed).content) } catch { lastError = error }
+                let sessions = bestSessions(instructions: instructions, cloud: cloud)
+                for (i, session) in sessions.enumerated() {
+                    guard !Task.isCancelled else { break }
+                    // The last one is the phone's own model, whose memory is the small one.
+                    if i == sessions.count - 1, !ModelFit.fits(instructions: instructions, prompt: trimmed) { lastError = AIError.tooLong; break }
+                    do { return .success(try await session.respond(to: trimmed).content) } catch { lastError = error; Diagnostics.shared.crumb("AI: \(Self.kind(of: error))") }
                 }
                 return .failure(lastError)
             }
@@ -153,11 +161,36 @@ enum AIEngine {
     /// Any question to the model, with a limit that holds. After two that weren't answered it isn't asked for half a minute, so a job
     /// of twenty questions doesn't wait twenty times. The caller always has its built-in way.
     static func ask<T>(_ seconds: Double, _ work: @escaping () async -> T?) async -> T? {
-        guard Deadline.Pause.shared.open(.intelligence) else { return nil }
+        guard isAvailable, Deadline.Pause.shared.open(.intelligence) else { return nil }
         nonisolated(unsafe) let go = work
-        let r = await Deadline.wait(for: .intelligence, seconds) { Carried(v: await go()) }
+        // One at a time app-wide; never cancelled mid-answer (ModelLine says why).
+        let r = await ModelLine.shared.ask(seconds: seconds * Deadline.scale) { () -> Carried<T>? in
+            // Tests' "the model never answers": nothing real is running, so it doesn't hold the line.
+            if Deadline.hanging.contains(.intelligence) { return nil }
+            return Carried(v: await go())
+        }
         if !Task.isCancelled { Deadline.Pause.shared.note(.intelligence, answered: r != nil) }
         return r?.v ?? nil
+    }
+
+    /// Apple's GenerationError in a few plain words for the diagnostics log (never the words asked).
+    @available(iOS 26.0, *)
+    static func kind(of error: Error) -> String {
+        if let g = error as? LanguageModelSession.GenerationError {
+            switch g {
+            case .exceededContextWindowSize: return "too long for the model"
+            case .guardrailViolation: return "safety filter"
+            case .rateLimited: return "rate limited"
+            case .concurrentRequests: return "busy with another request"
+            case .assetsUnavailable: return "model not ready"
+            case .unsupportedLanguageOrLocale: return "language not supported"
+            case .decodingFailure: return "answer didn't fit the form"
+            case .unsupportedGuide: return "form not supported"
+            case .refusal: return "refused"
+            @unknown default: return "generation error"
+            }
+        }
+        return "failed"
     }
     #endif
 

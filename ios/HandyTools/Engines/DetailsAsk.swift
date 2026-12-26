@@ -118,8 +118,8 @@ enum DetailsAsk {
                                        CNContactPostalAddressesKey, CNContactOrganizationNameKey, CNContactJobTitleKey, CNContactBirthdayKey] as [CNKeyDescriptor]   // never the note (it needs a special Apple entitlement)
         let req = CNSaveRequest()
         let c: CNMutableContact
-        if let id, let old = try? store.unifiedContact(withIdentifier: id, keysToFetch: keys) {
-            c = old.mutableCopy() as! CNMutableContact
+        if let id, let old = try? store.unifiedContact(withIdentifier: id, keysToFetch: keys), let m = old.mutableCopy() as? CNMutableContact {
+            c = m
             req.update(c)
         } else {
             c = CNMutableContact()

@@ -49,7 +49,7 @@ enum LegacyVideo {
         // Picture
         let vIndex = av_find_best_stream(f, AVMEDIA_TYPE_VIDEO, -1, -1, nil, 0)
         guard vIndex >= 0, let vStream = f.pointee.streams[Int(vIndex)] else { throw Failure.noVideo }
-        let vPar = vStream.pointee.codecpar!
+        guard let vPar = vStream.pointee.codecpar else { throw Failure.decoder }
         guard let vDec = avcodec_find_decoder(vPar.pointee.codec_id) else { throw Failure.decoder }
         var vCtx = avcodec_alloc_context3(vDec)
         defer { avcodec_free_context(&vCtx) }
@@ -222,7 +222,8 @@ enum LegacyVideo {
             var block: CMBlockBuffer?
             guard CMBlockBufferCreateWithMemoryBlock(allocator: nil, memoryBlock: nil, blockLength: bytes, blockAllocator: nil, customBlockSource: nil,
                                                      offsetToData: 0, dataLength: bytes, flags: 0, blockBufferOut: &block) == noErr, let block else { return }
-            buf.withUnsafeBytes { raw in _ = CMBlockBufferReplaceDataBytes(with: raw.baseAddress!, blockBuffer: block, offsetIntoDestination: 0, dataLength: bytes) }
+            guard bytes > 0, buf.count >= bytes else { return }
+            buf.withUnsafeBytes { raw in guard let base = raw.baseAddress else { return }; _ = CMBlockBufferReplaceDataBytes(with: base, blockBuffer: block, offsetIntoDestination: 0, dataLength: bytes) }
             let at = CMTimeAdd(CMTime(seconds: audioStartSeconds ?? 0, preferredTimescale: 48_000), CMTime(value: audioSamples, timescale: 48_000))
             var sample: CMSampleBuffer?
             guard CMAudioSampleBufferCreateReadyWithPacketDescriptions(allocator: nil, dataBuffer: block, formatDescription: desc, sampleCount: CMItemCount(got),

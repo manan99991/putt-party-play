@@ -143,6 +143,7 @@ enum PlanModel {
         guard let session = who == .cloud ? AIEngine.cloudSession(instructions: instructions) : LanguageModelSession(instructions: instructions) else { return nil }
         // Offline, used up on the way, or stopped by Apple's filter: it throws, and the answer there already is stands.
         return await AIEngine.ask(limit) {
+            // model-line: inside AIEngine.ask's closure above
             do { let r = try await session.respond(to: ask, generating: Wire.self, options: GenerationOptions(sampling: .greedy)); lastProblem = nil; return r.content.form }
             catch { lastProblem = "\(error)"; return nil }
         }

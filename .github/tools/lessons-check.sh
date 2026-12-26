@@ -19,4 +19,16 @@ for u in 73472400 6CF32CC0 0198F645 226C8FDE 718660B5; do grep -q "$u" .github/t
 if [ -f .github/tools/old-art.sha256 ]; then
   while IFS= read -r f; do h=$( (sha256sum "$f" 2>/dev/null || shasum -a 256 "$f") | cut -c1-64); grep -qx "$h" .github/tools/old-art.sha256 && { say "old Tenzy artwork in $f"; bad=1; }; done < <(find ios -name "*.png" -not -path "*/ToolArt/*" -not -name "bg_*" 2>/dev/null)
 fi
+# iPhone 31: every FoundationModels call goes through ModelLine (AIEngine.run/ask/generate) — a session asked while still answering stops the app
+while IFS= read -r hit; do f=${hit%%:*}; case "$f" in */AIEngine.swift) continue;; esac
+  n=${hit#*:}; n=${n%%:*}; prev=$(sed -n "$((n-1))p" "$f")
+  echo "$hit$prev" | grep -qE 'AIEngine\.(ask|run|generate)|model-line' || { say "a model call outside ModelLine: ${hit:0:140}"; bad=1; }
+done < <(grep -rnE '\.respond\((to|generating)|\.streamResponse\(' ios/HandyTools ios/Shared --include=*.swift 2>/dev/null)
+grep -rnE 'LanguageModelSession\(' ios/ShareExtension ios/StickyWidget ios/OutsideShared --include=*.swift 2>/dev/null | grep -q . && { say "a model session outside the app (no ModelLine there)"; bad=1; }
+# iPhone 32: no new crash points (try!, fatalError, as!, force unwraps) — counts may only fall; baseline in .github/tools/crash-points.txt
+if [ -f .github/tools/crash-points.txt ]; then
+  D="ios/HandyTools ios/Shared ios/ShareExtension ios/StickyWidget ios/OutsideShared"
+  count() { grep -rnE "$1" $D --include=*.swift 2>/dev/null | grep -vE '^[^:]+:[0-9]+:\s*//' | wc -l | tr -d ' '; }
+  while IFS=$'\t' read -r name rx max; do [ -z "$name" ] && continue; c=$(count "$rx"); [ "$c" -gt "$max" ] && { say "$name went up: $c (was $max) — handle the error instead"; bad=1; }; done < .github/tools/crash-points.txt
+fi
 [ $bad -eq 0 ] && say "all lessons hold" || exit 1
