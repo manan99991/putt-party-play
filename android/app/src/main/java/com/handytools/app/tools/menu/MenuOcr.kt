@@ -62,10 +62,6 @@ object MenuOcr {
         val page = scaled(photo, 2400)
         var best = boxes(pass(page, "latin"), 0, 0, page.width.toFloat() / page.width, page.width, page.height)
         var script = "latin"
-        // A page in another script reads better with that script's reader (which also reads Latin letters). 26 Dec: a
-        // Hindi menu read with the Latin reader gave scraps and was never tried in Devanagari, and a Chinese menu whose
-        // Latin read happened to give enough scraps never tried Chinese. Every reader is tried unless the page is plainly
-        // Latin; the one that reads the most wins.
         // Every reader is tried and the one that reads the most wins (26 Dec, emulator: a Chinese, Japanese or Hindi menu
         // whose Latin read was only prices like "127t" counted as "plainly Latin" and never met its own reader).
         for (s in listOf("zh", "ja", "ko", "hi")) {
@@ -84,6 +80,10 @@ object MenuOcr {
             }
         }
         if (script.startsWith("tess-")) return best
+        val heights = best.map { MenuReader.lineHeight(it) }.sorted()
+        val median = if (heights.isEmpty()) 1.0 else heights[heights.size / 2]
+        val full = scaled(photo, 4800)
+        val W = full.width.toFloat(); val H = full.height.toFloat()
         if (!tiles || !(best.size >= 30 || median < 0.02 || best.isEmpty()) || max(W, H) <= 1200) return best
         val side = min(max(max(W, H) / 3, 700f), 1400f)
         val cols = max(1, ceil(W / side).toInt()); val rows = max(1, ceil(H / side).toInt())
