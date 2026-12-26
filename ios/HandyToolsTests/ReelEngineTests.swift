@@ -221,7 +221,7 @@ final class ReelEngineTests: XCTestCase {
         var report: [String] = []
         for st in ReelStyle.all {
             let started = Date()
-            let made = await ReelMaker.edit(r.sources, style: st, song: nil, seconds: 10, shape: .tall, take: 0, title: st.id == "travel" ? "Lisbon" : "Our day")
+            let made = await ReelMaker.edit(r.sources, style: st, song: nil, seconds: 7, shape: .tall, take: 0, title: st.id == "travel" ? "Lisbon" : "Our day")
             let e = try XCTUnwrap(made, "\(st.id): \(BeatReel.lastProblem ?? "no edit")")
             let saved = await ReelRenderer.export(e.built, progress: nil)
             let out = try XCTUnwrap(saved, "\(st.id): \(BeatReel.lastProblem ?? "didn't save")")

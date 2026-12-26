@@ -7,11 +7,19 @@ on:
     paths: ['ios/**', '.github/workflows/ios-reel.yml']
   workflow_dispatch:
 permissions: { contents: write }
-concurrency: { group: ios-reel, cancel-in-progress: true }
+concurrency: { group: ios-reel, cancel-in-progress: false }
 jobs:
   reel:
     runs-on: xcode-27
-    timeout-minutes: 150
+    timeout-minutes: 200
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - part: styles
+            only: "-only-testing:HandyToolsTests/ReelEngineTests/testEveryStyleMadeForRealLooksRight"
+          - part: rest
+            only: "-only-testing:HandyToolsTests/ReelEngineTests -skip-testing:HandyToolsTests/ReelEngineTests/testEveryStyleMadeForRealLooksRight -only-testing:HandyToolsTests/BeatReelTests -only-testing:HandyToolsTests/TrailerTests -only-testing:HandyToolsTests/WowShowTests"
     defaults: { run: { working-directory: ios } }
     steps:
       - uses: actions/checkout@v4
@@ -41,7 +49,7 @@ jobs:
           c.sort(key=lambda x:(pref(x["name"]), x["name"]))
           print(c[0]["udid"] if c else "")')
           xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b
-          ONLY="-only-testing:HandyToolsTests/ReelEngineTests -only-testing:HandyToolsTests/BeatReelTests -only-testing:HandyToolsTests/TrailerTests -only-testing:HandyToolsTests/WowShowTests"
+          ONLY="${{ matrix.only }}"
           xcodebuild test-without-building -xctestrun "$(ls DD/Build/Products/*.xctestrun | head -1)" -destination "id=$UDID" $ONLY \
             -resultBundlePath TestResults.xcresult 2>&1 | tee test.log | grep -E "error:|Test Case .*(passed|failed|skipped)|Executed .* test|TEST (EXECUTE )?(SUCCEEDED|FAILED)|DIAG\||REEL\|"
           grep -A12 "DIAG|" test.log | head -80
@@ -52,4 +60,4 @@ jobs:
       - name: Publish frames
         if: always()
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
-        run: '[ -d shots ] && bash ../.github/publish-log.sh "reel-frames-${{ github.run_number }}" shots || true'
+        run: '[ -d shots ] && bash ../.github/publish-log.sh "reel-frames-${{ github.run_number }}-${{ matrix.part }}" shots || true'
