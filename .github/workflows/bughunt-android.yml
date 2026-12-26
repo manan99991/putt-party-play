@@ -80,6 +80,7 @@ jobs:
           adb logcat -G 16M; for s in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global $s 0; done
           O=android/app/build/outputs/apk; adb install -r -g $O/debug/app-debug.apk; adb install -r -g $O/androidTest/debug/app-debug-androidTest.apk
       - name: 1 Files
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         if: contains(env.SWEEPS, 'files')
         timeout-minutes: 90
         run: |
@@ -88,6 +89,7 @@ jobs:
           adb logcat -d | grep -aoE "BUGHUNT\|.*" > files.log; grep -c FAIL files.log || true
           bash .github/tools/bughunt/publish-small.sh bughunt-android-files files.log || true
       - name: 3 Crawl (light) then (dark, biggest text)
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         if: contains(env.SWEEPS, 'crawl')
         timeout-minutes: 120
         run: |
