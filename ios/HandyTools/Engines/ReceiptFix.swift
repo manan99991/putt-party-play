@@ -21,7 +21,7 @@ enum ReceiptFix {
         var s = raw
         // "$12.0šł", "12.5O", "3,4l": a price whose cents are letters or junk. Look-alikes become digits; anything else
         // after the first cent digit is dropped and the cent is completed with a 0, so the price is still read.
-        s = replace(#"(?<![\w.,])([$€£₹¥]?\s?\d{1,6}[.,])([0-9OolI|SBZ]{1,2})([^\s\d$€£₹¥]*)"#, in: s) { g in
+        s = replace(#"(?<![\w.,])([$€£₹¥]?\s?\d{1,6}[.,])([0-9OolI|SBZ]{1,2})([^\s\d.,$€£₹¥]*)"#, in: s) { g in
             let digits = String(g[2].map { lookAlike[$0] ?? $0 })
             // At least one real digit after the point: "1.Soup" is a numbered line, not a price.
             guard digits.allSatisfy(\.isNumber), g[2].contains(where: \.isNumber) else { return g[0] }

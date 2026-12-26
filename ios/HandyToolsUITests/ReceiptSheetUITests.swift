@@ -47,7 +47,7 @@ final class ReceiptSheetUITests: XCTestCase {
         XCTAssertTrue(done.label.contains(".xlsx") && done.label.contains("row"), done.label)
         XCTAssertTrue(any(app, "receipt-sheet-place").label.contains("›"), "where the sheet is isn't said")
         snap(app, "3-added")
-        let excel = app.buttons["receipt-open-excel"]; reach(app, excel)
+        let excel = any(app, "receipt-open-excel"); reach(app, excel)
         XCTAssertTrue(excel.exists); excel.tap()
         XCTAssertTrue(app.otherElements["ActivityListView"].waitForExistence(timeout: 15), "Open in Excel / Numbers didn't offer the file")
         snap(app, "4-open-in")

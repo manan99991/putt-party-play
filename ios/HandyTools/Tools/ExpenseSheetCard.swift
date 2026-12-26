@@ -47,7 +47,7 @@ struct ExpenseSheetCard: View {
 
             if let excel {
                 // The real file in Files (the folder picked for it), so Excel or Numbers opens the same sheet every time.
-                ShareLink(item: excel) { Label(L("Open in Excel / Numbers"), systemImage: "tablecells.badge.ellipsis").frame(maxWidth: .infinity) }
+                ShareButton(item: excel) { Label(L("Open in Excel / Numbers"), systemImage: "tablecells.badge.ellipsis").frame(maxWidth: .infinity) }
                     .primaryButton().accessibilityIdentifier("sheet-open-excel")
             } else if !rows.isEmpty {
                 // The workbook is built when the Share sheet asks for it, not on every redraw.

@@ -266,7 +266,7 @@ struct ReceiptResult: View {
             }
             Text(ExpenseSheet.whereItIs(addedFile)).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).accessibilityIdentifier("receipt-sheet-place")
             if let excel {
-                ShareLink(item: excel) { Label(L("Open in Excel / Numbers"), systemImage: "tablecells").frame(maxWidth: .infinity) }
+                ShareButton(item: excel) { Label(L("Open in Excel / Numbers"), systemImage: "tablecells").frame(maxWidth: .infinity) }
                     .primaryButton().accessibilityIdentifier("receipt-open-excel")
             }
             if ExpenseSheet.folder == nil {
