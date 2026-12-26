@@ -1,40 +1,40 @@
-2026-12-25 21:03:33.276324-0600 HandyTools[53356:2695024] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-25 21:03:33.276346-0600 HandyTools[53356:2695024] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-25 21:03:33.280366-0600 HandyTools[53356:2695024] [AQ]        LoudnessManager.mm:1673  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 21:03:33.280408-0600 HandyTools[53356:2695024] [AQ]        LoudnessManager.mm:1673  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 21:03:33.283350-0600 HandyTools[53356:2695024] [AQ]        LoudnessManager.mm:1673  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 21:03:33.283382-0600 HandyTools[53356:2695024] [AQ]        LoudnessManager.mm:1673  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 21:03:33.287344-0600 HandyTools[53356:2701409] [AQ]        LoudnessManager.mm:1673  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 21:03:33.287384-0600 HandyTools[53356:2701409] [AQ]        LoudnessManager.mm:1673  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 21:03:33.287442-0600 HandyTools[53356:2701409] [AQ]        LoudnessManager.mm:1673  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 21:03:33.287509-0600 HandyTools[53356:2701409] [AQ]        LoudnessManager.mm:1673  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 21:03:33.304738-0600 HandyTools[53356:2699243] [] <<<< FigExportCommmon >>>> signalled err=-12785 at <>:8088
-AUDIT| SPEED sound 10× slower: 40.000 long, loud from 19.960 to 40.000, should be 20.000 to 40.000
-AUDIT| SPEED sound 10× slower: 219 Hz of 220
-Test Case '-[HandyToolsTests.SpeedTests testSoundKeepsItsPitchAtEverySpeed]' passed (0.993 seconds).
-Test Case '-[HandyToolsTests.SpeedTests testSpecialPhotosAndVideosAreLeftAlone]' started.
-Test Case '-[HandyToolsTests.SpeedTests testSpecialPhotosAndVideosAreLeftAlone]' passed (0.049 seconds).
-Test Case '-[HandyToolsTests.SpeedTests testTheLookAtEveryPictureOnTenMinutes]' started.
-2026-12-25 21:03:33.401407-0600 HandyTools[53356:2695027] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-25 21:03:33.402027-0600 HandyTools[53356:2695027] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-25 21:03:36.467967-0600 HandyTools[53356:2689973] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-25 21:03:36.468018-0600 HandyTools[53356:2689973] [] (Fig) signalled err=-12900 at <>:1250
-DIAG| pictures opened: 18000 of ?, to the end
-2026-12-25 21:03:42.492755-0600 HandyTools[53356:2689973] [] <<<< FigExportCommmon >>>> signalled err=-12785 at <>:4048
-2026-12-25 21:03:42.493741-0600 HandyTools[53356:2689973] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-25 21:03:42.493959-0600 HandyTools[53356:2689973] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-25 21:03:42.494922-0600 HandyTools[53356:2689973] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-25 21:03:42.494960-0600 HandyTools[53356:2689973] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-25 21:03:42.495536-0600 HandyTools[53356:2689973] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-25 21:03:42.495563-0600 HandyTools[53356:2689973] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-25 21:03:42.495603-0600 HandyTools[53356:2689973] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-25 21:03:42.495627-0600 HandyTools[53356:2689973] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-25 21:03:42.500312-0600 HandyTools[53356:2689973] [AQ]        LoudnessManager.mm:1673  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 21:03:42.500369-0600 HandyTools[53356:2689973] [AQ]        LoudnessManager.mm:1673  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 21:03:42.503085-0600 HandyTools[53356:2689973] [AQ]        LoudnessManager.mm:1673  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 21:03:42.503119-0600 HandyTools[53356:2689973] [AQ]        LoudnessManager.mm:1673  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 21:03:42.507302-0600 HandyTools[53356:2701694] [AQ]        LoudnessManager.mm:1673  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 21:03:42.507343-0600 HandyTools[53356:2701694] [AQ]        LoudnessManager.mm:1673  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 21:03:42.507410-0600 HandyTools[53356:2701694] [AQ]        LoudnessManager.mm:1673  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 21:03:42.507465-0600 HandyTools[53356:2701694] [AQ]        LoudnessManager.mm:1673  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 21:03:42.509794-0600 HandyTools[53356:2689973] [] (Fig) signalled err=-12900 at <>:2705
+AUDIT|WIT wit-object-10.jpg: subject object kind object top - wearing - paper false
+AUDIT|WIT 53 photos; person mistakes ["wit-person-04.jpg", "wit-person-05.jpg", "wit-person-06.jpg"]; kind mistakes []
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/WhatIsThisMenuTests.swift:153: error: -[HandyToolsTests.WhatIsThisMenuTests testEveryPhotoIsTheRightKindOfThing] : XCTAssertEqual failed: ("["wit-person-04.jpg", "wit-person-05.jpg", "wit-person-06.jpg"]") is not equal to ("[]") - a person called a thing, or a thing called a person
+Test Case '-[HandyToolsTests.WhatIsThisMenuTests testEveryPhotoIsTheRightKindOfThing]' failed (87.078 seconds).
+Test Case '-[HandyToolsTests.WhatIsThisMenuTests testMenusInManyLanguagesParseFromTheirLines]' started.
+AUDIT|MENU lines ko: ["식사 / 비빔밥 = 9,000원", "식사 / 김치찌개 = 8,000원", "식사 / 불고기 = 15,000원", "분식 / 떡볶이 = 5,000원"]
+AUDIT|MENU lines vi: ["Món chính / Phở bò tái = 55.000đ", "Món chính / Bún chả = 50.000đ", "Món chính / Bánh xèo = 40.000đ"]
+AUDIT|MENU lines th: ["อาหารจานเดียว / ผัดไทย = 60 บาท", "อาหารจานเดียว / ข้าวผัดกุ้ง = 70 บาท", "อาหารจานเดียว / ต้มยำกุ้ง = 120 บาท"]
+AUDIT|MENU lines hi: ["मुख्य व्यंजन / पनीर बटर मसाला = ₹240", "मुख्य व्यंजन / दाल मखनी = ₹180", "मुख्य व्यंजन / बटर नान = ₹45"]
+AUDIT|MENU lines ru: ["Супы / Борщ = 350 ₽", "Супы / Солянка = 390 ₽", "Супы / Пельмени = 420 ₽"]
+AUDIT|MENU lines ja: ["麺類 / 醤油ラーメン = 850円", "麺類 / 味噌ラーメン = 900円", "麺類 / 餃子 = 450円"]
+Test Case '-[HandyToolsTests.WhatIsThisMenuTests testMenusInManyLanguagesParseFromTheirLines]' passed (0.082 seconds).
+Test Case '-[HandyToolsTests.WhatIsThisMenuTests testMenusInNineLanguagesAreRead]' started.
+2026-12-25 21:13:50.898573-0600 HandyTools[53356:2602170] [] CVPixelBufferCreate returned err -6680. width 1200, height 1180, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+AUDIT|MENU menu-es-flat.jpg: 5/10 dishes, 5 with the right price; read 14 lines
+AUDIT|MENU menu-es-flat.jpg lines: Taberna El Sol | Tapas | 6,50 € | Croquetas de jamón ........... 8,00 € | Gambas al ajillo............................. 12,50 € | Pulpo a la gallega ................................ 16,00 € | Principales | Paella valenciana............. ..... 18,50 € | Tortilla española .............. 9,00 € | Pollo al ajillo.............•• 14,00 € | Postres | Flan casero .........•••••••••• 5,00 € | Churros con chocolate ......... 6,00 € | Crema catalana ............... ..... 5,50 €
+2026-12-25 21:13:52.516174-0600 HandyTools[53356:2602170] [] CVPixelBufferCreate returned err -6680. width 1400, height 1342, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+AUDIT|MENU menu-es-photo.jpg: 9/10 dishes, 9 with the right price; read 14 lines
+AUDIT|MENU menu-es-photo.jpg lines: Taberna El Sol | Tapas | Patatas bravas 6,50€ | Croquetas de jamon 8,00€ | Gambas al ajillo 12,50€ | Pulpo a la gallega 16,00€ | Principales | Paella valenciana 18,50€ | Tortilla espafola 9,00€ | Pollo al ajillo 14,00€ | Postres | Flan casero 5,00€ | Churros con chocolate 6,00€ | Crema catalana 5,50€
+2026-12-25 21:13:55.505665-0600 HandyTools[53356:2602170] [] CVPixelBufferCreate returned err -6680. width 1200, height 1180, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-25 21:13:56.597173-0600 HandyTools[53356:2717520] [Default] Locale not supported: da
+2026-12-25 21:13:56.598336-0600 HandyTools[53356:2716331] [Default] Locale not supported: da
+AUDIT|MENU menu-hi-flat.jpg: 4/10 dishes, 4 with the right price; read 14 lines
+AUDIT|MENU menu-hi-flat.jpg lines: मुख्य व्यंजन | रोटी | तंदूरी रोटी | बटर नान | लच्छा पराठा | मिठाई | गुलाब जामुन | रसमलाई | लस्सी | शर्मा भोजनालय | पनीर बटर मसाला........ ·240 | दाल मखनी ·180 | छोले भटूरे....... ₹150 | आलू गोभी ₹140
+2026-12-25 21:13:58.235725-0600 HandyTools[53356:2602170] [] CVPixelBufferCreate returned err -6680. width 1400, height 1342, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+AUDIT|MENU menu-hi-photo.jpg: 7/10 dishes, 3 with the right price; read 17 lines
+AUDIT|MENU menu-hi-photo.jpg lines: मुख्य व्यंजन | आलू गोभी | रोटी | बटर नान | लच्छा पराठा | मिठाई | शर्मा भोजनालय | पनीर बटर मसाला 〒240 | दाल मखनी 〒180 | छोले भटूरे 〒150 | 〒140 | तंदूरी रोटी 720 | 745 | 750 | गुलाब जामुन 760 | रसमलाई 780 | लस्सी 770
+2026-12-25 21:14:00.775716-0600 HandyTools[53356:2602170] [] CVPixelBufferCreate returned err -6680. width 1200, height 1180, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+AUDIT|MENU menu-ja-flat.jpg: 4/10 dishes, 4 with the right price; read 15 lines
+AUDIT|MENU menu-ja-flat.jpg lines: さくら食堂 | 定食 | とんかつ定食...................................1200円 | 焼き魚定食...................................•• 1100円 | 唐揚げ定食...........................•...••• 980円 | 麺纇 | 醤油ラーメン.......................•...…••。。 850円 | 味噌ラーメン...... 900円 | 天ぷらうどん 950円 | ざる ば | 780円 | 一品 | 枝豆 380円 | 餃子............. 450円 | たこ焼き........ 500円
+2026-12-25 21:14:03.945418-0600 HandyTools[53356:2602170] [] CVPixelBufferCreate returned err -6680. width 1400, height 1342, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+AUDIT|MENU menu-ja-photo.jpg: 6/10 dishes, 6 with the right price; read 18 lines
+AUDIT|MENU menu-ja-photo.jpg lines: 定食 | 焼き魚定食 | 唐揚げ定食 | 麺纇 | 天ぷらうどん | 一品 | 餃子 | さくら食堂 | とんかつ定食 1200円 | 1100円 | 980円 | 醤油ラーメン 850円 | 味噌ラーメン 900円 | 950円 | ざるそば 780円 | 枝豆 380円 | 450円 | たこ焼き 500円
+2026-12-25 21:14:06.877630-0600 HandyTools[53356:2602170] [] CVPixelBufferCreate returned err -6680. width 1200, height 1180, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+AUDIT|MENU menu-ko-flat.jpg: 9/10 dishes, 9 with the right price; read 14 lines
+AUDIT|MENU menu-ko-flat.jpg lines: 서울 식당 | 식사 | 비빔밥 9,000원 | 김치찌개 8,000원 | 된자찌개 8,000원 | 불고기 15,000원 | 분식 | 떡볶이 5,000원 | 김밥 3,500원 | 라면 4,500원 | 음료 | 식혜 2,000원 | 콜라 2,000원 | 막걸리 6,000원
+2026-12-25 21:14:09.298672-0600 HandyTools[53356:2602170] [] CVPixelBufferCreate returned err -6680. width 1400, height 1342, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+AUDIT|MENU menu-ko-photo.jpg: 4/10 dishes, 4 with the right price; read 20 lines
+AUDIT|MENU menu-ko-photo.jpg lines: 식사 | 비빔밥 | 된장찌개 | 분식 | 김밥 | 라면 | 음료 | 식혜 | 콜라 | 서울 식당 | 9,000원 | 김치찌개 8,000원 | 8,000원 | 불고기 15,000원 | 떡볶이 5,000원 | 3,500원 | 4,500원 | 2,000원 | 2,000원 | 막걸리 6,000원
+2026-12-25 21:14:11.804260-0600 HandyTools[53356:2602170] [] CVPixelBufferCreate returned err -6680. width 1200, height 1180, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]

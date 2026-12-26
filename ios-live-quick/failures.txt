@@ -1,4 +1,11 @@
-passed: 1421
+passed: 1700
 	 Executed 1 test, with 1 failure (0 unexpected) in 28.965 (28.966) seconds
+	 Executed 2 tests, with 2 failures (0 unexpected) in 23.188 (23.189) seconds
 /Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/MomentPickTests.swift:33: error: -[HandyToolsTests.MomentPickTests testTwelveFilmsTheBestMomentIsTheRightOne] : XCTAssertEqual failed: ("8") is not equal to ("12") - best moments inside the right stretch: 8 of 12
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/TableFinderTests.swift:58: error: -[HandyToolsTests.TableFinderTests testEveryPickerKindOffersOnlyWhatSuitsItsTool] : XCTAssertEqual failed: ("["table misses tbl-photo-budget-plain.jpg", "table misses tbl-orders-plain.png", "table misses orders-table.png", "document misses not-essay.png", "menu misses smp-menu-harbour.jpg"]") is not equal to ("[]") - table misses tbl-photo-budget-plain.jpg
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/TableFinderTests.swift:87: error: -[HandyToolsTests.TableFinderTests testCopyATableGetsTheCellsRight] : XCTAssertGreaterThanOrEqual failed: ("0.3333333333333333") is less than ("0.8") - tbl-photo-league-zebra.jpg: 12/36
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/WhatIsThisMenuTests.swift:153: error: -[HandyToolsTests.WhatIsThisMenuTests testEveryPhotoIsTheRightKindOfThing] : XCTAssertEqual failed: ("["wit-person-04.jpg", "wit-person-05.jpg", "wit-person-06.jpg"]") is not equal to ("[]") - a person called a thing, or a thing called a person
 Test Case '-[HandyToolsTests.MomentPickTests testTwelveFilmsTheBestMomentIsTheRightOne]' failed (28.965 seconds).
+Test Case '-[HandyToolsTests.TableFinderTests testCopyATableGetsTheCellsRight]' failed (6.179 seconds).
+Test Case '-[HandyToolsTests.TableFinderTests testEveryPickerKindOffersOnlyWhatSuitsItsTool]' failed (17.010 seconds).
+Test Case '-[HandyToolsTests.WhatIsThisMenuTests testEveryPhotoIsTheRightKindOfThing]' failed (87.078 seconds).
