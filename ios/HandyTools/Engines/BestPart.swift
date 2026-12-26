@@ -75,7 +75,7 @@ enum BestPart {
     private static func loudness(_ asset: AVAsset, duration: Double, step: Double) async -> [Double] {
         let slices = Int((duration / step).rounded(.up))
         guard let track = try? await asset.loadTracks(withMediaType: .audio).first,
-              let reader = try? AVAssetReader(asset: asset) else { return Array(repeating: 0, count: slices) }
+              let reader = try? Guarded.reader(asset: asset) else { return Array(repeating: 0, count: slices) }
         let rate = 8000.0
         let out = AVAssetReaderTrackOutput(track: track, outputSettings: [
             AVFormatIDKey: kAudioFormatLinearPCM, AVLinearPCMBitDepthKey: 16, AVLinearPCMIsFloatKey: false,

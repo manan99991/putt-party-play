@@ -773,7 +773,7 @@ enum ChainRunner {
             }
             return did == 0 ? .failure(last) : .success(.text(out.joined(separator: "\n")))
         case .file(let d, let ext) where ext.lowercased() == "pdf":
-            guard let doc = PDFDocument(data: d), !doc.isLocked, doc.pageCount > 0 else { return .failure(.failed(b)) }
+            guard let doc = Guarded.pdf(data: d), !doc.isLocked, doc.pageCount > 0 else { return .failure(.failed(b)) }
             let made = PDFDocument()
             var did = 0
             for i in 0..<doc.pageCount {
@@ -792,7 +792,7 @@ enum ChainRunner {
                         // A watermark hides nothing and moves nothing: the page's own words go under it, letter for letter.
                         let own = b == .watermark && abs(img.size.width / max(1, img.size.height) - shown.size.width / max(1, shown.size.height)) < 0.01 ? SizeTarget.lines(page) : []
                         guard let one = DocEngine.pdf(images: [img], ocr: [words ? (own.isEmpty ? DocEngine.recognize(img) : own) : nil], options: opts),
-                              let p = PDFDocument(data: one)?.page(at: 0), let copy = p.copy() as? PDFPage else { return false }
+                              let p = Guarded.pdf(data: one)?.page(at: 0), let copy = p.copy() as? PDFPage else { return false }
                         made.insert(copy, at: made.pageCount); return true
                     }
                     guard ok else { return .failure(.failed(b)) }
@@ -841,7 +841,7 @@ enum ChainRunner {
                 || (want.unicodeScalars.contains { $0.value > 0x2E7F } && inside.contains(r.value))      // Chinese and Japanese have no spaces
         case .overMB: yes = (size() ?? 0) > r.number * 1_000_000
         case .overPages:
-            if case .file(let d, let e) = p, e.lowercased() == "pdf" { yes = Double(PDFDocument(data: d)?.pageCount ?? 0) > r.number } else { yes = false }
+            if case .file(let d, let e) = p, e.lowercased() == "pdf" { yes = Double(Guarded.pdf(data: d)?.pageCount ?? 0) > r.number } else { yes = false }
         case .overWords: yes = Double(words().split { $0.isWhitespace }.count) > r.number
         case .overSeconds:
             switch p {
@@ -873,7 +873,7 @@ enum ChainRunner {
         case .image(let img): return redraw(img)
         case .file(let d, let ext) where ChainPayload.isPhoto(ext): return BigPhoto.open(d).flatMap(redraw)
         case .file(let d, let ext) where ext.lowercased() == "pdf":
-            guard let doc = PDFDocument(data: d), !doc.isLocked, let again = doc.dataRepresentation(), again != d else { return nil }
+            guard let doc = Guarded.pdf(data: d), !doc.isLocked, let again = doc.dataRepresentation(), again != d else { return nil }
             return .file(again, ext: ext)
         case .video(let u): return await VideoEngine.transcodeH264(AVURLAsset(url: u)).map { .video($0) }
         default: return nil
@@ -2467,7 +2467,7 @@ enum ChainCombine {
         if !pdfs.isEmpty, images.isEmpty {
             let out = PDFDocument()
             for d in pdfs {
-                guard let doc = PDFDocument(data: d) else { return nil }
+                guard let doc = Guarded.pdf(data: d) else { return nil }
                 for i in 0..<doc.pageCount {
                     if let p = doc.page(at: i) { out.insert((p.copy() as? PDFPage) ?? p, at: out.pageCount) }
                 }

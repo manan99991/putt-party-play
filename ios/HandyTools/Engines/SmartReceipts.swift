@@ -345,7 +345,7 @@ enum SmartReceipts {
         guard let root = folder else { return [] }
         let ok = root.startAccessingSecurityScopedResource()
         defer { if ok { root.stopAccessingSecurityScopedResource() } }
-        guard let doc = PDFDocument(url: url), !doc.isLocked else { return [] }
+        guard let doc = Guarded.pdf(url: url), !doc.isLocked else { return [] }
         let taken = (try? url.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate) ?? Date()
         var pages: [String] = []
         for i in 0..<doc.pageCount {
@@ -386,7 +386,7 @@ enum SmartReceipts {
             guard let root = folder else { return nil }
             let ok = root.startAccessingSecurityScopedResource(); defer { if ok { root.stopAccessingSecurityScopedResource() } }
             let parts = e.id.split(separator: "#")
-            guard let doc = PDFDocument(url: URL(fileURLWithPath: String(parts[0]))),
+            guard let doc = Guarded.pdf(url: URL(fileURLWithPath: String(parts[0]))),
                   let page = doc.page(at: parts.count > 1 ? Int(parts[1]) ?? 0 : 0) else { return nil }
             let size = page.bounds(for: .mediaBox).size, k = 2000 / max(size.width, size.height, 1)
             return page.thumbnail(of: CGSize(width: size.width * k, height: size.height * k), for: .mediaBox)

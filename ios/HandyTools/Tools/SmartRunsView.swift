@@ -1441,7 +1441,7 @@ private struct PaperThumb: View {
         .task(id: file) {
             let url = SmartPapers.folder.appendingPathComponent(file)
             img = await Task.detached(priority: .userInitiated) {
-                PDFDocument(url: url)?.page(at: 0)?.thumbnail(of: CGSize(width: 276, height: 360), for: .mediaBox)
+                Guarded.pdf(url: url)?.page(at: 0)?.thumbnail(of: CGSize(width: 276, height: 360), for: .mediaBox)
             }.value
         }
     }

@@ -22,7 +22,7 @@ enum FileHealth {
             return CGImageSourceGetCount(s) == 0 || CGImageSourceCreateThumbnailAtIndex(s, 0, small) == nil ? .damaged : nil
         }
         if ext == "pdf" {
-            guard let d = PDFDocument(url: u) else { return .damaged }
+            guard let d = Guarded.pdf(url: u) else { return .damaged }
             return !d.isLocked && d.pageCount == 0 ? .damaged : nil
         }
         if ["mp4", "mov", "m4v", "m4a", "mp3", "wav", "aac", "aif", "aiff", "caf"].contains(ext) || type?.conforms(to: .mpeg4Movie) == true {

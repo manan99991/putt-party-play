@@ -28,14 +28,14 @@ enum PDFInput {
         let scoped = url.startAccessingSecurityScopedResource()
         defer { if scoped { url.stopAccessingSecurityScopedResource() } }
         guard let data = try? Data(contentsOf: url) else { return nil }
-        return PDFDocument(data: data)
+        return Guarded.pdf(data: data)
     }
 
     /// The words in a PDF, scanned pages too. nil if it can't be opened.
     static func text(from url: URL) -> String? {
         let scoped = url.startAccessingSecurityScopedResource()
         defer { if scoped { url.stopAccessingSecurityScopedResource() } }
-        guard let data = try? Data(contentsOf: url), PDFDocument(data: data) != nil else { return nil }
+        guard let data = try? Data(contentsOf: url), Guarded.pdf(data: data) != nil else { return nil }
         return DocEngine.pdfText(data)
     }
 

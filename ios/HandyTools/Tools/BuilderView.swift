@@ -4309,7 +4309,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                 Image(uiImage: img).resizable().scaledToFit().frame(maxWidth: .infinity).frame(maxHeight: 360)
                     .opensFullSize(img, tool: chain.name)
                     .cardStyle(padding: HandySpacing.s8)
-            } else if ext.lowercased() == "pdf", PDFDocument(data: d)?.page(at: 0) != nil {
+            } else if ext.lowercased() == "pdf", Guarded.pdf(data: d)?.page(at: 0) != nil {
                 if chain.steps.contains(where: { $0.block == .photoPdf }) {
                     ScanInsight(pdf: d, original: inputPhoto)
                 }
@@ -4576,7 +4576,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
         case .video(let u): return L("Your video is ready") + (SizeTarget.fileSize(u).map { " — " + SizeTarget.format($0) } ?? "") + ". " + tap
         case .file(let d, let ext):
             let e = ext.lowercased()
-            if e == "pdf", let n = PDFDocument(data: d)?.pageCount { return "\(L("Your PDF is ready")) — \(n) \(L(n == 1 ? "page" : "pages")), \(SizeTarget.format(d.count)). " + tap }
+            if e == "pdf", let n = Guarded.pdf(data: d)?.pageCount { return "\(L("Your PDF is ready")) — \(n) \(L(n == 1 ? "page" : "pages")), \(SizeTarget.format(d.count)). " + tap }
             if ChainPayload.isPhoto(e) { return "\(L("Your picture is ready")) — \(SizeTarget.format(d.count)). " + tap }
             if ChainPayload.isAudio(e) { return "\(L("Your recording is ready")) — \(SizeTarget.format(d.count)). " + tap }
             return "\(L("Your file is ready")) — \(e.uppercased()), \(SizeTarget.format(d.count)). " + tap

@@ -54,7 +54,7 @@ object PdfCore {
     /** Copies the picked file into the app's cache so it can be read more than once. */
     fun copy(ctx: Context, uri: Uri, ext: String = "pdf"): File? = runCatching {
         val f = File.createTempFile("in_", ".$ext", ctx.cacheDir)
-        ctx.contentResolver.openInputStream(uri)!!.use { i -> f.outputStream().use { i.copyTo(it) } }
+        (ctx.contentResolver.openInputStream(uri) ?: throw java.io.FileNotFoundException("this file can\'t be opened")).use { i -> f.outputStream().use { i.copyTo(it) } }
         f
     }.getOrNull()
 

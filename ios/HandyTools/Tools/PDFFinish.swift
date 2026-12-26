@@ -7,7 +7,7 @@ struct PDFFacts: Equatable {
     var pages: Int, bytes: Int, words: Int, locked: Bool
 
     static func read(_ d: Data) -> PDFFacts? {
-        guard let doc = PDFDocument(data: d) else { return nil }
+        guard let doc = Guarded.pdf(data: d) else { return nil }
         let locked = doc.isEncrypted
         let words = locked ? 0 : (doc.string ?? "").split(whereSeparator: { $0.isWhitespace || $0.isNewline }).count
         return PDFFacts(pages: doc.pageCount, bytes: d.count, words: words, locked: locked)

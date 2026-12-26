@@ -14,7 +14,7 @@ enum FunnyMoment {
 
     static func loudness(_ url: URL, hop: Double = 0.05) async -> [Double] {
         let asset = AVURLAsset(url: url)
-        guard let track = try? await asset.loadTracks(withMediaType: .audio).first, let reader = try? AVAssetReader(asset: asset) else { return [] }
+        guard let track = try? await asset.loadTracks(withMediaType: .audio).first, let reader = try? Guarded.reader(asset: asset) else { return [] }
         let out = AVAssetReaderTrackOutput(track: track, outputSettings: [AVFormatIDKey: kAudioFormatLinearPCM, AVLinearPCMBitDepthKey: 16,
                                                                          AVLinearPCMIsFloatKey: false, AVLinearPCMIsBigEndianKey: false,
                                                                          AVNumberOfChannelsKey: 1, AVSampleRateKey: 16000])

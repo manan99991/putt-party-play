@@ -39,7 +39,7 @@ object AudioCore {
 
     private fun extractor(ctx: Context, uri: Uri): MediaExtractor {
         val ex = MediaExtractor()
-        if (uri.scheme == "file") ex.setDataSource(uri.path!!) else ex.setDataSource(ctx, uri, null)
+        if (uri.scheme == "file") ex.setDataSource(uri.path ?: throw java.io.FileNotFoundException("no path")) else ex.setDataSource(ctx, uri, null)
         return ex
     }
 
@@ -390,20 +390,20 @@ object AudioCore {
 
     /** A picked file's own name, without its ending. */
     fun displayName(ctx: Context, uri: Uri): String = runCatching {
-        if (uri.scheme == "file") return@runCatching File(uri.path!!).nameWithoutExtension
+        if (uri.scheme == "file") return@runCatching File(uri.path ?: "").nameWithoutExtension
         ctx.contentResolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c ->
             if (c.moveToFirst()) c.getString(0)?.substringBeforeLast('.') else null
         }
     }.getOrNull()?.takeIf { it.isNotBlank() } ?: "Audio"
 
     fun sizeOf(ctx: Context, uri: Uri): Long = runCatching {
-        if (uri.scheme == "file") return@runCatching File(uri.path!!).length()
+        if (uri.scheme == "file") return@runCatching File(uri.path ?: "").length()
         ctx.contentResolver.openAssetFileDescriptor(uri, "r")?.use { it.length } ?: 0L
     }.getOrDefault(0L).coerceAtLeast(0L)
 
     /** The file's ending as the picker gave it (mp3, m4a, wav…), lower case, or "". */
     fun extension(ctx: Context, uri: Uri): String = runCatching {
-        val n = if (uri.scheme == "file") File(uri.path!!).name else ctx.contentResolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c ->
+        val n = if (uri.scheme == "file") File(uri.path ?: "").name else ctx.contentResolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c ->
             if (c.moveToFirst()) c.getString(0) else null
         } ?: ""
         n.substringAfterLast('.', "").lowercase()

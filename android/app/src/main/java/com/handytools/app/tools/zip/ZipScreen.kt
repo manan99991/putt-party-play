@@ -108,7 +108,7 @@ object Zipper {
             items.forEachIndexed { i, it ->
                 z.putNextEntry(ZipEntry(names[i]))
                 val prepared = if ((shrink || strip) && isPhoto(it.name)) prepared(ctx, it.uri, shrink) else null
-                if (prepared != null) z.write(prepared) else ctx.contentResolver.openInputStream(it.uri)!!.use { s -> s.copyTo(z) }
+                if (prepared != null) z.write(prepared) else (ctx.contentResolver.openInputStream(it.uri) ?: throw java.io.FileNotFoundException("this file can\'t be opened")).use { s -> s.copyTo(z) }
                 z.closeEntry()
                 progress((i + 1f) / items.size)
             }

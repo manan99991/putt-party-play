@@ -12,7 +12,7 @@ import NaturalLanguage
 /// values and attachments are never copied, and a link that names something hidden is left off.
 enum PDFRedactor {
     static func redact(_ data: Data, boxes: [[CGRect]], hidden: [String] = [], progress: ((Double) -> Void)? = nil) -> Data? {
-        guard let doc = PDFDocument(data: data), doc.pageCount > 0, !doc.isLocked else { return nil }
+        guard let doc = Guarded.pdf(data: data), doc.pageCount > 0, !doc.isLocked else { return nil }
         // What is under the boxes in the page's own text, with whatever the caller knows of.
         var words = Set(hidden.flatMap { $0.split(whereSeparator: \.isWhitespace).map { RedactFinder.norm(String($0)) } + [RedactFinder.norm($0)] }.filter { $0.count >= 2 })
         for i in 0..<min(boxes.count, doc.pageCount) where !boxes[i].isEmpty {
@@ -42,14 +42,14 @@ enum PDFRedactor {
             v = verify(out, source: source, boxes: boxes, typed: typed) { progress?(0.7 + $0 * 0.2) }
             if v.clean, v.unread == 0 { return Proven(data: out, verdict: v, bare: false, hidden: known) }
         }
-        guard !Task.isCancelled, let doc = PDFDocument(data: data), !doc.isLocked, let out = make(doc, data, boxes: boxes, words: [], all: true, text: false, progress: { progress?(0.9 + $0 * 0.1) }), isBare(out, boxes: boxes) else { return nil }
+        guard !Task.isCancelled, let doc = Guarded.pdf(data: data), !doc.isLocked, let out = make(doc, data, boxes: boxes, words: [], all: true, text: false, progress: { progress?(0.9 + $0 * 0.1) }), isBare(out, boxes: boxes) else { return nil }
         v.under = []; v.inside = []
         return Proven(data: out, verdict: v, bare: true, hidden: known)
     }
 
     /// Nothing but pictures of the pages, with black where the boxes are: no words, links, details or notes anywhere in the file.
     static func isBare(_ d: Data, boxes: [[CGRect]]) -> Bool {
-        guard var doc = PDFDocument(data: d), let inside = PDFInside.read(d), inside.said.isEmpty, inside.notes.isEmpty, doc.outlineRoot == nil else { return false }
+        guard var doc = Guarded.pdf(data: d), let inside = PDFInside.read(d), inside.said.isEmpty, inside.notes.isEmpty, doc.outlineRoot == nil else { return false }
         for i in 0..<doc.pageCount {
             renew(&doc, d, i)
             guard let p = doc.page(at: i), p.annotations.isEmpty, (p.string ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return false }
@@ -73,7 +73,7 @@ enum PDFRedactor {
     /// An opened PDF keeps the pictures it has drawn. Opened again every few pages it lets go of them, so a long scan needs no more memory than a short one.
     private static func renew(_ doc: inout PDFDocument, _ data: Data, _ i: Int) {
         guard i > 0, i % 4 == 0 else { return }
-        autoreleasepool { if let again = PDFDocument(data: data), !again.isLocked { doc = again } }
+        autoreleasepool { if let again = Guarded.pdf(data: data), !again.isLocked { doc = again } }
     }
 
     /// `text`: the words that can still be seen are written back, invisibly, so the copy can be searched.
@@ -236,7 +236,7 @@ enum PDFRedactor {
     /// "Ann" doesn't take a piece out of "Annual". nil for a page that couldn't be looked at.
     static func places(of term: String, in data: Data, progress: ((Double) -> Void)? = nil) -> [[CGRect]?] {
         let t = term.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard var doc = PDFDocument(data: data), !doc.isLocked, t.count >= 2 else { return [] }
+        guard var doc = Guarded.pdf(data: data), !doc.isLocked, t.count >= 2 else { return [] }
         var out = [[CGRect]?](repeating: [], count: doc.pageCount)
         for hit in doc.findString(t, withOptions: [.caseInsensitive, .diacriticInsensitive]) {
             for page in hit.pages {
@@ -319,7 +319,7 @@ enum PDFRedactor {
 
     static func verify(_ out: Data, source: PageImages, boxes: [[CGRect]], typed: [String] = [], progress: ((Double) -> Void)? = nil) -> Verdict {
         var v = Verdict()
-        guard var doc = PDFDocument(data: out) else { v.under = ["?"]; return v }
+        guard var doc = Guarded.pdf(data: out) else { v.under = ["?"]; return v }
         var hidden = Set<String>(), telling = typed
         for (i, b) in boxes.enumerated() where !b.isEmpty && i < source.count {
             // Read before and after: the finished page has to give an answer too.

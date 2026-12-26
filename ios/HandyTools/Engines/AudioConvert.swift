@@ -134,7 +134,7 @@ enum AudioConvert {
         }
 
         let out = VideoEngine.tempURL(format.ext)
-        guard let reader = try? AVAssetReader(asset: asset),
+        guard let reader = try? Guarded.reader(asset: asset),
               let writer = try? AVAssetWriter(outputURL: out, fileType: format.fileType) else {
             return .failure(.cannotWrite)
         }

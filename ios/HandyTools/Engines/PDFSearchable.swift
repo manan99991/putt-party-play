@@ -9,7 +9,7 @@ enum PDFSearchable {
 
     /// Does this PDF already carry real text (so OCR would add little)?
     static func hasText(_ data: Data) -> Bool {
-        let s = (PDFDocument(data: data)?.string ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+        let s = (Guarded.pdf(data: data)?.string ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
         return s.count >= 20
     }
     static func letters(_ p: PDFPage) -> Int { (p.string ?? "").reduce(0) { $0 + ($1.isLetter || $1.isNumber ? 1 : 0) } }
@@ -18,7 +18,7 @@ enum PDFSearchable {
     /// are added, so nothing is in the file twice. `progress` reports 0…1 as pages finish. Nil if the PDF can't be read or is locked.
     static func make(_ data: Data, every: Bool = false, progress: ((Double) -> Void)? = nil) async -> Made? {
         await offMain { () -> Made? in
-            guard let doc = PDFDocument(data: data), doc.pageCount > 0, !doc.isLocked else { return nil }
+            guard let doc = Guarded.pdf(data: data), doc.pageCount > 0, !doc.isLocked else { return nil }
             var words = 0, left = 0
             let out = PDFOverlay.rewrite(data) { i, size, cg in
                 defer { progress?(Double(i + 1) / Double(doc.pageCount)) }
