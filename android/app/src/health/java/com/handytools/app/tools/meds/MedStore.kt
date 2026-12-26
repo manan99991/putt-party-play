@@ -162,7 +162,7 @@ object MedCodec {
     fun packed(meds: List<Med>): String = java.util.Base64.getUrlEncoder().withoutPadding().encodeToString(toJson(meds, keepIds = false).toString().toByteArray())
     fun shareLink(meds: List<Med>): String = LINK_PAGE + "#" + packed(meds)
     fun linkMessage(meds: List<Med>): String =
-        "Your medicine reminders — tap the link to add them to Tenzy:\n" + meds.joinToString("\n") { "• ${it.name} — ${MedLogic.summary(it)}" } + "\n" + shareLink(meds)
+        com.handytools.app.I18n.t("Your medicine reminders — tap the link to add them to Tenzy:") + "\n" + meds.joinToString("\n") { "• ${it.name} — ${MedLogic.summary(it)}" } + "\n" + shareLink(meds)
 
     fun shareText(meds: List<Med>): String =
         PREFIX + Base64.encodeToString(toJson(meds, keepIds = false).toString().toByteArray(), Base64.NO_WRAP)

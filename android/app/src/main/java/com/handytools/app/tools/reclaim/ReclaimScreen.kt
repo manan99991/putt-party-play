@@ -408,7 +408,7 @@ fun BulkShrinkScreen(kind: ShrinkKind, footer: @Composable () -> Unit = {}) {
 /** A reduced video next to its original, both playing together (25 Dec, Manan: see both before the new one replaces it). */
 @Composable
 private fun SideBySide(m: ShrinkEngine.Made, close: () -> Unit) {
-    androidx.compose.ui.window.Dialog(onDismissRequest = close, properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)) {
+    com.handytools.app.ui.SolidDialog(onDismissRequest = close, properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)) {
         HCard(Modifier.fillMaxWidth().padding(12.dp).testTag("reclaim-compare")) {
             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(I18n.t("Compare"), style = MaterialTheme.typography.titleMedium)

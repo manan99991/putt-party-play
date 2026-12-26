@@ -256,16 +256,16 @@ object MedLogic {
             Pattern.DAILY -> com.handytools.app.I18n.f("Every day at %@", timeText)
             Pattern.EVERY_HOURS -> "Every ${m.everyHours} h, $timeText"
             Pattern.WEEKDAYS -> listOf(2, 3, 4, 5, 6, 7, 1).filter { it in m.weekdays }.joinToString(", ") { dayNames.getValue(it) } + " at $timeText"
-            Pattern.EVERY_DAYS -> "Every ${maxOf(1, m.every ?: 2)} days at $timeText"
-            Pattern.EVERY_WEEKS -> if ((m.every ?: 1) <= 1) "Every week at $timeText" else "Every ${m.every} weeks at $timeText"
-            Pattern.EVERY_MONTHS -> if ((m.every ?: 1) <= 1) "Every month at $timeText" else "Every ${m.every} months at $timeText"
-            Pattern.MONTH_DAY -> "Day ${m.dayOfMonth ?: Calendar.getInstance().apply { timeInMillis = m.start }.get(Calendar.DAY_OF_MONTH)} of each month at $timeText"
-            Pattern.CYCLE -> "${maxOf(1, m.daysOn ?: 21)} days on, ${maxOf(0, m.daysOff ?: 7)} off, at $timeText"
-            Pattern.ONCE -> "Once, ${java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM).format(java.util.Date(m.start))} at $timeText"
+            Pattern.EVERY_DAYS -> com.handytools.app.I18n.fmt("Every %1\$d days at %2\$@", maxOf(1, m.every ?: 2), timeText)
+            Pattern.EVERY_WEEKS -> if ((m.every ?: 1) <= 1) com.handytools.app.I18n.fmt("Every week at %@", timeText) else com.handytools.app.I18n.fmt("Every %1\$d weeks at %2\$@", m.every ?: 1, timeText)
+            Pattern.EVERY_MONTHS -> if ((m.every ?: 1) <= 1) com.handytools.app.I18n.fmt("Every month at %@", timeText) else com.handytools.app.I18n.fmt("Every %1\$d months at %2\$@", m.every ?: 1, timeText)
+            Pattern.MONTH_DAY -> com.handytools.app.I18n.fmt("Day %1\$d of each month at %2\$@", m.dayOfMonth ?: Calendar.getInstance().apply { timeInMillis = m.start }.get(Calendar.DAY_OF_MONTH), timeText)
+            Pattern.CYCLE -> com.handytools.app.I18n.fmt("%1\$d days on, %2\$d off, at %3\$@", maxOf(1, m.daysOn ?: 21), maxOf(0, m.daysOff ?: 7), timeText)
+            Pattern.ONCE -> com.handytools.app.I18n.fmt("Once, %1\$@ at %2\$@", java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM).format(java.util.Date(m.start)), timeText)
             Pattern.AS_NEEDED -> com.handytools.app.I18n.t("When you need it") +
                 (m.gapHours?.let { " · " + com.handytools.app.I18n.fmt("at least %d hours apart", it) } ?: "") + (m.maxADay?.let { " · " + com.handytools.app.I18n.fmt("at most %d a day", it) } ?: "")
         }
-        if (m.pattern.longGap && (m.earlyDays ?: 0) > 0) s += if (m.earlyDays == 1) " · heads-up the day before" else " · heads-up ${m.earlyDays} days before"
+        if (m.pattern.longGap && (m.earlyDays ?: 0) > 0) s += " · " + if (m.earlyDays == 1) com.handytools.app.I18n.t("heads-up the day before") else com.handytools.app.I18n.fmt("heads-up %d days before", m.earlyDays ?: 1)
         m.supply?.let { left -> s += " · $left left" + (daysLeft(m)?.let { " (about $it d)" } ?: "") }
         return s
     }
@@ -294,12 +294,12 @@ object MedLogic {
     fun medLines(meds: List<Med>, lastTaken: (Med) -> Long?, now: Long, is24: Boolean = false): List<String> {
         val day = java.text.SimpleDateFormat("MMM d", java.util.Locale.getDefault())
         return meds.filter { !it.paused }.map { m ->
-            val last = lastTaken(m)?.let { "Took ${m.name} ${day.format(java.util.Date(it))}" } ?: "${m.name}: not taken yet"
+            val last = lastTaken(m)?.let { com.handytools.app.I18n.fmt("Took %1\$@ %2\$@", m.name, day.format(java.util.Date(it))) } ?: com.handytools.app.I18n.fmt("%@: not taken yet", m.name)
             val nx = next(m, now, 1).firstOrNull()
             if (m.pattern == Pattern.AS_NEEDED || nx == null) "$last." else {
                 val c = Calendar.getInstance().apply { timeInMillis = nx }; val tl = TimeOfDay(c.get(Calendar.HOUR_OF_DAY), c.get(Calendar.MINUTE)).label(is24)
                 val d = daysBetween(now, nx)
-                "$last, next due " + (if (d == 0) "today $tl" else if (d == 1) "tomorrow $tl" else day.format(java.util.Date(nx))) + "."
+                "$last, " + com.handytools.app.I18n.fmt("next due %@", if (d == 0) com.handytools.app.I18n.t("today") + " $tl" else if (d == 1) com.handytools.app.I18n.t("tomorrow") + " $tl" else day.format(java.util.Date(nx))) + "."
             }
         }
     }

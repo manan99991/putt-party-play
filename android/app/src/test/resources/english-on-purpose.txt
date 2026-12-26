@@ -265,7 +265,6 @@ User-Agent
 Mozilla/5.0 (Android) Tenzy
 
 # tools/shrink/ShrinkEngine.kt
- AND %@ = 'image/jpeg'
 
 # tools/studio/Reels.kt
 STUDIO| export failed: %@ %@: %@
@@ -574,3 +573,7 @@ A usual range, not a promise. Add half again if it's your first time.
 Date,Merchant,Total,Tax,Currency,Category
 Tenzy Android %@: a Vault item didn't open
 Tenzy %@ · Android %@\nVault item didn't open\nkind: %@\nending: %@\nsize: %@ bytes\nwhy: %@
+Tenzy %@ · %@ · Android %@
+Tenzy Android %@ crashes and freezes
+MOMENTS| best %.2fs %s of %d
+ AND %@ IN ('image/jpeg', 'image/png')
