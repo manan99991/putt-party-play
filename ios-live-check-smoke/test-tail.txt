@@ -1,40 +1,40 @@
-    t =    72.95s                                                                 Waiting 30.0s for "smartrun-on-receipts" Any to exist
-    t =    74.03s                                                                     Checking `Expect predicate `existsNoRetry == 1` for object "smartrun-on-receipts" Any`
-    t =    74.24s                                                                         Checking existence of `"smartrun-on-receipts" Any`
-    t =    87.09s                                                                 Find the "smartrun-on-receipts" Any
-    t =    87.55s                                                                 Tap "smartrun-on-receipts" Switch[0.93, 0.50]
-    t =    87.55s                                                                     Wait for com.tenzy.toolkit to idle
-    t =    87.56s                                                                     Find the "smartrun-on-receipts" Switch
-    t =    87.58s                                                                     Check for interrupting elements affecting "smartrun-on-receipts" Switch
-    t =    88.18s                                                                     Synthesize event
-    t =    88.19s                                                                         Find the "smartrun-on-receipts" Switch
-    t =    88.22s                                                                         Find the "smartrun-on-receipts" Switch
-    t =    88.25s                                                                         Find the "smartrun-on-receipts" Switch
-    t =    90.87s                                                                     Wait for com.tenzy.toolkit to idle
-    t =    92.56s                                                                 Checking existence of `Alert (First Match)`
-    t =    94.63s                                                                 Checking existence of `Alert (First Match)`
-    t =    96.30s                                                                 Checking existence of `Alert (First Match)`
-    t =    96.62s                                                                 Waiting 15.0s for "smartrun-test-receipts" Any to exist
-    t =    97.70s                                                                     Checking `Expect predicate `existsNoRetry == 1` for object "smartrun-test-receipts" Any`
-    t =    97.77s                                                                         Checking existence of `"smartrun-test-receipts" Any`
-    t =    98.31s                                                                 Tap "smartrun-test-receipts" Any
-    t =    98.31s                                                                     Wait for com.tenzy.toolkit to idle
-    t =    98.33s                                                                     Find the "smartrun-test-receipts" Any
-    t =    98.34s                                                                     Check for interrupting elements affecting "smartrun-test-receipts" Button
-    t =    98.77s                                                                     Synthesize event
-    t =   100.09s                                                                     Wait for com.tenzy.toolkit to idle
-    t =   107.71s                                                                 Waiting 90.0s for "smartrun-check-receipts" Any to exist
-    t =   108.80s                                                                     Checking `Expect predicate `existsNoRetry == 1` for object "smartrun-check-receipts" Any`
-    t =   108.87s                                                                         Checking existence of `"smartrun-check-receipts" Any`
-    t =   116.59s                                                                         Capturing element debug description
-    t =   116.73s                                                                     Checking `Expect predicate `existsNoRetry == 1` for object "smartrun-check-receipts" Any`
-    t =   116.87s                                                                         Checking existence of `"smartrun-check-receipts" Any`
-    t =   124.84s                                                                         Capturing element debug description
-    t =   125.72s                                                                     Checking `Expect predicate `existsNoRetry == 1` for object "smartrun-check-receipts" Any`
-    t =   125.85s                                                                         Checking existence of `"smartrun-check-receipts" Any`
-    t =   128.43s                                                                         Capturing element debug description
-    t =   128.76s                                                                     Checking `Expect predicate `existsNoRetry == 1` for object "smartrun-check-receipts" Any`
-    t =   128.93s                                                                         Checking existence of `"smartrun-check-receipts" Any`
-    t =   156.20s                                                                         Capturing element debug description
-    t =   156.81s                                                                     Checking `Expect predicate `existsNoRetry == 1` for object "smartrun-check-receipts" Any`
-    t =   156.99s                                                                         Checking existence of `"smartrun-check-receipts" Any`
+    t =   125.78s                                                                     Requesting snapshot of accessibility hierarchy for app with pid 41825
+    t =   125.81s                                                                     Swipe up Target Application 'com.tenzy.toolkit'
+    t =   125.81s                                                                         Wait for com.tenzy.toolkit to idle
+    t =   125.82s                                                                         Find the Target Application 'com.tenzy.toolkit'
+    t =   125.84s                                                                         Check for interrupting elements affecting "Tenzy" Application
+    t =   125.94s                                                                         Synthesize event
+    t =   126.40s                                                                         Wait for com.tenzy.toolkit to idle
+    t =   127.50s                                                                     Requesting snapshot of accessibility hierarchy for app with pid 41825
+    t =   127.62s                                                                     Requesting snapshot of accessibility hierarchy for app with pid 41825
+    t =   127.65s                                                                     Terminate com.tenzy.toolkit:41825
+    t =   130.74s SMOKE scrub
+SMOKE| scrub opening at 2026-12-26 06:55:29 +0000
+    t =   130.75s                                                                     Checking existence of `Alert (First Match)`
+    t =   130.85s                                                                     Open com.tenzy.toolkit
+    t =   130.85s                                                                         Launch com.tenzy.toolkit
+2026-12-26 00:55:29.523 xcodebuild[38658:3270276] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 00:55:29.523 xcodebuild[38658:3270276] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   132.26s                                                                             Setting up automation session
+    t =   136.88s                                                                             Wait for com.tenzy.toolkit to idle
+    t =   144.74s                                                                     Wait for com.tenzy.toolkit to become Running Foreground
+    t =   145.75s                                                                     Requesting snapshot of accessibility hierarchy for app with pid 41890
+    t =   146.02s                                                                     Requesting snapshot of accessibility hierarchy for app with pid 41890
+    t =   146.07s                                                                     Swipe up Target Application 'com.tenzy.toolkit'
+    t =   146.07s                                                                         Wait for com.tenzy.toolkit to idle
+    t =   146.07s                                                                         Find the Target Application 'com.tenzy.toolkit'
+    t =   146.09s                                                                         Check for interrupting elements affecting "Tenzy" Application
+    t =   146.12s                                                                         Synthesize event
+    t =   146.57s                                                                         Wait for com.tenzy.toolkit to idle
+    t =   147.05s                                                                     Requesting snapshot of accessibility hierarchy for app with pid 41890
+    t =   147.21s                                                                     Requesting snapshot of accessibility hierarchy for app with pid 41890
+    t =   147.24s                                                                     Terminate com.tenzy.toolkit:41890
+    t =   148.34s SMOKE identify
+SMOKE| identify opening at 2026-12-26 06:55:46 +0000
+    t =   148.34s                                                                     Checking existence of `Alert (First Match)`
+    t =   148.81s                                                                     Open com.tenzy.toolkit
+    t =   148.81s                                                                         Launch com.tenzy.toolkit
+2026-12-26 00:55:47.478 xcodebuild[38658:3270276] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 00:55:47.478 xcodebuild[38658:3270276] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   151.07s                                                                             Setting up automation session
+    t =   156.16s                                                                             Wait for com.tenzy.toolkit to idle

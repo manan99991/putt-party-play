@@ -23,3 +23,13 @@ Test Case '-[HandyToolsUITests.SendSheetTests testDuplicateRowsGoAndComeBack]' s
 <unknown>:0: error: -[HandyToolsUITests.SendSheetTests testDuplicateRowsGoAndComeBack] : Failed to get background assertion for target app with pid 39827: No failure details provided
 Test Case '-[HandyToolsUITests.SendSheetTests testDuplicateRowsGoAndComeBack]' failed (57.107 seconds).
 Test Case '-[HandyToolsUITests.SendSheetTests testFromAReceiptJustAdded]' started.
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/SendSheetTests.swift:70: error: -[HandyToolsUITests.SendSheetTests testFromAReceiptJustAdded] : XCTAssertTrue failed - no receipt found
+Test Case '-[HandyToolsUITests.SendSheetTests testFromAReceiptJustAdded]' failed (204.708 seconds).
+Test Case '-[HandyToolsUITests.SendSheetTests testFromItsOwnPage]' started.
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/SendSheetTests.swift:20: error: -[HandyToolsUITests.SendSheetTests testFromItsOwnPage] : XCTAssertTrue failed - Send opened nothing (page, round 1)
+Test Case '-[HandyToolsUITests.SendSheetTests testFromItsOwnPage]' failed (117.414 seconds).
+Test Case '-[HandyToolsUITests.SendSheetTests testFromMyStuff]' started.
+Test Case '-[HandyToolsUITests.SendSheetTests testFromMyStuff]' passed (185.799 seconds).
+Test Case '-[HandyToolsUITests.SendSheetTests testFromMyTools]' started.
+Test Case '-[HandyToolsUITests.SendSheetTests testFromMyTools]' passed (104.844 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart1]' started.
