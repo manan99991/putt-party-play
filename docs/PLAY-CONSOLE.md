@@ -62,7 +62,24 @@ If the task is stopped or delayed:
 2. Open Sleep Sounds, start the night recorder, show the notification, stop it.
 3. Open Sleep Sounds, tap a sound, lock the phone, stop it from the notification.
 
-No other service type is used. Long jobs finish as ordinary scheduled jobs, which need no declaration.
+**Media processing (Android 15 and later) and data sync (Android 14 and earlier).** Task: Other. (Added 25 Dec for Free up gigabytes.)
+
+> Free up gigabytes: the person picks their biggest videos, photos and files and taps Shrink. Tenzy makes smaller copies on the
+> phone, one after another, which can take several minutes for a large batch. The work keeps going while the person uses other
+> apps, with a notification the whole time that shows the progress and the time left, and it stops on its own when the batch is
+> done. Nothing is uploaded; every copy stays on the phone, and nothing replaces an original until the person taps Keep.
+
+If the task is stopped or delayed:
+
+> The shrinking stops part way. The finished copies are kept, and the rest only continue when the person opens Tenzy again,
+> so the space they asked for isn't freed.
+
+The CPU is kept awake (WAKE_LOCK) only while that batch runs; it is released when the batch ends or is stopped.
+
+**OWNER: one short video, recorded on a real phone.**
+4. Open Free up gigabytes, tap Find the biggest, tap Shrink, show the notification with the bar, go to the home screen, come back, show the results.
+
+No other service type is used. Other long jobs finish as ordinary scheduled jobs, which need no declaration.
 
 ## Health
 
