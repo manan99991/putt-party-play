@@ -62,10 +62,10 @@ class OwnReader(numbers: InputStream, pieces: InputStream, labels: InputStream) 
         ids.reverse(); where.reverse(); return ids.take(limit).toIntArray() to where.take(limit)
     }
 
-    private fun v(n: String) = t.getValue(n).f!!
+    private fun v(n: String) = checkNotNull(t.getValue(n).f) { "reader table $n has no numbers" }
     /** x (n rows) through a layer: weights times each row, plus the bias. */
     private fun lin(x: FloatArray, n: Int, name: String): FloatArray {
-        val w = t.getValue("$name.weight"); val f = w.f!!; val b = v("$name.bias"); val c = w.cols; val o = FloatArray(n * w.rows)
+        val w = t.getValue("$name.weight"); val f = checkNotNull(w.f) { "reader table $name has no numbers" }; val b = v("$name.bias"); val c = w.cols; val o = FloatArray(n * w.rows)
         for (i in 0 until n) for (r in 0 until w.rows) { var s = b[r]; var p = r * c; var q = i * c; repeat(c) { s += f[p++] * x[q++] }; o[i * w.rows + r] = s }
         return o
     }
@@ -80,7 +80,7 @@ class OwnReader(numbers: InputStream, pieces: InputStream, labels: InputStream) 
     fun read(words: String, kind: String? = null, count: String = "1", shows: List<String> = emptyList()): Heard {
         val head = if (kind == null || kind == "none") "no file" else (listOf(kind, count) + shows.map { if (it in names.getValue("mark")) it else "none" }).joinToString(" ")
         val (a, _) = cut(head, 24); val (w, where) = cut(words, 72); val ids = intArrayOf(0) + a + 2 + w + 2; val n = ids.size
-        val e = t.getValue("E.word_embeddings.weight"); val p = v("E.position_embeddings.weight"); var h = FloatArray(n * d) { i -> val r = ids[i / d]; e.b!![r * d + i % d] * e.scale!![r] + p[i] }
+        val e = t.getValue("E.word_embeddings.weight"); val p = v("E.position_embeddings.weight"); var h = FloatArray(n * d) { i -> val r = ids[i / d]; checkNotNull(e.b)[r * d + i % d] * checkNotNull(e.scale)[r] + p[i] }
         norm(h, n, "E.LayerNorm", 1e-12f); val hd = d / HEADS; val root = 1 / sqrt(hd.toFloat())
         for (l in 0 until layers) {
             val q = lin(h, n, "L$l.attention.self.query"); val k = lin(h, n, "L$l.attention.self.key"); val u = lin(h, n, "L$l.attention.self.value"); val c = FloatArray(n * d); val s = FloatArray(n)
