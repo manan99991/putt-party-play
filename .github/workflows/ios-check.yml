@@ -48,6 +48,7 @@ jobs:
       - name: Clean work folder on the mini (no sparse checkout left from another job; lesson iPhone 33)
         working-directory: .
         run: |
+          set +e   # git config --unset-all returns 5 when a key is absent; bash -e then killed this step (lesson iPhone 21)
           [ -d .git ] || exit 0
           git sparse-checkout disable 2>/dev/null || true
           git config --unset-all core.sparseCheckout 2>/dev/null; git config --unset-all core.sparseCheckoutCone 2>/dev/null; git config --unset-all extensions.worktreeConfig 2>/dev/null
@@ -147,6 +148,7 @@ jobs:
       - name: Clean work folder on the mini (no sparse checkout left from another job; lesson iPhone 33)
         working-directory: .
         run: |
+          set +e   # git config --unset-all returns 5 when a key is absent; bash -e then killed this step (lesson iPhone 21)
           [ -d .git ] || exit 0
           git sparse-checkout disable 2>/dev/null || true
           git config --unset-all core.sparseCheckout 2>/dev/null; git config --unset-all core.sparseCheckoutCone 2>/dev/null; git config --unset-all extensions.worktreeConfig 2>/dev/null
