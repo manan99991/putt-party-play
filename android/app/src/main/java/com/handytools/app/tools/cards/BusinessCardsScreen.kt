@@ -229,6 +229,7 @@ fun BusinessCardsScreen() {
                         HSecondaryButton("Choose card photos", Modifier.fillMaxWidth().testTag("cards-pick")) {
                             picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
                         }
+                        com.handytools.app.tools.power.SuggestedPhotos(com.handytools.app.tools.power.PhotoKinds.Kind.CARD) { read(listOf(it)) }
                     }
                     BigToggle(t("My cards have a back side — pair them front, back"), twoSided) { twoSided = it }
                     Text(t("Scan a whole stack in one go — each card becomes its own contact."), fontSize = 12.sp, color = Handy.palette.textSecondary)

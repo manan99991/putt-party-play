@@ -168,6 +168,7 @@ fun ScanCsvScreen() {
             if (text.isBlank()) {
                 HPrimaryButton("Take a photo", Modifier.testTag("tool-camera"), enabled = !busy) { camera() }
                 HSecondaryButton("Choose a photo or screenshot", Modifier.fillMaxWidth(), enabled = !busy) { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+                com.handytools.app.tools.power.SuggestedPhotos(com.handytools.app.tools.power.PhotoKinds.Kind.TABLE) { usePhoto(it) }
                 HSecondaryButton("Paste", Modifier.fillMaxWidth().testTag("datagrab-paste"), enabled = !busy) {
                     when (val p = com.handytools.app.tools.Pasted.read(ctx)) {
                         is com.handytools.app.tools.Pasted.Words -> { DataGrabSession.photo = null; DataGrabSession.text = p.text }

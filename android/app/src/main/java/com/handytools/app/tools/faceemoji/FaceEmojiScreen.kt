@@ -90,8 +90,8 @@ fun FaceEmojiScreen() {
     var result by remember { mutableStateOf<Pair<Bitmap, File>?>(null) }
     var note by remember { mutableStateOf<String?>(null) }
 
-    val picker = com.handytools.app.tools.rememberLinePhotos(busy = { finding || working }) { uri: Uri? ->
-        if (uri == null) return@rememberLinePhotos
+    fun onPicked(uri: Uri?) {
+        if (uri == null) return
         note = null; result = null; covers = emptyList(); finding = true
         scope.launch {
             val b = withContext(Dispatchers.IO) { ScrubberEngine.loadBitmap(ctx, uri, 3000) }
@@ -105,6 +105,7 @@ fun FaceEmojiScreen() {
             addMode = covers.isEmpty(); finding = false
         }
     }
+    val picker = com.handytools.app.tools.rememberLinePhotos(busy = { finding || working }) { onPicked(it) }
 
     PowerToolPage("faceemoji", compactHeader = photo != null) {
         com.handytools.app.tools.AskForWork(covers.ifEmpty { null })
@@ -114,6 +115,7 @@ fun FaceEmojiScreen() {
                 Column(Modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text("🙈", fontSize = 52.sp)
                     HPrimaryButton("Choose a photo", Modifier.fillMaxWidth().testTag("faceemoji-pick")) { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+                    com.handytools.app.tools.power.SuggestedPhotos(com.handytools.app.tools.power.PhotoKinds.Kind.PEOPLE) { onPicked(it) }
                     if (finding) NoteText(t("Finding faces…"))
                     note?.let { Text(com.handytools.app.I18n.t(it), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
                 }
