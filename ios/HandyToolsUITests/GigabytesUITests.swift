@@ -103,4 +103,40 @@ final class GigabytesUITests: XCTestCase {
         }
         shot(app, "home")
     }
+
+    /// Owner rule (26 Dec): a long job runs at the same pace with Tenzy in the background as in front (within 10%) and runs
+    /// to the end. The same batch is run twice: once watched, once with Tenzy sent to the Home Screen the moment it starts.
+    func testSamePaceInTheBackground() {
+        let app = XCUIApplication.tenzy()
+        app.launchArguments = ["-route", "reclaim", "-uitest", "-seedheavyvideo"]
+        app.launch()
+        let any = app.descendants(matching: .any)
+        var front = 0.0
+        func runOnce(background: Bool) -> Double {
+            let find = app.buttons["reclaim-find"].firstMatch
+            XCTAssertTrue(find.waitForExistence(timeout: 60)); find.tap()
+            let run = app.buttons["reclaim-run"].firstMatch
+            XCTAssertTrue(run.waitForExistence(timeout: 240))
+            for _ in 0..<4 where !run.isHittable { app.swipeUp(velocity: .slow) }
+            run.tap()
+            if background { XCUIDevice.shared.press(.home) }
+            let took = any["reclaim-took"].firstMatch
+            if background {
+                // Away for as long as it can take, then back to read the run's own clock (set when it ended).
+                sleep(UInt32(max(30, front * 1.5 + 10)))
+                app.activate()
+            }
+            XCTAssertTrue(took.waitForExistence(timeout: 900), "the run didn't end")
+            return Double(took.label) ?? Double((took.value as? String) ?? "") ?? -1
+        }
+        front = runOnce(background: false)
+        let again = app.buttons["Start over"].firstMatch
+        for _ in 0..<6 where !again.isHittable { app.swipeUp(velocity: .slow) }
+        again.tap()
+        let back = runOnce(background: true)
+        print("PACE| front \(front) s, back \(back) s")
+        XCTAssertGreaterThan(front, 0)
+        XCTAssertLessThanOrEqual(back, front * 1.10 + 2, "in the background it took \(back) s against \(front) s in front")
+        shot(app, "pace")
+    }
 }

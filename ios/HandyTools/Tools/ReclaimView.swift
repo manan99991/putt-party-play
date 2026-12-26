@@ -56,6 +56,8 @@ struct ReclaimView: View {
     @State private var resumable: ReclaimRun.State?
     @State private var keeping = false
     @State private var fileMade: [String: FileSpace.Made] = [:]
+    /// How long the last run took, start to end (shown to UI tests, which time the same run in front and in the background).
+    @State private var took: Double = 0
     private var fileRoots: [URL] { [FileSpace.own] + FileSpace.folders() }
 
     var body: some View {
@@ -81,6 +83,7 @@ struct ReclaimView: View {
             case .results: results
             case .done: doneCard
             }
+            if Launch.uitest, took > 0 { Text(verbatim: String(format: "%.1f", took)).font(.system(size: 1)).opacity(0.01).accessibilityIdentifier("reclaim-took") }
             if let note { Label(L(note), systemImage: "info.circle.fill").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true) }
         }
         .sheet(item: Binding(get: { playing.map { ReclaimPlay(url: $0) } }, set: { playing = $0?.url })) { MediaPlayerSheet(url: $0.url) }
@@ -447,6 +450,7 @@ struct ReclaimView: View {
             }
             await MainActor.run {
                 _ = out
+                took = Date().timeIntervalSince(startedAt)
                 progress = 1; stage = .results; freeNow = ReclaimRun.freeBytes()
                 if !made.isEmpty { finishIfDecided() }
                 if Task.isCancelled { note = "Stopped. Here's what was finished — tap Carry on next time to do the rest." }
@@ -516,7 +520,7 @@ struct ReclaimView: View {
 
     private func reset() {
         for m in made where !kept.contains(m.id) { try? FileManager.default.removeItem(at: m.file) }
-        made = []; found = []; picked = []; only = 0; freed = 0; keptBoth = 0; note = nil; kept = []; stage = .start
+        made = []; found = []; picked = []; only = 0; freed = 0; keptBoth = 0; note = nil; kept = []; took = 0; stage = .start
         ReclaimRun.clear()
     }
 }
