@@ -1,40 +1,40 @@
-2026-12-25 23:57:04.693402-0600 HandyTools[21880:3186104] [Context] [PREFLIGHTING] context 0x144f67000: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6010 "Timed out waiting for model to be loaded." UserInfo={NSDescription=Timed out waiting for model to be loaded.}
-2026-12-25 23:57:04.866369-0600 HandyTools[21880:3185889] [IIE] Timed out waiting for model to be loaded.
-2026-12-25 23:57:04.866370-0600 HandyTools[21880:3185883] [IIE] Timed out waiting for model to be loaded.
-2026-12-25 23:57:04.866389-0600 HandyTools[21880:3185881] [IIE] Timed out waiting for model to be loaded.
-2026-12-25 23:57:04.867409-0600 HandyTools[21880:3185889] [Context] [PREFLIGHTING] context 0x144f67000: failed to preflight IIEModel, error: Error Domain=MRCErrorDomain Code=-6010 "Timed out waiting for model to be loaded." UserInfo={NSDescription=Timed out waiting for model to be loaded.}
-2026-12-25 23:57:04.867608-0600 HandyTools[21880:3185883] [Context] [PREFLIGHTING] context 0x144f67000: failed to preflight IIEModel, error: Error Domain=MRCErrorDomain Code=-6010 "Timed out waiting for model to be loaded." UserInfo={NSDescription=Timed out waiting for model to be loaded.}
-2026-12-25 23:57:04.867859-0600 HandyTools[21880:3185881] [Context] [PREFLIGHTING] context 0x144f67000: failed to preflight IIEModel, error: Error Domain=MRCErrorDomain Code=-6010 "Timed out waiting for model to be loaded." UserInfo={NSDescription=Timed out waiting for model to be loaded.}
-2026-12-25 23:57:05.287565-0600 HandyTools[21880:3186121] [IIE] Timed out waiting for model to be loaded.
-2026-12-25 23:57:05.289735-0600 HandyTools[21880:3186121] [Context] [PREFLIGHTING] context 0x144f67000: failed to preflight IIEModel, error: Error Domain=MRCErrorDomain Code=-6010 "Timed out waiting for model to be loaded." UserInfo={NSDescription=Timed out waiting for model to be loaded.}
-2026-12-25 23:57:07.706893-0600 HandyTools[21880:3185231] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 23:57:09.648178-0600 HandyTools[21880:3185884] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 23:57:15.498062-0600 HandyTools[21880:3186121] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 23:57:16.031301-0600 HandyTools[21880:3185889] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-DIAG| papers: photo 1000x1500, read 1000x1500, 14 lines, 1 receipt
-DIAG| papers: photo 1000x1500, read 1000x1500, 14 lines, 1 receipt
-DIAG| papers: photo 1000x1500, read 1000x1500, 14 lines, 1 receipt
-DIAG| sweep took 2.2 s, first sign 0.00 s, longest still 0.8 s, finds ["LAKESIDE HOTEL at 1.2", "PINE HARDWARE at 1.6", "HARBOUR GRILL at 2.2"], still in iCloud 0
-DIAG| sweep took 0.0 s, first sign 0.00 s, longest still 0.0 s, finds ["HARBOUR GRILL at 0.0", "PINE HARDWARE at 0.0", "LAKESIDE HOTEL at 0.0"], still in iCloud 0
-Test Case '-[HandyToolsTests.ReceiptSweepTests testTheSecondRunIsInstant]' passed (18.569 seconds).
-Test Case '-[HandyToolsTests.ReceiptSweepTests testTwentyFivePhotosOnThePhoneInTenSeconds]' started.
-2026-12-25 23:57:22.325247-0600 HandyTools[21880:3185613] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-DIAG| one photo: look 0.73 s (0 labels, 29 letters), read in full 1.51 s
-2026-12-25 23:57:24.114237-0600 HandyTools[21880:3186100] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-DIAG| one receipt: look 0.65 s (0 labels, 142 letters), read in full 1.20 s
-DIAG| papers: photo 1000x1500, read 1000x1500, 14 lines, 1 receipt
-DIAG| papers: photo 1000x1500, read 1000x1500, 14 lines, 1 receipt
-DIAG| papers: photo 1000x1500, read 1000x1500, 14 lines, 1 receipt
-DIAG| sweep took 2.9 s, first sign 0.00 s, longest still 0.6 s, finds ["HARBOUR GRILL at 1.8", "PINE HARDWARE at 2.4", "LAKESIDE HOTEL at 2.9"], still in iCloud 0
-Test Case '-[HandyToolsTests.ReceiptSweepTests testTwentyFivePhotosOnThePhoneInTenSeconds]' passed (7.092 seconds).
-Test Case '-[HandyToolsTests.ReceiptSweepTests testWhenEveryPhotoIsInICloudAndNoneCome]' started.
-2026-12-25 23:57:29.845544-0600 HandyTools[21880:3185613] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 23:57:29.885026-0600 HandyTools[21880:3186104] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 23:57:30.748197-0600 HandyTools[21880:3185890] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-DIAG| sweep took 26.0 s, first sign 0.00 s, longest still 1.6 s, finds [], still in iCloud 25
-Test Case '-[HandyToolsTests.ReceiptSweepTests testWhenEveryPhotoIsInICloudAndNoneCome]' passed (26.044 seconds).
-Test Case '-[HandyToolsTests.ReceiptSweepTests testWhenICloudNeverAnswersTheOnesOnThePhoneStillComeFirst]' started.
-DIAG| papers: photo 1000x1500, read 1000x1500, 14 lines, 1 receipt
-2026-12-25 23:57:56.145464-0600 HandyTools[21880:3187347] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-DIAG| papers: photo 1000x1500, read 1000x1500, 14 lines, 1 receipt
-DIAG| papers: photo 1000x1500, read 1000x1500, 14 lines, 1 receipt
+2026-12-26 00:06:15.629829-0600 HandyTools[21880:3203105] [] CVPixelBufferCreate returned err -6680. width 700, height 900, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-26 00:06:15.644217-0600 HandyTools[21880:3203105] [] CVPixelBufferCreate returned err -6680. width 560, height 720, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-26 00:06:15.658052-0600 HandyTools[21880:3203105] [] CVPixelBufferCreate returned err -6680. width 560, height 720, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-26 00:06:15.671859-0600 HandyTools[21880:3203105] [] CVPixelBufferCreate returned err -6680. width 560, height 720, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+AUDIT| size make this pdf under 500 KB → 384409 bytes, “Shrink the PDF under 500 KB”
+2026-12-26 00:06:15.697995-0600 HandyTools[21880:3202777] [] CVPixelBufferCreate returned err -6680. width 1400, height 1800, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-26 00:06:15.787569-0600 HandyTools[21880:3202777] [] CVPixelBufferCreate returned err -6680. width 2800, height 3600, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-26 00:06:15.824230-0600 HandyTools[21880:3202777] [] CVPixelBufferCreate returned err -6680. width 1400, height 1800, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-26 00:06:15.913750-0600 HandyTools[21880:3202777] [] CVPixelBufferCreate returned err -6680. width 2800, height 3600, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-26 00:06:15.958226-0600 HandyTools[21880:3202777] [] CVPixelBufferCreate returned err -6680. width 1400, height 1800, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-26 00:06:16.044809-0600 HandyTools[21880:3202777] [] CVPixelBufferCreate returned err -6680. width 2800, height 3600, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-26 00:06:16.140370-0600 HandyTools[21880:3202777] [] CVPixelBufferCreate returned err -6680. width 2240, height 2880, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-26 00:06:16.228977-0600 HandyTools[21880:3202777] [] CVPixelBufferCreate returned err -6680. width 2240, height 2880, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-26 00:06:16.317157-0600 HandyTools[21880:3202777] [] CVPixelBufferCreate returned err -6680. width 2240, height 2880, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-26 00:06:16.390717-0600 HandyTools[21880:3202777] [] CVPixelBufferCreate returned err -6680. width 1820, height 2340, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-26 00:06:16.456238-0600 HandyTools[21880:3202777] [] CVPixelBufferCreate returned err -6680. width 1820, height 2340, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-26 00:06:16.524022-0600 HandyTools[21880:3202777] [] CVPixelBufferCreate returned err -6680. width 1820, height 2340, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-26 00:06:16.563737-0600 HandyTools[21880:3202777] [] CVPixelBufferCreate returned err -6680. width 1400, height 1800, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-26 00:06:16.591209-0600 HandyTools[21880:3202777] [] CVPixelBufferCreate returned err -6680. width 1400, height 1800, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-26 00:06:16.617388-0600 HandyTools[21880:3202777] [] CVPixelBufferCreate returned err -6680. width 1400, height 1800, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+AUDIT| size shrink a pdf under 1.5 MB → 967794 bytes, “Shrink the PDF under 1.5 MB”
+2026-12-26 00:06:16.641139-0600 HandyTools[21880:3202776] [] CVPixelBufferCreate returned err -6680. width 1400, height 1800, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-26 00:06:16.736095-0600 HandyTools[21880:3202776] [] CVPixelBufferCreate returned err -6680. width 2800, height 3600, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-26 00:06:16.776179-0600 HandyTools[21880:3202776] [] CVPixelBufferCreate returned err -6680. width 1400, height 1800, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-26 00:06:16.867152-0600 HandyTools[21880:3202776] [] CVPixelBufferCreate returned err -6680. width 2800, height 3600, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-26 00:06:16.905393-0600 HandyTools[21880:3202776] [] CVPixelBufferCreate returned err -6680. width 1400, height 1800, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-26 00:06:16.991006-0600 HandyTools[21880:3202776] [] CVPixelBufferCreate returned err -6680. width 2800, height 3600, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-26 00:06:17.088761-0600 HandyTools[21880:3202776] [] CVPixelBufferCreate returned err -6680. width 2240, height 2880, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-26 00:06:17.177548-0600 HandyTools[21880:3202776] [] CVPixelBufferCreate returned err -6680. width 2240, height 2880, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-26 00:06:17.270916-0600 HandyTools[21880:3202776] [] CVPixelBufferCreate returned err -6680. width 2240, height 2880, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-26 00:06:17.349293-0600 HandyTools[21880:3202776] [] CVPixelBufferCreate returned err -6680. width 1820, height 2340, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-26 00:06:17.416551-0600 HandyTools[21880:3202776] [] CVPixelBufferCreate returned err -6680. width 1820, height 2340, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-26 00:06:17.488564-0600 HandyTools[21880:3202776] [] CVPixelBufferCreate returned err -6680. width 1820, height 2340, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-26 00:06:17.526425-0600 HandyTools[21880:3202776] [] CVPixelBufferCreate returned err -6680. width 1400, height 1800, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-26 00:06:17.554013-0600 HandyTools[21880:3202776] [] CVPixelBufferCreate returned err -6680. width 1400, height 1800, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-26 00:06:17.590133-0600 HandyTools[21880:3202776] [] CVPixelBufferCreate returned err -6680. width 1400, height 1800, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+AUDIT| size shrink my pdf below 1 MB → 967794 bytes, “Shrink the PDF under 1 MB”
+Test Case '-[HandyToolsTests.SizeLimitTests testAPDFIsUnderWhatWasAsked]' passed (7.634 seconds).
+Test Case '-[HandyToolsTests.SizeLimitTests testAPhotoIsUnderWhatWasAsked]' started.
+2026-12-26 00:06:18.682575-0600 HandyTools[21880:3203105] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
