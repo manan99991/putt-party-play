@@ -1,0 +1,133 @@
+BUGHUNT|FILE|h264.mp4|open|mime=video/mp4|fault=-|kind=VIDEO|MP4 video
+BUGHUNT|FILE|h264.mov|open|mime=video/quicktime|fault=-|kind=VIDEO|MOV video
+BUGHUNT|FILE|hevc.mp4|open|mime=video/mp4|fault=-|kind=VIDEO|MP4 video
+BUGHUNT|FILE|hevc-hdr-hlg.mov|open|mime=video/quicktime|fault=-|kind=VIDEO|MOV video
+BUGHUNT|FILE|hevc-hdr-pq.mp4|open|mime=video/mp4|fault=-|kind=VIDEO|MP4 video
+BUGHUNT|FILE|vp9-opus.webm|open|mime=video/webm|fault=-|kind=VIDEO|WebM video
+BUGHUNT|FILE|av1.mp4|open|mime=video/mp4|fault=-|kind=VIDEO|MP4 video
+BUGHUNT|FILE|av1-opus.webm|open|mime=video/webm|fault=-|kind=VIDEO|WebM video
+BUGHUNT|FILE|h264-aac.mkv|open|mime=video/x-matroska|fault=-|kind=VIDEO|MKV video
+BUGHUNT|FILE|rotated-90.mp4|open|mime=video/mp4|fault=-|kind=VIDEO|MP4 video
+BUGHUNT|FILE|portrait-1080x1920.mp4|open|mime=video/mp4|fault=-|kind=VIDEO|MP4 video
+BUGHUNT|FILE|uhd-4k60.mp4|open|mime=video/mp4|fault=-|kind=VIDEO|MP4 video
+BUGHUNT|FILE|no-audio.mp4|open|mime=video/mp4|fault=-|kind=VIDEO|MP4 video
+BUGHUNT|FILE|audio-only.mp4|open|mime=video/mp4|fault=-|kind=VIDEO|MP4 video
+BUGHUNT|FAIL|format|light · audio-only.mp4|seen as video/mp4, not audio — its tools are missing
+BUGHUNT|FILE|mpeg2.vob|open|mime=application/octet-stream|fault=-|kind=VIDEO|DVD video
+BUGHUNT|FAIL|format|light · mpeg2.vob|seen as application/octet-stream, not video — its tools are missing
+BUGHUNT|FILE|old.avi|open|mime=video/x-msvideo|fault=This video is damaged and can't be played.|kind=VIDEO|AVI video
+BUGHUNT|FAIL|format|light · old.avi|called “This video is damaged and can't be played.” but it's a readable avi
+BUGHUNT|FAIL|format|light · old.avi (view)|says “This video is damaged and can't be played.” for a readable avi|shot=light-old.avi__view_-format-4.png
+BUGHUNT|FAIL|format|light · old.avi (send)|says “This video is damaged and can't be played.” for a readable avi|shot=light-old.avi__send_-format-5.png
+BUGHUNT|FILE|phone.3gp|open|mime=video/3gpp|fault=-|kind=VIDEO|Video
+BUGHUNT|FILE|flash.flv|open|mime=video/x-flv|fault=This video is damaged and can't be played.|kind=VIDEO|Flash video
+BUGHUNT|FAIL|format|light · flash.flv|called “This video is damaged and can't be played.” but it's a readable flv
+BUGHUNT|FAIL|format|light · flash.flv (view)|says “This video is damaged and can't be played.” for a readable flv|shot=light-flash.flv__view_-format-7.png
+BUGHUNT|FAIL|format|light · flash.flv (send)|says “This video is damaged and can't be played.” for a readable flv|shot=light-flash.flv__send_-format-8.png
+BUGHUNT|FILE|cam.mts|open|mime=video/mp2t|fault=-|kind=VIDEO|MTS video
+BUGHUNT|FILE|long-10min.mp4|open|mime=video/mp4|fault=-|kind=VIDEO|MP4 video
+BUGHUNT|FILE|tone.mp3|open|mime=audio/mpeg|fault=-|kind=AUDIO|MP3 audio
+BUGHUNT|FILE|tone.m4a|open|mime=audio/mp4|fault=-|kind=AUDIO|M4A audio
+BUGHUNT|FILE|tone.wav|open|mime=audio/wav|fault=-|kind=AUDIO|WAV audio
+BUGHUNT|FILE|tone.aiff|open|mime=audio/x-aiff|fault=This recording is damaged and can't be played.|kind=AUDIO|AIFF audio
+BUGHUNT|FAIL|format|light · tone.aiff|called “This recording is damaged and can't be played.” but it's a readable aiff
+BUGHUNT|FAIL|format|light · tone.aiff (view)|says “This recording is damaged and can't be played.” for a readable aiff|shot=light-tone.aiff__view_-format-10.png
+BUGHUNT|FAIL|format|light · tone.aiff (send)|says “This recording is damaged and can't be played.” for a readable aiff|shot=light-tone.aiff__send_-format-11.png
+BUGHUNT|FILE|tone.flac|open|mime=audio/flac|fault=-|kind=AUDIO|FLAC audio
+BUGHUNT|FILE|voice.opus|open|mime=audio/ogg|fault=-|kind=AUDIO|OGG audio
+BUGHUNT|FILE|voice.ogg|open|mime=audio/ogg|fault=-|kind=AUDIO|OGG audio
+BUGHUNT|FILE|vorbis.ogg|open|mime=audio/ogg|fault=-|kind=AUDIO|OGG audio
+BUGHUNT|FILE|tone.caf|open|mime=application/octet-stream|fault=-|kind=BINARY|CAF file
+BUGHUNT|FAIL|format|light · tone.caf|seen as application/octet-stream, not audio — its tools are missing
+BUGHUNT|FAIL|format|light · tone.caf|shown as raw data (BINARY) — a readable caf
+BUGHUNT|FILE|tone.aac|open|mime=audio/aac|fault=-|kind=AUDIO|AAC audio
+BUGHUNT|FILE|tone.wma|open|mime=audio/x-ms-wma|fault=This recording is damaged and can't be played.|kind=VIDEO|Video
+BUGHUNT|FAIL|format|light · tone.wma|called “This recording is damaged and can't be played.” but it's a readable wma
+BUGHUNT|FAIL|format|light · tone.wma (view)|says “This recording is damaged and can't be played.” for a readable wma|shot=light-tone.wma__view_-format-15.png
+BUGHUNT|FILE|photo.jpg|open|mime=image/jpeg|fault=-|kind=IMAGE|JPEG image
+BUGHUNT|FILE|photo.png|open|mime=image/png|fault=-|kind=IMAGE|PNG image
+BUGHUNT|FILE|photo.webp|open|mime=image/webp|fault=-|kind=IMAGE|WebP image
+BUGHUNT|FILE|photo.gif|open|mime=image/gif|fault=-|kind=IMAGE|GIF image
+BUGHUNT|FILE|photo.bmp|open|mime=image/bmp|fault=-|kind=IMAGE|Bitmap image
+BUGHUNT|FILE|photo.tiff|open|mime=image/tiff|fault=This photo is damaged and can't be opened.|kind=IMAGE|TIFF image
+BUGHUNT|FAIL|format|light · photo.tiff|called “This photo is damaged and can't be opened.” but it's a readable tiff
+BUGHUNT|FAIL|format|light · photo.tiff (view)|says “This photo is damaged and can't be opened.” for a readable tiff|shot=light-photo.tiff__view_-format-17.png
+BUGHUNT|FILE|exif-rotated.jpg|open|mime=image/jpeg|fault=-|kind=IMAGE|JPEG image
+BUGHUNT|FILE|big-48mp.jpg|open|mime=image/jpeg|fault=-|kind=IMAGE|JPEG image
+BUGHUNT|FILE|transparent.png|open|mime=image/png|fault=-|kind=IMAGE|PNG image
+BUGHUNT|FILE|photo.heic|open|mime=image/heic|fault=-|kind=IMAGE|HEIC image
+BUGHUNT|FILE|photo.avif|open|mime=image/avif|fault=-|kind=IMAGE|AVIF image
+BUGHUNT|FILE|receipt-really-webp.jpg|open|mime=image/webp|fault=-|kind=IMAGE|WebP image
+BUGHUNT|FILE|camera.dng|open|mime=image/tiff|fault=This photo is damaged and can't be opened.|kind=IMAGE|TIFF image
+BUGHUNT|FAIL|format|light · camera.dng|called “This photo is damaged and can't be opened.” but it's a readable dng
+BUGHUNT|FAIL|format|light · camera.dng (view)|says “This photo is damaged and can't be opened.” for a readable dng|shot=light-camera.dng__view_-format-19.png
+BUGHUNT|FAIL|format|light · camera.dng (send)|says “This photo is damaged and can't be opened.” for a readable dng|shot=light-camera.dng__send_-format-20.png
+BUGHUNT|FILE|letter.pdf|open|mime=application/pdf|fault=-|kind=PDF|PDF document
+BUGHUNT|FILE|note.txt|open|mime=text/plain|fault=-|kind=TEXT|TXT text
+BUGHUNT|FILE|unicode.txt|open|mime=text/plain|fault=-|kind=TEXT|TXT text
+BUGHUNT|FILE|utf16.txt|open|mime=text/plain|fault=-|kind=TEXT|TXT text
+BUGHUNT|FILE|table.csv|open|mime=text/comma-separated-values|fault=-|kind=CSV|CSV table
+BUGHUNT|FILE|table.tsv|open|mime=text/tab-separated-values|fault=-|kind=CSV|TSV table
+BUGHUNT|FILE|data.json|open|mime=application/json|fault=-|kind=JSON|JSON data
+BUGHUNT|FILE|page.html|open|mime=text/html|fault=-|kind=TEXT|HTML
+BUGHUNT|FILE|readme.md|open|mime=text/markdown|fault=-|kind=TEXT|Markdown
+BUGHUNT|FILE|card.vcf|open|mime=text/x-vcard|fault=-|kind=TEXT|VCF text
+BUGHUNT|FILE|event.ics|open|mime=text/calendar|fault=-|kind=TEXT|ICS text
+BUGHUNT|FILE|letter.rtf|open|mime=text/rtf|fault=-|kind=TEXT|RTF text
+BUGHUNT|FILE|mail.eml|open|mime=message/rfc822|fault=-|kind=TEXT|Text
+BUGHUNT|FILE|letter.docx|open|mime=application/vnd.openxmlformats-officedocument.wordprocessingml.document|fault=-|kind=DOC|Word document
+BUGHUNT|FILE|letter.doc|open|mime=application/msword|fault=-|kind=BINARY|DOC file
+BUGHUNT|FAIL|format|light · letter.doc|shown as raw data (BINARY) — a readable doc
+BUGHUNT|FILE|letter.odt|open|mime=application/vnd.oasis.opendocument.text|fault=-|kind=DOC|OpenDocument file
+BUGHUNT|FILE|costs.xlsx|open|mime=application/vnd.openxmlformats-officedocument.spreadsheetml.sheet|fault=-|kind=DOC|Excel spreadsheet
+BUGHUNT|FILE|costs.xls|open|mime=application/vnd.ms-excel|fault=-|kind=BINARY|XLS file
+BUGHUNT|FAIL|format|light · costs.xls|shown as raw data (BINARY) — a readable xls
+BUGHUNT|FILE|costs.ods|open|mime=application/vnd.oasis.opendocument.spreadsheet|fault=-|kind=DOC|OpenDocument file
+BUGHUNT|FILE|slides.pptx|open|mime=application/vnd.openxmlformats-officedocument.presentationml.presentation|fault=-|kind=DOC|PowerPoint deck
+BUGHUNT|FILE|bundle.zip|open|mime=application/zip|fault=-|kind=ARCHIVE|ZIP archive
+BUGHUNT|FAIL|corpus|light · bundle.tar.gz|not in the test build
+BUGHUNT|FAIL|corpus|light · log.txt.gz|not in the test build
+BUGHUNT|FILE|bundle.7z|open|mime=application/x-7z-compressed|fault=-|kind=BINARY|7-Zip archive
+BUGHUNT|FAIL|format|light · bundle.7z|shown as raw data (BINARY) — a readable 7z
+BUGHUNT|FILE|comic.cbz|open|mime=application/x-cbz|fault=-|kind=ARCHIVE|ZIP archive
+BUGHUNT|FILE|really-mp4.webm|renamed|mime=video/mp4|fault=-|kind=VIDEO|MP4 video
+BUGHUNT|FILE|really-mp4.mkv|renamed|mime=video/mp4|fault=-|kind=VIDEO|MP4 video
+BUGHUNT|FILE|really-mp4.avi|renamed|mime=video/mp4|fault=-|kind=VIDEO|MP4 video
+BUGHUNT|FILE|really-webm.mp4|renamed|mime=video/webm|fault=-|kind=VIDEO|WebM video
+BUGHUNT|FILE|really-mov.mp3|renamed|mime=video/quicktime|fault=-|kind=VIDEO|MOV video
+BUGHUNT|FILE|really-m4a.mp3|renamed|mime=audio/mp4|fault=-|kind=AUDIO|M4A audio
+BUGHUNT|FILE|really-mp3.m4a|renamed|mime=audio/mpeg|fault=-|kind=AUDIO|MP3 audio
+BUGHUNT|FILE|really-opus.m4a|renamed|mime=audio/ogg|fault=-|kind=AUDIO|OGG audio
+BUGHUNT|FILE|really-wav.mp4|renamed|mime=audio/wav|fault=-|kind=AUDIO|WAV audio
+BUGHUNT|FILE|really-png.pdf|renamed|mime=image/png|fault=-|kind=IMAGE|PNG image
+BUGHUNT|FILE|really-pdf.jpg|renamed|mime=application/pdf|fault=-|kind=PDF|PDF document
+BUGHUNT|FILE|really-heic.jpg|open|mime=image/heic|fault=-|kind=IMAGE|HEIC image
+BUGHUNT|FILE|download.bin|renamed|mime=video/mp4|fault=-|kind=VIDEO|MP4 video
+BUGHUNT|FILE|IMG_0001|renamed|mime=image/jpeg|fault=-|kind=IMAGE|JPEG image
+BUGHUNT|FILE|letter-really-docx.zip|open|mime=application/zip|fault=-|kind=ARCHIVE|ZIP archive
+BUGHUNT|FILE|really-zip.pdf|renamed|mime=application/pdf|fault=This PDF is damaged and can't be opened.|kind=ARCHIVE|ZIP archive
+BUGHUNT|FAIL|format|light · really-zip.pdf|called “This PDF is damaged and can't be opened.” but it's a readable zip
+BUGHUNT|FAIL|format|light · really-zip.pdf (view)|says “This PDF is damaged and can't be opened.” for a readable zip|shot=light-really-zip.pdf__view_-format-27.png
+BUGHUNT|FILE|cut-half-h264.mp4|honest|mime=video/mp4|fault=This video is damaged and can't be played.|kind=VIDEO|MP4 video
+BUGHUNT|FILE|cut-half-hevc.mp4|honest|mime=video/mp4|fault=This video is damaged and can't be played.|kind=VIDEO|MP4 video
+BUGHUNT|FILE|cut-half-vp9-opus.webm|honest|mime=video/webm|fault=-|kind=VIDEO|WebM video
+BUGHUNT|FILE|cut-half-tone.mp3|honest|mime=audio/mpeg|fault=-|kind=AUDIO|MP3 audio
+BUGHUNT|FILE|cut-half-tone.m4a|honest|mime=audio/mp4|fault=This recording is damaged and can't be played.|kind=AUDIO|M4A audio
+BUGHUNT|FILE|cut-half-photo.jpg|honest|mime=image/jpeg|fault=-|kind=IMAGE|JPEG image
+BUGHUNT|FILE|cut-half-photo.heic|honest|mime=image/heic|fault=This photo is damaged and can't be opened.|kind=IMAGE|HEIC image
+BUGHUNT|FILE|cut-half-letter.pdf|honest|mime=application/pdf|fault=This PDF is damaged and can't be opened.|kind=PDF|PDF document
+BUGHUNT|FILE|cut-half-bundle.zip|honest|mime=application/zip|fault=This file is damaged and can't be opened.|kind=ARCHIVE|ZIP archive
+BUGHUNT|FILE|cut-half-letter.docx|honest|mime=application/vnd.openxmlformats-officedocument.wordprocessingml.document|fault=This file is damaged and can't be opened.|kind=DOC|Word document
+BUGHUNT|FILE|scrambled.mp4|honest|mime=video/mp4|fault=-|kind=VIDEO|MP4 video
+BUGHUNT|FILE|empty.mp4|empty|mime=video/mp4|fault=This file is empty|kind=VIDEO|MP4 video
+BUGHUNT|FILE|empty.jpg|empty|mime=image/jpeg|fault=This file is empty|kind=IMAGE|JPG image
+BUGHUNT|FILE|empty.pdf|empty|mime=application/pdf|fault=This file is empty|kind=BINARY|PDF file
+BUGHUNT|FILE|empty.txt|empty|mime=text/plain|fault=This file is empty|kind=TEXT|TXT text
+BUGHUNT|FILE|empty.zip|empty|mime=application/zip|fault=This file is empty|kind=BINARY|ZIP file
+BUGHUNT|FILE|empty.m4a|empty|mime=audio/mpeg|fault=This file is empty|kind=AUDIO|M4A audio
+BUGHUNT|FILE|random.bin|honest|mime=application/octet-stream|fault=-|kind=BINARY|BIN file
+BUGHUNT|FILE|random.mp4|honest|mime=video/mp4|fault=This video is damaged and can't be played.|kind=VIDEO|MP4 video
+BUGHUNT|FILE|random.webm|honest|mime=video/webm|fault=This video is damaged and can't be played.|kind=VIDEO|WEBM video
+BUGHUNT|FILE|random.pdf|honest|mime=application/pdf|fault=This PDF is damaged and can't be opened.|kind=PDF|PDF document
+BUGHUNT|FILE|html-called.pdf|honest|mime=application/pdf|fault=This PDF is damaged and can't be opened.|kind=XML|XML/markup
+BUGHUNT|FILE|unknown.xyz|honest|mime=chemical/x-xyz|fault=-|kind=BINARY|XYZ file
