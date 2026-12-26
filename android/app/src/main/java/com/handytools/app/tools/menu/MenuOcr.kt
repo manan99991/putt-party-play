@@ -87,23 +87,21 @@ object MenuOcr {
         val readText = best.joinToString(" ") { it.text }
         val accentSet = "áàảãạăắằẳẵặâấầẩẫậéèẻẽẹêếềểễệíìỉĩịóòỏõọôốồổỗộơớờởỡợúùủũụưứừửữựýỳỷỹỵđñüçëïœ"
         val accented = readText.lowercase().let { t -> val l = t.count { it.isLetter() }; l > 0 && t.count { it in accentSet }.toDouble() / l > 0.04 }
-        // Cyrillic read by the Latin reader comes out as look-alikes with capitals inside words ("CoIAHKa", "IleTbMeHH").
-        val words = readText.split(' ').filter { w -> w.count { it.isLetter() } >= 3 }
-        val garbled = words.isNotEmpty() && words.count { w -> w.drop(1).any { it.isUpperCase() } && w.any { it.isLowerCase() } }.toDouble() / words.size > 0.25
         // A Korean or Japanese reader can "win" on a Thai page with a few made-up letters (26 Dec: "planeiwi11월"):
         // a read with little of its own script counts as no native read at all.
         val native = readText.filter { it.isLetter() }.let { t -> if (t.isEmpty()) 0.0 else t.count { c -> val v = c.code
             when (script) { "ko" -> v in 0xAC00..0xD7AF; "hi" -> v in 0x0900..0x097F; "zh", "ja" -> isCjk(v); else -> true } }.toDouble() / t.length }
-        // Which of the two: Cyrillic read by the Latin reader shows capitals inside words; Thai shows odd accents.
-        val tries = if (garbled) listOf("rus") else listOf("tha", "rus")
+        // Thai and Russian have no Google reader, and Google's Latin reader turns them into look-alikes ("Bopщ"), so
+        // letter counts can't tell. The same Tesseract engine reads the page as English, Thai and Russian; its own
+        // sureness is comparable between them, and Thai or Russian is used only when it beats English clearly
+        // (26 Dec, emulator: guesses by letter shape took a Spanish menu for Thai).
         if (ctx != null && !accented && (script == "latin" || native < 0.3)) {
-            var bestTess = 0.0
-            for (l in tries) {
-                val next = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { TessReader.read(ctx, page, l) }
-                val sure = if (next.isEmpty()) 0.0 else next.map { it.confidence.toDouble() }.average()
-                val need = if (garbled) 0.25 else 0.5
-                if (TessReader.scriptShare(next, l) > 0.6 && sure > need && next.size >= 0.5 * best.size && sure >= bestTess) { best = next; script = "tess-$l"; bestTess = sure }
-            }
+            val reads = TessReader.SCRIPTS.associateWith { l -> kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { TessReader.read(ctx, page, l) } }
+            fun sure(b: List<MenuReader.Box>) = if (b.isEmpty()) 0.0 else b.sumOf { it.confidence.toDouble() * it.text.length } / b.sumOf { it.text.length }.coerceAtLeast(1)
+            val eng = sure(reads["eng"].orEmpty())
+            val pick = listOf("tha", "rus").map { it to reads[it].orEmpty() }.filter { (l, b) -> TessReader.scriptShare(b, l) > 0.6 }.maxByOrNull { sure(it.second) }
+            if (pick != null && sure(pick.second) > 0.35 && sure(pick.second) > eng + 0.1) { best = pick.second; script = "tess-${pick.first}" }
+            android.util.Log.i("MENULANG", "MENU| tess sure eng ${"%.2f".format(eng)} tha ${"%.2f".format(sure(reads["tha"].orEmpty()))} rus ${"%.2f".format(sure(reads["rus"].orEmpty()))} -> $script")
         }
         first(best)
         if (script.startsWith("tess-")) return best

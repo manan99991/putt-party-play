@@ -11,7 +11,7 @@ import java.io.File
  * every Thai and Russian menu came back as Latin scraps. On-device; nothing is sent anywhere.
  */
 object TessReader {
-    val SCRIPTS = listOf("tha", "rus")
+    val SCRIPTS = listOf("tha", "rus", "eng")
 
     /** Copies the models out of the app's assets once, so Tesseract can open them as files. */
     private fun dataDir(ctx: Context): File? = runCatching {
@@ -54,7 +54,7 @@ object TessReader {
     fun scriptShare(boxes: List<MenuReader.Box>, lang: String): Double {
         val letters = boxes.joinToString("") { it.text }.filter { it.isLetter() || MenuReader.isMark(it) }
         if (letters.isEmpty()) return 0.0
-        val mine = letters.count { c -> val v = c.code; if (lang == "tha") v in 0x0E00..0x0E7F else v in 0x0400..0x04FF }
+        val mine = letters.count { c -> val v = c.code; when (lang) { "tha" -> v in 0x0E00..0x0E7F; "rus" -> v in 0x0400..0x04FF; else -> v < 0x250 } }
         return mine.toDouble() / letters.length
     }
 }
