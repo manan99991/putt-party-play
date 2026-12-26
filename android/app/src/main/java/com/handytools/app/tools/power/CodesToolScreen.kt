@@ -127,7 +127,7 @@ private fun ScanTab() {
         Box(Modifier.fillMaxWidth().aspectRatio(3f / 4f).clip(RoundedCornerShape(16.dp)).background(HandyColors.SurfaceDark)) {
             AndroidView(
                 factory = { context ->
-                    val pv = PreviewView(context)
+                    val pv = PreviewView(context).apply { importantForAccessibility = android.view.View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS }   // 26 Dec: see ProCamera
                     val future = ProcessCameraProvider.getInstance(context)
                     val scanner = BarcodeScanning.getClient()
                     val exec = Executors.newSingleThreadExecutor()
