@@ -1,4 +1,5 @@
 import XCTest
+import UIKit
 @testable import HandyTools
 
 /// 26 Dec, owner's screenshot: "Receipt to one expense row" stopped on "items add up to $176.13 but total says $123.06"

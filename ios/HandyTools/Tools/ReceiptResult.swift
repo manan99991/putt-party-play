@@ -239,9 +239,9 @@ struct ReceiptResult: View {
                 .accessibilityIdentifier("receipt-sheet-place")
             // The new row, as it will look in the sheet.
             VStack(spacing: 0) {
-                HStack(spacing: 6) { ForEach(shown, id: \.0) { c in Text(L(c.0 == "Merchant" ? "Shop" : c.0)).frame(maxWidth: .infinity, alignment: .leading) } }
+                HStack(spacing: 6) { ForEach(shown.indices, id: \.self) { i in Text(L(shown[i].0 == "Merchant" ? "Shop" : shown[i].0)).frame(maxWidth: .infinity, alignment: .leading) } }
                     .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).padding(6)
-                HStack(spacing: 6) { ForEach(shown, id: \.0) { c in Text(c.1.isEmpty ? "—" : c.1).lineLimit(1).frame(maxWidth: .infinity, alignment: .leading) } }
+                HStack(spacing: 6) { ForEach(shown.indices, id: \.self) { i in Text(shown[i].1.isEmpty ? "—" : shown[i].1).lineLimit(1).frame(maxWidth: .infinity, alignment: .leading) } }
                     .font(HandyFont.caption).monospacedDigit().padding(6).background(HandyColor.accentSoft)
             }
             .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
@@ -319,6 +319,8 @@ struct SheetChooser: View {
     @State private var sheets: [RunningList.Sheet] = []
     @State private var name = "Expenses"
     @Environment(\.dismiss) private var dismiss
+
+    init(pickFolder: @escaping () -> Void, chose: @escaping (String) -> Void) { self.pickFolder = pickFolder; self.chose = chose }
 
     var body: some View {
         NavigationStack {

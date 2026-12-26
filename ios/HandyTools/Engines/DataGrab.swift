@@ -203,7 +203,8 @@ enum DataGrab {
             if let at = ReceiptFix.atPrice(l) {
                 let line = amounts.count >= 2 && abs(amt - at.unit) > 0.001 ? amt : ((at.qty * at.unit) * 100).rounded() / 100
                 let words = ReceiptFix.withoutAt(cells.joined(separator: " ")).replacingOccurrences(of: #"^\d{1,3}\s+"#, with: "", options: .regularExpression)
-                if words.filter(\.isLetter).count < 2 {
+                let bare = words.replacingOccurrences(of: #"(?i)\b(lb|lbs|kg|g|oz|ea|pcs?|wt)\b"#, with: "", options: .regularExpression)
+                if bare.filter(\.isLetter).count < 2 {
                     if let last = r.lines.indices.last { r.lines[last] = Receipt.Line(name: r.lines[last].name, qty: at.qty, unit: at.unit, amount: line); r.items[r.items.count - 1].1 = line }
                     continue
                 }
