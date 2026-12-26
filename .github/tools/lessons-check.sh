@@ -31,4 +31,7 @@ if [ -f .github/tools/crash-points.txt ]; then
   count() { grep -rnE "$1" $D --include=*.swift 2>/dev/null | grep -vE '^[^:]+:[0-9]+:\s*//' | wc -l | tr -d ' '; }
   while IFS=$'\t' read -r name rx max; do [ -z "$name" ] && continue; c=$(count "$rx"); [ "$c" -gt "$max" ] && { say "$name went up: $c (was $max) — handle the error instead"; bad=1; }; done < .github/tools/crash-points.txt
 fi
+# Both 30: Android's !! (a crash when the value is missing) may only fall; read from git so a sparse checkout counts too
+A=$(git grep -h '!!' HEAD -- 'android/app/src/main/*.kt' 2>/dev/null | wc -l | tr -d ' ')
+[ "$A" -gt 78 ] && { say "Android !! went up: $A (was 78) — handle the missing value instead"; bad=1; }
 [ $bad -eq 0 ] && say "all lessons hold" || exit 1
