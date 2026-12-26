@@ -16,6 +16,7 @@ if grep -rn 'WhenPasscodeSet' ios/HandyTools ios/Shared 2>/dev/null | grep -q .;
 grep -q 'DataGuard.onLaunch' ios/HandyTools/App.swift || { say "iOS: the update backup (DataGuard) is no longer run"; bad=1; }
 grep -q 'DataGuard.onLaunch' android/app/src/main/java/com/handytools/app/HandyApp.kt || { say "Android: the update backup (DataGuard) is no longer run"; bad=1; }
 if grep -rnE 'edit\(\)\.putString\("(pages|cards|items|sources|saved)"' android/app/src/main/java | grep -q .; then say "Android: a saved list in settings written without its old copy (SafeStore.putPrefs)"; bad=1; fi
+[ -f android/app/schemas/com.handytools.app.data.AppDb/1.json ] || { say "Android: the released database schema (v1) is not committed"; bad=1; }
 # 13: no conflict markers in the app or its tests
 if grep -rlE '^(<<<<<<<|>>>>>>>) ' ios/HandyTools ios/HandyToolsTests ios/HandyToolsUITests ios/Shared ios/ShareExtension 2>/dev/null | head -5 | grep -q .; then say "conflict markers left in: $(grep -rlE '^(<<<<<<<|>>>>>>>) ' ios | head -5 | tr '\n' ' ')"; bad=1; fi
 # 11: translations parse
