@@ -54,17 +54,21 @@ object MeaningSearch {
 
     fun slips(n: Int) = if (n <= 3) 0 else if (n <= 5) 1 else 2
 
+    class Prepared(val doc: Doc, val title: Set<String>, val keys: Set<String>, val body: Set<String>, val titleLine: String, val keyLines: List<String>)
+    private val seen = object : LinkedHashMap<Doc, Prepared>(512, 0.75f, true) { override fun removeEldestEntry(e: MutableMap.MutableEntry<Doc, Prepared>?) = size > 2000 }
+    /** Near spellings of a word not in the documents, kept: a word being typed is looked up on every keystroke. */
+    private val spelled = object : LinkedHashMap<String, List<Pair<String, Int>>>(256, 0.75f, true) { override fun removeEldestEntry(e: MutableMap.MutableEntry<String, List<Pair<String, Int>>>?) = size > 2000 }
+    private val vocabs = object : LinkedHashMap<Int, Set<String>>(8, 0.75f, true) { override fun removeEldestEntry(e: MutableMap.MutableEntry<Int, Set<String>>?) = size > 8 }
+
     fun rank(query: String, docs: List<Doc>, synonyms: (String) -> Set<String> = { emptySet() }): List<Hit> {
         val q = core(query).ifEmpty { words(query) }
         if (q.isEmpty()) return emptyList()
         val phrase = q.joinToString(" ")
 
-        class Prepared(val doc: Doc, val title: Set<String>, val keys: Set<String>, val body: Set<String>, val titleLine: String, val keyLines: List<String>)
-        val prepared = docs.map { d ->
-            Prepared(d, words(d.title).toSet(), d.keywords.flatMap(::words).toSet(), words(d.body).toSet(),
-                core(d.title).joinToString(" "), d.keywords.map { core(it).joinToString(" ") })
-        }
-        val vocab = HashSet<String>().apply { prepared.forEach { addAll(it.title); addAll(it.keys); addAll(it.body) } }
+        // Each document is read once and kept (26 Dec: reading every tool's words again on each keystroke took most of a second on a phone).
+        val prepared = docs.map { d -> synchronized(seen) { seen.getOrPut(d) { Prepared(d, words(d.title).toSet(), d.keywords.flatMap(::words).toSet(), words(d.body).toSet(),
+                core(d.title).joinToString(" "), d.keywords.map { core(it).joinToString(" ") }) } } }
+        val vocab = synchronized(vocabs) { vocabs.getOrPut(docs.map { it.id }.hashCode() * 31 + docs.size) { HashSet<String>().apply { prepared.forEach { addAll(it.title); addAll(it.keys); addAll(it.body) } } } }
 
         // Two-word sayings ("read out", "out loud") carry their family to both of their words.
         val r = raw(query)
@@ -77,7 +81,8 @@ object MeaningSearch {
             val f = HashMap<String, Double>(); f[w] = 1.0
             for (s in synonyms(w) + (pairFamily[w] ?: emptySet())) for (t in words(s)) f.putIfAbsent(t, 0.55)
             if (w !in vocab && w.length >= 4) {
-                val near = vocab.filter { kotlin.math.abs(it.length - w.length) <= 2 }.map { it to distance(it, w) }.filter { it.second <= slips(w.length) }
+                val near = synchronized(spelled) { spelled.getOrPut(System.identityHashCode(vocab).toString() + "|" + w) {
+                    vocab.filter { kotlin.math.abs(it.length - w.length) <= 2 }.map { it to distance(it, w) }.filter { it.second <= slips(w.length) } } }
                 near.minOfOrNull { it.second }?.let { best ->
                     for ((v, dd) in near) if (dd == best) f[v] = maxOf(f[v] ?: 0.0, if (dd == 1) 0.9 else 0.75)
                 }
