@@ -208,4 +208,42 @@ final class MedFrequencyTests: XCTestCase {
         XCTAssertEqual(MedNames.dose(amount: "2", unit: "puff"), "2 " + L("puffs"))
         XCTAssertEqual(MedNames.dose(amount: "5", unit: "mL"), "5 mL")
     }
+    // MARK: sending the list to another phone (26 Dec)
+
+    /// The same two medicines Android's MedShareTest packs (and the m.html page reads).
+    static let otherPhone = "W3siaWQiOiI2Rjk2MTlGRi04Qjg2LUQwMTEtQjQyRC0wMEMwNEZDOTY0RkYiLCJuYW1lIjoiU2t5cml6aSIsImRvc2UiOiIxIGluamVjdGlvbiIsIm5vdGUiOiIiLCJwYXR0ZXJuIjoiZXZlcnlNb250aHMiLCJldmVyeSI6MywidGltZXMiOlt7ImhvdXIiOjksIm1pbnV0ZSI6MH1dLCJ3ZWVrZGF5cyI6WzJdLCJldmVyeUhvdXJzIjo4LCJmaXJzdEhvdXIiOjgsImxhc3RIb3VyIjoyMiwic3RhcnQiOjc4ODkxODQwMCwiZm9sbG93VXBOb3RlIjoiUmVmaWxsIG9yIGNoZWNrIGluIHdpdGggeW91ciBkb2N0b3IiLCJwYXVzZWQiOmZhbHNlfSx7ImlkIjoiNkY5NjE5RkYtOEI4Ni1EMDExLUI0MkQtMDBDMDRGQzk2NEZFIiwibmFtZSI6Ik1ldGZvcm1pbiIsImRvc2UiOiIxIHRhYmxldCIsIm5vdGUiOiJ3aXRoIGZvb2QiLCJwYXR0ZXJuIjoiZGFpbHkiLCJ0aW1lcyI6W3siaG91ciI6OCwibWludXRlIjowfV0sIndlZWtkYXlzIjpbMl0sImV2ZXJ5SG91cnMiOjgsImZpcnN0SG91ciI6OCwibGFzdEhvdXIiOjIyLCJzdGFydCI6Nzg4OTE4NDAwLCJmb2xsb3dVcE5vdGUiOiJ4IiwicGF1c2VkIjpmYWxzZX1d"
+
+    func testLinkCarriesTheListBothWays() {
+        let c = cal(); var a = med(.everyMonths, from: day(2026, 12, 25, 0, 0, c), every: 3, early: 2, c); a.strength = "150 mg/mL"; a.form = "auto-injector"
+        var b = med(.daily, from: day(2026, 12, 1, 0, 0, c), c); b.name = "Metformin"; b.dose = "1 tablet"
+        let url = MedCare.shareLink([a, b])
+        XCTAssertTrue(url.absoluteString.hasPrefix("https://manan99991.github.io/tenzy/m.html#"))
+        XCTAssertNil(url.query, "the list is only ever after #, never sent to the website")
+        XCTAssertFalse(url.fragment!.contains("+") || url.fragment!.contains("/") || url.fragment!.contains("="), "a link-safe code")
+        let back = MedCare.imported(url.absoluteString)!
+        XCTAssertEqual(back.map(\.name), ["Skyrizi", "Metformin"]); XCTAssertEqual(back[0].every, 3); XCTAssertEqual(back[0].earlyDays, 2); XCTAssertEqual(back[0].pattern, .everyMonths)
+        XCTAssertNotEqual(back[0].id, a.id, "added as new medicines")
+        XCTAssertEqual(MedCare.imported("tenzy://meds?d=" + url.fragment!)?.count, 2)
+        XCTAssertEqual(MedCare.imported("Your reminders:\n" + url.absoluteString + "\nthanks")?.count, 2)
+        XCTAssertNil(MedCare.imported("https://manan99991.github.io/tenzy/m.html#nonsense"))
+    }
+
+    func testAListMadeOnAndroidOpensHere() {
+        let got = MedCare.imported(MedCare.linkPage + "#" + Self.otherPhone)
+        XCTAssertEqual(got?.map(\.name), ["Skyrizi", "Metformin"]); XCTAssertEqual(got?.first?.pattern, .everyMonths); XCTAssertEqual(got?.first?.every, 3)
+        XCTAssertEqual(got?.last?.note, "with food")
+    }
+
+    func testCaregiverUpdateSaysWhenTakenAndWhenNext() {
+        let c = Calendar.current
+        let start = c.date(byAdding: .day, value: -1, to: c.startOfDay(for: Date()))!
+        var m = Med(); m.name = "Skyrizi"; m.pattern = .everyMonths; m.every = 3; m.times = [TimeOfDay(hour: 9, minute: 0)]; m.start = start
+        let took = start.addingTimeInterval(9 * 3600)
+        let lines = MedCare.medLines([m], lastTaken: { _ in took })
+        let next = MedSchedule.next(m, after: Date(), count: 1).first!
+        let day = Date.FormatStyle(locale: Localizer.shared.locale).month(.abbreviated).day()
+        XCTAssertEqual(lines, [LF("Took %1$@ %2$@", "Skyrizi", took.formatted(day)) + ", " + LF("next due %@", next.formatted(day)) + "."])
+        let text = MedCare.update(to: "Chaitali", meds: [m], taken: 0, due: 0, missed: [], today: [], lastTaken: { _ in took })
+        XCTAssertTrue(text.contains(lines[0]), text)
+    }
 }

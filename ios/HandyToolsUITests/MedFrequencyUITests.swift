@@ -91,4 +91,34 @@ final class MedFrequencyUITests: XCTestCase {
         sleep(1)
         XCTAssertFalse(app.buttons["due-taken"].exists, "the card stays after Taken")
     }
+    /// A link from another phone (this one in Android's format) opens Tenzy on "Add these medicines?"; one tap adds them.
+    func testLinkFromAnotherPhoneAddsInOneTap() {
+        let app = launch("medreminder")
+        app.open(URL(string: "tenzy://meds?d=W3siaWQiOiI2Rjk2MTlGRi04Qjg2LUQwMTEtQjQyRC0wMEMwNEZDOTY0RkYiLCJuYW1lIjoiU2t5cml6aSIsImRvc2UiOiIxIGluamVjdGlvbiIsIm5vdGUiOiIiLCJwYXR0ZXJuIjoiZXZlcnlNb250aHMiLCJldmVyeSI6MywidGltZXMiOlt7ImhvdXIiOjksIm1pbnV0ZSI6MH1dLCJ3ZWVrZGF5cyI6WzJdLCJldmVyeUhvdXJzIjo4LCJmaXJzdEhvdXIiOjgsImxhc3RIb3VyIjoyMiwic3RhcnQiOjc4ODkxODQwMCwiZm9sbG93VXBOb3RlIjoiUmVmaWxsIG9yIGNoZWNrIGluIHdpdGggeW91ciBkb2N0b3IiLCJwYXVzZWQiOmZhbHNlfSx7ImlkIjoiNkY5NjE5RkYtOEI4Ni1EMDExLUI0MkQtMDBDMDRGQzk2NEZFIiwibmFtZSI6Ik1ldGZvcm1pbiIsImRvc2UiOiIxIHRhYmxldCIsIm5vdGUiOiJ3aXRoIGZvb2QiLCJwYXR0ZXJuIjoiZGFpbHkiLCJ0aW1lcyI6W3siaG91ciI6OCwibWludXRlIjowfV0sIndlZWtkYXlzIjpbMl0sImV2ZXJ5SG91cnMiOjgsImZpcnN0SG91ciI6OCwibGFzdEhvdXIiOjIyLCJzdGFydCI6Nzg4OTE4NDAwLCJmb2xsb3dVcE5vdGUiOiJ4IiwicGF1c2VkIjpmYWxzZX1d")!)
+        let add = app.buttons["offer-add"]
+        XCTAssertTrue(add.waitForExistence(timeout: 15), "the link didn't open Add these medicines")
+        shot(app, "7-add-these")
+        add.tap(); sleep(1)
+        XCTAssertFalse(add.exists)
+        XCTAssertTrue(app.staticTexts["Skyrizi"].firstMatch.waitForExistence(timeout: 5), "Skyrizi wasn't added")
+        shot(app, "8-added")
+    }
+
+    func testSendTheListOpensTheShareSheetAndQR() {
+        let app = launch("medreminder")
+        let fam = app.buttons["Family & caregiver"].firstMatch
+        var n = 0; while !fam.isHittable && n < 8 { app.swipeUp(velocity: .slow); n += 1 }
+        fam.tap(); sleep(1)
+        let send = app.buttons["care-share"]
+        n = 0; while !send.isHittable && n < 8 { app.swipeUp(velocity: .slow); n += 1 }
+        shot(app, "9-family")
+        send.tap()
+        XCTAssertTrue(app.otherElements["ActivityListView"].waitForExistence(timeout: 8) || app.buttons["Copy"].waitForExistence(timeout: 2), "Send the list didn't open the Share sheet")
+        shot(app, "10-share-sheet")
+        if app.buttons["Close"].exists { app.buttons["Close"].tap() } else { app.swipeDown() }
+        sleep(1)
+        app.buttons["care-qr"].tap()
+        XCTAssertTrue(app.images["care-qr-image"].waitForExistence(timeout: 5), "no QR")
+        shot(app, "11-qr")
+    }
 }
