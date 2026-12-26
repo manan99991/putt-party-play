@@ -125,4 +125,59 @@ class GigabytesOnDeviceTest {
         val saved = ReclaimRun.load(ctx)!!
         assertEquals("the background run didn't run to the end", 0, saved.todo.size)
     }
+
+    /** Files too: a big picture that isn't in the Gallery (a file shared to Tenzy, as the file picker gives it) joins the
+     *  batch, is made smaller, and Keep puts the copy in its place and the original in Tenzy's Recently deleted. */
+    @Test fun aPickedFileIsShrunkAndKeptInItsPlace() {
+        val g = picture(900)
+        val f = java.io.File(ctx.filesDir, "picked/Big picture.jpg").also { it.parentFile!!.mkdirs() }
+        ctx.contentResolver.openInputStream(g.uri)!!.use { i -> f.outputStream().use { i.copyTo(it) } }
+        val uri = androidx.core.content.FileProvider.getUriForFile(ctx, ctx.packageName + ".fileprovider", f)
+        assertTrue(com.handytools.app.tools.reclaim.ReclaimFiles.isFile(uri))
+        val item = com.handytools.app.tools.reclaim.ReclaimFiles.item(ctx, uri)
+        assertNotNull("the picked file wasn't taken", item)
+        val before = f.length()
+        val m = kotlinx.coroutines.runBlocking { ShrinkEngine.photo(ctx, item!!.first) }
+        assertNotNull("it wasn't made smaller", m)
+        assertTrue("Keep failed", com.handytools.app.tools.reclaim.ReclaimFiles.keep(ctx, m!!))
+        assertTrue("the file in its place isn't smaller: $before -> ${f.length()}", f.length() < before)
+        assertTrue("the original isn't in Recently deleted", com.handytools.app.tools.bin.AppBin.all(ctx).any { it.title == "Big picture.jpg" })
+        log("picked file $before -> ${f.length()}")
+    }
+
+    /** The picker button opens Android's own file picker. */
+    @Test fun addFilesOpensThePicker() {
+        val dev = UiDevice.getInstance(ins)
+        ctx.startActivity(Intent(ctx, MainActivity::class.java).putExtra("route", "reclaim").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+        val add = dev.wait(androidx.test.uiautomator.Until.findObject(androidx.test.uiautomator.By.res("reclaim-add-files")), 20_000)
+            ?: dev.wait(androidx.test.uiautomator.Until.findObject(androidx.test.uiautomator.By.text(com.handytools.app.I18n.t("Add files from Downloads or Documents"))), 5_000)
+        assertNotNull("no Add files button", add)
+        add!!.click()
+        val picker = dev.wait(androidx.test.uiautomator.Until.hasObject(androidx.test.uiautomator.By.pkg(java.util.regex.Pattern.compile(".*documentsui.*"))), 15_000)
+        assertTrue("the file picker didn't open (now: ${dev.currentPackageName})", picker == true)
+        dev.pressBack()
+    }
+
+    /** Owner rule for every long job (meeting notes and the audio tools run as AudioJobs): same pace in the background, to the end. */
+    @Test fun audioJobsKeepPaceInTheBackground() {
+        val dev = UiDevice.getInstance(ins)
+        fun timed(tool: String): Long {
+            val t = System.currentTimeMillis()
+            com.handytools.app.tools.audio.AudioJobs.start(ctx, tool, "Pace", "Pace") { report, _ ->
+                var x = 0.0
+                for (i in 1..40) { for (k in 0 until 2_000_000) x += Math.sqrt(k.toDouble() + i); report(i / 40f) }
+                com.handytools.app.tools.audio.AudioJobs.Result(emptyList(), "text/plain", "done $x")
+            }
+            assertTrue("the job didn't end", waitFor(300_000) { !com.handytools.app.tools.audio.AudioJobs.state(tool).running })
+            return System.currentTimeMillis() - t
+        }
+        ctx.startActivity(Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); Thread.sleep(3_000)
+        timed("pace-warm")
+        val front = timed("pace-front")
+        dev.pressHome(); Thread.sleep(1_500)
+        val back = timed("pace-back")
+        log("PACE| audio front $front ms, back $back ms")
+        assertTrue("background $back ms against $front ms in front", back <= front * 1.10 + 1_500)
+        assertNotNull("no result at the end", com.handytools.app.tools.audio.AudioJobs.state("pace-back").result)
+    }
 }

@@ -56,8 +56,8 @@ final class ModelLine: @unchecked Sendable {
         let box = Reply<T>()
         let timer = DispatchSource.makeTimerSource(queue: .global(qos: .userInitiated))
         defer { timer.cancel() }
-        // waits: ModelLine's own timer and the caller's Stop both answer it; the model is never waited for
         return await withTaskCancellationHandler {
+            // waits: ModelLine's own timer and the caller's Stop both answer it; the model is never waited for
             await withCheckedContinuation { (c: CheckedContinuation<T?, Never>) in
                 box.set { c.resume(returning: $0) }
                 // Detached and never cancelled: the line is let go only when the model has really finished.

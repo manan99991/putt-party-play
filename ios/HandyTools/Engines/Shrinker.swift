@@ -29,6 +29,8 @@ enum Shrinker {
         let after: Int
         let worstDB: Double
         var keepNew = true
+        /// Set when the copy is a different file type (a PNG offered as HEIC): an opt-in, off until the person picks it.
+        var newType: String? = nil
         var saving: Int { max(0, before - after) }
         /// A video made much smaller is a touch softer, and it says so.
         var savingLine: String { String(format: L(worstDB >= Reclaim.samePictureDB ? "%@ smaller · looks the same" : "%@ smaller · a touch softer"), Shrinker.size(saving)) }
@@ -185,6 +187,10 @@ enum Shrinker {
     /// with the original over the whole picture.
     static func photo(_ c: Candidate) async -> Made? {
         guard !PhotoPlace.special(c.asset), let data = await PhotoFetch.data(c.asset)?.0 else { return nil }
+        // 26 Dec: a PNG stays a PNG (its type is never changed): written again losslessly, and brought down to 4096 px on its
+        // long side when it's bigger than that. JPEGs become HEIC, as before.
+        let png = uti(c.asset) == UTType.png.identifier
+        if png { return pngSmaller(c, data) }
         let out = folder.appendingPathComponent("\(UUID().uuidString).heic")
         guard HeicCopy.write(data, to: out), let after = SizeTarget.fileSize(out) else { return nil }
         let before = max(c.bytes, data.count)
@@ -195,6 +201,58 @@ enum Shrinker {
         let db = n > 0 ? SmartRuns.psnr(Array(pa.px.prefix(n)), Array(pb.px.prefix(n))) : 0
         guard db >= SmartRuns.samePictureDB else { try? FileManager.default.removeItem(at: out); return nil }
         return Made(id: c.id, file: out, before: before, after: after, worstDB: db)
+    }
+
+    static let pngLongest = 4096
+
+    /// A PNG, smaller and still PNG: a 256-colour palette with dithering at the strongest deflate when it looks the same;
+    /// else written again losslessly (4096 px at most); else HEIC offered as a clear opt-in (type shown, off until picked).
+    /// nil only when even that saves nothing; the page counts it as left as it is, with the reason.
+    static func pngSmaller(_ c: Candidate, _ data: Data) -> Made? {
+        let before = max(c.bytes, data.count)
+        if let px = rgba(data), px.w * px.h <= 16_000_000, let q = PngQuant.encode(px.bytes, w: px.w, h: px.h), q.db >= SmartRuns.samePictureDB, photoWorthIt(original: before, smaller: q.png.count) {
+            let out = folder.appendingPathComponent("\(UUID().uuidString).png")
+            if (try? q.png.write(to: out)) != nil { return Made(id: c.id, file: out, before: before, after: q.png.count, worstDB: q.db) }
+        }
+        let out = folder.appendingPathComponent("\(UUID().uuidString).png")
+        if pngCopy(data, to: out), let after = SizeTarget.fileSize(out), photoWorthIt(original: before, smaller: after) { return Made(id: c.id, file: out, before: before, after: after, worstDB: Reclaim.samePictureDB) }
+        try? FileManager.default.removeItem(at: out)
+        // Won't shrink as PNG: HEIC, only if the person picks it, and never for a see-through PNG (HEIC keeps alpha, but most apps don't show it).
+        guard let src = CGImageSourceCreateWithData(data as CFData, nil), let img = CGImageSourceCreateImageAtIndex(src, 0, nil),
+              [.none, .noneSkipFirst, .noneSkipLast].contains(img.alphaInfo) else { return nil }
+        let heic = folder.appendingPathComponent("\(UUID().uuidString).heic")
+        guard HeicCopy.write(data, to: heic), let after = SizeTarget.fileSize(heic), photoWorthIt(original: before, smaller: after) else { try? FileManager.default.removeItem(at: heic); return nil }
+        return Made(id: c.id, file: heic, before: before, after: after, worstDB: Reclaim.samePictureDB, keepNew: false, newType: "HEIC")
+    }
+
+    /// Straight-alpha RGBA pixels of a picture.
+    static func rgba(_ data: Data) -> (bytes: [UInt8], w: Int, h: Int)? {
+        guard let src = CGImageSourceCreateWithData(data as CFData, nil), let img = CGImageSourceCreateImageAtIndex(src, 0, nil) else { return nil }
+        let w = img.width, h = img.height
+        var px = [UInt8](repeating: 0, count: w * h * 4)
+        let ok = px.withUnsafeMutableBytes { b -> Bool in
+            guard let ctx = CGContext(data: b.baseAddress, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4, space: CGColorSpaceCreateDeviceRGB(),
+                                      bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return false }
+            ctx.draw(img, in: CGRect(x: 0, y: 0, width: w, height: h)); return true
+        }
+        guard ok else { return nil }
+        for i in stride(from: 0, to: px.count, by: 4) where px[i + 3] != 0 && px[i + 3] != 255 {
+            let a = Int(px[i + 3]); for k in 0..<3 { px[i + k] = UInt8(min(255, Int(px[i + k]) * 255 / a)) }
+        }
+        return (px, w, h)
+    }
+    /// A PNG written again with ImageIO (lossless), its metadata kept, scaled to `pngLongest` when larger.
+    static func pngCopy(_ data: Data, to out: URL) -> Bool {
+        guard let src = CGImageSourceCreateWithData(data as CFData, nil), let props = CGImageSourceCopyPropertiesAtIndex(src, 0, nil) as? [CFString: Any] else { return false }
+        let w = props[kCGImagePropertyPixelWidth] as? Int ?? 0, h = props[kCGImagePropertyPixelHeight] as? Int ?? 0
+        let img: CGImage?
+        if max(w, h) > pngLongest {
+            img = CGImageSourceCreateThumbnailAtIndex(src, 0, [kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceThumbnailMaxPixelSize: pngLongest, kCGImageSourceCreateThumbnailWithTransform: false] as CFDictionary)
+        } else { img = CGImageSourceCreateImageAtIndex(src, 0, nil) }
+        guard let img, let dst = CGImageDestinationCreateWithURL(out as CFURL, UTType.png.identifier as CFString, 1, nil) else { return false }
+        var keep = props; keep[kCGImagePropertyPixelWidth] = nil; keep[kCGImagePropertyPixelHeight] = nil
+        CGImageDestinationAddImage(dst, img, keep as CFDictionary)
+        return CGImageDestinationFinalize(dst)
     }
 
     // MARK: Keeping

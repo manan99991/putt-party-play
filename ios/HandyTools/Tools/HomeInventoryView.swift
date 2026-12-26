@@ -39,7 +39,7 @@ struct HomeInventoryView: View {
             HStack(spacing: HandySpacing.s8) {
                 Button { showCamera = true } label: { Label(L("Photograph"), systemImage: "camera.fill").frame(maxWidth: .infinity) }
                     .primaryButton().accessibilityIdentifier("inventory-camera")
-                PhotosPicker(selection: $picks, maxSelectionCount: 100, matching: .images) { Label(L("From Photos"), systemImage: "photo.on.rectangle").frame(maxWidth: .infinity) }.secondaryButton()
+                TenzyPhotosPicker(selection: $picks, maxSelectionCount: 100, matching: .images) { Label(L("From Photos"), systemImage: "photo.on.rectangle").frame(maxWidth: .infinity) }.secondaryButton()
             }
             if busy { HStack(spacing: 8) { BusySpinner(); Text(L("Naming what's in your photos…")).font(HandyFont.caption) } }
             let here = items.filter { $0.room == room }

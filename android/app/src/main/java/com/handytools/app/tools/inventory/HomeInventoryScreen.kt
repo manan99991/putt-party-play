@@ -105,7 +105,7 @@ fun HomeInventoryScreen() {
         }
     }
     val camera = rememberCamera { add(listOf(it)) }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(30)) { add(it) }
+    val picker = com.handytools.app.ui.rememberTenzyPicker(30) { add(it) }
 
     editing?.let { e -> ItemEditor(e, onDone = { saved ->
         val k = items.indexOfFirst { it.id == e.id }

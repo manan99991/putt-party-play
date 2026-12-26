@@ -57488,5 +57488,115 @@
   "hi": "यहाँ सिर्फ़ वीडियो और JPEG फ़ोटो छोटे किए जा सकते हैं।",
   "ja": "ここで小さくできるのはビデオと JPEG 写真だけです。",
   "zh": "这里只能压缩视频和 JPEG 照片。"
+ },
+ "Tap, or slide a finger across to pick several at once. Slide back to unpick.": {
+  "de": "Tippe, oder wische mit einem Finger, um mehrere auf einmal zu wählen. Zurückwischen hebt die Wahl auf.",
+  "es": "Toca, o desliza un dedo para elegir varias a la vez. Desliza hacia atrás para quitarlas.",
+  "fr": "Touchez, ou faites glisser un doigt pour en choisir plusieurs. Revenez en arrière pour les retirer.",
+  "hi": "टैप करें, या एक साथ कई चुनने के लिए उंगली सरकाएँ। हटाने के लिए वापस सरकाएँ।",
+  "it": "Tocca, o scorri un dito per sceglierne più insieme. Torna indietro per toglierle.",
+  "ja": "タップするか、指でなぞってまとめて選べます。戻すと選択が外れます。",
+  "pt": "Toque, ou deslize um dedo para escolher várias de uma vez. Deslize de volta para desmarcar.",
+  "zh": "轻点，或用手指滑过一次选多个。往回滑即可取消。"
+ },
+ "Tap one to use it.": {
+  "de": "Tippe eins an, um es zu verwenden.",
+  "es": "Toca una para usarla.",
+  "fr": "Touchez-en une pour l'utiliser.",
+  "hi": "इस्तेमाल के लिए किसी पर टैप करें।",
+  "it": "Toccane una per usarla.",
+  "ja": "タップして使う",
+  "pt": "Toca numa para a usar.",
+  "zh": "轻点即可使用。"
+ },
+ "Tenzy can only see the photos you've shared with it.": {
+  "de": "Tenzy sieht nur die Fotos, die du freigegeben hast.",
+  "es": "Tenzy solo ve las fotos que has compartido con la app.",
+  "fr": "Tenzy ne voit que les photos que vous lui avez partagées.",
+  "hi": "Tenzy सिर्फ़ वही फ़ोटो देख सकता है जो आपने उसे दी हैं।",
+  "it": "Tenzy vede solo le foto che hai condiviso con l'app.",
+  "ja": "Tenzyは共有した写真しか見られません。",
+  "pt": "O Tenzy só vê as fotos que você compartilhou com ele.",
+  "zh": "Tenzy 只能看到你共享给它的照片。"
+ },
+ "Add more photos": {
+  "de": "Weitere Fotos hinzufügen",
+  "es": "Añadir más fotos",
+  "fr": "Ajouter des photos",
+  "hi": "और फ़ोटो जोड़ें",
+  "it": "Aggiungi altre foto",
+  "ja": "写真を追加",
+  "pt": "Adicionar mais fotos",
+  "zh": "添加更多照片"
+ },
+ "Choose videos": {
+  "de": "Videos wählen",
+  "es": "Elegir vídeos",
+  "fr": "Choisir des vidéos",
+  "hi": "वीडियो चुनें",
+  "it": "Scegli video",
+  "ja": "動画を選ぶ",
+  "pt": "Escolher vídeos",
+  "zh": "选择视频"
+ },
+ "Largest": {
+  "de": "Größte",
+  "es": "Más grandes",
+  "fr": "Les plus lourds",
+  "hi": "सबसे बड़े",
+  "it": "Più grandi",
+  "ja": "大きい順",
+  "pt": "Maiores",
+  "zh": "最大"
+ },
+ "any number": {
+  "de": "beliebig viele",
+  "es": "cualquier número",
+  "fr": "autant que voulu",
+  "hi": "कितने भी",
+  "it": "quanti vuoi",
+  "ja": "いくつでも",
+  "pt": "quantos quiser",
+  "zh": "不限"
+ },
+ "picked": {
+  "de": "ausgewählt",
+  "es": "elegidos",
+  "fr": "choisis",
+  "hi": "चुने गए",
+  "it": "scelti",
+  "ja": "件を選択",
+  "pt": "escolhidos",
+  "zh": "已选"
+ },
+ "Only videos, JPEG and PNG pictures can be made smaller here.": {
+  "es": "Aquí solo se pueden reducir vídeos e imágenes JPEG y PNG.",
+  "fr": "Seules les vidéos et les images JPEG et PNG peuvent être réduites ici.",
+  "de": "Hier lassen sich nur Videos sowie JPEG- und PNG-Bilder verkleinern.",
+  "it": "Qui si possono ridurre solo video e immagini JPEG e PNG.",
+  "pt": "Aqui só é possível reduzir vídeos e imagens JPEG e PNG.",
+  "hi": "यहाँ सिर्फ़ वीडियो, JPEG और PNG तस्वीरें छोटी की जा सकती हैं।",
+  "ja": "ここで小さくできるのはビデオと JPEG・PNG 画像だけです。",
+  "zh": "这里只能压缩视频以及 JPEG 和 PNG 图片。"
+ },
+ "Working on it": {
+  "es": "Trabajando en ello",
+  "fr": "En cours",
+  "de": "Wird erledigt",
+  "it": "Ci sto lavorando",
+  "pt": "Trabalhando nisso",
+  "hi": "काम चल रहा है",
+  "ja": "処理しています",
+  "zh": "正在处理"
+ },
+ "Won't shrink as PNG. Pick Keep new to save it as %@.": {
+  "es": "No se reduce como PNG. Elige Conservar nuevo para guardarla como %@.",
+  "fr": "Ne se réduit pas en PNG. Choisissez Garder le nouveau pour l'enregistrer en %@.",
+  "de": "Als PNG nicht kleiner. Wähle „Neu behalten“, um es als %@ zu speichern.",
+  "it": "Non si riduce come PNG. Scegli Tieni nuovo per salvarla come %@.",
+  "pt": "Não reduz como PNG. Escolha Manter novo para salvar como %@.",
+  "hi": "PNG के रूप में छोटा नहीं होगा। इसे %@ के रूप में सहेजने के लिए नया रखें चुनें।",
+  "ja": "PNG のままでは小さくなりません。「新しい方を残す」で %@ として保存します。",
+  "zh": "以 PNG 格式无法变小。选“保留新的”即可存为 %@。"
  }
 }

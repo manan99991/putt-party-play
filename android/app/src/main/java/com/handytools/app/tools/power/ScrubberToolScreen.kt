@@ -153,7 +153,7 @@ fun ScrubberToolScreen() {
             shots.clear(); manual.clear(); shots.addAll(loaded); current = 0
         }
     }
-    val imagePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { picked -> usePhotos(picked) }
+    val imagePicker = com.handytools.app.ui.rememberTenzyPicker(100) { picked -> usePhotos(picked) }
     val camera = com.handytools.app.ui.rememberCamera { usePhotos(listOf(it)) }
 
     val openRoute = com.handytools.app.LocalOpenTool.current
@@ -242,7 +242,7 @@ fun ScrubberToolScreen() {
     PowerToolPage("scrubber") {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
             HPrimaryButton("Pick photos", Modifier.weight(1f), icon = Icons.Outlined.AddPhotoAlternate) {
-                imagePicker.launch(arrayOf("image/*"))
+                imagePicker.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly))
             }
             HSecondaryButton(com.handytools.app.I18n.t("Camera"), Modifier.weight(1f).testTag("tool-camera")) { camera() }
             HSecondaryButton("Video", Modifier.weight(1f)) {

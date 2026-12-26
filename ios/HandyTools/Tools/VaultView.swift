@@ -114,7 +114,7 @@ struct VaultView: View {
             LazyVGrid(columns: [GridItem(.flexible(), spacing: HandySpacing.s8), GridItem(.flexible(), spacing: HandySpacing.s8), GridItem(.flexible(), spacing: HandySpacing.s8)], spacing: HandySpacing.s8) {
                 addButton(.note, "Note", "square.and.pencil"); addButton(.secret, "Secret", "key.fill")
                 Button { showCamera = true } label: { VStack(spacing: 4) { Image(systemName: "camera.fill"); Text(L("Camera")).font(HandyFont.micro) }.frame(maxWidth: .infinity, minHeight: 56) }.secondaryButton()
-                PhotosPicker(selection: $photoItems, maxSelectionCount: 100, selectionBehavior: .ordered, matching: .any(of: [.images, .videos]), photoLibrary: .shared()) { VStack(spacing: 4) { Image(systemName: "photo.badge.plus"); Text(L("Photo or video")).font(HandyFont.micro).lineLimit(1).minimumScaleFactor(0.8) }.frame(maxWidth: .infinity, minHeight: 56) }.secondaryButton()
+                TenzyPhotosPicker(selection: $photoItems, maxSelectionCount: 100, selectionBehavior: .ordered, matching: .any(of: [.images, .videos]), photoLibrary: .shared()) { VStack(spacing: 4) { Image(systemName: "photo.badge.plus"); Text(L("Photo or video")).font(HandyFont.micro).lineLimit(1).minimumScaleFactor(0.8) }.frame(maxWidth: .infinity, minHeight: 56) }.secondaryButton()
                 Button { showFiles = true } label: { VStack(spacing: 4) { Image(systemName: "doc.badge.plus"); Text(L("File")).font(HandyFont.micro) }.frame(maxWidth: .infinity, minHeight: 56) }.secondaryButton()
             }
             Toggle(isOn: $moveOriginal) {

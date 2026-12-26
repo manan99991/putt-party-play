@@ -96,7 +96,7 @@ jobs:
           # missing". Proven green with the step in place — android-device.yml run 50503165880, "OK (55 tests)".
           CLASSES=com.handytools.app.ImageToolsDecodeOnDeviceTest,com.handytools.app.AnimateOnDeviceTest,com.handytools.app.StudioOnDeviceTest,com.handytools.app.AutorunsOnDeviceTest,com.handytools.app.FaceFunOnDeviceTest,com.handytools.app.TimeMachineOnDeviceTest,com.handytools.app.ModernVideoOnDeviceTest,com.handytools.app.LegacyVideoOnDeviceTest,com.handytools.app.ReclaimOnDeviceTest
           # 25 Dec: the moments and table checks join the usual set; a dispatch can name its own classes.
-          CLASSES="$CLASSES,com.handytools.app.MomentsOnDeviceTest,com.handytools.app.TablesOnDeviceTest"
+          CLASSES="$CLASSES,com.handytools.app.MomentsOnDeviceTest,com.handytools.app.TablesOnDeviceTest,com.handytools.app.MediaGridOnDeviceTest"
           if [ -n "${{ github.event.inputs.classes }}" ]; then CLASSES="${{ github.event.inputs.classes }}"; fi
           # The parity branch runs the ported tools' output checks only.
           if [ "${{ github.ref_name }}" = "android-parity" ]; then CLASSES=com.handytools.app.ParityOnDeviceTest,com.handytools.app.ParityScreensTest; fi
@@ -107,7 +107,7 @@ jobs:
           # What each test said, and why any failed (test names and assertion messages only).
           grep -E "INSTRUMENTATION_STATUS: test=|INSTRUMENTATION_STATUS_CODE|AssertionError|Exception:|^OK \(|FAILURES|Tests run" device-tests.log | head -80 || true
           echo "---- What the people tests measured (numbers only)"
-          adb logcat -d -v brief 2>/dev/null | grep -o -E "(PEOPLE|AUTORUN|FACEFUN|ANIMATE|PARITY|IMGDECODE|MOMENTS|TABLES)\|.*" | head -120 || true
+          adb logcat -d -v brief 2>/dev/null | grep -o -E "(PEOPLE|AUTORUN|FACEFUN|ANIMATE|PARITY|IMGDECODE|MOMENTS|TABLES|MENU)\|.*" | head -120 || true
           # The Face fun pictures (a drawn face only — never a real photo), to look at.
           mkdir -p "$RUNNER_TEMP/facefun"
           adb exec-out run-as com.tenzy.toolkit tar -c -C files facefun > "$RUNNER_TEMP/facefun.tar" 2>/dev/null \

@@ -32,7 +32,7 @@ struct ShieldView: View {
                     // 11 Dec deep pass: the usual case is "I just screenshotted a weird text" — one tap checks it.
                     Button { Task { await newest() } } label: { Label(L("Newest screenshot"), systemImage: "camera.viewfinder").lineLimit(1).minimumScaleFactor(0.7).padding(.horizontal, HandySpacing.s8).frame(maxWidth: .infinity) }
                         .secondaryButton().accessibilityIdentifier("shield-newest")
-                    PhotosPicker(selection: $picks, maxSelectionCount: 10, selectionBehavior: .ordered, matching: .images) { Label(L("Choose"), systemImage: "photo").lineLimit(1).frame(maxWidth: .infinity) }.secondaryButton()
+                    TenzyPhotosPicker(selection: $picks, maxSelectionCount: 10, selectionBehavior: .ordered, matching: .images) { Label(L("Choose"), systemImage: "photo").lineLimit(1).frame(maxWidth: .infinity) }.secondaryButton()
                 }
                 // A scam letter on paper, or a PDF that came by email, can be checked too (13 Dec).
                 PictureIn(title: "Choose", id: "shield", maxCount: 10, pickToo: false) { imgs in

@@ -177,7 +177,7 @@ struct PDFPagesView: View {
                 let after = ticked.last.map { $0 + 1 } ?? items.count, size = thumbs.first?.size ?? CGSize(width: 612, height: 792), wide = thumbs.isEmpty ? 612 : 612.0
                 insert(PDFPages.blank(CGSize(width: wide, height: (wide * size.height / max(1, size.width)).rounded())), after: after, say: L("A blank page is in."))
             }
-            PhotosPicker(selection: $photoPicks, maxSelectionCount: 30, matching: .images) { Label(L("Add photos"), systemImage: "photo.badge.plus") }.compactButton().accessibilityIdentifier("pages-photos")
+            TenzyPhotosPicker(selection: $photoPicks, maxSelectionCount: 30, matching: .images) { Label(L("Add photos"), systemImage: "photo.badge.plus") }.compactButton().accessibilityIdentifier("pages-photos")
             Button { adding = true; showFiles = true } label: { Label(L("Add another PDF"), systemImage: "plus.rectangle.on.rectangle") }.compactButton().accessibilityIdentifier("pages-add")
             act("Drop blank pages", "doc.badge.ellipsis", "pages-blank") {
                 let rest = items.filter { !PDFPages.looksBlank(thumbs[$0.index]) }, gone = items.count - rest.count

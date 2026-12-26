@@ -118,6 +118,8 @@ dependencies {
     implementation("com.google.mlkit:text-recognition-japanese:16.0.1")
     implementation("com.google.mlkit:text-recognition-korean:16.0.1")
     implementation("com.google.mlkit:text-recognition-devanagari:16.0.1")
+    // Thai and Russian menus: ML Kit has no reader for either script. Tesseract's fast models live in assets/tessdata.
+    implementation("cz.adaptech.tesseract4android:tesseract4android:4.9.0")
     implementation("com.google.mlkit:image-labeling:17.0.9")
 
     // Tool ports: barcodes, translate, segmentation, doc scanner, video, exif, camera

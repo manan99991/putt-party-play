@@ -40,7 +40,7 @@ struct TermsView: View {
                     Button { explain() } label: { Label(L("Explain it"), systemImage: "text.magnifyingglass").frame(maxWidth: .infinity) }
                         .primaryButton().disabled(busy || (text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && link.isEmpty))
                         .accessibilityIdentifier("terms-explain")
-                    PhotosPicker(selection: $picks, maxSelectionCount: 10, matching: .images) {
+                    TenzyPhotosPicker(selection: $picks, maxSelectionCount: 10, matching: .images) {
                         Label(L("Screenshots"), systemImage: "photo.on.rectangle").frame(maxWidth: .infinity)
                     }.secondaryButton().disabled(busy)
                 }

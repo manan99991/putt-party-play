@@ -104,6 +104,28 @@ enum Respeed {
     }
 
     /// Can every picture in the video be opened? No when one is damaged or missing.
+    /// 26 Dec (owner's log: real videos "damaged: left alone"): the full-decode check failed good 10-bit HDR and very long
+    /// videos (8-bit read-out refused, or the time limit), and it decoded the whole video once more before shrinking. This
+    /// one looks at the bytes first (a real size, a readable container with a picture track and a length), then decodes
+    /// just a few pictures across the video. Truly broken files still fail here, or at the shrink itself, which checks too.
+    static func playable(_ url: URL) async -> Bool {
+        guard let size = (try? url.resourceValues(forKeys: [.fileSizeKey]))?.fileSize, size > 1_024 else { return false }
+        guard let h = try? FileHandle(forReadingFrom: url) else { return false }
+        let head = (try? h.read(upToCount: 12)) ?? Data(); try? h.close()
+        guard head.count == 12 else { return false }
+        let a = AVURLAsset(url: url)
+        guard let v = try? await a.loadTracks(withMediaType: .video).first, let d = try? await a.load(.duration), d.seconds > 0 else { return false }
+        _ = v
+        let g = AVAssetImageGenerator(asset: a)
+        g.appliesPreferredTrackTransform = true; g.maximumSize = CGSize(width: 320, height: 320)
+        g.requestedTimeToleranceBefore = CMTime(seconds: 1, preferredTimescale: 600); g.requestedTimeToleranceAfter = CMTime(seconds: 1, preferredTimescale: 600)
+        var ok = 0
+        for f in [0.1, 0.5, 0.9] {
+            if (try? await g.image(at: CMTime(seconds: d.seconds * f, preferredTimescale: 600))) != nil { ok += 1 }
+        }
+        return ok >= 2
+    }
+
     static func whole(_ url: URL) async -> Bool {
         let a = AVURLAsset(url: url); guard let v = try? await a.loadTracks(withMediaType: .video).first else { return false }
         return await opens(a, v, nil, progress: nil)

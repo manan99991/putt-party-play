@@ -29,7 +29,7 @@ object ReclaimFiles {
             if (c.moveToFirst()) { name = c.getString(0) ?: ""; size = c.getLong(1) }
         }
         val video = mime.startsWith("video/")
-        if (!video && mime != "image/jpeg") return null
+        if (!video && mime != "image/jpeg" && mime != "image/png") return null
         var dur = 0L; var w = 0; var h = 0
         if (video) runCatching {
             val r = android.media.MediaMetadataRetriever()
@@ -45,6 +45,8 @@ object ReclaimFiles {
 
     /** Keeps one: the original goes to Tenzy's Recently deleted, the smaller copy takes its place. True when done. */
     fun keep(ctx: Context, m: ShrinkEngine.Made): Boolean = runCatching {
+        // A different type can't go in the file's own place (a .png holding JPEG); such a picked file keeps its original.
+        if (m.newType != null) return false
         val staging = File(ctx.filesDir, "Reclaimed").also { it.mkdirs() }
         val orig = File(staging, m.item.name.ifBlank { "file" }.replace('/', '_'))
         (ctx.contentResolver.openInputStream(m.item.uri) ?: throw java.io.FileNotFoundException("this file can\'t be opened")).use { i -> orig.outputStream().use { i.copyTo(it) } }
