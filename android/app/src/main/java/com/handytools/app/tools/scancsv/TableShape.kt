@@ -124,6 +124,21 @@ object TableShape {
 
     fun grid(all: List<Word>): List<List<String>> = layout(all).rows
 
+    /** The pieces of writing (words closer than a letter's height joined), what Apple's text-rectangle finder returns. */
+    fun pieces(all: List<Word>): List<Word> {
+        val words = all.filter { it.text.isNotEmpty() }
+        if (words.isEmpty()) return emptyList()
+        val hMed = words.map { it.h }.sorted()[words.size / 2]
+        val out = mutableListOf<Word>()
+        for (w in words.sortedWith(compareBy<Word> { Math.round((it.y + it.h / 2) / (hMed * 0.6)) }.thenBy { it.x })) {
+            val p = out.lastOrNull()
+            if (p != null && abs((w.y + w.h / 2) - (p.y + p.h / 2)) < 0.6 * hMed && w.x >= p.x && w.x - (p.x + p.w) < max(w.h, p.h))
+                out[out.size - 1] = Word(p.text + " " + w.text, p.x, min(p.y, w.y), w.x + w.w - p.x, max(p.h, w.h))
+            else out += w
+        }
+        return out
+    }
+
     fun layout(all: List<Word>): Grid {
         val words = all.filter { it.text.isNotEmpty() && !Regex("[|│¦_—=\\-\\[\\]]+").matches(it.text) }
         if (words.isEmpty()) return Grid(emptyList())

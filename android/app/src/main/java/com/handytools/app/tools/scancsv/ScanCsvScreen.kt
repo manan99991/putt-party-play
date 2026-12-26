@@ -156,6 +156,7 @@ fun ScanCsvScreen() {
             if (text.isBlank()) {
                 HPrimaryButton("Take a photo", Modifier.testTag("tool-camera"), enabled = !busy) { camera() }
                 HSecondaryButton("Choose a photo or screenshot", Modifier.fillMaxWidth(), enabled = !busy) { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+                com.handytools.app.tools.power.SuggestedPhotos(com.handytools.app.tools.power.PhotoKinds.Kind.TABLE) { usePhoto(it) }
                 HSecondaryButton("Paste text", Modifier.fillMaxWidth().testTag("datagrab-paste")) {
                     val clip = (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).primaryClip?.getItemAt(0)?.coerceToText(ctx)?.toString().orEmpty()
                     if (clip.isBlank()) error = t("There's no text to paste yet — copy some first.") else { DataGrabSession.photo = null; DataGrabSession.text = clip }

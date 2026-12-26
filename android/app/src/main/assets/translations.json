@@ -57099,7 +57099,6 @@
   "pt": "%@ prontos a guardar — toque para escolher o que manter.",
   "zh": "%@ 已可保存 — 轻点选择要保留的内容。"
  },
-<<<<<<< Updated upstream
 "A person": {"de": "Eine Person", "es": "Una persona", "fr": "Une personne", "hi": "एक व्यक्ति", "it": "Una persona", "ja": "人物", "pt": "Uma pessoa", "zh": "一个人"},
 "A photo of people": {"de": "Ein Foto von Menschen", "es": "Una foto de personas", "fr": "Une photo de personnes", "hi": "लोगों की फ़ोटो", "it": "Una foto di persone", "ja": "人物の写真", "pt": "Uma foto de pessoas", "zh": "一张人物照片"},
 "About this animal": {"es": "Sobre este animal", "fr": "À propos de cet animal", "de": "Über dieses Tier", "it": "Su questo animale", "pt": "Sobre este animal", "hi": "इस जानवर के बारे में", "ja": "この動物について", "zh": "关于这种动物"},
@@ -57111,10 +57110,7 @@
 "Facts": {"de": "Fakten", "es": "Datos", "fr": "Faits", "hi": "तथ्य", "it": "Fatti", "ja": "事実", "pt": "Fatos", "zh": "事实"},
 "Identify & value": {"de": "Erkennen & bewerten", "es": "Identificar y valorar", "fr": "Identifier et estimer", "hi": "पहचानें और कीमत जानें", "it": "Identifica e valuta", "ja": "識別と査定", "pt": "Identificar e avaliar", "zh": "识别与估价"},
 "About this work": {"de": "Über dieses Werk", "es": "Sobre esta obra", "fr": "À propos de cette œuvre", "hi": "इस कृति के बारे में", "it": "Su quest'opera", "ja": "この作品について", "pt": "Sobre esta obra", "zh": "关于这件作品"},
-"A person. Tenzy never puts a name to a face. To name something else, get in close on just that thing.": {"es": "Una persona. Tenzy nunca pone nombre a una cara. Para identificar otra cosa, acércate solo a ella.", "fr": "Une personne. Tenzy ne met jamais de nom sur un visage. Pour nommer autre chose, rapprochez-vous de cette seule chose.", "de": "Eine Person. Tenzy gibt einem Gesicht nie einen Namen. Um etwas anderes zu benennen, geh nah an genau dieses Ding heran.", "it": "Una persona. Tenzy non dà mai un nome a un volto. Per riconoscere altro, avvicinati solo a quella cosa.", "pt": "Uma pessoa. O Tenzy nunca põe nome num rosto. Para identificar outra coisa, aproxime-se só dela.", "hi": "एक व्यक्ति। Tenzy किसी चेहरे को कभी नाम नहीं देता। कुछ और पहचानने के लिए सिर्फ़ उसी चीज़ के पास जाएँ।", "ja": "人物です。Tenzyは顔に名前を付けません。ほかの物を調べるには、その物だけに近づいて撮ってください。", "zh": "这是一个人。Tenzy 从不给人脸标名字。想识别别的东西，请只对准那样东西拍近一点。"}
-||||||| Stash base
- }
-=======
+"A person. Tenzy never puts a name to a face. To name something else, get in close on just that thing.": {"es": "Una persona. Tenzy nunca pone nombre a una cara. Para identificar otra cosa, acércate solo a ella.", "fr": "Une personne. Tenzy ne met jamais de nom sur un visage. Pour nommer autre chose, rapprochez-vous de cette seule chose.", "de": "Eine Person. Tenzy gibt einem Gesicht nie einen Namen. Um etwas anderes zu benennen, geh nah an genau dieses Ding heran.", "it": "Una persona. Tenzy non dà mai un nome a un volto. Per riconoscere altro, avvicinati solo a quella cosa.", "pt": "Uma pessoa. O Tenzy nunca põe nome num rosto. Para identificar outra coisa, aproxime-se só dela.", "hi": "एक व्यक्ति। Tenzy किसी चेहरे को कभी नाम नहीं देता। कुछ और पहचानने के लिए सिर्फ़ उसी चीज़ के पास जाएँ।", "ja": "人物です。Tenzyは顔に名前を付けません。ほかの物を調べるには、その物だけに近づいて撮ってください。", "zh": "这是一个人。Tenzy 从不给人脸标名字。想识别别的东西，请只对准那样东西拍近一点。"},
  "Best moments": {
   "de": "Beste Momente",
   "es": "Mejores momentos",
@@ -57234,6 +57230,125 @@
   "ja": "日付のあるポスター、チラシ、招待状を探しています。",
   "pt": "Procurando cartazes, folhetos e convites com data.",
   "zh": "正在查找带日期的海报、传单和邀请函。"
+ },
+ "Receipts and warranty cards": {
+  "de": "Quittungen und Garantiekarten",
+  "es": "Recibos y tarjetas de garantía",
+  "fr": "Reçus et cartes de garantie",
+  "hi": "रसीदें और वारंटी कार्ड",
+  "it": "Scontrini e certificati di garanzia",
+  "ja": "レシートと保証書",
+  "pt": "Recibos e cartões de garantia",
+  "zh": "收据和保修卡"
+ },
+ "Documents and letters": {
+  "de": "Dokumente und Briefe",
+  "es": "Documentos y cartas",
+  "fr": "Documents et courriers",
+  "hi": "दस्तावेज़ और पत्र",
+  "it": "Documenti e lettere",
+  "ja": "書類と手紙",
+  "pt": "Documentos e cartas",
+  "zh": "文件和信件"
+ },
+ "Business cards": {
+  "de": "Visitenkarten",
+  "es": "Tarjetas de visita",
+  "fr": "Cartes de visite",
+  "hi": "बिज़नेस कार्ड",
+  "it": "Biglietti da visita",
+  "ja": "名刺",
+  "pt": "Cartões de visita",
+  "zh": "名片"
+ },
+ "Menus": {
+  "de": "Speisekarten",
+  "es": "Menús",
+  "fr": "Menus",
+  "hi": "मेन्यू",
+  "it": "Menù",
+  "ja": "メニュー",
+  "pt": "Menus",
+  "zh": "菜单"
+ },
+ "Photos of a face": {
+  "de": "Fotos eines Gesichts",
+  "es": "Fotos de una cara",
+  "fr": "Photos d'un visage",
+  "hi": "चेहरे की फ़ोटो",
+  "it": "Foto di un volto",
+  "ja": "顔の写真",
+  "pt": "Fotos de um rosto",
+  "zh": "人脸照片"
+ },
+ "Photos with people in them": {
+  "de": "Fotos mit Personen",
+  "es": "Fotos con personas",
+  "fr": "Photos avec des personnes",
+  "hi": "लोगों वाली फ़ोटो",
+  "it": "Foto con persone",
+  "ja": "人が写っている写真",
+  "pt": "Fotos com pessoas",
+  "zh": "有人物的照片"
+ },
+ "Photos with a QR code or barcode": {
+  "de": "Fotos mit QR-Code oder Barcode",
+  "es": "Fotos con código QR o de barras",
+  "fr": "Photos avec un QR code ou code-barres",
+  "hi": "QR या बारकोड वाली फ़ोटो",
+  "it": "Foto con QR o codice a barre",
+  "ja": "QR・バーコードのある写真",
+  "pt": "Fotos com código QR ou de barras",
+  "zh": "带二维码或条形码的照片"
+ },
+ "Your photos": {
+  "de": "Deine Fotos",
+  "es": "Tus fotos",
+  "fr": "Vos photos",
+  "hi": "आपकी फ़ोटो",
+  "it": "Le tue foto",
+  "ja": "あなたの写真",
+  "pt": "As tuas fotos",
+  "zh": "你的照片"
+ },
+ "Looking through your photos": {
+  "de": "Deine Fotos werden durchsucht",
+  "es": "Buscando en tus fotos",
+  "fr": "Recherche dans vos photos",
+  "hi": "आपकी फ़ोटो देखी जा रही हैं",
+  "it": "Cerco tra le tue foto",
+  "ja": "写真を確認中",
+  "pt": "A procurar nas tuas fotos",
+  "zh": "正在查看你的照片"
+ },
+ "None found in your recent photos": {
+  "de": "Nichts in deinen neuesten Fotos gefunden",
+  "es": "No se encontró ninguna en tus fotos recientes",
+  "fr": "Rien trouvé dans vos photos récentes",
+  "hi": "हाल की फ़ोटो में कुछ नहीं मिला",
+  "it": "Nessuna trovata nelle foto recenti",
+  "ja": "最近の写真には見つかりませんでした",
+  "pt": "Nada encontrado nas fotos recentes",
+  "zh": "最近的照片中未找到"
+ },
+ "Suggested for this tool": {
+  "de": "Vorschläge für dieses Tool",
+  "es": "Sugeridas para esta herramienta",
+  "fr": "Suggérées pour cet outil",
+  "hi": "इस टूल के लिए सुझाई गई",
+  "it": "Suggerite per questo strumento",
+  "ja": "このツールにおすすめ",
+  "pt": "Sugeridas para esta ferramenta",
+  "zh": "适合此工具的推荐"
+ },
+ "Show photos that suit this tool": {
+  "de": "Passende Fotos für dieses Tool zeigen",
+  "es": "Mostrar fotos que encajan con esta herramienta",
+  "fr": "Afficher les photos adaptées à cet outil",
+  "hi": "इस टूल के लायक फ़ोटो दिखाएँ",
+  "it": "Mostra le foto adatte a questo strumento",
+  "ja": "このツールに合う写真を表示",
+  "pt": "Mostrar fotos que combinam com esta ferramenta",
+  "zh": "显示适合此工具的照片"
  }
->>>>>>> Stashed changes
 }

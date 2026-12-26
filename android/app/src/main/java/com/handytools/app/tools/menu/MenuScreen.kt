@@ -279,6 +279,7 @@ fun MenuScreen() {
                             HSecondaryButton("Choose menu photos", Modifier.fillMaxWidth().testTag("menu-pick")) {
                                 picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
                             }
+                            com.handytools.app.tools.power.SuggestedPhotos(com.handytools.app.tools.power.PhotoKinds.Kind.MENU) { load(listOf(it)) }
                             TextButton({ pdf.launch(arrayOf("application/pdf")) }, Modifier.testTag("menu-pdf")) { Text(t("Open a PDF menu"), color = HandyColors.Accent) }
                         }
                         s.error?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
