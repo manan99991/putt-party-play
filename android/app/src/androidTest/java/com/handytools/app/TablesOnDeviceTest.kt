@@ -45,7 +45,7 @@ class TablesOnDeviceTest {
                 for (r in 0 until cells.length()) {
                     val row = cells.getJSONArray(r); val first = norm(row.getString(0))
                     val match = got.firstOrNull { it.isNotEmpty() && norm(it[0]) == first }.orEmpty()
-                    for (c in 0 until row.length()) { n++; if (c < match.size && norm(match[c]) == norm(row.getString(c))) right++ }
+                    for (c in 0 until row.length()) { n++; if (c < match.size && norm(match[c]) == norm(row.getString(c))) right++ else Log.i("TABLES", "TABLES| $name r$r c$c want '${row.getString(c)}' got '${match.getOrNull(c)}'") }
                 }
                 Log.i("TABLES", "TABLES| $name: $right/$n cells, finder ${"%.2f".format(look)}, first rows ${got.take(2)}")
                 if (right < n * (if (name.contains("photo")) 0.8 else 0.95)) bad += "$name: $right/$n cells"

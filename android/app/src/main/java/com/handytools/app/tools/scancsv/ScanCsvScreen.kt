@@ -104,9 +104,17 @@ internal suspend fun readTable(bmp: android.graphics.Bitmap, vt: com.google.mlki
             val k = maxOf(1.0, 96.0 / (b - t)); val big = android.graphics.Bitmap.createScaledBitmap(crop, ((rr - l) * k).toInt().coerceAtLeast(32), ((b - t) * k).toInt().coerceAtLeast(32), true)
             // A white margin round it: the reader skips writing that touches the edge.
             val pad = android.graphics.Bitmap.createBitmap(big.width + 64, big.height + 64, android.graphics.Bitmap.Config.ARGB_8888)
-            android.graphics.Canvas(pad).apply { drawColor(android.graphics.Color.WHITE); drawBitmap(big, 32f, 32f, null) }
+            // Light writing on a dark cell (a dark-mode sheet) is turned dark on light, the way the reader reads best.
+            val dark = run { var sum = 0L; val px = IntArray(big.width * big.height); big.getPixels(px, 0, big.width, 0, 0, big.width, big.height)
+                for (v in px) sum += ((v shr 16 and 0xff) + (v shr 8 and 0xff) + (v and 0xff)) / 3; sum / maxOf(1, px.size) < 110 }
+            val paint = if (dark) android.graphics.Paint().apply { colorFilter = android.graphics.ColorMatrixColorFilter(android.graphics.ColorMatrix(floatArrayOf(
+                -1f, 0f, 0f, 0f, 255f, 0f, -1f, 0f, 0f, 255f, 0f, 0f, -1f, 0f, 255f, 0f, 0f, 0f, 1f, 0f))) } else null
+            android.graphics.Canvas(pad).apply { drawColor(android.graphics.Color.WHITE); drawBitmap(big, 32f, 32f, paint) }
             val got = runCatching { r.process(InputImage.fromBitmap(pad, 0)).await().text.replace("\n", " ").trim() }.getOrDefault("")
-            if (got.isNotEmpty() && !Regex("[|│¦_—=\\-\\[\\]]+").matches(got)) rows[ri][c] = got
+            // A missed cell is one short piece; anything longer, or a piece of a neighbour ("ish" of "English"), is the next cell seen
+            // through the edge of the cut, and the cell stays empty.
+            val own = rows[ri].filterIndexed { i, v -> i != c && v.isNotEmpty() }.map { it.lowercase() }
+            if (got.isNotEmpty() && !got.contains(' ') && got.length <= 14 && !Regex("[|│¦_—=\\-\\[\\]]+").matches(got) && own.none { it.contains(got.lowercase()) }) rows[ri][c] = got
         }
     } finally { r.close() }
     return rows.joinToString("\n") { it.joinToString("\t") }
