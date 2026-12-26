@@ -52,6 +52,9 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
 
+      - name: Print the database schema (to commit as android/app/schemas)
+        if: ${{ always() }}
+        run: for f in $(find android/app/schemas -name '*.json' 2>/dev/null); do echo "SCHEMA-FILE $f"; base64 -w0 "$f"; echo; done
       - name: Keep the database schema (committed as android/app/schemas)
         if: ${{ always() }}
         uses: actions/upload-artifact@v4
