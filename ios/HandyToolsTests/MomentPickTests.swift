@@ -27,7 +27,7 @@ final class MomentPickTests: XCTestCase {
             // The still the tool hands over is the best moment's frame.
             if name == truth.keys.sorted().first, let still = await VideoEngine.bestFrame(url, maxDim: 640) { XCTAssertGreaterThan(still.size.width, 100) }
         }
-        if let dir = ProcessInfo.processInfo.environment["LOOKS_DIR"] {
+        if let dir = ProcessInfo.processInfo.environment["LOOKS_DIR"] ?? ProcessInfo.processInfo.environment["SHOTS_DIR"] {
             for (i, r) in rows.enumerated() { try? r.jpegData(compressionQuality: 0.8)?.write(to: URL(fileURLWithPath: dir).appendingPathComponent(String(format: "moments-%02d.jpg", i))) }
         }
         XCTAssertEqual(hits, truth.count, "best moments inside the right stretch: \(hits) of \(truth.count)")
