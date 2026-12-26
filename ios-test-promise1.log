@@ -1,1 +1,29 @@
 == promise1 (results)
+Test Case '-[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact]' passed (48.642 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testDrivesAutorunLogsTheWorkDrive]' passed (14.874 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testEveryHomeTileOpensItsTool]' passed (65.185 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testFinishedPhotoOpensFullSizeAndCloses]' passed (17.629 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testFirstMinuteDemoFinishesWithAResult]' passed (12.563 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testFunPhotoFinishOffersOtherLooks]' passed (12.266 seconds).
+DIAG| home before swipe: card (20.0, 671.3333333333333, 362.0, 72.00000000000011) top (58.666666666666664, 156.0, 209.33333333333334, 22.0) window (0.0, 0.0, 402.0, 874.0) fit step=4 scale=nil natural=689 shown=689 room=706 refits=0
+DIAG| home after swipe: card (20.0, 671.3333333333333, 362.0, 72.00000000000011) top (58.666666666666664, 156.0, 209.33333333333334, 22.0) fit step=4 scale=nil natural=689 shown=689 room=706 refits=0
+Test Case '-[HandyToolsUITests.PromiseTests testHomeFitsOnOneScreenWithoutScrolling]' passed (12.472 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testInvoiceOpensFromBusinessMakesAPDFAndWaitsUntilPaid]' passed (17.229 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testPortalPDFShowsItsSizeCheck]' passed (11.988 seconds).
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:453: error: -[HandyToolsUITests.PromiseTests testProtectPDFDoesEverythingAtOnce] : XCTAssertTrue failed - watermark words box missing
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:476: error: -[HandyToolsUITests.PromiseTests testProtectPDFDoesEverythingAtOnce] : XCTAssertTrue failed - watermark not confirmed on the file
+Test Case '-[HandyToolsUITests.PromiseTests testProtectPDFDoesEverythingAtOnce]' failed (18.706 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testReceiptTestRunKeepsTheAppAnswering]' passed (28.554 seconds).
+DIAG| share sheet for table-csv took 4.0 s (opened: true)
+DIAG| share sheet still open after close attempt 1 (table-csv)
+DIAG| after table-csv round 1: Done exists=true hittable=true; button hittable=false
+Test Case '-[HandyToolsUITests.PromiseTests testTableCSVKeepsDone]' passed (42.700 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testTappingNearAPhotosEdgePicksThatPhoto]' passed (40.935 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testTodayForYouShowsTheParkedCarWithDirections]' passed (8.303 seconds).
+DIAG| VIDEOFX 1s: flip 0 poster true loading false rendered false rolling true playing true item true status 1 wait - err - log - size 1080 t 0.6
+DIAG| VIDEOFX moving at 1s: flip 0 poster true loading false rendered false rolling true playing true item true status 1 wait - err - log - size 1080 t 0.6
+Test Case '-[HandyToolsUITests.PromiseTests testVideoEffectsPreviewIsNeverABlackBox]' passed (11.901 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testVoiceToolsLetYouSwitchVoiceOnTheResult]' passed (10.305 seconds).
+	 Executed 16 tests, with 2 failures (0 unexpected) in 374.253 (374.277) seconds
+	 Executed 16 tests, with 2 failures (0 unexpected) in 374.253 (374.280) seconds
+	 Executed 16 tests, with 2 failures (0 unexpected) in 374.253 (374.280) seconds
