@@ -72,6 +72,10 @@ final class CrashMatrixTests: XCTestCase {
         }
         good.append(("zip", file("empty.zip", Data([0x50, 0x4B, 0x05, 0x06] + [UInt8](repeating: 0, count: 18)))))
         good.append(("txt", file("notes.txt", Data("We agreed. Sam sends the deck Friday.".utf8))))
+        // Every format sample in the test bundle (Fixtures/fmt-*, made by .github/tools/formats/make-formats.py), whatever arrives later.
+        if let root = Bundle(for: Self.self).resourceURL, let all = FileManager.default.enumerator(at: root, includingPropertiesForKeys: nil) {
+            for case let u as URL in all where u.lastPathComponent.hasPrefix("fmt-") && !u.hasDirectoryPath { good.append((u.pathExtension, u)) }
+        }
 
         // 1. the good ones
         for (e, u) in good { await throughEveryDoor(u, "good .\(e)") }
@@ -81,6 +85,8 @@ final class CrashMatrixTests: XCTestCase {
         for (e, u) in good {
             guard let d = try? Data(contentsOf: u) else { continue }
             await throughEveryDoor(file("cut-\(e).\(e)", d.prefix(max(1, d.count / 10))), "cut .\(e)")
+            // The format samples go good and cut short; renaming each to 30 names is kept to the core kinds, to hold the run's time.
+            if u.lastPathComponent.hasPrefix("fmt-") { continue }
             for n in names where n != e { await throughEveryDoor(file("\(e)-as.\(n)", d), ".\(e) named .\(n)") }
         }
         // 3. empty, one byte, random bytes and a header with nothing after it, in every name

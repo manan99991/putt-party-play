@@ -31,6 +31,8 @@ class HandyApp : Application() {
         // 26 Dec: before anything reads saved data, a new version keeps a copy of it and runs its migrations (DataGuard).
         com.handytools.app.data.DataGuard.onLaunch(this)
         instance = this
+        // Tenzy's own reader for the safety check, on a quiet thread: the word lists decide until it's there.
+        com.handytools.app.tools.builder.SafetyReader.start()
         // Load UI translations before any screen renders (small file; falls back to English on any error).
         I18n.load(this)
         // First thing: capture any uncaught exception to a local report so crashes become readable

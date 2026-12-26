@@ -21,7 +21,7 @@ enum TableShape {
         guard !bins.isEmpty else { return 0 }
         func near(_ k: Int) -> [Double] { (bins[k - 1] ?? []) + (bins[k] ?? []) + (bins[k + 1] ?? []) }
         // Ties go to the smaller bin number, so Swift and Kotlin agree whatever order the dictionary walks in.
-        let k = bins.keys.sorted().max { near($0).count < near($1).count }!
+        guard let k = bins.keys.sorted().max(by: { near($0).count < near($1).count }) else { return 0 }
         let v = near(k).sorted(); return v[v.count / 2]
     }
 

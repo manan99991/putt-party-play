@@ -12,16 +12,13 @@ They didn't write any notes this month.
 What they wrote about:
 Patterns noticed: 
 Write the reflection now.
-
 # CrashReporter.kt
 Tenzy crash report
 App:      %@ (build %@)
 Tenzy crash report — build %@
-
 # I18n.kt
 Español
 Français
-
 # data/AppDb.kt
 SELECT * FROM clips ORDER BY pinned DESC, createdAt DESC LIMIT 200
 SELECT text FROM clips ORDER BY createdAt DESC LIMIT 1
@@ -31,7 +28,6 @@ SELECT * FROM alarms WHERE id = :id
 UPDATE notifs SET dismissedAt = :t WHERE pkg = :pkg AND title = :title AND text = :text AND dismissedAt IS NULL
 DELETE FROM notifs WHERE postedAt < :before
 SELECT * FROM notes WHERE id = 1
-
 # tools/accident/AccidentKit.kt
 State Farm
 Liberty Mutual
@@ -41,10 +37,8 @@ The Hartford
 Country Financial
 Direct Auto
 The General
-
 # tools/accident/AccidentKitScreen.kt
 Accident report 
-
 # tools/audio/AudioDemo.kt
 – OGG not on this phone
 Compress smallest
@@ -57,30 +51,22 @@ The cabinets arrived on Tuesday but two of the doors are scratched, so the suppl
 Sam will call the supplier about the scratched doors by Friday. We agreed to push the countertop install to next week. 
 Priya, can you send the updated schedule to the client? I'll update the budget sheet with the new countertop price tomorrow. Thanks everyone, bye.
 Team call
-
 # tools/audio/AudioTagsScreen.kt
 You name audio recordings. Reply with only a title of 2 to 6 words saying what the recording is about, like 'Plumber quote for kitchen sink' or 'Team standup about launch'. No quotes, no date.
-
 # tools/audio/MeetingDigest.kt
 You turn one part of a meeting transcript into notes. The transcript is speech-to-text, so ignore filler, small talk, greetings, goodbyes and false starts. Write short, plain English.\n
 You write the final notes of a meeting from notes taken part by part, in order. Merge repeats, keep what matters most, write short plain English.\n
-
 # tools/autoruns/AutorunsScreen.kt
 My week 
-
 # tools/builder/BuilderScreen.kt
 Team sync Friday at 3pm in Room 4. Please send the budget to Ana by Thursday. Call the vendor about the invoice. Review the launch checklist before noon. Priya Rao, Design Lead, priya@studio.example, 555 010 2030.
-
 # tools/builder/Chain.kt
 Signed form {date}
-
 # tools/builder/Describe.kt
-
 # tools/builder/ExtraSteps.kt
 Example article\nThe words of the page appear here, without its menus, ads or buttons.
 User-Agent
 Mozilla/5.0 (Mobile) Tenzy
-
 # tools/builder/NearTools.kt
 I have too much to do today
 I'm worried about something
@@ -88,53 +74,39 @@ I can't read this small text
 I can't hear people
 I had a crash
 I'm color blind
-
 # tools/builder/PlanFill.kt
-
 # tools/builder/PlanModel.kt
 You turn a request into steps for an app. Answer with step ids only, one per line, in order. Use only these ids. If they can't do the whole request, answer NONE.\n
-
 # tools/builder/PriceDeal.kt
 India 35×45 mm
 Canada 50×70 mm
-
 # tools/builder/TextTidy.kt
 Tenzy-result
 Expenses {month}
 Date,Merchant,Total,Tax,Currency\n%@,%@,%@,%@,
-
 # tools/builder/ThinkingActions.kt
 BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Tenzy//Thinking//EN\r\n
-
 # tools/comic/ComicStory.kt
 Monday morning with no coffee left
 You write four-panel comic strips like the best newspaper cartoons: a quick setup, two escalating panels and a surprise punchline. 
 Cheeky and silly but clean: no swearing, nothing sexual, nothing mean about anyone's looks, race, religion or body. The main character 
 Write a brand-new four-panel comic about %@.
-
 # tools/contacts/ContactStore.kt
 Deleted contacts %@
-
 # tools/cutout/Cutout.kt
 Tenzy's person finder
-
 # tools/health/NotYet.kt
 Tenzy Android %@: please add this
-
 # tools/inventory/HomeInventoryScreen.kt
 Home inventory 
-
 # tools/lens/LensScreen.kt
 Rewrite this in short everyday words. Keep every number, dose, date and warning exactly.
-
 # tools/meme/MemeWriter.kt
 You write internet memes for a photo: a short set-up line on top and a short punchline at the bottom, in classic 
 ME AT 9 AM MEETINGS | TECHNICALLY PRESENT. Answer with exactly three lines, each as SET-UP | PUNCHLINE, nothing else.
 Write three very different memes for %@.
-
 # tools/memory/MemoryExtras.kt
 Answer the question in one short line using only the words found in these photos. If they don't hold the answer, reply NONE.
-
 # tools/menu/MenuScreen.kt
 For each numbered restaurant dish, list the ingredients it is usually made with that matter for diets and 
 Translate this restaurant dish name into %@: short and plain, what the dish is and its main ingredients. Reply with the name only.
@@ -142,32 +114,23 @@ Any-Latin
 You help a traveller choose from a restaurant menu. Reply with exactly 3 lines, each 'Dish — one short reason'. 
 Name each dish by the words before the slash when there is one (the traveller's language). Only use dishes from the list. No preamble.
 Diet: %@\nMenu:\n%@
-
 # tools/menu/MenuWords.kt
 Sichuan-style
 Hunan-style
 West Hunan
 North Sichuan
 French-style
-
 # tools/myphone/MyPhoneScreen.kt
 Wi-Fi
-
 # tools/pdf/PdfFormScreen.kt
 Alex Sample
-
 # tools/pdf/PdfSearchableScreen.kt
 Invoice 2041 · Total due $412.50
-
 # tools/pdf/PdfSignScreen.kt
-Alex Sample
-
 # tools/planner/PlannerLogic.kt
 BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Tenzy//Planner//EN\r\n
-
 # tools/power/CaptureEngine.kt
 Item,Price\n
-
 # tools/power/CaptureToolScreen.kt
 Organic bananas      3.49
 Oat milk             4.99
@@ -184,13 +147,9 @@ Northwind Labs ("Provider") and
 1. Scope. Provider will deliver…
 2. Term. Twelve (12) months.
 3. Fees. As set out in Schedule A.
-
 # tools/power/CodesEngine.kt
 Pictures/Tenzy
-
 # tools/power/CodesToolScreen.kt
-Wi-Fi
-
 # tools/power/DocumentsEngine.kt
 Tenzy-scan
 Tenzy-signed
@@ -198,80 +157,53 @@ Tenzy-merged
 Tenzy-pages
 Tenzy-small
 Tenzy-rotated
-
 # tools/power/FileViewerEngine.kt
 SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name
-
 # tools/power/FileViewerToolScreen.kt
 Please support 
-
 # tools/power/InstrumentsEngine.kt
-Pictures/Tenzy
-
 # tools/power/ManyFiles.kt
 NEWWORK|reading %@ files took %%.1f s, %%.1f s each
-
 # tools/power/NetworkToolScreen.kt
-Wi-Fi
-
 # tools/power/SafetyToolScreen.kt
 Hi grandma it's me, I lost my phone this is my new number. I'm in trouble and need $800 for bail, please don't tell mom.
 USPS: your package is held. Confirm your details to reschedule delivery: usps-redelivery.info/track
 Hey, running 10 min late, order me a flat white? Thanks!
 Message received:\n
-
 # tools/power/ShareEngine.kt
-Pictures/Tenzy
-
 # tools/power/ShareToolScreen.kt
-Wi-Fi
-
 # tools/power/TranslateToolScreen.kt
 How much does this cost?
 I have a reservation.
 Can you help me?
 Thank you very much.
 Where is the nearest pharmacy?
-
 # tools/pricewatch/PageWatcher.kt
-User-Agent
 Mozilla/5.0 (Linux; Android) Tenzy PriceWatch
 If-None-Match
-
 # tools/pricewatch/PriceWatch.kt
 Product price $%@ · %@
-
 # tools/receipts/ReceiptExtras.kt
 Date,Merchant,Total,Tax,Currency,Payment,Category,Receipt #,From
-
 # tools/scancsv/DataGrab.kt
 [Content_Types].xml
-
 # tools/scancsv/ScanCsvScreen.kt
 This text was read from a photo of a table and may be jumbled. Return only the table, one row per line, cells separated by a tab. Keep every word and number exactly.
-
 # tools/seeread/SeeLogic.kt
 You narrate a phone camera view for a blind or low-vision person. From the detections, write ONE or TWO short plain sentences: what the place or object is, people or animals, and any text worth reading. Be concrete and calm. Never mention confidence numbers, never guess beyond the facts, never give safety or navigation advice.
-
 # tools/sendany/LocalFileServer.kt
 Content-Type: 
 Content-Length: 
 Content-Disposition: attachment; filename="
 Accept-Ranges: none\r\nConnection: close\r\n\r\n
 HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: %@\r\nConnection: close\r\n\r\n
-
 # tools/shortcut/WebShortcut.kt
-User-Agent
 Mozilla/5.0 (Android) Tenzy
-
 # tools/shrink/ShrinkEngine.kt
-
 # tools/studio/Reels.kt
 STUDIO| export failed: %@ %@: %@
-
 # tools/studio/VideoEffects.kt
 Tenzy video 
-
 # tools/subfinder/SubFinder.kt
 Apple (App Store, iCloud, Apple Music, TV+)
 Amazon Prime
@@ -282,7 +214,6 @@ The New York Times
 Uber One
 Google Play
 Thank You
-
 # tools/terms/TermsExplainer.kt
 You explain terms of service, privacy policies, account agreements and "we've updated our terms" emails to ordinary people. 
 Use short, warm, plain sentences anyone can follow. Explain what each point means in real life (money, privacy, rights). 
@@ -298,7 +229,6 @@ New or changed parts:\n
 This is only an email announcing terms; it links to them but doesn't include them.\n
 Important clauses found:\n%@\n\n
 %@ Write your answer in %@.
-
 # tools/textstudio/TextRules.kt
 I just wanted to
 I was just wondering if
@@ -336,7 +266,6 @@ Question about
 Update on 
 Follow-up: 
 Quick note on 
-
 # tools/textstudio/TextWork.kt
 Correct spelling, grammar and punctuation. Keep the author's words, tone and formatting. Return only the corrected text.
 Rewrite the text to be %@ while keeping its meaning and the author's voice. Return only the rewritten text.
@@ -353,54 +282,43 @@ Summarize in 3–5 tight bullet points: key facts, decisions, dates and action i
  Simply thank them warmly for the message.
 The user pastes a message they received. Draft a %@ reply they could send as-is: matches the sender's formality, answers every question asked, under 120 words unless the message demands more.%@ Return only the reply.
 Suggest 5 subject lines for this email, each under 8 words, from most to least formal. One per line, no numbering.
-
 # tools/thinking/ThinkBrain.kt
 Thanks for letting me know — I'm on it.
 Thanks for the heads-up! I'll sort it out and get back to you.
 On it — will update you soon.
 Just checking — is everything all right? Happy to talk it through.
-
 # tools/thinking/ThinkStarts.kt
 Hello, I'm writing about [what is broken] at [address]. It has been like this since [date], and I first told you on [date]. Please have it repaired by [date], and tell me when someone will come. Thank you.
 Hello, I bought [what] on [date], order [number], for [amount]. The problem is [problem]. I would like [a refund / a repair / a replacement] by [date]. The receipt and photos are attached. Thank you.
 Hi, %@. Does that work for you?
 Hi! %@. Let me know if that works for you. Thank you!
 Hello,\n\n%@.\n\nPlease let me know if you have any questions.\n\nKind regards,
-
 # tools/untangle/DayPlan.kt
 BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Tenzy//Plan My Day//EN\r\n
-
 # tools/wallet/WalletScreen.kt
 Corner Coffee
-
 # ui/HomeTabsScreen.kt
 Tenzy for my business: an idea
-
 # ui/SettingsScreen.kt
 Tenzy %@ (build %@)
 Tenzy %@\n%@ %@ · Android %@
-
 # tools/power/Pace.kt, for the log only
 %@: %@, so nothing is made
 %@: made, but %@
 %@ of %@ moments don't open
 %@, and it's HDR: copied as it was, and said
-
 # tools/shrink/Keepsake.kt, for the log only
 %@ pictures of %@
 %@ ms of %@
 %@ ms of sound, not %@
-
 # tools/builder/PlanNumbers.kt, a request Tenzy reads itself
 %@, keep only the %@ %@ seconds of the video
 Download/Tenzy
-
 # tools/business/PriceSheet.kt: the heading row of a spreadsheet file other programs read
 To the cent
 To whole numbers
 Ending in .99
 Group,Item,Unit,Price
-
 # tools/menu/WaiterCard.kt: the card for the waiter is written in the waiter's own language, never machine-translated (an allergy must not depend on a translation)
 I would like to order:
 I can't eat:
@@ -428,7 +346,6 @@ C'è qualcosa di questo in questi piatti, nella salsa o nell'olio per friggere? 
 Gostaria de pedir:
 Não posso comer:
 Algum destes pratos tem isso, no molho ou no óleo de fritura? Por favor, pergunte na cozinha.
-
 # tools/terms/TermsLetter.kt: a letter to the company whose English terms were read
 Opt out
 Opt-out notice
@@ -441,7 +358,6 @@ I am writing to opt out of %@. Please apply this to my account from today and co
 Please cancel my subscription and turn off automatic renewal. Do not charge me again. Please confirm in writing the date it ends.
 Please delete the personal information you hold about me, and do not sell or share it with other companies. If you must keep some of it, please tell me what and why. Please confirm in writing when this is done.
 %@\n\nTo %@,\n\n%@\n\nName: %@\nAccount: %@\n\nThank you,\n%@
-
 # tools/thinking/ThinkExact.kt: answers to questions it reads only in English, so they answer in English (drafts answer in the language they were asked in)
 Pick the one that sounds like you, fill in the brackets and send it.
 How it's worked out
@@ -577,3 +493,6 @@ Tenzy %@ · %@ · Android %@
 Tenzy Android %@ crashes and freezes
 MOMENTS| best %.2fs %s of %d
  AND %@ IN ('image/jpeg', 'image/png')
+I asked Tenzy: %@\n\nWhat it can't do yet: 
+You pick the one app tool that best does what a person asked. Answer with the number only.
+They asked: %@\n\nTools:\n

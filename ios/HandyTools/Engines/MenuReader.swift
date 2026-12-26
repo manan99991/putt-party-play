@@ -197,6 +197,9 @@ enum MenuReader {
             let before = line[..<r.lowerBound]
             if before.split(separator: " ").count >= 2, before.suffix(6).allSatisfy({ !$0.isNumber }) { line = String(before) + "5" }
         }
+        // ₹ read as "र" or "F" on a Hindi menu, ¥ read as "y" on a Chinese one (26 Dec, 9-language menus).
+        if line.unicodeScalars.contains(where: { (0x0900...0x097F).contains($0.value) }) { line = line.replacingOccurrences(of: #"(^|\s)[रFT](\d{1,5})$"#, with: "$1₹$2", options: .regularExpression) }
+        if line.contains(where: { isCJK($0) }) || line.range(of: #"^[yY]\d{1,4}$"#, options: .regularExpression) != nil { line = line.replacingOccurrences(of: #"(^|\s|[^\x00-\x7F])[yY](\d{1,4})$"#, with: "$1¥$2", options: .regularExpression) }
         // On a Chinese menu "15J" is 15元 read badly (10 Dec, Manan's menu photo).
         if line.contains(where: { isCJK($0) }) { line = line.replacingOccurrences(of: #"(?<=\d)J$"#, with: "元", options: .regularExpression) }
         // "S 15 99" (the point lost) is $15.99; "5 18.99" is a $ read as 5; "S13.99" is $13.99.
@@ -294,6 +297,15 @@ enum MenuReader {
         // A run of leader dots read as its own piece sat between a dish and its price and stopped them pairing (26 Dec:
         // every dotted menu in 9 languages lost its prices). Pieces with no letter or digit carry nothing.
         var parts = boxes.filter { $0.text.contains { $0.isLetter || $0.isNumber } }.flatMap(splitPriceThenDish)
+        // A lone price whose mark was misread ("F240", "र180" on a Hindi page; "y32" on a Chinese one) is put right using
+        // the page's own script (26 Dec).
+        let hindi = parts.contains { $0.text.unicodeScalars.contains { (0x0900...0x097F).contains($0.value) } }
+        let cjkPage = parts.contains { $0.text.contains(where: isCJK) }
+        for i in parts.indices {
+            let t = parts[i].text.trimmingCharacters(in: .whitespaces)
+            if hindi, t.range(of: #"^[रFT]\d{2,5}$"#, options: .regularExpression) != nil { parts[i].text = "₹" + t.dropFirst() }
+            if cjkPage, t.range(of: #"^[yY]\d{1,4}$"#, options: .regularExpression) != nil { parts[i].text = "¥" + t.dropFirst() }
+        }
         let prices = parts.indices.filter { isPriceOnly(parts[$0].text) }.sorted { parts[$0].rect.minX < parts[$1].rect.minX }
         // Second look, a little looser, only for a price still alone and a dish still without one (26 Dec).
         for tol: CGFloat in [0.5, 0.9] { for pi in prices where !parts[pi].text.isEmpty {

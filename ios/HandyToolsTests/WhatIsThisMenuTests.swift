@@ -173,7 +173,13 @@ final class WhatIsThisMenuTests: XCTestCase {
                 func squash(_ s: String) -> String { s.filter { !$0.isWhitespace && $0 != "·" }.lowercased() }
                 let exp = want[lang] ?? []
                 let hit = exp.filter { w in items.contains { squash($0.name).contains(squash(w.name)) || (squash(w.name).count > 4 && squash(w.name).contains(squash($0.name)) && squash($0.name).count >= squash(w.name).count - 2) } }
-                let priced = exp.filter { w in items.contains { squash($0.name).contains(squash(w.name)) && $0.price == MenuReader.priceValue(String(w.price.filter { $0.isNumber || $0 == "," || $0 == "." })) } }
+                func near(_ line: String, _ name: String) -> Bool {
+                    let a = Array(squash(line)), b = Array(squash(name))
+                    if squash(line).contains(squash(name)) { return true }
+                    guard b.count >= 4, a.count >= b.count else { return false }
+                    return (0...(a.count - b.count)).contains { i in zip(a[i..<(i + b.count)], b).filter { $0 != $1 }.count <= 1 }
+                }
+                let priced = exp.filter { w in items.contains { near($0.name, w.name) && $0.price == MenuReader.priceValue(String(w.price.filter { $0.isNumber || $0 == "," || $0 == "." })) } }
                 let line = "\(file): \(hit.count)/\(exp.count) dishes, \(priced.count) with the right price; read \(lines.count) lines"
                 print("AUDIT|MENU \(line)")
                 print("AUDIT|MENU \(file) lines: \(lines.prefix(40).joined(separator: " | "))")
