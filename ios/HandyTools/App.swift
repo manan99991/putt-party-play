@@ -375,7 +375,9 @@ enum SearchSynonyms {
 @MainActor func searchTools(_ raw: String) -> [Tool] {
     // A request (two words or more, or Japanese, Chinese, Hindi): the tools Ask understood, nothing that only shares a word (same as Android).
     if let l = Ask.listed(raw, flows: []) {
-        let t = l.filter { $0.kind == .tool }.compactMap { h in TOOLS.first { $0.id == h.id } }
+        var t = l.filter { $0.kind == .tool }.compactMap { h in TOOLS.first { $0.id == h.id } }
+        // One word: the tuned word list's own first answer is kept too ("medicine" -> Medicine reminders). Same as Android.
+        if raw.split(whereSeparator: { $0.isWhitespace }).count == 1, let w = wordSearchTools(raw).first, !t.contains(where: { $0.id == w.id }) { t.append(w) }
         if !t.isEmpty { return t }
     }
     return wordSearchTools(raw)
