@@ -1,40 +1,40 @@
-ENTRY|pdfpages|pdf|damaged|PASS|0.115|
-2026-12-25 20:12:01.041878-0600 HandyTools[53356:2602170] [API] cannot add handler to 0 from 0 - dropping
+2026-12-25 20:15:34.834363-0600 HandyTools[53356:2623137] [AQ]        LoudnessManager.mm:1673  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 20:15:34.834407-0600 HandyTools[53356:2623137] [AQ]        LoudnessManager.mm:1673  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+ENTRY|ringtone|video|good|PASS|0.203|
+2026-12-25 20:15:35.630209-0600 HandyTools[53356:2602170] [API] cannot add handler to 0 from 0 - dropping
+2026-12-25 20:15:35.632243-0600 HandyTools[53356:2623135] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
+2026-12-25 20:15:35.636403-0600 HandyTools[53356:2602170] [API] cannot add handler to 0 from 0 - dropping
+2026-12-25 20:15:35.637406-0600 HandyTools[53356:2623135] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
+ENTRY|ringtone|video|damaged|PASS|0.116|
+2026-12-25 20:15:36.597612-0600 HandyTools[53356:2602170] [API] cannot add handler to 0 from 0 - dropping
+2026-12-25 20:15:39.775485-0600 HandyTools[53356:2602170] [API] cannot add handler to 0 from 0 - dropping
+ENTRY|audioclean|video|good|PASS|0.175|
+2026-12-25 20:15:40.670713-0600 HandyTools[53356:2623135] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
+2026-12-25 20:15:40.675719-0600 HandyTools[53356:2602170] [API] cannot add handler to 0 from 0 - dropping
+ENTRY|audioclean|video|damaged|PASS|0.119|
+2026-12-25 20:15:41.608416-0600 HandyTools[53356:2602170] [API] cannot add handler to 0 from 0 - dropping
 UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
 UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
 UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
 UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-2026-12-25 20:12:04.178187-0600 HandyTools[53356:2602170] [API] cannot add handler to 0 from 0 - dropping
-ENTRY|pdfconvert|pdf|good|PASS|0.276|
-2026-12-25 20:12:05.001983-0600 HandyTools[53356:2602170] [API] cannot add handler to 0 from 0 - dropping
-ENTRY|pdfconvert|pdf|damaged|PASS|0.114|
-2026-12-25 20:12:05.915543-0600 HandyTools[53356:2602170] [API] cannot add handler to 0 from 0 - dropping
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-2026-12-25 20:12:08.922557-0600 HandyTools[53356:2602170] [API] cannot add handler to 0 from 0 - dropping
-ENTRY|pdfsearchable|pdf|good|PASS|0.194|
-2026-12-25 20:12:09.817437-0600 HandyTools[53356:2602170] [API] cannot add handler to 0 from 0 - dropping
-ENTRY|pdfsearchable|pdf|damaged|PASS|0.092|
-2026-12-25 20:12:10.749645-0600 HandyTools[53356:2602170] [API] cannot add handler to 0 from 0 - dropping
-2026-12-25 20:12:10.757793-0600 HandyTools[53356:2602170] [API] cannot add handler to 0 from 0 - dropping
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-2026-12-25 20:12:13.751644-0600 HandyTools[53356:2602170] [API] cannot add handler to 0 from 0 - dropping
-2026-12-25 20:12:13.760984-0600 HandyTools[53356:2602170] [API] cannot add handler to 0 from 0 - dropping
-ENTRY|pdfprotect|pdf|good|PASS|0.371|
-2026-12-25 20:12:14.611856-0600 HandyTools[53356:2602170] [API] cannot add handler to 0 from 0 - dropping
-2026-12-25 20:12:14.612746-0600 HandyTools[53356:2602170] [API] cannot add handler to 0 from 0 - dropping
-ENTRY|pdfprotect|pdf|damaged|PASS|0.094|
-2026-12-25 20:12:15.543368-0600 HandyTools[53356:2602170] [API] cannot add handler to 0 from 0 - dropping
-2026-12-25 20:12:18.488249-0600 HandyTools[53356:2602170] [API] cannot add handler to 0 from 0 - dropping
-ENTRY|fitit|pdf|good|PASS|0.227|
-2026-12-25 20:12:19.388288-0600 HandyTools[53356:2602170] [API] cannot add handler to 0 from 0 - dropping
-ENTRY|fitit|pdf|damaged|PASS|0.227|
-2026-12-25 20:12:20.274284-0600 HandyTools[53356:2602170] [API] cannot add handler to 0 from 0 - dropping
-2026-12-25 20:12:20.280157-0600 HandyTools[53356:2602170] [API] cannot add handler to 0 from 0 - dropping
+2026-12-25 20:15:44.814861-0600 HandyTools[53356:2602170] [API] cannot add handler to 0 from 0 - dropping
+2026-12-25 20:15:44.818854-0600 HandyTools[53356:2618515] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-25 20:15:44.818892-0600 HandyTools[53356:2618515] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-25 20:15:44.818924-0600 HandyTools[53356:2618515] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-25 20:15:44.818945-0600 HandyTools[53356:2618515] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-25 20:15:44.823335-0600 HandyTools[53356:2618515] [AQ]        LoudnessManager.mm:1673  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 20:15:44.823392-0600 HandyTools[53356:2618515] [AQ]        LoudnessManager.mm:1673  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 20:15:44.826384-0600 HandyTools[53356:2618515] [AQ]        LoudnessManager.mm:1673  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 20:15:44.826433-0600 HandyTools[53356:2618515] [AQ]        LoudnessManager.mm:1673  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 20:15:44.830872-0600 HandyTools[53356:2623302] [AQ]        LoudnessManager.mm:1673  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 20:15:44.830933-0600 HandyTools[53356:2623302] [AQ]        LoudnessManager.mm:1673  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 20:15:44.831075-0600 HandyTools[53356:2623302] [AQ]        LoudnessManager.mm:1673  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 20:15:44.831160-0600 HandyTools[53356:2623302] [AQ]        LoudnessManager.mm:1673  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 20:15:44.836556-0600 HandyTools[53356:2623053] [] <<<< FigExportCommmon >>>> signalled err=-12785 at <>:8088
+ENTRY|audioedit|video|good|PASS|0.285|
+2026-12-25 20:15:45.729395-0600 HandyTools[53356:2623490] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
+2026-12-25 20:15:45.733694-0600 HandyTools[53356:2602170] [API] cannot add handler to 0 from 0 - dropping
+ENTRY|audioedit|video|damaged|PASS|0.108|
+2026-12-25 20:15:46.598184-0600 HandyTools[53356:2602170] [API] cannot add handler to 0 from 0 - dropping
 UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
 UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
