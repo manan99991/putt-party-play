@@ -40,4 +40,7 @@ if grep -rnE '(defaults|UserDefaults\.standard|AppGroup\.defaults)\.(setValue|se
 if grep -rnE '\.set\([^)]*as (Any|AnyObject)[^)]*forKey' ios/HandyTools ios/Shared ios/ShareExtension ios/StickyWidget ios/OutsideShared --include=*.swift 2>/dev/null | grep -v SafeDefaults.swift | grep -q .; then say "a save cast to Any skips SafeDefaults: use setSafe"; bad=1; fi
 # iPhone 35: Apple's file openers go through Guarded (checks the file first); a raw one is a crash path
 if grep -rnE '\b(PDFDocument\((url|data):|AVAudioFile\(forReading:|AVAssetReader\(asset:)' ios/HandyTools ios/Shared ios/ShareExtension --include=*.swift 2>/dev/null | grep -v 'Shared/Guarded.swift' | grep -q .; then say "a raw PDFDocument/AVAudioFile/AVAssetReader opener: use Guarded.pdf / Guarded.audioFile / Guarded.reader"; bad=1; fi
+# 26: the Vault's bare "Couldn't open this item." sheet never comes back; its viewer loads what it shows itself
+if grep -rn "Couldn't open this item" ios/HandyTools --include=*.swift | grep -q .; then say "the bare Vault fallback line is back"; bad=1; fi
+grep -q "struct VaultViewer" ios/HandyTools/Tools/VaultView.swift || { say "VaultViewer is gone from VaultView.swift"; bad=1; }
 [ $bad -eq 0 ] && say "all lessons hold" || exit 1

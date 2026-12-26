@@ -23,6 +23,13 @@ jobs:
           git sparse-checkout disable 2>/dev/null || true
           git reset -q --hard 2>/dev/null || true; git clean -ffdq -e DD 2>/dev/null || true
           echo "checkout folder: $(git status --short 2>/dev/null | wc -l | tr -d ' ') changed files left"
+      - name: Clean work folder on the mini (no sparse checkout left from another job; lesson iPhone 33)
+        working-directory: .
+        run: |
+          [ -d .git ] || exit 0
+          git sparse-checkout disable 2>/dev/null || true
+          git config --unset-all core.sparseCheckout 2>/dev/null; git config --unset-all core.sparseCheckoutCone 2>/dev/null; git config --unset-all extensions.worktreeConfig 2>/dev/null
+          rm -f .git/config.worktree .git/info/sparse-checkout .git/index.lock; true
       - uses: actions/checkout@v4
         with: { fetch-depth: 1 }
       - name: Room for it on this Mac?

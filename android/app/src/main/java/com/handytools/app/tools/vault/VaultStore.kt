@@ -154,11 +154,34 @@ object VaultStore {
     /** One that didn't get in whole. */
     fun drop(ctx: Context, item: Item) { meta(ctx, item.id).delete(); blob(ctx, item.id).delete() }
 
-    /** A readable copy for the phone's viewer; removed when the Vault locks. */
+    /** A readable copy (for Export), named for what it really is; removed when the Vault locks. */
     fun tempFile(ctx: Context, item: Item): File? {
         val d = data(ctx, item) ?: return null
-        val dir = File(ctx.cacheDir, "vault-open").also { it.mkdirs() }
-        return File(dir, safe(item.title) + "." + item.ext.ifBlank { "bin" }).also { it.writeBytes(d) }
+        val dir = File(ctx.cacheDir, "vault-open/" + java.util.UUID.randomUUID()).also { it.mkdirs() }
+        return File(dir, safe(item.title) + "." + VaultOpenLogic.realExt(item.ext, d.copyOf(minOf(4096, d.size)))).also { it.writeBytes(d) }
+    }
+
+    /** What opening an item gave: a readable file and the viewer for it, or why not (a short code; the screen words it). */
+    sealed class Opened {
+        data class Ready(val file: File, val ext: String, val show: VaultOpenLogic.Show) : Opened()
+        data class Failed(val code: String, val ext: String = "") : Opened()
+    }
+
+    /** 26 Dec: open an item for Tenzy's own viewer — decrypt, read the real kind from the bytes, write a temp copy. Off the main thread. */
+    fun openFile(ctx: Context, item: Item): Opened {
+        val b = blob(ctx, item.id)
+        if (!b.exists()) return Opened.Failed("missing")
+        val d = runCatching { open(ctx, b.readBytes()) }.getOrNull() ?: return Opened.Failed("damaged")
+        val ext = VaultOpenLogic.realExt(item.ext, d.copyOf(minOf(4096, d.size)))
+        val dir = File(ctx.cacheDir, "vault-open/" + java.util.UUID.randomUUID())
+        return try {
+            dir.mkdirs()
+            val f = File(dir, "vault-" + item.id.take(6) + "." + ext).also { it.writeBytes(d) }
+            Opened.Ready(f, ext, VaultOpenLogic.show(ext))
+        } catch (e: java.io.IOException) {
+            dir.deleteRecursively()
+            Opened.Failed(if (ctx.cacheDir.usableSpace < d.size + 20_000_000L) "noroom" else "damaged", ext)
+        }
     }
 
     fun clearTemp(ctx: Context) { File(ctx.cacheDir, "vault-open").deleteRecursively() }

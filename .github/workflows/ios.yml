@@ -29,6 +29,13 @@ jobs:
     defaults:
       run: { working-directory: ios }
     steps:
+      - name: Clean work folder on the mini (no sparse checkout left from another job; lesson iPhone 33)
+        working-directory: .
+        run: |
+          [ -d .git ] || exit 0
+          git sparse-checkout disable 2>/dev/null || true
+          git config --unset-all core.sparseCheckout 2>/dev/null; git config --unset-all core.sparseCheckoutCone 2>/dev/null; git config --unset-all extensions.worktreeConfig 2>/dev/null
+          rm -f .git/config.worktree .git/info/sparse-checkout .git/index.lock; true
       - uses: actions/checkout@v4
       - name: Select newest Xcode
         run: |
@@ -189,6 +196,13 @@ jobs:
     defaults:
       run: { working-directory: ios }
     steps:
+      - name: Clean work folder on the mini (no sparse checkout left from another job; lesson iPhone 33)
+        working-directory: .
+        run: |
+          [ -d .git ] || exit 0
+          git sparse-checkout disable 2>/dev/null || true
+          git config --unset-all core.sparseCheckout 2>/dev/null; git config --unset-all core.sparseCheckoutCone 2>/dev/null; git config --unset-all extensions.worktreeConfig 2>/dev/null
+          rm -f .git/config.worktree .git/info/sparse-checkout .git/index.lock; true
       - uses: actions/checkout@v4
         with: { fetch-depth: 1 }
       - run: echo "DEVELOPER_DIR=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer" >> "$GITHUB_ENV"
@@ -222,6 +236,13 @@ jobs:
     defaults:
       run: { working-directory: ios }
     steps:
+      - name: Clean work folder on the mini (no sparse checkout left from another job; lesson iPhone 33)
+        working-directory: .
+        run: |
+          [ -d .git ] || exit 0
+          git sparse-checkout disable 2>/dev/null || true
+          git config --unset-all core.sparseCheckout 2>/dev/null; git config --unset-all core.sparseCheckoutCone 2>/dev/null; git config --unset-all extensions.worktreeConfig 2>/dev/null
+          rm -f .git/config.worktree .git/info/sparse-checkout .git/index.lock; true
       - uses: actions/checkout@v4
       - run: echo "DEVELOPER_DIR=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer" >> "$GITHUB_ENV"
       - name: Install XcodeGen + generate + resolve
@@ -327,6 +348,13 @@ jobs:
     defaults:
       run: { working-directory: ios }
     steps:
+      - name: Clean work folder on the mini (no sparse checkout left from another job; lesson iPhone 33)
+        working-directory: .
+        run: |
+          [ -d .git ] || exit 0
+          git sparse-checkout disable 2>/dev/null || true
+          git config --unset-all core.sparseCheckout 2>/dev/null; git config --unset-all core.sparseCheckoutCone 2>/dev/null; git config --unset-all extensions.worktreeConfig 2>/dev/null
+          rm -f .git/config.worktree .git/info/sparse-checkout .git/index.lock; true
       - uses: actions/checkout@v4
         with: { fetch-depth: 1 }
       - run: echo "DEVELOPER_DIR=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer" >> "$GITHUB_ENV"
@@ -518,6 +546,13 @@ jobs:
     defaults:
       run: { working-directory: ios }
     steps:
+      - name: Clean work folder on the mini (no sparse checkout left from another job; lesson iPhone 33)
+        working-directory: .
+        run: |
+          [ -d .git ] || exit 0
+          git sparse-checkout disable 2>/dev/null || true
+          git config --unset-all core.sparseCheckout 2>/dev/null; git config --unset-all core.sparseCheckoutCone 2>/dev/null; git config --unset-all extensions.worktreeConfig 2>/dev/null
+          rm -f .git/config.worktree .git/info/sparse-checkout .git/index.lock; true
       - uses: actions/checkout@v4
         with: { fetch-depth: 1 }
       - run: echo "DEVELOPER_DIR=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer" >> "$GITHUB_ENV"
@@ -618,6 +653,13 @@ jobs:
       ASC_KEY_P8_B64: ${{ secrets.ASC_KEY_P8_B64 }}
       TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
     steps:
+      - name: Clean work folder on the mini (no sparse checkout left from another job; lesson iPhone 33)
+        working-directory: .
+        run: |
+          [ -d .git ] || exit 0
+          git sparse-checkout disable 2>/dev/null || true
+          git config --unset-all core.sparseCheckout 2>/dev/null; git config --unset-all core.sparseCheckoutCone 2>/dev/null; git config --unset-all extensions.worktreeConfig 2>/dev/null
+          rm -f .git/config.worktree .git/info/sparse-checkout .git/index.lock; true
       - uses: actions/checkout@v4
       - run: echo "DEVELOPER_DIR=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer" >> "$GITHUB_ENV"
       - run: brew install xcodegen
@@ -714,6 +756,13 @@ jobs:
       ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
       ASC_KEY_P8_B64: ${{ secrets.ASC_KEY_P8_B64 }}
     steps:
+      - name: Clean work folder on the mini (no sparse checkout left from another job; lesson iPhone 33)
+        working-directory: .
+        run: |
+          [ -d .git ] || exit 0
+          git sparse-checkout disable 2>/dev/null || true
+          git config --unset-all core.sparseCheckout 2>/dev/null; git config --unset-all core.sparseCheckoutCone 2>/dev/null; git config --unset-all extensions.worktreeConfig 2>/dev/null
+          rm -f .git/config.worktree .git/info/sparse-checkout .git/index.lock; true
       - uses: actions/checkout@v4
       - uses: ruby/setup-ruby@v1
         with: { ruby-version: "3.3" }
@@ -772,6 +821,13 @@ jobs:
       ASC_KEY_P8_B64: ${{ secrets.ASC_KEY_P8_B64 }}
       STAGE_ONLY: "true"
     steps:
+      - name: Clean work folder on the mini (no sparse checkout left from another job; lesson iPhone 33)
+        working-directory: .
+        run: |
+          [ -d .git ] || exit 0
+          git sparse-checkout disable 2>/dev/null || true
+          git config --unset-all core.sparseCheckout 2>/dev/null; git config --unset-all core.sparseCheckoutCone 2>/dev/null; git config --unset-all extensions.worktreeConfig 2>/dev/null
+          rm -f .git/config.worktree .git/info/sparse-checkout .git/index.lock; true
       - uses: actions/checkout@v4
       - uses: ruby/setup-ruby@v1
         with: { ruby-version: "3.3" }

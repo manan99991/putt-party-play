@@ -22,6 +22,13 @@ jobs:
           rm -f "$GITHUB_WORKSPACE/.git/info/sparse-checkout"
           git -C "$GITHUB_WORKSPACE" read-tree -mu HEAD 2>/dev/null || true
           ls "$GITHUB_WORKSPACE/ios/project.yml" || true
+      - name: Clean work folder on the mini (no sparse checkout left from another job; lesson iPhone 33)
+        working-directory: .
+        run: |
+          [ -d .git ] || exit 0
+          git sparse-checkout disable 2>/dev/null || true
+          git config --unset-all core.sparseCheckout 2>/dev/null; git config --unset-all core.sparseCheckoutCone 2>/dev/null; git config --unset-all extensions.worktreeConfig 2>/dev/null
+          rm -f .git/config.worktree .git/info/sparse-checkout .git/index.lock; true
       - uses: actions/checkout@v4
         # A full checkout: a sparse one stays set in the mini's shared work folder and the next iOS job found no
         # ios/project.yml (quick look 51874754141). Lesson iPhone 27.
