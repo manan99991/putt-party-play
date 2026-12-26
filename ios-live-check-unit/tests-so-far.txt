@@ -1,60 +1,60 @@
-Test Case '-[HandyToolsTests.MatroskaTests testEsdsWrapsConfig]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.MatroskaTests testH264MKVBecomesPlayableMP4]' started.
-Test Case '-[HandyToolsTests.MatroskaTests testH264MKVBecomesPlayableMP4]' passed (0.197 seconds).
-Test Case '-[HandyToolsTests.MatroskaTests testReadsTracksAndFrames]' started.
-Test Case '-[HandyToolsTests.MatroskaTests testReadsTracksAndFrames]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.MatroskaTests testSupportTableAgrees]' started.
-Test Case '-[HandyToolsTests.MatroskaTests testSupportTableAgrees]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.MatroskaTests testVP9MKVIsRelabelledWebM]' started.
-Test Case '-[HandyToolsTests.MatroskaTests testVP9MKVIsRelabelledWebM]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.MatroskaTests testWebMGoesToWebPlayer]' started.
-Test Case '-[HandyToolsTests.MatroskaTests testWebMGoesToWebPlayer]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.MeaningSearchTests testEverydayWording]' started.
-Test Case '-[HandyToolsTests.MeaningSearchTests testEverydayWording]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.MeaningSearchTests testMeaningModelBroadens]' started.
-Test Case '-[HandyToolsTests.MeaningSearchTests testMeaningModelBroadens]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.MeaningSearchTests testPartOfAWordIsNotAMatch]' started.
-Test Case '-[HandyToolsTests.MeaningSearchTests testPartOfAWordIsNotAMatch]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.MeaningSearchTests testRareWordsLead]' started.
-Test Case '-[HandyToolsTests.MeaningSearchTests testRareWordsLead]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.MeaningSearchTests testReadAloudFindsBothReadAloudTools]' started.
-Test Case '-[HandyToolsTests.MeaningSearchTests testReadAloudFindsBothReadAloudTools]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.MeaningSearchTests testShortQueryKeepsFullAnswers]' started.
-Test Case '-[HandyToolsTests.MeaningSearchTests testShortQueryKeepsFullAnswers]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.MeaningSearchTests testStemming]' started.
-Test Case '-[HandyToolsTests.MeaningSearchTests testStemming]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.MeaningSearchTests testTyposStillFind]' started.
-Test Case '-[HandyToolsTests.MeaningSearchTests testTyposStillFind]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.MeasureTests testCornerOffTheSurfaceIsFlagged]' started.
-Test Case '-[HandyToolsTests.MeasureTests testCornerOffTheSurfaceIsFlagged]' passed (0.005 seconds).
-Test Case '-[HandyToolsTests.MeasureTests testCornersOutOfOrderArePutBackInOrder]' started.
-Test Case '-[HandyToolsTests.MeasureTests testCornersOutOfOrderArePutBackInOrder]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.MeasureTests testLevelReadsZeroWhenStraightEitherWay]' started.
-Test Case '-[HandyToolsTests.MeasureTests testLevelReadsZeroWhenStraightEitherWay]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.MeasureTests testPlantLightAndDirections]' started.
-Test Case '-[HandyToolsTests.MeasureTests testPlantLightAndDirections]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.MeasureTests testSafeListeningTime]' started.
-Test Case '-[HandyToolsTests.MeasureTests testSafeListeningTime]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.MeasureTests testWallAreaIsOnTheWallNotTheFloor]' started.
-Test Case '-[HandyToolsTests.MeasureTests testWallAreaIsOnTheWallNotTheFloor]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.MeasureTests testWallFromTwoOppositeCorners]' started.
-Test Case '-[HandyToolsTests.MeasureTests testWallFromTwoOppositeCorners]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.MeasureTests testWillItFit]' started.
-Test Case '-[HandyToolsTests.MeasureTests testWillItFit]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.MedCareMessageTests testTheMissedNoteAndTheListToShare]' started.
-Test Case '-[HandyToolsTests.MedCareMessageTests testTheMissedNoteAndTheListToShare]' passed (0.011 seconds).
-Test Case '-[HandyToolsTests.MedCareMessageTests testTheUpdateIsNeverEmpty]' started.
-Test Case '-[HandyToolsTests.MedCareMessageTests testTheUpdateIsNeverEmpty]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.MedicineAlertTests testADoseWhileThePhoneWasOffIsTold]' started.
-Test Case '-[HandyToolsTests.MedicineAlertTests testADoseWhileThePhoneWasOffIsTold]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.MedicineAlertTests testAGapIsNeverSilent]' started.
-Test Case '-[HandyToolsTests.MedicineAlertTests testAGapIsNeverSilent]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.MedicineAlertTests testTheNextDoseIsAlwaysIn]' started.
-Test Case '-[HandyToolsTests.MedicineAlertTests testTheNextDoseIsAlwaysIn]' passed (0.113 seconds).
-Test Case '-[HandyToolsTests.MedicineAlertTests testThePageSaysFromWhenDosesWontAlert]' started.
-Test Case '-[HandyToolsTests.MedicineAlertTests testThePageSaysFromWhenDosesWontAlert]' passed (0.513 seconds).
-Test Case '-[HandyToolsTests.MeetingAudioMatrixTests testATwoHourRecording]' started.
-Test Case '-[HandyToolsTests.MeetingAudioMatrixTests testATwoHourRecording]' passed (121.301 seconds).
-Test Case '-[HandyToolsTests.MeetingAudioMatrixTests testAVeryLargeRecording]' started.
-Test Case '-[HandyToolsTests.MeetingAudioMatrixTests testAVeryLargeRecording]' passed (120.598 seconds).
-Test Case '-[HandyToolsTests.MeetingAudioMatrixTests testEveryKindOfRecording]' started.
+Test Case '-[HandyToolsTests.MeetingDigestTests testFillerAndSmallTalkNeverBecomeAPoint]' passed (0.012 seconds).
+Test Case '-[HandyToolsTests.MeetingDigestTests testOnlyRealCommitmentsBecomeToDos]' started.
+Test Case '-[HandyToolsTests.MeetingDigestTests testOnlyRealCommitmentsBecomeToDos]' passed (0.013 seconds).
+Test Case '-[HandyToolsTests.MeetingDigestTests testPartsFitTheModel]' started.
+Test Case '-[HandyToolsTests.MeetingDigestTests testPartsFitTheModel]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.MeetingDigestTests testReadingTheModelsNotes]' started.
+Test Case '-[HandyToolsTests.MeetingDigestTests testReadingTheModelsNotes]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.MeetingDigestTests testTheEmailIsCrisp]' started.
+Test Case '-[HandyToolsTests.MeetingDigestTests testTheEmailIsCrisp]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.MeetingDigestTests testTheNarratorReadsWordsNotSymbols]' started.
+Test Case '-[HandyToolsTests.MeetingDigestTests testTheNarratorReadsWordsNotSymbols]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.MeetingDigestTests testTheSameTaskTwiceIsKeptOnce]' started.
+Test Case '-[HandyToolsTests.MeetingDigestTests testTheSameTaskTwiceIsKeptOnce]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.MeetingRemindersTests testWhoAndWhenComeWithEachToDo]' started.
+Test Case '-[HandyToolsTests.MeetingRemindersTests testWhoAndWhenComeWithEachToDo]' passed (0.010 seconds).
+Test Case '-[HandyToolsTests.MemeWriterTests testCopiedPlaceholdersAreRejected]' started.
+Test Case '-[HandyToolsTests.MemeWriterTests testCopiedPlaceholdersAreRejected]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.MemeWriterTests testReadyMemesFitThePhoto]' started.
+Test Case '-[HandyToolsTests.MemeWriterTests testReadyMemesFitThePhoto]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.MemoryKindsTests testKindsFindTheRightPhotos]' started.
+Test Case '-[HandyToolsTests.MemoryKindsTests testKindsFindTheRightPhotos]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.MemoryKindsTests testOnlyValueQuestionsGetAnAnswerLine]' started.
+Test Case '-[HandyToolsTests.MemoryKindsTests testOnlyValueQuestionsGetAnAnswerLine]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.MemoryKindsTests testWholeWordsOnly]' started.
+Test Case '-[HandyToolsTests.MemoryKindsTests testWholeWordsOnly]' passed (0.009 seconds).
+Test Case '-[HandyToolsTests.MemoryLabelTests testSeaIsNotSeat]' started.
+Test Case '-[HandyToolsTests.MemoryLabelTests testSeaIsNotSeat]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.MenuAITests testParsesTheModelsLines]' started.
+Test Case '-[HandyToolsTests.MenuAITests testParsesTheModelsLines]' passed (0.740 seconds).
+Test Case '-[HandyToolsTests.MenuAITests testUsuallyTurnsFitsIntoAsk]' started.
+Test Case '-[HandyToolsTests.MenuAITests testUsuallyTurnsFitsIntoAsk]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.MenuBoardTests testANumberInADishNameIsNotItsPrice]' started.
+Test Case '-[HandyToolsTests.MenuBoardTests testANumberInADishNameIsNotItsPrice]' passed (0.180 seconds).
+Test Case '-[HandyToolsTests.MenuBoardTests testASlopedMenuBoardReadsEveryDishAndItsPrice]' started.
+Test Case '-[HandyToolsTests.MenuBoardTests testASlopedMenuBoardReadsEveryDishAndItsPrice]' passed (0.059 seconds).
+Test Case '-[HandyToolsTests.MenuBoardTests testASteakhouseMenuKeepsEachDishWithItsOwnPriceAndWords]' started.
+Test Case '-[HandyToolsTests.MenuBoardTests testASteakhouseMenuKeepsEachDishWithItsOwnPriceAndWords]' passed (0.037 seconds).
+Test Case '-[HandyToolsTests.MenuBoardTests testBilingualDishCardsReadOneDishEach]' started.
+Test Case '-[HandyToolsTests.MenuBoardTests testBilingualDishCardsReadOneDishEach]' passed (0.033 seconds).
+Test Case '-[HandyToolsTests.MenuBoardTests testCommonPriceMisreadsAreFixed]' started.
+Test Case '-[HandyToolsTests.MenuBoardTests testCommonPriceMisreadsAreFixed]' passed (0.017 seconds).
+Test Case '-[HandyToolsTests.MenuBoardTests testEveryChineseDishHasAnEnglishName]' started.
+Test Case '-[HandyToolsTests.MenuBoardTests testEveryChineseDishHasAnEnglishName]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.MenuBoardTests testManansMenuBoardAndSteakhouse]' started.
+Test Case '-[HandyToolsTests.MenuBoardTests testManansMenuBoardAndSteakhouse]' skipped (0.007 seconds).
+Test Case '-[HandyToolsTests.MenuBoardTests testMisreadMenuWordsAreFixedAndRealWordsLeftAlone]' started.
+Test Case '-[HandyToolsTests.MenuBoardTests testMisreadMenuWordsAreFixedAndRealWordsLeftAlone]' passed (0.006 seconds).
+Test Case '-[HandyToolsTests.MenuBoardTests testSectionsAndNotesOnABoard]' started.
+Test Case '-[HandyToolsTests.MenuBoardTests testSectionsAndNotesOnABoard]' passed (0.006 seconds).
+Test Case '-[HandyToolsTests.MicCheckTests testInterrupted]' started.
+Test Case '-[HandyToolsTests.MicCheckTests testInterrupted]' skipped (0.131 seconds).
+Test Case '-[HandyToolsTests.MicCheckTests testRefused]' started.
+Test Case '-[HandyToolsTests.MicCheckTests testRefused]' passed (0.116 seconds).
+Test Case '-[HandyToolsTests.MicCheckTests testSilentInputIsSaid]' started.
+Test Case '-[HandyToolsTests.MicCheckTests testSilentInputIsSaid]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.MobiHuffTests testDamagedTablesAreRefused]' started.
+Test Case '-[HandyToolsTests.MobiHuffTests testDamagedTablesAreRefused]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.MobiHuffTests testDictionaryCompressedTextUnpacks]' started.
+Test Case '-[HandyToolsTests.MobiHuffTests testDictionaryCompressedTextUnpacks]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.MomentPickTests testTwelveFilmsTheBestMomentIsTheRightOne]' started.
