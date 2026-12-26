@@ -40,7 +40,7 @@ enum FileSniff {
         if let p = pictureExt(url) { return p }
         guard let h = try? FileHandle(forReadingFrom: url) else { return nil }
         defer { try? h.close() }
-        guard let d = try? h.read(upToCount: 64), d.count >= 12 else { return nil }
+        guard let d = try? h.read(upToCount: 128), d.count >= 12 else { return nil }
         return ext(head: [UInt8](d))
     }
     static func ext(head b: [UInt8]) -> String? {
@@ -61,6 +61,20 @@ enum FileSniff {
         if word(0, 3) == "ID3" { return "mp3" }
         if b.starts(with: [0x1A, 0x45, 0xDF, 0xA3]) { return String(decoding: b, as: UTF8.self).contains("webm") ? "webm" : "mkv" }
         if b.count > 1, b[0] == 0xFF { if [0xF1, 0xF9].contains(b[1]) { return "aac" }; if [0xFB, 0xF3, 0xF2, 0xFA].contains(b[1]) { return "mp3" } }
+        // 26 Dec (formats-100): archives, fonts, music, databases, calendars and contacts sent with a vague name.
+        if word(0, 4) == "Rar!" { return "rar" }
+        if b.starts(with: [0x37, 0x7A, 0xBC, 0xAF, 0x27, 0x1C]) { return "7z" }
+        if b.starts(with: [0xFD, 0x37, 0x7A, 0x58, 0x5A, 0x00]) { return "xz" }
+        if word(0, 3) == "BZh" { return "bz2" }
+        if b.starts(with: [0x1F, 0x8B]) { return "gz" }
+        if word(0, 4) == "MThd" { return "mid" }
+        if word(0, 4) == "OTTO" { return "otf" }
+        if word(0, 4) == "wOFF" { return "woff" }
+        if b.starts(with: [0x00, 0x01, 0x00, 0x00, 0x00]) || word(0, 4) == "true" { return "ttf" }
+        if word(0, 15) == "SQLite format 3" { return "sqlite" }
+        if word(0, 15) == "BEGIN:VCALENDAR" { return "ics" }
+        if word(0, 11) == "BEGIN:VCARD" { return "vcf" }
+        if word(60, 8) == "BOOKMOBI" { return "mobi" }
         return nil
     }
 }
