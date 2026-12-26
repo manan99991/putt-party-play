@@ -66,7 +66,7 @@ final class WhatIsThisMenuTests: XCTestCase {
         ]
         for (lang, lines, n) in cases {
             let dishes = MenuReader.parse(lines).filter { !$0.note && $0.price != nil }
-            print("MENU| lines \(lang): \(dishes.map { "\($0.section) / \($0.name) = \($0.priceText)" })")
+            print("AUDIT|MENU lines \(lang): \(dishes.map { "\($0.section) / \($0.name) = \($0.priceText)" })")
             XCTAssertEqual(dishes.count, n, lang)
             XCTAssertFalse(dishes.first?.section.isEmpty ?? true, "\(lang): the heading is a section, not a dish")
         }
@@ -121,7 +121,7 @@ final class WhatIsThisMenuTests: XCTestCase {
     func testEveryPhotoIsTheRightKindOfThing() async throws {
         let cats = ["person", "plant", "animal", "landmark", "object"]
         let works = classifierWorks()
-        print("WIT| classifier works here: \(works)")
+        print("AUDIT|WIT classifier works here: \(works)")
         var wrongPerson: [String] = [], wrongKind: [String] = []
         var total = 0
         for cat in cats {
@@ -131,8 +131,9 @@ final class WhatIsThisMenuTests: XCTestCase {
                 guard let u = fixture(n), let img = UIImage(contentsOfFile: u.path) else { XCTFail("no \(n)"); continue }
                 total += 1
                 let o = await Identifier.identify(img)
+                if let cg = img.normalizedUp().cgImage { let p = Identifier.personSignals(cg); print("AUDIT|WIT \(n) faces \(p.faces) face \(String(format: "%.4f", p.faceArea)) pixels \(String(format: "%.3f", p.pixels)) bodies \(p.bodies)") }
                 let isPerson = o.subject == .person || o.subject == .people
-                print("WIT| \(n): subject \(o.subject) kind \(o.category.rawValue) top \(o.guesses.first.map { "\($0.label) \(Int($0.confidence * 100))" } ?? "-") wearing \(o.wearing ?? "-") paper \(o.paper != nil)")
+                print("AUDIT|WIT \(n): subject \(o.subject) kind \(o.category.rawValue) top \(o.guesses.first.map { "\($0.label) \(Int($0.confidence * 100))" } ?? "-") wearing \(o.wearing ?? "-") paper \(o.paper != nil)")
                 if (cat == "person") != isPerson { wrongPerson.append(n) }
                 let kinds: [String: [Identifier.Category]] = ["plant": [.plant], "animal": [.animal], "landmark": [.place], "object": [.product, .vehicle, .object, .food]]
                 let want = kinds[cat] ?? []
@@ -143,7 +144,7 @@ final class WhatIsThisMenuTests: XCTestCase {
                 await MainActor.run { shoot("wit-\(n.replacingOccurrences(of: ".jpg", with: ".png"))", IdentifyResult(text: cardText(o), photo: img)) }
             }
         }
-        print("WIT| \(total) photos; person mistakes \(wrongPerson); kind mistakes \(wrongKind)")
+        print("AUDIT|WIT \(total) photos; person mistakes \(wrongPerson); kind mistakes \(wrongKind)")
         XCTAssertEqual(wrongPerson, [], "a person called a thing, or a thing called a person")
         if works { XCTAssertLessThanOrEqual(wrongKind.count, total / 10, "kinds wrong: \(wrongKind)") }
     }
@@ -168,8 +169,8 @@ final class WhatIsThisMenuTests: XCTestCase {
                 let hit = exp.filter { w in items.contains { squash($0.name).contains(squash(w.name)) || (squash(w.name).count > 4 && squash(w.name).contains(squash($0.name)) && squash($0.name).count >= squash(w.name).count - 2) } }
                 let priced = exp.filter { w in items.contains { squash($0.name).contains(squash(w.name)) && $0.price == MenuReader.priceValue(String(w.price.filter { $0.isNumber || $0 == "," || $0 == "." })) } }
                 let line = "\(file): \(hit.count)/\(exp.count) dishes, \(priced.count) with the right price; read \(lines.count) lines"
-                print("MENU| \(line)")
-                print("MENU| \(file) lines: \(lines.prefix(40).joined(separator: " | "))")
+                print("AUDIT|MENU \(line)")
+                print("AUDIT|MENU \(file) lines: \(lines.prefix(40).joined(separator: " | "))")
                 report.append(line)
                 // Vision can't read Devanagari on iPhone (no Hindi text model); the page must still say it couldn't, not show junk.
                 if lang == "hi" { continue }
@@ -192,7 +193,7 @@ final class WhatIsThisMenuTests: XCTestCase {
                 }
             }
         }
-        print("MENU| summary\n" + report.joined(separator: "\n"))
+        print("AUDIT|MENU summary\n" + report.joined(separator: "\n"))
         XCTAssertEqual(failed, [], "menus read under 80%")
     }
 }

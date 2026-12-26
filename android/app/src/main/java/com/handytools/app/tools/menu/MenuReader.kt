@@ -214,7 +214,8 @@ object MenuReader {
     /** The menu as lines in reading order: lone prices join their dish along the row, then the page is cut into its
      *  blocks (columns, sections) and each block read row by row. */
     fun lines(boxes: List<Box>): List<String> {
-        var parts = boxes.filter { it.text.isNotBlank() }.flatMap { splitPriceThenDish(it) }.map { it.copy() }.toMutableList()
+        // Leader dots read as their own piece stopped a dish and its price pairing (26 Dec). No letter or digit, nothing to keep.
+        var parts = boxes.filter { b -> b.text.any { it.isLetterOrDigit() } }.flatMap { splitPriceThenDish(it) }.map { it.copy() }.toMutableList()
         val prices = parts.indices.filter { isPriceOnly(parts[it].text) }.sortedBy { parts[it].rect.minX }
         for (pi in prices) {
             if (parts[pi].text.isEmpty()) continue

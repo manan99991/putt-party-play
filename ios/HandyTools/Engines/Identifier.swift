@@ -336,7 +336,7 @@ enum Identifier {
 
     /// Faces, bodies and the share of person pixels (Apple's person cut-out), each request on its own so one failing model
     /// can't blank the rest.
-    private static func personSignals(_ cg: CGImage) -> (faces: Int, faceArea: Double, pixels: Double, bodies: Int) {
+    static func personSignals(_ cg: CGImage) -> (faces: Int, faceArea: Double, pixels: Double, bodies: Int) {
         let faces = VNDetectFaceRectanglesRequest()
         let bodies = VNDetectHumanRectanglesRequest(); bodies.upperBodyOnly = false
         let seg = VNGeneratePersonSegmentationRequest(); seg.qualityLevel = .balanced; seg.outputPixelFormat = kCVPixelFormatType_OneComponent8

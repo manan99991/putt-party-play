@@ -291,7 +291,9 @@ enum MenuReader {
     }
 
     static func lines(from boxes: [Box]) -> [String] {
-        var parts = boxes.filter { !$0.text.trimmingCharacters(in: .whitespaces).isEmpty }.flatMap(splitPriceThenDish)
+        // A run of leader dots read as its own piece sat between a dish and its price and stopped them pairing (26 Dec:
+        // every dotted menu in 9 languages lost its prices). Pieces with no letter or digit carry nothing.
+        var parts = boxes.filter { $0.text.contains { $0.isLetter || $0.isNumber } }.flatMap(splitPriceThenDish)
         let prices = parts.indices.filter { isPriceOnly(parts[$0].text) }.sorted { parts[$0].rect.minX < parts[$1].rect.minX }
         for pi in prices where !parts[pi].text.isEmpty {
             let price = parts[pi]
