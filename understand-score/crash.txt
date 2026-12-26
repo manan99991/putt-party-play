@@ -1,26 +1,42 @@
-AppIntentsLiveEntityService-2026-12-26-000609.ips {'codes': '0x0000000000000001, 0x00000001c1694914', 'rawCodes': [1, 7539869972], 'type': 'EXC_BREAKPOINT', 'signal': 'SIGTRAP'} {'flags': 0, 'code': 5, 'namespace': 'SIGNAL', 'indicator': 'Trace/BPT trap: 5', 'byProc': 'exc handler', 'byPid': 42829} None
-   libswiftCore.dylib _assertionFailure(_:_:file:line:flags:)  
-   libswiftXPC.dylib __XPC_INTERNAL_CRASH__(_:file:line:)  
-   libswiftXPC.dylib __XPC_API_MISUSE__(_:file:line:)  
-   libswiftXPC.dylib static XPCPeerRequirement.hasEntitlement(_:)  
-   AppIntentsLiveEntityService None  
-   XPCDistributed closure #2 in XPCSystem.Session.handleReceivedRequest(_:replyUsing:)  
-   XPCDistributed <deduplicated_symbol>  
-   XPCDistributed <deduplicated_symbol>  
-   XPCDistributed <deduplicated_symbol>  
-   libswift_Concurrency.dylib completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*)  
-AppIntentsLiveEntityService-2026-12-26-000609.000.ips {'codes': '0x0000000000000001, 0x00000001c1694914', 'rawCodes': [1, 7539869972], 'type': 'EXC_BREAKPOINT', 'signal': 'SIGTRAP'} {'flags': 0, 'code': 5, 'namespace': 'SIGNAL', 'indicator': 'Trace/BPT trap: 5', 'byProc': 'exc handler', 'byPid': 42635} None
-   libswiftCore.dylib _assertionFailure(_:_:file:line:flags:)  
-   libswiftXPC.dylib __XPC_INTERNAL_CRASH__(_:file:line:)  
-   libswiftXPC.dylib __XPC_API_MISUSE__(_:file:line:)  
-   libswiftXPC.dylib static XPCPeerRequirement.hasEntitlement(_:)  
-   AppIntentsLiveEntityService None  
-   XPCDistributed closure #2 in XPCSystem.Session.handleReceivedRequest(_:replyUsing:)  
-   XPCDistributed <deduplicated_symbol>  
-   XPCDistributed <deduplicated_symbol>  
-   XPCDistributed <deduplicated_symbol>  
-   libswift_Concurrency.dylib completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*)  
-SettingsSearchReindexService-2026-12-26-000756.ips {'codes': '0x0000000000000001, 0x00000001c1694914', 'rawCodes': [1, 7539869972], 'type': 'EXC_BREAKPOINT', 'signal': 'SIGTRAP'} {'flags': 0, 'code': 5, 'namespace': 'SIGNAL', 'indicator': 'Trace/BPT trap: 5', 'byProc': 'exc handler', 'byPid': 46664} None
+donotdisturbd-2026-12-25-191233.ips {'codes': '0x0000000000000000, 0x0000000000000000', 'rawCodes': [0, 0], 'type': 'EXC_CRASH', 'signal': 'SIGKILL'} {'flags': 6, 'code': 4, 'namespace': 'LIBXPC', 'indicator': 'XPC_EXIT_REASON_SIGTERM_TIMEOUT'} None
+   libsystem_kernel.dylib semaphore_wait_trap  
+   libdispatch.dylib _dispatch_sema4_wait  
+   libdispatch.dylib _dispatch_semaphore_wait_slow  
+   NanoRegistry -[NRRegistryClient syncGrabRegistryWithReadBlock:]  
+   NanoRegistry -[NRPairedDeviceRegistry initWithBoost:disconnected:]  
+   NanoRegistry __40+[NRPairedDeviceRegistry sharedInstance]_block_invoke  
+   libdispatch.dylib _dispatch_client_callout  
+   libdispatch.dylib _dispatch_once_callout  
+   NanoRegistry +[NRPairedDeviceRegistry sharedInstance]  
+   DoNotDisturbServer -[DNDSSyncSettingsProvider _lock_accessor]  
+   DoNotDisturbServer -[DNDSSyncSettingsProvider _lock_isPairSyncPreferenceEnabled]  
+   DoNotDisturbServer -[DNDSSyncSettingsProvider _lock_updatePairSyncPreferences]  
+   DoNotDisturbServer -[DNDSSyncSettingsProvider _updatePairSyncPreferences]  
+   DoNotDisturbServer -[DNDSSyncSettingsProvider init]  
+   DoNotDisturbServer -[DNDSSettingsManager initWithBackingStore:contactStore:]  
+   DoNotDisturbServer -[DNDSServer init]  
+   DoNotDisturbServer __DNDSRunServer_block_invoke  
+   libdispatch.dylib _dispatch_client_callout  
+   libdispatch.dylib _dispatch_once_callout  
+   DoNotDisturbServer DNDSRunServer  
+   donotdisturbd None  
+   dyld_sim start_sim  
+   dyld start  
+siriactionsd-2026-12-23-044818.ips {'codes': '0x0000000000000000, 0x0000000000000000', 'rawCodes': [0, 0], 'type': 'EXC_CRASH', 'signal': 'SIGKILL'} {'flags': 6, 'code': 4, 'namespace': 'LIBXPC', 'indicator': 'XPC_EXIT_REASON_SIGTERM_TIMEOUT'} None
+   libsystem_kernel.dylib mach_msg2_trap  
+   libsystem_kernel.dylib mach_msg2_internal  
+   libsystem_kernel.dylib mach_msg_overwrite  
+   libsystem_kernel.dylib mach_msg  
+   CoreFoundation __CFRunLoopServiceMachPort  
+   CoreFoundation __CFRunLoopRun  
+   CoreFoundation _CFRunLoopRunSpecificWithOptions  
+   Foundation -[NSRunLoop(NSRunLoop) runMode:beforeDate:]  
+   Foundation -[NSRunLoop(NSRunLoop) run]  
+   siriactionsd None  
+   siriactionsd None  
+   dyld_sim start_sim  
+   dyld start  
+SettingsSearchReindexService-2026-12-20-193526.ips {'codes': '0x0000000000000001, 0x00000001c1694914', 'rawCodes': [1, 7539869972], 'type': 'EXC_BREAKPOINT', 'signal': 'SIGTRAP'} {'flags': 0, 'code': 5, 'namespace': 'SIGNAL', 'indicator': 'Trace/BPT trap: 5', 'byProc': 'exc handler', 'byPid': 12316} None
    libswiftCore.dylib _assertionFailure(_:_:file:line:flags:)  
    libswiftXPC.dylib __XPC_INTERNAL_CRASH__(_:file:line:)  
    libswiftXPC.dylib __XPC_API_MISUSE__(_:file:line:)  
