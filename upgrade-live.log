@@ -1,4 +1,4 @@
-commit 6cf0cfe3bde48c650aa3643435b81de02659afb3 run 51924886233 (still running, 09:07:31)
+commit 6cf0cfe3bde48c650aa3643435b81de02659afb3 run 51924886233 (still running, 09:10:32)
 Test Case '-[HandyToolsTests.AlertWordsTests testADoseInEachLanguage]' started.
 Test Case '-[HandyToolsTests.AlertWordsTests testADoseInEachLanguage]' passed (0.729 seconds).
 Test Case '-[HandyToolsTests.AlertWordsTests testEveryBlankIsKept]' started.
@@ -467,3 +467,115 @@ ENTRY|textstudio|image|good|PASS|0.077|
 ENTRY|textstudio|image|damaged|PASS|0.077|
 ENTRY|thinking|image|good|PASS|0.323|
 ENTRY|thinking|image|damaged|n/a|0.000|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|subfinder|image|good|PASS|0.233|
+ENTRY|subfinder|image|damaged|PASS|0.040|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|vault|image|good|FAIL|0.002|
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/EntryPointTests.swift:77: error: -[HandyToolsTests.EntryPointTests testEveryToolTakesEveryKindOfFileItIsOfferedFor] : XCTAssertTrue failed - vault showed nothing for a good image
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|vault|image|damaged|PASS|0.002|Open the Vault and it goes in.
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|stitch|image|good|PASS|0.160|
+ENTRY|stitch|image|damaged|PASS|0.118|
+ENTRY|inventory|image|good|PASS|0.229|
+ENTRY|inventory|image|damaged|PASS|0.157|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|pdfsign|image|good|PASS|0.005|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|pdfsign|image|damaged|PASS|0.005|Couldn't open that PDF.
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|pdfform|image|good|PASS|0.005|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|pdfform|image|damaged|PASS|0.005|Couldn't open that PDF.
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|zipmaker|image|good|PASS|0.107|
+ENTRY|zipmaker|image|damaged|PASS|0.106|
+ENTRY|meetingnotes|audio|good|PASS|0.244|
+ENTRY|meetingnotes|audio|damaged|PASS|0.145|
+ENTRY|audioclean|audio|good|PASS|0.186|
+ENTRY|audioclean|audio|damaged|PASS|0.136|
+ENTRY|audioedit|audio|good|PASS|0.309|
+ENTRY|audioedit|audio|damaged|PASS|0.133|
+ENTRY|ringtone|audio|good|PASS|0.203|
+ENTRY|ringtone|audio|damaged|PASS|0.116|
+ENTRY|audiocompress|audio|good|PASS|0.181|
+ENTRY|audiocompress|audio|damaged|PASS|0.181|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|audiomix|audio|good|PASS|0.077|
+ENTRY|audiomix|audio|damaged|PASS|0.082|
+ENTRY|audiotags|audio|good|PASS|0.178|
+ENTRY|audiotags|audio|damaged|PASS|0.176|
+ENTRY|audioconvert|audio|good|PASS|0.204|
+ENTRY|audioconvert|audio|damaged|PASS|0.197|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|zipmaker|audio|good|PASS|0.084|
+ENTRY|zipmaker|audio|damaged|PASS|0.084|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|video|video|good|PASS|0.186|
+ENTRY|video|video|damaged|PASS|0.170|
+ENTRY|post|video|good|PASS|0.207|
+ENTRY|post|video|damaged|PASS|0.198|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|beatreel|video|good|PASS|0.233|
+ENTRY|beatreel|video|damaged|PASS|0.233|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|trailer|video|good|PASS|0.182|
+ENTRY|trailer|video|damaged|PASS|0.181|
+ENTRY|celebrate|video|good|PASS|0.276|
+ENTRY|celebrate|video|damaged|PASS|0.175|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|funny|video|good|PASS|0.322|
+ENTRY|funny|video|damaged|PASS|0.180|
+ENTRY|fitit|video|good|PASS|0.183|
+ENTRY|fitit|video|damaged|PASS|0.183|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|formatfix|video|good|PASS|0.080|
