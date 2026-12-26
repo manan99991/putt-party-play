@@ -1,0 +1,3 @@
+    |                                       `- error: 'async' call in an autoclosure that does not support concurrency
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/VaultOpenTests.swift:23:39: error: 'async' call in an autoclosure that does not support concurrency
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/VaultOpenTests.swift:48:39: error: 'async' call in an autoclosure that does not support concurrency
