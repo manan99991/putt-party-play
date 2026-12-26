@@ -65,18 +65,17 @@ object HomeSearch {
         // as well, and ready-made tools whose steps are the ones it lined up. Nothing that only shares a word with it (25 Dec bug hunt: 613 of 1228
         // asks showed an unrelated tool in the top 4).
         val script = raw.any { it in '\u3040'..'\u30FF' || it in '\u4E00'..'\u9FFF' || it in '\u0900'..'\u097F' }
-        val sentence = script || MeaningSearch.core(com.handytools.app.tools.builder.PlanReader.english(raw)).size >= 2
+        // Two words or more ("what plant is this", "flashlight please") — not just two meaning words.
+        val sentence = script || raw.trim().split(Regex("\\s+")).size >= 2
         val a = if (sentence && !com.handytools.app.tools.builder.Ask.quick.get()) com.handytools.app.tools.builder.SafetyLimits.without { com.handytools.app.tools.builder.Ask.understand(raw, flows) } else null
         val out: List<Hit> = if (a?.best != null) {
             val picks = (listOfNotNull(a.best) + a.others).filter { it.kind != com.handytools.app.tools.builder.Ask.Kind.STEPS }
-            val bar = (picks.firstOrNull()?.score ?: 0.0) * 0.6
+            // Steps came first: the best tool for them, and only what is nearly as strong (90%); a tool first: others at 60% of it.
+            val bar = (picks.firstOrNull()?.score ?: 0.0) * (if (a.best?.kind == com.handytools.app.tools.builder.Ask.Kind.STEPS) 0.9 else 0.6)
             val firm = picks.filterIndexed { i, p -> i == 0 || p.score >= bar }.mapNotNull { p -> if (p.kind == com.handytools.app.tools.builder.Ask.Kind.FLOW) byId[p.id]?.let { Hit.Flow(it) } else byRoute[p.id]?.let { Hit.Tool(it) } }
             val planned = when (val sd = a.said) { is com.handytools.app.tools.builder.Describe.Said.Plan -> sd.chain.steps.map { it.block }.toSet(); else -> emptySet() }
             val same = if (planned.isEmpty()) emptyList() else flows.filter { f -> f.steps.size >= 2 && f.steps.map { it.block }.toSet() == planned }.map { Hit.Flow(it) }
-            // Steps came first: the tool people name for this job leads the list (a PDF under a size -> Fit it), as the plan's one-tap way.
-            val named = if (a.best?.kind == com.handytools.app.tools.builder.Ask.Kind.STEPS) com.handytools.app.tools.builder.NearTools.ranked(com.handytools.app.tools.builder.Ask.english(raw))
-                .firstOrNull()?.takeIf { it.second >= 0.45 }?.let { byRoute[it.first] }?.let { listOf(Hit.Tool(it)) } ?: emptyList() else emptyList()
-            (named + same + firm).ifEmpty { ranked.take(1) }
+            (same + firm).ifEmpty { ranked.take(1) }
         } else {
             val lead = if (sentence) tools.take(1).map { Hit.Tool(it) } else emptyList()
             lead + if (MeaningSearch.core(raw).size <= 1 || ranked.isEmpty()) tools.map { Hit.Tool(it) } + ranked else ranked + tools.map { Hit.Tool(it) }

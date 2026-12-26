@@ -24,7 +24,8 @@ object Ask {
                 is Describe.Said.Own -> if (said.route == b.id) said else Describe.Said.Own(b.id, emptyList(), (listOf(said.route) + rest).take(3), said.steps)
                 is Describe.Said.Plan -> Describe.Said.Own(b.id, emptyList(), rest.take(2), said)
                 is Describe.Said.None -> Describe.Said.None(said.cannot, (listOf(b.id) + rest).take(3), said.maybe)
-                is Describe.Said.Ask -> said
+                // A question about steps for something else ("ingrandire la scritta piccola" asked about shrinking a photo): the tool it was.
+                is Describe.Said.Ask -> if (said.plans.mapNotNull { it.second }.flatMap { it.chain.steps }.none { b.id in NearTools.homes(it.block) } && b.score >= W_RULES) Describe.Said.Own(b.id, emptyList(), rest.take(2), null) else said
             }
         }
     }
@@ -111,19 +112,26 @@ object Ask {
             val kept = o.trim(' ', ',', '.', '!', '?', '、', '，', '\n', '\t')
             return if (kept.isEmpty()) request else if (PlanReader.english(t) == t) spell(kept) else spell(PlanReader.english(t))
         }
-        val base = PlanReader.english(t)
+        // Portuguese "no"/"na" are "in the": left untranslated they read as English "no" (25 Dec: "colocar senha no meu pdf" asked about a "no").
+        val pt = langOf(t) == "pt"
+        val base = PlanReader.english(t).let { b -> if (pt) b.split(" ").filter { it !in setOf("no", "na", "nos", "nas") }.joinToString(" ") else b }
         return (base + " " + concepts(request)).trim()
     }
     /** Only the English words for what the request names, in a language other than English (empty in English): the sentences and words are matched
      *  on these too, so a sentence half read into English still finds its tool. */
+    private fun langOf(t0: String): String? {
+        val t = " " + t0 + " "
+        val han = t.any { it in '\u4E00'..'\u9FFF' }; val kana = t.any { it in '\u3040'..'\u30FF' }; val deva = t.any { it in '\u0900'..'\u097F' }
+        return when { kana -> "ja"; deva -> "hi"; han -> "zh"; else -> lexicon.filter { it.lang !in setOf("ja", "zh", "hi", "polite") && it.rx.containsMatchIn(t) }
+            .groupingBy { it.lang }.eachCount().let { n -> val top = n.values.maxOrNull() ?: 0
+                if (top >= 2 || top >= 1 && (PlanReader.english(t.trim()) != t.trim() || ENGLISH.none { " $it " in t })) listOf("es", "fr", "de", "it", "pt").firstOrNull { n[it] == top } else null } }
+    }
     fun concepts(request: String): String {
         var t = " " + request.lowercase().replace("\u2019", "'") + " "
         for (w in lexicon) if (w.lang == "polite") t = w.rx.replace(t, " ")
         t = " " + t.trim() + " "
         val han = t.any { it in '\u4E00'..'\u9FFF' }; val kana = t.any { it in '\u3040'..'\u30FF' }; val deva = t.any { it in '\u0900'..'\u097F' }
-        val lang = when { kana -> "ja"; deva -> "hi"; han -> "zh"; else -> lexicon.filter { it.lang !in setOf("ja", "zh", "hi", "polite") && it.rx.containsMatchIn(t) }
-            .groupingBy { it.lang }.eachCount().let { n -> val top = n.values.maxOrNull() ?: 0
-                if (top >= 2 || top >= 1 && (PlanReader.english(t.trim()) != t.trim() || ENGLISH.none { " $it " in t })) listOf("es", "fr", "de", "it", "pt").firstOrNull { n[it] == top } else null } } ?: return ""
+        val lang = langOf(t.trim()) ?: return ""
         return lexicon.filter { it.lang == lang && it.en.isNotEmpty() && it.rx.containsMatchIn(t) }.map { it.en }.distinct().joinToString(" ")
     }
 
