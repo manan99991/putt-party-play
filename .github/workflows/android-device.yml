@@ -85,6 +85,20 @@ jobs:
             echo "private photos pushed: $n"
             rm -rf "${RUNNER_TEMP:?}/real"
           fi
+          # 26 Dec: the Vault matrix's files, made here with FFmpeg (test patterns and tones only).
+          if [ "${{ github.ref_name }}" = "tenzy-vault-26dec" ]; then
+            V="$RUNNER_TEMP/vault"; mkdir -p "$V"
+            ffmpeg -v error -y -f lavfi -i testsrc2=size=640x360:rate=30:duration=4 -f lavfi -i sine=frequency=440:duration=4 -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest "$V/v.mp4" || true
+            ffmpeg -v error -y -i "$V/v.mp4" -c copy -f mov "$V/v.mov" || true
+            ffmpeg -v error -y -f lavfi -i testsrc2=size=640x360:rate=30:duration=4 -c:v libx265 -pix_fmt yuv420p -tag:v hvc1 "$V/hevc.mp4" || true
+            ffmpeg -v error -y -f lavfi -i sine=frequency=330:duration=4 -c:a aac "$V/a.m4a" || true
+            ffmpeg -v error -y -f lavfi -i sine=frequency=550:duration=4 "$V/a.wav" || true
+            ffmpeg -v error -y -f lavfi -i testsrc2=size=1200x1600 -frames:v 1 "$V/p.jpg" || true
+            ffmpeg -v error -y -f lavfi -i testsrc2=size=900x1200 -frames:v 1 "$V/p.png" || true
+            ffmpeg -v error -y -f lavfi -i testsrc2=size=8000x6000 -frames:v 1 -q:v 3 "$V/big.jpg" || true
+            ls -la "$V"; adb shell mkdir -p /data/local/tmp/vault; for f in "$V"/*; do adb push "$f" /data/local/tmp/vault/ >/dev/null; done
+            adb shell chmod -R 755 /data/local/tmp/vault
+          fi
           adb logcat -G 16M || true
           adb logcat -c || true
           # LegacyVideoOnDeviceTest is back in: the cached `android-ffmpeg` build step now runs above (line ~42), so the
@@ -95,12 +109,13 @@ jobs:
           if [ "${{ github.ref_name }}" = "android-parity" ]; then CLASSES=com.handytools.app.ParityOnDeviceTest,com.handytools.app.ParityScreensTest; fi
           # The partial-tools branch runs its own output checks (made-up data only).
           if [ "${{ github.ref_name }}" = "android-parity-partials" ]; then CLASSES=com.handytools.app.PartialsOnDeviceTest; fi
+          if [ "${{ github.ref_name }}" = "tenzy-vault-26dec" ]; then CLASSES=com.handytools.app.VaultOnDeviceTest; fi
           adb shell am instrument -w -r -e class $CLASSES \
             com.tenzy.toolkit.test/androidx.test.runner.AndroidJUnitRunner 2>&1 | tee device-tests.log
           # What each test said, and why any failed (test names and assertion messages only).
           grep -E "INSTRUMENTATION_STATUS: test=|INSTRUMENTATION_STATUS_CODE|AssertionError|Exception:|^OK \(|FAILURES|Tests run" device-tests.log | head -80 || true
           echo "---- What the people tests measured (numbers only)"
-          adb logcat -d -v brief 2>/dev/null | grep -o -E "(PEOPLE|AUTORUN|FACEFUN|ANIMATE|PARITY|IMGDECODE)\|.*" | head -120 || true
+          adb logcat -d -v brief 2>/dev/null | grep -o -E "(PEOPLE|AUTORUN|FACEFUN|ANIMATE|PARITY|IMGDECODE|VAULT)\|.*" | head -120 || true
           # The Face fun pictures (a drawn face only — never a real photo), to look at.
           mkdir -p "$RUNNER_TEMP/facefun"
           adb exec-out run-as com.tenzy.toolkit tar -c -C files facefun > "$RUNNER_TEMP/facefun.tar" 2>/dev/null \
@@ -113,6 +128,10 @@ jobs:
           adb logcat -d -v brief 2>/dev/null | grep -E "Animate" | head -40 || true
           echo "---- Media3 / app errors from the device log"
           adb logcat -d -v brief '*:E' 2>/dev/null | grep -E "Transformer|ExportException|media3|AndroidRuntime|com.tenzy" | head -60 || true
+          # The Vault matrix screenshots (test patterns only), to look at.
+          adb exec-out run-as com.tenzy.toolkit tar -c -C files vaultshots > "$RUNNER_TEMP/vaultshots.tar" 2>/dev/null \
+            && tar -x -C "$RUNNER_TEMP" -f "$RUNNER_TEMP/vaultshots.tar" && rm -f "$RUNNER_TEMP/vaultshots.tar" || true
+          if [ -n "$(ls -A "$RUNNER_TEMP/vaultshots" 2>/dev/null)" ]; then GITHUB_TOKEN="${{ secrets.GITHUB_TOKEN }}" bash .github/publish-log.sh android-vault-shots "$RUNNER_TEMP/vaultshots" || true; fi
           grep -q "^OK (" device-tests.log || exit 1
 
       - name: Publish Animate's renders (drawn pictures only)
