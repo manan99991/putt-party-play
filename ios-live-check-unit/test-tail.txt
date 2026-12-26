@@ -1,40 +1,40 @@
-ENTRY|formatfix|image|damaged|PASS|0.099|
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-ENTRY|studio|image|good|PASS|0.313|
-2026-12-25 23:06:11.182401-0600 HandyTools[21880:3078676] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-ENTRY|studio|image|damaged|PASS|0.061|
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-2026-12-25 23:06:15.282262-0600 HandyTools[21880:3080560] [default] CSU exception: Failed to create espresso context.
-ENTRY|sticker|image|good|PASS|0.108|
-ENTRY|sticker|image|damaged|PASS|0.104|
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-ENTRY|animate|image|good|PASS|0.235|
-ENTRY|animate|image|damaged|PASS|0.106|
-2026-12-25 23:06:24.856747-0600 HandyTools[21880:3079696] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 23:06:25.509672-0600 HandyTools[21880:3076197] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-25 23:06:25.543789-0600 HandyTools[21880:3076197] [] (Fig) signalled err=-12900 at <>:2705
-ENTRY|celebrate|image|good|PASS|0.204|
-ENTRY|celebrate|image|damaged|PASS|0.203|
-2026-12-25 23:06:28.043758-0600 HandyTools[21880:3082815] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-25 23:06:28.043815-0600 HandyTools[21880:3082815] [] (Fig) signalled err=-12900 at <>:1250
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-2026-12-25 23:06:31.430587-0600 HandyTools[21880:3082929] [player] <<<< FigFilePlayer >>>> signalled err=-12843 at <>:22765
-ENTRY|collage|image|good|PASS|0.283|
-2026-12-25 23:06:31.601635-0600 HandyTools[21880:3082930] [player] <<<< FigFilePlayer >>>> signalled err=-12843 at <>:22765
-ENTRY|collage|image|damaged|PASS|0.087|
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+2026-12-25 23:07:21.924310-0600 HandyTools[21880:3084836] No Assistant asset for language zh-TW
+2026-12-25 23:07:21.929029-0600 HandyTools[21880:3084836] No Assistant asset for language fr-CA
+2026-12-25 23:07:21.933279-0600 HandyTools[21880:3084836] No Assistant asset for language wuu-CN
+2026-12-25 23:07:21.938555-0600 HandyTools[21880:3084836] No Assistant asset for language pl-PL
+2026-12-25 23:07:21.943054-0600 HandyTools[21880:3084836] No Assistant asset for language en-SG
+2026-12-25 23:07:21.947310-0600 HandyTools[21880:3084836] No Assistant asset for language ru-RU
+2026-12-25 23:07:24.928006-0600 HandyTools[21880:3084839] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-25 23:07:24.929346-0600 HandyTools[21880:3084839] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-25 23:07:24.929386-0600 HandyTools[21880:3084839] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-25 23:07:24.929415-0600 HandyTools[21880:3084839] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-25 23:07:24.954944-0600 HandyTools[21880:3084839] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 23:07:24.955044-0600 HandyTools[21880:3084839] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 23:07:24.957649-0600 HandyTools[21880:3085265] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 23:07:24.957764-0600 HandyTools[21880:3085265] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+ENTRY|meetingnotes|audio|good|PASS|0.244|
+2026-12-25 23:07:25.618753-0600 HandyTools[21880:3085258] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
+ENTRY|meetingnotes|audio|damaged|PASS|0.145|
+2026-12-25 23:07:27.569592-0600 HandyTools[21880:3049362] [BackgroundTask] Background Task 9 ("tenzy-tool"), was created over 30 seconds ago. In applications running in the background, this creates a risk of termination. Remember to call UIApplication.endBackgroundTask(_:) for your task in a timely manner to avoid this.
+2026-12-25 23:07:29.162019-0600 HandyTools[21880:3084839] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-25 23:07:29.413990-0600 HandyTools[21880:3084835] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+ENTRY|audioclean|audio|good|PASS|0.186|
+2026-12-25 23:07:30.830547-0600 HandyTools[21880:3085258] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
+ENTRY|audioclean|audio|damaged|PASS|0.136|
+2026-12-25 23:07:32.572155-0600 HandyTools[21880:3049362] [BackgroundTask] Background Task 10 ("tenzy-tool"), was created over 30 seconds ago. In applications running in the background, this creates a risk of termination. Remember to call UIApplication.endBackgroundTask(_:) for your task in a timely manner to avoid this.
+2026-12-25 23:07:35.315566-0600 HandyTools[21880:3084838] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-25 23:07:35.315614-0600 HandyTools[21880:3084838] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-25 23:07:35.315648-0600 HandyTools[21880:3084838] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-25 23:07:35.315678-0600 HandyTools[21880:3084838] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-25 23:07:35.316867-0600 HandyTools[21880:3084838] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 23:07:35.317010-0600 HandyTools[21880:3084838] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 23:07:35.318778-0600 HandyTools[21880:3085262] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 23:07:35.318880-0600 HandyTools[21880:3085262] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+ENTRY|audioedit|audio|good|PASS|0.309|
+2026-12-25 23:07:35.968397-0600 HandyTools[21880:3085552] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
+ENTRY|audioedit|audio|damaged|PASS|0.133|
+2026-12-25 23:07:37.574477-0600 HandyTools[21880:3049362] [BackgroundTask] Background Task 11 ("tenzy-tool"), was created over 30 seconds ago. In applications running in the background, this creates a risk of termination. Remember to call UIApplication.endBackgroundTask(_:) for your task in a timely manner to avoid this.
+ENTRY|audiocompress|audio|good|PASS|0.181|
+2026-12-25 23:07:41.247917-0600 HandyTools[21880:3085552] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
+ENTRY|audiocompress|audio|damaged|PASS|0.181|
+2026-12-25 23:07:42.576970-0600 HandyTools[21880:3049362] [BackgroundTask] Background Task 12 ("tenzy-tool"), was created over 30 seconds ago. In applications running in the background, this creates a risk of termination. Remember to call UIApplication.endBackgroundTask(_:) for your task in a timely manner to avoid this.
