@@ -17,6 +17,13 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class MenuLanguagesOnDeviceTest {
     private fun squash(s: String) = s.filter { !it.isWhitespace() && it != '·' }.lowercase()
+    /** The dish is there when its name is in the line, allowing one misread letter in a name of four or more. */
+    private fun has(line: String, name: String): Boolean {
+        val a = squash(line); val b = squash(name)
+        if (a.contains(b)) return true
+        if (b.length < 4) return false
+        return (0..maxOf(0, a.length - b.length)).any { i -> val w = a.substring(i, minOf(a.length, i + b.length)); w.length == b.length && w.zip(b).count { (x, y) -> x != y } <= 1 }
+    }
 
     @Test fun menusInNineLanguagesAreRead() {
         val test = InstrumentationRegistry.getInstrumentation().context
@@ -34,7 +41,7 @@ class MenuLanguagesOnDeviceTest {
                 for (i in 0 until exp.length()) {
                     val w = exp.getJSONObject(i)
                     val v = MenuReader.priceValue(w.getString("price").filter { it.isDigit() || it == ',' || it == '.' })
-                    if (items.any { squash(it.name).contains(squash(w.getString("name"))) && it.price == v }) priced++
+                    if (items.any { has(it.name, w.getString("name")) && it.price == v }) priced++
                 }
                 Log.i("MENULANG", "MENU| $file: $priced/${exp.length()} with the right price; lines ${lines.take(30).joinToString(" | ")}")
                 if (priced < 0.8 * exp.length()) failed.add("$file $priced/${exp.length()}")

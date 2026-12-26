@@ -143,6 +143,9 @@ object MenuReader {
             val before = line.substring(0, r.range.first)
             if (before.split(' ').filter { it.isNotEmpty() }.size >= 2 && before.takeLast(6).none { it.isDigit() }) line = before + "5"
         }
+        // ₹ read as "र" or "F" on a Hindi menu, ¥ read as "y" on a Chinese one (26 Dec, 9-language menus).
+        if (line.any { it.code in 0x0900..0x097F }) line = line.replace(Regex("""(^|\s)[रFT](\d{1,5})$"""), "$1₹$2")
+        if (line.any { isCJK(it) }) line = line.replace(Regex("""(^|\s|[^\x00-\x7F])[yY](\d{1,4})$"""), "$1¥$2")
         if (line.any { isCJK(it) }) line = line.replace(Regex("""(?<=\d)J$"""), "元")
         var t = line.replace(Regex("""(?<=\s)[S$5]\s?(\d{1,3}) (\d{2})(?=\s|$)"""), "\\$$1.$2")
         t = t.replace(Regex("""(?<=\s)5 (?=\d{1,3}[.,]\d{2}(\s|$))"""), "\\$")
@@ -216,6 +219,14 @@ object MenuReader {
     fun lines(boxes: List<Box>): List<String> {
         // Leader dots read as their own piece stopped a dish and its price pairing (26 Dec). No letter or digit, nothing to keep.
         var parts = boxes.filter { b -> b.text.any { it.isLetterOrDigit() } }.flatMap { splitPriceThenDish(it) }.map { it.copy() }.toMutableList()
+        // A lone price whose mark was misread ("F240", "र180" on a Hindi page; "y32" on a Chinese one) is put right using
+        // the page's own script (26 Dec, emulator).
+        val hindi = parts.any { b -> b.text.any { it.code in 0x0900..0x097F } }; val cjkPage = parts.any { b -> b.text.any { isCJK(it) } }
+        for (b in parts) {
+            val t = b.text.trim()
+            if (hindi && Regex("""^[रFT]\d{2,5}$""").matches(t)) b.text = "₹" + t.drop(1)
+            if (cjkPage && Regex("""^[yY]\d{1,4}$""").matches(t)) b.text = "¥" + t.drop(1)
+        }
         val prices = parts.indices.filter { isPriceOnly(parts[it].text) }.sortedBy { parts[it].rect.minX }
         // Second look, a little looser, only for a price still alone and a dish still without one (26 Dec: one dish in a
         // column of ten missed its price by a hair of the row).
