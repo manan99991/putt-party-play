@@ -54,3 +54,7 @@ jobs:
           [ -f looks-made.txt ] && sort -u looks-made.txt | while read -r u; do xcrun simctl shutdown "$u" 2>/dev/null; xcrun simctl delete "$u" 2>/dev/null || true; done; rm -f looks-made.txt
           for x in DD looks-* looks.log build.log *.xcresult; do [ -e "$x" ] && rm -rf "$x"; done
           df -h . | tail -1 | awk '{print "ROOM " $4 " free at the end"}'
+      # 26 Dec: the mini ran out of disk. After every job, Tenzy's own leftovers (and only those) are removed.
+      - name: Tidy the mini (Tenzy only)
+        if: always()
+        run: bash "$GITHUB_WORKSPACE/.github/tools/tenzy-tidy.sh" || true
