@@ -1,90 +1,4 @@
-commit 6cf0cfe3bde48c650aa3643435b81de02659afb3 run 51924886233 (still running, 09:28:44)
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-ENTRY|scenes|image|good|PASS|0.137|
-ENTRY|scenes|image|damaged|PASS|0.092|
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-ENTRY|meme|image|good|PASS|0.224|
-ENTRY|meme|image|damaged|PASS|0.103|
-ENTRY|menu|image|good|PASS|0.246|
-ENTRY|menu|image|damaged|PASS|0.146|
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-ENTRY|cards|image|good|PASS|0.144|
-ENTRY|cards|image|damaged|PASS|0.090|
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-ENTRY|identify|image|good|PASS|0.275|
-ENTRY|identify|image|damaged|PASS|0.081|
-ENTRY|shield|image|good|PASS|0.273|
-ENTRY|shield|image|damaged|n/a|0.000|
-ENTRY|scan|image|good|PASS|0.263|
-ENTRY|scan|image|damaged|PASS|0.143|
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-ENTRY|billsplit|image|good|PASS|0.152|
-ENTRY|billsplit|image|damaged|PASS|0.087|
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-ENTRY|warranty|image|good|PASS|0.227|
-ENTRY|warranty|image|damaged|PASS|0.111|
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-ENTRY|datagrab|image|good|PASS|0.225|
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-ENTRY|datagrab|image|damaged|n/a|0.000|
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-ENTRY|translate|image|good|PASS|0.275|
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-ENTRY|translate|image|damaged|n/a|0.000|
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-ENTRY|planner|image|good|PASS|0.208|
-ENTRY|planner|image|damaged|PASS|0.117|
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-ENTRY|sorted|image|good|PASS|0.305|
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-ENTRY|sorted|image|damaged|n/a|0.000|
-ENTRY|pricecheck|image|good|PASS|0.196|
-ENTRY|pricecheck|image|damaged|PASS|0.213|
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-ENTRY|parksign|image|good|PASS|0.194|
-ENTRY|parksign|image|damaged|PASS|0.083|
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+commit 6cf0cfe3bde48c650aa3643435b81de02659afb3 run 51924886233 (still running, 09:31:46)
 UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
 UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
 ENTRY|fixit|image|good|PASS|0.265|
@@ -1499,3 +1413,89 @@ Test Case '-[HandyToolsTests.ToolOutputGapTests testEveryMemeLookShowsBothLinesA
 Test Case '-[HandyToolsTests.ToolOutputGapTests testHidingAChatCoversWhatIsPrivateAllTheWayDown]' started.
 Test Case '-[HandyToolsTests.ToolOutputGapTests testHidingAChatCoversWhatIsPrivateAllTheWayDown]' passed (3.364 seconds).
 Test Case '-[HandyToolsTests.ToolOutputGapTests testMemesWithLongAndEmptyWords]' started.
+Test Case '-[HandyToolsTests.ToolOutputGapTests testMemesWithLongAndEmptyWords]' passed (6.323 seconds).
+Test Case '-[HandyToolsTests.ToolOutputGapTests testTheBackOfALicenceIsRead]' started.
+Test Case '-[HandyToolsTests.ToolOutputGapTests testTheBackOfALicenceIsRead]' passed (0.244 seconds).
+	 Executed 11 tests, with 0 failures (0 unexpected) in 48.378 (48.380) seconds
+Test Case '-[HandyToolsTests.UsualChoicesTests testFollowsWhenTheHabitChanges]' started.
+Test Case '-[HandyToolsTests.UsualChoicesTests testFollowsWhenTheHabitChanges]' passed (0.006 seconds).
+Test Case '-[HandyToolsTests.UsualChoicesTests testForgetClearsEverything]' started.
+Test Case '-[HandyToolsTests.UsualChoicesTests testForgetClearsEverything]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.UsualChoicesTests testLearnsAfterTheSamePickTwiceAndNotBefore]' started.
+Test Case '-[HandyToolsTests.UsualChoicesTests testLearnsAfterTheSamePickTwiceAndNotBefore]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.UsualChoicesTests testSavingTheSameToolAgainSaysNothingNew]' started.
+Test Case '-[HandyToolsTests.UsualChoicesTests testSavingTheSameToolAgainSaysNothingNew]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.UsualChoicesTests testWordsNamesNumbersAndPasswordsAreNeverKept]' started.
+Test Case '-[HandyToolsTests.UsualChoicesTests testWordsNamesNumbersAndPasswordsAreNeverKept]' passed (0.002 seconds).
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.013 (0.014) seconds
+Test Case '-[HandyToolsTests.VideoFXTests testAVibeMakesARealVideo]' started.
+Test Case '-[HandyToolsTests.VideoFXTests testAVibeMakesARealVideo]' passed (0.456 seconds).
+Test Case '-[HandyToolsTests.VideoFXTests testBeatsComeFromTheSound]' started.
+Test Case '-[HandyToolsTests.VideoFXTests testBeatsComeFromTheSound]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.VideoFXTests testEveryVibeIsDistinctAndNamed]' started.
+Test Case '-[HandyToolsTests.VideoFXTests testEveryVibeIsDistinctAndNamed]' passed (0.015 seconds).
+Test Case '-[HandyToolsTests.VideoFXTests testFramesChangeWithTheRecipe]' started.
+Test Case '-[HandyToolsTests.VideoFXTests testFramesChangeWithTheRecipe]' passed (0.494 seconds).
+Test Case '-[HandyToolsTests.VideoFXTests testLooksGrowWithHowMuch]' started.
+Test Case '-[HandyToolsTests.VideoFXTests testLooksGrowWithHowMuch]' passed (0.011 seconds).
+Test Case '-[HandyToolsTests.VideoFXTests testMotionNeverShowsAnEdge]' started.
+Test Case '-[HandyToolsTests.VideoFXTests testMotionNeverShowsAnEdge]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.VideoFXTests testWordsArriveAndSettle]' started.
+Test Case '-[HandyToolsTests.VideoFXTests testWordsArriveAndSettle]' passed (0.000 seconds).
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.978 (0.979) seconds
+Test Case '-[HandyToolsTests.VoiceMemoTests testEachSpokenLanguageIsOfferedOnceYoursFirst]' started.
+Test Case '-[HandyToolsTests.VoiceMemoTests testEachSpokenLanguageIsOfferedOnceYoursFirst]' passed (0.010 seconds).
+Test Case '-[HandyToolsTests.VoiceMemoTests testTheClockCountsAcrossPauses]' started.
+Test Case '-[HandyToolsTests.VoiceMemoTests testTheClockCountsAcrossPauses]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.VoiceMemoTests testTheRecorderTellsTheClockWhenItOpened]' started.
+Test Case '-[HandyToolsTests.VoiceMemoTests testTheRecorderTellsTheClockWhenItOpened]' skipped (0.123 seconds).
+Test Case '-[HandyToolsTests.VoiceMemoTests testTranslationNeverOffersTheLanguageItsAlreadyIn]' started.
+Test Case '-[HandyToolsTests.VoiceMemoTests testTranslationNeverOffersTheLanguageItsAlreadyIn]' passed (0.005 seconds).
+	 Executed 4 tests, with 1 test skipped and 0 failures (0 unexpected) in 0.138 (0.139) seconds
+Test Case '-[HandyToolsTests.WorldReceiptsTests testADateThatCantBeReadStaysEmpty]' started.
+Test Case '-[HandyToolsTests.WorldReceiptsTests testADateThatCantBeReadStaysEmpty]' passed (1.767 seconds).
+Test Case '-[HandyToolsTests.WorldReceiptsTests testALockedPDFOpensWithItsPassword]' started.
+Test Case '-[HandyToolsTests.WorldReceiptsTests testALockedPDFOpensWithItsPassword]' passed (0.017 seconds).
+Test Case '-[HandyToolsTests.WorldReceiptsTests testAMissedCellStaysInItsPlace]' started.
+Test Case '-[HandyToolsTests.WorldReceiptsTests testAMissedCellStaysInItsPlace]' passed (0.049 seconds).
+Test Case '-[HandyToolsTests.WorldReceiptsTests testAReceiptInAScriptThatCantBeReadIsKeptToTypeIn]' started.
+Test Case '-[HandyToolsTests.WorldReceiptsTests testAReceiptInAScriptThatCantBeReadIsKeptToTypeIn]' passed (1.039 seconds).
+Test Case '-[HandyToolsTests.WorldReceiptsTests testARupeeSignReadAsALetterOrASevenNeverChangesTheMoney]' started.
+Test Case '-[HandyToolsTests.WorldReceiptsTests testARupeeSignReadAsALetterOrASevenNeverChangesTheMoney]' passed (0.293 seconds).
+Test Case '-[HandyToolsTests.WorldReceiptsTests testAScreenshotsClockAndTitleArentRows]' started.
+Test Case '-[HandyToolsTests.WorldReceiptsTests testAScreenshotsClockAndTitleArentRows]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.WorldReceiptsTests testATableInAScreenshotKeepsItsRowsAndLosesTheClock]' started.
+Test Case '-[HandyToolsTests.WorldReceiptsTests testATableInAScreenshotKeepsItsRowsAndLosesTheClock]' passed (0.488 seconds).
+Test Case '-[HandyToolsTests.WorldReceiptsTests testATotalItsLinesDontBearOutIsNotAddedUnseen]' started.
+Test Case '-[HandyToolsTests.WorldReceiptsTests testATotalItsLinesDontBearOutIsNotAddedUnseen]' passed (0.337 seconds).
+Test Case '-[HandyToolsTests.WorldReceiptsTests testOnePhotoGivesOneTotalWhereverItsKept]' started.
+Test Case '-[HandyToolsTests.WorldReceiptsTests testOnePhotoGivesOneTotalWhereverItsKept]' passed (15.661 seconds).
+Test Case '-[HandyToolsTests.WorldReceiptsTests testPhotosOfReceiptsFromManyCountries]' started.
+Test Case '-[HandyToolsTests.WorldReceiptsTests testPhotosOfReceiptsFromManyCountries]' passed (13.787 seconds).
+Test Case '-[HandyToolsTests.WorldReceiptsTests testReceiptsFromTwelveCountries]' started.
+Test Case '-[HandyToolsTests.WorldReceiptsTests testReceiptsFromTwelveCountries]' passed (0.301 seconds).
+Test Case '-[HandyToolsTests.WorldReceiptsTests testShrinkNeverGivesABiggerFile]' started.
+Test Case '-[HandyToolsTests.WorldReceiptsTests testShrinkNeverGivesABiggerFile]' passed (0.732 seconds).
+Test Case '-[HandyToolsTests.WorldReceiptsTests testThirtyPhotosMakeThirtyPages]' started.
+Test Case '-[HandyToolsTests.WorldReceiptsTests testThirtyPhotosMakeThirtyPages]' passed (3.656 seconds).
+	 Executed 13 tests, with 0 failures (0 unexpected) in 38.129 (38.132) seconds
+	 Executed 485 tests, with 2 tests skipped and 10 failures (2 unexpected) in 1715.882 (1716.022) seconds
+	 Executed 485 tests, with 2 tests skipped and 10 failures (2 unexpected) in 1715.882 (1716.022) seconds
+Test Case '-[HandyToolsUITests.FreshEyesUITests testAnEmptyFileSaysItsEmpty]' started.
+Test Case '-[HandyToolsUITests.FreshEyesUITests testAnEmptyFileSaysItsEmpty]' passed (10.341 seconds).
+Test Case '-[HandyToolsUITests.FreshEyesUITests testAReceiptWithoutADateIsAsked]' started.
+Test Case '-[HandyToolsUITests.FreshEyesUITests testAReceiptWithoutADateIsAsked]' passed (17.169 seconds).
+Test Case '-[HandyToolsUITests.FreshEyesUITests testOpenWithAPasswordPDF]' started.
+Test Case '-[HandyToolsUITests.FreshEyesUITests testOpenWithAPasswordPDF]' passed (17.281 seconds).
+Test Case '-[HandyToolsUITests.FreshEyesUITests testShareAPasswordPDF]' started.
+Test Case '-[HandyToolsUITests.FreshEyesUITests testShareAPasswordPDF]' passed (16.913 seconds).
+Test Case '-[HandyToolsUITests.FreshEyesUITests testThePasswordQuestionWaitsForIPhonesOwn]' started.
+Test Case '-[HandyToolsUITests.FreshEyesUITests testThePasswordQuestionWaitsForIPhonesOwn]' skipped (20.564 seconds).
+Test Case '-[HandyToolsUITests.FreshEyesUITests testWarrantyAsksForAMissingDate]' started.
+Test Case '-[HandyToolsUITests.FreshEyesUITests testWarrantyAsksForAMissingDate]' passed (8.533 seconds).
+	 Executed 6 tests, with 1 test skipped and 0 failures (0 unexpected) in 90.801 (90.815) seconds
+Test Case '-[HandyToolsUITests.KeptWorkUITests testAPDFTurnedIntoPhotosIsThereAfterBack]' started.
+Test Case '-[HandyToolsUITests.KeptWorkUITests testAPDFTurnedIntoPhotosIsThereAfterBack]' passed (19.603 seconds).
+Test Case '-[HandyToolsUITests.KeptWorkUITests testAPhotoFixedIsThereAfterBack]' started.
+Test Case '-[HandyToolsUITests.KeptWorkUITests testAPhotoFixedIsThereAfterBack]' passed (19.431 seconds).
+Test Case '-[HandyToolsUITests.KeptWorkUITests testAPhotoThatCouldntBeCheckedIsNeverCalledClean]' started.
