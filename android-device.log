@@ -1,132 +1,41 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.OldKindsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.VaultOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: numtests=1
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.OldKindsOnDeviceTest:
-INSTRUMENTATION_STATUS: test=theirPagesSayWhatTheyAre
+com.handytools.app.VaultOnDeviceTest:
+INSTRUMENTATION_STATUS: test=everyFormatOpensAfterARelaunch
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.OldKindsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.VaultOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=7
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=theirPagesSayWhatTheyAre
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.OldKindsOnDeviceTest
-INSTRUMENTATION_STATUS: current=2
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=7
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=readableFilesAreNeverCalledDamaged
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.OldKindsOnDeviceTest
-INSTRUMENTATION_STATUS: current=2
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=7
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=readableFilesAreNeverCalledDamaged
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.OldKindsOnDeviceTest
-INSTRUMENTATION_STATUS: current=3
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=7
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=oldWordAndExcelAreRead
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.OldKindsOnDeviceTest
-INSTRUMENTATION_STATUS: current=3
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=7
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=oldWordAndExcelAreRead
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.OldKindsOnDeviceTest
-INSTRUMENTATION_STATUS: current=4
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=7
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=tiffAndDngOpenAsPhotos
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.OldKindsOnDeviceTest
-INSTRUMENTATION_STATUS: current=4
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=7
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=tiffAndDngOpenAsPhotos
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ScreensSteadyOnDeviceTest
-INSTRUMENTATION_STATUS: current=5
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=7
-INSTRUMENTATION_STATUS: stream=
-com.handytools.app.ScreensSteadyOnDeviceTest:
-INSTRUMENTATION_STATUS: test=sizesStayPutDarkBiggestText
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ScreensSteadyOnDeviceTest
-INSTRUMENTATION_STATUS: current=5
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=7
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=sizesStayPutDarkBiggestText
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ScreensSteadyOnDeviceTest
-INSTRUMENTATION_STATUS: current=6
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=7
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=randomTapsNeverFreezeTheScreen
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ScreensSteadyOnDeviceTest
-INSTRUMENTATION_STATUS: current=6
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=7
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[accident held 1669 ms: BinderProxy.transactNative:-2 < BinderProxy.transact:540 < IAccessibilityManager$Stub$Proxy.removeAccessibilityInteractionConnection:687 < AccessibilityManager.removeAccessibilityInteractionConnection:1225 < ViewRootImpl$AccessibilityInteractionConnectionManager.ensureNoConnection:9448 < ViewRootImpl.dispatchDetachedFromWindow:4650 < ViewRootImpl.doDie:7691 < ViewRootImpl.die:7668 < WindowManagerGlobal.removeViewLocked:509 < WindowManagerGlobal.removeView:450 < WindowManagerImpl.removeViewImmediate:141 < ActivityThread.handleDestroyActivity:5162 < DestroyActivityItem.execute:44 < TransactionEx]>
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: 8 Vault findings (see VAULT| lines)
 	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.ScreensSteadyOnDeviceTest.randomTapsNeverFreezeTheScreen(ScreensSteadyOnDeviceTest.kt:114)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.VaultOnDeviceTest.everyFormatOpensAfterARelaunch(VaultOnDeviceTest.kt:107)
 
 INSTRUMENTATION_STATUS: stream=
-Error in randomTapsNeverFreezeTheScreen(com.handytools.app.ScreensSteadyOnDeviceTest):
-java.lang.AssertionError: expected:<[]> but was:<[accident held 1669 ms: BinderProxy.transactNative:-2 < BinderProxy.transact:540 < IAccessibilityManager$Stub$Proxy.removeAccessibilityInteractionConnection:687 < AccessibilityManager.removeAccessibilityInteractionConnection:1225 < ViewRootImpl$AccessibilityInteractionConnectionManager.ensureNoConnection:9448 < ViewRootImpl.dispatchDetachedFromWindow:4650 < ViewRootImpl.doDie:7691 < ViewRootImpl.die:7668 < WindowManagerGlobal.removeViewLocked:509 < WindowManagerGlobal.removeView:450 < WindowManagerImpl.removeViewImmediate:141 < ActivityThread.handleDestroyActivity:5162 < DestroyActivityItem.execute:44 < TransactionEx]>
+Error in everyFormatOpensAfterARelaunch(com.handytools.app.VaultOnDeviceTest):
+java.lang.AssertionError: 8 Vault findings (see VAULT| lines)
 	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.ScreensSteadyOnDeviceTest.randomTapsNeverFreezeTheScreen(ScreensSteadyOnDeviceTest.kt:114)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.VaultOnDeviceTest.everyFormatOpensAfterARelaunch(VaultOnDeviceTest.kt:107)
 
-INSTRUMENTATION_STATUS: test=randomTapsNeverFreezeTheScreen
+INSTRUMENTATION_STATUS: test=everyFormatOpensAfterARelaunch
 INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: class=com.handytools.app.ScreensSteadyOnDeviceTest
-INSTRUMENTATION_STATUS: current=7
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=7
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=sizesStayPut
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ScreensSteadyOnDeviceTest
-INSTRUMENTATION_STATUS: current=7
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=7
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=sizesStayPut
-INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 704.173
+Time: 49.377
 There was 1 failure:
-1) randomTapsNeverFreezeTheScreen(com.handytools.app.ScreensSteadyOnDeviceTest)
-java.lang.AssertionError: expected:<[]> but was:<[accident held 1669 ms: BinderProxy.transactNative:-2 < BinderProxy.transact:540 < IAccessibilityManager$Stub$Proxy.removeAccessibilityInteractionConnection:687 < AccessibilityManager.removeAccessibilityInteractionConnection:1225 < ViewRootImpl$AccessibilityInteractionConnectionManager.ensureNoConnection:9448 < ViewRootImpl.dispatchDetachedFromWindow:4650 < ViewRootImpl.doDie:7691 < ViewRootImpl.die:7668 < WindowManagerGlobal.removeViewLocked:509 < WindowManagerGlobal.removeView:450 < WindowManagerImpl.removeViewImmediate:141 < ActivityThread.handleDestroyActivity:5162 < DestroyActivityItem.execute:44 < TransactionEx]>
+1) everyFormatOpensAfterARelaunch(com.handytools.app.VaultOnDeviceTest)
+java.lang.AssertionError: 8 Vault findings (see VAULT| lines)
 	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.ScreensSteadyOnDeviceTest.randomTapsNeverFreezeTheScreen(ScreensSteadyOnDeviceTest.kt:114)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.VaultOnDeviceTest.everyFormatOpensAfterARelaunch(VaultOnDeviceTest.kt:107)
 
 FAILURES!!!
-Tests run: 7,  Failures: 1
+Tests run: 1,  Failures: 1
 
 
 INSTRUMENTATION_CODE: -1
