@@ -129,7 +129,7 @@ class Recorder(private val ctx: Context) {
     private var file: File? = null
     /** The recording as it was when the person left the app: kept, and handed on as if they had tapped Stop. */
     var onLeft: (File) -> Unit = {}
-    fun start(): Boolean = began(open() ?: return false)
+    fun start(): Boolean { val o = open() ?: return false; return began(o) }
     /** 26 Dec (bug hunt: 2-4 s freezes): the slow part, opening the microphone, on a background thread; [began] on the screen's. */
     fun open(): Pair<MediaRecorder, File>? {
         val f = File(File(ctx.cacheDir, "audio-in").apply { mkdirs() }, "rec-${System.currentTimeMillis()}.m4a")
