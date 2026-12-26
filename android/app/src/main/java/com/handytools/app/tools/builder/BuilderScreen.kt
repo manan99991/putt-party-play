@@ -1058,6 +1058,8 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
     val memeStep = remember(chain) { chain.steps.firstOrNull { it.block == Block.MEME } }
     var memeTop by remember { mutableStateOf(memeStep?.settings?.get("top").orEmpty()) }
     var memeBottom by remember { mutableStateOf(memeStep?.settings?.get("bottom").orEmpty()) }
+    /** The run waiting for the first-time sheet choice. */
+    var sheetFirst by remember { mutableStateOf<(() -> Unit)?>(null) }
     /** The tool as it runs this time: a meme step takes the words typed on this screen. */
     fun live(): Chain = if (memeStep == null) chain else chain.copy(steps = chain.steps.map { s ->
         if (s.block == Block.MEME) s.copy(settings = s.settings + mapOf("top" to memeTop, "bottom" to memeBottom)) else s })
@@ -1066,6 +1068,9 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
     fun keep(made: Payload) { scope.launch(Dispatchers.IO) { RunHistory.add(ctx, chain.name, chain.outName("").trimEnd('.'), made) } }
 
     fun go(input: Payload, from: ChainRunner.Checkpoint? = null) {
+        // The first receipt into a sheet: pick one or make Expenses.xlsx, then the run goes on by itself.
+        if (chain.steps.any { it.block == Block.ADD_TO_LIST && (it.settings["list"] ?: TextTidy.DEFAULT_LIST) == TextTidy.DEFAULT_LIST } && chain.steps.any { it.block == Block.EXPENSE_ROW } &&
+            com.handytools.app.tools.receipts.ExpenseSheet.chosen(ctx) == null && sheetFirst == null && !com.handytools.app.tools.receipts.ExpenseSheet.underTest) { sheetFirst = { go(input, from) }; return }
         busy = true; result = null; message = null; batch = emptyList(); joined = emptyList(); run.lines = emptyList(); run.point = from
         runInput = input; runTool = live(); picks = emptyMap()
         source = (input as? Payload.Pic)?.bmp
@@ -1416,7 +1421,10 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
             RunProgressLine(progress.ifEmpty { "Working…" }, busySince)
             if (run.stoppable) HSecondaryButton("Stop", Modifier.testTag("run-stop")) { run.stop() }
         }
+        sheetFirst?.let { next -> com.handytools.app.tools.receipts.SheetChooserDialog(onDismiss = { sheetFirst = null }) { f -> com.handytools.app.tools.receipts.ExpenseSheet.choose(ctx, f); sheetFirst = null; next() } }
         message?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
+        // A receipt held back for a look (26 Dec): fixed and added right here, never a dead end.
+        if (!busy) com.handytools.app.tools.receipts.ExpenseSheet.heldFor(message)?.let { h -> androidx.compose.runtime.key(message) { com.handytools.app.tools.receipts.ExpenseReviewCard(h) } }
         if (run.coming) com.handytools.app.tools.cutout.CutoutComingCard(rough = result != null || batch.isNotEmpty())
         if (!busy && run.lines.isNotEmpty()) {
             val at = run.point; val given = runInput

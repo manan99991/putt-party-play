@@ -255,7 +255,8 @@ object PaperFinds {
     }
 
     /** The expense sheet the receipts go into (the Build steps' own sheet: "Expenses yyyy-MM"). */
-    fun expenseSheet(ctx: Context): File = File(File(ctx.filesDir, "lists").also { it.mkdirs() }, TextTidy.fileName(TextTidy.DEFAULT_LIST, "List", ext = "csv"))
+    fun expenseSheet(ctx: Context): File = File(File(ctx.filesDir, "lists").also { it.mkdirs() },
+        com.handytools.app.tools.receipts.ExpenseSheet.chosen(ctx) ?: TextTidy.fileName(TextTidy.DEFAULT_LIST, "List", ext = "csv"))   // the sheet the person picked (26 Dec)
 
     /** Adds [receipts] to the expense sheet, each once. */
     fun addToSheet(ctx: Context, receipts: List<Receipt>): Added {
@@ -265,6 +266,7 @@ object PaperFinds {
         receipts.forEach { r -> sheet = TextTidy.mergedList(sheet, TextTidy.expenseRow(r.dateMs, r.merchant, r.total, r.tax)) }
         val was = if (f.exists()) TextTidy.sheetRows(f.readText()) else 0
         f.writeText(sheet)
+        com.handytools.app.tools.receipts.ExpenseSheet.mirror(ctx, f.name)     // and its Excel copy in Documents › Tenzy
         val n = TextTidy.sheetRows(sheet) - was
         return Added(f, n, receipts.size - n)
     }
