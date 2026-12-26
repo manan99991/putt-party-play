@@ -59,6 +59,9 @@ jobs:
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: "8.11.1" }
+      # 26 Dec: the same FFmpeg reader the release build bundles, so old video and WMA/AIFF/CAF are judged as people get them.
+      - name: Old-video reader (FFmpeg, LGPL; cached)
+        uses: ./.github/actions/android-ffmpeg
       - name: Build the app + its on-device tests
         working-directory: android
         run: |

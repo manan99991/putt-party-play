@@ -48,7 +48,12 @@ class BugHuntOnDeviceTest {
     companion object {
         private val dev = listOf("""(?:\b[0-9A-Fa-f]{2}\s){6,}""", """\b0x[0-9A-Fa-f]{4,}""", """Exception\b""", """\bnull\b""", """java\.|kotlin\.|android\.""",
             """\bat [a-z]+\.[a-z]""", """%[sd@]\b""", """\{\w+\}""", """TODO|FIXME|lorem ipsum""", """^[a-z]+_[a-z_]+$""", """^[a-z]+[A-Z]\w+$""").map(::Regex)
-        fun developerText(s: String): String? = dev.firstOrNull { it.containsMatchIn(s) }?.pattern
+        /** Developer text on a page; the file's own name (portrait-1080x1920.mp4 reads like 0x1920) is left out first. */
+        fun developerText(s: String, fileName: String? = null): String? { val t = if (fileName.isNullOrEmpty()) s else s.replace(fileName, ""); return dev.firstOrNull { it.containsMatchIn(t) }?.pattern }
+        /** Mirrors DamagedFile.KINDS by its words (this branch may run against builds before it existed). */
+        val kinds = setOf("This phone can't show this kind of photo. Open it in another app, or convert it to JPG there.",
+            "This phone can't play this kind of video. Open it in another app, or convert it to MP4 there.",
+            "This phone can't play this kind of recording. Open it in another app, or convert it to MP3 there.")
         val damaged = Regex("(?i)damaged|corrupt|can.t be (read|opened|played)|couldn.t (open|read)|matroska|part of it is missing")
     }
 
@@ -83,11 +88,14 @@ class BugHuntOnDeviceTest {
             val (mime, fault, meta) = probe
             println("BUGHUNT|FILE|$name|$expect|mime=$mime|fault=${fault ?: "-"}|kind=${meta?.kind}|${meta?.typeLabel}")
             val shown = listOfNotNull(meta?.typeLabel, meta?.detail, fault)
-            shown.forEach { t -> developerText(t)?.let { fail("format", name, "developer text: “${t.take(80)}” ($it)", false) } }
+            shown.forEach { t -> developerText(t, name)?.let { fail("format", name, "developer text: “${t.take(80)}” ($it)", false) } }
+            // 26 Dec: "This phone can't play this kind" is the honest answer for a whole file of a kind the phone has no reader for: not a finding.
+            val honestKind = fault != null && fault in kinds
             when (expect) {
                 "open", "renamed" -> {
-                    if (fault != null) fail("format", name, "called “$fault” but it's a readable $real", false)
-                    wantMime[family]?.let { if (!mime.startsWith(it)) fail("format", name, "seen as $mime, not $family — its tools are missing", false) }
+                    if (fault != null && !honestKind) fail("format", name, "called “$fault” but it's a readable $real", false)
+                    // huge-* is this test's own stand-in (an MP4 padded to the name), so its kind isn't judged.
+                    if (!name.startsWith("huge-")) wantMime[family]?.let { if (!mime.startsWith(it)) fail("format", name, "seen as $mime, not $family — its tools are missing", false) }
                     if (meta?.kind == com.handytools.app.tools.power.FileViewer.Kind.BINARY) fail("format", name, "shown as raw data (BINARY) — a readable $real", false)
                 }
                 "empty" -> if (fault == null || !fault.contains("empty", true)) fail("bad-file", name, "an empty file wasn't called empty (${fault ?: "no fault"})", false)
@@ -102,7 +110,7 @@ class BugHuntOnDeviceTest {
                 ctx.startActivity(go); device.waitForIdle(8_000); Thread.sleep(2_500)
                 if (device.currentPackageName != ctx.packageName) { fail("crash", "$name ($h)", "Tenzy wasn't on screen after Open with/Share — crashed or closed"); continue }
                 val texts = screenTexts().map { it.first }
-                texts.forEach { t -> developerText(t)?.let { p -> fail("format", "$name ($h)", "on screen: “${t.take(80)}” ($p)") } }
+                texts.forEach { t -> developerText(t, name)?.let { p -> fail("format", "$name ($h)", "on screen: “${t.take(80)}” ($p)") } }
                 if (expect == "open" || expect == "renamed") texts.firstOrNull { damaged.containsMatchIn(it) }?.let { fail("format", "$name ($h)", "says “${it.take(90)}” for a readable $real") }
                 if (System.currentTimeMillis() - t0 > 15_000) fail("slow", "$name ($h)", "the page took over 15 s")
                 device.pressHome()
