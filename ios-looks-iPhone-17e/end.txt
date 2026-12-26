@@ -1,72 +1,74 @@
- Any`
-    t =    43.34s         Capturing element debug description
-    t =    44.29s     Checking `Expect predicate `existsNoRetry == 1` for object "compare-original" Any`
-    t =    44.29s         Checking existence of `"compare-original" Any`
-    t =    44.35s         Capturing element debug description
-    t =    45.32s     Checking `Expect predicate `existsNoRetry == 1` for object "compare-original" Any`
-    t =    45.32s         Checking existence of `"compare-original" Any`
-    t =    45.38s         Capturing element debug description
-    t =    46.28s     Checking `Expect predicate `existsNoRetry == 1` for object "compare-original" Any`
-    t =    46.28s         Checking existence of `"compare-original" Any`
-    t =    46.34s         Capturing element debug description
-    t =    46.34s     Checking existence of `"compare-original" Any`
-    t =    46.37s Collecting debug information to assist test failure triage
-    t =    46.37s     Requesting snapshot of accessibility hierarchy for app with pid 99913
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/GigabytesUITests.swift:40: error: -[HandyToolsUITests.GigabytesUITests testFreeUpGigabytesOnARealVideo] : XCTAssertTrue failed - the original isn't beside the new copy
-    t =    46.60s Checking existence of `"compare-new" Any`
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/GigabytesUITests.swift:41: error: -[HandyToolsUITests.GigabytesUITests testFreeUpGigabytesOnARealVideo] : XCTAssertTrue failed
-    t =    49.64s Find the Target Application 'com.tenzy.toolkit'
-    t =    49.82s Added attachment named 'compare'
-    t =    49.82s Find the Target Application 'com.tenzy.toolkit'
-    t =    49.96s Tap "compare-done" Any
-    t =    49.96s     Wait for com.tenzy.toolkit to idle
-    t =    49.96s     Find the "compare-done" Any
-    t =    50.99s         Find the "compare-done" Any (retry 1)
-    t =    52.05s         Find the "compare-done" Any (retry 2)
-    t =    52.11s Requesting snapshot of accessibility hierarchy for app with pid 99913
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/GigabytesUITests.swift:43: error: -[HandyToolsUITests.GigabytesUITests testFreeUpGigabytesOnARealVideo] : Failed to tap "compare-done" Any: No matches found for first query match sequence: `Descendants matching type Any` -> `Elements matching predicate '"compare-done" IN identifiers'`, given input App element pid: 99913
-    t =    52.16s Tear Down
-Test Case '-[HandyToolsUITests.GigabytesUITests testFreeUpGigabytesOnARealVideo]' failed (52.530 seconds).
+eclaim-before-after" Any`
+    t =   135.75s         Capturing element debug description
+    t =   136.71s     Checking `Expect predicate `existsNoRetry == 1` for object "reclaim-before-after" Any`
+    t =   136.72s         Checking existence of `"reclaim-before-after" Any`
+    t =   136.77s         Capturing element debug description
+    t =   137.73s     Checking `Expect predicate `existsNoRetry == 1` for object "reclaim-before-after" Any`
+    t =   137.73s         Checking existence of `"reclaim-before-after" Any`
+    t =   137.78s         Capturing element debug description
+    t =   138.74s     Checking `Expect predicate `existsNoRetry == 1` for object "reclaim-before-after" Any`
+    t =   138.74s         Checking existence of `"reclaim-before-after" Any`
+    t =   138.79s         Capturing element debug description
+    t =   139.75s     Checking `Expect predicate `existsNoRetry == 1` for object "reclaim-before-after" Any`
+    t =   139.75s         Checking existence of `"reclaim-before-after" Any`
+    t =   139.80s         Capturing element debug description
+    t =   140.71s     Checking `Expect predicate `existsNoRetry == 1` for object "reclaim-before-after" Any`
+    t =   140.71s         Checking existence of `"reclaim-before-after" Any`
+    t =   140.76s         Capturing element debug description
+    t =   140.76s     Checking existence of `"reclaim-before-after" Any`
+    t =   140.79s Collecting debug information to assist test failure triage
+    t =   140.79s     Requesting snapshot of accessibility hierarchy for app with pid 12108
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/GigabytesUITests.swift:67: error: -[HandyToolsUITests.GigabytesUITests testFreeUpGigabytesOnARealVideo] : XCTAssertTrue failed - free space before and after isn't shown
+    t =   140.82s Checking existence of `"reclaim-honest" Any`
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/GigabytesUITests.swift:68: error: -[HandyToolsUITests.GigabytesUITests testFreeUpGigabytesOnARealVideo] : XCTAssertTrue failed - the Recently Deleted line is missing
+    t =   140.85s Find the Target Application 'com.tenzy.toolkit'
+    t =   140.98s Added attachment named 'done'
+    t =   140.98s Find the Target Application 'com.tenzy.toolkit'
+    t =   141.11s Tear Down
+Test Case '-[HandyToolsUITests.GigabytesUITests testFreeUpGigabytesOnARealVideo]' failed (141.680 seconds).
 Test Case '-[HandyToolsUITests.GigabytesUITests testMostLovedStartsWithTheThreeDefaults]' started.
-    t =     0.00s Start Test at 2026-12-25 18:34:08.207
+    t =     0.00s Start Test at 2026-12-25 18:59:33.027
     t =     0.02s Set Up
     t =     0.03s Checking existence of `Alert (First Match)`
-    t =     0.05s Open com.tenzy.toolkit
-    t =     0.05s     Launch com.tenzy.toolkit
-    t =     0.05s         Terminate com.tenzy.toolkit:99913
-2026-12-25 18:34:09.347 xcodebuild[99874:2290722] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-25 18:34:09.347 xcodebuild[99874:2290722] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     1.56s         Setting up automation session
-    t =     3.53s         Wait for com.tenzy.toolkit to idle
-    t =     5.52s Waiting 60.0s for "home-browse" Any to exist
-    t =     6.58s     Checking `Expect predicate `existsNoRetry == 1` for object "home-browse" Any`
-    t =     6.58s         Checking existence of `"home-browse" Any`
-    t =     6.71s Waiting 5.0s for "Audio to transcript" StaticText to exist
-    t =     7.77s     Checking `Expect predicate `existsNoRetry == 1` for object "Audio to transcript" StaticText`
-    t =     7.77s         Checking existence of `"Audio to transcript" StaticText`
-    t =     7.82s Waiting 5.0s for "Free up gigabytes" StaticText to exist
-    t =     8.88s     Checking `Expect predicate `existsNoRetry == 1` for object "Free up gigabytes" StaticText`
-    t =     8.89s         Checking existence of `"Free up gigabytes" StaticText`
-    t =     8.93s Waiting 5.0s for "Contacts clean-up" StaticText to exist
-    t =     9.99s     Checking `Expect predicate `existsNoRetry == 1` for object "Contacts clean-up" StaticText`
-    t =    10.00s         Checking existence of `"Contacts clean-up" StaticText`
-    t =    10.03s Find the Target Application 'com.tenzy.toolkit'
-    t =    10.17s Added attachment named 'home'
-    t =    10.17s Find the Target Application 'com.tenzy.toolkit'
-    t =    10.29s Tear Down
-Test Case '-[HandyToolsUITests.GigabytesUITests testMostLovedStartsWithTheThreeDefaults]' passed (10.537 seconds).
-Test Suite 'GigabytesUITests' failed at 2026-12-25 18:34:18.745.
-	 Executed 3 tests, with 3 failures (0 unexpected) in 73.994 (73.998) seconds
-Test Suite 'HandyToolsUITests.xctest' failed at 2026-12-25 18:34:18.745.
-	 Executed 3 tests, with 3 failures (0 unexpected) in 73.994 (73.999) seconds
-Test Suite 'Selected tests' failed at 2026-12-25 18:34:18.746.
-	 Executed 3 tests, with 3 failures (0 unexpected) in 73.994 (74.000) seconds
-2026-12-25 18:34:32.494 xcodebuild[99874:2290722] [MT] IDETestOperationsObserverDebug: 96.654 elapsed -- Testing started completed.
-2026-12-25 18:34:32.494 xcodebuild[99874:2290722] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-25 18:34:32.494 xcodebuild[99874:2290722] [MT] IDETestOperationsObserverDebug: 96.654 sec, +96.654 sec -- end
+    t =     0.04s Find the Alert (First Match)
+DIAG| alerts: left over from before: Allow “Tenzy” to delete 5 items?
+    t =     0.05s Checking existence of `Button (First Match)`
+    t =     0.08s Open com.tenzy.toolkit
+    t =     0.08s     Launch com.tenzy.toolkit
+    t =     0.08s         Terminate com.tenzy.toolkit:12108
+2026-12-25 18:59:34.193 xcodebuild[12072:2364496] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-25 18:59:34.194 xcodebuild[12072:2364496] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.38s         Setting up automation session
+    t =     3.40s         Wait for com.tenzy.toolkit to idle
+    t =     5.42s Waiting 60.0s for "home-browse" Any to exist
+    t =     6.48s     Checking `Expect predicate `existsNoRetry == 1` for object "home-browse" Any`
+    t =     6.48s         Checking existence of `"home-browse" Any`
+    t =     6.62s Waiting 5.0s for "Audio to transcript" StaticText to exist
+    t =     7.68s     Checking `Expect predicate `existsNoRetry == 1` for object "Audio to transcript" StaticText`
+    t =     7.69s         Checking existence of `"Audio to transcript" StaticText`
+    t =     7.74s Waiting 5.0s for "Free up gigabytes" StaticText to exist
+    t =     8.80s     Checking `Expect predicate `existsNoRetry == 1` for object "Free up gigabytes" StaticText`
+    t =     8.80s         Checking existence of `"Free up gigabytes" StaticText`
+    t =     8.84s Waiting 5.0s for "Contacts clean-up" StaticText to exist
+    t =     9.92s     Checking `Expect predicate `existsNoRetry == 1` for object "Contacts clean-up" StaticText`
+    t =     9.92s         Checking existence of `"Contacts clean-up" StaticText`
+    t =     9.96s Find the Target Application 'com.tenzy.toolkit'
+    t =    10.09s Added attachment named 'home'
+    t =    10.09s Find the Target Application 'com.tenzy.toolkit'
+    t =    10.21s Tear Down
+Test Case '-[HandyToolsUITests.GigabytesUITests testMostLovedStartsWithTheThreeDefaults]' passed (10.439 seconds).
+Test Suite 'GigabytesUITests' failed at 2026-12-25 18:59:43.465.
+	 Executed 3 tests, with 3 failures (0 unexpected) in 163.246 (163.250) seconds
+Test Suite 'HandyToolsUITests.xctest' failed at 2026-12-25 18:59:43.471.
+	 Executed 3 tests, with 3 failures (0 unexpected) in 163.246 (163.256) seconds
+Test Suite 'Selected tests' failed at 2026-12-25 18:59:43.471.
+	 Executed 3 tests, with 3 failures (0 unexpected) in 163.246 (163.257) seconds
+2026-12-25 18:59:57.216 xcodebuild[12072:2364496] [MT] IDETestOperationsObserverDebug: 186.122 elapsed -- Testing started completed.
+2026-12-25 18:59:57.216 xcodebuild[12072:2364496] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-25 18:59:57.216 xcodebuild[12072:2364496] [MT] IDETestOperationsObserverDebug: 186.122 sec, +186.122 sec -- end
 
 Test session results, code coverage, and logs:
-	/Users/mananshah/Library/Developer/Xcode/DerivedData/HandyTools-efvmbhzjmyugaahemkjhwllkohzu/Logs/Test/Test-HandyTools-2026.12.25_18-32-55--0600.xcresult
+	/Users/mananshah/Library/Developer/Xcode/DerivedData/HandyTools-hjqfytejsvtxrudbkmbgovfqtbin/Logs/Test/Test-HandyTools-2026.12.25_18-56-50--0600.xcresult
 
 Failing tests:
 	GigabytesUITests.testFreeUpGigabytesOnARealVideo()
