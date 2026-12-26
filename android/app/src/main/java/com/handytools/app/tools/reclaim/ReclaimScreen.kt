@@ -130,6 +130,16 @@ fun ReclaimScreen() {
         }
     }
     val perm = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { scan() }
+    // Files too: big videos and photos from Downloads, Documents or any folder, through Android's own picker, in the same batch.
+    val pickFiles = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
+        scope.launch {
+            val add = withContext(Dispatchers.IO) { uris.mapNotNull { ReclaimFiles.item(ctx, it) } }.filter { a -> found.none { it.first.uri == a.first.uri } }
+            if (add.isEmpty()) { if (uris.isNotEmpty()) note = I18n.t("Only videos and JPEG photos can be made smaller here."); return@launch }
+            val all = ReclaimRun.order(found + add) { it.first.bytes }
+            found.clear(); found.addAll(all); picked.addAll(add.map { it.first.uri })
+            stage = "picking"
+        }
+    }
     fun askAndScan() {
         val p = if (Build.VERSION.SDK_INT >= 33) arrayOf(Manifest.permission.READ_MEDIA_IMAGES, Manifest.permission.READ_MEDIA_VIDEO)
                 else arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE)
@@ -146,8 +156,21 @@ fun ReclaimScreen() {
     }
 
     fun keep() {
+        val all = s.made.filter { it.first.keepNew && it.first.item.uri.toString() !in s.kept }
+        // Files picked from Downloads/Documents: the copy takes the file's place, the original goes to Tenzy's Recently deleted.
+        val files = all.filter { ReclaimFiles.isFile(it.first.item.uri) }
+        val chosen = all - files.toSet()
+        if (files.isNotEmpty()) scope.launch {
+            val done = withContext(Dispatchers.IO) { files.filter { ReclaimFiles.keep(ctx, it.first) } }
+            val ids = done.map { it.first.item.uri.toString() }
+            s.kept.addAll(ids); reclaimed += done.sumOf { it.first.saving }
+            ReclaimRun.update(ctx) { it.copy(kept = (it.kept + ids).distinct()) }
+            freeNow = ReclaimRun.freeBytes(ctx)
+            if (done.size < files.size) note = I18n.t("Some files couldn't be replaced, so they were left as they were.")
+            if (chosen.isEmpty() && !s.running && s.made.none { it.first.keepNew && it.first.item.uri.toString() !in s.kept }) { ReclaimRun.clear(ctx); stage = "done" }
+        }
+        if (chosen.isEmpty()) return
         if (Build.VERSION.SDK_INT < 30) { note = I18n.t("Keeping smaller copies needs Android 11 or newer."); return }
-        val chosen = s.made.filter { it.first.keepNew && it.first.item.uri.toString() !in s.kept }
         scope.launch {
             val saved = withContext(Dispatchers.IO) { chosen.filter { ShrinkEngine.saveCopy(ctx, it.first, it.second) != null } }
             if (saved.isEmpty()) { note = I18n.t("Photos didn't take the new copies, so nothing changed. Try again."); return@launch }
@@ -178,6 +201,7 @@ fun ReclaimScreen() {
                     }
                 }
                 HPrimaryButton(I18n.t("Find the biggest photos & videos"), Modifier.fillMaxWidth().testTag("reclaim-find")) { askAndScan() }
+                HSecondaryButton(I18n.t("Add files from Downloads or Documents"), Modifier.fillMaxWidth().testTag("reclaim-add-files")) { pickFiles.launch(arrayOf("video/*", "image/jpeg")) }
             }
             "picking" -> {
                 if (found.isEmpty()) {
@@ -201,10 +225,11 @@ fun ReclaimScreen() {
                             Spacer(Modifier.width(10.dp))
                             Column {
                                 Text(ShrinkEngine.human(it.bytes), fontWeight = FontWeight.SemiBold)
-                                Text((if (pair.second) I18n.t("Video") else I18n.t("Photo")) + " · " + it.name, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, maxLines = 1)
+                                Text((if (ReclaimFiles.isFile(it.uri)) I18n.t("File") else if (pair.second) I18n.t("Video") else I18n.t("Photo")) + " · " + it.name, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, maxLines = 1)
                             }
                         }
                     }
+                    HSecondaryButton(I18n.t("Add files from Downloads or Documents"), Modifier.fillMaxWidth().testTag("reclaim-add-files")) { pickFiles.launch(arrayOf("video/*", "image/jpeg")) }
                     HPrimaryButton("${I18n.t("Shrink")} ${picked.size}", Modifier.fillMaxWidth().testTag("reclaim-run"), enabled = picked.isNotEmpty()) { run() }
                 }
             }
