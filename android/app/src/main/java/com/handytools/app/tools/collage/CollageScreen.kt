@@ -106,7 +106,7 @@ fun CollageScreen() {
     fun changed() { result = null; resultBmp = null; version++ }
 
     val picker = com.handytools.app.ui.rememberTenzyPicker(12) { uris: List<Uri> ->
-        if (uris.isEmpty()) return@rememberLauncherForActivityResult
+        if (uris.isEmpty()) return@rememberTenzyPicker
         loading = true; note = null
         scope.launch {
             val imgs = withContext(Dispatchers.IO) { uris.take(12).mapNotNull { SafeBitmap.decode(ctx, it, 1600) } }

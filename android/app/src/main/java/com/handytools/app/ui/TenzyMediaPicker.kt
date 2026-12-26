@@ -146,7 +146,7 @@ fun rememberTenzyPicker(max: Int = 100, kind: com.handytools.app.tools.power.Pho
     // The phone's own picker: only when photo access is refused.
     val system = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(max.coerceAtLeast(2))) { onPicked(it) }
     val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
-        val r = request ?: return@rememberLauncherForActivityResult
+        val r = request ?: return@rememberTenzyPicker
         if (hasMedia(ctx)) showing = r else system.launch(r)
     }
     showing?.let { r ->

@@ -214,7 +214,7 @@ fun MediaToolScreen() {
     val photoPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { u -> if (u != null) loadPhoto(u) }
     val openRoute = com.handytools.app.LocalOpenTool.current
     val videoPicker = com.handytools.app.ui.rememberTenzyPicker(10) { list ->
-        if (list.size == 1 && LegacyVideo.sendIfOld(ctx, list[0], openRoute)) return@rememberLauncherForActivityResult
+        if (list.size == 1 && LegacyVideo.sendIfOld(ctx, list[0], openRoute)) return@rememberTenzyPicker
         if (list.isNotEmpty()) {
             loadVideo(list.first())
             queue.clear(); queue.addAll(list.drop(1)); batchRun = false; batchIdx = 1; batchTotal = list.size

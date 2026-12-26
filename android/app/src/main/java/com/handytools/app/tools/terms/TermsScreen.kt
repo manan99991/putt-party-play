@@ -96,7 +96,7 @@ fun TermsScreen() {
         }
     }
     val shots = com.handytools.app.ui.rememberTenzyPicker(10) { uris: List<Uri> ->
-        if (uris.isEmpty()) return@rememberLauncherForActivityResult
+        if (uris.isEmpty()) return@rememberTenzyPicker
         busy = true; stage = "Reading the screenshots…"
         scope.launch {
             val all = withContext(Dispatchers.IO) {
