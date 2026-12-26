@@ -1,60 +1,60 @@
-Test Case '-[HandyToolsTests.MeetingDigestTests testFillerAndSmallTalkNeverBecomeAPoint]' passed (0.012 seconds).
-Test Case '-[HandyToolsTests.MeetingDigestTests testOnlyRealCommitmentsBecomeToDos]' started.
-Test Case '-[HandyToolsTests.MeetingDigestTests testOnlyRealCommitmentsBecomeToDos]' passed (0.013 seconds).
-Test Case '-[HandyToolsTests.MeetingDigestTests testPartsFitTheModel]' started.
-Test Case '-[HandyToolsTests.MeetingDigestTests testPartsFitTheModel]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.MeetingDigestTests testReadingTheModelsNotes]' started.
-Test Case '-[HandyToolsTests.MeetingDigestTests testReadingTheModelsNotes]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.MeetingDigestTests testTheEmailIsCrisp]' started.
-Test Case '-[HandyToolsTests.MeetingDigestTests testTheEmailIsCrisp]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.MeetingDigestTests testTheNarratorReadsWordsNotSymbols]' started.
-Test Case '-[HandyToolsTests.MeetingDigestTests testTheNarratorReadsWordsNotSymbols]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.MeetingDigestTests testTheSameTaskTwiceIsKeptOnce]' started.
-Test Case '-[HandyToolsTests.MeetingDigestTests testTheSameTaskTwiceIsKeptOnce]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.MeetingRemindersTests testWhoAndWhenComeWithEachToDo]' started.
-Test Case '-[HandyToolsTests.MeetingRemindersTests testWhoAndWhenComeWithEachToDo]' passed (0.010 seconds).
-Test Case '-[HandyToolsTests.MemeWriterTests testCopiedPlaceholdersAreRejected]' started.
-Test Case '-[HandyToolsTests.MemeWriterTests testCopiedPlaceholdersAreRejected]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.MemeWriterTests testReadyMemesFitThePhoto]' started.
-Test Case '-[HandyToolsTests.MemeWriterTests testReadyMemesFitThePhoto]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.MemoryKindsTests testKindsFindTheRightPhotos]' started.
-Test Case '-[HandyToolsTests.MemoryKindsTests testKindsFindTheRightPhotos]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.MemoryKindsTests testOnlyValueQuestionsGetAnAnswerLine]' started.
-Test Case '-[HandyToolsTests.MemoryKindsTests testOnlyValueQuestionsGetAnAnswerLine]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.MemoryKindsTests testWholeWordsOnly]' started.
-Test Case '-[HandyToolsTests.MemoryKindsTests testWholeWordsOnly]' passed (0.009 seconds).
-Test Case '-[HandyToolsTests.MemoryLabelTests testSeaIsNotSeat]' started.
-Test Case '-[HandyToolsTests.MemoryLabelTests testSeaIsNotSeat]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.MenuAITests testParsesTheModelsLines]' started.
-Test Case '-[HandyToolsTests.MenuAITests testParsesTheModelsLines]' passed (0.740 seconds).
-Test Case '-[HandyToolsTests.MenuAITests testUsuallyTurnsFitsIntoAsk]' started.
-Test Case '-[HandyToolsTests.MenuAITests testUsuallyTurnsFitsIntoAsk]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.MenuBoardTests testANumberInADishNameIsNotItsPrice]' started.
-Test Case '-[HandyToolsTests.MenuBoardTests testANumberInADishNameIsNotItsPrice]' passed (0.180 seconds).
-Test Case '-[HandyToolsTests.MenuBoardTests testASlopedMenuBoardReadsEveryDishAndItsPrice]' started.
-Test Case '-[HandyToolsTests.MenuBoardTests testASlopedMenuBoardReadsEveryDishAndItsPrice]' passed (0.059 seconds).
-Test Case '-[HandyToolsTests.MenuBoardTests testASteakhouseMenuKeepsEachDishWithItsOwnPriceAndWords]' started.
-Test Case '-[HandyToolsTests.MenuBoardTests testASteakhouseMenuKeepsEachDishWithItsOwnPriceAndWords]' passed (0.037 seconds).
-Test Case '-[HandyToolsTests.MenuBoardTests testBilingualDishCardsReadOneDishEach]' started.
-Test Case '-[HandyToolsTests.MenuBoardTests testBilingualDishCardsReadOneDishEach]' passed (0.033 seconds).
-Test Case '-[HandyToolsTests.MenuBoardTests testCommonPriceMisreadsAreFixed]' started.
-Test Case '-[HandyToolsTests.MenuBoardTests testCommonPriceMisreadsAreFixed]' passed (0.017 seconds).
-Test Case '-[HandyToolsTests.MenuBoardTests testEveryChineseDishHasAnEnglishName]' started.
-Test Case '-[HandyToolsTests.MenuBoardTests testEveryChineseDishHasAnEnglishName]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.MenuBoardTests testManansMenuBoardAndSteakhouse]' started.
-Test Case '-[HandyToolsTests.MenuBoardTests testManansMenuBoardAndSteakhouse]' skipped (0.007 seconds).
-Test Case '-[HandyToolsTests.MenuBoardTests testMisreadMenuWordsAreFixedAndRealWordsLeftAlone]' started.
-Test Case '-[HandyToolsTests.MenuBoardTests testMisreadMenuWordsAreFixedAndRealWordsLeftAlone]' passed (0.006 seconds).
-Test Case '-[HandyToolsTests.MenuBoardTests testSectionsAndNotesOnABoard]' started.
-Test Case '-[HandyToolsTests.MenuBoardTests testSectionsAndNotesOnABoard]' passed (0.006 seconds).
-Test Case '-[HandyToolsTests.MicCheckTests testInterrupted]' started.
-Test Case '-[HandyToolsTests.MicCheckTests testInterrupted]' skipped (0.131 seconds).
-Test Case '-[HandyToolsTests.MicCheckTests testRefused]' started.
-Test Case '-[HandyToolsTests.MicCheckTests testRefused]' passed (0.116 seconds).
-Test Case '-[HandyToolsTests.MicCheckTests testSilentInputIsSaid]' started.
-Test Case '-[HandyToolsTests.MicCheckTests testSilentInputIsSaid]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.MobiHuffTests testDamagedTablesAreRefused]' started.
-Test Case '-[HandyToolsTests.MobiHuffTests testDamagedTablesAreRefused]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.MobiHuffTests testDictionaryCompressedTextUnpacks]' started.
-Test Case '-[HandyToolsTests.MobiHuffTests testDictionaryCompressedTextUnpacks]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.MomentPickTests testTwelveFilmsTheBestMomentIsTheRightOne]' started.
+Test Case '-[HandyToolsTests.ReceiptFixTests testAddingSaysTheRowAndNeverAddsTheSameReceiptTwice]' started.
+Test Case '-[HandyToolsTests.ReceiptFixTests testAddingSaysTheRowAndNeverAddsTheSameReceiptTwice]' passed (0.065 seconds).
+Test Case '-[HandyToolsTests.ReceiptFixTests testAQuantityLineUnderAnItemSetsItsQuantityAndAmount]' started.
+Test Case '-[HandyToolsTests.ReceiptFixTests testAQuantityLineUnderAnItemSetsItsQuantityAndAmount]' passed (0.014 seconds).
+Test Case '-[HandyToolsTests.ReceiptFixTests testAtPrices]' started.
+Test Case '-[HandyToolsTests.ReceiptFixTests testAtPrices]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.ReceiptFixTests testItemCodesBarcodesAndTaxFlagsAreNotPartOfTheName]' started.
+Test Case '-[HandyToolsTests.ReceiptFixTests testItemCodesBarcodesAndTaxFlagsAreNotPartOfTheName]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.ReceiptFixTests testJunkAfterAPriceIsTakenOffAndTheCentCompleted]' started.
+Test Case '-[HandyToolsTests.ReceiptFixTests testJunkAfterAPriceIsTakenOffAndTheCentCompleted]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.ReceiptFixTests testLinesWithoutAPriceKeepEveryDigit]' started.
+Test Case '-[HandyToolsTests.ReceiptFixTests testLinesWithoutAPriceKeepEveryDigit]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.ReceiptFixTests testMismatchSaysWhenTheSubtotalBacksThePrintedTotal]' started.
+Test Case '-[HandyToolsTests.ReceiptFixTests testMismatchSaysWhenTheSubtotalBacksThePrintedTotal]' passed (0.037 seconds).
+Test Case '-[HandyToolsTests.ReceiptFixTests testOnePricePerLineIsThePriceOfOneWhenOnlyThatAddsUp]' started.
+Test Case '-[HandyToolsTests.ReceiptFixTests testOnePricePerLineIsThePriceOfOneWhenOnlyThatAddsUp]' passed (0.033 seconds).
+Test Case '-[HandyToolsTests.ReceiptFixTests testOurReceiptPhotos]' started.
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/ReceiptFixTests.swift:129: error: -[HandyToolsTests.ReceiptFixTests testOurReceiptPhotos] : XCTAssertEqual failed: ("["exp_fuel: should be ready at 35.84, got 35.84 held: The items add up to 3199.00, but the total says 35.84.", "exp_grocery: should be ready at 22.52, got 22.52 held: The items add up to 18.59, but the subtotal says 21.88. Check the lines below against the photo."]") is not equal to ("[]")
+Test Case '-[HandyToolsTests.ReceiptFixTests testOurReceiptPhotos]' failed (13.864 seconds).
+Test Case '-[HandyToolsTests.ReceiptFixTests testTheOwnersReceiptIsHeldForALookWithBothNumbers]' started.
+2026-12-25 23:56:28.570356-0600 HandyTools[21880:3184783] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
+2026-12-25 23:56:28.570987-0600 HandyTools[21880:3184783] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
+Test Case '-[HandyToolsTests.ReceiptFixTests testTheOwnersReceiptIsHeldForALookWithBothNumbers]' passed (2.246 seconds).
+Test Case '-[HandyToolsTests.ReceiptFixTests testThePlaceIsSaidTheWayFilesShowsIt]' started.
+Test Case '-[HandyToolsTests.ReceiptFixTests testThePlaceIsSaidTheWayFilesShowsIt]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.ReceiptOffersTests testReceiptWordsAreSeenInEveryLanguage]' started.
+Test Case '-[HandyToolsTests.ReceiptOffersTests testReceiptWordsAreSeenInEveryLanguage]' passed (0.023 seconds).
+Test Case '-[HandyToolsTests.ReceiptSweepTests testAddedOrSkippedNeverComesBack]' started.
+Test Case '-[HandyToolsTests.ReceiptSweepTests testAddedOrSkippedNeverComesBack]' passed (0.170 seconds).
+Test Case '-[HandyToolsTests.ReceiptSweepTests testADeadlineAnswersWhateverHangs]' started.
+Test Case '-[HandyToolsTests.ReceiptSweepTests testADeadlineAnswersWhateverHangs]' passed (5.026 seconds).
+Test Case '-[HandyToolsTests.ReceiptSweepTests testAReaderThatNeverAnswersIsLeftBehind]' started.
+Test Case '-[HandyToolsTests.ReceiptSweepTests testAReaderThatNeverAnswersIsLeftBehind]' passed (25.660 seconds).
+Test Case '-[HandyToolsTests.ReceiptSweepTests testASecondReadingUnderAnotherNameIsNotAddedAgain]' started.
+Test Case '-[HandyToolsTests.ReceiptSweepTests testASecondReadingUnderAnotherNameIsNotAddedAgain]' passed (0.009 seconds).
+Test Case '-[HandyToolsTests.ReceiptSweepTests testATaxThatCantBeRightIsHeldBack]' started.
+Test Case '-[HandyToolsTests.ReceiptSweepTests testATaxThatCantBeRightIsHeldBack]' passed (0.005 seconds).
+Test Case '-[HandyToolsTests.ReceiptSweepTests testAWindowNeverLosesAnOlderReceipt]' started.
+Test Case '-[HandyToolsTests.ReceiptSweepTests testAWindowNeverLosesAnOlderReceipt]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.ReceiptSweepTests testDifferentReceiptsAreNotCalledTheSame]' started.
+Test Case '-[HandyToolsTests.ReceiptSweepTests testDifferentReceiptsAreNotCalledTheSame]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.ReceiptSweepTests testHisSheetHoldsOneReceiptNotThree]' started.
+Test Case '-[HandyToolsTests.ReceiptSweepTests testHisSheetHoldsOneReceiptNotThree]' passed (0.050 seconds).
+Test Case '-[HandyToolsTests.ReceiptSweepTests testNoAutorunSaysTodayOfThingsThatWait]' started.
+Test Case '-[HandyToolsTests.ReceiptSweepTests testNoAutorunSaysTodayOfThingsThatWait]' passed (0.081 seconds).
+Test Case '-[HandyToolsTests.ReceiptSweepTests testStopEndsItAtOnce]' started.
+Test Case '-[HandyToolsTests.ReceiptSweepTests testStopEndsItAtOnce]' passed (2.003 seconds).
+Test Case '-[HandyToolsTests.ReceiptSweepTests testTheSecondRunIsInstant]' started.
+2026-12-25 23:57:04.557130-0600 HandyTools[21880:3185875] [Context] [PREFLIGHTING] context 0x144f67000: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6010 "Timed out waiting for model to be loaded." UserInfo={NSDescription=Timed out waiting for model to be loaded.}
+2026-12-25 23:57:04.693402-0600 HandyTools[21880:3186104] [Context] [PREFLIGHTING] context 0x144f67000: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6010 "Timed out waiting for model to be loaded." UserInfo={NSDescription=Timed out waiting for model to be loaded.}
+2026-12-25 23:57:04.867409-0600 HandyTools[21880:3185889] [Context] [PREFLIGHTING] context 0x144f67000: failed to preflight IIEModel, error: Error Domain=MRCErrorDomain Code=-6010 "Timed out waiting for model to be loaded." UserInfo={NSDescription=Timed out waiting for model to be loaded.}
+2026-12-25 23:57:04.867608-0600 HandyTools[21880:3185883] [Context] [PREFLIGHTING] context 0x144f67000: failed to preflight IIEModel, error: Error Domain=MRCErrorDomain Code=-6010 "Timed out waiting for model to be loaded." UserInfo={NSDescription=Timed out waiting for model to be loaded.}
+2026-12-25 23:57:04.867859-0600 HandyTools[21880:3185881] [Context] [PREFLIGHTING] context 0x144f67000: failed to preflight IIEModel, error: Error Domain=MRCErrorDomain Code=-6010 "Timed out waiting for model to be loaded." UserInfo={NSDescription=Timed out waiting for model to be loaded.}
+2026-12-25 23:57:05.289735-0600 HandyTools[21880:3186121] [Context] [PREFLIGHTING] context 0x144f67000: failed to preflight IIEModel, error: Error Domain=MRCErrorDomain Code=-6010 "Timed out waiting for model to be loaded." UserInfo={NSDescription=Timed out waiting for model to be loaded.}
+Test Case '-[HandyToolsTests.ReceiptSweepTests testTheSecondRunIsInstant]' passed (18.569 seconds).
+Test Case '-[HandyToolsTests.ReceiptSweepTests testTwentyFivePhotosOnThePhoneInTenSeconds]' started.
+Test Case '-[HandyToolsTests.ReceiptSweepTests testTwentyFivePhotosOnThePhoneInTenSeconds]' passed (7.092 seconds).
+Test Case '-[HandyToolsTests.ReceiptSweepTests testWhenEveryPhotoIsInICloudAndNoneCome]' started.
+Test Case '-[HandyToolsTests.ReceiptSweepTests testWhenEveryPhotoIsInICloudAndNoneCome]' passed (26.044 seconds).
+Test Case '-[HandyToolsTests.ReceiptSweepTests testWhenICloudNeverAnswersTheOnesOnThePhoneStillComeFirst]' started.

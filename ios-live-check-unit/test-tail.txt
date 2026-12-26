@@ -1,40 +1,40 @@
-2026-12-25 23:47:52.165240-0600 HandyTools[21880:3164723] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-25 23:47:52.253753-0600 HandyTools[21880:3164724] [default] CSU exception: Failed to create espresso context.
-2026-12-25 23:47:52.254519-0600 HandyTools[21880:3152629] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-25 23:47:52.254562-0600 HandyTools[21880:3152629] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-25 23:47:52.342332-0600 HandyTools[21880:3164724] [default] CSU exception: Failed to create espresso context.
-2026-12-25 23:47:52.343137-0600 HandyTools[21880:3152631] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-25 23:47:52.343176-0600 HandyTools[21880:3152631] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-25 23:47:52.435658-0600 HandyTools[21880:3152631] [default] CSU exception: Failed to create espresso context.
-2026-12-25 23:47:52.436379-0600 HandyTools[21880:3164725] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-25 23:47:52.436423-0600 HandyTools[21880:3164725] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-25 23:47:52.533673-0600 HandyTools[21880:3164721] [default] CSU exception: Failed to create espresso context.
-2026-12-25 23:47:52.534410-0600 HandyTools[21880:3164724] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-25 23:47:52.534447-0600 HandyTools[21880:3164724] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-25 23:47:52.629556-0600 HandyTools[21880:3164724] [default] CSU exception: Failed to create espresso context.
-2026-12-25 23:47:52.630325-0600 HandyTools[21880:3164901] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-25 23:47:52.630372-0600 HandyTools[21880:3164901] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-25 23:47:52.729813-0600 HandyTools[21880:3164901] [default] CSU exception: Failed to create espresso context.
-2026-12-25 23:47:52.730625-0600 HandyTools[21880:3152629] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-25 23:47:52.730672-0600 HandyTools[21880:3152629] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-25 23:47:52.829529-0600 HandyTools[21880:3164723] [default] CSU exception: Failed to create espresso context.
-2026-12-25 23:47:52.830395-0600 HandyTools[21880:3164723] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-25 23:47:52.830427-0600 HandyTools[21880:3164723] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-25 23:47:52.929748-0600 HandyTools[21880:3164723] [default] CSU exception: Failed to create espresso context.
-2026-12-25 23:47:52.930661-0600 HandyTools[21880:3152630] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-25 23:47:52.930709-0600 HandyTools[21880:3152630] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-25 23:47:53.028373-0600 HandyTools[21880:3152630] [default] CSU exception: Failed to create espresso context.
-DIAG| moments mom-kick_noface.mp4: best 1.68s Loudest moment · Most action of 1
-PROOF| moments HIT  mom-kick_noface.mp4: best 1.68s "Loudest moment · Most action" (truth [1.2, 1.9]) others []
-2026-12-25 23:47:53.034523-0600 HandyTools[21880:3164725] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-25 23:47:53.034572-0600 HandyTools[21880:3164725] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-25 23:47:53.049907-0600 HandyTools[21880:3164725] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-25 23:47:53.049955-0600 HandyTools[21880:3164725] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-25 23:47:53.049992-0600 HandyTools[21880:3164725] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-25 23:47:53.050018-0600 HandyTools[21880:3164725] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-25 23:47:53.054234-0600 HandyTools[21880:3164725] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 23:47:53.054273-0600 HandyTools[21880:3164725] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 23:47:53.057116-0600 HandyTools[21880:3164725] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 23:47:53.057165-0600 HandyTools[21880:3164725] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 23:47:53.057920-0600 HandyTools[21880:3164725] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 23:47:53.057950-0600 HandyTools[21880:3164725] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 23:57:04.693402-0600 HandyTools[21880:3186104] [Context] [PREFLIGHTING] context 0x144f67000: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6010 "Timed out waiting for model to be loaded." UserInfo={NSDescription=Timed out waiting for model to be loaded.}
+2026-12-25 23:57:04.866369-0600 HandyTools[21880:3185889] [IIE] Timed out waiting for model to be loaded.
+2026-12-25 23:57:04.866370-0600 HandyTools[21880:3185883] [IIE] Timed out waiting for model to be loaded.
+2026-12-25 23:57:04.866389-0600 HandyTools[21880:3185881] [IIE] Timed out waiting for model to be loaded.
+2026-12-25 23:57:04.867409-0600 HandyTools[21880:3185889] [Context] [PREFLIGHTING] context 0x144f67000: failed to preflight IIEModel, error: Error Domain=MRCErrorDomain Code=-6010 "Timed out waiting for model to be loaded." UserInfo={NSDescription=Timed out waiting for model to be loaded.}
+2026-12-25 23:57:04.867608-0600 HandyTools[21880:3185883] [Context] [PREFLIGHTING] context 0x144f67000: failed to preflight IIEModel, error: Error Domain=MRCErrorDomain Code=-6010 "Timed out waiting for model to be loaded." UserInfo={NSDescription=Timed out waiting for model to be loaded.}
+2026-12-25 23:57:04.867859-0600 HandyTools[21880:3185881] [Context] [PREFLIGHTING] context 0x144f67000: failed to preflight IIEModel, error: Error Domain=MRCErrorDomain Code=-6010 "Timed out waiting for model to be loaded." UserInfo={NSDescription=Timed out waiting for model to be loaded.}
+2026-12-25 23:57:05.287565-0600 HandyTools[21880:3186121] [IIE] Timed out waiting for model to be loaded.
+2026-12-25 23:57:05.289735-0600 HandyTools[21880:3186121] [Context] [PREFLIGHTING] context 0x144f67000: failed to preflight IIEModel, error: Error Domain=MRCErrorDomain Code=-6010 "Timed out waiting for model to be loaded." UserInfo={NSDescription=Timed out waiting for model to be loaded.}
+2026-12-25 23:57:07.706893-0600 HandyTools[21880:3185231] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-25 23:57:09.648178-0600 HandyTools[21880:3185884] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-25 23:57:15.498062-0600 HandyTools[21880:3186121] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-25 23:57:16.031301-0600 HandyTools[21880:3185889] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+DIAG| papers: photo 1000x1500, read 1000x1500, 14 lines, 1 receipt
+DIAG| papers: photo 1000x1500, read 1000x1500, 14 lines, 1 receipt
+DIAG| papers: photo 1000x1500, read 1000x1500, 14 lines, 1 receipt
+DIAG| sweep took 2.2 s, first sign 0.00 s, longest still 0.8 s, finds ["LAKESIDE HOTEL at 1.2", "PINE HARDWARE at 1.6", "HARBOUR GRILL at 2.2"], still in iCloud 0
+DIAG| sweep took 0.0 s, first sign 0.00 s, longest still 0.0 s, finds ["HARBOUR GRILL at 0.0", "PINE HARDWARE at 0.0", "LAKESIDE HOTEL at 0.0"], still in iCloud 0
+Test Case '-[HandyToolsTests.ReceiptSweepTests testTheSecondRunIsInstant]' passed (18.569 seconds).
+Test Case '-[HandyToolsTests.ReceiptSweepTests testTwentyFivePhotosOnThePhoneInTenSeconds]' started.
+2026-12-25 23:57:22.325247-0600 HandyTools[21880:3185613] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+DIAG| one photo: look 0.73 s (0 labels, 29 letters), read in full 1.51 s
+2026-12-25 23:57:24.114237-0600 HandyTools[21880:3186100] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+DIAG| one receipt: look 0.65 s (0 labels, 142 letters), read in full 1.20 s
+DIAG| papers: photo 1000x1500, read 1000x1500, 14 lines, 1 receipt
+DIAG| papers: photo 1000x1500, read 1000x1500, 14 lines, 1 receipt
+DIAG| papers: photo 1000x1500, read 1000x1500, 14 lines, 1 receipt
+DIAG| sweep took 2.9 s, first sign 0.00 s, longest still 0.6 s, finds ["HARBOUR GRILL at 1.8", "PINE HARDWARE at 2.4", "LAKESIDE HOTEL at 2.9"], still in iCloud 0
+Test Case '-[HandyToolsTests.ReceiptSweepTests testTwentyFivePhotosOnThePhoneInTenSeconds]' passed (7.092 seconds).
+Test Case '-[HandyToolsTests.ReceiptSweepTests testWhenEveryPhotoIsInICloudAndNoneCome]' started.
+2026-12-25 23:57:29.845544-0600 HandyTools[21880:3185613] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-25 23:57:29.885026-0600 HandyTools[21880:3186104] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-25 23:57:30.748197-0600 HandyTools[21880:3185890] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+DIAG| sweep took 26.0 s, first sign 0.00 s, longest still 1.6 s, finds [], still in iCloud 25
+Test Case '-[HandyToolsTests.ReceiptSweepTests testWhenEveryPhotoIsInICloudAndNoneCome]' passed (26.044 seconds).
+Test Case '-[HandyToolsTests.ReceiptSweepTests testWhenICloudNeverAnswersTheOnesOnThePhoneStillComeFirst]' started.
+DIAG| papers: photo 1000x1500, read 1000x1500, 14 lines, 1 receipt
+2026-12-25 23:57:56.145464-0600 HandyTools[21880:3187347] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+DIAG| papers: photo 1000x1500, read 1000x1500, 14 lines, 1 receipt
+DIAG| papers: photo 1000x1500, read 1000x1500, 14 lines, 1 receipt
