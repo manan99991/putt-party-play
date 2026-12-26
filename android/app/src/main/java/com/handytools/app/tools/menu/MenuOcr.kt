@@ -100,7 +100,7 @@ object MenuOcr {
                 val next = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { TessReader.read(ctx, page, l) }
                 val sure = if (next.isEmpty()) 0.0 else next.map { it.confidence.toDouble() }.average()
                 val need = if (garbled) 0.25 else 0.5
-                if (TessReader.scriptShare(next, l) > 0.6 && sure > need && next.size >= 0.6 * best.size && sure >= bestTess) { best = next; script = "tess-$l"; bestTess = sure }
+                if (TessReader.scriptShare(next, l) > 0.6 && sure > need && next.size >= 0.5 * best.size && sure >= bestTess) { best = next; script = "tess-$l"; bestTess = sure }
             }
         }
         if (script.startsWith("tess-")) return best
