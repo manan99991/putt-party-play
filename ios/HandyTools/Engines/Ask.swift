@@ -36,7 +36,10 @@ enum Ask {
             case .own(let id, _, _, let steps): return id == b.id ? said : .own(b.id, not: [], near: Array(([id] + rest).prefix(3)), steps: steps)
             case .plan(let p): return .own(b.id, not: [], near: Array(rest.prefix(2)), steps: p)
             case .none(let cannot, _, let maybe): return .none(cannot: cannot, near: Array(([b.id] + rest).prefix(3)), maybe: maybe)
-            case .ask: return said
+            // A question about steps for something else ("ingrandire la scritta piccola" asked about shrinking a photo): the tool it was.
+            case .ask(let q):
+                let qs = [q.plans?.0, q.plans?.1, q.doubt].compactMap { $0 }.flatMap { $0.chain.steps }
+                return !qs.contains(where: { NearTools.homes($0.block).contains(b.id) }) && b.score >= W_RULES ? .own(b.id, not: [], near: Array(rest.prefix(2)), steps: nil) : said
             }
         }
     }
@@ -152,12 +155,15 @@ enum Ask {
             let kept = o.trimmingCharacters(in: CharacterSet(charactersIn: " ,.!?、，\n\t"))
             return kept.isEmpty ? request : PlanReader.english(t) == t ? spell(kept) : spell(PlanReader.english(t))
         }
-        return (PlanReader.english(t) + " " + concepts(request)).trimmingCharacters(in: .whitespaces)
+        // Portuguese "no"/"na" are "in the": left untranslated they read as English "no" ("colocar senha no meu pdf"). Same as Android.
+        var base = PlanReader.english(t)
+        if langOf(t) == "pt" { base = base.split(separator: " ").filter { !["no", "na", "nos", "nas"].contains($0) }.joined(separator: " ") }
+        return (base + " " + concepts(request)).trimmingCharacters(in: .whitespaces)
     }
     /// Only the English words for what the request names, in a language other than English (empty in English): the sentences and words are matched
     /// on these too, so a sentence half read into English still finds its tool. Same as Android.
-    static func concepts(_ request: String) -> String {
-        let t = polite(request), padded = " \(t) ", sc = t.unicodeScalars
+    static func langOf(_ t: String) -> String? {
+        let padded = " \(t) ", sc = t.unicodeScalars
         let kana = sc.contains { (0x3040...0x30FF).contains($0.value) }, deva = sc.contains { (0x0900...0x097F).contains($0.value) }, han = sc.contains { (0x4E00...0x9FFF).contains($0.value) }
         var lang: String? = kana ? "ja" : deva ? "hi" : han ? "zh" : nil
         if lang == nil {
@@ -167,7 +173,11 @@ enum Ask {
             let top = n.values.max() ?? 0
             if top >= 2 || top >= 1 && (PlanReader.english(t) != t || !ENGLISH.contains { padded.contains(" \($0) ") }) { lang = ["es", "fr", "de", "it", "pt"].first { n[$0] == top } }
         }
-        guard let lang else { return "" }
+        return lang
+    }
+    static func concepts(_ request: String) -> String {
+        let t = polite(request), padded = " \(t) "
+        guard let lang = langOf(t) else { return "" }
         var seen = Set<String>(), add: [String] = []
         for w in lexicon where w.lang == lang && !w.en.isEmpty && has(w, padded) && seen.insert(w.en).inserted { add.append(w.en) }
         return add.joined(separator: " ")
@@ -266,7 +276,8 @@ extension Ask {
     static func isRequest(_ raw: String) -> Bool {
         let sc = raw.unicodeScalars
         if sc.contains(where: { (0x3040...0x30FF).contains($0.value) || (0x4E00...0x9FFF).contains($0.value) || (0x0900...0x097F).contains($0.value) }) { return true }
-        return raw.split(whereSeparator: { $0.isWhitespace }).count >= 2
+        // One word too (26 Dec: "receipts" listed unrelated tools): Ask reads it; the tuned word list answers when Ask finds nothing.
+        return !raw.trimmingCharacters(in: .whitespaces).isEmpty
     }
     /// Ask's own understanding as the list (25 Dec bug hunt: 613 of 1228 asks showed an unrelated tool in the top 4): when steps answer it, the tool
     /// people name for it among the tools that do those steps, and ready-made tools that are exactly those steps; when a tool answers it, that tool,
