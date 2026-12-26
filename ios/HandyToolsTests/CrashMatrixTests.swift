@@ -72,6 +72,10 @@ final class CrashMatrixTests: XCTestCase {
         }
         good.append(("zip", file("empty.zip", Data([0x50, 0x4B, 0x05, 0x06] + [UInt8](repeating: 0, count: 18)))))
         good.append(("txt", file("notes.txt", Data("We agreed. Sam sends the deck Friday.".utf8))))
+        // Every format sample in the test bundle (Fixtures/fmt-*, made by .github/tools/formats/make-formats.py), whatever arrives later.
+        if let root = Bundle(for: Self.self).resourceURL, let all = FileManager.default.enumerator(at: root, includingPropertiesForKeys: nil) {
+            for case let u as URL in all where u.lastPathComponent.hasPrefix("fmt-") && !u.hasDirectoryPath { good.append((u.pathExtension, u)) }
+        }
 
         // 1. the good ones
         for (e, u) in good { await throughEveryDoor(u, "good .\(e)") }
