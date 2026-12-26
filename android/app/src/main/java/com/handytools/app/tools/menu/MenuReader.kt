@@ -80,7 +80,7 @@ object MenuReader {
 
     // ------------------------------------------------------------------ prices
 
-    private val priceRE = Regex("""(?:[.\-–—·_~…•]{2,}|…|\s[.\-–—·_~…•]?|^|(?<=[^\x00-\x7F]))((?:[€£$¥￥₹₩₺฿₽₫]|usd|eur|gbp|chf|rmb|cny|rs\.?)\s?)?(\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{1,2})?|\d{1,6}(?:[.,]\d{1,2})?)\s?(€|£|\$|¥|￥|₹|₩|₺|฿|₽|₫|đ|元|円|원|块|บาท|руб\.?|р\.|eur|usd|chf|kr|zł|rmb|yuan|tl|vnd|vnđ)?\s*$""", RegexOption.IGNORE_CASE)
+    private val priceRE = Regex("""(?:[.\-–—·_~…•]{2,}|…|\s[.\-–—·_~…•]?|^|(?<=[^\x00-\x7F]))((?:[€£$¥￥₹₩₺฿₽₫]|usd|eur|gbp|chf|rmb|cny|rs\.?)\s?)?(\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{1,2})?|\d{1,6}(?:[.,]\d{1,2})?)\s?(€|£|\$|¥|￥|₹|₩|₺|฿|₽|₫|đ|d|元|円|원|块|บาท|руб\.?|р\.|eur|usd|chf|kr|zł|rmb|yuan|tl|vnd|vnđ)?[!%\'`´]?\s*$""", RegexOption.IGNORE_CASE)
     private val spacedDigits = Regex("""(?<=\d) (?=\d)""")
     private val trailingMarks = Regex("""(?:\s*(?:\b(?:gf|df|v|vg|ve|gf\s*/\s*df|df\s*/\s*gf|new)\b|\[\s*new\s*\]|\(\s*new\s*\)|[*†‡\-–—]))+\s*$""", RegexOption.IGNORE_CASE)
     private val sizeWords = Regex("""(?:\s*[/|]\s*|\s+)(?:full|half|single|family|small|medium|large|regular|reg|sm|lg|glass|bottle|cup|bowl|pint|1\s?scoop|2\s?scoops?)\s*[/|]?\s*$""", RegexOption.IGNORE_CASE)
