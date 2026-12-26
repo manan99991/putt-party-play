@@ -893,7 +893,7 @@ private struct CareCard: View {
 
     /// Looks (without reading it, so no paste prompt) whether the clipboard holds a link.
     private func checkClipboard() async {
-        let found = (try? await UIPasteboard.general.detectedPatterns(for: [\UIPasteboard.DetectionPattern.probableWebURL])) ?? []
+        let found = (try? await UIPasteboard.general.detectedPatterns(for: [\UIPasteboard.DetectedValues.probableWebURL])) ?? []
         clipboardHasLink = !found.isEmpty
     }
 
