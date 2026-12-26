@@ -1,0 +1,24 @@
+name: What-is-this lab
+# Runs the app's own "What is this?" rules (IdentifyRules.swift) on the real test photos with the Mac's Vision models,
+# which the simulator doesn't have. Mac mini only, a minute or two. Starts when the lab folder changes.
+on:
+  push:
+    branches: [tenzy-upgrades-21dec]
+    paths: ['.github/wit-lab/**']
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: wit-lab, cancel-in-progress: true }
+jobs:
+  lab:
+    runs-on: [self-hosted, tenzy-mac]
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1, sparse-checkout: "ios/HandyTools/Engines/IdentifyRules.swift\nios/HandyToolsTests/Fixtures/identify\n.github/wit-lab", sparse-checkout-cone-mode: false }
+      - name: Build and run
+        run: |
+          set -o pipefail
+          xcrun swiftc -O -module-cache-path "$RUNNER_TEMP/witcache" -o "$RUNNER_TEMP/witlab" ios/HandyTools/Engines/IdentifyRules.swift .github/wit-lab/main.swift
+          "$RUNNER_TEMP/witlab" ios/HandyToolsTests/Fixtures/identify
+      - if: always()
+        run: rm -rf "$RUNNER_TEMP/witlab" "$RUNNER_TEMP/witcache"

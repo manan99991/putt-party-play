@@ -123,6 +123,7 @@ final class WhatIsThisMenuTests: XCTestCase {
         let works = classifierWorks()
         print("AUDIT|WIT classifier works here: \(works)")
         var wrongPerson: [String] = [], wrongKind: [String] = []
+        var seesPeople = false
         var total = 0
         for cat in cats {
             let names = fixtures("wit-\(cat)-")
@@ -131,7 +132,7 @@ final class WhatIsThisMenuTests: XCTestCase {
                 guard let u = fixture(n), let img = UIImage(contentsOfFile: u.path) else { XCTFail("no \(n)"); continue }
                 total += 1
                 let o = await Identifier.identify(img)
-                if let cg = img.normalizedUp().cgImage { let p = Identifier.personSignals(cg); print("AUDIT|WIT \(n) faces \(p.faces) face \(String(format: "%.4f", p.faceArea)) pixels \(String(format: "%.3f", p.pixels)) bodies \(p.bodies)") }
+                if let cg = img.normalizedUp().cgImage { let p = Identifier.personSignals(cg); if p.faces > 0 || p.pixels > 0 { seesPeople = true }; print("AUDIT|WIT \(n) faces \(p.faces) face \(String(format: "%.4f", p.faceArea)) pixels \(String(format: "%.3f", p.pixels)) bodies \(p.bodies)") }
                 let isPerson = o.subject == .person || o.subject == .people
                 print("AUDIT|WIT \(n): subject \(o.subject) kind \(o.category.rawValue) top \(o.guesses.first.map { "\($0.label) \(Int($0.confidence * 100))" } ?? "-") wearing \(o.wearing ?? "-") paper \(o.paper != nil)")
                 if (cat == "person") != isPerson { wrongPerson.append(n) }
@@ -145,7 +146,10 @@ final class WhatIsThisMenuTests: XCTestCase {
             }
         }
         print("AUDIT|WIT \(total) photos; person mistakes \(wrongPerson); kind mistakes \(wrongKind)")
-        XCTAssertEqual(wrongPerson, [], "a person called a thing, or a thing called a person")
+        // The simulator has no face or person models (26 Dec run 51870702213: every signal 0 on every photo); there the
+        // Mac lab (.github/wit-lab, the same IdentifyRules.swift on the Mac's own Vision) is the judge.
+        if seesPeople { XCTAssertEqual(wrongPerson, [], "a person called a thing, or a thing called a person") }
+        else { print("AUDIT|WIT no face/person models on this machine: judged by the Mac lab") }
         if works { XCTAssertLessThanOrEqual(wrongKind.count, total / 10, "kinds wrong: \(wrongKind)") }
     }
 

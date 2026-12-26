@@ -225,7 +225,9 @@ object MenuReader {
                 if (ni == pi || parts[ni].text.isEmpty() || isPriceOnly(parts[ni].text)) continue
                 val name = parts[ni]
                 val gap = price.rect.minX - name.rect.maxX
-                if (gap <= -0.02 || gap >= 0.3 || !sameRow(name, price)) continue
+                // A price set flush right (unread dotted leaders) is far from its dish (26 Dec). Nothing may sit between.
+                val reach = if (price.rect.maxX > 0.7) 0.85 else 0.3
+                if (gap <= -0.02 || gap >= reach || !sameRow(name, price)) continue
                 if (splitPrice(name.text) != null && gap > 0.06) continue
                 val slope = (name.slope + price.slope) / 2
                 val off = abs(name.rect.midY + slope * (price.rect.midX - name.rect.midX) - price.rect.midY) / max(lineHeight(name), lineHeight(price))

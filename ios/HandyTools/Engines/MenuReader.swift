@@ -301,7 +301,10 @@ enum MenuReader {
             for ni in parts.indices where ni != pi && !parts[ni].text.isEmpty && !isPriceOnly(parts[ni].text) {
                 let name = parts[ni]
                 let gap = price.rect.minX - name.rect.maxX
-                guard gap > -0.02, gap < 0.3, sameRow(name, price) else { continue }
+                // A price set flush right across the page (dotted leaders the camera doesn't read) is far from its dish:
+                // 26 Dec, every dotted menu lost its prices at 0.3. Nothing may sit between them (checked below).
+                let reach: CGFloat = price.rect.maxX > 0.7 ? 0.85 : 0.3
+                guard gap > -0.02, gap < reach, sameRow(name, price) else { continue }
                 // A dish that already has its price only takes a second one right beside it (Single / Family).
                 if splitPrice(name.text) != nil, gap > 0.06 { continue }
                 // The row it lines up with best, then the nearest: on a tight board the rows are barely a line apart.
