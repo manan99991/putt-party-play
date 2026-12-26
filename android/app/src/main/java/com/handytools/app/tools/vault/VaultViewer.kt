@@ -132,7 +132,8 @@ fun VaultViewer(item: VaultStore.Item, onClose: () -> Unit) {
                     o is VaultStore.Opened.Ready -> when (o.show) {
                         VaultOpenLogic.Show.PICTURE -> picture?.let { Image(remember(it) { it.asImageBitmap() }, item.title, Modifier.fillMaxSize().testTag("vault-viewer-picture"), contentScale = ContentScale.Fit) }
                         VaultOpenLogic.Show.PLAYER -> Box(Modifier.fillMaxSize().testTag("vault-viewer-player")) {
-                            VaultPlayer(o.file, video = o.ext !in setOf("wav", "m4a", "aac", "mp3", "ogg", "flac", "amr")) { failed = "unsupported" }
+                            // A new player (and a new video surface) for every file: a reused one never prepared the next file.
+                            androidx.compose.runtime.key(o.file.absolutePath) { VaultPlayer(o.file, video = o.ext !in setOf("wav", "m4a", "aac", "mp3", "ogg", "flac", "amr")) { failed = "unsupported" } }
                         }
                         VaultOpenLogic.Show.PDF -> LazyColumn(Modifier.fillMaxSize().testTag("vault-viewer-doc"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             items(pages) { p -> Image(remember(p) { p.asImageBitmap() }, null, Modifier.fillMaxWidth(), contentScale = ContentScale.FillWidth) }

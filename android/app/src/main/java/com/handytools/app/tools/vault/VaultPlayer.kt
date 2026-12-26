@@ -46,11 +46,11 @@ import java.io.File
 @Composable
 fun VaultPlayer(file: File, video: Boolean, onError: () -> Unit) {
     val mp = remember(file) { MediaPlayer() }
-    var ready by remember { mutableStateOf(false) }
-    var playing by remember { mutableStateOf(false) }
-    var pos by remember { mutableStateOf(0) }
-    var dur by remember { mutableStateOf(0) }
-    var aspect by remember { mutableStateOf(16f / 9f) }
+    var ready by remember(file) { mutableStateOf(false) }
+    var playing by remember(file) { mutableStateOf(false) }
+    var pos by remember(file) { mutableStateOf(0) }
+    var dur by remember(file) { mutableStateOf(0) }
+    var aspect by remember(file) { mutableStateOf(16f / 9f) }
     DisposableEffect(file) {
         runCatching {
             mp.setDataSource(file.absolutePath)

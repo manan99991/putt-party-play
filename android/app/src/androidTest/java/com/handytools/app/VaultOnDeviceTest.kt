@@ -93,6 +93,8 @@ class VaultOnDeviceTest {
             if (c.want == "vault-viewer-player") {
                 val at = runCatching { rule.onNodeWithTag("vault-viewer-time").fetchSemanticsNode().config[SemanticsProperties.ContentDescription].first().toDouble() }.getOrDefault(0.0)
                 log("${c.title}: playing at $at s"); if (at < 0.8) { log("FAIL ${c.title}: didn't play ($at s)"); bad++ }
+                val label = runCatching { rule.onNodeWithTag("vault-viewer-time").fetchSemanticsNode().config[SemanticsProperties.Text].joinToString { it.text } }.getOrDefault("")
+                log("${c.title}: shows \"$label\""); if (label.endsWith("/ 0:00") || label.isEmpty()) { log("FAIL ${c.title}: the controls show no length (\"$label\")"); bad++ }
                 if (rule.onAllNodesWithTag("vault-viewer-close").fetchSemanticsNodes().isEmpty()) { log("FAIL ${c.title}: no Close over the player"); bad++ }
             }
             InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()?.let { b ->
