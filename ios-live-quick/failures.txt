@@ -1,1 +1,4 @@
-passed: 724
+passed: 963
+	 Executed 1 test, with 1 failure (0 unexpected) in 28.965 (28.966) seconds
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/MomentPickTests.swift:33: error: -[HandyToolsTests.MomentPickTests testTwelveFilmsTheBestMomentIsTheRightOne] : XCTAssertEqual failed: ("8") is not equal to ("12") - best moments inside the right stretch: 8 of 12
+Test Case '-[HandyToolsTests.MomentPickTests testTwelveFilmsTheBestMomentIsTheRightOne]' failed (28.965 seconds).
