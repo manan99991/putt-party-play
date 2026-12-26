@@ -42,7 +42,7 @@ enum Ask {
     }
 
     /// Rank-fusion weights: the rules engine knows a tool for sure, the sentences know meaning, the words know names.
-    private static let W_RULES = 3.0, W_NEAR = 1.6, W_WORDS = 1.0, K = 2.0, SPOT = 0.8
+    private static let W_RULES = 3.0, W_NEAR = 1.6, W_WORDS = 1.0, K = 2.0, SPOT = 0.8, EXACT = 1.2
 
     /// What Tenzy can do for `request`. `docs`: what search knows of each tool and flow; `related`: the phone's word model.
     /// `offered`: only these tools count (the jobs that suit a file in hand, for "What now?"); nil weighs every tool.
@@ -59,13 +59,16 @@ enum Ask {
         // Almost word for word what people say for one tool ("turn on the torch", "put text on a picture"): that beats a rule's guess about other words.
         let close = Array(NearTools.ranked(request).prefix(3))
         let cw = concepts(request0), named = cw.isEmpty ? [] : Array(NearTools.ranked(cw).prefix(3))
-        let spot = (close + named).filter { $0.1 >= SPOT && tools.contains($0.0) }.max { $0.1 < $1.1 }?.0
+        let spotted = (close + named).filter { $0.1 >= SPOT && tools.contains($0.0) }.max { $0.1 < $1.1 }
+        let spot = spotted?.0
+        // Word for word with its pairs ("put text on a picture"): strong enough to beat even a sure plan about other words.
+        let exact = (spotted?.1 ?? 0) >= EXACT
         switch said {
         case .own(let id, _, let near, _):
             if tools.contains(id) { add(id, .tool, 0, spot != nil && !close.contains { $0.0 == id } ? W_RULES * 0.5 : W_RULES * 2) }
             for (i, n) in near.enumerated() where tools.contains(n) { add(n, .tool, i + 1, W_RULES * 0.5) }
         case .plan(let p):
-            planned = !p.chain.steps.isEmpty && (p.sure || (spot.map { t in p.chain.steps.contains { NearTools.homes($0.block).contains(t) } } ?? true))
+            planned = !p.chain.steps.isEmpty && (p.sure && !exact || (spot.map { t in p.chain.steps.contains { NearTools.homes($0.block).contains(t) } } ?? true))
             for (i, n) in p.near.enumerated() where tools.contains(n) { add(n, .tool, i + 1, W_RULES * 0.4) }
         case .ask(let q):
             planned = (q.doubt ?? q.plans?.0).map { !$0.chain.steps.isEmpty } ?? false
@@ -253,5 +256,39 @@ extension Ask {
             return .none(cannot: cannot, near: await judge(request, near), maybe: maybe)
         default: return said
         }
+    }
+}
+
+// MARK: what a search list shows for a request (same as Android's HomeSearch)
+
+extension Ask {
+    /// Two words or more, or a script without spaces: a request, read by Ask. One word keeps the tuned word search.
+    static func isRequest(_ raw: String) -> Bool {
+        let sc = raw.unicodeScalars
+        if sc.contains(where: { (0x3040...0x30FF).contains($0.value) || (0x4E00...0x9FFF).contains($0.value) || (0x0900...0x097F).contains($0.value) }) { return true }
+        return raw.split(whereSeparator: { $0.isWhitespace }).count >= 2
+    }
+    /// Ask's own understanding as the list (25 Dec bug hunt: 613 of 1228 asks showed an unrelated tool in the top 4): when steps answer it, the tool
+    /// people name for it among the tools that do those steps, and ready-made tools that are exactly those steps; when a tool answers it, that tool,
+    /// the others at least 60% as strong, and the same ready-made tools. Nothing that only shares a word. nil: not a request, or nothing understood.
+    @MainActor static func listed(_ raw: String, flows: [Chain]) -> [MeaningSearch.Hit]? {
+        guard isRequest(raw) else { return nil }
+        let a = SafetyLimits.$off.withValue(true) { understand(raw, flows: flows) }
+        guard let best = a.best else { return nil }
+        let toolIds = Set(TOOLS.map(\.id))
+        var blocks: [Block] = []
+        if case .plan(let p) = a.said { blocks = p.chain.steps.map(\.block) }
+        let same = blocks.isEmpty ? [] : flows.filter { $0.steps.count >= 2 && Set($0.steps.map(\.block)) == Set(blocks) }.map { MeaningSearch.Hit(id: $0.id, kind: .flow, score: 1e9) }
+        if best.kind == .steps, !blocks.isEmpty {
+            let doers = Set(blocks.flatMap { NearTools.homes($0) })
+            if let lead = NearTools.ranked(english(raw)).first(where: { doers.contains($0.0) && toolIds.contains($0.0) })?.0 {
+                return same + [MeaningSearch.Hit(id: lead, kind: .tool, score: 1e9)]
+            }
+        }
+        let picks = ([best] + a.others).filter { $0.kind != .steps }
+        guard let top = picks.first?.score else { return same.isEmpty ? nil : same }
+        let bar = top * (best.kind == .steps ? 0.9 : 0.6)
+        let firm = picks.enumerated().filter { $0.offset == 0 || $0.element.score >= bar }.map { MeaningSearch.Hit(id: $0.element.id, kind: $0.element.kind == .flow ? .flow : .tool, score: $0.element.score) }
+        var seen = Set<String>(); return (same + firm).filter { seen.insert($0.id).inserted }
     }
 }

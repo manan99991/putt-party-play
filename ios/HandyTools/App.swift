@@ -373,6 +373,16 @@ enum SearchSynonyms {
 /// typos and words close in meaning. The older letter-match ranking only answers when meaning finds nothing
 /// (a part-typed word like "flas").
 @MainActor func searchTools(_ raw: String) -> [Tool] {
+    // A request (two words or more, or Japanese, Chinese, Hindi): the tools Ask understood, nothing that only shares a word (same as Android).
+    if let l = Ask.listed(raw, flows: []) {
+        let t = l.filter { $0.kind == .tool }.compactMap { h in TOOLS.first { $0.id == h.id } }
+        if !t.isEmpty { return t }
+    }
+    return wordSearchTools(raw)
+}
+
+/// One word, or nothing understood: meaning first, the tuned letter ranking for plain words.
+@MainActor func wordSearchTools(_ raw: String) -> [Tool] {
     let docs = TOOLS.map { t in
         MeaningSearch.Doc(id: t.id, kind: .tool, title: (HomeShelves.jobName(t.id) ?? t.name) + " " + t.name, body: t.blurb, keywords: t.keywords)
     }
@@ -1028,8 +1038,11 @@ struct SearchField: View {
 struct SearchResults: View {
     let query: String
     private let cols = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
+    /// The full list once typing pauses (Ask reads the request); until then the quick word list, so a keystroke never waits.
+    @State private var full: (String, [Tool])?
     var body: some View {
-        let results = searchTools(query)
+        let results = full.flatMap { $0.0 == query ? $0.1 : nil } ?? wordSearchTools(query)
+        Group {
         ScrollView {
             if results.isEmpty {
                 VStack(spacing: HandySpacing.s8) {
@@ -1047,6 +1060,8 @@ struct SearchResults: View {
             }
         }
         .scrollDismissesKeyboard(.immediately)
+        }
+        .task(id: query) { full = nil; try? await Task.sleep(nanoseconds: 220_000_000); if !Task.isCancelled { full = (query, searchTools(query)) } }
     }
 }
 

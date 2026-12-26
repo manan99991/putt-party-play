@@ -41,7 +41,7 @@ enum NearTools {
         "shrinkvideos": ["shrink my biggest videos", "make all my videos smaller"],
         "shrinkphotos": ["shrink my biggest photos", "make all my photos smaller"],
         "formatfix": ["convert heic to jpg", "png to jpg", "change a file's format", "photo my computer can open", "convert mov to mp4", "webp to png"],
-        "fitit": ["make a file smaller than 5 mb", "fit under an upload limit", "pdf under 1 mb", "photo under 200 kb", "file too big to email", "shrink a file for a website"],
+        "fitit": ["make my pdf smaller", "compress a pdf", "shrink a pdf", "make a file smaller than 5 mb", "fit under an upload limit", "pdf under 1 mb", "photo under 200 kb", "file too big to email", "shrink a file for a website"],
         "vault": ["hide private photos", "lock my photos", "photos my kids can't see", "secret album", "lock away a file", "password on my photos"],
         "zipmaker": ["zip files together", "send photos as one file", "send many files as one", "send lots of photos in one go", "make a zip", "put a password on a zip"],
         "pdfsign": ["sign a pdf", "add my signature to a contract", "sign the last page", "put my name on a pdf", "initial every page", "date and sign"],
