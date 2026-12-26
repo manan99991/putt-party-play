@@ -20,12 +20,14 @@ jobs:
       - run: xcodebuild -downloadComponent MetalToolchain || true
       - run: bash "$GITHUB_WORKSPACE/.github/tools/xcodegen.sh" generate && xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj -scheme HandyTools
       - name: Build
+        # Lesson 21: the step shell is bash -e; a grep that finds no errors must not end the step.
         run: |
-          set -o pipefail
+          set +e
           xcodebuild build-for-testing -project HandyTools.xcodeproj -scheme HandyTools -destination 'generic/platform=iOS Simulator' -derivedDataPath DD \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO -skipPackagePluginValidation -skipMacroValidation -IDEBuildingContinueBuildingAfterErrors=YES > build.log 2>&1 || true
           python3 ../.github/tools/compile-errors.py build.log || true
           grep -E "error:" build.log | sed 's#/Users/runner/work/[^/]*/[^/]*/##' | sort -u | head -60
+          tail -5 build.log
           grep -q "TEST BUILD SUCCEEDED" build.log
       - name: Test
         env: { DEVICE: iPhone }
