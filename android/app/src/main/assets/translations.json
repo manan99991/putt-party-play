@@ -57588,5 +57588,15 @@
   "hi": "काम चल रहा है",
   "ja": "処理しています",
   "zh": "正在处理"
+ },
+ "Won't shrink as PNG. Pick Keep new to save it as %@.": {
+  "es": "No se reduce como PNG. Elige Conservar nuevo para guardarla como %@.",
+  "fr": "Ne se réduit pas en PNG. Choisissez Garder le nouveau pour l'enregistrer en %@.",
+  "de": "Als PNG nicht kleiner. Wähle „Neu behalten“, um es als %@ zu speichern.",
+  "it": "Non si riduce come PNG. Scegli Tieni nuovo per salvarla come %@.",
+  "pt": "Não reduz como PNG. Escolha Manter novo para salvar como %@.",
+  "hi": "PNG के रूप में छोटा नहीं होगा। इसे %@ के रूप में सहेजने के लिए नया रखें चुनें।",
+  "ja": "PNG のままでは小さくなりません。「新しい方を残す」で %@ として保存します。",
+  "zh": "以 PNG 格式无法变小。选“保留新的”即可存为 %@。"
  }
 }

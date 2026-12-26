@@ -110,4 +110,23 @@ final class GigabytesRunTests: XCTestCase {
         let p = try XCTUnwrap(CGImageSourceCopyPropertiesAtIndex(src, 0, nil) as? [CFString: Any])
         XCTAssertEqual(p[kCGImagePropertyPixelWidth] as? Int, 4096)
     }
+
+    /// 26 Dec: a PNG made smaller stays PNG: a palette PNG that ImageIO opens, at most 256 colours, same picture on a screenshot.
+    func testPaletteQuantizedPNG() throws {
+        let w = 600, h = 400
+        var px = [UInt8](repeating: 255, count: w * h * 4)
+        for y in 0..<h { for x in 0..<w {
+            let o = (y * w + x) * 4
+            let c: (UInt8, UInt8, UInt8) = y < 60 ? (37, 99, 235) : (y >= 100 && y <= 110 && x % 7 < 4) ? (17, 17, 17) : y > 300 ? (UInt8(x * 255 / w), 120, 200) : (248, 250, 252)
+            px[o] = c.0; px[o + 1] = c.1; px[o + 2] = c.2
+        } }
+        let q = try XCTUnwrap(PngQuant.encode(px, w: w, h: h))
+        XCTAssertGreaterThanOrEqual(q.db, SmartRuns.samePictureDB)
+        let src = try XCTUnwrap(CGImageSourceCreateWithData(q.png as CFData, nil))
+        XCTAssertEqual(CGImageSourceGetType(src) as String?, UTType.png.identifier)
+        let img = try XCTUnwrap(CGImageSourceCreateImageAtIndex(src, 0, nil))
+        XCTAssertEqual(img.width, w)
+        XCTAssertEqual(img.colorSpace?.model, .indexed, "not a palette PNG")
+        XCTAssertLessThan(q.png.count, w * h)
+    }
 }

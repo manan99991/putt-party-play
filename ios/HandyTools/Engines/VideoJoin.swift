@@ -35,7 +35,7 @@ enum VideoJoin {
         // One clip needs no joining: its own pictures at new times, nothing lost.
         if sources.count == 1, r != 1 { if let one = await Respeed.make(sources[0], rate: r, progress: progress) { return one }; if Task.isCancelled { return nil }
             // Not a file that is damaged: the other way would make a smeared video of it and call it done.
-            guard await Respeed.whole(sources[0]) else { return nil } }
+            guard await Respeed.playable(sources[0]) else { return nil } }
         // Much faster: joined first as they are, then sped up, so the sound stays in step (see Respeed.squeezed) and the last picture is kept.
         if r > 2.05, sources.count > 1 {
             guard let whole = await join(sources, rate: 1, progress: { p in progress?(p * 0.6) }) else { return nil }

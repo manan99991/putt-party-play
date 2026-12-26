@@ -305,6 +305,7 @@ private fun ResultRow(s: ReclaimJob.State, i: Int, m: Pair<ShrinkEngine.Made, Bo
                 Column(Modifier.weight(1f)) {
                     Text("${ShrinkEngine.human(m.first.item.bytes)} → ${ShrinkEngine.human(m.first.after)}", fontWeight = FontWeight.SemiBold)
                     Text(I18n.t("%@ smaller · looks the same").replace("%@", ShrinkEngine.human(m.first.saving)), color = HandyColors.Accent, style = MaterialTheme.typography.bodySmall, maxLines = 1)
+                    m.first.newType?.let { t -> Text(I18n.t("Won't shrink as PNG. Pick Keep new to save it as %@.").replace("%@", t), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
                     TextButton(compare) { Text(I18n.t("Compare with the original")) }
                 }
                 if (isKept) Text(I18n.t("Kept"), color = HandyColors.Accent, fontWeight = FontWeight.SemiBold)

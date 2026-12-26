@@ -254,6 +254,7 @@ struct ReclaimView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("\(Shrinker.size(it.before)) → \(Shrinker.size(it.after))").font(HandyFont.bodyStrong)
                     Text(it.savingLine).font(HandyFont.caption).foregroundStyle(HandyColor.success).lineLimit(1)
+                    if let t = it.newType { Text(String(format: L("Won't shrink as PNG. Pick Keep new to save it as %@."), t)).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true) }
                 }
                 Spacer(minLength: 0)
                 if kept.contains(it.id) { Label(L("Kept"), systemImage: "checkmark.circle.fill").font(HandyFont.caption.weight(.semibold)).foregroundStyle(HandyColor.success) }

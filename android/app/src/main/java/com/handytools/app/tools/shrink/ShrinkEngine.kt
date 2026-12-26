@@ -43,7 +43,8 @@ object ShrinkEngine {
     const val SAME_PICTURE_DB = 38.0
 
     data class Item(val uri: Uri, val bytes: Long, val name: String, val taken: Long, val durationMs: Long, val width: Int, val height: Int, val folder: String?, val mime: String)
-    data class Made(val item: Item, val file: File, val after: Long, val worstDb: Double, val keepNew: Boolean = true) {
+    /** [newType]: set when the copy is a different file type (a PNG offered as JPEG); then it's an opt-in, off until chosen. */
+    data class Made(val item: Item, val file: File, val after: Long, val worstDb: Double, val keepNew: Boolean = true, val newType: String? = null) {
         val saving: Long get() = maxOf(0L, item.bytes - after)
     }
 
@@ -122,6 +123,7 @@ object ShrinkEngine {
         // 26 Dec: PNGs stay PNG (the type is never changed). Written again losslessly; a very large one (over 4096 px on
         // its long side) is also brought down to 4096 px. A PNG that gets no smaller is counted as "left as it is".
         val png = it.mime == "image/png" || it.name.endsWith(".png", true)
+        if (png) return@withContext pngSmaller(ctx, it, bmp0).also { bmp0.recycle() }
         val long = maxOf(bmp0.width, bmp0.height)
         val bmp = if (png && long > PNG_LONGEST) Bitmap.createScaledBitmap(bmp0, (bmp0.width.toLong() * PNG_LONGEST / long).toInt().coerceAtLeast(1), (bmp0.height.toLong() * PNG_LONGEST / long).toInt().coerceAtLeast(1), true) else bmp0
         val out = File(outDir(ctx), "tenzy-${java.util.UUID.randomUUID()}." + if (png) "png" else "jpg")
@@ -141,6 +143,42 @@ object ShrinkEngine {
     }
 
     const val PNG_LONGEST = 4096
+
+    /** A PNG, smaller and still PNG: 256-colour palette with dithering at the strongest deflate when it looks the same;
+     *  else written again losslessly (scaled to 4096 px if huge); else a JPEG offered as a clear opt-in (type shown, off
+     *  until the person picks it). Null only if even that saves nothing; the page then counts it as "left as it is". */
+    private fun pngSmaller(ctx: Context, it: Item, bmp: Bitmap): Made? {
+        val w = bmp.width; val h = bmp.height
+        if (w.toLong() * h <= 40_000_000L) {
+            val px = IntArray(w * h); bmp.getPixels(px, 0, w, 0, 0, w, h)
+            val pal = PngQuant.medianCut(px, 256); val idx = PngQuant.map(px, w, h, pal, true)
+            val db = PngQuant.psnrArgb(px, PngQuant.decodeIndices(idx, pal))
+            if (db >= SAME_PICTURE_DB) {
+                val bytes = PngQuant.write(idx, w, h, pal)
+                if (photoWorthIt(it.bytes, bytes.size.toLong())) {
+                    val out = File(outDir(ctx), "tenzy-${java.util.UUID.randomUUID()}.png"); out.writeBytes(bytes)
+                    return Made(it, out, out.length(), db)
+                }
+            }
+        }
+        val long = maxOf(w, h)
+        val scaled = if (long > PNG_LONGEST) Bitmap.createScaledBitmap(bmp, (w.toLong() * PNG_LONGEST / long).toInt().coerceAtLeast(1), (h.toLong() * PNG_LONGEST / long).toInt().coerceAtLeast(1), true) else bmp
+        val out = File(outDir(ctx), "tenzy-${java.util.UUID.randomUUID()}.png")
+        out.outputStream().use { o -> scaled.compress(Bitmap.CompressFormat.PNG, 100, o) }
+        if (photoWorthIt(it.bytes, out.length())) {
+            val db = psnr(gray(bmp, 640), gray(scaled, 640)); if (scaled !== bmp) scaled.recycle()
+            if (db >= SAME_PICTURE_DB) return Made(it, out, out.length(), db)
+        } else if (scaled !== bmp) scaled.recycle()
+        out.delete()
+        // Still PNG won't get smaller: offer it as JPEG, clearly, and only if the person picks it.
+        if (bmp.hasAlpha()) return null    // a see-through PNG would lose its transparency as JPEG
+        val jpg = File(outDir(ctx), "tenzy-${java.util.UUID.randomUUID()}.jpg")
+        jpg.outputStream().use { o -> bmp.compress(Bitmap.CompressFormat.JPEG, 90, o) }
+        val again = BitmapFactory.decodeFile(jpg.absolutePath)
+        val db = again?.let { a -> psnr(gray(bmp, 640), gray(a, 640)).also { a.recycle() } } ?: 0.0
+        if (!photoWorthIt(it.bytes, jpg.length()) || db < SAME_PICTURE_DB) { jpg.delete(); return null }
+        return Made(it, jpg, jpg.length(), db, keepNew = false, newType = "JPEG")
+    }
 
     private val EXIF_TAGS = listOf(ExifInterface.TAG_DATETIME, ExifInterface.TAG_DATETIME_ORIGINAL, ExifInterface.TAG_DATETIME_DIGITIZED,
         ExifInterface.TAG_OFFSET_TIME_ORIGINAL, ExifInterface.TAG_ORIENTATION, ExifInterface.TAG_MAKE, ExifInterface.TAG_MODEL,
