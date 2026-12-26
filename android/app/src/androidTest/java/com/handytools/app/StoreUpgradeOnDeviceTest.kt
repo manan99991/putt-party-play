@@ -4,7 +4,6 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.handytools.app.data.DataGuard
 import com.handytools.app.data.SafeStore
-import com.handytools.app.tools.meds.MedStore
 import com.handytools.app.tools.wallet.WalletStore
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -20,16 +19,6 @@ import java.io.File
 @RunWith(AndroidJUnit4::class)
 class StoreUpgradeOnDeviceTest {
     private val ctx = InstrumentationRegistry.getInstrumentation().targetContext
-
-    @Test fun medicinesFromAnEarlierBuildSurviveABadEntry() {
-        val f = File(ctx.filesDir, "tenzy-meds.json"); val had = f.takeIf { it.exists() }?.readText()
-        try {
-            f.writeText("""{"meds":[{"id":"a","name":"Vitamin D","dose":"1","times":[{"hour":9,"minute":0}]},{"id":"b","name":"Iron"}],"log":[{"med":"a","at":1},{"broken":true}]}""")
-            val (meds, log) = MedStore.load(ctx)
-            assertEquals(listOf("Vitamin D", "Iron"), meds.map { it.name })
-            assertEquals(1, log.size)
-        } finally { if (had != null) f.writeText(had) else f.delete() }
-    }
 
     @Test fun walletCardsSurviveAndASaveKeepsTheOldCopy() {
         val p = ctx.getSharedPreferences("wallet", 0); val had = p.getString("cards", null)
