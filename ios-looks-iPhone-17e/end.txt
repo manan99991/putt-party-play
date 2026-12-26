@@ -1,96 +1,78 @@
-.09s Setting appearance mode to Light
-    t =  6150.09s     Wait for com.apple.springboard to idle
-    t =  6150.10s Checking existence of `Alert (First Match)`
-    t =  6150.13s Open com.tenzy.toolkit
-    t =  6150.13s     Launch com.tenzy.toolkit
-2026-12-25 06:59:07.866 xcodebuild[4734:724361] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-25 06:59:07.866 xcodebuild[4734:724361] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =  6150.35s         Setting up automation session
-    t =  6152.33s         Wait for com.tenzy.toolkit to idle
-    t =  6154.32s Wait for com.tenzy.toolkit to become Running Foreground
-    t =  6156.84s Checking existence of `"Allow" Button`
-    t =  6156.86s Checking existence of `"OK" Button`
-    t =  6156.88s Checking existence of `"Allow Full Access" Button`
-    t =  6156.89s Checking existence of `"Allow While Using App" Button`
-    t =  6157.02s Find the Target Application 'com.tenzy.toolkit'
-    t =  6157.10s Setting appearance mode to Dark
-    t =  6159.11s     Wait for com.tenzy.toolkit to idle
-    t =  6160.18s Swipe up Target Application 'com.tenzy.toolkit'
-    t =  6160.18s     Wait for com.tenzy.toolkit to idle
-    t =  6160.18s     Find the Target Application 'com.tenzy.toolkit'
-    t =  6160.19s     Check for interrupting elements affecting "Tenzy" Application
-    t =  6160.20s     Synthesize event
-    t =  6160.60s     Wait for com.tenzy.toolkit to idle
-    t =  6161.09s Swipe up Target Application 'com.tenzy.toolkit'
-    t =  6161.09s     Wait for com.tenzy.toolkit to idle
-    t =  6161.10s     Find the Target Application 'com.tenzy.toolkit'
-    t =  6161.12s     Check for interrupting elements affecting "Tenzy" Application
-    t =  6161.14s     Synthesize event
-    t =  6161.53s     Wait for com.tenzy.toolkit to idle
-    t =  6162.04s Swipe up Target Application 'com.tenzy.toolkit'
-    t =  6162.04s     Wait for com.tenzy.toolkit to idle
-    t =  6162.05s     Find the Target Application 'com.tenzy.toolkit'
-    t =  6162.07s     Check for interrupting elements affecting "Tenzy" Application
-    t =  6162.09s     Synthesize event
-    t =  6162.47s     Wait for com.tenzy.toolkit to idle
-    t =  6162.99s Swipe up Target Application 'com.tenzy.toolkit'
-    t =  6163.00s     Wait for com.tenzy.toolkit to idle
-    t =  6163.00s     Find the Target Application 'com.tenzy.toolkit'
-    t =  6163.02s     Check for interrupting elements affecting "Tenzy" Application
-    t =  6163.04s     Synthesize event
-    t =  6163.43s     Wait for com.tenzy.toolkit to idle
-    t =  6163.94s Swipe up Target Application 'com.tenzy.toolkit'
-    t =  6163.94s     Wait for com.tenzy.toolkit to idle
-    t =  6163.95s     Find the Target Application 'com.tenzy.toolkit'
-    t =  6163.97s     Check for interrupting elements affecting "Tenzy" Application
-    t =  6163.99s     Synthesize event
-    t =  6164.37s     Wait for com.tenzy.toolkit to idle
-    t =  6164.88s Swipe up Target Application 'com.tenzy.toolkit'
-    t =  6164.88s     Wait for com.tenzy.toolkit to idle
-    t =  6164.88s     Find the Target Application 'com.tenzy.toolkit'
-    t =  6164.91s     Check for interrupting elements affecting "Tenzy" Application
-    t =  6164.92s     Synthesize event
-    t =  6165.31s     Wait for com.tenzy.toolkit to idle
-    t =  6165.83s Swipe up Target Application 'com.tenzy.toolkit'
-    t =  6165.83s     Wait for com.tenzy.toolkit to idle
-    t =  6165.83s     Find the Target Application 'com.tenzy.toolkit'
-    t =  6165.85s     Check for interrupting elements affecting "Tenzy" Application
-    t =  6165.87s     Synthesize event
-    t =  6166.26s     Wait for com.tenzy.toolkit to idle
-    t =  6166.78s Swipe up Target Application 'com.tenzy.toolkit'
-    t =  6166.78s     Wait for com.tenzy.toolkit to idle
-    t =  6166.78s     Find the Target Application 'com.tenzy.toolkit'
-    t =  6166.80s     Check for interrupting elements affecting "Tenzy" Application
-    t =  6166.82s     Synthesize event
-    t =  6167.21s     Wait for com.tenzy.toolkit to idle
-    t =  6167.73s Swipe up Target Application 'com.tenzy.toolkit'
-    t =  6167.73s     Wait for com.tenzy.toolkit to idle
-    t =  6167.73s     Find the Target Application 'com.tenzy.toolkit'
-    t =  6167.76s     Check for interrupting elements affecting "Tenzy" Application
-    t =  6167.77s     Synthesize event
-    t =  6168.16s     Wait for com.tenzy.toolkit to idle
-    t =  6169.53s Find the Target Application 'com.tenzy.toolkit'
-    t =  6169.56s Setting appearance mode to Light
-    t =  6171.58s     Wait for com.tenzy.toolkit to idle
-    t =  6172.64s Terminate com.tenzy.toolkit:7885
-LOOKS| 133 of 133 terms
-    t =  6173.97s Setting appearance mode to Light
-    t =  6173.98s     Wait for com.apple.springboard to idle
-    t =  6174.12s Tear Down
-Test Case '-[HandyToolsUITests.LooksTests testHowEveryPageLooks]' passed (6183.205 seconds).
-Test Suite 'LooksTests' passed at 2026-12-25 06:59:40.940.
-	 Executed 1 test, with 0 failures (0 unexpected) in 6183.205 (6183.210) seconds
-Test Suite 'HandyToolsUITests.xctest' passed at 2026-12-25 06:59:40.946.
-	 Executed 1 test, with 0 failures (0 unexpected) in 6183.205 (6183.216) seconds
-Test Suite 'Selected tests' passed at 2026-12-25 06:59:40.946.
-	 Executed 1 test, with 0 failures (0 unexpected) in 6183.205 (6183.216) seconds
-2026-12-25 06:59:54.395 xcodebuild[4734:724361] [MT] IDETestOperationsObserverDebug: 6205.914 elapsed -- Testing started completed.
-2026-12-25 06:59:54.395 xcodebuild[4734:724361] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-25 06:59:54.395 xcodebuild[4734:724361] [MT] IDETestOperationsObserverDebug: 6205.914 sec, +6205.914 sec -- end
+ Any`
+    t =    43.34s         Capturing element debug description
+    t =    44.29s     Checking `Expect predicate `existsNoRetry == 1` for object "compare-original" Any`
+    t =    44.29s         Checking existence of `"compare-original" Any`
+    t =    44.35s         Capturing element debug description
+    t =    45.32s     Checking `Expect predicate `existsNoRetry == 1` for object "compare-original" Any`
+    t =    45.32s         Checking existence of `"compare-original" Any`
+    t =    45.38s         Capturing element debug description
+    t =    46.28s     Checking `Expect predicate `existsNoRetry == 1` for object "compare-original" Any`
+    t =    46.28s         Checking existence of `"compare-original" Any`
+    t =    46.34s         Capturing element debug description
+    t =    46.34s     Checking existence of `"compare-original" Any`
+    t =    46.37s Collecting debug information to assist test failure triage
+    t =    46.37s     Requesting snapshot of accessibility hierarchy for app with pid 99913
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/GigabytesUITests.swift:40: error: -[HandyToolsUITests.GigabytesUITests testFreeUpGigabytesOnARealVideo] : XCTAssertTrue failed - the original isn't beside the new copy
+    t =    46.60s Checking existence of `"compare-new" Any`
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/GigabytesUITests.swift:41: error: -[HandyToolsUITests.GigabytesUITests testFreeUpGigabytesOnARealVideo] : XCTAssertTrue failed
+    t =    49.64s Find the Target Application 'com.tenzy.toolkit'
+    t =    49.82s Added attachment named 'compare'
+    t =    49.82s Find the Target Application 'com.tenzy.toolkit'
+    t =    49.96s Tap "compare-done" Any
+    t =    49.96s     Wait for com.tenzy.toolkit to idle
+    t =    49.96s     Find the "compare-done" Any
+    t =    50.99s         Find the "compare-done" Any (retry 1)
+    t =    52.05s         Find the "compare-done" Any (retry 2)
+    t =    52.11s Requesting snapshot of accessibility hierarchy for app with pid 99913
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/GigabytesUITests.swift:43: error: -[HandyToolsUITests.GigabytesUITests testFreeUpGigabytesOnARealVideo] : Failed to tap "compare-done" Any: No matches found for first query match sequence: `Descendants matching type Any` -> `Elements matching predicate '"compare-done" IN identifiers'`, given input App element pid: 99913
+    t =    52.16s Tear Down
+Test Case '-[HandyToolsUITests.GigabytesUITests testFreeUpGigabytesOnARealVideo]' failed (52.530 seconds).
+Test Case '-[HandyToolsUITests.GigabytesUITests testMostLovedStartsWithTheThreeDefaults]' started.
+    t =     0.00s Start Test at 2026-12-25 18:34:08.207
+    t =     0.02s Set Up
+    t =     0.03s Checking existence of `Alert (First Match)`
+    t =     0.05s Open com.tenzy.toolkit
+    t =     0.05s     Launch com.tenzy.toolkit
+    t =     0.05s         Terminate com.tenzy.toolkit:99913
+2026-12-25 18:34:09.347 xcodebuild[99874:2290722] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-25 18:34:09.347 xcodebuild[99874:2290722] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.56s         Setting up automation session
+    t =     3.53s         Wait for com.tenzy.toolkit to idle
+    t =     5.52s Waiting 60.0s for "home-browse" Any to exist
+    t =     6.58s     Checking `Expect predicate `existsNoRetry == 1` for object "home-browse" Any`
+    t =     6.58s         Checking existence of `"home-browse" Any`
+    t =     6.71s Waiting 5.0s for "Audio to transcript" StaticText to exist
+    t =     7.77s     Checking `Expect predicate `existsNoRetry == 1` for object "Audio to transcript" StaticText`
+    t =     7.77s         Checking existence of `"Audio to transcript" StaticText`
+    t =     7.82s Waiting 5.0s for "Free up gigabytes" StaticText to exist
+    t =     8.88s     Checking `Expect predicate `existsNoRetry == 1` for object "Free up gigabytes" StaticText`
+    t =     8.89s         Checking existence of `"Free up gigabytes" StaticText`
+    t =     8.93s Waiting 5.0s for "Contacts clean-up" StaticText to exist
+    t =     9.99s     Checking `Expect predicate `existsNoRetry == 1` for object "Contacts clean-up" StaticText`
+    t =    10.00s         Checking existence of `"Contacts clean-up" StaticText`
+    t =    10.03s Find the Target Application 'com.tenzy.toolkit'
+    t =    10.17s Added attachment named 'home'
+    t =    10.17s Find the Target Application 'com.tenzy.toolkit'
+    t =    10.29s Tear Down
+Test Case '-[HandyToolsUITests.GigabytesUITests testMostLovedStartsWithTheThreeDefaults]' passed (10.537 seconds).
+Test Suite 'GigabytesUITests' failed at 2026-12-25 18:34:18.745.
+	 Executed 3 tests, with 3 failures (0 unexpected) in 73.994 (73.998) seconds
+Test Suite 'HandyToolsUITests.xctest' failed at 2026-12-25 18:34:18.745.
+	 Executed 3 tests, with 3 failures (0 unexpected) in 73.994 (73.999) seconds
+Test Suite 'Selected tests' failed at 2026-12-25 18:34:18.746.
+	 Executed 3 tests, with 3 failures (0 unexpected) in 73.994 (74.000) seconds
+2026-12-25 18:34:32.494 xcodebuild[99874:2290722] [MT] IDETestOperationsObserverDebug: 96.654 elapsed -- Testing started completed.
+2026-12-25 18:34:32.494 xcodebuild[99874:2290722] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-25 18:34:32.494 xcodebuild[99874:2290722] [MT] IDETestOperationsObserverDebug: 96.654 sec, +96.654 sec -- end
 
 Test session results, code coverage, and logs:
-	/Users/mananshah/Library/Developer/Xcode/DerivedData/HandyTools-conwnomtphfgyogggiphbccikicz/Logs/Test/Test-HandyTools-2026.12.25_05-16-28--0600.xcresult
+	/Users/mananshah/Library/Developer/Xcode/DerivedData/HandyTools-efvmbhzjmyugaahemkjhwllkohzu/Logs/Test/Test-HandyTools-2026.12.25_18-32-55--0600.xcresult
 
-** TEST EXECUTE SUCCEEDED **
+Failing tests:
+	GigabytesUITests.testFreeUpGigabytesOnARealVideo()
+	GigabytesUITests.testFreeUpGigabytesOnARealVideo()
+	GigabytesUITests.testFreeUpGigabytesOnARealVideo()
+
+** TEST EXECUTE FAILED **
 
 Testing started
