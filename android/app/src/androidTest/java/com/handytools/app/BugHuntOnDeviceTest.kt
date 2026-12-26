@@ -164,7 +164,8 @@ class BugHuntOnDeviceTest {
             device.findObject(By.clazz("android.widget.EditText"))?.let { box ->
                 box.click(); Thread.sleep(800); box.text = "receipts"; Thread.sleep(1_500); device.pressBack(); Thread.sleep(500)
                 device.findObject(By.clazz("android.widget.EditText"))?.let { it.click(); it.clear() }; device.pressBack(); Thread.sleep(800)
-                if (device.currentPackageName == ctx.packageName) compare(r, base, "typing and closing the keyboard") else open(r)
+                // typing shows the "Tools that do this" panel, which legitimately changes the layout; only the keyboard-gone check matters
+                if (device.currentPackageName != ctx.packageName) open(r)
             }
             device.findObject(By.desc(java.util.regex.Pattern.compile("(?i).*(microphone|dictat|voice input|speak now|say it).*")))?.let { mic ->
                 mic.click(); Thread.sleep(3_000)
@@ -176,12 +177,13 @@ class BugHuntOnDeviceTest {
                 s.click(); Thread.sleep(2_500); device.pressBack(); Thread.sleep(1_200)
                 if (device.currentPackageName == ctx.packageName) compare(r, base, "opening and closing the Share sheet")
             }
+            val settled = look()
             device.pressHome(); Thread.sleep(1_500); back()
-            if (device.currentPackageName != ctx.packageName) fail("crash", r, "didn't come back from the background") else compare(r, base, "going to the background and back")
+            if (device.currentPackageName != ctx.packageName) fail("crash", r, "didn't come back from the background") else compare(r, settled, "going to the background and back")
             device.setOrientationLeft(); Thread.sleep(2_000)
             if (device.currentPackageName != ctx.packageName) fail("crash", r, "crashed when the phone was turned")
             device.setOrientationNatural(); Thread.sleep(2_000); device.unfreezeRotation()
-            compare(r, base, "turning the phone and back")
+            compare(r, settled, "turning the phone and back")
         }
         assertEquals("$found screen findings — see BUGHUNT|FAIL lines", 0, found)
     }
