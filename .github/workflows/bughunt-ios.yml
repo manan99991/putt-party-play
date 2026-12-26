@@ -33,9 +33,10 @@ jobs:
           pip install -q pillow pillow-heif tifffile numpy python-pptx pyarrow
       - name: Make the corpus
         run: |
-          python3 .github/tools/bughunt/make-corpus.py corpus --huge-mb 600
-          python3 .github/tools/bughunt/fetch-real.py corpus-real 12 || true; mv corpus-real corpus/real
-          python3 .github/fetch-real-photos.py corpus/realset 12 || true
+          timeout 900 python3 .github/tools/bughunt/make-corpus.py corpus --huge-mb 600
+          echo "CORPUS| files done $(date +%T)"
+          timeout 900 python3 .github/tools/bughunt/fetch-real.py corpus-real 12 || true; mkdir -p corpus-real; mv corpus-real corpus/real
+          timeout 900 python3 .github/fetch-real-photos.py corpus/realset 12 || true
           python3 .github/tools/bughunt/make-speech.py corpus/realset corpus || true
           python3 .github/tools/bughunt/make-menus.py corpus || true
           python3 .github/tools/bughunt/make-library.py corpus || true
