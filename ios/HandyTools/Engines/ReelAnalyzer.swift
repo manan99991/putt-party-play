@@ -87,6 +87,7 @@ enum ReelAnalyzer {
                 let w = 96, h = px.count / 96
                 l.bright = px.reduce(0, +) / Double(px.count)
                 l.sharp = sharpness(px, w: w, h: h)
+                l.interest = interest(px, w: w, h: h)
                 if let p = prev, p.count == px.count {
                     l.motion = min(1, zip(p, px).reduce(0.0) { $0 + abs($1.0 - $1.1) } / Double(px.count) * 9)
                 }
@@ -128,6 +129,18 @@ enum ReelAnalyzer {
         let variance = sum2 / n - pow(sum / n, 2)
         // ~0.0004 is soft, ~0.006 is crisp at this size.
         return min(1, max(0, (log10(max(1e-6, variance)) + 3.6) / 1.6))
+    }
+
+    /// Where the detail is: the middle of the picture's edges, weighted by how strong they are (0…1, top-left).
+    static func interest(_ px: [Double], w: Int, h: Int) -> CGPoint? {
+        guard w > 2, h > 2 else { return nil }
+        var sx = 0.0, sy = 0.0, sw = 0.0
+        for y in 1..<(h - 1) { for x in 1..<(w - 1) {
+            let e = abs(4 * px[y * w + x] - px[y * w + x - 1] - px[y * w + x + 1] - px[(y - 1) * w + x] - px[(y + 1) * w + x])
+            sx += e * Double(x); sy += e * Double(y); sw += e
+        } }
+        guard sw > 1e-3 else { return nil }
+        return CGPoint(x: sx / sw / Double(w), y: sy / sw / Double(h))
     }
 
     /// Faces (0…1 of the upright picture, top-left origin) and how much the biggest one smiles.

@@ -31,6 +31,8 @@ enum ReelRenderer {
         let titleY: CGFloat
         let letterbox: Bool
         let cardImages: [CIImage?]
+        /// Shots whose faces are too big for the reel's shape: shown whole over a soft, blurred copy of themselves.
+        let fitWhole: [Bool]
         init(plan: ReelDirector.Plan, style: ReelStyle, size: CGSize, sources: [ReelAnalyzer.Source], trackOf: [CMPersistentTrackID],
              title: String?, endText: String?, cards: [Card], letterbox: Bool) {
             self.plan = plan; self.style = style; self.size = size; self.trackOf = trackOf; self.cards = cards; self.letterbox = letterbox
@@ -40,6 +42,13 @@ enum ReelRenderer {
                 let up = sources.indices.contains(s.clip) ? sources[s.clip].upright : size
                 return ReelDirector.crop(source: up, out: letterbox ? CGSize(width: size.width, height: size.width / 2.39) : size,
                                          focus: s.focus, faces: s.faces, zoom: 1)
+            }
+            let outShape = letterbox ? CGSize(width: size.width, height: size.width / 2.39) : size
+            fitWhole = plan.shots.map { s in
+                guard let f = s.faces, sources.indices.contains(s.clip) else { return false }
+                let up = sources[s.clip].upright
+                let c = ReelDirector.crop(source: up, out: outShape, focus: s.focus, faces: nil, zoom: 1)
+                return f.width * up.width * 1.1 > c.width || f.height * up.height * 1.1 > c.height
             }
             let fontSide = min(size.width, size.height)
             titleImage = title.flatMap { ReelRenderer.words($0, style: style, side: fontSide, big: true) }
@@ -140,25 +149,37 @@ enum ReelRenderer {
         let mix = AVMutableAudioMix()
         var params: [AVMutableAudioMixInputParameters] = []
         let fadeOut = min(1.6, plan.total * 0.2)
+        // Ramps on one track must never overlap (AVFoundation throws), so they are collected, sorted and any that would
+        // run into the one before are left out.
+        func ramps(_ p: AVMutableAudioMixInputParameters, _ list: [(from: Float, to: Float, at: Double, len: Double)]) {
+            var end = -1.0
+            for r in list.sorted(by: { $0.at < $1.at }) where r.len > 0.001 && r.at >= end + 0.001 && r.at + r.len <= plan.total + 0.001 {
+                p.setVolumeRamp(fromStartVolume: r.from, toEndVolume: r.to, timeRange: CMTimeRange(start: ts(r.at), duration: ts(r.len)))
+                end = r.at + r.len
+            }
+        }
         if let musicTrack {
             let p = AVMutableAudioMixInputParameters(track: musicTrack)
-            p.setVolumeRamp(fromStartVolume: 0, toEndVolume: 1, timeRange: CMTimeRange(start: .zero, duration: ts(0.06)))
-            for (span, loud) in loudSpans where loud > 0.55 {
+            var list: [(from: Float, to: Float, at: Double, len: Double)] = [(0, 1, 0, 0.06)]
+            for (span, loud) in loudSpans where loud > 0.55 && span.upperBound < plan.total - fadeOut - 0.2 {
                 // A laugh or cheer: the music dips so it's heard.
-                p.setVolumeRamp(fromStartVolume: 1, toEndVolume: 0.55, timeRange: CMTimeRange(start: ts(span.lowerBound), duration: ts(0.15)))
-                p.setVolumeRamp(fromStartVolume: 0.55, toEndVolume: 1, timeRange: CMTimeRange(start: ts(max(span.lowerBound + 0.2, span.upperBound - 0.15)), duration: ts(0.15)))
+                list.append((1, 0.55, span.lowerBound, 0.15))
+                list.append((0.55, 1, max(span.lowerBound + 0.2, span.upperBound - 0.15), 0.15))
             }
-            p.setVolumeRamp(fromStartVolume: 1, toEndVolume: 0, timeRange: CMTimeRange(start: ts(plan.total - fadeOut), duration: ts(fadeOut)))
+            list.append((1, 0, plan.total - fadeOut, fadeOut))
+            ramps(p, list)
             params.append(p)
         }
         if let clipAudio {
             let p = AVMutableAudioMixInputParameters(track: clipAudio)
-            p.setVolume(Float(clipSound), at: .zero)
+            p.setVolume(0, at: .zero)
+            var list: [(from: Float, to: Float, at: Double, len: Double)] = []
             for (span, loud) in loudSpans {
                 let v = Float(loud > 0.55 ? min(0.85, clipSound * 3) : clipSound)
-                p.setVolumeRamp(fromStartVolume: 0, toEndVolume: v, timeRange: CMTimeRange(start: ts(span.lowerBound), duration: ts(0.06)))
-                p.setVolumeRamp(fromStartVolume: v, toEndVolume: 0, timeRange: CMTimeRange(start: ts(max(span.lowerBound + 0.07, span.upperBound - 0.08)), duration: ts(0.08)))
+                list.append((0, v, span.lowerBound, 0.06))
+                list.append((v, 0, max(span.lowerBound + 0.07, span.upperBound - 0.08), 0.08))
             }
+            ramps(p, list)
             params.append(p)
         }
         mix.inputParameters = params
@@ -313,6 +334,21 @@ enum ReelRenderer {
         img = img.transformed(by: CGAffineTransform(translationX: -img.extent.minX, y: -img.extent.minY))
         let W = img.extent.width, H = img.extent.height
         guard W > 1, H > 1 else { return img }
+        if sc.fitWhole.indices.contains(k), sc.fitWhole[k] {
+            // The whole picture, as big as fits, gently moving; behind it the same picture filling the frame, blurred and a
+            // little darker — the faces are never cut and there are never bars.
+            let rect = CGRect(origin: .zero, size: size)
+            let z = CGFloat(ReelDirector.zoom(s, at: t, beats: sc.plan.beats))
+            let fit = min(size.width / W, size.height / H) * min(z, 1.06)
+            let fill = max(size.width / W, size.height / H) * 1.08
+            let front = img.transformed(by: CGAffineTransform(scaleX: fit, y: fit))
+                .transformed(by: CGAffineTransform(translationX: (size.width - W * fit) / 2, y: (size.height - H * fit) / 2))
+            let back = img.transformed(by: CGAffineTransform(scaleX: fill, y: fill))
+                .transformed(by: CGAffineTransform(translationX: (size.width - W * fill) / 2, y: (size.height - H * fill) / 2))
+                .clampedToExtent().applyingGaussianBlur(sigma: Double(min(size.width, size.height)) * 0.04).cropped(to: rect)
+                .applyingFilter("CIColorControls", parameters: [kCIInputBrightnessKey: -0.06, kCIInputSaturationKey: 1.1])
+            return front.composited(over: back).cropped(to: rect)
+        }
         // The planned crop, in this frame's own pixels (a preview frame can be smaller than the clip).
         let up = sc.uprights.indices.contains(s.clip) ? sc.uprights[s.clip] : CGSize(width: W, height: H)
         var c = sc.crops[k]

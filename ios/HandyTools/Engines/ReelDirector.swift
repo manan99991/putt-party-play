@@ -17,6 +17,8 @@ enum ReelDirector {
         var faces: [CGRect] = []
         var smile: Double = 0
         var loud: Double = 0
+        /// Where the detail is (0…1, top-left), for shots with no face: the crop goes there, not onto a blank wall.
+        var interest: CGPoint?
     }
     /// A clip as the director sees it. Photos are clips too (`photo`), with one long look.
     struct Clip: Equatable, Sendable {
@@ -112,7 +114,11 @@ enum ReelDirector {
     /// The middle of the faces seen in a stretch, and the box they all fit in.
     static func focus(_ clip: Clip, from: Double, length: Double) -> (CGPoint, CGRect?) {
         let faces = clip.looks.filter { $0.t >= from - 0.3 && $0.t <= from + length + 0.3 }.flatMap(\.faces)
-        guard !faces.isEmpty else { return (CGPoint(x: 0.5, y: 0.45), nil) }
+        guard !faces.isEmpty else {
+            let pts = clip.looks.filter { $0.t >= from - 0.3 && $0.t <= from + length + 0.3 }.compactMap(\.interest)
+            guard !pts.isEmpty else { return (CGPoint(x: 0.5, y: 0.45), nil) }
+            return (CGPoint(x: pts.map(\.x).reduce(0, +) / CGFloat(pts.count), y: pts.map(\.y).reduce(0, +) / CGFloat(pts.count)), nil)
+        }
         let box = faces.dropFirst().reduce(faces[0]) { $0.union($1) }
         // Lean a little to the biggest face (the person the clip is about).
         let big = faces.max { $0.width * $0.height < $1.width * $1.height } ?? box
