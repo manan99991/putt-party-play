@@ -26,7 +26,7 @@ INSTRUMENTATION_STATUS: test=menusInNineLanguagesAreRead
 INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_RESULT: stream=
 
-Time: 510.647
+Time: 510.662
 There was 1 failure:
 1) menusInNineLanguagesAreRead(com.handytools.app.MenuLanguagesOnDeviceTest)
 java.lang.AssertionError: menus read under 80%: [menu-ru-photo.jpg 0/10, menu-th-flat.jpg 2/10, menu-th-photo.jpg 0/10, menu-zh-Hans-flat.jpg 6/10, menu-zh-Hant-photo.jpg 3/10]
