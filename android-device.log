@@ -1,47 +1,146 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.DamagedVideoOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.OldKindsOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.DamagedVideoOnDeviceTest:
-INSTRUMENTATION_STATUS: test=damagedVideosGiveTheBestThereIsOrSaySo
+com.handytools.app.OldKindsOnDeviceTest:
+INSTRUMENTATION_STATUS: test=theirPagesSayWhatTheyAre
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.DamagedVideoOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.OldKindsOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[cut.mp4 Mute never finished (3 min), cut.mp4 To MP4 never finished (3 min), cut.mp4 Mute, step never finished (3 min), cut.mp4 To MP4, step never finished (3 min), noisy.mp4 Trim never finished (3 min), noisy.mp4 Mute never finished (3 min), noisy.mp4 To MP4 never finished (3 min), noisy.mp4 Trim, step never finished (3 min), noisy.mp4 Mute, step never finished (3 min), noisy.mp4 To MP4, step never finished (3 min)]>
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=theirPagesSayWhatTheyAre
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.OldKindsOnDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=soundThePhoneCantPlayBecomesAnM4a
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.OldKindsOnDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=soundThePhoneCantPlayBecomesAnM4a
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.OldKindsOnDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=readableFilesAreNeverCalledDamaged
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.OldKindsOnDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=readableFilesAreNeverCalledDamaged
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.OldKindsOnDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=oldWordAndExcelAreRead
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.OldKindsOnDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=oldWordAndExcelAreRead
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.OldKindsOnDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=tiffAndDngOpenAsPhotos
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.OldKindsOnDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=tiffAndDngOpenAsPhotos
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.ScreensSteadyOnDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=
+com.handytools.app.ScreensSteadyOnDeviceTest:
+INSTRUMENTATION_STATUS: test=sizesStayPutDarkBiggestText
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.ScreensSteadyOnDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=sizesStayPutDarkBiggestText
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.ScreensSteadyOnDeviceTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=randomTapsNeverFreezeTheScreen
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.ScreensSteadyOnDeviceTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[audioedit held 1522 ms: Modifier$Node.onDetach:328 < Modifier$Node.runDetachLifecycle$ui_release:282 < NodeChain.runDetachLifecycle$ui_release:359 < LayoutNode.detach$ui_release:542 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.onChildRe]>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:120)
 	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.DamagedVideoOnDeviceTest.damagedVideosGiveTheBestThereIsOrSaySo(DamagedVideoOnDeviceTest.kt:48)
+	at com.handytools.app.ScreensSteadyOnDeviceTest.randomTapsNeverFreezeTheScreen(ScreensSteadyOnDeviceTest.kt:116)
 
 INSTRUMENTATION_STATUS: stream=
-Error in damagedVideosGiveTheBestThereIsOrSaySo(com.handytools.app.DamagedVideoOnDeviceTest):
-java.lang.AssertionError: expected:<[]> but was:<[cut.mp4 Mute never finished (3 min), cut.mp4 To MP4 never finished (3 min), cut.mp4 Mute, step never finished (3 min), cut.mp4 To MP4, step never finished (3 min), noisy.mp4 Trim never finished (3 min), noisy.mp4 Mute never finished (3 min), noisy.mp4 To MP4 never finished (3 min), noisy.mp4 Trim, step never finished (3 min), noisy.mp4 Mute, step never finished (3 min), noisy.mp4 To MP4, step never finished (3 min)]>
+Error in randomTapsNeverFreezeTheScreen(com.handytools.app.ScreensSteadyOnDeviceTest):
+java.lang.AssertionError: expected:<[]> but was:<[audioedit held 1522 ms: Modifier$Node.onDetach:328 < Modifier$Node.runDetachLifecycle$ui_release:282 < NodeChain.runDetachLifecycle$ui_release:359 < LayoutNode.detach$ui_release:542 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.onChildRe]>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:120)
 	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.DamagedVideoOnDeviceTest.damagedVideosGiveTheBestThereIsOrSaySo(DamagedVideoOnDeviceTest.kt:48)
+	at com.handytools.app.ScreensSteadyOnDeviceTest.randomTapsNeverFreezeTheScreen(ScreensSteadyOnDeviceTest.kt:116)
 
-INSTRUMENTATION_STATUS: test=damagedVideosGiveTheBestThereIsOrSaySo
+INSTRUMENTATION_STATUS: test=randomTapsNeverFreezeTheScreen
 INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.ScreensSteadyOnDeviceTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=sizesStayPut
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.ScreensSteadyOnDeviceTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=sizesStayPut
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 1,801.377
+Time: 633.092
 There was 1 failure:
-1) damagedVideosGiveTheBestThereIsOrSaySo(com.handytools.app.DamagedVideoOnDeviceTest)
-java.lang.AssertionError: expected:<[]> but was:<[cut.mp4 Mute never finished (3 min), cut.mp4 To MP4 never finished (3 min), cut.mp4 Mute, step never finished (3 min), cut.mp4 To MP4, step never finished (3 min), noisy.mp4 Trim never finished (3 min), noisy.mp4 Mute never finished (3 min), noisy.mp4 To MP4 never finished (3 min), noisy.mp4 Trim, step never finished (3 min), noisy.mp4 Mute, step never finished (3 min), noisy.mp4 To MP4, step never finished (3 min)]>
+1) randomTapsNeverFreezeTheScreen(com.handytools.app.ScreensSteadyOnDeviceTest)
+java.lang.AssertionError: expected:<[]> but was:<[audioedit held 1522 ms: Modifier$Node.onDetach:328 < Modifier$Node.runDetachLifecycle$ui_release:282 < NodeChain.runDetachLifecycle$ui_release:359 < LayoutNode.detach$ui_release:542 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.onChildRe]>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:120)
 	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.DamagedVideoOnDeviceTest.damagedVideosGiveTheBestThereIsOrSaySo(DamagedVideoOnDeviceTest.kt:48)
+	at com.handytools.app.ScreensSteadyOnDeviceTest.randomTapsNeverFreezeTheScreen(ScreensSteadyOnDeviceTest.kt:116)
 
 FAILURES!!!
-Tests run: 1,  Failures: 1
+Tests run: 8,  Failures: 1
 
 
 INSTRUMENTATION_CODE: -1
