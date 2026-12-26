@@ -51,7 +51,7 @@ object BeatSync {
             ex.selectTrack(track)
             val srcRate = fmt.getInteger(MediaFormat.KEY_SAMPLE_RATE)
             val channels = if (fmt.containsKey(MediaFormat.KEY_CHANNEL_COUNT)) fmt.getInteger(MediaFormat.KEY_CHANNEL_COUNT) else 1
-            val mime = fmt.getString(MediaFormat.KEY_MIME)!!
+            val mime = fmt.getString(MediaFormat.KEY_MIME).orEmpty()
             val dec = MediaCodec.createDecoderByType(mime)
             dec.configure(fmt, null, null, 0)
             dec.start()
@@ -68,7 +68,7 @@ object BeatSync {
                     val ii = dec.dequeueInputBuffer(10_000)
                     if (ii >= 0) {
                         steps++
-                        val ib = dec.getInputBuffer(ii)!!
+                        val ib = dec.getInputBuffer(ii) ?: throw java.io.IOException("the media decoder gave no buffer")
                         val sz = ex.readSampleData(ib, 0)
                         if (sz < 0) { dec.queueInputBuffer(ii, 0, 0, 0, MediaCodec.BUFFER_FLAG_END_OF_STREAM); inDone = true }
                         else { dec.queueInputBuffer(ii, 0, sz, ex.sampleTime, 0); ex.advance() }
@@ -236,7 +236,7 @@ object BeatSync {
                     val ii = enc.dequeueInputBuffer(10_000)
                     if (ii >= 0) {
                         steps++
-                        val ib = enc.getInputBuffer(ii)!!; ib.clear()
+                        val ib = enc.getInputBuffer(ii) ?: throw java.io.IOException("the media decoder gave no buffer"); ib.clear()
                         val remaining = totalSamples - fed
                         if (remaining <= 0L) {
                             enc.queueInputBuffer(ii, 0, 0, ptsUs(fed, rate), MediaCodec.BUFFER_FLAG_END_OF_STREAM); inDone = true
@@ -257,7 +257,7 @@ object BeatSync {
                     if (oi == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) { onFormat(enc.outputFormat) }
                     else if (oi >= 0) {
                         steps++
-                        val ob = enc.getOutputBuffer(oi)!!
+                        val ob = enc.getOutputBuffer(oi) ?: throw java.io.IOException("the media decoder gave no buffer")
                         if (info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG != 0) info.size = 0
                         if (info.size > 0) { ob.position(info.offset); ob.limit(info.offset + info.size); onSample(ob, info) }
                         if (info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM != 0) outDone = true

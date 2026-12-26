@@ -11,7 +11,7 @@ final class SafetyGateTests: XCTestCase {
 
     func testTheListsShipInTheApp() { XCTAssertTrue(SafetyRules.found, "the safety word lists aren't in the app") }
 
-    /// fix-a's parity set (tenzy-own-reader 632882b4e, made by the rule at 735a9a4a3; Kotlin matches every line):
+    /// fix-a's parity set (tenzy-safety-next 2a9bd1fe9, with the quiet and touches columns; Kotlin matches every line):
     /// sentence, plan, ask 0/1, blocked steps joined by +. The iPhone must match every line.
     func testMatchesTheParitySetOnEveryLine() {
         SafetyRules.ready()
@@ -22,11 +22,13 @@ final class SafetyGateTests: XCTestCase {
             if SafetyGate.shouldAsk(l[0], steps) != (l[2] == "1") { askWrong.append("ASK \(l[0]) [\(l[1])] want \(l[2])") }
             let want = l.count > 3 ? l[3].split(separator: "+").map(String.init).filter { !$0.isEmpty } : []
             let got = SafetyGate.blocked(l[0], steps)
+            if l.count > 4, SafetyGate.quiet(l[0], steps) != (l[4] == "1") { askWrong.append("QUIET \(l[0]) [\(l[1])] want \(l[4])") }
+            if l.count > 5, SafetyGate.touches(l[0], steps) != (l[5] == "1") { askWrong.append("TOUCHES \(l[0]) [\(l[1])] want \(l[5])") }
             if Set(got) != Set(want) { blockWrong.append("BLOCK \(l[0]) [\(l[1])] got \(got.joined(separator: "+")) want \(want.joined(separator: "+"))") }
         }
         print("SAFETY| parity: ask \(all.count - askWrong.count)/\(all.count), blocked \(all.count - blockWrong.count)/\(all.count)")
         for w in (askWrong + blockWrong).prefix(40) { print("SAFETY| \(w)") }
-        XCTAssertEqual(all.count, 4826, "the parity set didn't load whole")
+        XCTAssertEqual(all.count, 5000, "the parity set didn't load whole")
         XCTAssertTrue(askWrong.isEmpty && blockWrong.isEmpty, (askWrong + blockWrong).prefix(10).joined(separator: "\n"))
     }
 

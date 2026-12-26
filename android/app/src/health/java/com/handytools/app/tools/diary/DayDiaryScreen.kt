@@ -398,7 +398,7 @@ private fun DiaryCalendar() {
     var streak by remember { mutableIntStateOf(0) }
     var showMonth by remember { mutableStateOf(false) }
     val y = month.get(Calendar.YEAR); val m = month.get(Calendar.MONTH) + 1
-    LaunchedEffect(y, m) { days = withContext(Dispatchers.IO) { DiaryStore.month(ctx, y, m) }; streak = withContext(Dispatchers.IO) { DayDiary.streak(DiaryStore.allKeys(ctx), System.currentTimeMillis()) } }
+    LaunchedEffect(y, m) { days = withContext(Dispatchers.IO) { DiaryStore.recoverOldDays(ctx); DiaryStore.month(ctx, y, m) }; streak = withContext(Dispatchers.IO) { DayDiary.streak(DiaryStore.allKeys(ctx), System.currentTimeMillis()) } }
     val now = Calendar.getInstance()
     val isNow = y == now.get(Calendar.YEAR) && m == now.get(Calendar.MONTH) + 1
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState())) {

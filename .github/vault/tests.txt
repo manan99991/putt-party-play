@@ -1,0 +1,3 @@
+HandyToolsTests/VaultOpenTests
+HandyToolsUITests/VaultOpenMatrixUITests
+# rerun after merge

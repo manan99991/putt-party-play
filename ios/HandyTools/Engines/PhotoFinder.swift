@@ -196,7 +196,7 @@ enum PhotoFinder {
         return dir.appendingPathComponent("photo-finder-v4.json")   // v4: readings that lost their text to a failed classifier are redone
     }
     static func loadCache() -> [String: Seen] {
-        (try? Data(contentsOf: cacheURL)).flatMap { try? JSONDecoder().decode([String: Seen].self, from: $0) } ?? [:]
+        (try? Data(contentsOf: cacheURL)).flatMap { try? SafeList.decodeMap([String: Seen].self, from: $0) } ?? [:]
     }
     static func saveCache(_ c: [String: Seen]) {
         if let d = try? JSONEncoder().encode(c) { try? d.write(to: cacheURL, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication]) }
@@ -418,15 +418,6 @@ enum PhotoFinder {
         matches = scored.map(\.0)
     }
     func stop() { task?.cancel() }
-}
-
-/// Whether the scene classifier works on this phone right now: after two failures in a row it's left alone for ten minutes.
-private final class ClassifierState: @unchecked Sendable {
-    static let shared = ClassifierState()
-    private let lock = NSLock(); private var fails = 0, until = Date.distantPast
-    var usable: Bool { lock.lock(); defer { lock.unlock() }; return Date() >= until }
-    func worked() { lock.lock(); fails = 0; lock.unlock() }
-    func failed() { lock.lock(); fails += 1; if fails >= 2 { until = Date().addingTimeInterval(600); fails = 0 }; lock.unlock() }
 }
 
 /// Photos an autorun couldn't look at because iCloud didn't hand them over: kept by job and looked at again next time, whatever period

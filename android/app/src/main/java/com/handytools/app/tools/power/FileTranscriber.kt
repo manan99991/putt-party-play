@@ -101,7 +101,7 @@ object FileTranscriber {
         if (track < 0 || format == null) { extractor.release(); return null }
         extractor.selectTrack(track)
 
-        val mime = format.getString(MediaFormat.KEY_MIME)!!
+        val mime = format.getString(MediaFormat.KEY_MIME).orEmpty()
         val sampleRate = format.getInteger(MediaFormat.KEY_SAMPLE_RATE)
         val channels = if (format.containsKey(MediaFormat.KEY_CHANNEL_COUNT)) format.getInteger(MediaFormat.KEY_CHANNEL_COUNT) else 1
 
@@ -122,7 +122,7 @@ object FileTranscriber {
                     val inIx = codec.dequeueInputBuffer(10_000)
                     if (inIx >= 0) {
                         steps++
-                        val buf = codec.getInputBuffer(inIx)!!
+                        val buf = codec.getInputBuffer(inIx) ?: throw java.io.IOException("the media decoder gave no buffer")
                         val size = extractor.readSampleData(buf, 0)
                         if (size < 0) {
                             codec.queueInputBuffer(inIx, 0, 0, 0, MediaCodec.BUFFER_FLAG_END_OF_STREAM)
@@ -137,7 +137,7 @@ object FileTranscriber {
                 while (outIx >= 0) {
                     steps++
                     if (info.size > 0) {
-                        val buf = codec.getOutputBuffer(outIx)!!
+                        val buf = codec.getOutputBuffer(outIx) ?: throw java.io.IOException("the media decoder gave no buffer")
                         buf.position(info.offset); buf.limit(info.offset + info.size)
                         writeMonoPcm16(buf, channels, sink)
                     }

@@ -76,3 +76,46 @@ class VaultLogicTest {
         org.junit.Assert.assertEquals(listOf("Café list"), find("cafe")); org.junit.Assert.assertEquals(3, find("  ").size)
     }
 }
+
+/** 26 Dec: a Vault item opens in Tenzy's own viewer, named for what its bytes say it is (iPhone's VaultOpenTests). */
+class VaultOpenLogicTest {
+    private fun bytes(vararg s: Any): ByteArray = s.flatMap { if (it is String) it.toByteArray(Charsets.ISO_8859_1).toList() else listOf((it as Int).toByte()) }.toByteArray()
+    private val mp4 = bytes(0, 0, 0, 0x20, "ftypisom", 0, 0, 2, 0)
+    private val mov = bytes(0, 0, 0, 0x14, "ftypqt  ", 0, 0, 2, 0)
+    private val heic = bytes(0, 0, 0, 0x18, "ftypheic", 0, 0, 0, 0)
+    private val jpg = bytes(0xFF, 0xD8, 0xFF, 0xE0, 0, 0x10, "JFIF", 0)
+    private val pdf = bytes("%PDF-1.7\n%", 0xE2, 0xE3)
+    private val wav = bytes("RIFF", 0x24, 0, 0, 0, "WAVEfmt ")
+    private val junk = ByteArray(64) { (it * 31 + 7).toByte() }.also { it[3] = 0 }
+
+    @Test fun endingComesFromTheBytesWhenTheNameIsVagueOrWrong() {
+        assertEquals("mp4", VaultOpenLogic.realExt("", mp4))
+        assertEquals("mp4", VaultOpenLogic.realExt("bin", mp4))
+        assertEquals("mov", VaultOpenLogic.realExt("mov", mp4))      // same family: the name is kept
+        assertEquals("m4v", VaultOpenLogic.realExt("m4v", mp4))
+        assertEquals("mov", VaultOpenLogic.realExt("pdf", mov))      // a video called .pdf
+        assertEquals("mp4", VaultOpenLogic.realExt("webm", mp4))     // an MP4 called .webm
+        assertEquals("heic", VaultOpenLogic.realExt("", heic))
+        assertEquals("jpg", VaultOpenLogic.realExt("JPG", jpg))
+        assertEquals("heic", VaultOpenLogic.realExt("heic", jpg))    // pictures are one family: the name is kept (the decoder reads the bytes)
+        assertEquals("pdf", VaultOpenLogic.realExt("", pdf))
+        assertEquals("wav", VaultOpenLogic.realExt("", wav))
+        assertEquals("txt", VaultOpenLogic.realExt("", "door code 4411".toByteArray()))
+        assertEquals("bin", VaultOpenLogic.realExt("", junk))
+        assertEquals("xyz", VaultOpenLogic.realExt("xyz", junk))
+    }
+
+    @Test fun eachEndingHasItsViewer() {
+        for (e in listOf("mp4", "mov", "m4v", "3gp", "wav", "m4a", "mp3")) assertEquals(e, VaultOpenLogic.Show.PLAYER, VaultOpenLogic.show(e))
+        for (e in listOf("jpg", "heic", "png", "webp")) assertEquals(e, VaultOpenLogic.Show.PICTURE, VaultOpenLogic.show(e))
+        assertEquals(VaultOpenLogic.Show.PDF, VaultOpenLogic.show("pdf"))
+        assertEquals(VaultOpenLogic.Show.TEXT, VaultOpenLogic.show("txt"))
+        assertEquals(VaultOpenLogic.Show.NONE, VaultOpenLogic.show("xyz"))
+        assertEquals(VaultOpenLogic.Show.NONE, VaultOpenLogic.show("bin"))
+    }
+
+    @Test fun developerReportCarriesNoContent() {
+        val r = VaultOpenLogic.report("video", "", 12, "damaged", "1.0.28", 35)
+        assertTrue(r.contains("ending: none") && r.contains("damaged"))
+    }
+}

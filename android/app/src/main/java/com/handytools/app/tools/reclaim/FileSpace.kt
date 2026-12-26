@@ -87,7 +87,7 @@ object FileSpace {
     @Volatile var why = ""
 
     private fun local(ctx: Context, it: Item, ext: String): File? = runCatching {
-        File(File(ctx.cacheDir, "filespace").apply { mkdirs() }, "in-${System.nanoTime()}.$ext").also { f -> ctx.contentResolver.openInputStream(it.uri)!!.use { i -> f.outputStream().use { o -> i.copyTo(o) } } }
+        File(File(ctx.cacheDir, "filespace").apply { mkdirs() }, "in-${System.nanoTime()}.$ext").also { f -> (ctx.contentResolver.openInputStream(it.uri) ?: throw java.io.FileNotFoundException("this file can\\'t be opened")).use { i -> f.outputStream().use { o -> i.copyTo(o) } } }
     }.getOrNull()
 
     private fun seconds(ctx: Context, u: Uri): Double = com.handytools.app.tools.power.MediaEngine.videoDurationMs(ctx, u) / 1000.0
@@ -156,8 +156,8 @@ object FileSpace {
             val base = m.item.name.substringBeforeLast('.'); val ext = m.copy.extension
             val near: Uri? = runCatching {
                 val p = m.item.parent!!
-                if (p.scheme == "file") Uri.fromFile(File(p.path!!, "$base (smaller).$ext").also { m.copy.copyTo(it, overwrite = false) })
-                else DocumentsContract.createDocument(ctx.contentResolver, p, mime(ext), "$base (smaller).$ext")?.also { u -> ctx.contentResolver.openOutputStream(u)!!.use { o -> m.copy.inputStream().use { it.copyTo(o) } } }
+                if (p.scheme == "file") Uri.fromFile(File(p.path.orEmpty(), "$base (smaller).$ext").also { m.copy.copyTo(it, overwrite = false) })
+                else DocumentsContract.createDocument(ctx.contentResolver, p, mime(ext), "$base (smaller).$ext")?.also { u -> (ctx.contentResolver.openOutputStream(u) ?: throw java.io.FileNotFoundException("this file can\\'t be opened")).use { o -> m.copy.inputStream().use { it.copyTo(o) } } }
             }.getOrNull()
             if (near == null) { failed++; continue }
             // The original into Tenzy's Recently deleted (a real copy of its bytes first), then out of its folder.
@@ -172,13 +172,13 @@ object FileSpace {
     fun bin(ctx: Context, it: Item): Boolean {
         val held = runCatching {
             val f = File(File(ctx.filesDir, "Restored").apply { mkdirs() }, it.name)
-            ctx.contentResolver.openInputStream(it.uri)!!.use { i -> f.outputStream().use { o -> i.copyTo(o) } }
+            (ctx.contentResolver.openInputStream(it.uri) ?: throw java.io.FileNotFoundException("this file can\\'t be opened")).use { i -> f.outputStream().use { o -> i.copyTo(o) } }
             if (f.length() != it.bytes) { f.delete(); null } else f
         }.getOrNull() ?: return false
         // Where it came from goes with it, so Put back returns it to that folder under its own name.
         val home = org.json.JSONObject().put("name", it.name).put("parent", it.parent?.toString()).put("tree", it.tree?.toString())
         com.handytools.app.tools.bin.AppBin.keep(ctx, "folderfile", it.name, null, files = listOf(held), whole = home)
-        return runCatching { if (it.uri.scheme == "file") File(it.uri.path!!).delete() else DocumentsContract.deleteDocument(ctx.contentResolver, it.uri) }.getOrDefault(false)
+        return runCatching { if (it.uri.scheme == "file") File(it.uri.path.orEmpty()).delete() else DocumentsContract.deleteDocument(ctx.contentResolver, it.uri) }.getOrDefault(false)
     }
 
     const val SPEECH_BPS = 64_000
@@ -205,7 +205,7 @@ object FileSpace {
         val name = item.optString("name").ifEmpty { kept.name.substringAfter('-') }
         val parent = item.optString("parent").takeIf { it.isNotEmpty() && it != "null" }?.let(Uri::parse)
         val tree = item.optString("tree").takeIf { it.isNotEmpty() && it != "null" }?.let(Uri::parse)
-        if (into == null && parent?.scheme == "file") return runCatching { val d = File(File(parent.path!!), name); if (d.exists()) Back.FAILED else { kept.copyTo(d); Back.DONE } }.getOrDefault(Back.FAILED)
+        if (into == null && parent?.scheme == "file") return runCatching { val d = File(File(parent.path.orEmpty()), name); if (d.exists()) Back.FAILED else { kept.copyTo(d); Back.DONE } }.getOrDefault(Back.FAILED)
         val granted = ctx.contentResolver.persistedUriPermissions.filter { it.isWritePermission }.map { it.uri }
         val (t, dir) = when {
             into != null -> into to DocumentsContract.buildDocumentUriUsingTree(into, DocumentsContract.getTreeDocumentId(into))
@@ -214,7 +214,7 @@ object FileSpace {
         }
         val ok = runCatching {
             val u = DocumentsContract.createDocument(ctx.contentResolver, dir, mime(name.substringAfterLast('.')), name)!!
-            ctx.contentResolver.openOutputStream(u)!!.use { o -> kept.inputStream().use { it.copyTo(o) } }
+            (ctx.contentResolver.openOutputStream(u) ?: throw java.io.FileNotFoundException("this file can\\'t be opened")).use { o -> kept.inputStream().use { it.copyTo(o) } }
         }.isSuccess
         return if (ok) Back.DONE else if (t !in granted && into == null) Back.NO_ACCESS else Back.FAILED
     }

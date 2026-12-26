@@ -387,6 +387,8 @@ enum Understand {
         that day. For a calendar, anything with a time is an event on that day; other notes on a day are items. \
         Headings like 'TO PUBLISH:' or 'BUILD-FIX' are section titles.
         """)
+        // Photos to the model need Xcode 27's SDK (Swift 6.4); an older Xcode builds the rest and reads without the model.
+        #if compiler(>=6.4)
         do {
             let r = try await AIEngine.ask(25) { () -> Result<AIBoard, Error>? in do { return .success(try await session.respond(generating: AIBoard.self, options: GenerationOptions(samplingMode: .greedy)) {
                         ask
@@ -395,6 +397,9 @@ enum Understand {
             guard let r else { return nil }
             return board(from: r, rulesHint: hint, now: now)
         } catch { return nil }
+        #else
+        _ = (session, ask, cg, hint, now); return nil
+        #endif
     }
 
     @available(iOS 27.0, *)

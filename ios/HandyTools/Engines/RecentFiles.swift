@@ -11,7 +11,7 @@ enum RecentFiles {
         try? FileManager.default.createDirectory(at: u, withIntermediateDirectories: true); return u
     }()
     private static var list: URL { folder.appendingPathComponent("list.json") }
-    static func load() -> [Item] { ((try? Data(contentsOf: list)).flatMap { try? JSONDecoder().decode([Item].self, from: $0) } ?? []).filter { FileManager.default.fileExists(atPath: $0.url.path) } }
+    static func load() -> [Item] { ((try? Data(contentsOf: list)).flatMap { try? SafeList.decode([Item].self, from: $0) } ?? []).filter { FileManager.default.fileExists(atPath: $0.url.path) } }
     private static func save(_ l: [Item]) { if let d = try? JSONEncoder().encode(l) { try? d.write(to: list, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication]) } }
 
     @discardableResult static func add(_ u: URL, now: Date = Date()) -> [Item] {

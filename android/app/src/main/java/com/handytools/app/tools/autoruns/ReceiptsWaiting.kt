@@ -68,7 +68,7 @@ object ReceiptsWaiting {
     /** Changes what's kept, all at once: the run, the alarm and the page can't overwrite each other. A half-written file is never left. */
     @Synchronized fun update(ctx: Context, change: (State) -> State): State {
         val s = change(load(ctx)); val tmp = File(ctx.filesDir, "receipts-waiting.tmp")
-        runCatching { tmp.writeText(toJson(s)); if (!tmp.renameTo(file(ctx))) { file(ctx).writeText(tmp.readText()); tmp.delete() } }
+        runCatching { tmp.writeText(toJson(s)); if (!tmp.renameTo(file(ctx))) { com.handytools.app.data.SafeStore.write(file(ctx), tmp.readText()); tmp.delete() } }
         return s
     }
 

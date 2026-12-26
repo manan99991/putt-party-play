@@ -101,7 +101,7 @@ object PlanDont {
     }
     /** Which number was meant is asked; the step's own size is only one of the answers. */
     fun sizeQuestion(ask: String, said: String, c: Chain): Describe.Said.Ask {
-        val st = c.steps.first { it.block in setOf(Block.SHRINK, Block.PDF_SHRINK, Block.VIDEO_SHRINK) }; val n = Regex("""\d+(?:[.,]\d+)?""").find(said)!!.value; val t = PlanFill.digits(ask); val own = TextTidy.limitLabel(st.settings["mb"]?.toDoubleOrNull() ?: 2.0)
+        val st = c.steps.first { it.block in setOf(Block.SHRINK, Block.PDF_SHRINK, Block.VIDEO_SHRINK) }; val n = Regex("""\d+(?:[.,]\d+)?""").find(said)?.value.orEmpty(); val t = PlanFill.digits(ask); val own = TextTidy.limitLabel(st.settings["mb"]?.toDoubleOrNull() ?: 2.0)
         return Describe.Said.Ask(I18n.f("How small is “%@”?", said), I18n.f("Smaller than %@", "$n MB") to t.replaceFirst(said, "$n MB"), I18n.f("Smaller than %@", own) to t.replaceFirst(said, own))
     }
 }

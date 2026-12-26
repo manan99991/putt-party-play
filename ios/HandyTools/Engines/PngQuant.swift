@@ -180,7 +180,7 @@ enum PngQuant {
     static func zlib(_ d: Data) -> Data? {
         let cap = d.count + d.count / 10 + 1024
         var out = [UInt8](repeating: 0, count: cap)
-        let n = d.withUnsafeBytes { src in compression_encode_buffer(&out, cap, src.bindMemory(to: UInt8.self).baseAddress!, d.count, nil, COMPRESSION_ZLIB) }
+        let n = d.withUnsafeBytes { src -> Int in guard let sp = src.bindMemory(to: UInt8.self).baseAddress else { return 0 }; return compression_encode_buffer(&out, cap, sp, d.count, nil, COMPRESSION_ZLIB) }
         guard n > 0 else { return nil }
         var z = Data([0x78, 0xDA]); z += Data(out[..<n]); z += be(Int(adler32(d))); return z
     }

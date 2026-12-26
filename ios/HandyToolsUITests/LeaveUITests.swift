@@ -48,7 +48,7 @@ final class LeaveUITests: XCTestCase {
             for via in ["openin", "share"] {
                 let app = start(["-route", "home", "-landfile", try path(file), "-via", via])
                 XCTAssertTrue(app.descendants(matching: .any)[id].firstMatch.waitForExistence(timeout: 60), "\(file) \(via): nothing says it's broken"); keep("broken \(file) \(via)")
-                XCTAssertFalse(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'goal-' OR identifier == 'file-open'")).firstMatch.exists, "\(file): tools are offered that can't work"); app.terminate()
+                XCTAssertFalse(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'job-' OR identifier == 'all-tools' OR identifier == 'file-open'")).firstMatch.exists, "\(file): tools are offered that can't work"); app.terminate()
             }
         }
     }

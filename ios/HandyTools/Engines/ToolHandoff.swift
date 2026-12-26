@@ -1,3 +1,4 @@
+import PDFKit
 import UIKit
 import SwiftUI
 
@@ -50,16 +51,52 @@ final class ToolHandoff {
     /// Dedicated tools that open this kind of thing, best first. Only tools that accept a hand-off.
     nonisolated static func tools(for kind: ChainKind) -> [String] {
         switch kind {
-        case .pdf: return ["pdfsign", "pdfform", "pdfannotate", "pdfredact", "pdfpages", "pdfconvert", "pdfsearchable", "pdfprotect", "fitit", "zipmaker"]
-        case .image, .photoFile: return ["scrub", "fitit", "formatfix", "studio", "sticker", "animate", "celebrate", "collage", "faceemoji", "comicstrip", "scenes", "meme", "menu", "cards", "identify", "shield", "scan"]
-        case .audio: return ["meetingnotes", "audioclean", "audioedit", "audiocompress", "audiomix", "audiotags", "audioconvert", "zipmaker"]
+        case .pdf: return ["pdfsign", "pdfform", "pdfannotate", "pdfredact", "pdfpages", "pdfconvert", "pdfsearchable", "pdfprotect", "fitit", "terms", "translate", "sorted", "datagrab", "subfinder", "shield", "textstudio", "vault", "zipmaker"]
+        case .image, .photoFile: return ["scrub", "fitit", "formatfix", "studio", "sticker", "animate", "celebrate", "collage", "faceemoji", "comicstrip", "scenes", "meme", "menu", "cards", "identify", "shield", "scan",
+                                          "billsplit", "warranty", "datagrab", "translate", "planner", "sorted", "pricecheck", "parksign", "fixit", "medreminder", "qrwifi", "terms", "textstudio", "thinking", "subfinder", "vault", "stitch", "inventory", "pdfsign", "pdfform", "zipmaker"]
+        case .audio: return ["meetingnotes", "audioclean", "audioedit", "ringtone", "audiocompress", "audiomix", "audiotags", "audioconvert", "zipmaker"]
         // Every tool that can work on a video, named as a video job (Guide.videoNames): edit it, make it stunning, send it,
         // join or speed it, take its sound out (MP3/M4A, ringtone, cleaned up, trimmed, small) and get its words. precheck
         // fails if a tool that opens videos is missing here. Soundboard is the one left out: on a video, "Give a video a
         // funny voice" does the same with every voice and puts the new voice back on the video.
         case .video: return ["video", "post", "beatreel", "trailer", "celebrate", "funny", "fitit", "formatfix", "audiomix", "audioconvert", "ringtone", "audioclean", "audioedit", "audiocompress", "meetingnotes"]
-        case .file: return ["fileviewer", "zipmaker"]
-        case .text: return ["terms"]
+        case .file: return ["fileviewer", "vault", "zipmaker"]
+        case .text: return ["textstudio", "translate", "shield", "terms", "sorted", "thinking", "untangle"]
+        }
+    }
+
+    // MARK: what a tool is given (docs/UNDERSTAND.md, "What a tool takes")
+
+    /// Tools made for PDFs: a photo goes to them as a one-page PDF.
+    nonisolated static let forPDF: Set<String> = ["pdfsign", "pdfform", "pdfannotate", "pdfredact", "pdfpages", "pdfconvert", "pdfsearchable", "pdfprotect"]
+    /// Tools that read words: a PDF goes to them as its words (typed or read), or its first page when there are none.
+    nonisolated static let forWords: Set<String> = ["terms", "translate", "sorted", "shield", "textstudio"]
+    /// Tools that look at a picture of a paper: a PDF goes to them as pictures of its pages.
+    nonisolated static let forPictures: Set<String> = ["datagrab", "subfinder"]
+
+    /// Can this tool work on this thing, as it is or once it's put in the form the tool takes?
+    nonisolated static func takes(_ tool: String, _ p: ChainPayload) -> Bool { tools(for: p.kind).contains(tool) }
+    /// As it is, with nothing to change first?
+    nonisolated static func suits(_ tool: String, _ p: ChainPayload) -> Bool {
+        switch p.kind {
+        case .image, .photoFile: return !forPDF.contains(tool)
+        case .pdf: return !forWords.contains(tool) && !forPictures.contains(tool)
+        default: return true
+        }
+    }
+    /// The same thing in the form the tool takes, made on the phone. nil when it can't be: the tool then gets it as it is and says so.
+    nonisolated static func suited(_ tool: String, _ p: ChainPayload) async -> [ChainPayload] {
+        await OffPool.run {
+            if forPDF.contains(tool), let img = image(p) { return DocEngine.pdf(images: [img.resized(maxDimension: 2400)], ocr: [nil], options: DocEngine.PDFOptions()).map { [.file($0, ext: "pdf")] } ?? [] }
+            guard case .file(let d, let ext) = p, ext.lowercased() == "pdf", let doc = Guarded.pdf(data: d), !doc.isLocked, doc.pageCount > 0 else { return [] }
+            let pages = min(doc.pageCount, forPictures.contains(tool) ? 6 : 40)
+            if forWords.contains(tool) {
+                let words = (0..<pages).compactMap { doc.page(at: $0)?.string }.joined(separator: "\n\n").trimmingCharacters(in: .whitespacesAndNewlines)
+                if words.count > 40 { return [.text(words)] }
+                let read = (0..<min(pages, 6)).compactMap { i in autoreleasepool { doc.page(at: i).map { DocEngine.recognize(DocEngine.renderPage($0, maxWidth: 1700)).map(\.text).joined(separator: "\n") } } }.joined(separator: "\n\n")
+                if read.count > 20 { return [.text(read)] }
+            }
+            return (0..<(forPictures.contains(tool) ? pages : 1)).compactMap { i in autoreleasepool { doc.page(at: i).map { .image(DocEngine.renderPage($0, maxWidth: 1700)) } } }
         }
     }
 

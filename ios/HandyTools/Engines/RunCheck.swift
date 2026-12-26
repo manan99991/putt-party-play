@@ -77,7 +77,7 @@ enum RunCheck {
                     b == 0 ? L("That video is empty or didn't finish downloading.") : plays ? nil : L("That video can't be played. It may be damaged, or not have finished downloading."))
         case .file(let d, _):
             if d.isEmpty { return (Thing(kind: p.kind, bytes: 0), L("That file is empty. It may not have finished downloading.")) }
-            if p.kind == .pdf, let doc = PDFDocument(data: d), !doc.isLocked, doc.pageCount > 0 { return (Thing(kind: .pdf, bytes: d.count), nil) }
+            if p.kind == .pdf, let doc = Guarded.pdf(data: d), !doc.isLocked, doc.pageCount > 0 { return (Thing(kind: .pdf, bytes: d.count), nil) }
             if p.kind == .pdf { return (Thing(kind: .pdf, bytes: d.count), L(PDFOpen.problem(d))) }
             if p.kind == .photoFile, CGImageSourceCreateWithData(d as CFData, nil).flatMap({ CGImageSourceCreateThumbnailAtIndex($0, 0, [kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceThumbnailMaxPixelSize: 64] as CFDictionary) }) == nil {
                 return (Thing(kind: p.kind, bytes: d.count), L("That photo can't be opened. It may be damaged, or not have finished downloading."))

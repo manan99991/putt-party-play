@@ -414,6 +414,17 @@ class MainActivity : ComponentActivity() {
 
     /** A tool that arrived as a link (tenzy://import?d=...): save it and open Build your own, where it is listed with the person's own tools. */
     private fun importTool(i: Intent?) {
+        // A medicine list from another phone (tenzy://meds?d=…, from the m.html page or a QR): "Add these medicines?", one tap.
+        i?.data?.takeIf { i.action == Intent.ACTION_VIEW && it.scheme == "tenzy" && it.host == "meds" }?.let { link ->
+            com.handytools.app.tools.meds.MedCodec.imported(link.toString())?.let { com.handytools.app.tools.meds.MedFocus.offered = it }
+            i.putExtra("route", "medreminder"); i.data = null
+            return
+        }
+        // A tapped medicine alert: that medicine and dose, with Taken and Snooze, at the top of the page.
+        i?.getStringExtra("med")?.takeIf { i.getStringExtra("route") == "medreminder" }?.let { id ->
+            com.handytools.app.tools.meds.MedFocus.med = id; com.handytools.app.tools.meds.MedFocus.at = i.getLongExtra("at", 0L)
+            com.handytools.app.tools.meds.MedFocus.soon = i.getBooleanExtra("soon", false); i.removeExtra("med")
+        }
         i?.data?.takeIf { i.action == Intent.ACTION_VIEW && it.scheme == "tenzy" && it.host == "details" }?.let { link ->
             com.handytools.app.tools.details.DetailsAsk.reply(link.toString())?.let { com.handytools.app.tools.details.DetailsInbox.reply = it }
             i.putExtra("route", "details")

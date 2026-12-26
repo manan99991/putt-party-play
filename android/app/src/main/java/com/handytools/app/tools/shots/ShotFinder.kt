@@ -95,7 +95,7 @@ object ShotFinder {
             if (stop()) break
             done++; progress(0.9f + 0.1f * done / steps)
             val kept = ArrayList<ShotLook.Shot>(); var paper = false
-            for (x in s) { val b = picture(ctx, byId[x.id]!!.uri, 1200) ?: continue
+            for (x in s) { val b = picture(ctx, byId[x.id]?.uri ?: continue, 1200) ?: continue
                 try { if (isPaper(b)) { paper = true; break }; kept += x.copy(faces = faces(b)) } finally { b.recycle() } }
             if (paper) { papers += s.size; continue }
             if (kept.size < 2) continue
@@ -104,11 +104,11 @@ object ShotFinder {
         for (x in soft) {
             if (stop()) break
             done++; progress(0.9f + 0.1f * done / steps)
-            val b = picture(ctx, byId[x.id]!!.uri, 1200) ?: continue
+            val b = picture(ctx, byId[x.id]?.uri ?: continue, 1200) ?: continue
             try {
                 // Looked at once more in a larger size, and never a page of text: a soft photo of a receipt may be the only one there is.
                 if (isPaper(b)) { papers++; continue }
-                val (g, w, h) = grey(b); if (ShotLook.isBlurry(ShotLook.sharpness(g, w, h))) blurry += byId[x.id]!!
+                val (g, w, h) = grey(b); if (ShotLook.isBlurry(ShotLook.sharpness(g, w, h))) byId[x.id]?.let { blurry += it }
             } finally { b.recycle() }
         }
         progress(1f)

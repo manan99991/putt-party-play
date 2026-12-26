@@ -395,7 +395,7 @@ struct InvoiceView: View {
     }
 
     nonisolated private static func firstPage(_ url: URL) -> UIImage? {
-        guard let page = PDFDocument(url: url)?.page(at: 0) else { return nil }
+        guard let page = Guarded.pdf(url: url)?.page(at: 0) else { return nil }
         let box = page.bounds(for: .mediaBox)
         return page.thumbnail(of: CGSize(width: box.width * 1.5, height: box.height * 1.5), for: .mediaBox)
     }

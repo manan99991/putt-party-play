@@ -105,7 +105,7 @@ object MenuReader {
         var firstHasCents: Boolean? = null
         for (n in 0 until 3) {
             val m = priceRE.find(rest) ?: break
-            val num = m.groups[2]!!.value
+            val num = m.groupValues[2]
             val hasSymbol = m.groups[1] != null || m.groups[3] != null
             val hasDecimals = num.contains('.') || num.contains(',')
             if (!(hasSymbol || hasDecimals || (!strict && num.length <= 3 && (num.toIntOrNull() ?: 0) > 0))) break

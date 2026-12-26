@@ -177,7 +177,10 @@ enum Guide {
         case "comicstrip": return count > 1 ? "together" : "fun"
         case "sticker", "faceemoji", "scenes", "meme": return "fun"
         case "scrub", "fitit", "formatfix": return "share"
-        case "menu": return "read"
+        case "menu", "translate", "parksign", "fixit", "qrwifi", "terms", "thinking", "subfinder", "pricecheck": return "read"
+        case "billsplit", "warranty", "datagrab", "planner", "sorted", "medreminder", "inventory", "vault": return "save"
+        case "stitch": return count > 1 ? "together" : "more"
+        case "textstudio": return "read"
         case "identify": return "read"
         case "shield": return "read"
         case "scan": return "doc"
@@ -193,7 +196,7 @@ enum Guide {
         case "video": return "edit"
         case "audiomix": return "edit"
         case "audiotags": return kind == .audio ? "edit" : "more"
-        case "audioclean", "audioedit": return "edit"
+        case "audioclean", "audioedit", "ringtone": return "edit"
         case "studio": return kind == .image || kind == .photoFile ? "better" : "share"
         case "zipmaker": return kind == .file ? "more" : "share"
         default: return "more"
@@ -437,16 +440,7 @@ enum Guide {
         }.value
     }
 
-    /// A screenshot: a PNG exactly the size of this phone's screen, or any PNG shaped like a phone screen (taken on another phone).
-    static func isScreenshot(pixels: CGSize, file: Data?, screen: CGSize) -> Bool {
-        guard let file, file.count > 8, file.prefix(4) == Data([0x89, 0x50, 0x4E, 0x47]) else { return false }
-        let w = min(pixels.width, pixels.height), h = max(pixels.width, pixels.height)
-        guard w > 0 else { return false }
-        let sw = min(screen.width, screen.height), sh = max(screen.width, screen.height)
-        if abs(w - sw) < 2, abs(h - sh) < 2 { return true }
-        let ratio = h / w
-        return ratio >= 1.95 && ratio <= 2.25 && w >= 640
-    }
+    static func isScreenshot(pixels: CGSize, file: Data?, screen: CGSize) -> Bool { ScreenShape.isScreenshot(pixels: pixels, file: file, screen: screen) }
 
     /// Average brightness of a picture, 0…1, from a 16×16 grey copy.
     static func averageLight(_ cg: CGImage) -> Double? {

@@ -1,0 +1,28 @@
+name: Understand look
+# What Apple's reader sees in the test pictures of "what is this", on a GitHub Mac. The openly licensed photos are fetched by the job itself and
+# deleted when it ends; what was read goes to ci-logs encrypted. Runs only when .github/what-lab/run changes on the branch.
+on:
+  push:
+    branches: [tenzy-understand]
+    paths: ['.github/what-lab/run/**']
+permissions: { contents: write, actions: read }
+concurrency: { group: understand-look, cancel-in-progress: true }
+jobs:
+  look:
+    runs-on: [self-hosted, tenzy-mac]   # test turn on the mini, allowed 26 Dec
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: .github, fetch-depth: 1 }
+      - uses: actions/checkout@v4
+        with: { ref: understand-testset, path: made, fetch-depth: 1 }
+      - run: |
+          swiftc -O .github/what-lab/look.swift -o look && ./look made/made4 commons.jsonl && cp made/made4/made.json commons-list.json && touch real.jsonl made2.jsonl && wc -l *.jsonl
+          OSSL=$( [ -x /opt/homebrew/opt/openssl@3/bin/openssl ] && echo /opt/homebrew/opt/openssl@3/bin/openssl || ls /usr/local/opt/openssl@3/bin/openssl 2>/dev/null || echo openssl ); mkdir -p give
+          tar czf look.tgz commons.jsonl commons-list.json; $OSSL rand -hex 32 > pass
+          $OSSL enc -aes-256-cbc -pbkdf2 -iter 100000 -md sha256 -in look.tgz -out give/look.enc -pass file:pass
+          $OSSL pkeyutl -encrypt -pubin -inkey .github/what-lab/look.pub -pkeyopt rsa_padding_mode:oaep -in pass -out give/look.pass
+      - env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: bash .github/publish-log.sh understand-look give
+      - if: always()
+        run: rm -rf cm open2 real.jsonl made2.jsonl look.tgz pass

@@ -206,7 +206,7 @@ object AnimateRender {
                     if (i == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) { track = muxer!!.addTrack(codec.outputFormat); muxer!!.start(); started = true; continue }
                     if (i < 0) continue
                     steps++
-                    val buf = codec.getOutputBuffer(i)!!
+                    val buf = codec.getOutputBuffer(i) ?: throw java.io.IOException("the media decoder gave no buffer")
                     if (info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG != 0) info.size = 0
                     if (info.size > 0 && started) { buf.position(info.offset); buf.limit(info.offset + info.size); muxer!!.writeSampleData(track, buf, info) }
                     codec.releaseOutputBuffer(i, false)

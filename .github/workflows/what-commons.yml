@@ -1,0 +1,17 @@
+name: Understand commons
+# Downloads openly licensed pictures from Wikimedia Commons on a Linux machine (slowly, licence recorded for each) and keeps them as
+# a short-lived artifact for the Mac reader. Runs only when .github/what-lab/commons/ changes on the branch.
+on:
+  push:
+    branches: [tenzy-understand]
+    paths: ['.github/what-lab/commons/**']
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: .github, fetch-depth: 1 }
+      - run: ONLY=price-tag,ticket,medicine-label PER=900 python3 .github/what-lab/commons.py cm 2>&1 | tail -20
+      - uses: actions/upload-artifact@v4
+        with: { name: commons, path: cm, retention-days: 7 }

@@ -81,7 +81,7 @@ object AskStuff {
         }
         val line = when {
             sums || ("cost" in words && items.size == 1) -> total(items)
-            whenIt && items[0].date != null -> items[0].title + ": " + items[0].date!!.format(java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.FULL).withLocale(Locale.getDefault()))
+            whenIt && items[0].date != null -> items[0].title + ": " + items[0].date?.format(java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.FULL).withLocale(Locale.getDefault()))
             else -> null
         }
         return Answer(line, items.take(LIMIT), items.size)
@@ -90,7 +90,7 @@ object AskStuff {
     /** The items' own amounts added up, said with how many there are. Null when any amount can't be read or they are in different money. */
     fun total(items: List<Item>): String? {
         if (items.all { it.miles != null }) {
-            val m = Math.round(items.sumOf { it.miles!! } * 10) / 10.0
+            val m = Math.round(items.sumOf { it.miles ?: 0.0 } * 10) / 10.0
             return com.handytools.app.I18n.f("%@ miles in all, over %d", com.handytools.app.tools.Amount.typed(m), items.size)
         }
         var sum = 0.0; var money: String? = null

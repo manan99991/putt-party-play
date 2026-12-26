@@ -55,17 +55,17 @@ object DamagedFile {
         else -> null
     }
 
-    private fun pdf(ctx: Context, u: Uri): String? = try { ctx.contentResolver.openFileDescriptor(u, "r")!!.use { PdfRenderer(it).close() }; null }
+    private fun pdf(ctx: Context, u: Uri): String? = try { (ctx.contentResolver.openFileDescriptor(u, "r") ?: throw java.io.FileNotFoundException("this file can\'t be opened")).use { PdfRenderer(it).close() }; null }
         catch (_: SecurityException) { LOCKED }
         catch (_: Throwable) {
             // The tools read a PDF their own way too, which mends small faults the phone's reader stops at.
             com.handytools.app.tools.pdf.PdfCore.init(ctx)
-            try { if (ctx.contentResolver.openInputStream(u)!!.use { s -> com.tom_roush.pdfbox.pdmodel.PDDocument.load(s).use { it.numberOfPages } } > 0) null else PDF }
+            try { if ((ctx.contentResolver.openInputStream(u) ?: throw java.io.FileNotFoundException("this file can\'t be opened")).use { s -> com.tom_roush.pdfbox.pdmodel.PDDocument.load(s).use { it.numberOfPages } } > 0) null else PDF }
             catch (_: com.tom_roush.pdfbox.pdmodel.encryption.InvalidPasswordException) { LOCKED } catch (_: Throwable) { PDF }
         }
 
     /** Every whole PDF says where it ends, close to the end. A little may come after it. */
-    private fun endsWhole(ctx: Context, u: Uri): Boolean = runCatching { ctx.contentResolver.openFileDescriptor(u, "r")!!.use { d ->
+    private fun endsWhole(ctx: Context, u: Uri): Boolean = runCatching { (ctx.contentResolver.openFileDescriptor(u, "r") ?: throw java.io.FileNotFoundException("this file can\'t be opened")).use { d ->
         val c = java.io.FileInputStream(d.fileDescriptor).channel; val n = minOf(16_384L, c.size()).toInt(); val b = java.nio.ByteBuffer.allocate(n); c.position(c.size() - n); while (b.hasRemaining() && c.read(b) > 0) { }
         String(b.array(), Charsets.ISO_8859_1).let { "%%EOF" in it || "startxref" in it } } }.getOrDefault(true)
 
@@ -98,7 +98,7 @@ object DamagedFile {
         return try {
             val size = ctx.contentResolver.openAssetFileDescriptor(u, "r")?.use { it.length } ?: -1L
             if (size > 200_000_000L || size > ctx.cacheDir.usableSpace / 2) return true      // too big to look through; opening it will tell
-            ctx.contentResolver.openInputStream(u)!!.use { i -> f.outputStream().use { i.copyTo(it) } }; ZipFile(f).close(); true
+            (ctx.contentResolver.openInputStream(u) ?: throw java.io.FileNotFoundException("this file can\'t be opened")).use { i -> f.outputStream().use { i.copyTo(it) } }; ZipFile(f).close(); true
         } catch (_: Throwable) { false } finally { f.delete() }
     }
 }

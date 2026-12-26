@@ -57,8 +57,10 @@ import Vision
     }
     func testATotalItsLinesDontBearOutIsNotAddedUnseen() async {
         let wrong = "Prairie Diner\n12/05/2026\nPancakes  9.00\nCoffee  3.00\nSubtotal  1,012.00\nTotal  65.76"
-        guard case .failure(.invalid(let why)) = await ChainRunner.apply(ChainStep(block: .expenseRow, settings: [:]), to: .text(wrong)) else { return XCTFail("added without a word") }
-        XCTAssertTrue(why.contains(L("Check this total.")), why)
+        // 26 Dec: held for a look on an editable card (never a dead end), not refused.
+        guard case .failure(.review(let key)) = await ChainRunner.apply(ChainStep(block: .expenseRow, settings: [:]), to: .text(wrong)) else { return XCTFail("added without a word") }
+        XCTAssertNotNil(DataGrab.recalled(key), "the card has the receipt to show")
+        XCTAssertTrue(DataGrab.heldWords(key).contains("Add to sheet"), DataGrab.heldWords(key))
         guard case .success = await ChainRunner.apply(ChainStep(block: .expenseRow, settings: [:]), to: .text("Prairie Diner\n12/05/2026\nPancakes  9.00\nCoffee  3.00\nCoupon  -2.00\nTotal  10.00")) else { return XCTFail("a coupon isn't a mistake") }
     }
 

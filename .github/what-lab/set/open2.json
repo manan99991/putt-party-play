@@ -1,0 +1,1608 @@
+[
+{
+"id": "coco-food-54605",
+"ok": [
+"food"
+],
+"url": "http://images.cocodataset.org/val2017/000000054605.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm9.staticflickr.com/8396/8645114496_3c5bd1615f_z.jpg",
+"set": "COCO 2017 val",
+"apart": true
+},
+{
+"id": "coco-food-191580",
+"ok": [
+"food"
+],
+"url": "http://images.cocodataset.org/val2017/000000191580.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm5.staticflickr.com/4092/4987532314_ac508c6b1c_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-food-434479",
+"ok": [
+"food"
+],
+"url": "http://images.cocodataset.org/val2017/000000434479.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm4.staticflickr.com/3517/3752160367_928fef7d3f_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-food-352618",
+"ok": [
+"food"
+],
+"url": "http://images.cocodataset.org/val2017/000000352618.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm1.staticflickr.com/183/416853313_572bdfffa2_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-food-226130",
+"ok": [
+"food"
+],
+"url": "http://images.cocodataset.org/val2017/000000226130.jpg",
+"lic": "CC BY-SA 2.0",
+"source": "http://farm4.staticflickr.com/3557/3459904648_b6e3ed76f6_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-food-453040",
+"ok": [
+"food"
+],
+"url": "http://images.cocodataset.org/val2017/000000453040.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm6.staticflickr.com/5327/8834178988_33ecf210db_z.jpg",
+"set": "COCO 2017 val",
+"apart": true
+},
+{
+"id": "coco-food-541634",
+"ok": [
+"food"
+],
+"url": "http://images.cocodataset.org/val2017/000000541634.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm6.staticflickr.com/5529/9471702865_6cf3a45fde_z.jpg",
+"set": "COCO 2017 val",
+"apart": true
+},
+{
+"id": "coco-food-495448",
+"ok": [
+"food"
+],
+"url": "http://images.cocodataset.org/val2017/000000495448.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm8.staticflickr.com/7369/9678307057_4d7bc4aaa4_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-food-377368",
+"ok": [
+"food"
+],
+"url": "http://images.cocodataset.org/val2017/000000377368.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm6.staticflickr.com/5293/5538913095_e3c5a908bc_z.jpg",
+"set": "COCO 2017 val",
+"apart": true
+},
+{
+"id": "coco-food-192871",
+"ok": [
+"food"
+],
+"url": "http://images.cocodataset.org/val2017/000000192871.jpg",
+"lic": "CC BY-SA 2.0",
+"source": "http://farm4.staticflickr.com/3115/3164630720_5de3a5f1da_z.jpg",
+"set": "COCO 2017 val",
+"apart": true
+},
+{
+"id": "coco-food-32038",
+"ok": [
+"food"
+],
+"url": "http://images.cocodataset.org/val2017/000000032038.jpg",
+"lic": "CC BY-SA 2.0",
+"source": "http://farm3.staticflickr.com/2692/4423705330_3ca7e5f6ca_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-food-312192",
+"ok": [
+"food"
+],
+"url": "http://images.cocodataset.org/val2017/000000312192.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm4.staticflickr.com/3350/3506835310_1e61679920_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-food-194724",
+"ok": [
+"food"
+],
+"url": "http://images.cocodataset.org/val2017/000000194724.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm7.staticflickr.com/6155/6165978029_81ac06fbe3_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-food-231097",
+"ok": [
+"food"
+],
+"url": "http://images.cocodataset.org/val2017/000000231097.jpg",
+"lic": "CC BY-SA 2.0",
+"source": "http://farm1.staticflickr.com/87/269735183_d7e708519f_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-food-192191",
+"ok": [
+"food"
+],
+"url": "http://images.cocodataset.org/val2017/000000192191.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm8.staticflickr.com/7250/8154240196_8e5844d168_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-food-250766",
+"ok": [
+"food"
+],
+"url": "http://images.cocodataset.org/val2017/000000250766.jpg",
+"lic": "CC BY-SA 2.0",
+"source": "http://farm4.staticflickr.com/3411/3237841227_3c1fbda1ee_z.jpg",
+"set": "COCO 2017 val",
+"apart": true
+},
+{
+"id": "coco-food-402346",
+"ok": [
+"food"
+],
+"url": "http://images.cocodataset.org/val2017/000000402346.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm8.staticflickr.com/7175/6700652861_4d28167e55_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-food-434297",
+"ok": [
+"food"
+],
+"url": "http://images.cocodataset.org/val2017/000000434297.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm5.staticflickr.com/4104/5194394266_cfbf249956_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-food-127476",
+"ok": [
+"food"
+],
+"url": "http://images.cocodataset.org/val2017/000000127476.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm8.staticflickr.com/7109/7775534850_4337211708_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-food-456143",
+"ok": [
+"food"
+],
+"url": "http://images.cocodataset.org/val2017/000000456143.jpg",
+"lic": "CC BY-SA 2.0",
+"source": "http://farm4.staticflickr.com/3680/9550569905_4743020635_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-food-191761",
+"ok": [
+"food"
+],
+"url": "http://images.cocodataset.org/val2017/000000191761.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm1.staticflickr.com/26/63857259_7a26ba906c_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-food-347335",
+"ok": [
+"food"
+],
+"url": "http://images.cocodataset.org/val2017/000000347335.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm3.staticflickr.com/2813/8751013631_0001c7d99c_z.jpg",
+"set": "COCO 2017 val",
+"apart": true
+},
+{
+"id": "coco-food-562059",
+"ok": [
+"food"
+],
+"url": "http://images.cocodataset.org/val2017/000000562059.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm3.staticflickr.com/2817/9256079385_0d21c6c751_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-food-523175",
+"ok": [
+"food"
+],
+"url": "http://images.cocodataset.org/val2017/000000523175.jpg",
+"lic": "CC BY-SA 2.0",
+"source": "http://farm4.staticflickr.com/3031/3081811982_d37ea0f56a_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-food-3501",
+"ok": [
+"food"
+],
+"url": "http://images.cocodataset.org/val2017/000000003501.jpg",
+"lic": "CC BY-SA 2.0",
+"source": "http://farm8.staticflickr.com/7179/7077469199_84f6efe841_z.jpg",
+"set": "COCO 2017 val",
+"apart": true
+},
+{
+"id": "coco-food-66817",
+"ok": [
+"food"
+],
+"url": "http://images.cocodataset.org/val2017/000000066817.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm8.staticflickr.com/7279/7864913910_9e85e0a82a_z.jpg",
+"set": "COCO 2017 val",
+"apart": true
+},
+{
+"id": "coco-food-325114",
+"ok": [
+"food"
+],
+"url": "http://images.cocodataset.org/val2017/000000325114.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm9.staticflickr.com/8486/8175779785_5f987c1562_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-food-91654",
+"ok": [
+"food"
+],
+"url": "http://images.cocodataset.org/val2017/000000091654.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm9.staticflickr.com/8516/8594175012_b521635ac6_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-food-132116",
+"ok": [
+"food"
+],
+"url": "http://images.cocodataset.org/val2017/000000132116.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm8.staticflickr.com/7287/8742005207_5b63a1d6bc_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-food-146489",
+"ok": [
+"food"
+],
+"url": "http://images.cocodataset.org/val2017/000000146489.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm4.staticflickr.com/3581/5841328823_0f891d5429_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-food-104612",
+"ok": [
+"food"
+],
+"url": "http://images.cocodataset.org/val2017/000000104612.jpg",
+"lic": "CC BY-SA 2.0",
+"source": "http://farm3.staticflickr.com/2060/2280818350_cabd27fb73_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-food-464786",
+"ok": [
+"food"
+],
+"url": "http://images.cocodataset.org/val2017/000000464786.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm3.staticflickr.com/2463/3824077883_b53d4d7506_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-food-555412",
+"ok": [
+"food"
+],
+"url": "http://images.cocodataset.org/val2017/000000555412.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm2.staticflickr.com/1287/4708570836_62cae13ef6_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-food-290081",
+"ok": [
+"food"
+],
+"url": "http://images.cocodataset.org/val2017/000000290081.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm9.staticflickr.com/8256/8662529759_1a7cb966a7_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-food-577539",
+"ok": [
+"food"
+],
+"url": "http://images.cocodataset.org/val2017/000000577539.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm4.staticflickr.com/3494/3850219428_10c4b01c88_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-food-513283",
+"ok": [
+"food"
+],
+"url": "http://images.cocodataset.org/val2017/000000513283.jpg",
+"lic": "CC BY-SA 2.0",
+"source": "http://farm3.staticflickr.com/2428/3749662939_d86eaa8c8d_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-food-153632",
+"ok": [
+"food"
+],
+"url": "http://images.cocodataset.org/val2017/000000153632.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm3.staticflickr.com/2577/4039827010_75186a4bf5_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-food-127494",
+"ok": [
+"food"
+],
+"url": "http://images.cocodataset.org/val2017/000000127494.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm3.staticflickr.com/2644/4066113855_0a7568a8df_z.jpg",
+"set": "COCO 2017 val",
+"apart": true
+},
+{
+"id": "coco-food-527695",
+"ok": [
+"food"
+],
+"url": "http://images.cocodataset.org/val2017/000000527695.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm9.staticflickr.com/8295/7871176758_8fd20efcd5_z.jpg",
+"set": "COCO 2017 val",
+"apart": true
+},
+{
+"id": "coco-food-34205",
+"ok": [
+"food"
+],
+"url": "http://images.cocodataset.org/val2017/000000034205.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm4.staticflickr.com/3308/3287106236_e87a7242be_z.jpg",
+"set": "COCO 2017 val",
+"apart": true
+},
+{
+"id": "coco-food-99053",
+"ok": [
+"food"
+],
+"url": "http://images.cocodataset.org/val2017/000000099053.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm7.staticflickr.com/6020/5884430904_8830bb62b3_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-food-348708",
+"ok": [
+"food"
+],
+"url": "http://images.cocodataset.org/val2017/000000348708.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm5.staticflickr.com/4145/5435483128_849e37a0dd_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-food-430056",
+"ok": [
+"food"
+],
+"url": "http://images.cocodataset.org/val2017/000000430056.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm4.staticflickr.com/3152/2286746912_8954bfabea_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-food-447522",
+"ok": [
+"food"
+],
+"url": "http://images.cocodataset.org/val2017/000000447522.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm8.staticflickr.com/7005/6847896207_43400568d5_z.jpg",
+"set": "COCO 2017 val",
+"apart": true
+},
+{
+"id": "coco-food-304984",
+"ok": [
+"food"
+],
+"url": "http://images.cocodataset.org/val2017/000000304984.jpg",
+"lic": "CC BY-SA 2.0",
+"source": "http://farm3.staticflickr.com/2893/8855498113_c85a20a73e_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-food-352900",
+"ok": [
+"food"
+],
+"url": "http://images.cocodataset.org/val2017/000000352900.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm4.staticflickr.com/3537/3315841832_88f1648f9b_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-food-419312",
+"ok": [
+"food"
+],
+"url": "http://images.cocodataset.org/val2017/000000419312.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm4.staticflickr.com/3276/3064530534_3b508c25c6_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-food-56288",
+"ok": [
+"food"
+],
+"url": "http://images.cocodataset.org/val2017/000000056288.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm1.staticflickr.com/124/376779110_e9109fac8d_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-animal-435299",
+"ok": [
+"animal"
+],
+"url": "http://images.cocodataset.org/val2017/000000435299.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm4.staticflickr.com/3714/9631359693_80164e6e57_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-animal-347930",
+"ok": [
+"animal"
+],
+"url": "http://images.cocodataset.org/val2017/000000347930.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm5.staticflickr.com/4049/4377071026_9646c57fb7_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-animal-540928",
+"ok": [
+"animal"
+],
+"url": "http://images.cocodataset.org/val2017/000000540928.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm4.staticflickr.com/3591/3373335806_30482ab023_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-animal-456292",
+"ok": [
+"animal"
+],
+"url": "http://images.cocodataset.org/val2017/000000456292.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm1.staticflickr.com/27/39673832_616a764579_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-animal-475732",
+"ok": [
+"animal"
+],
+"url": "http://images.cocodataset.org/val2017/000000475732.jpg",
+"lic": "CC BY-SA 2.0",
+"source": "http://farm5.staticflickr.com/4047/4277980850_fb595d679e_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-animal-153217",
+"ok": [
+"animal"
+],
+"url": "http://images.cocodataset.org/val2017/000000153217.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm1.staticflickr.com/32/36546844_5d6e8e5c37_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-animal-446522",
+"ok": [
+"animal"
+],
+"url": "http://images.cocodataset.org/val2017/000000446522.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm1.staticflickr.com/169/414738646_adafe60def_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-animal-255965",
+"ok": [
+"animal"
+],
+"url": "http://images.cocodataset.org/val2017/000000255965.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm7.staticflickr.com/6094/6277341642_28ebd749f2_z.jpg",
+"set": "COCO 2017 val",
+"apart": true
+},
+{
+"id": "coco-animal-283412",
+"ok": [
+"animal"
+],
+"url": "http://images.cocodataset.org/val2017/000000283412.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm6.staticflickr.com/5215/5499994653_748a7cbcbd_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-animal-58111",
+"ok": [
+"animal"
+],
+"url": "http://images.cocodataset.org/val2017/000000058111.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm2.staticflickr.com/1212/1432440864_7e0f17c51a_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-animal-39769",
+"ok": [
+"animal"
+],
+"url": "http://images.cocodataset.org/val2017/000000039769.jpg",
+"lic": "CC BY-SA 2.0",
+"source": "http://farm1.staticflickr.com/60/210383891_f91a89fd5e_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-animal-416170",
+"ok": [
+"animal"
+],
+"url": "http://images.cocodataset.org/val2017/000000416170.jpg",
+"lic": "CC BY-SA 2.0",
+"source": "http://farm5.staticflickr.com/4084/5431709496_86fbc8af7c_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-animal-416256",
+"ok": [
+"animal"
+],
+"url": "http://images.cocodataset.org/val2017/000000416256.jpg",
+"lic": "CC BY-SA 2.0",
+"source": "http://farm1.staticflickr.com/34/64280333_7acf38cfb3_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-animal-139872",
+"ok": [
+"animal"
+],
+"url": "http://images.cocodataset.org/val2017/000000139872.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm1.staticflickr.com/92/260183330_494bd996d8_z.jpg",
+"set": "COCO 2017 val",
+"apart": true
+},
+{
+"id": "coco-animal-117374",
+"ok": [
+"animal"
+],
+"url": "http://images.cocodataset.org/val2017/000000117374.jpg",
+"lic": "CC BY-SA 2.0",
+"source": "http://farm9.staticflickr.com/8468/8144608869_655919484a_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-animal-333772",
+"ok": [
+"animal"
+],
+"url": "http://images.cocodataset.org/val2017/000000333772.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm5.staticflickr.com/4038/4212612461_ca16f4e7fb_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-animal-189806",
+"ok": [
+"animal"
+],
+"url": "http://images.cocodataset.org/val2017/000000189806.jpg",
+"lic": "CC BY-SA 2.0",
+"source": "http://farm1.staticflickr.com/83/217730183_8f58409e7c_z.jpg",
+"set": "COCO 2017 val",
+"apart": true
+},
+{
+"id": "coco-animal-546829",
+"ok": [
+"animal"
+],
+"url": "http://images.cocodataset.org/val2017/000000546829.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm4.staticflickr.com/3321/3602461508_d8fd434a9e_z.jpg",
+"set": "COCO 2017 val",
+"apart": true
+},
+{
+"id": "coco-animal-222317",
+"ok": [
+"animal"
+],
+"url": "http://images.cocodataset.org/val2017/000000222317.jpg",
+"lic": "CC BY-SA 2.0",
+"source": "http://farm4.staticflickr.com/3009/3098419724_89827f6fd7_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-animal-236784",
+"ok": [
+"animal"
+],
+"url": "http://images.cocodataset.org/val2017/000000236784.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm3.staticflickr.com/2380/2222474135_825753ebbd_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-animal-520531",
+"ok": [
+"animal"
+],
+"url": "http://images.cocodataset.org/val2017/000000520531.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm5.staticflickr.com/4062/4340091694_248849448e_z.jpg",
+"set": "COCO 2017 val",
+"apart": true
+},
+{
+"id": "coco-animal-399560",
+"ok": [
+"animal"
+],
+"url": "http://images.cocodataset.org/val2017/000000399560.jpg",
+"lic": "CC BY-SA 2.0",
+"source": "http://farm7.staticflickr.com/6211/6868773848_4d64c5ab2a_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-animal-392818",
+"ok": [
+"animal"
+],
+"url": "http://images.cocodataset.org/val2017/000000392818.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm3.staticflickr.com/2446/3572256424_9d106e4692_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-animal-119233",
+"ok": [
+"animal"
+],
+"url": "http://images.cocodataset.org/val2017/000000119233.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm3.staticflickr.com/2248/2050977429_aff593ecc2_z.jpg",
+"set": "COCO 2017 val",
+"apart": true
+},
+{
+"id": "coco-animal-119828",
+"ok": [
+"animal"
+],
+"url": "http://images.cocodataset.org/val2017/000000119828.jpg",
+"lic": "CC BY-SA 2.0",
+"source": "http://farm3.staticflickr.com/2646/4171324648_411cccdac6_z.jpg",
+"set": "COCO 2017 val",
+"apart": true
+},
+{
+"id": "coco-animal-94336",
+"ok": [
+"animal"
+],
+"url": "http://images.cocodataset.org/val2017/000000094336.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm4.staticflickr.com/3110/2412271569_4e03bbb349_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-animal-269314",
+"ok": [
+"animal"
+],
+"url": "http://images.cocodataset.org/val2017/000000269314.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm4.staticflickr.com/3492/3178700644_5c55c28a4c_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-animal-134882",
+"ok": [
+"animal"
+],
+"url": "http://images.cocodataset.org/val2017/000000134882.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm9.staticflickr.com/8249/8643440732_42cbe68c0f_z.jpg",
+"set": "COCO 2017 val",
+"apart": true
+},
+{
+"id": "coco-animal-486479",
+"ok": [
+"animal"
+],
+"url": "http://images.cocodataset.org/val2017/000000486479.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm4.staticflickr.com/3563/3792891749_6efb555740_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-animal-309938",
+"ok": [
+"animal"
+],
+"url": "http://images.cocodataset.org/val2017/000000309938.jpg",
+"lic": "CC BY-SA 2.0",
+"source": "http://farm3.staticflickr.com/2460/3742502573_02458ab759_z.jpg",
+"set": "COCO 2017 val",
+"apart": true
+},
+{
+"id": "coco-animal-558073",
+"ok": [
+"animal"
+],
+"url": "http://images.cocodataset.org/val2017/000000558073.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm1.staticflickr.com/90/208357409_c000a120af_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-animal-108244",
+"ok": [
+"animal"
+],
+"url": "http://images.cocodataset.org/val2017/000000108244.jpg",
+"lic": "CC BY-SA 2.0",
+"source": "http://farm1.staticflickr.com/49/165710819_fb98979f1e_z.jpg",
+"set": "COCO 2017 val",
+"apart": true
+},
+{
+"id": "coco-animal-530624",
+"ok": [
+"animal"
+],
+"url": "http://images.cocodataset.org/val2017/000000530624.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm6.staticflickr.com/5195/7235177844_90ef706004_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-animal-231831",
+"ok": [
+"animal"
+],
+"url": "http://images.cocodataset.org/val2017/000000231831.jpg",
+"lic": "CC BY-SA 2.0",
+"source": "http://farm3.staticflickr.com/2324/2242089027_800a938327_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-animal-389933",
+"ok": [
+"animal"
+],
+"url": "http://images.cocodataset.org/val2017/000000389933.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm5.staticflickr.com/4061/4376326145_7ef66603e3_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-animal-318238",
+"ok": [
+"animal"
+],
+"url": "http://images.cocodataset.org/val2017/000000318238.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm8.staticflickr.com/7402/9964003514_84ce7550c9_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-animal-338901",
+"ok": [
+"animal"
+],
+"url": "http://images.cocodataset.org/val2017/000000338901.jpg",
+"lic": "CC BY-SA 2.0",
+"source": "http://farm4.staticflickr.com/3220/3098425884_0dfc6b86d5_z.jpg",
+"set": "COCO 2017 val",
+"apart": true
+},
+{
+"id": "coco-animal-181859",
+"ok": [
+"animal"
+],
+"url": "http://images.cocodataset.org/val2017/000000181859.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm4.staticflickr.com/3393/3430882393_21bffd2a53_z.jpg",
+"set": "COCO 2017 val",
+"apart": true
+},
+{
+"id": "coco-animal-80949",
+"ok": [
+"animal"
+],
+"url": "http://images.cocodataset.org/val2017/000000080949.jpg",
+"lic": "CC BY-SA 2.0",
+"source": "http://farm3.staticflickr.com/2221/2232846153_5eee9c75fc_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-animal-271728",
+"ok": [
+"animal"
+],
+"url": "http://images.cocodataset.org/val2017/000000271728.jpg",
+"lic": "CC BY-SA 2.0",
+"source": "http://farm9.staticflickr.com/8068/8152724397_82f0c4fc97_z.jpg",
+"set": "COCO 2017 val",
+"apart": true
+},
+{
+"id": "coco-animal-29393",
+"ok": [
+"animal"
+],
+"url": "http://images.cocodataset.org/val2017/000000029393.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm3.staticflickr.com/2556/4228514131_81f3416db3_z.jpg",
+"set": "COCO 2017 val",
+"apart": true
+},
+{
+"id": "coco-animal-198641",
+"ok": [
+"animal"
+],
+"url": "http://images.cocodataset.org/val2017/000000198641.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm5.staticflickr.com/4062/4346863707_0e5e93cea4_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-animal-331075",
+"ok": [
+"animal"
+],
+"url": "http://images.cocodataset.org/val2017/000000331075.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm4.staticflickr.com/3790/9178299324_d12a3582e0_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-animal-386457",
+"ok": [
+"animal"
+],
+"url": "http://images.cocodataset.org/val2017/000000386457.jpg",
+"lic": "CC BY-SA 2.0",
+"source": "http://farm9.staticflickr.com/8336/8393574815_e640d7911a_z.jpg",
+"set": "COCO 2017 val",
+"apart": true
+},
+{
+"id": "coco-animal-17029",
+"ok": [
+"animal"
+],
+"url": "http://images.cocodataset.org/val2017/000000017029.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm8.staticflickr.com/7304/8746020648_f1e2075b86_z.jpg",
+"set": "COCO 2017 val",
+"apart": true
+},
+{
+"id": "coco-animal-46378",
+"ok": [
+"animal"
+],
+"url": "http://images.cocodataset.org/val2017/000000046378.jpg",
+"lic": "CC BY-SA 2.0",
+"source": "http://farm3.staticflickr.com/2163/1809310489_e2707eed0b_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-animal-261161",
+"ok": [
+"animal"
+],
+"url": "http://images.cocodataset.org/val2017/000000261161.jpg",
+"lic": "CC BY-SA 2.0",
+"source": "http://farm9.staticflickr.com/8325/8113006533_a2d7ac54d0_z.jpg",
+"set": "COCO 2017 val",
+"apart": true
+},
+{
+"id": "coco-animal-284623",
+"ok": [
+"animal"
+],
+"url": "http://images.cocodataset.org/val2017/000000284623.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm3.staticflickr.com/2585/3697788816_f6b63cbb16_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-plant-213224",
+"ok": [
+"plant"
+],
+"url": "http://images.cocodataset.org/val2017/000000213224.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm6.staticflickr.com/5251/5484827300_5720729cfa_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-plant-249025",
+"ok": [
+"plant"
+],
+"url": "http://images.cocodataset.org/val2017/000000249025.jpg",
+"lic": "CC BY-SA 2.0",
+"source": "http://farm1.staticflickr.com/37/83075908_0f36b4f984_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-plant-495448",
+"ok": [
+"plant"
+],
+"url": "http://images.cocodataset.org/val2017/000000495448.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm8.staticflickr.com/7369/9678307057_4d7bc4aaa4_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-plant-453040",
+"ok": [
+"plant"
+],
+"url": "http://images.cocodataset.org/val2017/000000453040.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm6.staticflickr.com/5327/8834178988_33ecf210db_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-plant-569700",
+"ok": [
+"plant"
+],
+"url": "http://images.cocodataset.org/val2017/000000569700.jpg",
+"lic": "CC BY-SA 2.0",
+"source": "http://farm4.staticflickr.com/3649/3366342211_1b0c0024a7_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-plant-402346",
+"ok": [
+"plant"
+],
+"url": "http://images.cocodataset.org/val2017/000000402346.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm8.staticflickr.com/7175/6700652861_4d28167e55_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-plant-87742",
+"ok": [
+"plant"
+],
+"url": "http://images.cocodataset.org/val2017/000000087742.jpg",
+"lic": "CC BY-SA 2.0",
+"source": "http://farm4.staticflickr.com/3568/3781124234_cbc6ee37af_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-plant-578922",
+"ok": [
+"plant"
+],
+"url": "http://images.cocodataset.org/val2017/000000578922.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm4.staticflickr.com/3185/3072908271_08764c732a_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-plant-398652",
+"ok": [
+"plant"
+],
+"url": "http://images.cocodataset.org/val2017/000000398652.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm3.staticflickr.com/2374/5694268075_d6de7d2eb4_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-plant-221502",
+"ok": [
+"plant"
+],
+"url": "http://images.cocodataset.org/val2017/000000221502.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm6.staticflickr.com/5038/5860686869_2762c97773_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-place-58029",
+"ok": [
+"place"
+],
+"url": "http://images.cocodataset.org/val2017/000000058029.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm6.staticflickr.com/5143/5589997131_22f51b308c_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-place-569917",
+"ok": [
+"place"
+],
+"url": "http://images.cocodataset.org/val2017/000000569917.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm5.staticflickr.com/4083/5210018208_510a7c90fc_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-place-187513",
+"ok": [
+"place"
+],
+"url": "http://images.cocodataset.org/val2017/000000187513.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm5.staticflickr.com/4093/4755693555_844275a156_z.jpg",
+"set": "COCO 2017 val",
+"apart": true
+},
+{
+"id": "coco-place-7574",
+"ok": [
+"place"
+],
+"url": "http://images.cocodataset.org/val2017/000000007574.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm8.staticflickr.com/7054/6924897347_7266fd119c_z.jpg",
+"set": "COCO 2017 val",
+"apart": true
+},
+{
+"id": "coco-place-262440",
+"ok": [
+"place"
+],
+"url": "http://images.cocodataset.org/val2017/000000262440.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm6.staticflickr.com/5042/5366234675_cb353e8f8d_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-place-90108",
+"ok": [
+"place"
+],
+"url": "http://images.cocodataset.org/val2017/000000090108.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm4.staticflickr.com/3511/5818186852_061520ff7a_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-place-34873",
+"ok": [
+"place"
+],
+"url": "http://images.cocodataset.org/val2017/000000034873.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm3.staticflickr.com/2563/3822818427_389d99073f_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-place-415194",
+"ok": [
+"place"
+],
+"url": "http://images.cocodataset.org/val2017/000000415194.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm5.staticflickr.com/4018/4280444310_075d3e636d_z.jpg",
+"set": "COCO 2017 val",
+"apart": true
+},
+{
+"id": "coco-place-529568",
+"ok": [
+"place"
+],
+"url": "http://images.cocodataset.org/val2017/000000529568.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm9.staticflickr.com/8098/8565573049_cf913235b6_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-place-189820",
+"ok": [
+"place"
+],
+"url": "http://images.cocodataset.org/val2017/000000189820.jpg",
+"lic": "CC BY-SA 2.0",
+"source": "http://farm1.staticflickr.com/23/32908206_2fa869b5bf_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-place-175364",
+"ok": [
+"place"
+],
+"url": "http://images.cocodataset.org/val2017/000000175364.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm7.staticflickr.com/6097/6267025876_3ee50e015f_z.jpg",
+"set": "COCO 2017 val",
+"apart": true
+},
+{
+"id": "coco-place-277197",
+"ok": [
+"place"
+],
+"url": "http://images.cocodataset.org/val2017/000000277197.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm5.staticflickr.com/4110/5016175615_cc6c050115_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-place-186632",
+"ok": [
+"place"
+],
+"url": "http://images.cocodataset.org/val2017/000000186632.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm9.staticflickr.com/8441/7816339198_bdcc9f1afe_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-place-565776",
+"ok": [
+"place"
+],
+"url": "http://images.cocodataset.org/val2017/000000565776.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm7.staticflickr.com/6160/6206762667_b852ea9b7e_z.jpg",
+"set": "COCO 2017 val",
+"apart": true
+},
+{
+"id": "coco-place-357567",
+"ok": [
+"place"
+],
+"url": "http://images.cocodataset.org/val2017/000000357567.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm4.staticflickr.com/3387/3556433761_fa6daaec21_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-place-514914",
+"ok": [
+"place"
+],
+"url": "http://images.cocodataset.org/val2017/000000514914.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm6.staticflickr.com/5448/9466657460_e12ffd8f35_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-place-509824",
+"ok": [
+"place"
+],
+"url": "http://images.cocodataset.org/val2017/000000509824.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm9.staticflickr.com/8321/7918999676_9a3971bdcf_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-place-147518",
+"ok": [
+"place"
+],
+"url": "http://images.cocodataset.org/val2017/000000147518.jpg",
+"lic": "CC BY-SA 2.0",
+"source": "http://farm6.staticflickr.com/5145/5563477304_a1c62e89a6_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-place-59920",
+"ok": [
+"place"
+],
+"url": "http://images.cocodataset.org/val2017/000000059920.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm2.staticflickr.com/1322/1439875933_5831ab02e4_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-place-223789",
+"ok": [
+"place"
+],
+"url": "http://images.cocodataset.org/val2017/000000223789.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm3.staticflickr.com/2481/3921778723_b344854d10_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-place-292005",
+"ok": [
+"place"
+],
+"url": "http://images.cocodataset.org/val2017/000000292005.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm5.staticflickr.com/4111/5056263040_d7a8a38df7_z.jpg",
+"set": "COCO 2017 val",
+"apart": true
+},
+{
+"id": "coco-place-125778",
+"ok": [
+"place"
+],
+"url": "http://images.cocodataset.org/val2017/000000125778.jpg",
+"lic": "CC BY-SA 2.0",
+"source": "http://farm4.staticflickr.com/3550/3402362545_886a523955_z.jpg",
+"set": "COCO 2017 val",
+"apart": true
+},
+{
+"id": "coco-place-445846",
+"ok": [
+"place"
+],
+"url": "http://images.cocodataset.org/val2017/000000445846.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm7.staticflickr.com/6238/6282443910_5477113bf6_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-place-540502",
+"ok": [
+"place"
+],
+"url": "http://images.cocodataset.org/val2017/000000540502.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm9.staticflickr.com/8319/7947351576_5f05ff91f1_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-place-232348",
+"ok": [
+"place"
+],
+"url": "http://images.cocodataset.org/val2017/000000232348.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm7.staticflickr.com/6012/5926562644_dbbbe9fc2a_z.jpg",
+"set": "COCO 2017 val",
+"apart": true
+},
+{
+"id": "coco-place-31735",
+"ok": [
+"place"
+],
+"url": "http://images.cocodataset.org/val2017/000000031735.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm9.staticflickr.com/8153/7139420803_11fba8234f_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-place-287714",
+"ok": [
+"place"
+],
+"url": "http://images.cocodataset.org/val2017/000000287714.jpg",
+"lic": "CC BY-SA 2.0",
+"source": "http://farm9.staticflickr.com/8300/7810400652_ca6a6a78aa_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-place-570736",
+"ok": [
+"place"
+],
+"url": "http://images.cocodataset.org/val2017/000000570736.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm4.staticflickr.com/3489/4047340119_4b5549e707_z.jpg",
+"set": "COCO 2017 val",
+"apart": true
+},
+{
+"id": "coco-place-507081",
+"ok": [
+"place"
+],
+"url": "http://images.cocodataset.org/val2017/000000507081.jpg",
+"lic": "CC BY-SA 2.0",
+"source": "http://farm8.staticflickr.com/7149/6603084771_262db5f7a8_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-place-30213",
+"ok": [
+"place"
+],
+"url": "http://images.cocodataset.org/val2017/000000030213.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm9.staticflickr.com/8376/8561578295_08827d4611_z.jpg",
+"set": "COCO 2017 val",
+"apart": true
+},
+{
+"id": "coco-place-403385",
+"ok": [
+"place"
+],
+"url": "http://images.cocodataset.org/val2017/000000403385.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm4.staticflickr.com/3526/3768289025_b29315b582_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-place-356432",
+"ok": [
+"place"
+],
+"url": "http://images.cocodataset.org/val2017/000000356432.jpg",
+"lic": "CC BY-SA 2.0",
+"source": "http://farm4.staticflickr.com/3631/3485417379_c29ca6cffe_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-place-156278",
+"ok": [
+"place"
+],
+"url": "http://images.cocodataset.org/val2017/000000156278.jpg",
+"lic": "CC BY-SA 2.0",
+"source": "http://farm8.staticflickr.com/7001/6590444993_42ee1edef5_z.jpg",
+"set": "COCO 2017 val",
+"apart": true
+},
+{
+"id": "coco-place-365766",
+"ok": [
+"place"
+],
+"url": "http://images.cocodataset.org/val2017/000000365766.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm8.staticflickr.com/7043/6790349696_0b347fe1ae_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-place-500464",
+"ok": [
+"place"
+],
+"url": "http://images.cocodataset.org/val2017/000000500464.jpg",
+"lic": "CC BY-SA 2.0",
+"source": "http://farm5.staticflickr.com/4144/4968156547_6993db35d6_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-place-127182",
+"ok": [
+"place"
+],
+"url": "http://images.cocodataset.org/val2017/000000127182.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm9.staticflickr.com/8453/7883863194_0e5f44d8f9_z.jpg",
+"set": "COCO 2017 val",
+"apart": true
+},
+{
+"id": "coco-place-462614",
+"ok": [
+"place"
+],
+"url": "http://images.cocodataset.org/val2017/000000462614.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm5.staticflickr.com/4090/5042758991_26ec3d7fc1_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-place-343466",
+"ok": [
+"place"
+],
+"url": "http://images.cocodataset.org/val2017/000000343466.jpg",
+"lic": "CC BY 2.0",
+"source": "http://farm9.staticflickr.com/8421/7831368930_5c1244e182_z.jpg",
+"set": "COCO 2017 val",
+"apart": false
+},
+{
+"id": "coco-place-129322",
+"ok": [
+"place"
+],
+"url": "http://images.cocodataset.org/val2017/000000129322.jpg",
+"lic": "CC BY-SA 2.0",
+"source": "http://farm4.staticflickr.com/3375/3424650283_e0fb70044b_z.jpg",
+"set": "COCO 2017 val",
+"apart": true
+},
+{
+"id": "coco-place-537812",
+"ok": [
+"place"
+],
+"url": "http://images.cocodataset.org/val2017/000000537812.jpg",
+"lic": "CC BY-SA 2.0",
+"source": "http://farm6.staticflickr.com/5224/5698780107_3b1df45ff9_z.jpg",
+"set": "COCO 2017 val",
+"apart": true
+}
+]

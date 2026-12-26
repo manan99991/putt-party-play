@@ -300,7 +300,7 @@ struct SignPDFView: View {
             if Task.isCancelled { return }
             working = false
             // Preview the REAL output: reopen the saved file and show the first signed page.
-            if let url = out, let doc = PDFDocument(url: url), let p = doc.page(at: min(firstSigned, doc.pageCount - 1)) {
+            if let url = out, let doc = Guarded.pdf(url: url), let p = doc.page(at: min(firstSigned, doc.pageCount - 1)) {
                 resultURL = url
                 resultPreview = p.thumbnail(of: CGSize(width: 900, height: 1200), for: .mediaBox)
                 HandyHaptics.success()

@@ -44,24 +44,24 @@ internal object WordFinder {
 
     fun sources(ctx: Context): List<FinderSource> = runCatching {
         val arr = JSONArray(ctx.getSharedPreferences(PREFS, 0).getString("sources", "[]"))
-        (0 until arr.length()).map { val o = arr.getJSONObject(it); FinderSource(o.getString("uri"), o.getBoolean("tree"), o.optString("label", "")) }
+        com.handytools.app.data.SafeStore.each(arr) { o -> FinderSource(o.getString("uri"), o.getBoolean("tree"), o.optString("label", "")) }
     }.getOrDefault(emptyList())
 
     fun saveSources(ctx: Context, list: List<FinderSource>) {
         val arr = JSONArray()
         list.forEach { arr.put(JSONObject().put("uri", it.uri).put("tree", it.tree).put("label", it.label)) }
-        ctx.getSharedPreferences(PREFS, 0).edit().putString("sources", arr.toString()).apply()
+        com.handytools.app.data.SafeStore.putPrefs(ctx.getSharedPreferences(PREFS, 0), "sources", arr.toString())
     }
 
     fun savedPassages(ctx: Context): List<SavedPassage> = runCatching {
         val arr = JSONArray(ctx.getSharedPreferences(PREFS, 0).getString("saved", "[]"))
-        (0 until arr.length()).map { val o = arr.getJSONObject(it); SavedPassage(o.getString("name"), o.getString("uri"), o.getString("passage")) }
+        com.handytools.app.data.SafeStore.each(arr) { o -> SavedPassage(o.getString("name"), o.getString("uri"), o.getString("passage")) }
     }.getOrDefault(emptyList())
 
     fun saveSaved(ctx: Context, list: List<SavedPassage>) {
         val arr = JSONArray()
         list.forEach { arr.put(JSONObject().put("name", it.name).put("uri", it.uri).put("passage", it.passage)) }
-        ctx.getSharedPreferences(PREFS, 0).edit().putString("saved", arr.toString()).apply()
+        com.handytools.app.data.SafeStore.putPrefs(ctx.getSharedPreferences(PREFS, 0), "saved", arr.toString())
     }
 
     fun treeLabel(uri: Uri): String {

@@ -120,7 +120,7 @@ object MenuOcr {
 
     /** The pages of a restaurant's PDF menu, as pictures (up to six). */
     fun pdfPages(ctx: Context, uri: Uri, from: Int = 0, most: Int = 1): List<Bitmap> = runCatching {
-        ctx.contentResolver.openFileDescriptor(uri, "r")!!.use { fd ->
+        (ctx.contentResolver.openFileDescriptor(uri, "r") ?: throw java.io.FileNotFoundException("this file can\\'t be opened")).use { fd ->
             PdfRenderer(fd).use { r ->
                 (from until min(from + most, r.pageCount)).map { i ->
                     r.openPage(i).use { p ->

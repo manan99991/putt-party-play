@@ -39,7 +39,7 @@ object AudioCore {
 
     private fun extractor(ctx: Context, uri: Uri): MediaExtractor {
         val ex = MediaExtractor()
-        if (uri.scheme == "file") ex.setDataSource(uri.path!!) else ex.setDataSource(ctx, uri, null)
+        if (uri.scheme == "file") ex.setDataSource(uri.path ?: throw java.io.FileNotFoundException("no path")) else ex.setDataSource(ctx, uri, null)
         return ex
     }
 
@@ -113,7 +113,7 @@ object AudioCore {
                     val ix = c.dequeueInputBuffer(10_000)
                     if (ix >= 0) {
                         steps++
-                        val ib = c.getInputBuffer(ix)!!
+                        val ib = c.getInputBuffer(ix) ?: throw AudioCore.Failure(AudioCore.CANT_READ)
                         val n = ex.readSampleData(ib, 0)
                         // An open end is Long.MAX_VALUE, and MAX_VALUE + anything wraps negative: only a real end stops early.
                         if (n < 0 || (endUs != Long.MAX_VALUE && ex.sampleTime > endUs + 200_000)) { c.queueInputBuffer(ix, 0, 0, 0, MediaCodec.BUFFER_FLAG_END_OF_STREAM); inEnd = true }
@@ -133,7 +133,7 @@ object AudioCore {
                         stalls = 0; steps++
                         if (info.size > 0) {
                             if (!told) { onFormat(rate, ch); told = true }
-                            val ob = c.getOutputBuffer(ox)!!
+                            val ob = c.getOutputBuffer(ox) ?: throw AudioCore.Failure(AudioCore.CANT_READ)
                             ob.position(info.offset); ob.limit(info.offset + info.size); ob.order(ByteOrder.LITTLE_ENDIAN)
                             val n = if (floatPcm) info.size / 4 else info.size / 2
                             if (buf.size < n) buf = FloatArray(n)
@@ -269,7 +269,7 @@ object AudioCore {
                 when {
                     ox == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED -> { track = muxer.addTrack(codec.outputFormat); muxer.start(); started = true }
                     ox >= 0 -> {
-                        val ob = codec.getOutputBuffer(ox)!!
+                        val ob = codec.getOutputBuffer(ox) ?: throw AudioCore.Failure(AudioCore.CANT_READ)
                         if (info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG != 0) info.size = 0
                         if (info.size > 0 && started) { ob.position(info.offset); ob.limit(info.offset + info.size); muxer.writeSampleData(track, ob, info); wrote = true }
                         codec.releaseOutputBuffer(ox, false)
@@ -288,7 +288,7 @@ object AudioCore {
                 // An encoder that stops taking sound for three minutes is stuck: fail with a message instead of hanging forever.
                 if (ix < 0) { drain(false); if (++waits > 18_000) throw AudioCore.Failure(AudioCore.CANT_WRITE); continue }
                 waits = 0
-                val ib = codec.getInputBuffer(ix)!!
+                val ib = codec.getInputBuffer(ix) ?: throw AudioCore.Failure(AudioCore.CANT_READ)
                 ib.clear(); ib.order(ByteOrder.LITTLE_ENDIAN)
                 val room = (ib.capacity() / 2 / channels) * channels
                 val take = min(room, n - off)
@@ -348,7 +348,7 @@ object AudioCore {
                 when {
                     ox == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED -> codec.outputFormat.getByteBuffer("csd-0")?.let { b -> opening(ByteArray(b.remaining()).also { b.get(it) }) }
                     ox >= 0 -> {
-                        val ob = codec.getOutputBuffer(ox)!!; ob.position(info.offset); ob.limit(info.offset + info.size)
+                        val ob = codec.getOutputBuffer(ox) ?: throw AudioCore.Failure(AudioCore.CANT_READ); ob.position(info.offset); ob.limit(info.offset + info.size)
                         val b = ByteArray(info.size).also { ob.get(it) }
                         if (info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG != 0) opening(b)
                         else if (b.isNotEmpty()) { if (!opened) throw Failure(CANT_WRITE); raf.write(b); wrote = true }
@@ -365,7 +365,7 @@ object AudioCore {
                 val ix = codec.dequeueInputBuffer(10_000)
                 if (ix < 0) { drain(false); if (++waits > 18_000) throw Failure(CANT_WRITE); continue }
                 waits = 0
-                val ib = codec.getInputBuffer(ix)!!; ib.clear(); ib.order(ByteOrder.LITTLE_ENDIAN)
+                val ib = codec.getInputBuffer(ix) ?: throw AudioCore.Failure(AudioCore.CANT_READ); ib.clear(); ib.order(ByteOrder.LITTLE_ENDIAN)
                 val take = min(ib.capacity() / 2 / channels * channels, n - off)
                 for (i in 0 until take) ib.putShort(AudioMath.pcm16(x[off + i]).toShort())
                 codec.queueInputBuffer(ix, 0, take * 2, frames * 1_000_000L / rate, 0)
@@ -473,20 +473,20 @@ object AudioCore {
 
     /** A picked file's own name, without its ending. */
     fun displayName(ctx: Context, uri: Uri): String = runCatching {
-        if (uri.scheme == "file") return@runCatching File(uri.path!!).nameWithoutExtension
+        if (uri.scheme == "file") return@runCatching File(uri.path ?: "").nameWithoutExtension
         ctx.contentResolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c ->
             if (c.moveToFirst()) c.getString(0)?.substringBeforeLast('.') else null
         }
     }.getOrNull()?.let { com.handytools.app.tools.FileNames.clean(it) }?.takeIf { it.isNotBlank() } ?: "Audio"
 
     fun sizeOf(ctx: Context, uri: Uri): Long = runCatching {
-        if (uri.scheme == "file") return@runCatching File(uri.path!!).length()
+        if (uri.scheme == "file") return@runCatching File(uri.path ?: "").length()
         ctx.contentResolver.openAssetFileDescriptor(uri, "r")?.use { it.length } ?: 0L
     }.getOrDefault(0L).coerceAtLeast(0L)
 
     /** The file's ending as the picker gave it (mp3, m4a, wav…), lower case, or "". */
     fun extension(ctx: Context, uri: Uri): String = runCatching {
-        val n = if (uri.scheme == "file") File(uri.path!!).name else ctx.contentResolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c ->
+        val n = if (uri.scheme == "file") File(uri.path ?: "").name else ctx.contentResolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c ->
             if (c.moveToFirst()) c.getString(0) else null
         } ?: ""
         n.substringAfterLast('.', "").lowercase()

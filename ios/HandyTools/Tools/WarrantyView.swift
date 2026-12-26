@@ -86,6 +86,7 @@ struct WarrantyView: View {
                 if let img { startDraft(img) } else { await MainActor.run { busy = false } }
             }
         }
+        .handoffEach("warranty") { startDraft($0) }
         .onAppear {
             if let u = FileLanding.testURLs("-draftphoto")?.first, let i = UIImage(contentsOfFile: u.path) { startDraft(i) }      // UI tests only
             else if Launch.sample, store.receipts.isEmpty { startDraft(SampleAssets.receipt()) }

@@ -36,7 +36,12 @@ enum OfficeMail {
                 return b[o..<o + ss]
             }
             func words(_ s: ArraySlice<UInt8>) -> [UInt32] {
-                stride(from: s.startIndex, to: s.endIndex, by: 4).map { UInt32(b[$0]) | UInt32(b[$0 + 1]) << 8 | UInt32(b[$0 + 2]) << 16 | UInt32(b[$0 + 3]) << 24 }
+                // In parts: GitHub's Macs gave up type-checking the one-line form (25 Dec).
+                stride(from: s.startIndex, to: s.endIndex, by: 4).map { (i: Int) -> UInt32 in
+                    let a: UInt32 = UInt32(b[i]), c: UInt32 = UInt32(b[i + 1]) << 8
+                    let d: UInt32 = UInt32(b[i + 2]) << 16, e: UInt32 = UInt32(b[i + 3]) << 24
+                    return a | c | d | e
+                }
             }
             // The FAT's own sectors: 109 listed in the header, the rest in a chain of DIFAT sectors.
             var fatSectors = (0..<109).map { u32(0x4C + $0 * 4) }.filter { $0 < 0xFFFF_FFFA }

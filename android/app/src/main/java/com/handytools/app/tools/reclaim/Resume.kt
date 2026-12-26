@@ -19,7 +19,7 @@ object Resume {
     fun read(s: String?, now: Long): Was? = runCatching {
         val o = JSONObject(s ?: return null); val at = o.optLong("at")
         if (at <= 0 || now - at > KEEP_MS || now < at) return null
-        val t = o.optJSONArray("ticked"); Was(o.optString("stage").ifEmpty { return null }, o.optInt("tab"), o.optString("open").ifEmpty { null }, (0 until (t?.length() ?: 0)).map { t!!.getString(it) }, at)
+        val t = o.optJSONArray("ticked"); Was(o.optString("stage").ifEmpty { return null }, o.optInt("tab"), o.optString("open").ifEmpty { null }, (0 until (t?.length() ?: 0)).mapNotNull { t?.getString(it) }, at)
     }.getOrNull()
 
     /** The ticks that are still there after the new scan, in its order; what has gone since is left out. */

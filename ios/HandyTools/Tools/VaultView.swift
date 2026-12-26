@@ -2,6 +2,8 @@ import SwiftUI
 import PhotosUI
 import Photos
 import QuickLook
+import AVKit
+import PDFKit
 import UniformTypeIdentifiers
 
 /// Vault — notes, secrets (PINs, door codes, Wi‑Fi passwords), photos and documents, each encrypted
@@ -22,7 +24,6 @@ struct VaultView: View {
     @State private var showCamera = false
     @State private var showFiles = false
     @State private var viewing: VaultStore.Item?
-    @State private var previewURL: URL?
     @State private var revealed: Set<UUID> = []
     @State private var toast: String?
     @State private var thumbs: [UUID: UIImage] = [:]
@@ -34,6 +35,7 @@ struct VaultView: View {
     @State private var draftText = ""
     @State private var showDeleted = false
     @State private var shredding: VaultStore.Item?
+    @State private var given: [ChainPayload] = []
 
     var body: some View {
         ToolPage(title: "Vault", subtitle: "Notes, secrets, photos, videos and documents — encrypted, opened only by your face or passcode.") {
@@ -51,9 +53,12 @@ struct VaultView: View {
             commitEdit()          // while the key is still here
             vault.lock(); thumbs = [:]; revealed = []; query = ""; showDeleted = false
             // Nothing that was open stays on screen (or on disk) once the app is left.
-            if p == .background { viewing = nil; if let u = previewURL { try? FileManager.default.removeItem(at: u); previewURL = nil } }
+            if p == .background { viewing = nil; VaultOpen.clear() }
         }
         .onChange(of: photoItems) { _, items in importMedia(items) }
+        // Something handed over from the file page waits for the face or passcode, then goes in.
+        .handoffAll("vault") { given = $0; putGiven() }
+        .onChange(of: vault.unlocked) { _, open in if open { putGiven() } }
         .fullScreenCover(isPresented: $showCamera) {
             VaultCamera { data, video in
                 showCamera = false
@@ -75,16 +80,10 @@ struct VaultView: View {
                 if let d = try? Data(contentsOf: url), vault.addBlob(d, kind: VaultView.isVideo(url.pathExtension) ? .video : .document, title: VaultView.niceTitle(url.deletingPathExtension().lastPathComponent, ext: url.pathExtension), ext: url.pathExtension) != nil { HandyHaptics.success() } else { toast = L("Couldn't save") + ": " + url.lastPathComponent }
             } }
         }
+        // 26 Dec: the viewer opens the item itself (it used to read a second piece of state set in the same tap, got the old
+        // nil, and showed only a bare fallback line for every video and document).
         .sheet(item: $viewing) { item in
-            if item.kind == .photo, let d = vault.data(for: item), let img = UIImage(data: d) {
-                ZStack(alignment: .topTrailing) {
-                    Color.black.ignoresSafeArea()
-                    Image(uiImage: img).resizable().scaledToFit()
-                    ShareButton(item: JPEGFile(data: d)) { Image(systemName: "square.and.arrow.up").padding(10).background(.ultraThinMaterial, in: Circle()) }.shareTarget().padding()
-                }
-            } else if let url = previewURL {
-                QuickLookSheet(url: url).onDisappear { try? FileManager.default.removeItem(at: url); previewURL = nil }
-            } else { Text(L(vault.unlocked ? "Couldn't open this item." : "The Vault locked itself. Unlock it and open this again.")).padding() }
+            VaultViewer(item: item, vault: vault) { viewing = nil }
         }
     }
 
@@ -176,6 +175,28 @@ struct VaultView: View {
         }
     }
 
+    private func putGiven() {
+        guard !given.isEmpty else { return }
+        guard vault.unlocked else { toast = L("Open the Vault and it goes in."); return }
+        let when = Date().formatted(date: .abbreviated, time: .shortened), all = given; given = []; importing = (0, all.count)
+        Task {
+            var kept = 0
+            for (i, p) in all.enumerated() {
+                let item = await Task.detached(priority: .userInitiated) { () -> (Data, VaultStore.Item.Kind, String)? in
+                    switch p {
+                    case .image(let img): return img.jpegData(compressionQuality: 0.95).map { ($0, .photo, "jpg") }
+                    case .file(let d, let ext): return (d, ChainPayload.isPhoto(ext) ? .photo : .document, ext.isEmpty ? "bin" : ext)
+                    case .video(let u): return (try? Data(contentsOf: u, options: .mappedIfSafe)).map { ($0, .video, u.pathExtension) }
+                    case .text(let t): return (Data(t.utf8), .document, "txt")
+                    }
+                }.value
+                if let (d, kind, ext) = item, let id = vault.addBlob(d, kind: kind, title: "\(L(kind == .video ? "Video" : kind == .photo ? "Photo" : "Document")) · \(when)", ext: ext) { kept += 1; if kind == .photo { readExpiry(id, d) } }
+                importing = (i + 1, all.count)
+            }
+            importing = nil
+            if kept > 0 { HandyHaptics.success(); toast = String(format: L("Locked %@."), kept == 1 ? L("1 item") : String(format: L("%d items"), kept)) }
+        }
+    }
     private func addButton(_ k: VaultStore.Item.Kind, _ label: String, _ icon: String) -> some View {
         Button { adding = adding == k ? nil : k; title = ""; body_ = "" } label: { VStack(spacing: 4) { Image(systemName: icon); Text(L(label)).font(HandyFont.micro) }.frame(maxWidth: .infinity, minHeight: 56) }.secondaryButton()
     }
@@ -232,7 +253,7 @@ struct VaultView: View {
             }
             Menu {
                 if item.kind == .note { Button { copySecret(item.text) } label: { Label(L("Copy"), systemImage: "doc.on.doc") } }
-                if item.kind == .document || item.kind == .photo || item.kind == .video, let d = vault.data(for: item) { ShareButton(item: TextFileOrData(data: d, ext: item.fileExt ?? (item.kind == .video ? "mov" : "jpg"))) { Label(L("Export"), systemImage: "square.and.arrow.up") }.shareTarget() }
+                if item.kind == .document || item.kind == .photo || item.kind == .video, let f = vault.shareable(item) { ShareButton(item: f) { Label(L("Export"), systemImage: "square.and.arrow.up") }.shareTarget() }
                 if item.kind == .photo || item.kind == .document || item.kind == .video {
                     if item.expires != nil { Button { vault.setExpiry(item.id, expires: nil) } label: { Label(L("No expiry reminders"), systemImage: "bell.slash") } }
                     else if item.kind == .photo, let d = vault.data(for: item) { Button { readExpiry(item.id, d) } label: { Label(L("Read the expiry date"), systemImage: "calendar.badge.clock") } }
@@ -300,8 +321,7 @@ struct VaultView: View {
 
     private func open(_ item: VaultStore.Item) {
         switch item.kind {
-        case .photo: viewing = item
-        case .document, .video: previewURL = vault.tempFile(for: item); if previewURL != nil { viewing = item }
+        case .photo, .document, .video: viewing = item
         case .secret: if revealed.contains(item.id) { revealed.remove(item.id) } else { revealed.insert(item.id) }
         case .note: edit(item)
         }
@@ -444,7 +464,132 @@ private struct VaultCamera: UIViewControllerRepresentable {
     }
 }
 
-private struct QuickLookSheet: UIViewControllerRepresentable {
+/// One Vault item on screen: a photo, a video or a song with real playback controls, a PDF or document in Quick Look — or,
+/// when it truly can't be shown, exactly why, with Export and Tell the developer. Always a Close button. The decrypted copy
+/// is a temp file of its own, deleted when this closes (and when the Vault locks or the app is left).
+struct VaultViewer: View {
+    let item: VaultStore.Item
+    @ObservedObject var vault: VaultStore
+    let close: () -> Void
+    enum Phase: Equatable { case opening, ready(VaultOpen.Ready), failed(VaultOpen.Failure) }
+    @State private var phase: Phase = .opening
+    @State private var started = Date()
+    @State private var player: AVPlayer?
+    @State private var played = 0.0
+    @State private var picture: UIImage?
+    @State private var observer: Any?
+
+    var body: some View {
+        VStack(spacing: 0) {
+            HStack(spacing: HandySpacing.s12) {
+                PageCloseButton(id: "vault-viewer-close") { close() }
+                Text(item.title).font(HandyFont.bodyStrong).foregroundStyle(.white).lineLimit(1)
+                Spacer(minLength: 0)
+                if case .ready = phase, let f = vault.shareable(item) {
+                    ShareButton(item: f) { Image(systemName: "square.and.arrow.up").foregroundStyle(.white).padding(10).background(.ultraThinMaterial, in: Circle()) }.shareTarget()
+                }
+            }
+            .padding(.horizontal, HandySpacing.s16).padding(.vertical, HandySpacing.s8)
+            content.frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
+        .background(Color.black.ignoresSafeArea())
+        .task { await load() }
+        .onDisappear { stop() }
+    }
+
+    @ViewBuilder private var content: some View {
+        switch phase {
+        case .opening:
+            TimelineView(.periodic(from: started, by: 1)) { t in
+                VStack(spacing: HandySpacing.s8) {
+                    BusySpinner().tint(.white)
+                    Text("\(L("Opening")) · \(Int(t.date.timeIntervalSince(started))) s").font(HandyFont.caption).foregroundStyle(.white.opacity(0.8))
+                }
+            }.accessibilityIdentifier("vault-viewer-opening")
+        case .ready(let r):
+            switch r.show {
+            case .player:
+                ZStack(alignment: .bottom) {
+                    if let player { VideoPlayer(player: player).accessibilityIdentifier("vault-viewer-player") }
+                    // How far it has played, so a test (and a person) can see it's really playing.
+                    Text(String(format: "%.1f s", played)).font(HandyFont.micro).foregroundStyle(.white.opacity(0.01))
+                        .accessibilityIdentifier("vault-viewer-time").accessibilityValue(String(format: "%.1f", played))
+                }
+            case .picture:
+                if let picture { Image(uiImage: picture).resizable().scaledToFit().accessibilityIdentifier("vault-viewer-picture") }
+            case .quickLook:
+                // PDFs in PDFKit: Quick Look inside a sheet drew a blank grey page on the simulator (26 Dec matrix run).
+                if r.ext == "pdf" { VaultPDF(url: r.url).accessibilityIdentifier("vault-viewer-doc") }
+                else { VaultQuickLook(url: r.url).accessibilityIdentifier("vault-viewer-doc") }
+            }
+        case .failed(let f):
+            ScrollView {
+                VStack(spacing: HandySpacing.s16) {
+                    Image(systemName: "exclamationmark.triangle.fill").font(.nunito(size: 40)).foregroundStyle(HandyColor.amber).padding(.top, HandySpacing.s32)
+                    Text(L("This one didn't open")).font(HandyFont.title).foregroundStyle(.white)
+                    Text(f.why).font(HandyFont.body).foregroundStyle(.white.opacity(0.85)).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("vault-viewer-why")
+                    if f.canExport, let file = vault.shareable(item) {
+                        ShareButton(item: file) { Label(L("Export to another app"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }
+                            .primaryButton().accessibilityIdentifier("vault-viewer-export")
+                    }
+                    Button { tellDeveloper(f) } label: { Label(L("Tell the developer"), systemImage: "envelope.fill").frame(maxWidth: .infinity) }
+                        .secondaryButton().accessibilityIdentifier("vault-viewer-tell")
+                    Button(L("Close")) { close() }.textButton().accessibilityIdentifier("vault-viewer-close-bottom")
+                }.padding(HandySpacing.gutter)
+            }.accessibilityIdentifier("vault-viewer-failed")
+        }
+    }
+
+    private func load() async {
+        guard phase == .opening else { return }
+        guard let s = vault.sealed(for: item) else { phase = .failed(vault.unlocked ? .missing : .locked); return }
+        switch await VaultOpen.prepare(sealed: s.url, key: s.key, storedExt: item.fileExt, id: item.id) {
+        case .failure(let f): phase = .failed(f)
+        case .success(let r):
+            switch r.show {
+            case .player:
+                let asset = AVURLAsset(url: r.url)
+                let playable = (try? await asset.load(.isPlayable)) ?? false
+                guard playable, !VaultOpen.unplayable.contains(r.ext) else { phase = .failed(.unsupported(r.ext)); return }
+                let p = AVPlayer(playerItem: AVPlayerItem(asset: asset))
+                observer = p.addPeriodicTimeObserver(forInterval: CMTime(value: 1, timescale: 4), queue: .main) { t in played = t.seconds }
+                player = p; phase = .ready(r); p.play()
+            case .picture:
+                let img = await Task.detached(priority: .userInitiated) { UIImage(contentsOfFile: r.url.path)?.preparingForDisplay() }.value
+                if let img { picture = img; phase = .ready(r) }
+                else if QLPreviewController.canPreview(r.url as NSURL) { phase = .ready(VaultOpen.Ready(url: r.url, ext: r.ext, show: .quickLook, bytes: r.bytes)) }
+                else { phase = .failed(.unsupported(r.ext)) }
+            case .quickLook:
+                phase = QLPreviewController.canPreview(r.url as NSURL) ? .ready(r) : .failed(.unsupported(r.ext))
+            }
+        }
+    }
+
+    private func stop() {
+        if let observer { player?.removeTimeObserver(observer) }
+        player?.pause(); player = nil; observer = nil; picture = nil
+        if case .ready(let r) = phase { try? FileManager.default.removeItem(at: r.url.deletingLastPathComponent()) }
+    }
+
+    private func tellDeveloper(_ f: VaultOpen.Failure) {
+        let body = VaultOpen.report(kind: item.kind.rawValue, ext: item.fileExt ?? "", bytes: item.bytes, failure: f.code, version: CrashReports.version, os: UIDevice.current.systemVersion)
+        var c = URLComponents(); c.scheme = "mailto"; c.path = SUPPORT_EMAIL
+        c.queryItems = [URLQueryItem(name: "subject", value: "Tenzy iOS \(CrashReports.version): a Vault item didn't open"), URLQueryItem(name: "body", value: body)]
+        if let u = c.url { UIApplication.shared.open(u) }
+    }
+}
+
+private struct VaultPDF: UIViewRepresentable {
+    let url: URL
+    func makeUIView(context: Context) -> PDFView {
+        let v = PDFView(); v.autoScales = true; v.displayMode = .singlePageContinuous; v.displayDirection = .vertical
+        v.backgroundColor = .black; v.document = Guarded.pdf(url: url); return v
+    }
+    func updateUIView(_ v: PDFView, context: Context) {}
+}
+
+private struct VaultQuickLook: UIViewControllerRepresentable {
     let url: URL
     func makeUIViewController(context: Context) -> QLPreviewController { let c = QLPreviewController(); c.dataSource = context.coordinator; return c }
     func updateUIViewController(_ c: QLPreviewController, context: Context) {}

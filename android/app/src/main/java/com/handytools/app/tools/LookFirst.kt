@@ -66,7 +66,7 @@ fun LookFirstHost() {
     val mime = LookFirst.mime
     var note by remember(files) { mutableStateOf<String?>(null) }
     val save = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(mime)) { to ->
-        if (to != null) note = if (runCatching { ctx.contentResolver.openOutputStream(to)!!.use { o -> files[0].inputStream().use { it.copyTo(o) } } }.isSuccess) { Handed.over(); "Saved." } else "Couldn't save it there. Use Share instead."
+        if (to != null) note = if (runCatching { (ctx.contentResolver.openOutputStream(to) ?: throw java.io.FileNotFoundException("this file can\'t be opened")).use { o -> files[0].inputStream().use { it.copyTo(o) } } }.isSuccess) { Handed.over(); "Saved." } else "Couldn't save it there. Use Share instead."
     }
     fun gallery(ctx: Context): Boolean {
         val kind = when { mime.startsWith("image/") -> MediaEngine.Kind.IMAGE; mime.startsWith("video/") -> MediaEngine.Kind.VIDEO; else -> MediaEngine.Kind.AUDIO }

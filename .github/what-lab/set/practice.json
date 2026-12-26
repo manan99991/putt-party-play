@@ -1,0 +1,6360 @@
+[
+{
+"id": "p-12934",
+"ok": [
+"book-page"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00007-of-00013.parquet",
+"group": 11,
+"row": 11,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c5.staticflickr.com/3/2769/4360581652_04f8c8734e_o.jpg",
+"apart": false
+},
+{
+"id": "p-12947",
+"ok": [
+"handwriting",
+"book-page"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00007-of-00013.parquet",
+"group": 11,
+"row": 24,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm3.staticflickr.com/3277/2436027837_86c5bafd4f_o.jpg",
+"apart": false
+},
+{
+"id": "p-13007",
+"ok": [
+"book-page"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00007-of-00013.parquet",
+"group": 11,
+"row": 84,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c3.staticflickr.com/4/3497/3296943915_8167e3c2a4_o.jpg",
+"apart": false
+},
+{
+"id": "p-14941",
+"ok": [
+"book-page"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00008-of-00013.parquet",
+"group": 14,
+"row": 29,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm4.staticflickr.com/2143/2086677411_770b73a857_o.jpg",
+"apart": false
+},
+{
+"id": "p-14946",
+"ok": [
+"book-page"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00008-of-00013.parquet",
+"group": 14,
+"row": 34,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm5.staticflickr.com/2817/12367071014_32dec1865f_o.jpg",
+"apart": false
+},
+{
+"id": "p-14953",
+"ok": [
+"book-page"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00008-of-00013.parquet",
+"group": 14,
+"row": 41,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c7.staticflickr.com/1/130/353301907_ffab4f3b64_o.jpg",
+"apart": false
+},
+{
+"id": "p-14972",
+"ok": [
+"book-page"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00008-of-00013.parquet",
+"group": 14,
+"row": 60,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c7.staticflickr.com/8/7021/6462035455_625d82f7d2_o.jpg",
+"apart": false
+},
+{
+"id": "p-15121",
+"ok": [
+"book-page"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00008-of-00013.parquet",
+"group": 16,
+"row": 9,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c2.staticflickr.com/3/2314/2019530855_7d9442611c_o.jpg",
+"apart": false
+},
+{
+"id": "p-15127",
+"ok": [
+"food",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00008-of-00013.parquet",
+"group": 16,
+"row": 15,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm3.staticflickr.com/5580/14760316700_1eb4525125_o.jpg",
+"apart": false
+},
+{
+"id": "p-15132",
+"ok": [
+"book-page"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00008-of-00013.parquet",
+"group": 16,
+"row": 20,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm4.staticflickr.com/54/150608835_18a243692a_o.jpg",
+"apart": false
+},
+{
+"id": "p-15136",
+"ok": [
+"book-page"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00008-of-00013.parquet",
+"group": 16,
+"row": 24,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm4.staticflickr.com/2107/2164221339_36490c44cd_o.jpg",
+"apart": false
+},
+{
+"id": "p-15146",
+"ok": [
+"book-page"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00008-of-00013.parquet",
+"group": 16,
+"row": 34,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm5.staticflickr.com/5067/5654956240_40d805e09a_o.jpg",
+"apart": false
+},
+{
+"id": "p-15149",
+"ok": [
+"book-page"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00008-of-00013.parquet",
+"group": 16,
+"row": 37,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm6.staticflickr.com/7489/16099269698_43dc08896c_o.jpg",
+"apart": false
+},
+{
+"id": "p-17390",
+"ok": [
+"object",
+"product",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00010-of-00013.parquet",
+"group": 5,
+"row": 1,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c1.staticflickr.com/5/4023/5120208503_ca8bcff3b9_o.jpg",
+"apart": false
+},
+{
+"id": "p-18111",
+"ok": [
+"book-page"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00010-of-00013.parquet",
+"group": 12,
+"row": 22,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm3.staticflickr.com/8264/8680351952_bb9bff66a6_o.jpg",
+"apart": false
+},
+{
+"id": "p-1995",
+"ok": [
+"book-page"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 3,
+"row": 6,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm3.staticflickr.com/3044/3086898101_7f6a1594a2_o.jpg",
+"apart": false
+},
+{
+"id": "p-2003",
+"ok": [
+"book-page"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 3,
+"row": 14,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm6.staticflickr.com/6144/5967073725_0cbd4a9865_o.jpg",
+"apart": false
+},
+{
+"id": "p-2018",
+"ok": [
+"handwriting",
+"book-page"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 3,
+"row": 29,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm4.staticflickr.com/8436/7768505582_cd8cfb7b5a_o.jpg",
+"apart": false
+},
+{
+"id": "p-2034",
+"ok": [
+"book-page"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 3,
+"row": 45,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm8.staticflickr.com/8611/16183815004_c4498b4694_o.jpg",
+"apart": false
+},
+{
+"id": "p-2083",
+"ok": [
+"book-page"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 3,
+"row": 94,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c6.staticflickr.com/4/3409/3577756744_f00a6be65e_o.jpg",
+"apart": false
+},
+{
+"id": "p-21049",
+"ok": [
+"book-page"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00012-of-00013.parquet",
+"group": 7,
+"row": 84,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm7.staticflickr.com/5583/14898173808_d71c7c4106_o.jpg",
+"apart": false
+},
+{
+"id": "p-2915",
+"ok": [
+"book-page"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 12,
+"row": 26,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c8.staticflickr.com/4/3799/12509037623_cf8dc78fee_o.jpg",
+"apart": false
+},
+{
+"id": "p-2940",
+"ok": [
+"book-page"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 12,
+"row": 51,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c8.staticflickr.com/9/8674/15833567823_4ddf7ecc3e_o.jpg",
+"apart": false
+},
+{
+"id": "p-2943",
+"ok": [
+"book-page"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 12,
+"row": 54,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c2.staticflickr.com/6/5330/9292822079_a02135cda8_o.jpg",
+"apart": false
+},
+{
+"id": "p-2949",
+"ok": [
+"book-page"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 12,
+"row": 60,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm1.staticflickr.com/7005/6417483895_01ccd03a74_o.jpg",
+"apart": false
+},
+{
+"id": "p-2983",
+"ok": [
+"handwriting",
+"book-page"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 12,
+"row": 94,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm4.staticflickr.com/8513/8428450362_afac4d3537_o.jpg",
+"apart": false
+},
+{
+"id": "p-9646",
+"ok": [
+"book-page"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00005-of-00013.parquet",
+"group": 12,
+"row": 1,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm4.staticflickr.com/8528/8667469109_0e955b81cd_o.jpg",
+"apart": false
+},
+{
+"id": "p-9652",
+"ok": [
+"handwriting",
+"book-page"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00005-of-00013.parquet",
+"group": 12,
+"row": 7,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm1.staticflickr.com/39/80947295_b56d57bd49_o.jpg",
+"apart": false
+},
+{
+"id": "p-9679",
+"ok": [
+"book-page"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00005-of-00013.parquet",
+"group": 12,
+"row": 34,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm8.staticflickr.com/7136/7444697268_89a8aaa8c0_o.jpg",
+"apart": false
+},
+{
+"id": "p-9695",
+"ok": [
+"book-page"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00005-of-00013.parquet",
+"group": 12,
+"row": 50,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c6.staticflickr.com/3/2688/4027220392_c7cb9a5f9e_o.jpg",
+"apart": false
+},
+{
+"id": "p-11056",
+"ok": [
+"book-page",
+"object"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00006-of-00013.parquet",
+"group": 9,
+"row": 22,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm1.staticflickr.com/5158/14435473057_c55242ffbb_o.jpg",
+"apart": false
+},
+{
+"id": "p-11068",
+"ok": [
+"book-page",
+"poster",
+"object",
+"product"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00006-of-00013.parquet",
+"group": 9,
+"row": 34,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm5.staticflickr.com/8052/8088641094_a4a727803c_o.jpg",
+"apart": false
+},
+{
+"id": "p-1146",
+"ok": [
+"book-page",
+"poster",
+"object",
+"product"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00000-of-00013.parquet",
+"group": 11,
+"row": 46,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c1.staticflickr.com/9/8246/8503860614_1e1e972374_o.jpg",
+"apart": false
+},
+{
+"id": "p-14949",
+"ok": [
+"book-page",
+"poster",
+"object",
+"product"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00008-of-00013.parquet",
+"group": 14,
+"row": 37,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c3.staticflickr.com/8/7533/15733604722_a55eb6e13c_o.jpg",
+"apart": false
+},
+{
+"id": "p-14991",
+"ok": [
+"object",
+"book-page",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00008-of-00013.parquet",
+"group": 14,
+"row": 79,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c3.staticflickr.com/9/8047/8150686690_bc47f9ae06_o.jpg",
+"apart": false
+},
+{
+"id": "p-15117",
+"ok": [
+"book-page",
+"poster",
+"object",
+"product"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00008-of-00013.parquet",
+"group": 16,
+"row": 5,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm3.staticflickr.com/2458/3696301686_b5942e961a_o.jpg",
+"apart": false
+},
+{
+"id": "p-15138",
+"ok": [
+"book-page",
+"poster",
+"object",
+"product"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00008-of-00013.parquet",
+"group": 16,
+"row": 26,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c1.staticflickr.com/4/3610/3381554303_3de8110f92_o.jpg",
+"apart": false
+},
+{
+"id": "p-15159",
+"ok": [
+"person",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00008-of-00013.parquet",
+"group": 16,
+"row": 47,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c8.staticflickr.com/6/5315/5895768263_87bfa7873a_o.jpg",
+"apart": false
+},
+{
+"id": "p-15190",
+"ok": [
+"book-page",
+"poster",
+"object",
+"product"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00008-of-00013.parquet",
+"group": 16,
+"row": 78,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c4.staticflickr.com/1/23/27329498_8b03f44368_o.jpg",
+"apart": false
+},
+{
+"id": "p-17479",
+"ok": [
+"book-page",
+"poster",
+"object",
+"product"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00010-of-00013.parquet",
+"group": 5,
+"row": 90,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c6.staticflickr.com/8/7504/16297666102_03f0fa8998_o.jpg",
+"apart": false
+},
+{
+"id": "p-18134",
+"ok": [
+"book-page",
+"poster",
+"object",
+"product"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00010-of-00013.parquet",
+"group": 12,
+"row": 45,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm8.staticflickr.com/7009/6766241681_36749b43c6_o.jpg",
+"apart": false
+},
+{
+"id": "p-2075",
+"ok": [
+"book-page",
+"poster",
+"object",
+"product"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 3,
+"row": 86,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c8.staticflickr.com/3/2459/3929907078_298125a53f_o.jpg",
+"apart": false
+},
+{
+"id": "p-2976",
+"ok": [
+"book-page",
+"poster",
+"object",
+"product"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 12,
+"row": 87,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c5.staticflickr.com/6/5451/7244578996_41ff34f7dd_o.jpg",
+"apart": false
+},
+{
+"id": "p-4768",
+"ok": [
+"object",
+"book-page",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00002-of-00013.parquet",
+"group": 13,
+"row": 90,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm4.staticflickr.com/3006/2350762428_323d2a1c8d_o.jpg",
+"apart": false
+},
+{
+"id": "p-610",
+"ok": [
+"book-page",
+"poster",
+"object",
+"product"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00000-of-00013.parquet",
+"group": 6,
+"row": 10,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm4.staticflickr.com/7063/6785117900_6c0e9d90ba_o.jpg",
+"apart": false
+},
+{
+"id": "p-627",
+"ok": [
+"book-page",
+"poster",
+"object",
+"product"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00000-of-00013.parquet",
+"group": 6,
+"row": 27,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm7.staticflickr.com/4118/4945267214_d84917bc12_o.jpg",
+"apart": false
+},
+{
+"id": "p-11789",
+"ok": [
+"product",
+"object",
+"business-card",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00006-of-00013.parquet",
+"group": 16,
+"row": 55,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm8.staticflickr.com/4053/4340318836_1906d3087a_o.jpg",
+"apart": false
+},
+{
+"id": "p-14898",
+"ok": [
+"id"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00008-of-00013.parquet",
+"group": 13,
+"row": 86,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c5.staticflickr.com/4/3155/2830768223_a27c9a7a8f_o.jpg",
+"apart": false
+},
+{
+"id": "p-15000",
+"ok": [
+"id",
+"object",
+"writing"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00008-of-00013.parquet",
+"group": 14,
+"row": 88,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c3.staticflickr.com/3/2817/10718429216_9d11e8d686_o.jpg",
+"apart": false
+},
+{
+"id": "p-17074",
+"ok": [
+"object",
+"product",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00010-of-00013.parquet",
+"group": 1,
+"row": 85,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c5.staticflickr.com/1/177/432615337_f924906454_o.jpg",
+"apart": false
+},
+{
+"id": "p-20124",
+"ok": [
+"object",
+"product",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00011-of-00013.parquet",
+"group": 15,
+"row": 47,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm5.staticflickr.com/7123/7468074326_aac027dd4a_o.jpg",
+"apart": false
+},
+{
+"id": "p-22682",
+"ok": [
+"id",
+"object"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/val-00000-of-00002.parquet",
+"group": 7,
+"row": 29,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm7.staticflickr.com/5324/8974329372_9f849ee3ab_o.jpg",
+"apart": false
+},
+{
+"id": "p-3431",
+"ok": [
+"business-card"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00002-of-00013.parquet",
+"group": 0,
+"row": 53,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm3.staticflickr.com/5493/9193049077_247a42c36a_o.jpg",
+"apart": false
+},
+{
+"id": "p-5374",
+"ok": [
+"object",
+"id",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00003-of-00013.parquet",
+"group": 3,
+"row": 7,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm4.staticflickr.com/7103/6864670742_160a59cb25_o.jpg",
+"apart": false
+},
+{
+"id": "p-617",
+"ok": [
+"object",
+"book-page",
+"id",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00000-of-00013.parquet",
+"group": 6,
+"row": 17,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm1.staticflickr.com/242/518762737_31bec6c5e6_o.jpg",
+"apart": false
+},
+{
+"id": "p-6367",
+"ok": [
+"object",
+"product",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00003-of-00013.parquet",
+"group": 13,
+"row": 0,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c1.staticflickr.com/4/3830/11335049196_016785f797_o.jpg",
+"apart": false
+},
+{
+"id": "p-666",
+"ok": [
+"object",
+"person",
+"id",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00000-of-00013.parquet",
+"group": 6,
+"row": 66,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c3.staticflickr.com/8/7243/7326687190_eab1bbb1ce_o.jpg",
+"apart": false
+},
+{
+"id": "p-7213",
+"ok": [
+"person",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00004-of-00013.parquet",
+"group": 4,
+"row": 57,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c3.staticflickr.com/4/3816/14096643680_96f8dd6f23_o.jpg",
+"apart": false
+},
+{
+"id": "p-12958",
+"ok": [
+"object",
+"product",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00007-of-00013.parquet",
+"group": 11,
+"row": 35,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c2.staticflickr.com/8/7179/6846690294_c44395e777_o.jpg",
+"apart": false
+},
+{
+"id": "p-15171",
+"ok": [
+"person",
+"food",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00008-of-00013.parquet",
+"group": 16,
+"row": 59,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c3.staticflickr.com/7/6152/6178750461_4aed311752_o.jpg",
+"apart": false
+},
+{
+"id": "p-15172",
+"ok": [
+"book-page"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00008-of-00013.parquet",
+"group": 16,
+"row": 60,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm2.staticflickr.com/4038/4441628469_5dbd84baa7_o.jpg",
+"apart": false
+},
+{
+"id": "p-16513",
+"ok": [
+"product",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00009-of-00013.parquet",
+"group": 13,
+"row": 12,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c2.staticflickr.com/1/99/286066472_6c1d92f561_o.jpg",
+"apart": false
+},
+{
+"id": "p-16575",
+"ok": [
+"place",
+"menu",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00009-of-00013.parquet",
+"group": 13,
+"row": 74,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm1.staticflickr.com/663/21498052899_0b24806e78_o.jpg",
+"apart": false
+},
+{
+"id": "p-17042",
+"ok": [
+"food",
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00010-of-00013.parquet",
+"group": 1,
+"row": 53,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c8.staticflickr.com/8/7565/15878176312_0f94ce2f66_o.jpg",
+"apart": false
+},
+{
+"id": "p-17064",
+"ok": [
+"place",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00010-of-00013.parquet",
+"group": 1,
+"row": 75,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c5.staticflickr.com/9/8531/8598767872_a6dab10aa0_o.jpg",
+"apart": false
+},
+{
+"id": "p-17067",
+"ok": [
+"food",
+"product",
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00010-of-00013.parquet",
+"group": 1,
+"row": 78,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c5.staticflickr.com/1/58/217733416_6a583006c0_o.jpg",
+"apart": false
+},
+{
+"id": "p-18092",
+"ok": [
+"food",
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00010-of-00013.parquet",
+"group": 12,
+"row": 3,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c5.staticflickr.com/5/4106/5180411636_52b99ddbe7_o.jpg",
+"apart": false
+},
+{
+"id": "p-22702",
+"ok": [
+"poster",
+"place",
+"writing"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/val-00000-of-00002.parquet",
+"group": 7,
+"row": 49,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c1.staticflickr.com/4/3544/3802120410_0081ca50a8_o.jpg",
+"apart": false
+},
+{
+"id": "p-22751",
+"ok": [
+"poster",
+"place",
+"writing"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/val-00000-of-00002.parquet",
+"group": 7,
+"row": 98,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c5.staticflickr.com/3/2555/4022351125_59ab30628a_o.jpg",
+"apart": false
+},
+{
+"id": "p-23183",
+"ok": [
+"place",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/val-00000-of-00002.parquet",
+"group": 12,
+"row": 30,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c5.staticflickr.com/9/8069/8267788542_94b37b1c82_o.jpg",
+"apart": false
+},
+{
+"id": "p-23246",
+"ok": [
+"object",
+"place",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/val-00000-of-00002.parquet",
+"group": 12,
+"row": 93,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm4.staticflickr.com/556/18880872369_c7c6f67372_o.jpg",
+"apart": false
+},
+{
+"id": "p-2946",
+"ok": [
+"food",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 12,
+"row": 57,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c1.staticflickr.com/4/3032/2907010591_27dd6884e2_o.jpg",
+"apart": false
+},
+{
+"id": "p-2952",
+"ok": [
+"food",
+"person",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 12,
+"row": 63,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm4.staticflickr.com/3410/3493798339_8e0c7a9767_o.jpg",
+"apart": false
+},
+{
+"id": "p-4500",
+"ok": [
+"product",
+"food",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00002-of-00013.parquet",
+"group": 11,
+"row": 22,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm4.staticflickr.com/3914/14448869539_1de45d8a90_o.jpg",
+"apart": false
+},
+{
+"id": "p-8076",
+"ok": [
+"product",
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00004-of-00013.parquet",
+"group": 13,
+"row": 20,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c2.staticflickr.com/4/3187/4556246270_9a927129b7_o.jpg",
+"apart": false
+},
+{
+"id": "p-9663",
+"ok": [
+"object",
+"place",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00005-of-00013.parquet",
+"group": 12,
+"row": 18,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm4.staticflickr.com/3879/14842048679_32b75024e1_o.jpg",
+"apart": false
+},
+{
+"id": "p-10999",
+"ok": [
+"product",
+"poster",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00006-of-00013.parquet",
+"group": 8,
+"row": 65,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm4.staticflickr.com/3800/10090337415_eb5df26c5f_o.jpg",
+"apart": false
+},
+{
+"id": "p-1527",
+"ok": [
+"product",
+"food",
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00000-of-00013.parquet",
+"group": 15,
+"row": 27,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c5.staticflickr.com/3/2830/12212188593_c00ba1b4b9_o.jpg",
+"apart": false
+},
+{
+"id": "p-19674",
+"ok": [
+"food-label"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00011-of-00013.parquet",
+"group": 10,
+"row": 97,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c4.staticflickr.com/1/12/124533160_6be6c953db_o.jpg",
+"apart": false
+},
+{
+"id": "p-24329",
+"ok": [
+"person",
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/val-00001-of-00002.parquet",
+"group": 7,
+"row": 93,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c7.staticflickr.com/8/7261/6928697040_1b2f172171_o.jpg",
+"apart": false
+},
+{
+"id": "p-4708",
+"ok": [
+"food",
+"product",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00002-of-00013.parquet",
+"group": 13,
+"row": 30,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c1.staticflickr.com/2/1084/662819463_ba827f6bff_o.jpg",
+"apart": false
+},
+{
+"id": "p-11040",
+"ok": [
+"whiteboard",
+"handwriting"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00006-of-00013.parquet",
+"group": 9,
+"row": 6,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c3.staticflickr.com/1/46/128458358_2c9c066a13_o.jpg",
+"apart": false
+},
+{
+"id": "p-11350",
+"ok": [
+"handwriting",
+"book-page"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00006-of-00013.parquet",
+"group": 12,
+"row": 16,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm2.staticflickr.com/6086/6105681021_d031480c44_o.jpg",
+"apart": false
+},
+{
+"id": "p-13724",
+"ok": [
+"handwriting",
+"book-page"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00008-of-00013.parquet",
+"group": 2,
+"row": 12,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm7.staticflickr.com/8298/7746209276_46004b81f9_o.jpg",
+"apart": false
+},
+{
+"id": "p-14919",
+"ok": [
+"handwriting",
+"book-page"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00008-of-00013.parquet",
+"group": 14,
+"row": 7,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm6.staticflickr.com/3217/2435998831_13faea8053_o.jpg",
+"apart": false
+},
+{
+"id": "p-22276",
+"ok": [
+"product",
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/val-00000-of-00002.parquet",
+"group": 3,
+"row": 23,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c7.staticflickr.com/3/2023/2378510596_04e54315bc_o.jpg",
+"apart": false
+},
+{
+"id": "p-22863",
+"ok": [
+"book-page",
+"object"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/val-00000-of-00002.parquet",
+"group": 9,
+"row": 10,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c1.staticflickr.com/9/8895/17367054646_e6cc1fd358_o.jpg",
+"apart": false
+},
+{
+"id": "p-22885",
+"ok": [
+"handwriting"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/val-00000-of-00002.parquet",
+"group": 9,
+"row": 32,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm1.staticflickr.com/3826/12381164555_b6e3159197_o.jpg",
+"apart": false
+},
+{
+"id": "p-2673",
+"ok": [
+"place",
+"person",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 9,
+"row": 84,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c6.staticflickr.com/6/5600/15491402996_de9d9f3ee7_o.jpg",
+"apart": false
+},
+{
+"id": "p-4901",
+"ok": [
+"product",
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00002-of-00013.parquet",
+"group": 15,
+"row": 23,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c2.staticflickr.com/5/4118/4825272289_c7040a40cc_o.jpg",
+"apart": false
+},
+{
+"id": "p-5016",
+"ok": [
+"book-page",
+"handwriting"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00002-of-00013.parquet",
+"group": 16,
+"row": 38,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm2.staticflickr.com/2466/5704558266_dd50639205_o.jpg",
+"apart": false
+},
+{
+"id": "p-5343",
+"ok": [
+"handwriting",
+"book-page"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00003-of-00013.parquet",
+"group": 2,
+"row": 76,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c1.staticflickr.com/4/3277/2436011115_7e06b04f3e_o.jpg",
+"apart": false
+},
+{
+"id": "p-9513",
+"ok": [
+"object",
+"handwriting",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00005-of-00013.parquet",
+"group": 10,
+"row": 68,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm5.staticflickr.com/2367/5800523158_d4e9804a3c_o.jpg",
+"apart": false
+},
+{
+"id": "p-1100",
+"ok": [
+"person",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00000-of-00013.parquet",
+"group": 11,
+"row": 0,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c1.staticflickr.com/4/3904/14352604509_b0dcee5d5c_o.jpg",
+"apart": false
+},
+{
+"id": "p-11057",
+"ok": [
+"person",
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00006-of-00013.parquet",
+"group": 9,
+"row": 23,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c2.staticflickr.com/6/5292/5509249619_a9b4b61008_o.jpg",
+"apart": false
+},
+{
+"id": "p-1163",
+"ok": [
+"letter",
+"handwriting",
+"object"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00000-of-00013.parquet",
+"group": 11,
+"row": 63,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm3.staticflickr.com/8226/8516475619_6937bdf64d_o.jpg",
+"apart": false
+},
+{
+"id": "p-1186",
+"ok": [
+"writing",
+"letter",
+"object"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00000-of-00013.parquet",
+"group": 11,
+"row": 86,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c5.staticflickr.com/3/2725/4122706568_0dc128e6d5_o.jpg",
+"apart": false
+},
+{
+"id": "p-13018",
+"ok": [
+"person",
+"place",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00007-of-00013.parquet",
+"group": 11,
+"row": 95,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm8.staticflickr.com/6119/6251252141_e3f9767f89_o.jpg",
+"apart": false
+},
+{
+"id": "p-15158",
+"ok": [
+"letter",
+"object",
+"address",
+"handwriting"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00008-of-00013.parquet",
+"group": 16,
+"row": 46,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm3.staticflickr.com/3067/2849204860_9f9ec7c669_o.jpg",
+"apart": false
+},
+{
+"id": "p-16553",
+"ok": [
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00009-of-00013.parquet",
+"group": 13,
+"row": 52,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c1.staticflickr.com/8/7428/12896324913_617545913f_o.jpg",
+"apart": false
+},
+{
+"id": "p-18098",
+"ok": [
+"place",
+"poster",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00010-of-00013.parquet",
+"group": 12,
+"row": 9,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c2.staticflickr.com/9/8510/8574616693_aab2182611_o.jpg",
+"apart": false
+},
+{
+"id": "p-18132",
+"ok": [
+"place",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00010-of-00013.parquet",
+"group": 12,
+"row": 43,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm2.staticflickr.com/8001/7122272709_d2b0a42a4e_o.jpg",
+"apart": false
+},
+{
+"id": "p-1989",
+"ok": [
+"person",
+"product",
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 3,
+"row": 0,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c8.staticflickr.com/4/3306/3266559913_c11c94cbfb_o.jpg",
+"apart": false
+},
+{
+"id": "p-21006",
+"ok": [
+"whiteboard",
+"homework",
+"handwriting"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00012-of-00013.parquet",
+"group": 7,
+"row": 41,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c3.staticflickr.com/4/3161/2634586376_c9474958e5_o.jpg",
+"apart": false
+},
+{
+"id": "p-4494",
+"ok": [
+"person",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00002-of-00013.parquet",
+"group": 11,
+"row": 16,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm8.staticflickr.com/6003/5952801230_638cf91335_o.jpg",
+"apart": false
+},
+{
+"id": "p-634",
+"ok": [
+"food",
+"product",
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00000-of-00013.parquet",
+"group": 6,
+"row": 34,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm6.staticflickr.com/5202/5242897279_a9a48e3705_o.jpg",
+"apart": false
+},
+{
+"id": "p-9734",
+"ok": [
+"address",
+"letter",
+"handwriting"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00005-of-00013.parquet",
+"group": 12,
+"row": 89,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c1.staticflickr.com/7/6212/6303259873_f28a5442ab_o.jpg",
+"apart": false
+},
+{
+"id": "p-10375",
+"ok": [
+"object",
+"product",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00006-of-00013.parquet",
+"group": 2,
+"row": 41,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c6.staticflickr.com/3/2767/5858895890_b52515a2bb_o.jpg",
+"apart": false
+},
+{
+"id": "p-10854",
+"ok": [
+"map",
+"poster"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00006-of-00013.parquet",
+"group": 7,
+"row": 20,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c8.staticflickr.com/5/4036/4324600656_8dffa277af_o.jpg",
+"apart": false
+},
+{
+"id": "p-11761",
+"ok": [
+"map",
+"handwriting"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00006-of-00013.parquet",
+"group": 16,
+"row": 27,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm6.staticflickr.com/5132/5401284617_b486c45852_o.jpg",
+"apart": false
+},
+{
+"id": "p-12636",
+"ok": [
+"product",
+"object",
+"food",
+"poster",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00007-of-00013.parquet",
+"group": 8,
+"row": 13,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c1.staticflickr.com/9/8025/7349440762_ba27317622_o.jpg",
+"apart": false
+},
+{
+"id": "p-12659",
+"ok": [
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00007-of-00013.parquet",
+"group": 8,
+"row": 36,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm5.staticflickr.com/2003/2273162443_c78260d750_o.jpg",
+"apart": false
+},
+{
+"id": "p-16547",
+"ok": [
+"map",
+"poster"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00009-of-00013.parquet",
+"group": 13,
+"row": 46,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c5.staticflickr.com/6/5155/14096029143_b7cba7f301_o.jpg",
+"apart": false
+},
+{
+"id": "p-17420",
+"ok": [
+"poster",
+"place",
+"writing",
+"map"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00010-of-00013.parquet",
+"group": 5,
+"row": 31,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c3.staticflickr.com/3/2766/4259981083_76f97873c5_o.jpg",
+"apart": false
+},
+{
+"id": "p-18179",
+"ok": [
+"map",
+"poster"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00010-of-00013.parquet",
+"group": 12,
+"row": 90,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm3.staticflickr.com/1311/1118561446_9bfbc4570b_o.jpg",
+"apart": false
+},
+{
+"id": "p-23333",
+"ok": [
+"book-page",
+"map"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/val-00000-of-00002.parquet",
+"group": 13,
+"row": 80,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c3.staticflickr.com/5/4043/4545725782_fca63c1bf0_o.jpg",
+"apart": false
+},
+{
+"id": "p-2971",
+"ok": [
+"person",
+"slides",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 12,
+"row": 82,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm8.staticflickr.com/4124/5022839919_a5b0494687_o.jpg",
+"apart": false
+},
+{
+"id": "p-4731",
+"ok": [
+"product",
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00002-of-00013.parquet",
+"group": 13,
+"row": 53,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm4.staticflickr.com/65/158540198_5c92d7419b_o.jpg",
+"apart": false
+},
+{
+"id": "p-5895",
+"ok": [
+"writing",
+"poster"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00003-of-00013.parquet",
+"group": 8,
+"row": 28,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm7.staticflickr.com/6165/6191008972_82164c21d0_o.jpg",
+"apart": false
+},
+{
+"id": "p-7199",
+"ok": [
+"map",
+"poster"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00004-of-00013.parquet",
+"group": 4,
+"row": 43,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c3.staticflickr.com/9/8137/8750788381_559fc7d6c0_o.jpg",
+"apart": false
+},
+{
+"id": "p-7223",
+"ok": [
+"person",
+"map",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00004-of-00013.parquet",
+"group": 4,
+"row": 67,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c3.staticflickr.com/4/3739/10667925274_6314aee286_o.jpg",
+"apart": false
+},
+{
+"id": "p-1019",
+"ok": [
+"product",
+"food",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00000-of-00013.parquet",
+"group": 10,
+"row": 19,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm1.staticflickr.com/8184/8448751859_c8176c7566_o.jpg",
+"apart": false
+},
+{
+"id": "p-12254",
+"ok": [
+"object",
+"product",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00007-of-00013.parquet",
+"group": 4,
+"row": 31,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c2.staticflickr.com/9/8220/8294226615_f2302b7a90_o.jpg",
+"apart": false
+},
+{
+"id": "p-14912",
+"ok": [
+"object",
+"food",
+"medicine-label",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00008-of-00013.parquet",
+"group": 14,
+"row": 0,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm7.staticflickr.com/5254/5394056021_7895d64093_o.jpg",
+"apart": false
+},
+{
+"id": "p-15070",
+"ok": [
+"poster"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00008-of-00013.parquet",
+"group": 15,
+"row": 58,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c1.staticflickr.com/2/1280/1008980901_6521f811b2_o.jpg",
+"apart": false
+},
+{
+"id": "p-18116",
+"ok": [
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00010-of-00013.parquet",
+"group": 12,
+"row": 27,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm8.staticflickr.com/4083/5052003455_ae5e677f3b_o.jpg",
+"apart": false
+},
+{
+"id": "p-4689",
+"ok": [
+"book-page",
+"poster",
+"object"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00002-of-00013.parquet",
+"group": 13,
+"row": 11,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm7.staticflickr.com/3525/3844103881_1e05baffea_o.jpg",
+"apart": false
+},
+{
+"id": "p-5923",
+"ok": [
+"product",
+"medicine-label",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00003-of-00013.parquet",
+"group": 8,
+"row": 56,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c4.staticflickr.com/1/189/502373042_eb0079dfcb_o.jpg",
+"apart": false
+},
+{
+"id": "p-8139",
+"ok": [
+"product",
+"medicine-label",
+"food",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00004-of-00013.parquet",
+"group": 13,
+"row": 83,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c5.staticflickr.com/9/8480/8200688581_dfbfd46f6c_o.jpg",
+"apart": false
+},
+{
+"id": "p-9678",
+"ok": [
+"object",
+"product",
+"place",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00005-of-00013.parquet",
+"group": 12,
+"row": 33,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c1.staticflickr.com/3/2936/14229688013_1e936b16c7_o.jpg",
+"apart": false
+},
+{
+"id": "p-9824",
+"ok": [
+"poster",
+"writing",
+"object"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00005-of-00013.parquet",
+"group": 13,
+"row": 79,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c8.staticflickr.com/8/7215/6962732702_96da700140_o.jpg",
+"apart": false
+},
+{
+"id": "p-10033",
+"ok": [
+"menu"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00005-of-00013.parquet",
+"group": 15,
+"row": 88,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm3.staticflickr.com/8588/16122360052_0272751c5a_o.jpg",
+"apart": false
+},
+{
+"id": "p-10480",
+"ok": [
+"menu"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00006-of-00013.parquet",
+"group": 3,
+"row": 46,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c2.staticflickr.com/9/8223/8287611788_b22c469605_o.jpg",
+"apart": false
+},
+{
+"id": "p-10573",
+"ok": [
+"menu"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00006-of-00013.parquet",
+"group": 4,
+"row": 39,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c7.staticflickr.com/7/6163/6260703180_e0bb2f3f4f_o.jpg",
+"apart": false
+},
+{
+"id": "p-11746",
+"ok": [
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00006-of-00013.parquet",
+"group": 16,
+"row": 12,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c1.staticflickr.com/6/5091/5572200489_9546b4e8e4_o.jpg",
+"apart": false
+},
+{
+"id": "p-14309",
+"ok": [
+"menu"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00008-of-00013.parquet",
+"group": 7,
+"row": 97,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm3.staticflickr.com/3078/2773589433_2b22b0120e_o.jpg",
+"apart": false
+},
+{
+"id": "p-15056",
+"ok": [
+"object",
+"menu",
+"food",
+"book-page",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00008-of-00013.parquet",
+"group": 15,
+"row": 44,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm4.staticflickr.com/5060/5400535338_e7ddab603e_o.jpg",
+"apart": false
+},
+{
+"id": "p-168",
+"ok": [
+"handwriting",
+"writing",
+"menu"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00000-of-00013.parquet",
+"group": 1,
+"row": 68,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c5.staticflickr.com/1/88/259882883_506b131078_o.jpg",
+"apart": false
+},
+{
+"id": "p-18151",
+"ok": [
+"object",
+"product",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00010-of-00013.parquet",
+"group": 12,
+"row": 62,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm7.staticflickr.com/3536/3184032845_3d4691b76d_o.jpg",
+"apart": false
+},
+{
+"id": "p-21309",
+"ok": [
+"menu"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00012-of-00013.parquet",
+"group": 10,
+"row": 44,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm1.staticflickr.com/3652/5720012444_77b0c0e9f7_o.jpg",
+"apart": false
+},
+{
+"id": "p-23552",
+"ok": [
+"menu"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/val-00001-of-00002.parquet",
+"group": 0,
+"row": 16,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm5.staticflickr.com/3442/3840792390_e93b449f32_o.jpg",
+"apart": false
+},
+{
+"id": "p-23630",
+"ok": [
+"menu",
+"food",
+"writing"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/val-00001-of-00002.parquet",
+"group": 0,
+"row": 94,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c7.staticflickr.com/4/3372/3644010386_e107bc0ec2_o.jpg",
+"apart": false
+},
+{
+"id": "p-23803",
+"ok": [
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/val-00001-of-00002.parquet",
+"group": 2,
+"row": 67,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm8.staticflickr.com/3541/3654710996_ef8295798c_o.jpg",
+"apart": false
+},
+{
+"id": "p-24377",
+"ok": [
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/val-00001-of-00002.parquet",
+"group": 8,
+"row": 41,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm1.staticflickr.com/7264/6993674610_7b0e8d250c_o.jpg",
+"apart": false
+},
+{
+"id": "p-24874",
+"ok": [
+"menu",
+"book-page",
+"writing"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/val-00001-of-00002.parquet",
+"group": 13,
+"row": 38,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c5.staticflickr.com/8/7401/9734602502_af6663622a_o.jpg",
+"apart": false
+},
+{
+"id": "p-3115",
+"ok": [
+"menu"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 14,
+"row": 26,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c5.staticflickr.com/9/8149/7627522868_4154855df5_o.jpg",
+"apart": false
+},
+{
+"id": "p-3828",
+"ok": [
+"menu",
+"food",
+"object"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00002-of-00013.parquet",
+"group": 4,
+"row": 50,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c2.staticflickr.com/1/597/20913645516_4805ac496f_o.jpg",
+"apart": false
+},
+{
+"id": "p-8231",
+"ok": [
+"object",
+"product",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00004-of-00013.parquet",
+"group": 14,
+"row": 75,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c5.staticflickr.com/6/5033/14487918258_28666ca57e_o.jpg",
+"apart": false
+},
+{
+"id": "p-12943",
+"ok": [
+"object",
+"product",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00007-of-00013.parquet",
+"group": 11,
+"row": 20,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm4.staticflickr.com/3034/3035516573_ff7c6d29a6_o.jpg",
+"apart": false
+},
+{
+"id": "p-12948",
+"ok": [
+"object",
+"product",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00007-of-00013.parquet",
+"group": 11,
+"row": 25,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm7.staticflickr.com/3885/14737520649_b6644a05a5_o.jpg",
+"apart": false
+},
+{
+"id": "p-12953",
+"ok": [
+"object",
+"product",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00007-of-00013.parquet",
+"group": 11,
+"row": 30,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c4.staticflickr.com/9/8683/15874834160_b24ba18ca9_o.jpg",
+"apart": false
+},
+{
+"id": "p-12954",
+"ok": [
+"object",
+"product",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00007-of-00013.parquet",
+"group": 11,
+"row": 31,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm7.staticflickr.com/425/18474934808_d1b6f58348_o.jpg",
+"apart": false
+},
+{
+"id": "p-12955",
+"ok": [
+"object",
+"product",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00007-of-00013.parquet",
+"group": 11,
+"row": 32,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm1.staticflickr.com/7397/10547414786_f44a121fa5_o.jpg",
+"apart": false
+},
+{
+"id": "p-12961",
+"ok": [
+"object",
+"product",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00007-of-00013.parquet",
+"group": 11,
+"row": 38,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm4.staticflickr.com/303/18593094252_61da13967a_o.jpg",
+"apart": false
+},
+{
+"id": "p-14916",
+"ok": [
+"object",
+"product",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00008-of-00013.parquet",
+"group": 14,
+"row": 4,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm7.staticflickr.com/8016/7159236439_91c926d33c_o.jpg",
+"apart": false
+},
+{
+"id": "p-14922",
+"ok": [
+"object",
+"product",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00008-of-00013.parquet",
+"group": 14,
+"row": 10,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c3.staticflickr.com/3/2673/3999925406_c9385c2f44_o.jpg",
+"apart": false
+},
+{
+"id": "p-14926",
+"ok": [
+"object",
+"product",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00008-of-00013.parquet",
+"group": 14,
+"row": 14,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c2.staticflickr.com/8/7367/11049757925_d6084e3652_o.jpg",
+"apart": false
+},
+{
+"id": "p-14939",
+"ok": [
+"object",
+"product",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00008-of-00013.parquet",
+"group": 14,
+"row": 27,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c3.staticflickr.com/5/4051/4293345631_584b606487_o.jpg",
+"apart": false
+},
+{
+"id": "p-1990",
+"ok": [
+"object",
+"person",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 3,
+"row": 1,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm1.staticflickr.com/5124/5374490991_faee004d31_o.jpg",
+"apart": false
+},
+{
+"id": "p-2001",
+"ok": [
+"object",
+"product",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 3,
+"row": 12,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm1.staticflickr.com/3155/2562577927_a59c22b0b2_o.jpg",
+"apart": false
+},
+{
+"id": "p-2008",
+"ok": [
+"object",
+"product",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 3,
+"row": 19,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm3.staticflickr.com/3915/14496947235_7b274556bb_o.jpg",
+"apart": false
+},
+{
+"id": "p-2013",
+"ok": [
+"object",
+"product",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 3,
+"row": 24,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c8.staticflickr.com/9/8461/8007804740_94557d660b_o.jpg",
+"apart": false
+},
+{
+"id": "p-2038",
+"ok": [
+"object",
+"product",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 3,
+"row": 49,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c7.staticflickr.com/1/176/480063446_37c7fb09b4_o.jpg",
+"apart": false
+},
+{
+"id": "p-2048",
+"ok": [
+"object",
+"product",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 3,
+"row": 59,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c1.staticflickr.com/2/1152/5146831898_989bcd28f3_o.jpg",
+"apart": false
+},
+{
+"id": "p-20968",
+"ok": [
+"object",
+"product",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00012-of-00013.parquet",
+"group": 7,
+"row": 3,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm1.staticflickr.com/6058/5909905252_b49c4c0540_o.jpg",
+"apart": false
+},
+{
+"id": "p-20974",
+"ok": [
+"place",
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00012-of-00013.parquet",
+"group": 7,
+"row": 9,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c8.staticflickr.com/3/2340/2221174956_0d5ce0d944_o.jpg",
+"apart": false
+},
+{
+"id": "p-20975",
+"ok": [
+"object",
+"product",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00012-of-00013.parquet",
+"group": 7,
+"row": 10,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm6.staticflickr.com/3887/14850204682_1d0cd79a6c_o.jpg",
+"apart": false
+},
+{
+"id": "p-20982",
+"ok": [
+"object",
+"person",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00012-of-00013.parquet",
+"group": 7,
+"row": 17,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c4.staticflickr.com/5/4123/4940551126_28d01eb6fd_o.jpg",
+"apart": false
+},
+{
+"id": "p-20988",
+"ok": [
+"object",
+"product",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00012-of-00013.parquet",
+"group": 7,
+"row": 23,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c5.staticflickr.com/4/3349/3581901908_b6b8e9ed6e_o.jpg",
+"apart": false
+},
+{
+"id": "p-20989",
+"ok": [
+"object",
+"product",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00012-of-00013.parquet",
+"group": 7,
+"row": 24,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm6.staticflickr.com/5557/14873940860_6d13ef8228_o.jpg",
+"apart": false
+},
+{
+"id": "p-21065",
+"ok": [
+"object",
+"product",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00012-of-00013.parquet",
+"group": 8,
+"row": 0,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm8.staticflickr.com/3927/15552595551_92e713467c_o.jpg",
+"apart": false
+},
+{
+"id": "p-21068",
+"ok": [
+"object",
+"product",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00012-of-00013.parquet",
+"group": 8,
+"row": 3,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c4.staticflickr.com/3/2836/10345219715_7c8f862a4e_o.jpg",
+"apart": false
+},
+{
+"id": "p-21079",
+"ok": [
+"object",
+"product",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00012-of-00013.parquet",
+"group": 8,
+"row": 14,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c2.staticflickr.com/7/6135/5967275382_de615835e5_o.jpg",
+"apart": false
+},
+{
+"id": "p-21081",
+"ok": [
+"object",
+"product",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00012-of-00013.parquet",
+"group": 8,
+"row": 16,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c5.staticflickr.com/1/3/2440296_c32026ecfd_o.jpg",
+"apart": false
+},
+{
+"id": "p-21092",
+"ok": [
+"place",
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00012-of-00013.parquet",
+"group": 8,
+"row": 27,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm8.staticflickr.com/3509/4083841304_1406e308d1_o.jpg",
+"apart": false
+},
+{
+"id": "p-21096",
+"ok": [
+"object",
+"product",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00012-of-00013.parquet",
+"group": 8,
+"row": 31,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm7.staticflickr.com/3588/3419291661_008febb7da_o.jpg",
+"apart": false
+},
+{
+"id": "p-9648",
+"ok": [
+"object",
+"product",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00005-of-00013.parquet",
+"group": 12,
+"row": 3,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c3.staticflickr.com/6/5251/5574734821_9774f1c593_o.jpg",
+"apart": false
+},
+{
+"id": "p-9685",
+"ok": [
+"place",
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00005-of-00013.parquet",
+"group": 12,
+"row": 40,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c2.staticflickr.com/6/5523/10349156016_d5b00aac5d_o.jpg",
+"apart": false
+},
+{
+"id": "p-9696",
+"ok": [
+"object",
+"product",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00005-of-00013.parquet",
+"group": 12,
+"row": 51,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm4.staticflickr.com/3716/9582245873_4ee3492a1e_o.jpg",
+"apart": false
+},
+{
+"id": "p-9710",
+"ok": [
+"poster"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00005-of-00013.parquet",
+"group": 12,
+"row": 65,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c6.staticflickr.com/6/5021/5691392693_d3037d6850_o.jpg",
+"apart": false
+},
+{
+"id": "p-9717",
+"ok": [
+"object",
+"product",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00005-of-00013.parquet",
+"group": 12,
+"row": 72,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c7.staticflickr.com/6/5523/11121795154_5ccf5ef9fd_o.jpg",
+"apart": false
+},
+{
+"id": "p-9721",
+"ok": [
+"object",
+"product",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00005-of-00013.parquet",
+"group": 12,
+"row": 76,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm4.staticflickr.com/3019/3257788937_a8bc18532a_o.jpg",
+"apart": false
+},
+{
+"id": "p-11072",
+"ok": [
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00006-of-00013.parquet",
+"group": 9,
+"row": 38,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm6.staticflickr.com/77/198099971_22112af312_o.jpg",
+"apart": false
+},
+{
+"id": "p-11105",
+"ok": [
+"object",
+"place",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00006-of-00013.parquet",
+"group": 9,
+"row": 71,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm4.staticflickr.com/8014/7541374002_c4864c8308_o.jpg",
+"apart": false
+},
+{
+"id": "p-1196",
+"ok": [
+"object",
+"parking-sign",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00000-of-00013.parquet",
+"group": 11,
+"row": 96,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm4.staticflickr.com/54/126750836_60e61abd20_o.jpg",
+"apart": false
+},
+{
+"id": "p-17394",
+"ok": [
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00010-of-00013.parquet",
+"group": 5,
+"row": 5,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c1.staticflickr.com/7/6004/6013951224_6f42c89d32_o.jpg",
+"apart": false
+},
+{
+"id": "p-17414",
+"ok": [
+"object",
+"parking-sign",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00010-of-00013.parquet",
+"group": 5,
+"row": 25,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c1.staticflickr.com/6/5251/5541337644_af05edf4fb_o.jpg",
+"apart": false
+},
+{
+"id": "p-17421",
+"ok": [
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00010-of-00013.parquet",
+"group": 5,
+"row": 32,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c1.staticflickr.com/2/1118/1034625117_f3a408f4d2_o.jpg",
+"apart": false
+},
+{
+"id": "p-17439",
+"ok": [
+"object",
+"place",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00010-of-00013.parquet",
+"group": 5,
+"row": 50,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c4.staticflickr.com/1/175/454488150_b60b418611_o.jpg",
+"apart": false
+},
+{
+"id": "p-17448",
+"ok": [
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00010-of-00013.parquet",
+"group": 5,
+"row": 59,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm6.staticflickr.com/16/21248752_308c89750a_o.jpg",
+"apart": false
+},
+{
+"id": "p-17455",
+"ok": [
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00010-of-00013.parquet",
+"group": 5,
+"row": 66,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c1.staticflickr.com/9/8294/7649613366_a9a1c68dc4_o.jpg",
+"apart": false
+},
+{
+"id": "p-18099",
+"ok": [
+"parking-sign"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00010-of-00013.parquet",
+"group": 12,
+"row": 10,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c3.staticflickr.com/1/7/7513862_e9c5a95b52_o.jpg",
+"apart": false
+},
+{
+"id": "p-20101",
+"ok": [
+"person",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00011-of-00013.parquet",
+"group": 15,
+"row": 24,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c5.staticflickr.com/9/8016/7106349507_5a59dcce1a_o.jpg",
+"apart": false
+},
+{
+"id": "p-4748",
+"ok": [
+"object",
+"place",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00002-of-00013.parquet",
+"group": 13,
+"row": 70,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c3.staticflickr.com/1/257/17942364334_38451b7e7a_o.jpg",
+"apart": false
+},
+{
+"id": "p-12941",
+"ok": [
+"person",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00007-of-00013.parquet",
+"group": 11,
+"row": 18,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm6.staticflickr.com/6013/5908301896_6451fd6bbd_o.jpg",
+"apart": false
+},
+{
+"id": "p-12951",
+"ok": [
+"person",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00007-of-00013.parquet",
+"group": 11,
+"row": 28,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm2.staticflickr.com/2783/4420531385_fae2fa15c3_o.jpg",
+"apart": false
+},
+{
+"id": "p-12964",
+"ok": [
+"person",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00007-of-00013.parquet",
+"group": 11,
+"row": 41,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c2.staticflickr.com/8/7481/16139892448_149c0e1d81_o.jpg",
+"apart": false
+},
+{
+"id": "p-13006",
+"ok": [
+"person",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00007-of-00013.parquet",
+"group": 11,
+"row": 83,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c3.staticflickr.com/1/90/270621687_45ba876694_o.jpg",
+"apart": false
+},
+{
+"id": "p-13008",
+"ok": [
+"person",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00007-of-00013.parquet",
+"group": 11,
+"row": 85,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm6.staticflickr.com/4083/5092258151_99cca41007_o.jpg",
+"apart": false
+},
+{
+"id": "p-13016",
+"ok": [
+"person",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00007-of-00013.parquet",
+"group": 11,
+"row": 93,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c4.staticflickr.com/9/8774/16464537813_45da241db1_o.jpg",
+"apart": false
+},
+{
+"id": "p-2009",
+"ok": [
+"person",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 3,
+"row": 20,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm3.staticflickr.com/3237/2438406058_2d1e6a15aa_o.jpg",
+"apart": false
+},
+{
+"id": "p-2019",
+"ok": [
+"person",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 3,
+"row": 30,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm6.staticflickr.com/3286/2945526728_a2c43d29fd_o.jpg",
+"apart": false
+},
+{
+"id": "p-2033",
+"ok": [
+"person",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 3,
+"row": 44,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm6.staticflickr.com/3392/3620701735_5fbfb1d89d_o.jpg",
+"apart": false
+},
+{
+"id": "p-2039",
+"ok": [
+"person",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 3,
+"row": 50,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c4.staticflickr.com/9/8464/8141796602_152b0c3209_o.jpg",
+"apart": false
+},
+{
+"id": "p-2058",
+"ok": [
+"person",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 3,
+"row": 69,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm7.staticflickr.com/8689/16868656225_bef68bf37a_o.jpg",
+"apart": false
+},
+{
+"id": "p-2066",
+"ok": [
+"person",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 3,
+"row": 77,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm4.staticflickr.com/3423/3357263327_bf6f1f0ace_o.jpg",
+"apart": false
+},
+{
+"id": "p-20977",
+"ok": [
+"person",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00012-of-00013.parquet",
+"group": 7,
+"row": 12,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c4.staticflickr.com/1/52/170408034_f47fcbb09f_o.jpg",
+"apart": false
+},
+{
+"id": "p-21084",
+"ok": [
+"person",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00012-of-00013.parquet",
+"group": 8,
+"row": 19,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c4.staticflickr.com/6/5576/15158321461_e308ce0513_o.jpg",
+"apart": false
+},
+{
+"id": "p-21129",
+"ok": [
+"person",
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00012-of-00013.parquet",
+"group": 8,
+"row": 64,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c8.staticflickr.com/8/7307/12596085843_0e1054f41a_o.jpg",
+"apart": false
+},
+{
+"id": "p-21156",
+"ok": [
+"person",
+"whiteboard",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00012-of-00013.parquet",
+"group": 8,
+"row": 91,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm5.staticflickr.com/5227/5871538543_8d4467acd1_o.jpg",
+"apart": false
+},
+{
+"id": "p-2905",
+"ok": [
+"person",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 12,
+"row": 16,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm4.staticflickr.com/6222/6311207944_7bdd58d3b5_o.jpg",
+"apart": false
+},
+{
+"id": "p-2928",
+"ok": [
+"person",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 12,
+"row": 39,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c7.staticflickr.com/4/3467/3400050174_e8cda1721c_o.jpg",
+"apart": false
+},
+{
+"id": "p-2929",
+"ok": [
+"person",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 12,
+"row": 40,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c4.staticflickr.com/4/3886/15060384210_7ea2903808_o.jpg",
+"apart": false
+},
+{
+"id": "p-2938",
+"ok": [
+"poster",
+"person"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 12,
+"row": 49,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c7.staticflickr.com/4/3716/18657815199_d5edf57702_o.jpg",
+"apart": false
+},
+{
+"id": "p-9650",
+"ok": [
+"person",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00005-of-00013.parquet",
+"group": 12,
+"row": 5,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm6.staticflickr.com/3365/3489017758_c7734aa95d_o.jpg",
+"apart": false
+},
+{
+"id": "p-9676",
+"ok": [
+"person",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00005-of-00013.parquet",
+"group": 12,
+"row": 31,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm6.staticflickr.com/3391/3521904676_cc2a1fdb25_o.jpg",
+"apart": false
+},
+{
+"id": "p-9691",
+"ok": [
+"person",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00005-of-00013.parquet",
+"group": 12,
+"row": 46,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c2.staticflickr.com/5/4124/5018002528_9be57f7842_o.jpg",
+"apart": false
+},
+{
+"id": "p-9699",
+"ok": [
+"person",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00005-of-00013.parquet",
+"group": 12,
+"row": 54,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm4.staticflickr.com/1276/4686566859_b9a4eb13d4_o.jpg",
+"apart": false
+},
+{
+"id": "p-9706",
+"ok": [
+"person",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00005-of-00013.parquet",
+"group": 12,
+"row": 61,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c6.staticflickr.com/8/7227/7379135808_5a303b10f7_o.jpg",
+"apart": false
+},
+{
+"id": "p-9716",
+"ok": [
+"person",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00005-of-00013.parquet",
+"group": 12,
+"row": 71,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c4.staticflickr.com/8/7282/16296414330_1439c682b1_o.jpg",
+"apart": false
+},
+{
+"id": "p-12930",
+"ok": [
+"place",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00007-of-00013.parquet",
+"group": 11,
+"row": 7,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c5.staticflickr.com/5/4108/5170269965_cd4800cd90_o.jpg",
+"apart": false
+},
+{
+"id": "p-12940",
+"ok": [
+"place",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00007-of-00013.parquet",
+"group": 11,
+"row": 17,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c7.staticflickr.com/1/54/161207553_08a4012bca_o.jpg",
+"apart": false
+},
+{
+"id": "p-12962",
+"ok": [
+"place",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00007-of-00013.parquet",
+"group": 11,
+"row": 39,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm6.staticflickr.com/2069/2161994542_cf81874245_o.jpg",
+"apart": false
+},
+{
+"id": "p-13002",
+"ok": [
+"place",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00007-of-00013.parquet",
+"group": 11,
+"row": 79,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c8.staticflickr.com/4/3874/15117446222_38a403cf71_o.jpg",
+"apart": false
+},
+{
+"id": "p-13005",
+"ok": [
+"place",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00007-of-00013.parquet",
+"group": 11,
+"row": 82,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c3.staticflickr.com/9/8106/8465819137_f10ac6a1c8_o.jpg",
+"apart": false
+},
+{
+"id": "p-13009",
+"ok": [
+"place",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00007-of-00013.parquet",
+"group": 11,
+"row": 86,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm2.staticflickr.com/3273/2539443864_a46896731d_o.jpg",
+"apart": false
+},
+{
+"id": "p-14977",
+"ok": [
+"poster",
+"place",
+"writing"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00008-of-00013.parquet",
+"group": 14,
+"row": 65,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c5.staticflickr.com/1/24/47243785_abf83f1e8a_o.jpg",
+"apart": false
+},
+{
+"id": "p-14982",
+"ok": [
+"poster",
+"place",
+"writing"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00008-of-00013.parquet",
+"group": 14,
+"row": 70,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c6.staticflickr.com/4/3858/15265728005_f65c48ba7c_o.jpg",
+"apart": false
+},
+{
+"id": "p-14993",
+"ok": [
+"poster",
+"place",
+"writing"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00008-of-00013.parquet",
+"group": 14,
+"row": 81,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c5.staticflickr.com/8/7438/10352592555_edd74f4725_o.jpg",
+"apart": false
+},
+{
+"id": "p-2024",
+"ok": [
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 3,
+"row": 35,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c1.staticflickr.com/9/8149/7292916198_d8913eaf72_o.jpg",
+"apart": false
+},
+{
+"id": "p-2037",
+"ok": [
+"place",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 3,
+"row": 48,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c4.staticflickr.com/8/7382/16293195498_4ec070263f_o.jpg",
+"apart": false
+},
+{
+"id": "p-2053",
+"ok": [
+"place",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 3,
+"row": 64,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c1.staticflickr.com/2/1292/656713334_48fbf1a78f_o.jpg",
+"apart": false
+},
+{
+"id": "p-2059",
+"ok": [
+"place",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 3,
+"row": 70,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c8.staticflickr.com/1/15/89464882_d057185894_o.jpg",
+"apart": false
+},
+{
+"id": "p-2061",
+"ok": [
+"place",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 3,
+"row": 72,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c3.staticflickr.com/4/3608/3472548774_72b61eef26_o.jpg",
+"apart": false
+},
+{
+"id": "p-2062",
+"ok": [
+"place",
+"poster",
+"writing",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 3,
+"row": 73,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm4.staticflickr.com/8491/8384728787_1e832c76ca_o.jpg",
+"apart": false
+},
+{
+"id": "p-21060",
+"ok": [
+"place",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00012-of-00013.parquet",
+"group": 7,
+"row": 95,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm6.staticflickr.com/3929/15494555375_9d39f99818_o.jpg",
+"apart": false
+},
+{
+"id": "p-21103",
+"ok": [
+"poster",
+"place",
+"writing"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00012-of-00013.parquet",
+"group": 8,
+"row": 38,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm6.staticflickr.com/2019/1508071695_9d40c511e6_o.jpg",
+"apart": false
+},
+{
+"id": "p-21110",
+"ok": [
+"place",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00012-of-00013.parquet",
+"group": 8,
+"row": 45,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm1.staticflickr.com/1321/872147875_1397644934_o.jpg",
+"apart": false
+},
+{
+"id": "p-21136",
+"ok": [
+"poster"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00012-of-00013.parquet",
+"group": 8,
+"row": 71,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm6.staticflickr.com/3395/3525293062_c2c46af901_o.jpg",
+"apart": false
+},
+{
+"id": "p-9674",
+"ok": [
+"place",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00005-of-00013.parquet",
+"group": 12,
+"row": 29,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c5.staticflickr.com/8/7377/9097754236_bff64e5e7f_o.jpg",
+"apart": false
+},
+{
+"id": "p-9687",
+"ok": [
+"place",
+"person",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00005-of-00013.parquet",
+"group": 12,
+"row": 42,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm3.staticflickr.com/3432/3800418214_145f277590_o.jpg",
+"apart": false
+},
+{
+"id": "p-9725",
+"ok": [
+"place",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00005-of-00013.parquet",
+"group": 12,
+"row": 80,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm6.staticflickr.com/3195/3111609271_b329eeebf0_o.jpg",
+"apart": false
+},
+{
+"id": "p-12938",
+"ok": [
+"poster"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00007-of-00013.parquet",
+"group": 11,
+"row": 15,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c6.staticflickr.com/2/1395/1333966185_0b60cbcd46_o.jpg",
+"apart": false
+},
+{
+"id": "p-12950",
+"ok": [
+"poster"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00007-of-00013.parquet",
+"group": 11,
+"row": 27,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm4.staticflickr.com/5254/5523426697_fe0fdeb61d_o.jpg",
+"apart": false
+},
+{
+"id": "p-12952",
+"ok": [
+"poster"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00007-of-00013.parquet",
+"group": 11,
+"row": 29,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm3.staticflickr.com/286/19351052509_bac5d9ed2c_o.jpg",
+"apart": false
+},
+{
+"id": "p-12963",
+"ok": [
+"poster"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00007-of-00013.parquet",
+"group": 11,
+"row": 40,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm4.staticflickr.com/7165/6537867347_422ac3832e_o.jpg",
+"apart": false
+},
+{
+"id": "p-12967",
+"ok": [
+"person",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00007-of-00013.parquet",
+"group": 11,
+"row": 44,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm1.staticflickr.com/15/69170181_8a10d7f4a5_o.jpg",
+"apart": false
+},
+{
+"id": "p-13001",
+"ok": [
+"poster"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00007-of-00013.parquet",
+"group": 11,
+"row": 78,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c5.staticflickr.com/3/2361/2166468846_0d41695684_o.jpg",
+"apart": false
+},
+{
+"id": "p-14914",
+"ok": [
+"poster",
+"place"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00008-of-00013.parquet",
+"group": 14,
+"row": 2,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c7.staticflickr.com/4/3775/13260389095_733bc88ac1_o.jpg",
+"apart": false
+},
+{
+"id": "p-14918",
+"ok": [
+"poster"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00008-of-00013.parquet",
+"group": 14,
+"row": 6,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm7.staticflickr.com/139/390453876_05dc85ded2_o.jpg",
+"apart": false
+},
+{
+"id": "p-14920",
+"ok": [
+"poster",
+"place",
+"writing"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00008-of-00013.parquet",
+"group": 14,
+"row": 8,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c6.staticflickr.com/4/3882/14830212766_3c03caf65d_o.jpg",
+"apart": false
+},
+{
+"id": "p-14923",
+"ok": [
+"poster"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00008-of-00013.parquet",
+"group": 14,
+"row": 11,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm2.staticflickr.com/4041/4473143676_165ac4b338_o.jpg",
+"apart": false
+},
+{
+"id": "p-14936",
+"ok": [
+"poster",
+"place",
+"writing"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00008-of-00013.parquet",
+"group": 14,
+"row": 24,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm2.staticflickr.com/2200/2394546080_d1792a28d2_o.jpg",
+"apart": false
+},
+{
+"id": "p-14937",
+"ok": [
+"poster"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00008-of-00013.parquet",
+"group": 14,
+"row": 25,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm4.staticflickr.com/2852/12068709493_65b1c45d0f_o.jpg",
+"apart": false
+},
+{
+"id": "p-15115",
+"ok": [
+"poster"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00008-of-00013.parquet",
+"group": 16,
+"row": 3,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c4.staticflickr.com/9/8645/16040009522_a08790eab3_o.jpg",
+"apart": false
+},
+{
+"id": "p-15137",
+"ok": [
+"poster"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00008-of-00013.parquet",
+"group": 16,
+"row": 25,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm6.staticflickr.com/7507/15841977892_281aa47f34_o.jpg",
+"apart": false
+},
+{
+"id": "p-15168",
+"ok": [
+"poster"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00008-of-00013.parquet",
+"group": 16,
+"row": 56,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm7.staticflickr.com/7220/13462114285_d834cbccda_o.jpg",
+"apart": false
+},
+{
+"id": "p-15173",
+"ok": [
+"poster"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00008-of-00013.parquet",
+"group": 16,
+"row": 61,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c7.staticflickr.com/4/3288/3866786480_5536da7909_o.jpg",
+"apart": false
+},
+{
+"id": "p-17468",
+"ok": [
+"poster"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00010-of-00013.parquet",
+"group": 5,
+"row": 79,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c6.staticflickr.com/3/2622/4011054697_c060c7a417_o.jpg",
+"apart": false
+},
+{
+"id": "p-17471",
+"ok": [
+"poster",
+"book-page"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00010-of-00013.parquet",
+"group": 5,
+"row": 82,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c4.staticflickr.com/6/5144/5724047672_6e832e208f_o.jpg",
+"apart": false
+},
+{
+"id": "p-17474",
+"ok": [
+"poster"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00010-of-00013.parquet",
+"group": 5,
+"row": 85,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c6.staticflickr.com/4/3925/14410530524_4dc974dc57_o.jpg",
+"apart": false
+},
+{
+"id": "p-1991",
+"ok": [
+"poster"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 3,
+"row": 2,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm7.staticflickr.com/8530/8587652525_75511192cc_o.jpg",
+"apart": false
+},
+{
+"id": "p-2012",
+"ok": [
+"poster"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 3,
+"row": 23,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm4.staticflickr.com/7415/9547325895_2568b58829_o.jpg",
+"apart": false
+},
+{
+"id": "p-2032",
+"ok": [
+"poster"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 3,
+"row": 43,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm5.staticflickr.com/229/493242226_163d7bf38b_o.jpg",
+"apart": false
+},
+{
+"id": "p-2060",
+"ok": [
+"poster"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 3,
+"row": 71,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm1.staticflickr.com/8677/16012809594_c259f11c7d_o.jpg",
+"apart": false
+},
+{
+"id": "p-2081",
+"ok": [
+"poster"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 3,
+"row": 92,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c7.staticflickr.com/8/7003/6826576311_7b33c62e0c_o.jpg",
+"apart": false
+},
+{
+"id": "p-21123",
+"ok": [
+"poster"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00012-of-00013.parquet",
+"group": 8,
+"row": 58,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c3.staticflickr.com/8/7117/7639047974_89313c23be_o.jpg",
+"apart": false
+},
+{
+"id": "p-21154",
+"ok": [
+"poster",
+"book-page"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00012-of-00013.parquet",
+"group": 8,
+"row": 89,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm2.staticflickr.com/3864/14593931944_82c8b1e30c_o.jpg",
+"apart": false
+},
+{
+"id": "p-2899",
+"ok": [
+"poster",
+"place",
+"writing"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 12,
+"row": 10,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm6.staticflickr.com/6218/6385142357_dd4f4b987b_o.jpg",
+"apart": false
+},
+{
+"id": "p-2926",
+"ok": [
+"poster",
+"writing",
+"slides"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 12,
+"row": 37,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c4.staticflickr.com/4/3868/14177827298_0d23903c0a_o.jpg",
+"apart": false
+},
+{
+"id": "p-2953",
+"ok": [
+"poster"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 12,
+"row": 64,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm8.staticflickr.com/557/19468304833_08827b8ec5_o.jpg",
+"apart": false
+},
+{
+"id": "p-2959",
+"ok": [
+"place",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 12,
+"row": 70,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm5.staticflickr.com/8411/8757594602_ca978ecb67_o.jpg",
+"apart": false
+},
+{
+"id": "p-2960",
+"ok": [
+"poster"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 12,
+"row": 71,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c8.staticflickr.com/4/3875/15018636440_f2a8d6e8fe_o.jpg",
+"apart": false
+},
+{
+"id": "p-2977",
+"ok": [
+"place",
+"poster",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 12,
+"row": 88,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c4.staticflickr.com/2/1386/1151764598_9f9b1631e3_o.jpg",
+"apart": false
+},
+{
+"id": "p-9649",
+"ok": [
+"poster"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00005-of-00013.parquet",
+"group": 12,
+"row": 4,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm6.staticflickr.com/8188/8143734047_24a75104c2_o.jpg",
+"apart": false
+},
+{
+"id": "p-9659",
+"ok": [
+"poster"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00005-of-00013.parquet",
+"group": 12,
+"row": 14,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm2.staticflickr.com/8283/7682491528_92d4056365_o.jpg",
+"apart": false
+},
+{
+"id": "p-9671",
+"ok": [
+"poster",
+"product"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00005-of-00013.parquet",
+"group": 12,
+"row": 26,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm7.staticflickr.com/3860/15188595502_02ec1546de_o.jpg",
+"apart": false
+},
+{
+"id": "p-9673",
+"ok": [
+"poster"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00005-of-00013.parquet",
+"group": 12,
+"row": 28,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c6.staticflickr.com/4/3038/2757799621_cca19ef998_o.jpg",
+"apart": false
+},
+{
+"id": "p-9693",
+"ok": [
+"poster"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00005-of-00013.parquet",
+"group": 12,
+"row": 48,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm6.staticflickr.com/3309/5709578747_802ea00d80_o.jpg",
+"apart": false
+},
+{
+"id": "p-9697",
+"ok": [
+"poster"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00005-of-00013.parquet",
+"group": 12,
+"row": 52,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c2.staticflickr.com/4/3199/2738447646_42d81de33e_o.jpg",
+"apart": false
+},
+{
+"id": "p-10943",
+"ok": [
+"price-tag",
+"product",
+"food"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00006-of-00013.parquet",
+"group": 8,
+"row": 9,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c2.staticflickr.com/9/8341/8190729966_5baf6f52c9_o.jpg",
+"apart": false
+},
+{
+"id": "p-10965",
+"ok": [
+"person",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00006-of-00013.parquet",
+"group": 8,
+"row": 31,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c1.staticflickr.com/6/5509/14556630891_e31c0abbf3_o.jpg",
+"apart": false
+},
+{
+"id": "p-11098",
+"ok": [
+"poster",
+"place"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00006-of-00013.parquet",
+"group": 9,
+"row": 64,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm8.staticflickr.com/2145/2507451271_9ec7e24e47_o.jpg",
+"apart": false
+},
+{
+"id": "p-11808",
+"ok": [
+"poster",
+"writing"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00006-of-00013.parquet",
+"group": 16,
+"row": 74,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm5.staticflickr.com/6215/6273103949_4b7473514c_o.jpg",
+"apart": false
+},
+{
+"id": "p-15148",
+"ok": [
+"person",
+"food",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00008-of-00013.parquet",
+"group": 16,
+"row": 36,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c8.staticflickr.com/4/3048/3089150478_abefd3904a_o.jpg",
+"apart": false
+},
+{
+"id": "p-15179",
+"ok": [
+"book-page"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00008-of-00013.parquet",
+"group": 16,
+"row": 67,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c4.staticflickr.com/4/3659/3344547294_3b752653ab_o.jpg",
+"apart": false
+},
+{
+"id": "p-16605",
+"ok": [
+"poster"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00009-of-00013.parquet",
+"group": 14,
+"row": 4,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c1.staticflickr.com/4/3202/2397464700_a54f2aba07_o.jpg",
+"apart": false
+},
+{
+"id": "p-16616",
+"ok": [
+"place",
+"price-tag",
+"food",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00009-of-00013.parquet",
+"group": 14,
+"row": 15,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c7.staticflickr.com/4/3444/13065393594_d20881e58d_o.jpg",
+"apart": false
+},
+{
+"id": "p-16650",
+"ok": [
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00009-of-00013.parquet",
+"group": 14,
+"row": 49,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm6.staticflickr.com/4109/4991886129_bd14cea4ea_o.jpg",
+"apart": false
+},
+{
+"id": "p-17063",
+"ok": [
+"object",
+"product",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00010-of-00013.parquet",
+"group": 1,
+"row": 74,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm7.staticflickr.com/521/19628307580_74694931f8_o.jpg",
+"apart": false
+},
+{
+"id": "p-2007",
+"ok": [
+"price-tag"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 3,
+"row": 18,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm3.staticflickr.com/2567/4131833849_04031e403c_o.jpg",
+"apart": false
+},
+{
+"id": "p-21072",
+"ok": [
+"price-tag"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00012-of-00013.parquet",
+"group": 8,
+"row": 7,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c7.staticflickr.com/8/7329/10336206804_08d5ae0599_o.jpg",
+"apart": false
+},
+{
+"id": "p-22712",
+"ok": [
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/val-00000-of-00002.parquet",
+"group": 7,
+"row": 59,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c6.staticflickr.com/5/4131/5145008275_b46a405409_o.jpg",
+"apart": false
+},
+{
+"id": "p-23180",
+"ok": [
+"poster",
+"place",
+"writing",
+"menu"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/val-00000-of-00002.parquet",
+"group": 12,
+"row": 27,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm1.staticflickr.com/203/524364587_99eac6c531_o.jpg",
+"apart": false
+},
+{
+"id": "p-2927",
+"ok": [
+"product",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 12,
+"row": 38,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm2.staticflickr.com/8720/17415339200_9413cfcc16_o.jpg",
+"apart": false
+},
+{
+"id": "p-4519",
+"ok": [
+"object",
+"product",
+"price-tag",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00002-of-00013.parquet",
+"group": 11,
+"row": 41,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm3.staticflickr.com/3029/3057373546_dd3bd5b312_o.jpg",
+"apart": false
+},
+{
+"id": "p-4715",
+"ok": [
+"price-tag",
+"object",
+"handwriting"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00002-of-00013.parquet",
+"group": 13,
+"row": 37,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm4.staticflickr.com/2774/4085676350_3b5dc61e95_o.jpg",
+"apart": false
+},
+{
+"id": "p-5439",
+"ok": [
+"poster"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00003-of-00013.parquet",
+"group": 3,
+"row": 72,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm1.staticflickr.com/8215/8302318879_90fc0cd6d3_o.jpg",
+"apart": false
+},
+{
+"id": "p-608",
+"ok": [
+"book-page",
+"poster"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00000-of-00013.parquet",
+"group": 6,
+"row": 8,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm5.staticflickr.com/2888/10871817644_314068719c_o.jpg",
+"apart": false
+},
+{
+"id": "p-7585",
+"ok": [
+"poster"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00004-of-00013.parquet",
+"group": 8,
+"row": 29,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm4.staticflickr.com/6005/5963017937_2e66853277_o.jpg",
+"apart": false
+},
+{
+"id": "p-8062",
+"ok": [
+"place",
+"price-tag",
+"product",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00004-of-00013.parquet",
+"group": 13,
+"row": 6,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm3.staticflickr.com/5095/5490055542_a2f90f3aaf_o.jpg",
+"apart": false
+},
+{
+"id": "p-8084",
+"ok": [
+"price-tag",
+"object",
+"product"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00004-of-00013.parquet",
+"group": 13,
+"row": 28,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm6.staticflickr.com/7020/6614320971_a820ef6ba2_o.jpg",
+"apart": false
+},
+{
+"id": "p-12923",
+"ok": [
+"product",
+"food",
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00007-of-00013.parquet",
+"group": 11,
+"row": 0,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm3.staticflickr.com/6130/5997495409_f83c8cfc38_o.jpg",
+"apart": false
+},
+{
+"id": "p-12924",
+"ok": [
+"product",
+"food",
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00007-of-00013.parquet",
+"group": 11,
+"row": 1,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm8.staticflickr.com/8589/16792060211_a8dfe57c87_o.jpg",
+"apart": false
+},
+{
+"id": "p-12949",
+"ok": [
+"product",
+"food",
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00007-of-00013.parquet",
+"group": 11,
+"row": 26,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm6.staticflickr.com/3778/13329528593_e3a4520e60_o.jpg",
+"apart": false
+},
+{
+"id": "p-12966",
+"ok": [
+"person",
+"product",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00007-of-00013.parquet",
+"group": 11,
+"row": 43,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm7.staticflickr.com/6078/6070178590_d061b04e15_o.jpg",
+"apart": false
+},
+{
+"id": "p-12976",
+"ok": [
+"product",
+"food",
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00007-of-00013.parquet",
+"group": 11,
+"row": 53,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c8.staticflickr.com/4/3104/3157554897_7c0693a9f7_o.jpg",
+"apart": false
+},
+{
+"id": "p-12977",
+"ok": [
+"product",
+"food",
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00007-of-00013.parquet",
+"group": 11,
+"row": 54,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c7.staticflickr.com/4/3956/15740986262_1c076f9bdb_o.jpg",
+"apart": false
+},
+{
+"id": "p-14917",
+"ok": [
+"product",
+"food",
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00008-of-00013.parquet",
+"group": 14,
+"row": 5,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm8.staticflickr.com/2701/4277877455_1073b807f9_o.jpg",
+"apart": false
+},
+{
+"id": "p-2006",
+"ok": [
+"product",
+"food",
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 3,
+"row": 17,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm8.staticflickr.com/2459/3928374116_100016120e_o.jpg",
+"apart": false
+},
+{
+"id": "p-2010",
+"ok": [
+"product",
+"food",
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 3,
+"row": 21,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c5.staticflickr.com/8/7149/6448826687_1323d9c605_o.jpg",
+"apart": false
+},
+{
+"id": "p-2044",
+"ok": [
+"product",
+"food",
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 3,
+"row": 55,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm8.staticflickr.com/2728/4399805450_4235b86f0e_o.jpg",
+"apart": false
+},
+{
+"id": "p-2078",
+"ok": [
+"product",
+"food",
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 3,
+"row": 89,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c3.staticflickr.com/6/5043/5303041558_e83e4e2bb3_o.jpg",
+"apart": false
+},
+{
+"id": "p-2079",
+"ok": [
+"product",
+"food",
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 3,
+"row": 90,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c2.staticflickr.com/1/703/22381900882_245b94b295_o.jpg",
+"apart": false
+},
+{
+"id": "p-20970",
+"ok": [
+"product",
+"food",
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00012-of-00013.parquet",
+"group": 7,
+"row": 5,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm6.staticflickr.com/362/19128363369_2315042d70_o.jpg",
+"apart": false
+},
+{
+"id": "p-20980",
+"ok": [
+"product",
+"food",
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00012-of-00013.parquet",
+"group": 7,
+"row": 15,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm2.staticflickr.com/8493/8337248681_8db260cbb8_o.jpg",
+"apart": false
+},
+{
+"id": "p-20987",
+"ok": [
+"product",
+"food",
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00012-of-00013.parquet",
+"group": 7,
+"row": 22,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c5.staticflickr.com/6/5803/21473531725_9874cbe136_o.jpg",
+"apart": false
+},
+{
+"id": "p-20990",
+"ok": [
+"product",
+"food",
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00012-of-00013.parquet",
+"group": 7,
+"row": 25,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm1.staticflickr.com/5211/5453490872_b827214d34_o.jpg",
+"apart": false
+},
+{
+"id": "p-20991",
+"ok": [
+"product",
+"food",
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00012-of-00013.parquet",
+"group": 7,
+"row": 26,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm5.staticflickr.com/5124/5221505951_d988344bc6_o.jpg",
+"apart": false
+},
+{
+"id": "p-20997",
+"ok": [
+"product",
+"food",
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00012-of-00013.parquet",
+"group": 7,
+"row": 32,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm8.staticflickr.com/2863/8765105218_a4561c7cf7_o.jpg",
+"apart": false
+},
+{
+"id": "p-21066",
+"ok": [
+"product",
+"food",
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00012-of-00013.parquet",
+"group": 8,
+"row": 1,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm8.staticflickr.com/8295/7979288124_9521cdcf36_o.jpg",
+"apart": false
+},
+{
+"id": "p-21073",
+"ok": [
+"product",
+"food",
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00012-of-00013.parquet",
+"group": 8,
+"row": 8,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm1.staticflickr.com/5088/5311496101_1af56765fa_o.jpg",
+"apart": false
+},
+{
+"id": "p-21074",
+"ok": [
+"product",
+"food",
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00012-of-00013.parquet",
+"group": 8,
+"row": 9,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm2.staticflickr.com/3217/2707825800_2c140ae248_o.jpg",
+"apart": false
+},
+{
+"id": "p-21083",
+"ok": [
+"product",
+"food",
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00012-of-00013.parquet",
+"group": 8,
+"row": 18,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c5.staticflickr.com/4/3500/3695738070_fef53711b8_o.jpg",
+"apart": false
+},
+{
+"id": "p-21085",
+"ok": [
+"product",
+"food",
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00012-of-00013.parquet",
+"group": 8,
+"row": 20,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c7.staticflickr.com/4/3868/14502610206_fa93daab4a_o.jpg",
+"apart": false
+},
+{
+"id": "p-21087",
+"ok": [
+"product",
+"food",
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00012-of-00013.parquet",
+"group": 8,
+"row": 22,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c8.staticflickr.com/1/275/20124044562_8e578ceee1_o.jpg",
+"apart": false
+},
+{
+"id": "p-9654",
+"ok": [
+"product",
+"food",
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00005-of-00013.parquet",
+"group": 12,
+"row": 9,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm4.staticflickr.com/2030/4506443847_ca782ef8f1_o.jpg",
+"apart": false
+},
+{
+"id": "p-9660",
+"ok": [
+"product",
+"food",
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00005-of-00013.parquet",
+"group": 12,
+"row": 15,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm1.staticflickr.com/204/458104127_8e2824b497_o.jpg",
+"apart": false
+},
+{
+"id": "p-9666",
+"ok": [
+"product",
+"food",
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00005-of-00013.parquet",
+"group": 12,
+"row": 21,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm1.staticflickr.com/3335/3418600918_9716691d60_o.jpg",
+"apart": false
+},
+{
+"id": "p-9681",
+"ok": [
+"product",
+"food",
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00005-of-00013.parquet",
+"group": 12,
+"row": 36,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm2.staticflickr.com/4141/4822124904_e062c89669_o.jpg",
+"apart": false
+},
+{
+"id": "p-9694",
+"ok": [
+"product",
+"food",
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00005-of-00013.parquet",
+"group": 12,
+"row": 49,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm3.staticflickr.com/8679/16642181606_1bba4dcabb_o.jpg",
+"apart": false
+},
+{
+"id": "p-9711",
+"ok": [
+"product",
+"food",
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00005-of-00013.parquet",
+"group": 12,
+"row": 66,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm4.staticflickr.com/7316/16535019376_fdcef5ef48_o.jpg",
+"apart": false
+},
+{
+"id": "p-1104",
+"ok": [
+"object",
+"product",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00000-of-00013.parquet",
+"group": 11,
+"row": 4,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm5.staticflickr.com/2540/4048877553_3e36455c85_o.jpg",
+"apart": false
+},
+{
+"id": "p-1198",
+"ok": [
+"object",
+"product",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00000-of-00013.parquet",
+"group": 11,
+"row": 98,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm1.staticflickr.com/5143/5680630491_2c36a3236b_o.jpg",
+"apart": false
+},
+{
+"id": "p-12959",
+"ok": [
+"writing",
+"object"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00007-of-00013.parquet",
+"group": 11,
+"row": 36,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm5.staticflickr.com/3270/5810025655_eb55947620_o.jpg",
+"apart": false
+},
+{
+"id": "p-16511",
+"ok": [
+"writing"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00009-of-00013.parquet",
+"group": 13,
+"row": 10,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c7.staticflickr.com/2/1166/1160515433_31ed389680_o.jpg",
+"apart": false
+},
+{
+"id": "p-16528",
+"ok": [
+"writing",
+"object"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00009-of-00013.parquet",
+"group": 13,
+"row": 27,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm1.staticflickr.com/3568/3808217663_a7bb0966ce_o.jpg",
+"apart": false
+},
+{
+"id": "p-16537",
+"ok": [
+"object",
+"product",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00009-of-00013.parquet",
+"group": 13,
+"row": 36,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm6.staticflickr.com/78/183808206_2939732af1_o.jpg",
+"apart": false
+},
+{
+"id": "p-16538",
+"ok": [
+"object",
+"table",
+"slides",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00009-of-00013.parquet",
+"group": 13,
+"row": 37,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c8.staticflickr.com/5/4007/4270924632_24f54c622a_o.jpg",
+"apart": false
+},
+{
+"id": "p-16579",
+"ok": [
+"slides",
+"writing"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00009-of-00013.parquet",
+"group": 13,
+"row": 78,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm4.staticflickr.com/3740/9624256633_059ded710d_o.jpg",
+"apart": false
+},
+{
+"id": "p-16587",
+"ok": [
+"slides",
+"object"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00009-of-00013.parquet",
+"group": 13,
+"row": 86,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm6.staticflickr.com/3474/3893629739_c8eb9b9531_o.jpg",
+"apart": false
+},
+{
+"id": "p-17402",
+"ok": [
+"writing",
+"object"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00010-of-00013.parquet",
+"group": 5,
+"row": 13,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c4.staticflickr.com/6/5281/5323696171_319c6a242b_o.jpg",
+"apart": false
+},
+{
+"id": "p-17440",
+"ok": [
+"writing",
+"object"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00010-of-00013.parquet",
+"group": 5,
+"row": 51,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm8.staticflickr.com/2827/12363437443_bf9df4f9ae_o.jpg",
+"apart": false
+},
+{
+"id": "p-17458",
+"ok": [
+"writing",
+"object"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00010-of-00013.parquet",
+"group": 5,
+"row": 69,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c1.staticflickr.com/4/3118/2657138585_f68d763162_o.jpg",
+"apart": false
+},
+{
+"id": "p-17485",
+"ok": [
+"object",
+"chat",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00010-of-00013.parquet",
+"group": 5,
+"row": 96,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm4.staticflickr.com/8708/16666533118_771044725f_o.jpg",
+"apart": false
+},
+{
+"id": "p-20148",
+"ok": [
+"writing",
+"object"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00011-of-00013.parquet",
+"group": 15,
+"row": 71,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c2.staticflickr.com/5/4093/4775522414_e027201cf2_o.jpg",
+"apart": false
+},
+{
+"id": "p-2052",
+"ok": [
+"object",
+"product",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 3,
+"row": 63,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c7.staticflickr.com/4/3128/3156409299_e58edfcb57_o.jpg",
+"apart": false
+},
+{
+"id": "p-2933",
+"ok": [
+"chat",
+"email",
+"writing"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 12,
+"row": 44,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c4.staticflickr.com/5/4025/4265983559_ddfa0767ef_o.jpg",
+"apart": false
+},
+{
+"id": "p-2947",
+"ok": [
+"object",
+"product",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 12,
+"row": 58,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c5.staticflickr.com/7/6080/6064791541_9d11f32510_o.jpg",
+"apart": false
+},
+{
+"id": "p-4551",
+"ok": [
+"chat",
+"object"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00002-of-00013.parquet",
+"group": 11,
+"row": 73,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm7.staticflickr.com/225/499355373_ba30bdcd18_o.jpg",
+"apart": false
+},
+{
+"id": "p-4694",
+"ok": [
+"object",
+"writing",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00002-of-00013.parquet",
+"group": 13,
+"row": 16,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c5.staticflickr.com/8/7162/6644834905_e49c7b5728_o.jpg",
+"apart": false
+},
+{
+"id": "p-664",
+"ok": [
+"writing"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00000-of-00013.parquet",
+"group": 6,
+"row": 64,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c7.staticflickr.com/3/2585/4149840009_52c6d48c45_o.jpg",
+"apart": false
+},
+{
+"id": "p-9698",
+"ok": [
+"person",
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00005-of-00013.parquet",
+"group": 12,
+"row": 53,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c5.staticflickr.com/8/7112/7776473744_7204090ef0_o.jpg",
+"apart": false
+},
+{
+"id": "p-9729",
+"ok": [
+"object",
+"product",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00005-of-00013.parquet",
+"group": 12,
+"row": 84,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm3.staticflickr.com/8243/8530247583_9b725f3c2a_o.jpg",
+"apart": false
+},
+{
+"id": "p-9738",
+"ok": [
+"object",
+"product",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00005-of-00013.parquet",
+"group": 12,
+"row": 93,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c7.staticflickr.com/6/5067/5616998751_c6a72b7de8_o.jpg",
+"apart": false
+},
+{
+"id": "p-9742",
+"ok": [
+"error",
+"object"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00005-of-00013.parquet",
+"group": 12,
+"row": 97,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm5.staticflickr.com/3701/9949702954_4d4ab2baf9_o.jpg",
+"apart": false
+},
+{
+"id": "p-11046",
+"ok": [
+"poster",
+"place",
+"writing"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00006-of-00013.parquet",
+"group": 9,
+"row": 12,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c8.staticflickr.com/4/3357/3244908914_36b1377cec_o.jpg",
+"apart": false
+},
+{
+"id": "p-11075",
+"ok": [
+"poster",
+"place",
+"writing"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00006-of-00013.parquet",
+"group": 9,
+"row": 41,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm5.staticflickr.com/68/177374516_39543b5d58_o.jpg",
+"apart": false
+},
+{
+"id": "p-1135",
+"ok": [
+"poster",
+"place",
+"writing"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00000-of-00013.parquet",
+"group": 11,
+"row": 35,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm7.staticflickr.com/3689/14277985565_51242698a4_o.jpg",
+"apart": false
+},
+{
+"id": "p-1173",
+"ok": [
+"poster",
+"place",
+"writing"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00000-of-00013.parquet",
+"group": 11,
+"row": 73,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm1.staticflickr.com/6108/6258797047_24f5e0415e_o.jpg",
+"apart": false
+},
+{
+"id": "p-12965",
+"ok": [
+"person",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00007-of-00013.parquet",
+"group": 11,
+"row": 42,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c3.staticflickr.com/3/2902/14299795562_9552717d5d_o.jpg",
+"apart": false
+},
+{
+"id": "p-12989",
+"ok": [
+"poster",
+"place",
+"writing"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00007-of-00013.parquet",
+"group": 11,
+"row": 66,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm3.staticflickr.com/2716/4260180122_6b9004fc9e_o.jpg",
+"apart": false
+},
+{
+"id": "p-14942",
+"ok": [
+"person",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00008-of-00013.parquet",
+"group": 14,
+"row": 30,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm6.staticflickr.com/5170/5206691185_36756e3534_o.jpg",
+"apart": false
+},
+{
+"id": "p-14997",
+"ok": [
+"poster",
+"place",
+"writing"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00008-of-00013.parquet",
+"group": 14,
+"row": 85,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c3.staticflickr.com/4/3931/15228065879_7ea76e0ce3_o.jpg",
+"apart": false
+},
+{
+"id": "p-15129",
+"ok": [
+"poster",
+"place",
+"writing"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00008-of-00013.parquet",
+"group": 16,
+"row": 17,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c4.staticflickr.com/9/8760/16932908267_957af4a301_o.jpg",
+"apart": false
+},
+{
+"id": "p-18127",
+"ok": [
+"place",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00010-of-00013.parquet",
+"group": 12,
+"row": 38,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c3.staticflickr.com/3/2946/15456010132_a49b308ab1_o.jpg",
+"apart": false
+},
+{
+"id": "p-1998",
+"ok": [
+"poster",
+"place",
+"writing"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 3,
+"row": 9,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c1.staticflickr.com/3/2758/4332313896_3011541d3a_o.jpg",
+"apart": false
+},
+{
+"id": "p-2004",
+"ok": [
+"place",
+"poster",
+"writing",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 3,
+"row": 15,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c7.staticflickr.com/3/2489/3735258421_fc64ac4913_o.jpg",
+"apart": false
+},
+{
+"id": "p-20093",
+"ok": [
+"person",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00011-of-00013.parquet",
+"group": 15,
+"row": 16,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c4.staticflickr.com/8/7145/6482081827_e31c7cd0f5_o.jpg",
+"apart": false
+},
+{
+"id": "p-20109",
+"ok": [
+"place",
+"poster",
+"writing",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00011-of-00013.parquet",
+"group": 15,
+"row": 32,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm5.staticflickr.com/8031/7929506454_2f66074c8b_o.jpg",
+"apart": false
+},
+{
+"id": "p-20113",
+"ok": [
+"poster",
+"place",
+"writing"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00011-of-00013.parquet",
+"group": 15,
+"row": 36,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm3.staticflickr.com/4107/5048826230_0cc865dd27_o.jpg",
+"apart": false
+},
+{
+"id": "p-20132",
+"ok": [
+"poster",
+"place",
+"writing"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00011-of-00013.parquet",
+"group": 15,
+"row": 55,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c3.staticflickr.com/2/1308/616472054_59360d9854_o.jpg",
+"apart": false
+},
+{
+"id": "p-20139",
+"ok": [
+"place",
+"poster",
+"writing",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00011-of-00013.parquet",
+"group": 15,
+"row": 62,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c4.staticflickr.com/9/8493/8426024509_76dbdc7014_o.jpg",
+"apart": false
+},
+{
+"id": "p-20141",
+"ok": [
+"place",
+"poster",
+"writing",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00011-of-00013.parquet",
+"group": 15,
+"row": 64,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm8.staticflickr.com/5335/7168975148_0de6648444_o.jpg",
+"apart": false
+},
+{
+"id": "p-2067",
+"ok": [
+"poster",
+"place",
+"writing"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 3,
+"row": 78,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm4.staticflickr.com/3887/14937652401_30340f83f5_o.jpg",
+"apart": false
+},
+{
+"id": "p-2070",
+"ok": [
+"poster",
+"place",
+"writing"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 3,
+"row": 81,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c7.staticflickr.com/6/5183/5641173494_bce8bb44e9_o.jpg",
+"apart": false
+},
+{
+"id": "p-2982",
+"ok": [
+"poster",
+"place",
+"writing"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 12,
+"row": 93,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c3.staticflickr.com/5/4084/5017573989_1eca75bfbf_o.jpg",
+"apart": false
+},
+{
+"id": "p-4505",
+"ok": [
+"poster",
+"place",
+"writing"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00002-of-00013.parquet",
+"group": 11,
+"row": 27,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c3.staticflickr.com/4/3388/3187578793_8f798c4540_o.jpg",
+"apart": false
+},
+{
+"id": "p-4536",
+"ok": [
+"person",
+"poster",
+"place",
+"writing",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00002-of-00013.parquet",
+"group": 11,
+"row": 58,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm6.staticflickr.com/4063/4657586877_f1cc471387_o.jpg",
+"apart": false
+},
+{
+"id": "p-4693",
+"ok": [
+"poster"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00002-of-00013.parquet",
+"group": 13,
+"row": 15,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c3.staticflickr.com/4/3345/3535773203_028da9ef25_o.jpg",
+"apart": false
+},
+{
+"id": "p-4733",
+"ok": [
+"poster",
+"place",
+"writing"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00002-of-00013.parquet",
+"group": 13,
+"row": 55,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm8.staticflickr.com/7154/6549503879_07a7e3d94a_o.jpg",
+"apart": false
+},
+{
+"id": "p-609",
+"ok": [
+"poster",
+"place",
+"writing"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00000-of-00013.parquet",
+"group": 6,
+"row": 9,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c8.staticflickr.com/3/2449/3605355539_dc6c5556ac_o.jpg",
+"apart": false
+},
+{
+"id": "p-643",
+"ok": [
+"poster",
+"place",
+"writing"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00000-of-00013.parquet",
+"group": 6,
+"row": 43,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm3.staticflickr.com/5452/17663261978_c1e189d158_o.jpg",
+"apart": false
+},
+{
+"id": "p-8121",
+"ok": [
+"poster",
+"place",
+"writing"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00004-of-00013.parquet",
+"group": 13,
+"row": 65,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm6.staticflickr.com/5165/5220965367_91463f5aae_o.jpg",
+"apart": false
+},
+{
+"id": "p-8141",
+"ok": [
+"poster",
+"place",
+"writing"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00004-of-00013.parquet",
+"group": 13,
+"row": 85,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm5.staticflickr.com/8108/8659417844_064fecde9d_o.jpg",
+"apart": false
+},
+{
+"id": "p-9655",
+"ok": [
+"person",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00005-of-00013.parquet",
+"group": 12,
+"row": 10,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c3.staticflickr.com/8/7606/16649022828_a4c6ed3e54_o.jpg",
+"apart": false
+},
+{
+"id": "p-1075",
+"ok": [
+"slides"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00000-of-00013.parquet",
+"group": 10,
+"row": 75,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c6.staticflickr.com/8/7238/7141585635_a625c8bcb8_o.jpg",
+"apart": false
+},
+{
+"id": "p-12664",
+"ok": [
+"slides",
+"code"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00007-of-00013.parquet",
+"group": 8,
+"row": 41,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c7.staticflickr.com/3/2218/2079248685_7e2f258796_o.jpg",
+"apart": false
+},
+{
+"id": "p-15003",
+"ok": [
+"slides"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00008-of-00013.parquet",
+"group": 14,
+"row": 91,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm5.staticflickr.com/7167/6425300673_4b946a9067_o.jpg",
+"apart": false
+},
+{
+"id": "p-1595",
+"ok": [
+"slides"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00000-of-00013.parquet",
+"group": 15,
+"row": 95,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm4.staticflickr.com/3887/15189230312_4d3dfaa274_o.jpg",
+"apart": false
+},
+{
+"id": "p-16525",
+"ok": [
+"slides",
+"person"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00009-of-00013.parquet",
+"group": 13,
+"row": 24,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c8.staticflickr.com/5/4125/5024500105_a6ab9c0d5e_o.jpg",
+"apart": false
+},
+{
+"id": "p-18137",
+"ok": [
+"poster",
+"writing"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00010-of-00013.parquet",
+"group": 12,
+"row": 48,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c8.staticflickr.com/9/8221/8266953078_d1e897f39a_o.jpg",
+"apart": false
+},
+{
+"id": "p-18495",
+"ok": [
+"person",
+"slides",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00010-of-00013.parquet",
+"group": 16,
+"row": 6,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm4.staticflickr.com/7291/16375445106_2a417aae34_o.jpg",
+"apart": false
+},
+{
+"id": "p-18569",
+"ok": [
+"object",
+"place",
+"slides",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00010-of-00013.parquet",
+"group": 16,
+"row": 80,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm2.staticflickr.com/7051/6858189373_64029da2b2_o.jpg",
+"apart": false
+},
+{
+"id": "p-20156",
+"ok": [
+"slides",
+"place",
+"person"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00011-of-00013.parquet",
+"group": 15,
+"row": 79,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm1.staticflickr.com/2828/9293224975_cc148527e8_o.jpg",
+"apart": false
+},
+{
+"id": "p-21101",
+"ok": [
+"slides",
+"person",
+"place"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00012-of-00013.parquet",
+"group": 8,
+"row": 36,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm3.staticflickr.com/1304/605052331_300323fc56_o.jpg",
+"apart": false
+},
+{
+"id": "p-3471",
+"ok": [
+"slides"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00002-of-00013.parquet",
+"group": 0,
+"row": 93,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c2.staticflickr.com/2/1376/5181596303_23805d61a0_o.jpg",
+"apart": false
+},
+{
+"id": "p-4481",
+"ok": [
+"slides",
+"person"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00002-of-00013.parquet",
+"group": 11,
+"row": 3,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c5.staticflickr.com/9/8682/16737096135_2d51ce776a_o.jpg",
+"apart": false
+},
+{
+"id": "p-4573",
+"ok": [
+"slides",
+"person"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00002-of-00013.parquet",
+"group": 11,
+"row": 95,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm1.staticflickr.com/8438/7784354928_e855a1aaa1_o.jpg",
+"apart": false
+},
+{
+"id": "p-5000",
+"ok": [
+"slides",
+"place"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00002-of-00013.parquet",
+"group": 16,
+"row": 22,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c6.staticflickr.com/4/3262/2811286765_1899c84333_o.jpg",
+"apart": false
+},
+{
+"id": "p-899",
+"ok": [
+"slides"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00000-of-00013.parquet",
+"group": 8,
+"row": 99,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm8.staticflickr.com/3068/2599913930_66d341bb16_o.jpg",
+"apart": false
+},
+{
+"id": "p-9770",
+"ok": [
+"slides",
+"handwriting"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00005-of-00013.parquet",
+"group": 13,
+"row": 25,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm2.staticflickr.com/5297/5543634815_51e3ef1fe0_o.jpg",
+"apart": false
+},
+{
+"id": "p-10361",
+"ok": [
+"object",
+"place",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00006-of-00013.parquet",
+"group": 2,
+"row": 27,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm7.staticflickr.com/3674/9651258426_98459b2ef9_o.jpg",
+"apart": false
+},
+{
+"id": "p-1249",
+"ok": [
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00000-of-00013.parquet",
+"group": 12,
+"row": 49,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c7.staticflickr.com/8/7250/7673830528_912a54a286_o.jpg",
+"apart": false
+},
+{
+"id": "p-14854",
+"ok": [
+"place",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00008-of-00013.parquet",
+"group": 13,
+"row": 42,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm4.staticflickr.com/436/20511873041_0691743e4a_o.jpg",
+"apart": false
+},
+{
+"id": "p-19103",
+"ok": [
+"poster"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00011-of-00013.parquet",
+"group": 5,
+"row": 26,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c8.staticflickr.com/8/7737/17625993143_44333b1095_o.jpg",
+"apart": false
+},
+{
+"id": "p-22279",
+"ok": [
+"object",
+"writing",
+"letter",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/val-00000-of-00002.parquet",
+"group": 3,
+"row": 26,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c8.staticflickr.com/4/3530/3230789150_3ff96ec1d3_o.jpg",
+"apart": false
+},
+{
+"id": "p-23207",
+"ok": [
+"place",
+"map",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/val-00000-of-00002.parquet",
+"group": 12,
+"row": 54,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm4.staticflickr.com/3718/9700197010_6fa76f6339_o.jpg",
+"apart": false
+},
+{
+"id": "p-3956",
+"ok": [
+"poster",
+"book-page"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00002-of-00013.parquet",
+"group": 5,
+"row": 78,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c4.staticflickr.com/6/5296/5416613827_26ef49d246_o.jpg",
+"apart": false
+},
+{
+"id": "p-5512",
+"ok": [
+"book-page",
+"ticket"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00003-of-00013.parquet",
+"group": 4,
+"row": 45,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c8.staticflickr.com/5/4024/4421158344_c6224acd73_o.jpg",
+"apart": false
+},
+{
+"id": "p-7642",
+"ok": [
+"ticket"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00004-of-00013.parquet",
+"group": 8,
+"row": 86,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c1.staticflickr.com/6/5243/5331165967_73bce745b3_o.jpg",
+"apart": false
+},
+{
+"id": "p-10888",
+"ok": [
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00006-of-00013.parquet",
+"group": 7,
+"row": 54,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm6.staticflickr.com/1051/3170280450_ffe20ddee7_o.jpg",
+"apart": false
+},
+{
+"id": "p-1189",
+"ok": [
+"timetable",
+"list",
+"writing"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00000-of-00013.parquet",
+"group": 11,
+"row": 89,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm4.staticflickr.com/7331/10339768916_d0c08f17ec_o.jpg",
+"apart": false
+},
+{
+"id": "p-16668",
+"ok": [
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00009-of-00013.parquet",
+"group": 14,
+"row": 67,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c2.staticflickr.com/3/2792/4377721931_7a8a69ef28_o.jpg",
+"apart": false
+},
+{
+"id": "p-23301",
+"ok": [
+"slides",
+"person"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/val-00000-of-00002.parquet",
+"group": 13,
+"row": 48,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c3.staticflickr.com/9/8569/15871158185_352d274442_o.jpg",
+"apart": false
+},
+{
+"id": "p-5454",
+"ok": [
+"object",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00003-of-00013.parquet",
+"group": 3,
+"row": 87,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c7.staticflickr.com/6/5218/5514309127_bf02700d7f_o.jpg",
+"apart": false
+},
+{
+"id": "p-6372",
+"ok": [
+"book-page",
+"timetable"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00003-of-00013.parquet",
+"group": 13,
+"row": 5,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm3.staticflickr.com/6116/6381227035_97976d03d6_o.jpg",
+"apart": false
+},
+{
+"id": "p-7636",
+"ok": [
+"timetable"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00004-of-00013.parquet",
+"group": 8,
+"row": 80,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm1.staticflickr.com/8486/8203394788_7823452ab2_o.jpg",
+"apart": false
+},
+{
+"id": "p-816",
+"ok": [
+"object",
+"product",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00000-of-00013.parquet",
+"group": 8,
+"row": 16,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c6.staticflickr.com/4/3646/5841817736_6e57bacebd_o.jpg",
+"apart": false
+},
+{
+"id": "p-12984",
+"ok": [
+"whiteboard"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00007-of-00013.parquet",
+"group": 11,
+"row": 61,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c3.staticflickr.com/4/3417/3391469499_c99b41a8b4_o.jpg",
+"apart": false
+},
+{
+"id": "p-12998",
+"ok": [
+"person",
+"whiteboard",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00007-of-00013.parquet",
+"group": 11,
+"row": 75,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm2.staticflickr.com/8241/8481204071_efcf455276_o.jpg",
+"apart": false
+},
+{
+"id": "p-17431",
+"ok": [
+"whiteboard"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00010-of-00013.parquet",
+"group": 5,
+"row": 42,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c1.staticflickr.com/3/2786/4098829219_22096a9045_o.jpg",
+"apart": false
+},
+{
+"id": "p-17447",
+"ok": [
+"person",
+"whiteboard",
+"plain-photo"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00010-of-00013.parquet",
+"group": 5,
+"row": 58,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c8.staticflickr.com/4/3852/14387366382_fbf2818475_o.jpg",
+"apart": false
+},
+{
+"id": "p-2011",
+"ok": [
+"whiteboard"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 3,
+"row": 22,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm6.staticflickr.com/3271/2880771064_57121b3891_o.jpg",
+"apart": false
+},
+{
+"id": "p-20965",
+"ok": [
+"whiteboard"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00012-of-00013.parquet",
+"group": 7,
+"row": 0,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c3.staticflickr.com/8/7466/16207754496_028a5327ea_o.jpg",
+"apart": false
+},
+{
+"id": "p-20966",
+"ok": [
+"whiteboard"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00012-of-00013.parquet",
+"group": 7,
+"row": 1,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm2.staticflickr.com/7524/15819266108_f4f99a42b3_o.jpg",
+"apart": false
+},
+{
+"id": "p-20979",
+"ok": [
+"handwriting",
+"letter"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00012-of-00013.parquet",
+"group": 7,
+"row": 14,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm4.staticflickr.com/5338/6911800010_d748286bbf_o.jpg",
+"apart": false
+},
+{
+"id": "p-20985",
+"ok": [
+"whiteboard"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00012-of-00013.parquet",
+"group": 7,
+"row": 20,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c4.staticflickr.com/3/2793/4465300828_b225a746be_o.jpg",
+"apart": false
+},
+{
+"id": "p-20992",
+"ok": [
+"whiteboard",
+"person"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00012-of-00013.parquet",
+"group": 7,
+"row": 27,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c6.staticflickr.com/4/3082/5770796877_d862371790_o.jpg",
+"apart": false
+},
+{
+"id": "p-20998",
+"ok": [
+"whiteboard"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00012-of-00013.parquet",
+"group": 7,
+"row": 33,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c5.staticflickr.com/6/5225/5571809393_b6fef110f4_o.jpg",
+"apart": false
+},
+{
+"id": "p-21080",
+"ok": [
+"whiteboard",
+"handwriting"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00012-of-00013.parquet",
+"group": 8,
+"row": 15,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c3.staticflickr.com/3/2500/3902284723_a0071131bd_o.jpg",
+"apart": false
+},
+{
+"id": "p-21082",
+"ok": [
+"whiteboard"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00012-of-00013.parquet",
+"group": 8,
+"row": 17,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c7.staticflickr.com/5/4110/5030398104_87f773e6f2_o.jpg",
+"apart": false
+},
+{
+"id": "p-21089",
+"ok": [
+"whiteboard"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00012-of-00013.parquet",
+"group": 8,
+"row": 24,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c5.staticflickr.com/9/8578/16846152956_ed04630335_o.jpg",
+"apart": false
+},
+{
+"id": "p-21140",
+"ok": [
+"whiteboard"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00012-of-00013.parquet",
+"group": 8,
+"row": 75,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c5.staticflickr.com/6/5029/5551712001_1d8804efc1_o.jpg",
+"apart": false
+},
+{
+"id": "p-21143",
+"ok": [
+"whiteboard"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00012-of-00013.parquet",
+"group": 8,
+"row": 78,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c2.staticflickr.com/5/4069/4387922924_cb83b39038_o.jpg",
+"apart": false
+},
+{
+"id": "p-21148",
+"ok": [
+"whiteboard"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00012-of-00013.parquet",
+"group": 8,
+"row": 83,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm6.staticflickr.com/2410/2347848359_0279fdf996_o.jpg",
+"apart": false
+},
+{
+"id": "p-2972",
+"ok": [
+"whiteboard"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00001-of-00013.parquet",
+"group": 12,
+"row": 83,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c2.staticflickr.com/8/7158/6715813357_fe109ee437_o.jpg",
+"apart": false
+},
+{
+"id": "p-4692",
+"ok": [
+"whiteboard",
+"handwriting"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00002-of-00013.parquet",
+"group": 13,
+"row": 14,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm8.staticflickr.com/4029/4482056186_9e91bc2a54_o.jpg",
+"apart": false
+},
+{
+"id": "p-9705",
+"ok": [
+"whiteboard"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00005-of-00013.parquet",
+"group": 12,
+"row": 60,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c5.staticflickr.com/2/1299/5190886862_62a1b36719_o.jpg",
+"apart": false
+},
+{
+"id": "p-9715",
+"ok": [
+"whiteboard",
+"handwriting"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00005-of-00013.parquet",
+"group": 12,
+"row": 70,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://farm8.staticflickr.com/3103/2863046947_a49e1503c0_o.jpg",
+"apart": false
+},
+{
+"id": "p-9727",
+"ok": [
+"whiteboard"
+],
+"set": "lmms-lab-encoder/TextCaps",
+"file": "data/train-00005-of-00013.parquet",
+"group": 12,
+"row": 82,
+"lic": "CC BY 2.0 (Open Images)",
+"source": "https://c4.staticflickr.com/3/2803/4465313128_72c6aa51f2_o.jpg",
+"apart": false
+}
+]

@@ -484,7 +484,7 @@ enum PhotoCleaner {
     static var copies: [[String]] {
         get { copiesLock.lock(); defer { copiesLock.unlock() }
             if let known { return known }
-            let k = (try? Data(contentsOf: copiesURL)).flatMap { try? JSONDecoder().decode([[String]].self, from: $0) } ?? []; known = k; return k }
+            let k = (try? Data(contentsOf: copiesURL)).flatMap { try? SafeList.decode([[String]].self, from: $0) } ?? []; known = k; return k }
         set { copiesLock.lock(); known = newValue; copiesLock.unlock()
             if let d = try? JSONEncoder().encode(newValue) { try? d.write(to: copiesURL, options: .atomic) } }
     }

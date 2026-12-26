@@ -28,14 +28,14 @@ enum PDFInput {
         let scoped = url.startAccessingSecurityScopedResource()
         defer { if scoped { url.stopAccessingSecurityScopedResource() } }
         guard let data = try? Data(contentsOf: url) else { return nil }
-        return PDFDocument(data: data)
+        return Guarded.pdf(data: data)
     }
 
     /// The words in a PDF, scanned pages too. nil if it can't be opened.
     static func text(from url: URL) -> String? {
         let scoped = url.startAccessingSecurityScopedResource()
         defer { if scoped { url.stopAccessingSecurityScopedResource() } }
-        guard let data = try? Data(contentsOf: url), PDFDocument(data: data) != nil else { return nil }
+        guard let data = try? Data(contentsOf: url), Guarded.pdf(data: data) != nil else { return nil }
         return DocEngine.pdfText(data)
     }
 
@@ -191,7 +191,7 @@ struct ContactPickerSheet: UIViewControllerRepresentable {
         Permission.microphone { ok in
             Task { @MainActor in
                 guard ok else { failed(.denied); return }
-                guard self.begin() else { failed(MicCheck.diagnose()); return }
+                guard await self.begin() else { failed(MicCheck.diagnose()); return }
                 self.watch = MicCheck.watchInterruptions { [weak self] in
                     guard let self, self.running else { return }
                     self.meter?.invalidate(); self.meter = nil; self.silent = false; self.recorder?.stop(); self.keep(); RecordingSafety.end(self.safety); self.safety = nil; self.running = false; self.startedAt = nil; self.interrupted = true
@@ -200,11 +200,16 @@ struct ContactPickerSheet: UIViewControllerRepresentable {
         }
     }
 
-    private func begin() -> Bool {
-        guard MicCheck.open(options: [.defaultToSpeaker]) else { return false }
+    /// 26 Dec: the audio session and the recorder start off the main thread (they can take seconds while another app lets go).
+    private func begin() async -> Bool {
+        guard await OffPool.run({ MicCheck.open(options: [.defaultToSpeaker]) }) else { return false }
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("tenzy-recording-\(UUID().uuidString).m4a")
         let settings: [String: Any] = [AVFormatIDKey: Int(kAudioFormatMPEG4AAC), AVSampleRateKey: 44100, AVNumberOfChannelsKey: 1, AVEncoderAudioQualityKey: AVAudioQuality.high.rawValue]
-        guard let r = try? AVAudioRecorder(url: url, settings: settings), r.record() else { return false }
+        let made = await OffPool.run { () -> Carried<AVAudioRecorder?> in
+            guard let r = try? AVAudioRecorder(url: url, settings: settings), r.record() else { return Carried(v: nil) }
+            return Carried(v: r)
+        }
+        guard let r = made.v else { return false }
         recorder = r; file = url; running = true; startedAt = Date(); kept = false
         safety = RecordingSafety.begin(tag: tag)
         r.isMeteringEnabled = true; hush = MicCheck.Hush(); silent = false

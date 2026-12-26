@@ -72,7 +72,7 @@ final class CrashReports: NSObject, MXMetricManagerSubscriber, @unchecked Sendab
         try? FileManager.default.createDirectory(at: d, withIntermediateDirectories: true)
         return d.appendingPathComponent("crash-reports.json")
     }
-    static func load() -> [Entry] { (try? Data(contentsOf: url)).flatMap { try? JSONDecoder().decode([Entry].self, from: $0) } ?? [] }
+    static func load() -> [Entry] { (try? Data(contentsOf: url)).flatMap { try? SafeList.decode([Entry].self, from: $0) } ?? [] }
     static func store(_ l: [Entry]) { if let d = try? JSONEncoder().encode(l) { try? d.write(to: url, options: .atomic) } }
 }
 

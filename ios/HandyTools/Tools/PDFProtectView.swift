@@ -244,7 +244,7 @@ struct PDFProtectView: View {
             for u in urls {
                 let access = u.startAccessingSecurityScopedResource(); defer { if access { u.stopAccessingSecurityScopedResource() } }
                 let name = u.deletingPathExtension().lastPathComponent
-                if let d = try? Data(contentsOf: u), let doc = PDFDocument(data: d), !doc.isLocked, doc.pageCount > 0 { extras.append(Extra(name: name, data: d)) } else { bad.append(name) }
+                if let d = try? Data(contentsOf: u), let doc = Guarded.pdf(data: d), !doc.isLocked, doc.pageCount > 0 { extras.append(Extra(name: name, data: d)) } else { bad.append(name) }
             }
             errorText = bad.isEmpty ? nil : LF("Couldn't open %@.", bad.joined(separator: ", "))
         }
@@ -387,7 +387,7 @@ struct PDFProtectView: View {
     private func load(_ url: URL) {
         let access = url.startAccessingSecurityScopedResource()
         defer { if access { url.stopAccessingSecurityScopedResource() } }
-        guard let data = try? Data(contentsOf: url), let doc = PDFDocument(data: data) else {
+        guard let data = try? Data(contentsOf: url), let doc = Guarded.pdf(data: data) else {
             errorText = "Couldn't open that PDF."; return
         }
         sourceData = data
@@ -417,7 +417,7 @@ struct PDFProtectView: View {
         files.enumerated().map { i, f in
             defer { progress(Double(i + 1) / Double(files.count)) }
             guard !Task.isCancelled, let d = PDFSecure.apply(f.data, p), let c = PDFSecure.check(d, password: p.openPassword, watermark: p.watermark),
-                  p.openPassword.isEmpty || (!c.opensWithoutPassword && c.passwordOpens), c.pages == PDFDocument(data: f.data)?.pageCount else { return (f.name, nil) }
+                  p.openPassword.isEmpty || (!c.opensWithoutPassword && c.passwordOpens), c.pages == Guarded.pdf(data: f.data)?.pageCount else { return (f.name, nil) }
             let u = ResultFile.spot("\(f.name) (protected).pdf")
             return (f.name, (try? d.write(to: u)) != nil ? u : nil)
         }
@@ -452,7 +452,7 @@ struct PDFProtectView: View {
             if Task.isCancelled { return }
             working = false
             // Check the REAL output by reopening it.
-            guard let url = out, let d = try? Data(contentsOf: url), let doc = PDFDocument(data: d) else {
+            guard let url = out, let d = try? Data(contentsOf: url), let doc = Guarded.pdf(data: d) else {
                 errorText = m == .unlock ? "That password didn't open it — check it and try again." : "Couldn't save the PDF — try again."
                 return
             }

@@ -103,6 +103,29 @@ final class ShareModel: ObservableObject {
         tools = ChainStore.offers(for: isText ? .text : pdfs.isEmpty ? .image : .pdf, mine: ChainStore.load(), last: ChainStore.lastShared)
         phase = .pick
         if photos.count > 1 { lookForReceipts() }
+        if n == 1 || isText { lookAtIt() }
+    }
+
+    /// "This looks like a receipt", only when it's sure, and the tools that fit it first: the same answer and the same order as Tenzy's own page.
+    @Published private(set) var called: String?
+    private func lookAtIt() {
+        let photo = photos.first, pdf = pdfs.first, words = text
+        Task { [weak self] in
+            var look: WhatIsIt.Look?
+            if let photo {
+                let png = photo.pathExtension.lowercased() == "png" ? try? Data(contentsOf: photo, options: .mappedIfSafe) : nil
+                look = await WhatIsItEyes.photo(Carried(v: { ShareModel.downsized(photo, maxPixel: 2000) }), png: png)
+            } else if let pdf, let d = try? Data(contentsOf: pdf, options: .mappedIfSafe) { look = await WhatIsItEyes.pdf(d) }
+            else if let words { var l = WhatIsIt.Look(type: WhatIsIt.link(words) ? .link : .text); l.text = String(words.prefix(20_000)); l.scam = ScamAnalyzer.analyze(String(words.prefix(4000))).verdict == .likelyScam; look = l }
+            guard let look else { return }
+            let a = await OffPool.run { WhatIsIt.decide(look) }
+            guard let self, self.phase == .pick else { return }
+            let place = Dictionary(WhatIsItJobs.jobs(a).enumerated().map { ($1, $0) }, uniquingKeysWith: min)
+            if a.sure, let s = a.subject { self.called = LF("This looks like %@", L(WhatIsItJobs.called(s))) }
+            // The person's own tools stay where they were: what they made for themselves comes first.
+            let ready = Set(ChainTemplates.all.map(\.id)), mine = self.tools.filter { !ready.contains($0.id) }, rest = self.tools.filter { ready.contains($0.id) }
+            self.tools = mine + rest.enumerated().sorted { x, y in let a = place["chain-" + x.element.id] ?? 99, b = place["chain-" + y.element.id] ?? 99; return a != b ? a < b : x.offset < y.offset }.map(\.element)
+        }
     }
 
     /// Several photos: how many are receipts. Read one at a time, so a share of many stays within what iPhone allows a share sheet.
@@ -265,6 +288,7 @@ final class ShareModel: ObservableObject {
         case .nothingFound(.businessCard): return L("Make a contact needs a phone number or an email, and didn't find one.")
         case .nothingFound(let b): return LF(b.takes == .text ? "%@ didn't find anything in that text." : "%@ didn't find anything in it.", L(b.title))
         case .failed(let b): return LF("%@ couldn't finish on this one.", L(b.title))
+        case .review: return L("This receipt needs a quick look before it goes in your sheet. Tap Open in Tenzy: it opens on the receipt, ready to fix and add.")
         }
     }
 
@@ -467,7 +491,7 @@ struct ShareRunView: View {
     private var picker: some View {
         List {
             Section {
-                Text(model.summary).lineLimit(3).foregroundStyle(.secondary)
+                Text(model.called ?? model.summary).lineLimit(3).foregroundStyle(model.called == nil ? .secondary : .primary).accessibilityIdentifier("share-what")
             } header: { Text(L("You shared")) }
             if model.receipts > 0 {
                 Section {
@@ -478,7 +502,7 @@ struct ShareRunView: View {
                         } } icon: { Image(systemName: "receipt").foregroundStyle(.green) }
                     }.accessibilityIdentifier("share-receipts")
                 } footer: {
-                    if model.looking { Text(L("Still looking…")) } else if model.receipts < model.photos.count { Text(LF("%1$d of %2$d photos are receipts", model.receipts, model.photos.count)) }
+                    if model.looking { Text(L("Still looking…")) } else if model.receipts < model.photos.count { Text(LF("%1$d of %2$d photos look like receipts", model.receipts, model.photos.count)) }
                 }
             } else if model.looking {
                 Section { HStack(spacing: 10) { ProgressView(); Text(L("Looking for receipts…")).foregroundStyle(.secondary) } }

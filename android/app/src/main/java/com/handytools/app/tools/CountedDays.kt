@@ -32,7 +32,7 @@ object CountedDays {
 
     /** A day named at the very start of [s], and how long its words are. */
     private fun anchor(s: String, today: LocalDate): Pair<LocalDate, Int>? {
-        val lead = Regex("(?i)^(?:on |the |of )*").find(s)!!.value.length; val t = s.substring(lead)
+        val lead = Regex("(?i)^(?:on |the |of )*").find(s)?.value?.length ?: 0; val t = s.substring(lead)
         fun hit(m: MatchResult?, d: (MatchResult) -> LocalDate?) = m?.let { x -> d(x)?.let { it to lead + x.range.last + 1 } }
         hit(Regex("(?i)^(?:today|now|tonight)\\b").find(t)) { today }?.let { return it }
         hit(Regex("(?i)^tomorrow\\b").find(t)) { today.plusDays(1) }?.let { return it }; hit(Regex("(?i)^yesterday\\b").find(t)) { today.minusDays(1) }?.let { return it }

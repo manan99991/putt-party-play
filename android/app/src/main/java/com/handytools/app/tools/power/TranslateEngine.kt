@@ -221,7 +221,7 @@ object TranslateEngine {
 
     /** The colour of the paper round a line, and dark or white, whichever reads on it. */
     private fun paper(b: Bitmap, line: Text.Line): Pair<Int, Int> {
-        val r = line.boundingBox!!; val g = (r.height() / 5).coerceAtLeast(2); val seen = ArrayList<Int>()
+        val r = (line.boundingBox ?: android.graphics.Rect()); val g = (r.height() / 5).coerceAtLeast(2); val seen = ArrayList<Int>()
         for (k in 0..24) { val x = (r.left + r.width() * k / 24).coerceIn(0, b.width - 1); for (y in listOf(r.top - g, r.bottom + g)) seen += b.getPixel(x, y.coerceIn(0, b.height - 1)) }
         fun mid(shift: Int) = seen.map { (it shr shift) and 255 }.sorted()[seen.size / 2]
         val red = mid(16); val green = mid(8); val blue = mid(0)
@@ -230,7 +230,7 @@ object TranslateEngine {
 
     /** Paints over a line where it really stands, also when the photo is a little crooked. */
     private fun patch(c: Canvas, l: Text.Line, colour: Int) {
-        val q = l.cornerPoints?.takeIf { it.size == 4 }; val r = l.boundingBox!!; val pad = r.height() * 0.08f + 2f
+        val q = l.cornerPoints?.takeIf { it.size == 4 }; val r = (l.boundingBox ?: android.graphics.Rect()); val pad = r.height() * 0.08f + 2f
         val p = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = colour; style = Paint.Style.FILL_AND_STROKE; strokeWidth = pad * 2; strokeJoin = Paint.Join.ROUND }
         if (q == null) c.drawRect(RectF(r), p)
         else c.drawPath(android.graphics.Path().apply { moveTo(q[0].x.toFloat(), q[0].y.toFloat()); for (k in 1..3) lineTo(q[k].x.toFloat(), q[k].y.toFloat()); close() }, p)
@@ -238,13 +238,13 @@ object TranslateEngine {
 
     /** The new words as large as the old, on the same slope; a longer line may use the empty room to its right, then gets smaller. */
     private fun write(c: Canvas, width: Int, lines: List<Text.Line>, text: String, colour: Int) {
-        val first = lines.first(); val q = first.cornerPoints?.takeIf { it.size == 4 }; val r = first.boundingBox!!; val one = lines.size == 1
+        val first = lines.first(); val q = first.cornerPoints?.takeIf { it.size == 4 }; val r = (first.boundingBox ?: android.graphics.Rect()); val one = lines.size == 1
         val x = q?.get(0)?.x?.toFloat() ?: r.left.toFloat(); val y = q?.get(0)?.y?.toFloat() ?: r.top.toFloat()
         val turn = q?.let { Math.toDegrees(kotlin.math.atan2((it[1].y - it[0].y).toDouble(), (it[1].x - it[0].x).toDouble())).toFloat() } ?: 0f
         val high = q?.let { kotlin.math.hypot((it[3].x - it[0].x).toDouble(), (it[3].y - it[0].y).toDouble()).toFloat() } ?: r.height().toFloat()
         val tp = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = colour }
-        val room = maxOf(lines.maxOf { it.boundingBox!!.width() }.toFloat() * 1.02f, if (one) width * 0.97f - x else 0f)
-        val tall = if (one) high * 1.25f else (lines.last().boundingBox!!.bottom - r.top) * 1.04f
+        val room = maxOf(lines.maxOf { (it.boundingBox ?: android.graphics.Rect()).width() }.toFloat() * 1.02f, if (one) width * 0.97f - x else 0f)
+        val tall = if (one) high * 1.25f else ((lines.last().boundingBox ?: android.graphics.Rect()).bottom - r.top) * 1.04f
         var size = high * 0.8f; var lay = fitLayout(text, tp, size, room.toInt())
         while ((lay.height > tall || (one && lay.lineCount > 1)) && size > 8f) { size *= 0.94f; lay = fitLayout(text, tp, size, room.toInt()) }
         c.save(); c.translate(x, y); c.rotate(turn); if (one) c.translate(0f, (high - lay.height) / 2); lay.draw(c); c.restore()

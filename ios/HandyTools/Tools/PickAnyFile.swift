@@ -17,7 +17,7 @@ enum PickedFile {
         let ext = url.pathExtension.lowercased()
         let type = (try? url.resourceValues(forKeys: [.contentTypeKey]).contentType) ?? UTType(filenameExtension: ext)
         guard let type, accepts.contains(where: { type.conforms(to: $0) }) else { return false }
-        if type.conforms(to: .pdf) { return PDFDocument(url: url) != nil }
+        if type.conforms(to: .pdf) { return Guarded.pdf(url: url) != nil }
         if type.conforms(to: .audiovisualContent) || type.conforms(to: .audio) {
             // Old video iPhone can't decode (VOB, WMV…) is "a movie" to the picker but not to the tool.
             if FileReaders.legacyVideoExts.contains(ext) && !AVURLAsset(url: url).isPlayable { return false }

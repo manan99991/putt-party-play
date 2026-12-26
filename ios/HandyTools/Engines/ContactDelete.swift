@@ -144,7 +144,7 @@ enum ContactDelete {
 
     private static let pendingKey = "contacts.deleted.watch"
     static var pending: [Gone] {
-        get { (UserDefaults.standard.data(forKey: pendingKey)).flatMap { try? JSONDecoder().decode([Gone].self, from: $0) } ?? [] }
+        get { (UserDefaults.standard.data(forKey: pendingKey)).flatMap { try? SafeList.decode([Gone].self, from: $0) } ?? [] }
         set { UserDefaults.standard.set(try? JSONEncoder().encode(newValue), forKey: pendingKey) }
     }
 

@@ -31,7 +31,7 @@ final class WowShowTests: XCTestCase {
     func testAReelToTheirOwnSongCutsOnItsBeat() async throws {
         let ready = await MusicTrack.prepare(try song(), videoLength: 8), pick = try XCTUnwrap(ready), beat = try XCTUnwrap(pick.beat); XCTAssertEqual(beat, 0.5, accuracy: 0.01)
         let made = await BeatReel.make(try await clips(), style: "party", seconds: 8, shape: .square, song: pick), out = try XCTUnwrap(made, BeatReel.lastProblem ?? "no reel"), s = try await shape(out)
-        XCTAssertEqual(s.size, CGSize(width: 1080, height: 1080)); XCTAssertEqual(s.seconds, 8 + BeatReel.ringOut, accuracy: 0.4)
+        XCTAssertEqual(s.size, CGSize(width: 1080, height: 1080)); XCTAssertEqual(s.seconds, 8 + 1.4, accuracy: 0.4)   // 25 Dec engine: the ending rings 1.4 s
         // Their song is in it, still at its own beat, and starting on one.
         let heard = MusicTrack.envelope(out), env = try XCTUnwrap(heard, "no sound"), t = try XCTUnwrap(MusicTrack.tempo(onset: env.onset)); XCTAssertEqual(t.period, 0.5, accuracy: 0.02)
         let off = t.phase.truncatingRemainder(dividingBy: 0.5); XCTAssertLessThan(min(off, 0.5 - off), 0.07, "the first beat isn't at the first cut: \(t.phase)")

@@ -184,16 +184,16 @@ fun PdfConvertScreen() {
             text != null -> {
                 Text(I18n.t("The text"), fontSize = 17.sp, color = MaterialTheme.colorScheme.onBackground)
                 Spacer(Modifier.size(8.dp))
-                SelectionContainer { Text(text!!.ifBlank { I18n.t("No words were found in this PDF.") }, fontSize = 14.sp,
+                SelectionContainer { Text(text.orEmpty().ifBlank { I18n.t("No words were found in this PDF.") }, fontSize = 14.sp,
                     color = MaterialTheme.colorScheme.onBackground, modifier = Modifier.fillMaxWidth().heightIn(max = 420.dp).verticalScroll(rememberScrollState()).testTag("pdf-text")) }
                 Spacer(Modifier.size(12.dp))
-                HPrimaryButton("Share the text") { Share.text(ctx, text!!) }
+                HPrimaryButton("Share the text") { Share.text(ctx, text.orEmpty()) }
                 Spacer(Modifier.size(8.dp))
                 HSecondaryButton("Save as a text file") {
-                    val f = PdfCore.out(ctx, "$name.txt").apply { writeText(text!!) }
+                    val f = PdfCore.out(ctx, "$name.txt").apply { writeText(text.orEmpty()) }
                     Share.file(ctx, f, "text/plain")
                 }
-                Text("${PdfConvert.words(text!!)} " + I18n.t("words"), fontSize = 13.sp, color = Handy.palette.textSecondary)
+                Text("${PdfConvert.words(text.orEmpty())} " + I18n.t("words"), fontSize = 13.sp, color = Handy.palette.textSecondary)
                 Spacer(Modifier.size(8.dp))
                 HSecondaryButton("Tables as a spreadsheet (Excel)", modifier = Modifier.testTag("convert-tables")) {
                     tableNote = I18n.t("Reading the tables…")

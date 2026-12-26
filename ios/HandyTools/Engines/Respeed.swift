@@ -134,7 +134,7 @@ enum Respeed {
         let length = max(0.1, ((try? await asset.load(.duration)) ?? .zero).seconds)
         nonisolated(unsafe) let v = v, tell = progress
         return await Deadline.moving(for: .export) { beat -> Bool in
-            guard let r = try? AVAssetReader(asset: asset) else { return false }
+            guard let r = try? Guarded.reader(asset: asset) else { return false }
             let o = AVAssetReaderTrackOutput(track: v, outputSettings: [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange]); o.alwaysCopiesSampleData = false
             guard r.canAdd(o) else { return false }
             r.add(o); guard r.startReading() else { return false }
@@ -150,7 +150,7 @@ enum Respeed {
 
     /// Pictures in the file, hidden ones too, without decoding any.
     private static func count(_ asset: AVURLAsset, _ v: AVAssetTrack) -> Int {
-        guard let r = try? AVAssetReader(asset: asset) else { return .max }
+        guard let r = try? Guarded.reader(asset: asset) else { return .max }
         let o = AVAssetReaderTrackOutput(track: v, outputSettings: nil); o.alwaysCopiesSampleData = false
         guard r.canAdd(o) else { return .max }
         r.add(o); guard r.startReading() else { return .max }
@@ -215,7 +215,7 @@ enum Respeed {
             if s.mSampleRate >= 8_000 { hz = min(48_000, s.mSampleRate) }
             ch = min(2, max(1, Int(s.mChannelsPerFrame)))
         }
-        guard let reader = try? AVAssetReader(asset: comp) else { return nil }
+        guard let reader = try? Guarded.reader(asset: comp) else { return nil }
         let out = AVAssetReaderAudioMixOutput(audioTracks: comp.tracks(withMediaType: .audio), audioSettings: [
             AVFormatIDKey: kAudioFormatLinearPCM, AVLinearPCMBitDepthKey: 32, AVLinearPCMIsFloatKey: true, AVLinearPCMIsBigEndianKey: false, AVLinearPCMIsNonInterleaved: false, AVSampleRateKey: hz, AVNumberOfChannelsKey: ch])
         out.audioTimePitchAlgorithm = .spectral
@@ -238,7 +238,7 @@ enum Respeed {
 
     private static func write(_ asset: AVAsset, _ v: AVAssetTrack, whole: CMTime, rate r: Double, fps: Double, copy: CMFormatDescription?, bits fixed: Double? = nil, own: (rate: Double, said: [AVMetadataItem])? = nil, all: Int? = nil, even: Bool = false, progress: ((Double) -> Void)?) async -> URL? {
         let out = VideoEngine.tempURL("mp4")
-        guard let size = try? await v.load(.naturalSize), size.width > 1, size.height > 1, let reader = try? AVAssetReader(asset: asset), let writer = try? AVAssetWriter(outputURL: out, fileType: .mp4) else { return nil }
+        guard let size = try? await v.load(.naturalSize), size.width > 1, size.height > 1, let reader = try? Guarded.reader(asset: asset), let writer = try? AVAssetWriter(outputURL: out, fileType: .mp4) else { return nil }
         let kind = (try? await v.load(.formatDescriptions))?.first, turn = (try? await v.load(.preferredTransform)) ?? .identity
         let length = CMTimeMultiplyByFloat64(whole, multiplier: 1 / r)
         @Sendable func again(_ t: CMTime) -> CMTime { t.isNumeric ? CMTimeConvertScale(CMTimeMultiplyByFloat64(t, multiplier: 1 / r), timescale: 90_000, method: .default) : t }

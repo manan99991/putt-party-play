@@ -35,7 +35,7 @@ enum AudioStream {
                      _ body: (UnsafeBufferPointer<Float>, Int) -> Bool) async -> Bool {
         let asset = AVURLAsset(url: url)
         guard let track = try? await asset.loadTracks(withMediaType: .audio).first,
-              let reader = try? AVAssetReader(asset: asset) else { return false }
+              let reader = try? Guarded.reader(asset: asset) else { return false }
         if from > 0 || to > 0 {
             let s = CMTime(seconds: max(0, from), preferredTimescale: 48_000)
             let e = to > 0 ? CMTime(seconds: to, preferredTimescale: 48_000) : .positiveInfinity
@@ -166,7 +166,7 @@ extension AudioStream {
 /// them first (Transcriber.readableAudioURL, ChainMedia.voiceSource) or says it can't read them.
 enum SoundFile {
     static func open(_ url: URL) -> AVAudioFile? {
-        guard let f = try? AVAudioFile(forReading: url), !stuck.contains(f.fileFormat.streamDescription.pointee.mFormatID) else { return nil }
+        guard let f = try? Guarded.audioFile(forReading: url), !stuck.contains(f.fileFormat.streamDescription.pointee.mFormatID) else { return nil }
         return f
     }
     static func steps(_ url: URL) -> Bool { open(url) != nil }

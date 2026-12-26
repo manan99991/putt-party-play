@@ -35,6 +35,15 @@ object SavedList {
     /** The whole text at once: a phone that dies halfway leaves the old file. */
     fun replace(f: File, text: String): Boolean = runCatching {
         f.parentFile?.mkdirs()
+        // 26 Dec (diary-recover, owner: no saved thing lost on an update): the file as it was stays as .prev1, the one before as
+        // .prev2, whenever it changes (SafeStore.previous reads them back).
+        if (f.exists() && f.length() > 0) {
+            val now = runCatching { f.readText() }.getOrNull()
+            if (now == text) return@runCatching
+            val p1 = File(f.path + ".prev1"); val p2 = File(f.path + ".prev2")
+            if (p1.exists()) p1.copyTo(p2, overwrite = true)
+            f.copyTo(p1, overwrite = true)
+        }
         val tmp = File(f.parentFile, f.name + ".new")
         tmp.outputStream().use { o -> o.write(text.toByteArray()); o.fd.sync() }
         if (!tmp.renameTo(f)) { f.delete(); check(tmp.renameTo(f)) }

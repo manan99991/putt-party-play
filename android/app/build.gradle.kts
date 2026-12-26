@@ -7,6 +7,9 @@ plugins {
 
 // Set in gradle.properties, so every build (CI, the upload, a developer's own) gets the same; -PhealthTools=false builds without them.
 val healthTools = project.property("healthTools").toString().also { require(it == "true" || it == "false") { "healthTools is true or false" } } == "true"
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
+}
 
 android {
     namespace = "com.handytools.app"
@@ -59,6 +62,8 @@ android {
             listOf("debug", "release").forEach { getByName(it).manifest.srcFile("src/health/AndroidManifest.xml") }
         }
         getByName("test").java.srcDirs("src/${set}Test/java"); getByName("androidTest").java.srcDirs("src/${set}AndroidTest/java")
+        // Room schemas for MigrationTestHelper (26 Dec: no saved thing lost on an update)
+        getByName("androidTest") { assets.srcDirs("$projectDir/schemas") }
     }
     androidResources { noCompress += "tflite" }
 
@@ -91,6 +96,7 @@ dependencies {
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.json:json:20240303")          // the real one, so a saved file can be read back in a plain test
     androidTestImplementation("androidx.test:runner:1.6.2")
+    androidTestImplementation("androidx.room:room-testing:2.6.1")
     androidTestImplementation("androidx.test.ext:junit:1.2.1")
     androidTestImplementation("junit:junit:4.13.2")
     // 14 Dec: the file-opening tests read the screen as a person sees it (every way a file comes in).

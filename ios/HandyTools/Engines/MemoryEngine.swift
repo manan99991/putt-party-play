@@ -39,7 +39,7 @@ enum MemoryEngine {
 
     static func loadCache() -> [Entry] {
         guard let d = try? Data(contentsOf: cacheURL) else { return [] }
-        return (try? JSONDecoder().decode([Entry].self, from: d)) ?? []
+        return (try? SafeList.decode([Entry].self, from: d)) ?? []
     }
 
     static func saveCache(_ entries: [Entry]) {

@@ -45,7 +45,7 @@ object Smaller {
 
     private fun copy(ctx: Context, uri: Uri): File? = runCatching {
         val ext = MediaEngine.displayName(ctx, uri).substringAfterLast('.', "").lowercase().takeIf { it in setOf("mp4", "mov", "m4v", "3gp", "webm", "mkv") } ?: "mp4"
-        File(File(ctx.cacheDir, "video-made").also { it.mkdirs() }, "tenzy-${System.nanoTime()}.$ext").also { f -> ctx.contentResolver.openInputStream(uri)!!.use { i -> f.outputStream().use { i.copyTo(it) } } }
+        File(File(ctx.cacheDir, "video-made").also { it.mkdirs() }, "tenzy-${System.nanoTime()}.$ext").also { f -> (ctx.contentResolver.openInputStream(uri) ?: throw java.io.FileNotFoundException("this file can\'t be opened")).use { i -> f.outputStream().use { i.copyTo(it) } } }
     }.getOrNull()?.takeIf { it.length() > 0L }
 
     /** A JPEG of [src] under [limit] and under the [had] bytes it came in with (0 = not known). */

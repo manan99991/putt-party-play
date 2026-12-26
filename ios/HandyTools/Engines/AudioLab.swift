@@ -92,11 +92,28 @@ enum Pitch {
     private var node: AVAudioSourceNode?
     private var sweep: Task<Void, Never>?
 
+    private var starting = false, turn = 0
+    /// 26 Dec: the audio session and the engine start off the main thread (log: Audio Lab froze the screen).
     func start() {
-        guard !playing else { return }
-        let session = AVAudioSession.sharedInstance()
-        try? session.setCategory(.playback, options: [.mixWithOthers])
-        try? session.setActive(true)
+        guard !playing, !starting else { return }
+        starting = true; let mine = turn
+        Task { @MainActor in
+            await OffPool.run {
+                let session = AVAudioSession.sharedInstance()
+                try? session.setCategory(.playback, options: [.mixWithOthers])
+                try? session.setActive(true)
+            }
+            guard mine == self.turn else { self.starting = false; return }
+            self.build()
+            nonisolated(unsafe) let e = self.engine
+            let ok = await OffPool.run { (try? e.start()) != nil && e.isRunning }
+            self.starting = false
+            if mine != self.turn { e.stop(); return }      // stopped while it was starting
+            self.playing = ok
+        }
+    }
+    private func build() {
+        if let old = node { engine.detach(old); node = nil }
         let hwRate = engine.outputNode.outputFormat(forBus: 0).sampleRate
         let rate = hwRate > 0 ? hwRate : 44_100   // hardware can report 0 before the route is ready
         let p = params
@@ -124,11 +141,10 @@ enum Pitch {
         engine.attach(n)
         engine.connect(n, to: engine.mainMixerNode, format: fmt)
         node = n
-        try? engine.start()
-        playing = engine.isRunning
     }
 
     func stop() {
+        turn += 1; starting = false
         sweep?.cancel(); sweep = nil
         params.pulse = false
         engine.stop()
@@ -185,7 +201,13 @@ enum Pitch {
         }
     }
     private func begin() {
-        guard MicCheck.open(options: [.defaultToSpeaker, .mixWithOthers]) else { MicCheck.announce(.busy); return }
+        Task { @MainActor in
+            // Off the main thread: activating the session can take seconds while another app lets go of the microphone.
+            guard await OffPool.run({ MicCheck.open(options: [.defaultToSpeaker, .mixWithOthers]) }) else { MicCheck.announce(.busy); return }
+            await self.listen()
+        }
+    }
+    private func listen() async {
         hush = MicCheck.Hush()
         let input = engine.inputNode
         let fmt = input.outputFormat(forBus: 0)
@@ -197,7 +219,9 @@ enum Pitch {
             let r = Pitch.detect(samples, sampleRate: rate), top = MicCheck.loudest(buf)
             Task { @MainActor in guard let self else { return }; if self.hush.hears(top) { MicCheck.announce(.silent) }; self.publish(r) }
         }
-        do { try engine.start() } catch { input.removeTap(onBus: 0); MicCheck.announce(MicCheck.diagnose()) }
+        nonisolated(unsafe) let e = engine
+        let ok = await OffPool.run { (try? e.start()) != nil }
+        if !ok { input.removeTap(onBus: 0); MicCheck.announce(MicCheck.diagnose()) }
     }
     private var hush = MicCheck.Hush()
     private func publish(_ r: (hz: Double, clarity: Double)?) {

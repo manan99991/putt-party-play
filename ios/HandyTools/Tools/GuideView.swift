@@ -20,7 +20,18 @@ struct GuideView: View {
     @StateObject private var receipts = ManyReceipts()
     private var isPhotos: Bool { isPhoto && given.count > 1 }
 
-    enum Stop: Hashable { case goal(String), tool(String), chain(String), voices, open, converted(String), receipts, sheets }
+    enum Stop: Hashable { case goal(String), tool(String), chain(String), voices, open, converted(String), receipts, sheets, everything, word }
+    /// What it is: the type at once, the subject about a second later, and what the person says it is.
+    @StateObject private var eyes = GivenEyes()
+    @State private var choosing = false
+    /// The box "Something else? Tell me", and what it answered.
+    @State private var wish = ""
+    @State private var wishing = false
+    @State private var wakeBox = 0
+    @State private var answered: Wish?
+    /// Steps put together from what was said ("make it a PDF and lock it"), run on this file.
+    @State private var planned: Chain?
+    private var what: WhatIsIt.Answer { eyes.answer(given) }
 
     /// Several different files handed over at once (a share, a drop): one page for all of them.
     private var isMany: Bool { given.files.count > 1 && given.count == 1 && !given.alike }
@@ -83,20 +94,17 @@ struct GuideView: View {
         return Set(Launch.args[i + 1].split(separator: ",").map(String.init))
     }()
 
-    private var guess: Guide.Guess? { clues.flatMap { Guide.guess($0, kind: kind) } }
-    private var suggested: Guide.Option? {
-        guard let g = guess else { return nil }
-        return Guide.pick(g, from: options(g.goal))
-    }
 
     var body: some View {
         NavigationStack(path: $path) {
-            Group { if given.fault != nil { broken } else if kind == .video { videoStart } else { start } }
+            Group { if given.fault != nil { broken } else if isMany { start } else { thePage } }
                 .navigationDestination(for: Stop.self) { stop in destination(stop) }
                 .navigationDestination(for: String.self) { id in ToolDestination(id: id) }
         }
         .asksBeforeLeaving(receipts.unsaved, change: receipts.entries.count, with: leaving)
         .interactiveDismissDisabled(!path.isEmpty || receipts.unsaved)
+        .task { if given.fault == nil, !isMany, !Self.skip.contains("task") { await eyes.look(given) } }
+        .sheet(isPresented: $choosing) { KindPicker(now: what.sure ? what.subject : nil) { eyes.told = $0 } }
         .task {
             Diagnostics.shared.crumb("Guide: \(given.label)")
             guard !Self.skip.contains("task") else { return }
@@ -117,50 +125,221 @@ struct GuideView: View {
             // One photo with two receipts on it: offered as two, like two photos would be.
             if !isPhotos, DataGrab.unreadableReceipt(c.text) { receipts.start([given.payload], single: true) }       // it can't be read: its page keeps the photo and takes what's typed
             else if !isPhotos, c.text.lowercased().components(separatedBy: "total").count > 2, DataGrab.looksLikeReceipt(c.text) { receipts.start([given.payload], single: true) }
-            if let s = suggested { previews.make([s], kind: kind) }
         }
     }
 
-    // MARK: step 1 — what would you like to do?
+    // MARK: the page — what it is, Open, the jobs that fit, anything else, all tools
 
-    @StateObject private var leaving = LeaveGuard()
-    /// The first five jobs show; the rest sit behind "More options" so the page stays one clean screen.
-    @State private var showAllGoals = false
-    /// A recording this phone can't play: why, and what to do.
+    /// The jobs for exactly this thing, best first. Worked out when what it is changes, not on every redraw.
+    private var jobs: [(id: String, title: String)] {
+        let a = what; if let k = memo.jobs, k.0 == a { return k.1 }
+        return memo.keep(jobs: PageJobs.list(a, given.payload, mine: mine), for: a)
+    }
+    private func option(_ id: String) -> Guide.Option? { PageJobs.option(id, given.payload, mine: mine) }
+    private func start(_ id: String) {
+        Diagnostics.shared.crumb("Page: chose \(id)")
+        if id == "word" { path.append(.word) } else if let o = option(id) { open(o) }
+    }
+    /// A recording this phone can't play: why, and what to do (from tenzy-upgrades-21dec).
     @State private var mute: String?
-    private static let firstRows = 5
 
-    private var start: some View {
-        // Tenzy's guess goes to the top of the list, so the likely job is the first row.
-        let ordered = goals.sorted { a, b in a.goal == guess?.goal && b.goal != guess?.goal }
-        let shown = showAllGoals || isPhotos || Self.skip.contains("allgoals") ? ordered : Array(ordered.prefix(Self.firstRows))
-        return ScrollView {
-            VStack(alignment: .leading, spacing: HandySpacing.s16) {
-                if !Self.skip.contains("header") { fileCard }
+    private var thePage: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: HandySpacing.s12) {
+                WhatItIsCard(thumb: kind == .video ? poster : previews.thumbs.first, symbol: HeldFacts.symbol(given.payload).0, tint: HeldFacts.symbol(given.payload).1, answer: what, looking: eyes.seen == nil && isPhoto && !isPhotos,
+                             together: togetherLine, name: ownName, line: cardLine.text, strong: cardLine.strong, extra: given.files.count > 1 ? given.files.count - 1 : given.count - 1, plays: kind == .video,
+                             onOpen: { path.append(.open) }, pick: { eyes.told = $0 }, other: { choosing = true })
+                    .accessibilityIdentifier(kind == .video ? "video-header" : "guide-file")
                 leftOutLine
+                if isPhotos { if receipts.unread > 0, receipts.count == 0, !receipts.reading { receiptsRow } else { leadRow } } else if receipts.count > 1 || receipts.entries.contains(where: { $0.block == DataGrab.typeIt }) { receiptsRow }     // the job that fits what was brought stands first, above Open
                 if let mute { Label(L(mute), systemImage: "exclamationmark.triangle.fill").font(HandyFont.body).foregroundStyle(HandyColor.amber).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("file-mute") }
-                Text(L("What would you like to do?")).font(HandyFont.title).padding(.top, 4)
-                if isPhotos || receipts.count > 1 || receipts.entries.contains(where: { $0.block == DataGrab.typeIt }), !Self.skip.contains("receipts") { receiptsRow }     // the job that fits what was brought stands first, above Open
-                openRow
-                if isMany { manyRows }
-                else if Self.skip.contains("suggest") { EmptyView() }
-                else if let s = suggested, let g = guess, !receipts.reading, receipts.count == 0 || g.goal != "together" { suggestion(s, why: g.why, goal: g.goal) }
-                else if isPhoto && clues == nil { ToolProgressBar(label: "Looking at your photo…", showsTime: false) }
-                if !Self.skip.contains("grid"), !isMany {
-                    VStack(spacing: HandySpacing.s12) {
-                        ForEach(shown, id: \.goal) { g in
-                            let goal = Guide.goal(g.goal, count: given.count)
-                            Button { Diagnostics.shared.crumb("Guide: chose \(g.goal)"); path.append(.goal(g.goal)) } label: {
-                                ActionRow(icon: goal.icon, tint: Guide.tint(g.goal), title: L(goal.title), line: L(goal.line))
-                            }
-                            .buttonStyle(.plain).accessibilityIdentifier("goal-\(g.goal)")
-                        }
+                compactOpen
+                if let f = found { FoundRow(found: f, text: eyes.seen?.text ?? "") }
+                jobGrid
+                TellMeBox(words: $wish, busy: wishing, wake: wakeBox) { askForIt() }
+                if let w = answered { wishAnswer(w) }
+                Button { path.append(.everything) } label: {
+                    HStack { Image(systemName: "square.grid.2x2.fill").foregroundStyle(HandyColor.accent).accessibilityHidden(true); Text(L(allTitle)).font(PageFont.strong).foregroundStyle(HandyColor.textPrimary); Spacer(); Image(systemName: "chevron.right").font(.nunito(size: 13, weight: .semibold)).foregroundStyle(HandyColor.textSecondary).accessibilityHidden(true) }
+                        .padding(.horizontal, 14).frame(minHeight: 50).background(HandyColor.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous)).overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(HandyColor.border, lineWidth: 1)).contentShape(Rectangle())
+                }.buttonStyle(.plain).accessibilityIdentifier("all-tools")
+            }
+            .padding(.horizontal, HandySpacing.gutter).padding(.vertical, HandySpacing.s8)
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .background(Ground())
+        .navigationTitle(L("What now?")).navigationBarTitleDisplayMode(.inline)
+        .toolbar { ToolbarItem(placement: .cancellationAction) { Button(L("Close")) { leaving.leave { dismiss() } } } }
+        .task { await videoLook() }
+    }
+    private var compactOpen: some View {
+        Button { Diagnostics.shared.crumb("Guide: Open"); path.append(.open) } label: {
+            HStack(spacing: 10) {
+                Image(systemName: kind == .video || kind == .audio ? "play.fill" : "eye.fill").font(.nunito(size: 17, weight: .bold)).foregroundStyle(Color(hex: 0x2563EB)).frame(width: 36, height: 36).background(Color(hex: 0x2563EB).opacity(0.14), in: RoundedRectangle(cornerRadius: 11, style: .continuous)).accessibilityHidden(true)
+                Text(L("Open")).font(PageFont.strong).foregroundStyle(HandyColor.textPrimary)
+                if !textSize.isAccessibilitySize { Text(L(FileLanding.openLine(given))).font(PageFont.small).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true) }
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right").font(.nunito(size: 13, weight: .semibold)).foregroundStyle(HandyColor.textSecondary).accessibilityHidden(true)
+            }
+            .padding(.horizontal, 10).frame(minHeight: 54).background(HandyColor.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous)).overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(HandyColor.border, lineWidth: 1)).contentShape(Rectangle())
+        }.buttonStyle(.plain).accessibilityIdentifier("file-open")
+    }
+    @Environment(\.dynamicTypeSize) private var textSize
+    @State private var gridWidth = 0.0
+    private var jobGrid: some View {
+        // What the first row for several photos already does isn't offered again below it.
+        let list = jobs.filter { !isPhotos || $0.id != (allReceipts ? "chain-receipt-run" : "tool-collage") }, names = list.map { jobTitle($0) }
+        let half = zip(list, names).map { j, n in PageFont.half(n, pro: j.id.hasPrefix("tool-") && ProMark.shows(String(j.id.dropFirst(5))), width: gridWidth == 0 ? 360 : gridWidth, size: textSize) }
+        return VStack(spacing: 8) {
+            ForEach(PageFont.rows(half), id: \.self) { row in
+                HStack(spacing: 8) {
+                    ForEach(row, id: \.self) { i in tile(list[i], names[i], first: i == 0) }
+                    // One that fits half but has no partner keeps its half.
+                    if row.count == 1, half[row[0]] { Color.clear.frame(maxWidth: .infinity, maxHeight: 1) }
+                }
+                .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .background(GeometryReader { g in Color.clear.onAppear { gridWidth = g.size.width }.onChange(of: g.size.width) { _, w in gridWidth = w } })
+        .animation(.easeOut(duration: 0.2), value: list.map(\.id))
+    }
+    /// Exactly one job is lit, and only when it's sure what this is (or the person said so). With several photos that is the row above.
+    private func tile(_ j: (id: String, title: String), _ name: String, first: Bool) -> some View {
+        let o = option(j.id), look = o.map { OptionLook.of($0, kind: kind) } ?? ("doc.richtext.fill", Color(hex: 0x2563EB))
+        return Button { start(j.id) } label: { JobTile(title: name, icon: look.0, tint: look.1, tool: j.id.hasPrefix("tool-") ? String(j.id.dropFirst(5)) : nil, first: first && what.sure && !isPhotos) }
+            .buttonStyle(.plain).accessibilityIdentifier("job-\(j.id)")
+    }
+    /// "Make it smaller: 15 MB": the size it has now, where that's what the job is about.
+    private func jobTitle(_ j: (id: String, title: String)) -> String {
+        if j.id == "tool-fitit", let b = facts?.bytes, b > 5_000_000 { return LF("Make it smaller: %@", SizeTarget.format(b).replacingOccurrences(of: " ", with: "\u{00A0}")) }
+        return L(j.title)
+    }
+    /// A day, a place or a number in a message, to act on at once. Nothing from a message with scam signs.
+    private var found: FoundInWords? {
+        guard let s = eyes.seen, s.answer.subject != .scamLike, given.payload.kind == .text || what.sure && [.chat, .email].contains(what.subject) else { return nil }
+        if memo.found == nil { memo.found = FoundInWords.of(s.text) }
+        return memo.found == FoundInWords() ? nil : memo.found
+    }
+
+    // MARK: what the card says
+
+    private var allReceipts: Bool { receipts.count > 0 || receipts.reading && eyes.seen.map { $0.answer.sure && [.receipt, .restaurantBill].contains($0.answer.subject) } == true }
+    private var togetherLine: String? {
+        let n = given.files.count > 1 ? given.files.count : given.count; guard n > 1 else { return nil }
+        guard isPhotos else { return LF(kind == .video ? "%d videos" : kind == .pdf ? "%d PDFs" : kind == .audio ? "%d recordings" : "%d files", n) }
+        return PageJobs.together(n, receipts: receipts.count, reading: receipts.reading, looked: receipts.lookedAt, twice: receipts.twice, answer: eyes.seen?.answer, settled: eyes.settled)
+    }
+    /// Something a person uses: the total and the day, how long and how big, how many pages. Never dots per inch, never a camera's file number.
+    private var cardLine: (text: String, strong: Bool) {
+        if let f = eyes.seen?.facts, !f.isEmpty, !isPhotos { return (f.joined(separator: " · "), true) }
+        if kind == .video { return (videoMeta, false) }
+        func size(_ u: URL) -> Int { (try? u.resourceValues(forKeys: [.fileSizeKey]))?.fileSize ?? 0 }
+        var bytes = 0
+        if given.files.count > 1 { for u in given.files { bytes += size(u) } } else if let u = given.source { bytes = size(u) } else if case .file(let d, _) = given.payload { bytes = d.count }
+        var out: [String] = []
+        if case .text(let t) = given.payload { let n = t.split(whereSeparator: { $0.isWhitespace }).count; return (LF(n == 1 ? "%d word" : "%d words", n), false) }
+        if let n = eyes.seen?.pages, n > 0 { out.append(LF(n == 1 ? "%d page" : "%d pages", n)) }
+        if kind == .audio, let s = eyes.seen?.seconds, s > 0 { out.append(LengthWords.of(s)) }
+        if bytes > 0 { out.append(SizeTarget.format(bytes)) }
+        return (out.joined(separator: " · "), false)
+    }
+    /// A name a person gave ("Lease.pdf"), short enough to stand whole. Not a photo's or a video's: those are the camera's.
+    private var ownName: String? {
+        guard ![.image, .photoFile, .video].contains(kind), given.count == 1, given.files.count < 2, let n = given.name, n.count <= 30, n.range(of: #"\d{5}|[0-9A-Fa-f]{8}|^(?:sample|IMG|DSC|temp)"#, options: .regularExpression) == nil else { return nil }
+        return n
+    }
+
+    /// Several photos: one row that never jumps. It looks, counting up; then it reads the receipts, or puts the photos together when there are none.
+    private var leadRow: some View {
+        let n = given.count, looked = receipts.lookedAt, any = allReceipts
+        let busy = receipts.reading || eyes.seen == nil && receipts.count == 0
+        return Button {
+            Diagnostics.shared.crumb(any ? "Guide: receipts" : "Guide: together")
+            if any { path.append(.receipts) } else if let o = option("tool-collage") { open(o) }
+        } label: {
+            LeadRow(icon: any ? "receipt" : busy ? "sparkle.magnifyingglass" : "square.grid.2x2.fill", tint: Color(hex: 0x10B981),
+                    title: any ? busy ? L("Read the receipts") : receipts.count == 1 ? L("Read 1 receipt") : LF("Read %d receipts", receipts.count) : busy ? LF("Looking at %d photos", n) : L("Make a collage"),
+                    line: busy || any && looked < n ? LF("Looked at %1$d of %2$d", looked, n) : any ? L("Into your expenses or Excel") : LF("All %d in one picture", n),
+                    lit: any, progress: busy ? receipts.progress : nil)
+        }.buttonStyle(.plain).allowsHitTesting(any || !busy).accessibilityIdentifier(any ? "receipts-read" : busy ? "receipts-looking" : "lead-together")
+    }
+
+    private var allTitle: String {
+        switch kind { case .image, .photoFile: return "All tools for photos"; case .video: return "All tools for videos"; case .audio: return "All tools for recordings"; case .pdf: return "All tools for PDFs"; case .text: return "All tools for words"; case .file: return "All tools for files" }
+    }
+    private var videoMeta: String {
+        facts.map { f in [LengthWords.of(f.seconds), SizeTarget.format(f.bytes)].joined(separator: " · ") } ?? (given.needsConvert ? FileReaders.legacyVideoName(videoURL?.pathExtension.lowercased() ?? "") : "")
+    }
+
+    // MARK: "Something else? Tell me"
+
+    private func askForIt() {
+        let q = wish.trimmingCharacters(in: .whitespacesAndNewlines); guard !q.isEmpty, !wishing else { return }
+        wishing = true; answered = nil
+        let a = what, can = PageJobs.all(a, given.payload, mine: mine)
+        Task {
+            let w = await OffPool.run { Wish.read(q, file: a, kind: given.payload.kind, offered: can) }
+            wishing = false
+            Diagnostics.shared.crumb("Page: asked, \(w.want.rawValue)")
+            switch w.want {
+            case .do where w.plan != nil && w.cannot.isEmpty: planned = w.plan; if let p = w.plan { path.append(.chain(p.id)) }
+            case .open where w.jobs.isEmpty: path.append(.open)
+            case .do where w.sure && w.cannot.isEmpty && w.jobs.count == 1: start(w.jobs[0])
+            default: withAnimation { answered = w }
+            }
+        }
+    }
+    /// Never a dead end: what can't be done is said plainly, then the closest jobs, one tap each.
+    private func wishAnswer(_ w: Wish) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(w.answer ?? L(!w.cannot.isEmpty ? "Tenzy can't do that. The closest it can do:" : w.want == .build ? "To keep a helper for this, build it. Or do it now:" : w.want == .unclear || w.jobs.isEmpty ? "Not sure what you mean. Maybe one of these, or tell me more." : "Which one do you mean?"))
+                .font(w.answer == nil ? PageFont.small : PageFont.title).foregroundStyle(w.answer == nil ? HandyColor.textSecondary : HandyColor.textPrimary).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("tell-me-answer")
+            ForEach(w.jobs.prefix(w.want == .unclear ? 2 : 3), id: \.self) { id in
+                let o = option(id), look = o.map { OptionLook.of($0, kind: kind) } ?? ("doc.richtext.fill", Color(hex: 0x2563EB)), t = id == "word" ? "Turn into Word" : WhatIsItJobs.title(id, what)
+                Button { start(id) } label: { JobTile(title: t.isEmpty ? (o.map { Guide.title($0, count: given.count, kind: kind) } ?? "") : L(t), icon: look.0, tint: look.1, tool: id.hasPrefix("tool-") ? String(id.dropFirst(5)) : nil) }
+                    .buttonStyle(.plain).accessibilityIdentifier("wish-\(id)")
+            }
+            if w.want == .unclear { Button { withAnimation { answered = nil }; wakeBox += 1 } label: { Label(L("Tell me more"), systemImage: "text.bubble").frame(maxWidth: .infinity) }.secondaryButton().accessibilityIdentifier("wish-more") }
+            if w.want == .build { Button { BuildThis.words = wish; dismiss(); NotificationCenter.default.post(name: .buildThis, object: nil) } label: { Label(L("Build a helper that does this"), systemImage: "wand.and.stars").frame(maxWidth: .infinity) }.secondaryButton().accessibilityIdentifier("wish-build") }
+        }
+        .transition(.opacity)
+    }
+
+    // MARK: all tools for this type
+
+    /// Everything that takes this type, sorted by what it's for: nothing missing, nothing twice.
+    private var everything: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: HandySpacing.s12) {
+                if kind == .video {
+                    ForEach(videoJobs, id: \.goal) { j in
+                        let goal = Guide.videoGoal(j.goal)
+                        Button { pick(j.goal, j.options) } label: { ActionRow(icon: goal.icon, tint: j.goal == "stunning" ? Color(hex: 0xDB2777) : VideoTint.of(j.goal), title: L(goal.title), line: L(goal.line)) }.buttonStyle(.plain).accessibilityIdentifier("goal-\(j.goal)")
                     }
-                    if shown.count < ordered.count {
-                        MoreOptionsButton(count: ordered.count - shown.count) { withAnimation(.easeOut(duration: 0.2)) { showAllGoals = true } }
+                } else {
+                    ForEach(memo.whole ?? memo.keep(whole: Guide.sort(kind: kind, count: given.count, tools: tools, chains: chains, voices: kind == .audio)), id: \.goal) { g in
+                        let goal = Guide.goal(g.goal, count: given.count)
+                        Button { Diagnostics.shared.crumb("Guide: chose \(g.goal)"); path.append(.goal(g.goal)) } label: { ActionRow(icon: goal.icon, tint: Guide.tint(g.goal), title: L(goal.title), line: L(goal.line)) }.buttonStyle(.plain).accessibilityIdentifier("goal-\(g.goal)")
                     }
                 }
-                if !isMany { otherAppRows }
+                otherAppRows
+            }.padding(HandySpacing.gutter)
+        }
+        .background(Ground())
+        .navigationTitle(L(allTitle)).navigationBarTitleDisplayMode(.inline)
+    }
+
+    // MARK: several different files
+
+    @StateObject private var leaving = LeaveGuard()
+
+    private var start: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: HandySpacing.s16) {
+                fileCard
+                leftOutLine
+                Text(L("What would you like to do?")).font(HandyFont.title).padding(.top, 4)
+                openRow
+                manyRows
             }
             .padding(HandySpacing.gutter)
         }
@@ -195,67 +374,20 @@ struct GuideView: View {
 
     @State private var facts: VideoFacts?
     @State private var poster: UIImage?
-    @State private var showAllVideoJobs = false
     private var videoURL: URL? { if case .video(let u) = given.payload { return u }; return nil }
     private var hint: (goal: String, why: String)? { facts.map { Guide.videoHint(bytes: $0.bytes, seconds: $0.seconds, tall: $0.isTall) } }
 
-    private var videoStart: some View {
-        // The wow job first, then the job Tenzy thinks fits this clip, then the rest.
-        let jobs = videoJobs.sorted { a, b in
-            func rank(_ g: String) -> Int { g == "stunning" ? 0 : g == hint?.goal ? 1 : 2 }
-            return rank(a.goal) < rank(b.goal)
-        }
-        let shown = showAllVideoJobs ? jobs : Array(jobs.prefix(Self.firstRows))
-        return ScrollView {
-            VStack(alignment: .leading, spacing: HandySpacing.s16) {
-                videoCard
-                leftOutLine
-                Text(L("What would you like to do?")).font(HandyFont.title).padding(.top, 4)
-                openRow
-                VStack(spacing: HandySpacing.s12) {
-                    ForEach(shown, id: \.goal) { j in
-                        let goal = Guide.videoGoal(j.goal)
-                        Button { pick(j.goal, j.options) } label: {
-                            ActionRow(icon: goal.icon, tint: j.goal == "stunning" ? Color(hex: 0xDB2777) : VideoTint.of(j.goal),
-                                      title: L(goal.title), line: L(goal.line), best: hint?.goal == j.goal ? L(hint?.why ?? "") : nil)
-                        }
-                        .buttonStyle(.plain).accessibilityIdentifier("goal-\(j.goal)")
-                    }
-                }
-                if shown.count < jobs.count {
-                    MoreOptionsButton(count: jobs.count - shown.count) { withAnimation(.easeOut(duration: 0.2)) { showAllVideoJobs = true } }
-                }
-                otherAppRows
-            }
-            .padding(.horizontal, HandySpacing.gutter).padding(.vertical, HandySpacing.s12)
-        }
-        .background(Ground())
-        .navigationTitle(L("Your video")).navigationBarTitleDisplayMode(.inline)
-        .toolbar { ToolbarItem(placement: .cancellationAction) { Button(L("Close")) { leaving.leave { dismiss() } } } }
-        .task {
-            guard let u = videoURL, !given.needsConvert else { return }
-            facts = await VideoFacts.read(u)
-            let gen = AVAssetImageGenerator(asset: AVURLAsset(url: u)); gen.appliesPreferredTrackTransform = true; gen.maximumSize = CGSize(width: 240, height: 240)
-            if let cg = try? await gen.image(at: CMTime(seconds: min(1, max(0, (facts?.seconds ?? 0) / 3)), preferredTimescale: 600)).image { poster = UIImage(cgImage: cg) }
-        }
+    private func videoLook() async {
+        guard let u = videoURL, !given.needsConvert, facts == nil else { return }
+        facts = await VideoFacts.read(u)
+        let gen = AVAssetImageGenerator(asset: AVURLAsset(url: u)); gen.appliesPreferredTrackTransform = true; gen.maximumSize = CGSize(width: 240, height: 240)
+        if let cg = try? await gen.image(at: CMTime(seconds: min(1, max(0, (facts?.seconds ?? 0) / 3)), preferredTimescale: 600)).image { poster = UIImage(cgImage: cg) }
     }
 
     /// One job with a single way goes straight there; several show the ways (step 2).
     private func pick(_ goal: String, _ options: [Guide.Option]) {
         Diagnostics.shared.crumb("Guide: chose video \(goal)")
         if options.count == 1, let o = options.first { open(o) } else { path.append(.goal(goal)) }
-    }
-
-    /// The video itself: a frame to tap and watch, its name, how long and big it is.
-    private var videoCard: some View {
-        let meta = facts.map { f in
-            [VideoFacts.clock(f.seconds), SizeTarget.format(f.bytes), L(f.isTall ? "Tall" : f.size.width > f.size.height ? "Sideways" : "Square"), f.hasSound ? nil : L("No sound")]
-                .compactMap { $0 }.joined(separator: " · ")
-        } ?? (given.needsConvert ? FileReaders.legacyVideoName(videoURL?.pathExtension.lowercased() ?? "") : L("Tap the picture to watch it"))
-        return HeldFileCard(thumb: poster, symbol: "film.fill", tint: Color(hex: 0x0EA5E9), title: given.name ?? L("Your video"), meta: meta, plays: true) {
-            path.append(.open)
-        }
-        .accessibilityIdentifier("video-header")
     }
 
     /// The thing that was handed over: its picture, its name, its size and type. Tap it to read, play or scroll the
@@ -270,19 +402,6 @@ struct GuideView: View {
         .accessibilityIdentifier(canOpen ? "guide-just-open" : "guide-file")
     }
 
-    /// Tenzy's best guess, one tap from the result: a row like the rest, with why it fits and a preview when there is one.
-    private func suggestion(_ o: Guide.Option, why: String, goal: String) -> some View {
-        let g = Guide.goal(goal, count: given.count)
-        return Button { open(o) } label: {
-            ActionRow(icon: g.icon, tint: Guide.tint(goal), preview: Self.skip.contains("preview") ? nil : previews.image(o),
-                      title: Guide.title(o, count: given.count, kind: kind), line: previews.snippet(o).map { "\u{201C}\($0)\u{201D}" } ?? L(Guide.gets(o, kind: kind)),
-                      best: L(why))
-        }
-        .buttonStyle(.plain)
-        .accessibilityIdentifier("guide-suggested")
-        .accessibilityHint(L("Opens it straight away"))
-    }
-
     // MARK: step 2 — how?
 
     @ViewBuilder private func destination(_ stop: Stop) -> some View {
@@ -290,12 +409,14 @@ struct GuideView: View {
         case .goal(let g): GoalScreen(goal: kind == .video ? Guide.videoGoal(g) : Guide.goal(g, count: given.count), options: options(g), kind: kind, count: given.count, previews: previews, open: open)
         case .tool(let id): ToolDestination(id: id)
         case .chain(let id):
-            if let c = chains.first(where: { $0.id == id }) {
+            if let c = ([planned].compactMap { $0 } + chains + OwnFlows.all + ChainTemplates.all).first(where: { $0.id == id }) {
                 if given.count > 1, isPhoto { ChainRunView(chain: c, initialMany: given.all) } else { ChainRunView(chain: c, initial: given.payload, initialRest: given.rest) }
             }
         case .voices: VoicePickerView(payload: given.payload)
-        case .receipts: ManyReceiptsView(model: receipts) { path.append(.sheets) }
+        case .receipts: ManyReceiptsView(model: receipts) { path.append(.sheets) }.onAppear { receipts.goOn() }
         case .sheets: SheetsView()
+        case .everything: everything
+        case .word: MakeWordView(payload: given.payload, name: given.name)
         case .open: OpenedFileView(urls: FileLanding.openURLs(given))
         case .converted(let id):
             // An old video: the tool works on the MP4 copy, made first (progress and time left), then the tool opens.
@@ -325,9 +446,20 @@ struct GuideView: View {
         switch o {
         case .tool(let id):
             if id == "video", path.last == .goal("cut") { VideoView.startMode = 1 }
-            ToolHandoff.shared.put(given.payload, for: id, others: given.more)
-            ToolHandoff.shared.putRest(given.rest, for: id)
-            path.append(.tool(id))
+            if ToolHandoff.suits(id, given.payload) {
+                ToolHandoff.shared.put(given.payload, for: id, others: given.more)
+                ToolHandoff.shared.putRest(given.rest, for: id)
+                path.append(.tool(id))
+            } else {
+                // A tool made for PDFs gets a photo as a one-page PDF; a tool that reads pictures gets a PDF's first page.
+                wishing = true
+                Task { 
+                    let all = await ToolHandoff.suited(id, given.payload)
+                    wishing = false
+                    ToolHandoff.shared.put(all.first ?? given.payload, for: id, others: all.dropFirst().compactMap { ToolHandoff.image($0) })
+                    path.append(.tool(id))
+                }
+            }
         case .chain(let c): path.append(.chain(c.id))
         case .voices: path.append(.voices)
         }
@@ -366,7 +498,7 @@ struct GuideView: View {
                 ActionRow(icon: "receipt", tint: Color(hex: 0x10B981), preview: receipts.entries.first.flatMap { receipts.thumbs[$0.id] },
                           title: n == 1 ? L("Read 1 receipt") : String(format: L("Read %d receipts"), n),
                           line: L("Into your expenses or Excel"),
-                          best: receipts.reading ? L("Still looking…") : some ? String(format: L("%1$d of %2$d photos are receipts"), n, given.count) : L("These are receipts"))
+                          best: receipts.reading ? L("Still looking…") : some ? String(format: L("%1$d of %2$d photos look like receipts"), n, given.count) : L("These look like receipts"))
             }.buttonStyle(.plain).accessibilityIdentifier("receipts-read")
         } else if receipts.reading {
             ToolProgressBar(value: receipts.progress, label: L("Looking for receipts…"), showsTime: false).accessibilityIdentifier("receipts-looking")
@@ -723,6 +855,11 @@ final class GuideMemo: ObservableObject {
     var chains: [Chain]?
     var goals: [(goal: String, options: [Guide.Option])]?
     var videoJobs: [(goal: String, options: [Guide.Option])]?
+    var whole: [(goal: String, options: [Guide.Option])]?
+    var jobs: (WhatIsIt.Answer, [(id: String, title: String)])?
+    var found: FoundInWords?
+    func keep(jobs j: [(id: String, title: String)], for a: WhatIsIt.Answer) -> [(id: String, title: String)] { jobs = (a, j); return j }
+    func keep(whole w: [(goal: String, options: [Guide.Option])]) -> [(goal: String, options: [Guide.Option])] { whole = w; return w }
     func keep(chains c: [Chain]) -> [Chain] { chains = c; return c }
     func keep(goals g: [(goal: String, options: [Guide.Option])]) -> [(goal: String, options: [Guide.Option])] { goals = g; return g }
     func keep(videoJobs v: [(goal: String, options: [Guide.Option])]) -> [(goal: String, options: [Guide.Option])] { videoJobs = v; return v }

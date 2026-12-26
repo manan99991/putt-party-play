@@ -9,7 +9,7 @@ struct ScanInsight: View {
     let original: UIImage?
 
     private var info: (pages: Int, words: Int, sample: String?, kind: String?) {
-        let doc = PDFDocument(data: pdf)
+        let doc = Guarded.pdf(data: pdf)
         let text = doc?.string ?? ""
         let words = text.split(whereSeparator: { !$0.isLetter && !$0.isNumber }).map(String.init)
         // A distinctive word to try: the longest common-looking word that appears more than once.
@@ -24,7 +24,7 @@ struct ScanInsight: View {
     var body: some View {
         let i = info
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
-            if let original, let first = PDFDocument(data: pdf)?.page(at: 0) {
+            if let original, let first = Guarded.pdf(data: pdf)?.page(at: 0) {
                 HStack(spacing: HandySpacing.s8) {
                     pane(original, L("Your photo"))
                     Image(systemName: "arrow.right").foregroundStyle(HandyColor.textSecondary)

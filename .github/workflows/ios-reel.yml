@@ -1,0 +1,55 @@
+name: iOS reel engine
+# Beat Reel / trailer rebuild (25 Dec): compiles the branch on a GitHub Mac (never the Mac mini) and runs the reel and
+# trailer tests, then publishes the sample frames and DIAG lines to ci-logs so they can be looked at.
+on:
+  push:
+    branches: [tenzy-reel-ios]
+    paths: ['ios/**', '.github/workflows/ios-reel.yml']
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: ios-reel, cancel-in-progress: true }
+jobs:
+  reel:
+    runs-on: xcode-27
+    timeout-minutes: 150
+    defaults: { run: { working-directory: ios } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - run: echo "DEVELOPER_DIR=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer" >> "$GITHUB_ENV"
+      - run: xcodebuild -downloadComponent MetalToolchain || true
+      - run: bash "$GITHUB_WORKSPACE/.github/tools/xcodegen.sh" generate && xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj -scheme HandyTools
+      - name: Build
+        # Lesson 21: the step shell is bash -e; a grep that finds no errors must not end the step.
+        run: |
+          set +e
+          xcodebuild build-for-testing -project HandyTools.xcodeproj -scheme HandyTools -destination 'generic/platform=iOS Simulator' -derivedDataPath DD \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO -skipPackagePluginValidation -skipMacroValidation -IDEBuildingContinueBuildingAfterErrors=YES > build.log 2>&1 || true
+          python3 ../.github/tools/compile-errors.py build.log || true
+          grep -E "error:" build.log | sed 's#/Users/runner/work/[^/]*/[^/]*/##' | sort -u | head -60
+          tail -5 build.log
+          grep -q "TEST BUILD SUCCEEDED" build.log
+      - name: Test
+        env: { DEVICE: iPhone }
+        run: |
+          set +e
+          UDID=$(xcrun simctl list devices available -j | python3 -c '
+          import json,sys
+          d=json.load(sys.stdin)["devices"]
+          c=[x for k,v in d.items() if "iOS" in k for x in v if x["name"].startswith("iPhone") and "Fold" not in x["name"]]
+          pref=lambda n:0 if n in ("iPhone 18 Pro","iPhone 17 Pro","iPhone 16 Pro") else 1
+          c.sort(key=lambda x:(pref(x["name"]), x["name"]))
+          print(c[0]["udid"] if c else "")')
+          xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b
+          ONLY="-only-testing:HandyToolsTests/ReelEngineTests -only-testing:HandyToolsTests/BeatReelTests -only-testing:HandyToolsTests/TrailerTests -only-testing:HandyToolsTests/WowShowTests"
+          xcodebuild test-without-building -xctestrun "$(ls DD/Build/Products/*.xctestrun | head -1)" -destination "id=$UDID" $ONLY \
+            -resultBundlePath TestResults.xcresult 2>&1 | tee test.log | grep -E "error:|Test Case .*(passed|failed|skipped)|Executed .* test|TEST (EXECUTE )?(SUCCEEDED|FAILED)|DIAG\||REEL\|"
+          grep -A12 "DIAG|" test.log | head -80
+          mkdir -p shots && xcrun xcresulttool export attachments --path TestResults.xcresult --output-path shots >/dev/null 2>&1
+          cp test.log shots/ 2>/dev/null
+          ls shots | head -100
+          grep -qE "TEST (EXECUTE )?SUCCEEDED" test.log
+      - name: Publish frames
+        if: always()
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: '[ -d shots ] && bash ../.github/publish-log.sh "reel-frames-${{ github.run_number }}" shots || true'

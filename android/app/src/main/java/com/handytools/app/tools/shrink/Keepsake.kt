@@ -161,7 +161,7 @@ object Keepsake {
         // Most films start their sound a few hundredths before zero (what the encoder needs to get going): that's sound too.
         val from = x.sampleTime.coerceAtLeast(0); var to = from; val end = com.handytools.app.tools.power.Hidden.of(ctx, u)?.us ?: Long.MAX_VALUE; while (x.sampleTrackIndex >= 0 && x.sampleTime < end) { to = maxOf(to, x.sampleTime); if (!x.advance()) break }; return to - from } catch (_: Exception) { return null } finally { x.release() } }
     /** Whether what the phone's gallery now holds is [f], byte for byte. When it isn't, it's taken away again. */
-    fun arrived(ctx: Context, f: File, u: Uri): Boolean { val ok = runCatching { ctx.contentResolver.openInputStream(whole(ctx, u))!!.buffered(1 shl 16).use { a -> f.inputStream().buffered(1 shl 16).use { b -> val p = ByteArray(1 shl 16); val q = ByteArray(1 shl 16)
+    fun arrived(ctx: Context, f: File, u: Uri): Boolean { val ok = runCatching { (ctx.contentResolver.openInputStream(whole(ctx, u)) ?: throw java.io.FileNotFoundException("this file can\'t be opened")).buffered(1 shl 16).use { a -> f.inputStream().buffered(1 shl 16).use { b -> val p = ByteArray(1 shl 16); val q = ByteArray(1 shl 16)
             fun fill(s: java.io.InputStream, z: ByteArray): Int { var n = 0; while (n < z.size) { val k = s.read(z, n, z.size - n); if (k < 0) break; n += k }; return n }
             var same = true; while (same) { val n = fill(a, p); val m = fill(b, q); if (n != m || !p.contentEquals(q)) same = false; if (n < p.size) break }; same } } }.getOrDefault(false)
         if (!ok) { android.util.Log.w("Keepsake", "what was saved isn't what was made"); runCatching { ctx.contentResolver.delete(u, null, null) } }; return ok }

@@ -63,7 +63,7 @@ object PdfCore {
     /** Copies the picked file into the app's cache so it can be read more than once. */
     fun copy(ctx: Context, uri: Uri, ext: String = "pdf"): File? = runCatching {
         val f = File.createTempFile("in_", ".$ext", ctx.cacheDir)
-        ctx.contentResolver.openInputStream(uri)!!.use { i -> f.outputStream().use { i.copyTo(it) } }
+        (ctx.contentResolver.openInputStream(uri) ?: throw java.io.FileNotFoundException("this file can\'t be opened")).use { i -> f.outputStream().use { i.copyTo(it) } }
         f
     }.getOrNull()
 
@@ -203,7 +203,7 @@ fun ResultCard(file: File, mime: String, preview: Bitmap?, line: String, all: Li
     var said by remember(file) { mutableStateOf<String?>(null) }
     val save = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(mime)) { uri ->
         if (uri != null) scope.launch {
-            val ok = withContext(Dispatchers.IO) { runCatching { ctx.contentResolver.openOutputStream(uri)!!.use { o -> file.inputStream().use { it.copyTo(o) } } > 0 }.getOrDefault(false) }
+            val ok = withContext(Dispatchers.IO) { runCatching { (ctx.contentResolver.openOutputStream(uri) ?: throw java.io.FileNotFoundException("this file can\'t be opened")).use { o -> file.inputStream().use { it.copyTo(o) } } > 0 }.getOrDefault(false) }
             if (ok) com.handytools.app.tools.Handed.over()
             said = if (ok) "Saved." else "Couldn't save it there. Try Share instead."
         }

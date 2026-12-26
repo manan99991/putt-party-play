@@ -60,7 +60,7 @@ fun OldMedicinesScreen() {
     var note by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(Unit) { OldMedicines.read(ctx) }          // the notice is on this page too
     val save = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/plain")) { uri ->
-        if (uri != null) note = if (runCatching { ctx.contentResolver.openOutputStream(uri)!!.use { it.write(OldMedicines.text(list).toByteArray()) } }.isSuccess) "Saved." else "Couldn't save it there. Use Share instead."
+        if (uri != null) note = if (runCatching { (ctx.contentResolver.openOutputStream(uri) ?: throw java.io.FileNotFoundException("this file can\'t be opened")).use { it.write(OldMedicines.text(list).toByteArray()) } }.isSuccess) "Saved." else "Couldn't save it there. Use Share instead."
     }
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(HandyTokens.Gutter).testTag("oldmeds-page"),
         verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {

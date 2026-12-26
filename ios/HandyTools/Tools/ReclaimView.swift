@@ -92,7 +92,7 @@ struct ReclaimView: View {
         .sheet(item: $looking) { m in PhotoCompare(made: m) }
         .sheet(item: $comparing) { m in VideoSideBySide(made: m, originalFile: fileMade[m.id]?.item.url, roots: fileRoots) }
         .onAppear {
-            freeNow = ReclaimRun.freeBytes()
+            Task { @MainActor in freeNow = await OffPool.run { ReclaimRun.freeBytes() } }
             if stage == .start, job == nil { resumable = ReclaimRun.unfinished }
         }
         .onDisappear { if stage != .working { job?.cancel() } }

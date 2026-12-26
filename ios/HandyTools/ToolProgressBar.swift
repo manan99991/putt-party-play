@@ -298,7 +298,7 @@ private struct OutputThumb: View {
         }
         if ext == "pdf" {
             // The first page, so a batch of PDFs shows what's in each — not a row of file icons.
-            return await Task.detached { PDFDocument(url: url)?.page(at: 0)?.thumbnail(of: CGSize(width: 600, height: 600), for: .mediaBox) }.value
+            return await Task.detached { Guarded.pdf(url: url)?.page(at: 0)?.thumbnail(of: CGSize(width: 600, height: 600), for: .mediaBox) }.value
         }
         return await Task.detached { () -> UIImage? in
             let gen = AVAssetImageGenerator(asset: AVURLAsset(url: url))

@@ -64,7 +64,7 @@ object CodesEngine {
      * error correction.
      */
     fun qrStyled(text: String, style: String?, correction: String = "M", scanMe: String = "Scan me"): Bitmap? {
-        val st = if (com.handytools.app.tools.builder.TextTidy.QR_STYLES.any { it.first == style }) style!! else "classic"
+        val st = (style?.takeIf { s -> com.handytools.app.tools.builder.TextTidy.QR_STYLES.any { it.first == s } } ?: "classic")
         if (st == "classic") return qr(text, correction = correction)
         val m = qrModules(text, if (st == "dots") (if (correction == "H") "H" else "Q") else correction) ?: return null
         val n = m.size; val cell = 24f; val quiet = 4 * cell

@@ -191,6 +191,6 @@ object WalletStore {
     fun save(ctx: Context, cards: List<Card>) {
         val arr = JSONArray()
         cards.forEach { arr.put(JSONObject().put("name", it.name).put("code", it.code).put("qr", it.qr)) }
-        prefs(ctx).edit().putString("cards", SavedList.keeping(prefs(ctx).getString("cards", null), arr, this::one).toString()).apply()
+        com.handytools.app.data.SafeStore.putPrefs(prefs(ctx), "cards", SavedList.keeping(prefs(ctx).getString("cards", null), arr, this::one).toString())
     }
 }

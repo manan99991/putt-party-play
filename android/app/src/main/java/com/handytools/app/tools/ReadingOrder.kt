@@ -53,7 +53,7 @@ object ReadingOrder {
     /** How crooked the photo is, in degrees: the middle one of the longest lines' own slopes. */
     fun tilt(t: Text): Double = Math.toDegrees(slope(t.textBlocks.flatMap { it.lines }.filter { it.boundingBox != null && it.text.isNotBlank() }))
     private fun slope(lines: List<Text.Line>): Double {
-        val slopes = lines.sortedByDescending { it.boundingBox!!.width() }.take(9).mapNotNull { l -> l.cornerPoints?.takeIf { it.size == 4 }?.let { atan2((it[1].y - it[0].y).toDouble(), (it[1].x - it[0].x).toDouble()) } }.sorted()
+        val slopes = lines.sortedByDescending { (it.boundingBox ?: android.graphics.Rect()).width() }.take(9).mapNotNull { l -> l.cornerPoints?.takeIf { it.size == 4 }?.let { atan2((it[1].y - it[0].y).toDouble(), (it[1].x - it[0].x).toDouble()) } }.sorted()
         return slopes.getOrNull(slopes.size / 2) ?: 0.0
     }
     /** Every line with where it stands, the photo's tilt taken out. */
@@ -61,7 +61,7 @@ object ReadingOrder {
         val lines = t.textBlocks.flatMap { it.lines }.filter { it.boundingBox != null && it.text.isNotBlank() }
         val a = -slope(lines); val c = cos(a).toFloat(); val s = sin(a).toFloat()
         return lines.map { l ->
-            val b = l.boundingBox!!; val q = l.cornerPoints?.takeIf { it.size == 4 }
+            val b = (l.boundingBox ?: android.graphics.Rect()); val q = l.cornerPoints?.takeIf { it.size == 4 }
             if (q == null) Piece(l.text, b.left.toFloat(), b.right.toFloat(), b.exactCenterY(), b.height().toFloat().coerceAtLeast(1f))
             else {
                 val xs = q.map { it.x * c - it.y * s }; val ys = q.map { it.x * s + it.y * c }

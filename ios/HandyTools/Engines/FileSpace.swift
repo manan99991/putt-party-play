@@ -77,8 +77,8 @@ enum FileSpace {
             guard match >= VideoStrength.same.floor else { why = "The copy looked different."; return nil }
             made = dest.appendingPathExtension("mov"); try? FileManager.default.moveItem(at: u, to: made!); note = SmallerVideo.sound == "AAC" ? "Same picture · sound written again" : "Same picture"
         case .pdf:
-            guard let d = try? Data(contentsOf: it.url), let pages = PDFDocument(data: d)?.pageCount,
-                  let small = await SizeTarget.pdf(d, targetBytes: Int(Double(it.bytes) * 0.6)), PDFDocument(data: small)?.pageCount == pages else { why = "That PDF couldn't be made smaller without losing pages."; return nil }
+            guard let d = try? Data(contentsOf: it.url), let pages = Guarded.pdf(data: d)?.pageCount,
+                  let small = await SizeTarget.pdf(d, targetBytes: Int(Double(it.bytes) * 0.6)), Guarded.pdf(data: small)?.pageCount == pages else { why = "That PDF couldn't be made smaller without losing pages."; return nil }
             made = dest.appendingPathExtension("pdf"); try? small.write(to: made!); note = "\(pages) pages, all there"
         case .audio:
             let t = try? await AVURLAsset(url: it.url).loadTracks(withMediaType: .audio).first, f = try? await t?.load(.formatDescriptions).first
