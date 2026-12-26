@@ -34,6 +34,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -218,10 +219,10 @@ fun ParkedScreen() {
                         HandyHaptics.success(ctx)
                     }
                 }
-                if (here == null) {
-                    Spacer(Modifier.size(8.dp))
-                    Text(com.handytools.app.I18n.t("Getting a GPS fix… step outside if it's slow."), color = Handy.palette.textSecondary, fontSize = 13.sp)
-                }
+                // 26 Dec (bug hunt): the line keeps its room once the fix comes (or goes after turning the phone), so the page never jumps.
+                Spacer(Modifier.size(8.dp))
+                Text(com.handytools.app.I18n.t("Getting a GPS fix… step outside if it's slow."), color = if (here == null) Handy.palette.textSecondary else androidx.compose.ui.graphics.Color.Transparent, fontSize = 13.sp,
+                    modifier = if (here != null) Modifier.clearAndSetSemantics { } else Modifier)
             }
         }
         Spacer(Modifier.size(20.dp))

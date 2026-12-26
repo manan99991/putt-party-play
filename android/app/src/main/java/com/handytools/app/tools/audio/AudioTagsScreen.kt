@@ -230,7 +230,7 @@ fun AudioTagsScreen() {
         if (g != null && file == null) file = g.file
         if (g != null && !filled) { title = g.tags.title; artist = g.tags.artist; album = g.tags.album; cover = g.tags.cover; filled = true }
     }
-    val coverBmp = remember(cover) { cover?.let { runCatching { BitmapFactory.decodeByteArray(it, 0, it.size)?.asImageBitmap() }.getOrNull() } }
+    val coverBmp by androidx.compose.runtime.produceState<androidx.compose.ui.graphics.ImageBitmap?>(null, cover) { val c = cover; value = c?.let { withContext(Dispatchers.Default) { runCatching { BitmapFactory.decodeByteArray(it, 0, it.size)?.asImageBitmap() }.getOrNull() } } }
 
     fun save() {
         val f = file ?: return
@@ -270,7 +270,9 @@ fun AudioTagsScreen() {
                                             AudioNamer.Source.EXISTING -> t("It already had a name — kept, with a cover added.")
                                             AudioNamer.Source.DATE -> t("Nothing was said, so it's named from the day it was made.")
                                         })
-                                        HSecondaryButton("New cover") { coverShift++; cover = AudioNamer.cover(title, artist.ifBlank { AudioNamer.dayLine(Date()) }, g.bars, coverShift); job.clear() }
+                                        HSecondaryButton("New cover") { coverShift++; val n = coverShift; val tt = title; val by = artist.ifBlank { AudioNamer.dayLine(Date()) }
+                                            // 26 Dec (bug hunt: 4 s freeze): the cover is painted off the screen's thread.
+                                            scope.launch { val c = withContext(Dispatchers.Default) { AudioNamer.cover(tt, by, g.bars, n) }; if (coverShift == n) { cover = c; job.clear() } } }
                                         HSecondaryButton("Cover from Photos") { photo.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
                                     }
                                 }

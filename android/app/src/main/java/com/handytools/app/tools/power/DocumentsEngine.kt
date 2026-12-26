@@ -94,6 +94,7 @@ internal object DocEngine {
                     }
                 }.getOrNull()
             }
+            if (bmp == null) bmp = com.handytools.app.SafeBitmap.tiff(bytes, maxEdge)   // 26 Dec: TIFF, which the phone's readers don't take
             if (bmp == null) return null
             val rot = try { ExifInterface(java.io.ByteArrayInputStream(bytes)).rotationDegrees } catch (_: Exception) { 0 }
             val scale = maxEdge.toFloat() / maxOf(bmp.width, bmp.height)

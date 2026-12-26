@@ -16,15 +16,41 @@ object DamagedFile {
     const val FILE = "This file is damaged and can't be opened."
     /** It opens, but it stops part of the way: a download that broke off. */ const val CUT = "This file is damaged: part of it is missing. Try another copy of it."
     const val LOCKED = "This PDF is locked with a password."
+    /** 26 Dec (bug hunt): a whole, readable file of a kind this phone has no reader for. Never "damaged": that is only said after a real read fails. */
+    const val PHOTO_KIND = "This phone can't show this kind of photo. Open it in another app, or convert it to JPG there."
+    const val VIDEO_KIND = "This phone can't play this kind of video. Open it in another app, or convert it to MP4 there."
+    const val SOUND_KIND = "This phone can't play this kind of recording. Open it in another app, or convert it to MP3 there."
+    val KINDS = setOf(PHOTO_KIND, VIDEO_KIND, SOUND_KIND)
+
+    /** Kinds the phone's own readers know: one of these that won't read is damaged. Any other kind that won't read is one the phone can't play. */
+    private val PHONE_READS = setOf("image/jpeg", "image/png", "image/gif", "image/webp", "image/bmp", "image/heic", "image/heif", "image/avif",
+        "video/mp4", "video/quicktime", "video/3gpp", "video/webm", "video/x-matroska", "audio/mp4", "audio/mpeg", "audio/aac", "audio/flac",
+        "audio/ogg", "audio/opus", "audio/wav", "audio/x-wav", "audio/amr", "audio/3gpp", "audio/webm", "audio/x-matroska")
+
+    /** What the first bytes say it is (null: they don't say; then a failed read means damaged). */
+    private fun sniffed(ctx: Context, u: Uri): String? = runCatching { ctx.contentResolver.openInputStream(u)?.use { s -> val b = ByteArray(com.handytools.app.tools.power.FileSniff.HEAD); var n = 0
+        while (n < b.size) { val r = s.read(b, n, b.size - n); if (r < 0) break; n += r }; val h = b.copyOf(n)
+        com.handytools.app.tools.power.FileSniff.mime(h) ?: if (com.handytools.app.tools.power.FileSniff.isMp4(h)) "video/mp4" else null } }.getOrNull()
+
+    /** A file that won't read: damaged when the phone reads its kind (or the bytes say nothing), else "this phone can't play this kind". */
+    private fun unread(ctx: Context, u: Uri, mime: String, name: String, damaged: String, kind: String): String {
+        val real = sniffed(ctx, u) ?: return damaged
+        val family = mime.substringBefore('/')
+        if (real.substringBefore('/') != family && !(family == "audio" && real.startsWith("video/"))) return damaged
+        val ext = name.substringAfterLast('.', "").lowercase()
+        if (family == "image" && ext in RAW && real == "image/tiff") return kind      // a camera RAW: a TIFF the phone's reader didn't take
+        return if (real in PHONE_READS) damaged else kind
+    }
+    private val RAW = setOf("dng", "nef", "cr2", "arw", "orf", "rw2", "pef", "srw", "raf", "3fr", "erf", "kdc", "mrw", "nrw", "rwl", "sr2", "srf", "x3f")
     private val ZIPPED = setOf("xlsx", "docx", "pptx", "zip", "epub", "ods", "odt")
 
     /** What is wrong with [u], in words for the page; null when it can be used. */
     fun why(ctx: Context, u: Uri, mime: String, name: String): String? = when {
         mime == "image/svg+xml" -> null
-        mime.startsWith("image/") -> if (com.handytools.app.SafeBitmap.decode(ctx, u, 64) == null) PHOTO else if (DamagedPhoto.looks(ctx, u)) DamagedPhoto.SAY else null
+        mime.startsWith("image/") -> if (com.handytools.app.SafeBitmap.decode(ctx, u, 64) == null) unread(ctx, u, mime, name, PHOTO, PHOTO_KIND) else if (DamagedPhoto.looks(ctx, u)) DamagedPhoto.SAY else null
         mime == "application/pdf" -> pdf(ctx, u) ?: if (endsWhole(ctx, u)) null else CUT
-        mime.startsWith("video/") -> if (com.handytools.app.tools.power.LegacyVideo.looksOld(ctx, u) || plays(ctx, u)) stops(ctx, u, mime) else VIDEO
-        mime.startsWith("audio/") && "mid" !in mime -> if (com.handytools.app.tools.power.LegacyVideo.looksOld(ctx, u) || plays(ctx, u)) stops(ctx, u, mime) else SOUND
+        mime.startsWith("video/") -> if (com.handytools.app.tools.power.LegacyVideo.looksOld(ctx, u) || plays(ctx, u)) stops(ctx, u, mime) else unread(ctx, u, mime, name, VIDEO, VIDEO_KIND)
+        mime.startsWith("audio/") && "mid" !in mime -> if (com.handytools.app.tools.power.LegacyVideo.looksOld(ctx, u) || plays(ctx, u)) stops(ctx, u, mime) else unread(ctx, u, mime, name, SOUND, SOUND_KIND)
         name.substringAfterLast('.', "").lowercase() in ZIPPED -> if (opens(ctx, u)) null else FILE
         else -> null
     }

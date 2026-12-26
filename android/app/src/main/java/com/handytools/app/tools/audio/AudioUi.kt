@@ -129,9 +129,14 @@ class Recorder(private val ctx: Context) {
     private var file: File? = null
     /** The recording as it was when the person left the app: kept, and handed on as if they had tapped Stop. */
     var onLeft: (File) -> Unit = {}
-    fun start(): Boolean {
+    fun start(): Boolean = began(open() ?: return false)
+    /** 26 Dec (bug hunt: 2-4 s freezes): the slow part, opening the microphone, on a background thread; [began] on the screen's. */
+    fun open(): Pair<MediaRecorder, File>? {
         val f = File(File(ctx.cacheDir, "audio-in").apply { mkdirs() }, "rec-${System.currentTimeMillis()}.m4a")
-        val r = runCatching { VoiceAudio.newRecorder(ctx, f).apply { prepare(); start() } }.getOrNull() ?: return false
+        return runCatching { VoiceAudio.newRecorder(ctx, f).apply { prepare(); start() } }.getOrNull()?.let { it to f }
+    }
+    fun began(o: Pair<MediaRecorder, File>): Boolean {
+        val (r, f) = o
         rec = r; file = f; startedAt = System.currentTimeMillis(); recording = true
         com.handytools.app.tools.Mic.using(this) { val kept = stop(); if (kept != null) onLeft(kept) }
         return true
@@ -144,6 +149,14 @@ class Recorder(private val ctx: Context) {
         val ok = runCatching { r.stop() }.isSuccess
         runCatching { r.release() }
         return file?.takeIf { ok && it.length() > 0 }
+    }
+    /** Stop with the microphone let go on a background thread (MediaRecorder.stop can take seconds). */
+    suspend fun stopQuietly(): File? {
+        com.handytools.app.tools.Mic.done(this)
+        val r = rec ?: return null
+        rec = null; recording = false
+        val f = file
+        return kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { val ok = runCatching { r.stop() }.isSuccess; runCatching { r.release() }; f?.takeIf { ok && it.length() > 0 } }
     }
     fun cancel() { com.handytools.app.tools.Mic.done(this); runCatching { rec?.stop() }; runCatching { rec?.release() }; rec = null; recording = false; file?.delete() }
 }
@@ -175,7 +188,15 @@ fun SoundPickCard(line: String, note: String? = null, multiple: Boolean = false,
             if (got.isEmpty()) error = t("Couldn't open that file. Try another one.") else onFiles(got)
         }
     }
-    fun startRec() { if (!recorder.start()) error = t("The microphone is busy. Close other apps that record, then try again.") else HandyHaptics.light(ctx) }
+    fun startRec() {
+        if (busy) return
+        busy = true
+        scope.launch {
+            val o = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { recorder.open() }
+            busy = false
+            if (o == null || !recorder.began(o)) error = t("The microphone is busy. Close other apps that record, then try again.") else HandyHaptics.light(ctx)
+        }
+    }
     val mic = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
         if (ok) startRec() else error = t("Tenzy needs the microphone to record. You can still pick a file.")
     }
@@ -193,9 +214,11 @@ fun SoundPickCard(line: String, note: String? = null, multiple: Boolean = false,
                     com.handytools.app.ui.ThinBar(progress = { recorder.level.coerceIn(0f, 1f) }, Modifier.weight(1f).height(6.dp), color = HandyColors.Accent)
                 }
                 HPrimaryButton("Stop and use it", icon = Icons.Outlined.Stop) {
-                    val f = recorder.stop()
-                    if (f == null) error = t("That recording was too short. Try again.")
-                    else { keep(f); onFiles(listOf(Uri.fromFile(f) to t("My recording"))) }
+                    scope.launch {
+                        val f = recorder.stopQuietly()
+                        if (f == null) error = t("That recording was too short. Try again.")
+                        else { kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { keep(f) }; onFiles(listOf(Uri.fromFile(f) to t("My recording"))) }
+                    }
                 }
             } else {
                 HPrimaryButton("Record", icon = Icons.Outlined.Mic, enabled = !busy) {
@@ -366,12 +389,20 @@ class Player(private val ctx: Context) {
     /** Plays [uri] from [start] to [end] seconds (end ≤ 0 = to the end). */
     fun play(uri: Uri, start: Double = 0.0, end: Double = 0.0) {
         stop()
-        val p = runCatching { MediaPlayer().apply { setDataSource(ctx, uri); prepare() } }.getOrNull() ?: return
-        from = start; to = if (end > 0) end else p.duration / 1000.0
-        if (start > 0) p.seekTo((start * 1000).toInt())
-        p.setOnCompletionListener { stop() }
-        p.start(); mp = p; playing = true
-        h.post(tick)
+        // 26 Dec (bug hunt): readied off the screen's thread (prepare on a long file froze the page for seconds).
+        val p = MediaPlayer(); mp = p; playing = true
+        runCatching {
+            p.setDataSource(ctx, uri)
+            p.setOnPreparedListener { q ->
+                if (mp !== q) return@setOnPreparedListener
+                from = start; to = if (end > 0) end else q.duration / 1000.0
+                if (start > 0) q.seekTo((start * 1000).toInt())
+                q.start(); h.post(tick)
+            }
+            p.setOnErrorListener { q, _, _ -> if (mp === q) stop(); true }
+            p.setOnCompletionListener { stop() }
+            p.prepareAsync()
+        }.onFailure { stop() }
     }
     fun stop() { h.removeCallbacks(tick); runCatching { mp?.stop() }; runCatching { mp?.release() }; mp = null; playing = false; at = null }
 }

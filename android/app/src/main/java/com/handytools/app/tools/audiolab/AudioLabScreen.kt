@@ -74,6 +74,7 @@ import kotlin.math.abs
 
 /** Plays the tone generator's sound through the speaker (the iPhone's ToneGenerator). Main thread for start/stop. */
 class TonePlayer {
+    private val main = Handler(Looper.getMainLooper())
     val synth = ToneSynth(RATE.toDouble())
     var playing by mutableStateOf(false)
         private set
@@ -83,15 +84,18 @@ class TonePlayer {
 
     fun start() {
         if (playing) return
-        val min = AudioTrack.getMinBufferSize(RATE, AudioFormat.CHANNEL_OUT_STEREO, AudioFormat.ENCODING_PCM_FLOAT)
-        val t = runCatching {
-            AudioTrack.Builder()
-                .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build())
-                .setAudioFormat(AudioFormat.Builder().setSampleRate(RATE).setEncoding(AudioFormat.ENCODING_PCM_FLOAT).setChannelMask(AudioFormat.CHANNEL_OUT_STEREO).build())
-                .setBufferSizeInBytes(maxOf(min, 4096 * 8)).setTransferMode(AudioTrack.MODE_STREAM).build()
-        }.getOrNull() ?: return
-        track = t; run = true; playing = true
+        run = true; playing = true
+        // 26 Dec (bug hunt: 3 s freezes): the sound output is made on the sound's own thread, never the screen's.
         thread = Thread {
+            val min = AudioTrack.getMinBufferSize(RATE, AudioFormat.CHANNEL_OUT_STEREO, AudioFormat.ENCODING_PCM_FLOAT)
+            val t = runCatching {
+                AudioTrack.Builder()
+                    .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build())
+                    .setAudioFormat(AudioFormat.Builder().setSampleRate(RATE).setEncoding(AudioFormat.ENCODING_PCM_FLOAT).setChannelMask(AudioFormat.CHANNEL_OUT_STEREO).build())
+                    .setBufferSizeInBytes(maxOf(min, 4096 * 8)).setTransferMode(AudioTrack.MODE_STREAM).build()
+            }.getOrNull()
+            if (t == null) { main.post { if (thread === Thread.currentThread()) playing = false }; return@Thread }
+            track = t
             val frames = 1024; val buf = FloatArray(frames * 2)
             runCatching {
                 t.play()
@@ -120,12 +124,12 @@ class MicTuner(private val onPitch: (Pair<Double, Double>?) -> Unit) {
         if (run) return true
         if (ContextCompat.checkSelfPermission(ctx, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) return false
         val rate = 44100
-        val min = AudioRecord.getMinBufferSize(rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
-        if (min <= 0) return false
-        val rec = runCatching { AudioRecord(MediaRecorder.AudioSource.MIC, rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, maxOf(min, 8192) * 2) }.getOrNull() ?: return false
-        if (rec.state != AudioRecord.STATE_INITIALIZED) { rec.release(); return false }
         run = true
+        // 26 Dec (bug hunt: 3 s freezes): the microphone is opened on the tuner's own thread, never the screen's.
         Thread {
+            val min = AudioRecord.getMinBufferSize(rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
+            val rec = if (min <= 0) null else runCatching { AudioRecord(MediaRecorder.AudioSource.MIC, rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, maxOf(min, 8192) * 2) }.getOrNull()
+            if (rec == null || rec.state != AudioRecord.STATE_INITIALIZED) { runCatching { rec?.release() }; run = false; return@Thread }
             val s = ShortArray(4096); val f = FloatArray(4096)
             runCatching {
                 rec.startRecording()

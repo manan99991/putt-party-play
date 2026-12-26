@@ -121,7 +121,9 @@ fun AccidentKitScreen() {
     androidx.compose.runtime.DisposableEffect(Unit) { onDispose { val (l, r, n) = last; if (l && !r.isEmpty) kotlin.concurrent.thread { runCatching { draft.save(r, n) } } } }
     // Kept a moment after each change.
     LaunchedEffect(report, names.size, loaded) {
-        if (!loaded || report.copy(photos = photos.toList()).isEmpty) return@LaunchedEffect
+        if (!loaded) return@LaunchedEffect
+        // 26 Dec (bug hunt): emptied by hand, it's kept empty too. Before, the last words typed came back after turning the phone.
+        if (report.copy(photos = photos.toList()).isEmpty) { kotlinx.coroutines.delay(500); withContext(Dispatchers.IO + kotlinx.coroutines.NonCancellable) { runCatching { if (draft.load()?.first?.isEmpty == false) draft.save(AccidentKit.Report(mine = report.mine), emptyList()) } }; return@LaunchedEffect }
         kotlinx.coroutines.delay(500); val r = report.copy(photos = photos.toList()); val n = names.toList()
         withContext(Dispatchers.IO + kotlinx.coroutines.NonCancellable) { runCatching { draft.save(r, n) } }
     }

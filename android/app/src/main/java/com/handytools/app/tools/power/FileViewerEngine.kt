@@ -101,16 +101,30 @@ object FileViewer {
             startsWith(h, 0x7F, 0x45, 0x4C, 0x46) -> return Meta(name, size, "application/x-elf", Kind.BINARY, "ELF executable", null) // .ELF
             // 14 Dec: old video by its first bytes (DVD/MPEG program stream, MPEG video, Windows Media, Flash, RealMedia), so a
             // .vob sent as application/octet-stream or with no name is still a video page (LegacyVideo converts it).
+            // 26 Dec: Word 97-2003 and Excel 97-2003 by their first bytes, read on the page (OldOffice), never raw data.
+            OldOffice.isCompound(h) -> {
+                val k = runCatching { ctx.contentResolver.openInputStream(uri)?.use { i -> if (size in 1L..80_000_000L) OldOffice.kind(i.readBytes()) else null } }.getOrNull() ?: ext.takeIf { it in setOf("doc", "xls", "ppt", "dot", "xlt") }
+                return when (k) {
+                    "doc", "dot" -> Meta(name, size, "application/msword", Kind.DOC, com.handytools.app.I18n.t("Word document"), null)
+                    "xls", "xlt" -> Meta(name, size, "application/vnd.ms-excel", Kind.DOC, com.handytools.app.I18n.t("Excel spreadsheet"), null)
+                    "ppt" -> Meta(name, size, "application/vnd.ms-powerpoint", Kind.BINARY, "PowerPoint deck", null)
+                    else -> Meta(name, size, "application/x-ole-storage", Kind.BINARY, "${ext.uppercase().ifEmpty { "Office" }} file", null)
+                }
+            }
+            // 26 Dec: a WMA is sound, though it shares its first bytes with WMV video.
+            FileSniff.corrected(declared, header(ctx, uri, FileSniff.HEAD)) == "audio/x-ms-wma" -> return Meta(name, size, "audio/x-ms-wma", Kind.AUDIO, "WMA audio", null)
             ext !in AUDIO_EXT && (startsWith(h, 0, 0, 1, 0xBA) || startsWith(h, 0, 0, 1, 0xB3) || startsWith(h, 0x30, 0x26, 0xB2, 0x75, 0x8E, 0x66, 0xCF, 0x11)
                 || startsWith(h, 0x46, 0x4C, 0x56, 0x01) || startsWith(h, 0x2E, 0x52, 0x4D, 0x46)) ->
                 return Meta(name, size, declared.takeIf { it.startsWith("video/") } ?: "video/*", Kind.VIDEO, LegacyVideo.kindName(ext), null)
         }
 
         // 25 Dec: sound and video by their first bytes too (an MP4 called .webm or .bin, an MP3 called .dat), before the name is trusted.
-        FileSniff.corrected(declared, h).let { m ->
+        FileSniff.corrected(declared, header(ctx, uri, FileSniff.HEAD)).let { m ->
+            // 26 Dec: an MP4 (or WebM) holding only sound is a recording, so the sound tools are offered for it.
+            if (m.startsWith("video/") && (FileSniff.mime(h) != null || FileSniff.isMp4(h)) && soundOnly(ctx, uri)) { val a = soundKind(m); return Meta(name, size, a, Kind.AUDIO, audioLabel(a), null) }
             if (m.startsWith("video/") && (FileSniff.mime(h) != null || FileSniff.isMp4(h))) return Meta(name, size, m, Kind.VIDEO, videoLabel(m), null)
             if (m.startsWith("audio/") && FileSniff.mime(h) != null) return Meta(name, size, m, Kind.AUDIO, audioLabel(m), null)
-            if (m.startsWith("image/") && FileSniff.mime(h) != null) return img(ctx, uri, name, size, m, m.substringAfter('/').uppercase() + " image")
+            if (m.startsWith("image/") && FileSniff.mime(h) != null) return img(ctx, uri, name, size, m, if (ext in RAW_EXT) "${ext.uppercase()} camera RAW" else m.substringAfter('/').uppercase() + " image")
         }
         if (ext == "tar" || isTar(header(ctx, uri, 512))) return archive(ctx, uri, name, size, "application/x-tar", "TAR archive")
 
@@ -145,6 +159,17 @@ object FileViewer {
             if (ext.isEmpty()) com.handytools.app.I18n.t("Unknown binary") else "${ext.uppercase()} file", null)
     }
 
+    /** A video file with sound in it and no picture (an MP4 saved from a voice app). Reads the file's track list. */
+    fun soundOnly(ctx: Context, uri: Uri): Boolean {
+        val x = android.media.MediaExtractor()
+        return try { x.setDataSource(ctx, uri, null)
+            val kinds = (0 until x.trackCount).map { x.getTrackFormat(it).getString(android.media.MediaFormat.KEY_MIME).orEmpty() }
+            kinds.none { it.startsWith("video/") } && kinds.any { it.startsWith("audio/") }
+        } catch (_: Throwable) { false } finally { x.release() }
+    }
+    /** The sound kind of the same container. */
+    fun soundKind(video: String): String = when (video) { "video/webm" -> "audio/webm"; "video/x-matroska" -> "audio/x-matroska"; else -> "audio/mp4" }
+
     private fun img(ctx: Context, uri: Uri, name: String, size: Long, mime: String, label: String): Meta {
         val dim = try {
             // Byte-based bounds read: decodeStream returns no size on content streams that can't
@@ -152,7 +177,7 @@ object FileViewer {
             val bytes = ctx.contentResolver.openInputStream(uri)?.use { it.readBytes() }
             val o = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
             if (bytes != null) android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size, o)
-            if (o.outWidth > 0) "${o.outWidth} × ${o.outHeight}px" else null
+            if (o.outWidth > 0) "${o.outWidth} × ${o.outHeight}px" else bytes?.let { TiffLite.size(it) }?.let { (w, hh) -> "$w × ${hh}px" }
         } catch (_: Exception) { null }
         return Meta(name, size, mime, Kind.IMAGE, label, dim)
     }
@@ -670,6 +695,7 @@ object FileViewer {
 
     /** The first sheet of an Excel file as rows of cells: words, numbers and dates as a person reads them. Null when it isn't one. */
     fun sheetRows(ctx: Context, uri: Uri, most: Int = 1_100_000): List<List<String>>? = runCatching {
+        oldOffice(ctx, uri)?.let { return OldOffice.xlsRows(it, most) }
         fun part(n: String) = zipEntryBytes(ctx, uri, n, 60_000_000)?.toString(Charsets.UTF_8)
         val names = zipEntries(ctx, uri).map { it.name }
         val sheet = names.filter { it.startsWith("xl/worksheets/sheet", true) && it.endsWith(".xml", true) }.minByOrNull { Regex("(\\d+)\\.xml").find(it)?.groupValues?.get(1)?.toIntOrNull() ?: 99 } ?: return null
@@ -679,6 +705,7 @@ object FileViewer {
     /** Word / PowerPoint / Excel / OpenDocument: pull the readable text out of the right XML parts and
      *  return it in reading order. Keeps the File Viewer's promise — read the content, don't just list it. */
     fun officeText(ctx: Context, uri: Uri): String {
+        oldOffice(ctx, uri)?.let { b -> return OldOffice.docText(b)?.takeIf { it.isNotBlank() } ?: "(this document had no extractable text)" }
         return try {
             val ext = displayName(ctx, uri).substringAfterLast('.', "").lowercase()
             val names = zipEntries(ctx, uri).filter { !it.isDir }.map { it.name }
@@ -701,6 +728,10 @@ object FileViewer {
             sb.toString().trim().ifEmpty { "(this document had no extractable text)" }
         } catch (_: Exception) { "(couldn't read this document)" }
     }
+
+    /** A Word or Excel 97-2003 file's bytes (null for anything else, or one too big to read whole). */
+    private fun oldOffice(ctx: Context, uri: Uri): ByteArray? = if (!OldOffice.isCompound(header(ctx, uri, 8)) || sizeOf(ctx, uri) > 80_000_000) null
+        else runCatching { ctx.contentResolver.openInputStream(uri)?.use { it.readBytes() } }.getOrNull()
 
     private fun slideNum(path: String): Int =
         Regex("slide(\\d+)\\.xml", RegexOption.IGNORE_CASE).find(path)?.groupValues?.get(1)?.toIntOrNull() ?: 0
@@ -734,7 +765,7 @@ object FileViewer {
         "ods" to "application/vnd.oasis.opendocument.spreadsheet",
         "odp" to "application/vnd.oasis.opendocument.presentation")
     private val CSV_EXT = setOf("csv", "tsv", "psv", "ssv")
-    private val AUDIO_EXT = setOf("mp3", "wav", "ogg", "oga", "m4a", "flac", "aac", "opus", "amr", "mid", "midi", "mka", "3ga", "ota", "imy")
+    private val AUDIO_EXT = setOf("mp3", "wav", "ogg", "oga", "m4a", "flac", "aac", "opus", "amr", "mid", "midi", "mka", "3ga", "ota", "imy", "wma", "aif", "aiff", "aifc", "caf", "weba")
     private val VIDEO_EXT = setOf("mp4", "mkv", "webm", "avi", "mov", "3gp", "m4v", "ts")
     private val SQLITE_EXT = setOf("db", "sqlite", "sqlite3", "db3")
     private val ARCHIVE_LABEL = mapOf(
@@ -757,6 +788,6 @@ object FileViewer {
         "coffee", "cs", "f", "for", "f90", "haml", "lisp", "m", "makefile", "mk", "nim", "nsi", "pas", "ps1",
         "tcl", "vb", "wat", "xq", "xquery")
 
-    private fun videoLabel(m: String) = when (m) { "video/mp4" -> "MP4 video"; "video/quicktime" -> "MOV video"; "video/webm" -> "WebM video"; "video/x-matroska" -> "MKV video"; "video/x-msvideo" -> "AVI video"; else -> "Video" }
-    private fun audioLabel(m: String) = when (m) { "audio/mpeg" -> "MP3 audio"; "audio/mp4" -> "M4A audio"; "audio/wav" -> "WAV audio"; "audio/flac" -> "FLAC audio"; "audio/ogg" -> "OGG audio"; "audio/amr" -> "AMR audio"; else -> "Audio" }
+    private fun videoLabel(m: String) = when (m) { "video/mp4" -> "MP4 video"; "video/quicktime" -> "MOV video"; "video/webm" -> "WebM video"; "video/x-matroska" -> "MKV video"; "video/x-msvideo" -> "AVI video"; "video/x-flv" -> "Flash video"; "video/mpeg" -> "MPEG video"; "video/x-ms-wmv" -> "Windows Media video"; else -> "Video" }
+    private fun audioLabel(m: String) = when (m) { "audio/aiff" -> "AIFF audio"; "audio/x-caf" -> "CAF audio"; "audio/x-ms-wma" -> "WMA audio"; "audio/webm" -> "WebM audio"; "audio/mpeg" -> "MP3 audio"; "audio/mp4" -> "M4A audio"; "audio/wav" -> "WAV audio"; "audio/flac" -> "FLAC audio"; "audio/ogg" -> "OGG audio"; "audio/amr" -> "AMR audio"; else -> "Audio" }
 }

@@ -862,9 +862,11 @@ private fun DocRenderer(uri: Uri) {
 private fun BinaryRenderer(uri: Uri, name: String) {
     // 25 Dec: no hex or byte strings on a page people see. Plain words, and the ways on: Open with (above) or ask for it.
     HCard(Modifier.fillMaxWidth().testTag("viewer-unknown")) { Column(Modifier.padding(14.dp)) {
-        Text(com.handytools.app.I18n.t("Tenzy can't show this kind of file yet."), style = MaterialTheme.typography.bodyMedium, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold)
+        // 26 Dec: an archive Tenzy can't unpack (7-Zip, RAR) is named as one, with the way on.
+        val packed = name.substringAfterLast('.', "").lowercase() in setOf("7z", "rar", "bz2", "xz", "zst", "cab", "lzh", "arj", "iso")
+        Text(com.handytools.app.I18n.t(if (packed) "Tenzy can't unpack this kind of archive yet." else "Tenzy can't show this kind of file yet."), style = MaterialTheme.typography.bodyMedium, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold)
         Spacer(Modifier.height(4.dp))
-        Text(com.handytools.app.I18n.t("Tap Open with to use another app on your phone."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+        Text(com.handytools.app.I18n.t(if (packed) "Tap Open with to unpack it in a files app." else "Tap Open with to use another app on your phone."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
     } }
     Spacer(Modifier.height(10.dp))
     AskForType(name)

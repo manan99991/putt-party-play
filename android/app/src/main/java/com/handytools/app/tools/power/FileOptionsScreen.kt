@@ -119,8 +119,11 @@ object FileArrivals {
     /** The type of a file: from what's in it, else what the sender said, else what the phone knows, else from its name. */
     fun mimeOf(ctx: Context, u: Uri): String = seen.getOrPut(u) { look(ctx, u) }
     private fun look(ctx: Context, u: Uri): String {
-        val head = runCatching { ctx.contentResolver.openInputStream(u)?.use { s -> val b = ByteArray(48); var n = 0; while (n < b.size) { val r = s.read(b, n, b.size - n); if (r < 0) break; n += r }; b.copyOf(n) } }.getOrNull()
-        return FileSniff.corrected(said(ctx, u), head)
+        val head = runCatching { ctx.contentResolver.openInputStream(u)?.use { s -> val b = ByteArray(FileSniff.HEAD); var n = 0; while (n < b.size) { val r = s.read(b, n, b.size - n); if (r < 0) break; n += r }; b.copyOf(n) } }.getOrNull()
+        val m = FileSniff.corrected(said(ctx, u), head)
+        // 26 Dec: an MP4 or WebM with no picture in it is a recording: the sound tools are its tools.
+        if (head != null && m.startsWith("video/") && (FileSniff.isMp4(head) || m == "video/webm" || m == "video/x-matroska") && FileViewer.soundOnly(ctx, u)) return FileViewer.soundKind(m)
+        return m
     }
     private fun said(ctx: Context, u: Uri): String {
         mimes[u]?.let { return it }
@@ -235,8 +238,10 @@ fun FileOptionsScreen(uris: List<Uri>, onOpen: (Uri) -> Unit, onOpenAll: () -> U
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(HandyTokens.Gutter), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
             FileHead(u, m); WrongNote(why, u)
             if (why == com.handytools.app.tools.DamagedFile.CUT) OpenFirstRow(line) { onOpen(u) }
-            Text(I18n.t("It may not have downloaded all the way: get it or have it sent again."), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onBackground)
-            OptionRow(Icons.Outlined.OpenInNew, "Open with another app", "Send it to an app made for it", Modifier.testTag("file-open-with")) { openExternally(ctx, u, m.mime) }
+            // A kind this phone can't play is not damaged: the way on is another app, put first.
+            val kindOnly = why in com.handytools.app.tools.DamagedFile.KINDS
+            if (!kindOnly) Text(I18n.t("It may not have downloaded all the way: get it or have it sent again."), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onBackground)
+            OptionRow(Icons.Outlined.OpenInNew, "Open with another app", if (kindOnly) "An app that plays this kind can open it" else "Send it to an app made for it", Modifier.testTag("file-open-with")) { openExternally(ctx, u, m.mime) }
             OptionRow(Icons.Outlined.Share, "Share or save", "Send it on, or keep a copy", Modifier.testTag("file-share")) { shareAll(ctx, listOf(u)) }
         }
         return
