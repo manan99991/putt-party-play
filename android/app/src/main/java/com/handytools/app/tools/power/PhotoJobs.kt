@@ -37,15 +37,11 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.google.android.gms.common.moduleinstall.ModuleInstall
-import com.google.android.gms.common.moduleinstall.ModuleInstallRequest
 import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.face.FaceDetection
 import com.google.mlkit.vision.face.FaceDetectorOptions
 import com.google.mlkit.vision.segmentation.Segmentation
 import com.google.mlkit.vision.segmentation.selfie.SelfieSegmenterOptions
-import com.google.mlkit.vision.segmentation.subject.SubjectSegmentation
-import com.google.mlkit.vision.segmentation.subject.SubjectSegmenterOptions
 import com.handytools.app.I18n
 import com.handytools.app.tools.Share
 import com.handytools.app.ui.ChipRow
@@ -60,20 +56,13 @@ import com.handytools.app.ui.WorkProgress
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.launch
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.gestures.detectTransformGestures
 import kotlin.math.min
 
 /** The Photo Studio jobs drawn on the phone (the iPhone's ImageStudio listing, profile and enhance). */
 object PhotoJobs {
-    /** The product, cut out on the phone (Google's on-device subject cut-out; fetched once if missing). */
-    suspend fun cutout(ctx: Context, bmp: Bitmap): Bitmap? {
-        val seg = SubjectSegmentation.getClient(SubjectSegmenterOptions.Builder().enableForegroundBitmap().build())
-        return try {
-            val mi = ModuleInstall.getClient(ctx)
-            if (!mi.areModulesAvailable(seg).await().areModulesAvailable()) mi.installModules(ModuleInstallRequest.newBuilder().addApi(seg).build()).await()
-            seg.process(InputImage.fromBitmap(bmp, 0)).await().foregroundBitmap
-        } catch (_: Throwable) { null } finally { seg.close() }
-    }
-
     /** The cut-out placed on pure white for [m]: trimmed, centred, filling the square, with a soft contact shadow. */
     fun listing(cut: Bitmap, m: PhotoJobsMath.Market, shadow: Boolean): Bitmap? {
         val px = IntArray(cut.width * cut.height); cut.getPixels(px, 0, cut.width, 0, 0, cut.width, cut.height)
@@ -142,6 +131,16 @@ object PhotoJobs {
         return src
     }
 
+    /** "How much": the original with the fix laid over it, from none (0) to all of it (1). */
+    fun blend(original: Bitmap, fixed: Bitmap, amount: Float): Bitmap {
+        if (amount >= 0.999f) return fixed
+        val out = Bitmap.createBitmap(fixed.width, fixed.height, Bitmap.Config.ARGB_8888)
+        val c = android.graphics.Canvas(out)
+        c.drawBitmap(original, null, android.graphics.Rect(0, 0, out.width, out.height), android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG))
+        c.drawBitmap(fixed, 0f, 0f, android.graphics.Paint().apply { alpha = (amount.coerceIn(0f, 1f) * 255).toInt() })
+        return out
+    }
+
     fun pixels(b: Bitmap): IntArray {
         val s = Bitmap.createScaledBitmap(b, 64, 64, true); val px = IntArray(64 * 64); s.getPixels(px, 0, 64, 0, 0, 64, 64); return px
     }
@@ -154,7 +153,7 @@ object PhotoJobs {
  * changed, then saved or shared.
  */
 @Composable
-fun PhotoJobPanel(job: Int, photo: Bitmap?, name: String, onShow: (Bitmap?) -> Unit) {
+fun PhotoJobPanel(job: Int, photo: Bitmap?, name: String, uri: android.net.Uri? = null, onShow: (Bitmap?) -> Unit) {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
     var market by remember { mutableStateOf(0) }
@@ -162,41 +161,96 @@ fun PhotoJobPanel(job: Int, photo: Bitmap?, name: String, onShow: (Bitmap?) -> U
     var bg by remember { mutableStateOf(PhotoJobsMath.ProfileBackground.KEEP) }
     var look by remember { mutableStateOf(PhotoJobsMath.Look.NATURAL) }
     var upscale by remember { mutableStateOf(false) }
+    // "How much": from the original to the full fix. Crop, turn or straighten: one sum for the preview and the file.
+    var amount by remember { mutableStateOf(1f) }
+    var crop by remember(photo) { mutableStateOf(PhotoCrop()) }
+    // When and where it was taken, carried to the copy.
+    val stamp = remember(uri) { PhotoStamp.read(ctx, uri) }
+    var batchDone by remember { mutableStateOf(0) }; var batchAll by remember { mutableStateOf(0) }
+    var batchNote by remember { mutableStateOf<String?>(null) }; var batching by remember { mutableStateOf(false) }
     var working by remember { mutableStateOf(false) }
     var out by remember(photo, job) { mutableStateOf<Bitmap?>(null) }
+    var rough by remember(photo, job) { mutableStateOf(false) }
     var changed by remember(photo, job) { mutableStateOf<List<String>>(emptyList()) }
     var error by remember(photo, job) { mutableStateOf<String?>(null) }
     var savedNote by remember(photo, job) { mutableStateOf<String?>(null) }
     val t = { s: String -> I18n.t(s) }
 
-    suspend fun run() {
+    var coming by remember(photo, job) { mutableStateOf(false) }
+
+    /** [cut]: the finer cut-out, once it is here. Null for whatever can be done now. */
+    suspend fun make(cut: com.handytools.app.tools.cutout.Cutout.Result? = null) {
         val p = photo ?: return
-        working = true; error = null; savedNote = null
+        if (cut == null) working = true
+        error = null; savedNote = null
+        var why: String? = null
         val r: Bitmap? = when (job) {
-            0 -> PhotoJobs.cutout(ctx, p)?.let { withContext(Dispatchers.Default) { PhotoJobs.listing(it, PhotoJobsMath.markets[market], shadow) } }
+            0 -> (cut ?: com.handytools.app.tools.cutout.Cutout.now(ctx, p)).let { c -> rough = c == com.handytools.app.tools.cutout.Cutout.Result.NotDownloaded || (c as? com.handytools.app.tools.cutout.Cutout.Result.Cut)?.rough == true; why = com.handytools.app.tools.cutout.Cutout.message(c)
+                (c as? com.handytools.app.tools.cutout.Cutout.Result.Cut)?.let { withContext(Dispatchers.Default) { PhotoJobs.listing(it.bitmap, PhotoJobsMath.markets[market], shadow) } } }
             1 -> PhotoJobs.profile(p, bg)
-            else -> withContext(Dispatchers.Default) { PhotoJobs.enhance(p, look, upscale) }
+            3 -> withContext(Dispatchers.Default) { crop.render(p) }
+            else -> withContext(Dispatchers.Default) { PhotoJobs.blend(p, PhotoJobs.enhance(p, look, upscale), amount) }
         }
-        working = false
         if (r == null) {
-            error = t(when (job) { 0 -> "Couldn't find a clear product in that photo. Try one with the item filling more of the frame."
+            working = false
+            error = t(why?.takeIf { it != com.handytools.app.tools.cutout.Cutout.NOTHING } ?: when (job) { 0 -> "Couldn't find a clear product in that photo. Try one with the item filling more of the frame."
                 1 -> "Couldn't find a face. Try a photo where your face is clear and facing the camera."; else -> "Couldn't fix that photo. Try another." })
             out = null; onShow(null); return
         }
-        out = r; onShow(r)
-        changed = when (job) {
-            0 -> listOf(I18n.fmt("On pure white, %1\$d × %2\$d px for %3\$@", r.width, r.height, PhotoJobsMath.markets[market].name), t("Product centred and filling the frame")) + if (shadow) listOf(t("Soft shadow under it")) else emptyList()
-            1 -> listOf(t("Face centred for the round crop"), "1080 × 1080 px")
+        // What changed is worked out before the result shows, off the main thread, so its card is never empty.
+        val said = withContext(Dispatchers.Default) { when (job) {
+            0 -> listOf(I18n.fmt("On pure white, %1\$d × %2\$d px for %3\$@", r.width, r.height, PhotoJobsMath.markets[market].name), t("Product centered and filling the frame")) + if (shadow) listOf(t("Soft shadow under it")) else emptyList()
+            1 -> listOf(t("Face centered for the round crop"), "1080 × 1080 px")
+            3 -> crop.said(r)
             else -> PhotoJobsMath.changes(PhotoJobs.pixels(p), p.width, PhotoJobs.pixels(r), r.width).map { s -> s.replace(Regex("^(\\d+)% (brighter|darker|more contrast)$")) { I18n.fmt("%d%% " + it.groupValues[2], it.groupValues[1].toInt()) } }
-                .ifEmpty { listOf(t("Already well exposed — colour and sharpness tidied")) }
-        }
+                .ifEmpty { listOf(t("Already well exposed — color and sharpness tidied")) }
+        } } + if (job != 0 && PhotoStamp.worthIt(stamp)) listOf(t("Its date and place are kept")) else emptyList()
+        working = false
+        changed = said; out = r; onShow(r)
         HandyHaptics.success(ctx)
     }
+    suspend fun run() {
+        rough = false; coming = false; make()
+        val p = photo ?: return
+        if (!rough) return
+        // Shown at once without Google's cut-out; when that is here, the finer one takes its place. A changed option starts over.
+        coming = true
+        val came = try { com.handytools.app.tools.cutout.Cutout.wait(ctx) } finally { coming = false }
+        if (came) com.handytools.app.tools.cutout.Cutout.of(ctx, p).let { if (it is com.handytools.app.tools.cutout.Cutout.Result.Cut && !it.rough) make(it) }
+    }
     // Re-run when an option changes, so the preview always shows the current choice.
-    LaunchedEffect(photo, job, market, shadow, bg, look, upscale) { if (photo != null) run() }
+    LaunchedEffect(photo, job, market, shadow, bg, look, upscale, amount, crop) { if (photo != null) { if (job >= 2) kotlinx.coroutines.delay(140); run() } }
+
+    /** The same job on more photos, one at a time straight from each file (thirty big photos never sit in memory together), each under its own name. */
+    val more = com.handytools.app.tools.rememberManyPhotos(30) { uris ->
+        if (uris.isEmpty() || batching) return@rememberManyPhotos
+        batching = true; batchAll = uris.size; batchDone = 0; batchNote = null
+        scope.launch {
+            val failed = ArrayList<String>(); var saved = 0
+            for (u in uris) {
+                val nm = MediaEngine.displayName(ctx, u) ?: "photo"
+                val ok = withContext(Dispatchers.Default) {
+                    val b = com.handytools.app.SafeBitmap.decode(ctx, u, 4000) ?: return@withContext false
+                    val r = when (job) {
+                        0 -> (com.handytools.app.tools.cutout.Cutout.now(ctx, b) as? com.handytools.app.tools.cutout.Cutout.Result.Cut)?.let { PhotoJobs.listing(it.bitmap, PhotoJobsMath.markets[market], shadow) }
+                        1 -> PhotoJobs.profile(b, bg)
+                        3 -> crop.copy(x = 0.0, y = 0.0).render(b)
+                        else -> PhotoJobs.blend(b, PhotoJobs.enhance(b, look, upscale), amount)
+                    } ?: return@withContext false
+                    val bytes = PhotoStamp.jpeg(ctx, r, 95, if (job == 0) emptyMap() else PhotoStamp.read(ctx, u))
+                    MediaEngine.saveToGallery(ctx, MediaEngine.baseName(nm) + listOf("-listing", "-profile", "-fixed", "-cropped")[job] + ".jpg", "image/jpeg", MediaEngine.Kind.IMAGE, bytes = bytes) != null
+                }
+                if (ok) saved++ else failed += nm
+                batchDone++
+            }
+            batching = false
+            batchNote = I18n.fmt("%d saved to Pictures/Tenzy.", saved) + if (failed.isEmpty()) "" else " " + I18n.f("Couldn't do: %@", failed.joinToString(", "))
+            com.handytools.app.ui.DoneNotice.finished(ctx, "media", "Photo Studio", I18n.fmt("%d saved to Pictures/Tenzy.", saved))
+        }
+    }
 
     Column(verticalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(top = 10.dp)) {
-        Text(t(listOf("On pure white, centred, square — sized for Amazon, eBay, Etsy or Marketplace", "Your face centred for the round crop every app uses", "Brighter, clearer, sharper — see exactly what changed")[job]),
+        Text(t(listOf("On pure white, centered, square — sized for Amazon, eBay, Etsy or Marketplace", "Your face centered for the round crop every app uses", "Brighter, clearer, sharper — see exactly what changed", "Any shape, level, full quality")[job]),
             fontSize = 13.sp, color = Handy.palette.textSecondary)
         when (job) {
             0 -> {
@@ -204,22 +258,55 @@ fun PhotoJobPanel(job: Int, photo: Bitmap?, name: String, onShow: (Bitmap?) -> U
                 Row(verticalAlignment = Alignment.CenterVertically) { Text(t("Soft shadow"), Modifier.weight(1f), color = MaterialTheme.colorScheme.onSurface); Switch(shadow, { shadow = it }) }
             }
             1 -> ChipRow { PhotoJobsMath.ProfileBackground.entries.forEach { b -> HChip(b.title, bg == b) { bg = b } } }
+            3 -> {
+                ChipRow { PhotoCrop.Shape.entries.forEach { sh -> HChip(sh.title, crop.shape == sh) { crop = crop.copy(shape = sh, x = 0.0, y = 0.0) } } }
+                ChipRow {
+                    HChip("↻ " + t("Turn"), false) { crop = crop.copy(turns = (crop.turns + 1) % 4, x = 0.0, y = 0.0) }
+                    HChip("⇋ " + t("Mirror"), crop.mirrored) { crop = crop.copy(mirrored = !crop.mirrored) }
+                    HChip(t("Put it back"), false) { crop = PhotoCrop() }
+                }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(t("Straighten"), color = MaterialTheme.colorScheme.onSurface)
+                    androidx.compose.material3.Slider(crop.angle.toFloat(), { crop = crop.copy(angle = (Math.round(it * 10) / 10.0)) }, Modifier.weight(1f).testTag("studio-straighten"), valueRange = -45f..45f)
+                    Text(String.format(java.util.Locale.getDefault(), "%.1f°", crop.angle), fontSize = 12.sp, color = Handy.palette.textSecondary)
+                }
+                Text(t("Drag the picture to move it, pinch to come closer."), fontSize = 12.sp, color = Handy.palette.textSecondary)
+            }
             else -> {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(t("How much"), color = MaterialTheme.colorScheme.onSurface)
+                    androidx.compose.material3.Slider(amount, { amount = it }, Modifier.weight(1f).testTag("studio-amount"), valueRange = 0f..1f)
+                }
                 ChipRow { PhotoJobsMath.Look.entries.forEach { l -> HChip(l.title, look == l) { look = l } } }
                 Row(verticalAlignment = Alignment.CenterVertically) { Text(t("Make it 2× bigger"), Modifier.weight(1f), color = MaterialTheme.colorScheme.onSurface); Switch(upscale, { upscale = it }, Modifier.testTag("studio-upscale")) }
             }
         }
         if (photo == null) Text(t("Choose a photo above to start."), color = Handy.palette.textSecondary)
         if (working) WorkProgress("Working on your photo…")
-        error?.let { Text(it, fontSize = 13.sp, color = MaterialTheme.colorScheme.error) }
+        if (coming) com.handytools.app.tools.cutout.CutoutComingCard(rough = out != null)
+        if (out != null && rough) Text(t(com.handytools.app.tools.cutout.Cutout.ROUGH), fontSize = 12.sp, color = Handy.palette.textSecondary)
+        error?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = MaterialTheme.colorScheme.error) }
         val o = out
+        if (o != null && photo != null && job == 3) {
+            // The crop itself, big: drag moves the picture, pinch comes closer. Never an empty corner.
+            var start by remember { mutableStateOf(crop) }
+            Image(remember(o) { o.asImageBitmap() }, t("After"), Modifier.fillMaxWidth().height(300.dp).clip(RoundedCornerShape(10.dp)).testTag("studio-crop")
+                .pointerInput(photo) {
+                    detectTransformGestures { _, pan, zoom, _ ->
+                        val sz = this.size
+                        start = crop
+                        val k = crop.copy(zoom = (crop.zoom * zoom).coerceIn(1.0, 8.0))
+                        crop = k.moved(-pan.x.toDouble() / maxOf(1, sz.width), -pan.y.toDouble() / maxOf(1, sz.height), k, photo.width, photo.height)
+                    }
+                }, contentScale = ContentScale.Fit)
+        }
         if (o != null && photo != null && !working) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (job != 3) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf(t("Before") to photo, t("After") to o).forEach { (label, b) ->
                     Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                         val img = remember(b) { b.asImageBitmap() }
                         Image(img, label, Modifier.fillMaxWidth().height(150.dp).clip(if (job == 1) CircleShape else RoundedCornerShape(10.dp)), contentScale = ContentScale.Crop)
-                        Text(label, fontSize = 12.sp, color = Handy.palette.textSecondary)
+                        Text(com.handytools.app.I18n.t(label), fontSize = 12.sp, color = Handy.palette.textSecondary)
                     }
                 }
             }
@@ -229,13 +316,16 @@ fun PhotoJobPanel(job: Int, photo: Bitmap?, name: String, onShow: (Bitmap?) -> U
                     changed.forEach { Text("✓ $it", fontSize = 12.sp, color = Handy.palette.textSecondary) }
                 }
             }
-            val file = MediaEngine.baseName(name) + listOf("-listing", "-profile", "-fixed")[job] + ".jpg"
+            val file = MediaEngine.baseName(name) + listOf("-listing", "-profile", "-fixed", "-cropped")[job] + ".jpg"
             HPrimaryButton("Save to Photos", Modifier.testTag("studio-save")) {
-                val bytes = MediaEngine.jpeg(o, 92)
+                val bytes = PhotoStamp.jpeg(ctx, o, if (job == 3) 97 else 92, if (job == 0) emptyMap() else stamp)
                 savedNote = if (MediaEngine.saveToGallery(ctx, file, "image/jpeg", MediaEngine.Kind.IMAGE, bytes = bytes) != null) t("Saved to Pictures/Tenzy") else t("Couldn't save to Pictures on this phone — use Share")
             }
             HSecondaryButton("Share", Modifier.fillMaxWidth()) { Share.file(ctx, MediaEngine.cacheFile(ctx, file, MediaEngine.jpeg(o, 92)), "image/jpeg") }
             savedNote?.let { Text("✓ $it", fontSize = 12.sp, color = HandyColors.Accent) }
+            HSecondaryButton("Do the same to more photos", Modifier.fillMaxWidth().testTag("studio-more"), enabled = !batching) { more.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly)) }
         }
+        if (batching) WorkProgress("Working on your photos…", batchDone, batchAll)
+        batchNote?.let { Text(it, fontSize = 12.sp, color = Handy.palette.textSecondary, modifier = Modifier.testTag("studio-more-note")) }
     }
 }

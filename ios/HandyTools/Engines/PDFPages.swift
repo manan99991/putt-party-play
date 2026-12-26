@@ -23,7 +23,7 @@ enum PDFPages {
     /// Build a new PDF from `items`, in that order. Out-of-range indexes are skipped; nil when nothing
     /// usable is left (so the tool never hands back an empty file).
     static func build(_ data: Data, items: [Item]) -> Data? {
-        guard let src = PDFDocument(data: data), src.pageCount > 0, !items.isEmpty else { return nil }
+        guard let src = Guarded.pdf(data: data), src.pageCount > 0, !items.isEmpty else { return nil }
         let valid = items.filter { $0.index >= 0 && $0.index < src.pageCount }
         guard !valid.isEmpty else { return nil }
         // Nothing moved, turned or removed: hand back the original bytes — forms, signatures, links and odd
@@ -50,7 +50,7 @@ enum PDFPages {
 
     /// Every page of `out` holds the same words as the source page it came from.
     static func keepsText(_ out: Data, src: PDFDocument, items: [Item]) -> Bool {
-        guard let doc = PDFDocument(data: out), doc.pageCount == items.count else { return false }
+        guard let doc = Guarded.pdf(data: out), doc.pageCount == items.count else { return false }
         for (i, it) in items.enumerated() where letters(doc.page(at: i)) != letters(src.page(at: it.index)) { return false }
         return true
     }
@@ -87,7 +87,7 @@ enum PDFPages {
     /// Add another PDF's pages after this one's — the merged file becomes the new source, so every tool here
     /// (move, turn, remove) works across both. Pages are copied, not re-rendered.
     static func merge(_ a: Data, _ b: Data) -> Data? {
-        guard let first = PDFDocument(data: a), let second = PDFDocument(data: b), second.pageCount > 0 else { return nil }
+        guard let first = Guarded.pdf(data: a), let second = Guarded.pdf(data: b), second.pageCount > 0 else { return nil }
         for i in 0..<second.pageCount {
             if let p = second.page(at: i)?.copy() as? PDFPage { first.insert(p, at: first.pageCount) }
         }
@@ -96,7 +96,7 @@ enum PDFPages {
 
     /// Another file's pages put in after a place, with the plan that shows them there. For a blank page, photos or a second PDF.
     static func added(_ extra: Data, to base: Data, plan: [Item], after: Int) -> (data: Data, plan: [Item])? {
-        guard let had = PDFDocument(data: base)?.pageCount, let more = PDFDocument(data: extra)?.pageCount, more > 0, let all = merge(base, extra) else { return nil }
+        guard let had = Guarded.pdf(data: base)?.pageCount, let more = Guarded.pdf(data: extra)?.pageCount, more > 0, let all = merge(base, extra) else { return nil }
         var p = plan; p.insert(contentsOf: (had..<(had + more)).map { Item(index: $0) }, at: min(max(0, after), p.count))
         return (all, p)
     }
@@ -125,7 +125,7 @@ enum PDFPages {
         var title: String { ["None", "1, 2, 3", "1 / 12"][rawValue] } }
     /// Page numbers at the bottom, in the middle. The page itself stays as it was.
     static func numbered(_ data: Data, _ how: Numbers) -> Data? {
-        guard how != .none, let n = PDFDocument(data: data)?.pageCount else { return data }
+        guard how != .none, let n = Guarded.pdf(data: data)?.pageCount else { return data }
         return PDFOverlay.rewrite(data) { i, size, _ in
             let t = (how == .plain ? "\(i + 1)" : "\(i + 1) / \(n)") as NSString
             let a: [NSAttributedString.Key: Any] = [.font: UIFont.systemFont(ofSize: max(7, min(size.width, size.height) / 60)), .foregroundColor: UIColor(white: 0.25, alpha: 1)], w = t.size(withAttributes: a)

@@ -104,7 +104,7 @@ struct PDFSearchableView: View {
     private func load(_ url: URL) {
         let access = url.startAccessingSecurityScopedResource()
         defer { if access { url.stopAccessingSecurityScopedResource() } }
-        guard let data = try? Data(contentsOf: url), let doc = PDFDocument(data: data) else {
+        guard let data = try? Data(contentsOf: url), let doc = Guarded.pdf(data: data) else {
             errorText = "Couldn't open that PDF."; return
         }
         guard !doc.isLocked else { errorText = "That PDF is password-locked — remove the password with Protect first."; return }
@@ -143,7 +143,7 @@ struct PDFSearchableView: View {
                 let url = FileManager.default.temporaryDirectory
                     .appendingPathComponent("\(name.isEmpty ? "Document" : String(name.prefix(50))) (searchable).pdf")
                 try? FileManager.default.removeItem(at: url)
-                guard (try? made.data.write(to: url)) != nil, let doc = PDFDocument(url: url) else {
+                guard (try? made.data.write(to: url)) != nil, let doc = Guarded.pdf(url: url) else {
                     errorText = "Couldn't save the PDF — try again."; return
                 }
                 // Preview what the REAL output can now find.

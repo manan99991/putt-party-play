@@ -30,8 +30,8 @@ internal data class SavedPassage(val name: String, val uri: String, val passage:
  */
 internal object WordFinder {
     private const val PREFS = "wordfinder"
-    private const val MAX_DOCS = 400
-    private const val MAX_TEXT = 2_000_000
+    internal const val MAX_DOCS = 5_000
+    private const val MAX_TEXT = 20_000_000
     private val supportedExt = setOf("txt", "md", "csv", "log", "json", "docx", "xlsx", "pptx", "pdf")
 
     /** Process-level cache so switching tabs/screens doesn't re-index. */
@@ -44,24 +44,24 @@ internal object WordFinder {
 
     fun sources(ctx: Context): List<FinderSource> = runCatching {
         val arr = JSONArray(ctx.getSharedPreferences(PREFS, 0).getString("sources", "[]"))
-        (0 until arr.length()).map { val o = arr.getJSONObject(it); FinderSource(o.getString("uri"), o.getBoolean("tree"), o.optString("label", "")) }
+        com.handytools.app.data.SafeStore.each(arr) { o -> FinderSource(o.getString("uri"), o.getBoolean("tree"), o.optString("label", "")) }
     }.getOrDefault(emptyList())
 
     fun saveSources(ctx: Context, list: List<FinderSource>) {
         val arr = JSONArray()
         list.forEach { arr.put(JSONObject().put("uri", it.uri).put("tree", it.tree).put("label", it.label)) }
-        ctx.getSharedPreferences(PREFS, 0).edit().putString("sources", arr.toString()).apply()
+        com.handytools.app.data.SafeStore.putPrefs(ctx.getSharedPreferences(PREFS, 0), "sources", arr.toString())
     }
 
     fun savedPassages(ctx: Context): List<SavedPassage> = runCatching {
         val arr = JSONArray(ctx.getSharedPreferences(PREFS, 0).getString("saved", "[]"))
-        (0 until arr.length()).map { val o = arr.getJSONObject(it); SavedPassage(o.getString("name"), o.getString("uri"), o.getString("passage")) }
+        com.handytools.app.data.SafeStore.each(arr) { o -> SavedPassage(o.getString("name"), o.getString("uri"), o.getString("passage")) }
     }.getOrDefault(emptyList())
 
     fun saveSaved(ctx: Context, list: List<SavedPassage>) {
         val arr = JSONArray()
         list.forEach { arr.put(JSONObject().put("name", it.name).put("uri", it.uri).put("passage", it.passage)) }
-        ctx.getSharedPreferences(PREFS, 0).edit().putString("saved", arr.toString()).apply()
+        com.handytools.app.data.SafeStore.putPrefs(ctx.getSharedPreferences(PREFS, 0), "saved", arr.toString())
     }
 
     fun treeLabel(uri: Uri): String {
@@ -98,7 +98,7 @@ internal object WordFinder {
                 }
             }
         } catch (_: Exception) {}
-        if (depth < 5) dirs.forEach { id ->
+        if (depth < 20) dirs.forEach { id ->
             if (out.size < MAX_DOCS) listChildren(ctx, tree, DocumentsContract.buildChildDocumentsUriUsingTree(tree, id), out, depth + 1)
         }
     }
@@ -273,19 +273,18 @@ internal object WordFinder {
                 PDDocument.load(ins).use { doc ->
                     val stripper = PDFTextStripper()
                     stripper.startPage = 1
-                    stripper.endPage = minOf(doc.numberOfPages, 150)
                     text = stripper.getText(doc) ?: ""
                 }
             }
         } catch (_: Throwable) { text = "" }
         if (text.isNotBlank() && text.count { it.isLetterOrDigit() } > 20) return text.take(MAX_TEXT) to false
-        // Scanned PDF: no text layer. Best effort — OCR the first few pages on-device.
+        // Scanned PDF: no text layer, so every page is read on the phone.
         val ocr = StringBuilder()
         try {
             val recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
             try {
                 val pages = DocEngine.pdfPageCount(ctx, uri)
-                for (i in 0 until minOf(pages, 6)) {
+                for (i in 0 until pages) {
                     val bmp: Bitmap = DocEngine.renderPdfPage(ctx, uri, i, 1400) ?: continue
                     val t = recognizer.process(InputImage.fromBitmap(bmp, 0)).await().text
                     bmp.recycle()

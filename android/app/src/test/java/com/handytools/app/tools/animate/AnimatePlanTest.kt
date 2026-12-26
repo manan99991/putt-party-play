@@ -46,3 +46,34 @@ class AnimatePlanTest {
         assertEquals(ios.toSet(), Style.entries.map { it.id }.toSet())
     }
 }
+
+/** Animate's own seconds a photo and words on photos (the iPhone's 21 Dec upgrade). */
+class AnimateWordsTest {
+    private val s = AnimatePlan.Settings(style = AnimatePlan.Style.CROSSFADE)
+
+    @Test fun secondsAPhotoSetsTheLength() {
+        val tl = AnimatePlan.timeline(4, s.copy(secondsEach = 3.0))
+        org.junit.Assert.assertEquals(3.0, tl.hold + tl.trans, 1e-6)
+        org.junit.Assert.assertTrue(tl.trans <= 3.0 * 0.45 + 1e-9)
+        // A very short time makes the change quicker too, never a negative rest.
+        val q = AnimatePlan.timeline(4, s.copy(secondsEach = 0.5))
+        org.junit.Assert.assertTrue(q.hold >= 0.1 && q.trans <= 0.225 + 1e-9)
+    }
+
+    @Test fun wordsShowOnlyOnTheirPhotoAndNeverOverAChange() {
+        val w = s.copy(words = listOf("Happy birthday", "", "Love you"), secondsEach = 2.0)
+        val tl = AnimatePlan.timeline(3, w)
+        var seen = mutableSetOf<Int>()
+        for (f in 0 until tl.frameCount) {
+            val at = AnimatePlan.wordsAt(f, tl, w, 3) ?: continue
+            org.junit.Assert.assertTrue(AnimatePlan.phase(f, tl) is AnimatePlan.Phase.Hold)
+            org.junit.Assert.assertTrue(at.second in 0.0..1.0)
+            seen += at.first
+        }
+        org.junit.Assert.assertEquals(setOf(0, 2), seen)
+        // Fully clear in the middle of a rest.
+        val mid = (tl.hold / 2 * tl.fps).toInt()
+        org.junit.Assert.assertEquals(1.0, AnimatePlan.wordsAt(mid, tl, w, 3)!!.second, 1e-6)
+        org.junit.Assert.assertNull(AnimatePlan.wordsAt(mid, tl, s, 3))
+    }
+}

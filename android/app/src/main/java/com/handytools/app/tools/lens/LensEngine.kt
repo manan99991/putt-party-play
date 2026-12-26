@@ -16,4 +16,12 @@ object LensEngine {
             .toSet()
         return sentences.filter { it in top }.joinToString("\n") { "• $it" }
     }
+
+    /** The text as sentences to read aloud, none too long to skip past. */
+    fun sentences(text: String): List<String> = text.replace(Regex("[ \\t]+"), " ").split(Regex("(?<=[.!?。！？])\\s+|\\n{2,}")).map { it.replace("\n", " ").trim() }.filter { s -> s.any(Char::isLetterOrDigit) }
+        .flatMap { s -> if (s.length <= 400) listOf(s) else s.chunked(400) }
+
+    /** About how long is left from sentence [at], at a normal reading speed. */
+    fun secondsLeft(sentences: List<String>, at: Int, wordsAMinute: Int = 165): Int =
+        sentences.drop(at).sumOf { s -> s.split(' ').size + if (s.any { it.code > 0x2E80 }) s.length / 3 else 0 } * 60 / wordsAMinute
 }

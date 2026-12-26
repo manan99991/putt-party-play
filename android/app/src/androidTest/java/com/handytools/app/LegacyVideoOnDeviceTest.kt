@@ -165,7 +165,7 @@ class LegacyVideoOnDeviceTest {
             assertNotNull("$archive: no file page", find("Open", 30_000))
             clickStable("Open")
             val entry = device.wait(Until.findObject(By.text(inside)), 30_000)
-            assertNotNull("$archive: $inside isn't listed inside", entry)
+            assertNotNull("$archive: $inside isn't listed inside; on screen: " + device.findObjects(By.textContains("")).take(40).joinToString(" / ") { it.text ?: "" }, entry)
             clickStable(inside)  // open the file inside the archive
             // Its own page: Open first, then the ways on (the archive's viewer has no "Open" row, only "Open a file").
             val open = find("Open", 20_000)

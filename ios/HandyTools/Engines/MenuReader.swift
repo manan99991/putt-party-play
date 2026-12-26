@@ -115,7 +115,7 @@ enum MenuReader {
     // (元 円 원 € kr…). It may follow a space, a run of dots or dashes, or sit straight after a Chinese/Japanese
     // dish name with no space at all ("香辣鱼50元").
     private static let priceRE = try! NSRegularExpression(
-        pattern: #"(?:[.\-–—·_~]{2,}|\s[.\-–—·_~]?|^|(?<=[^\x00-\x7F]))((?:[€£$¥￥₹₩₺฿]|usd|eur|gbp|chf|rmb|cny|rs\.?)\s?)?(\d{1,5}(?:[.,]\d{1,2})?)\s?(€|£|\$|¥|￥|₹|₩|₺|฿|元|円|원|块|eur|usd|chf|kr|zł|rmb|yuan|tl)?\s*$"#,
+        pattern: #"(?:[.\-–—·_~…•]{2,}|…|\s[.\-–—·_~…•]?|^|(?<=[^\x00-\x7F]))((?:[€£$¥￥₹₩₺฿₽₫]|usd|eur|gbp|chf|rmb|cny|rs\.?)\s?)?(\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{1,2})?|\d{1,6}(?:[.,]\d{1,2})?)\s?(€|£|\$|¥|￥|₹|₩|₺|฿|₽|₫|đ|d|元|円|원|块|บาท|руб\.?|р\.?|Р|eur|usd|chf|kr|zł|rmb|yuan|tl|vnd|vnđ)?[!%\'`´]?\s*$"#,
         options: [.caseInsensitive])
     private static let spacedDigits = try! NSRegularExpression(pattern: #"(?<=\d) (?=\d)"#)
 
@@ -157,7 +157,7 @@ enum MenuReader {
             // A second price is written like the first ("$ 13.99 $ 39.99", "Full 90 / Half 50"); "Chicken 65 11.99" isn't two.
             if let f = firstHasCents, f != hasDecimals { break }
             firstHasCents = hasDecimals
-            guard let v = Double(num.replacingOccurrences(of: ",", with: ".")) else { break }
+            guard let v = priceValue(num) else { break }
             shownParts.insert(ns.substring(with: m.range).trimmingCharacters(in: CharacterSet(charactersIn: " .-–—_~·")), at: 0)
             value = v
             rest = ns.substring(to: m.range.location)
@@ -175,6 +175,17 @@ enum MenuReader {
         guard let v = value else { return nil }
         let name = rest.trimmingCharacters(in: CharacterSet(charactersIn: " .·-–—_~:|\t"))
         return (name, shownParts.joined(separator: " / "), v)
+    }
+
+    /// "9,000" (원), "55.000" (đ) and "1,200.50" are thousands; "12,50" is twelve and a half. 26 Dec: every Korean and
+    /// Vietnamese price was lost because a three-digit group after the mark wasn't a number at all.
+    static func priceValue(_ num: String) -> Double? {
+        var t = num
+        if t.range(of: #"^\d{1,3}([.,]\d{3})+$"#, options: .regularExpression) != nil { t = t.filter(\.isNumber) }
+        else if let r = t.range(of: #"[.,]\d{1,2}$"#, options: .regularExpression) {
+            t = String(t[..<r.lowerBound]).filter(\.isNumber) + "." + t[r].dropFirst()
+        }
+        return Double(t)
     }
 
     /// The camera's usual slips in a price at the end of a line: "S13.99" or "S 6.99" is $13.99 / $6.99, "S4" is 54,
@@ -216,7 +227,7 @@ enum MenuReader {
     static func strictPrices(_ lines: [String]) -> Bool {
         let priced = lines.compactMap { splitPrice($0) }
         guard priced.count >= 8 else { return false }
-        let styled = priced.filter { p in p.shown.contains { "$€£¥￥₹₩₺฿元円원".contains($0) } || p.shown.range(of: #"\d[.,]\d{2}\b"#, options: .regularExpression) != nil }
+        let styled = priced.filter { p in p.shown.contains { "$€£¥￥₹₩₺฿₽₫đ元円원".contains($0) } || p.shown.contains("บาท") || p.shown.range(of: #"\d[.,]\d{2}\b"#, options: .regularExpression) != nil }
         return Double(styled.count) >= 0.9 * Double(priced.count)
     }
 
@@ -252,10 +263,10 @@ enum MenuReader {
     static func lineHeight(_ b: Box) -> CGFloat { max(b.rect.height - abs(b.slope) * b.rect.width, b.rect.height * 0.35) }
 
     /// Whether two pieces sit on the same printed row, following the row's slope across the gap between them.
-    static func sameRow(_ a: Box, _ b: Box) -> Bool {
+    static func sameRow(_ a: Box, _ b: Box, tol: CGFloat = 0.5) -> Bool {
         let slope = (a.slope + b.slope) / 2
         let expected = a.rect.midY + slope * (b.rect.midX - a.rect.midX)
-        return abs(expected - b.rect.midY) < 0.5 * max(lineHeight(a), lineHeight(b))
+        return abs(expected - b.rect.midY) < tol * max(lineHeight(a), lineHeight(b))
     }
 
     /// The menu as lines in reading order (Manan, 23 Nov: a five-screen Indian board came back as 8 "dishes").
@@ -280,17 +291,23 @@ enum MenuReader {
     }
 
     static func lines(from boxes: [Box]) -> [String] {
-        var parts = boxes.filter { !$0.text.trimmingCharacters(in: .whitespaces).isEmpty }.flatMap(splitPriceThenDish)
+        // A run of leader dots read as its own piece sat between a dish and its price and stopped them pairing (26 Dec:
+        // every dotted menu in 9 languages lost its prices). Pieces with no letter or digit carry nothing.
+        var parts = boxes.filter { $0.text.contains { $0.isLetter || $0.isNumber } }.flatMap(splitPriceThenDish)
         let prices = parts.indices.filter { isPriceOnly(parts[$0].text) }.sorted { parts[$0].rect.minX < parts[$1].rect.minX }
-        for pi in prices where !parts[pi].text.isEmpty {
+        // Second look, a little looser, only for a price still alone and a dish still without one (26 Dec).
+        for tol: CGFloat in [0.5, 0.9] { for pi in prices where !parts[pi].text.isEmpty {
             let price = parts[pi]
             var best: (i: Int, gap: CGFloat)?
             for ni in parts.indices where ni != pi && !parts[ni].text.isEmpty && !isPriceOnly(parts[ni].text) {
                 let name = parts[ni]
                 let gap = price.rect.minX - name.rect.maxX
-                guard gap > -0.02, gap < 0.3, sameRow(name, price) else { continue }
+                // A price set flush right across the page (dotted leaders the camera doesn't read) is far from its dish:
+                // 26 Dec, every dotted menu lost its prices at 0.3. Nothing may sit between them (checked below).
+                let reach: CGFloat = price.rect.maxX > 0.7 ? 0.85 : 0.3
+                guard gap > -0.02, gap < reach, sameRow(name, price, tol: tol) else { continue }
                 // A dish that already has its price only takes a second one right beside it (Single / Family).
-                if splitPrice(name.text) != nil, gap > 0.06 { continue }
+                if splitPrice(name.text) != nil, gap > 0.06 || tol > 0.5 { continue }
                 // The row it lines up with best, then the nearest: on a tight board the rows are barely a line apart.
                 let slope = (name.slope + price.slope) / 2
                 let off = abs(name.rect.midY + slope * (price.rect.midX - name.rect.midX) - price.rect.midY) / max(lineHeight(name), lineHeight(price))
@@ -308,7 +325,7 @@ enum MenuReader {
             parts[b.i].text += " " + price.text.trimmingCharacters(in: .whitespaces)
             parts[b.i].rect = parts[b.i].rect.union(price.rect)
             parts[pi].text = ""
-        }
+        } }
         parts = parts.filter { !$0.text.isEmpty }
         if let cards = dishCards(parts) { return cards }
         return xyCut(parts).flatMap(rows)
@@ -868,7 +885,7 @@ enum MenuReader {
             guard letters >= 2 else { continue }
             let words = line.split(separator: " ").count
             let isCaps = line == line.uppercased() && letters >= 3
-            let looksHeading = (isCaps || words <= 3) && !line.hasSuffix(",") && line.first?.isUppercase == true && words <= 4
+            let looksHeading = (isCaps || words <= 3) && !line.hasSuffix(",") && (line.first?.isUppercase == true || line.first.map { $0.isLetter && !$0.isUppercase && !$0.isLowercase } == true) && words <= 4
             // A short capitalised line with no price is a section heading ("Tiffins / Dosas", "Tandoor"); if a lone price
             // follows it, it was a dish after all (handled above).
             if looksHeading {

@@ -82,7 +82,9 @@ struct Given: Identifiable {
     }
 
     /// What a file from the Files app is, by its name. nil for a kind of file no tool takes.
-    static func from(file url: URL) -> Given? {
+    static func from(file picked: URL) -> Given? {
+        // Bytes first on every path (26 Dec): a file whose name lies is read as what it is.
+        let url = FileLanding.stage(picked) ?? picked
         guard var g = read(file: url) else { return nil }
         g.name = url.lastPathComponent
         return g
@@ -91,7 +93,9 @@ struct Given: Identifiable {
     private static func read(file url: URL) -> Given? {
         let scoped = url.startAccessingSecurityScopedResource()
         defer { if scoped { url.stopAccessingSecurityScopedResource() } }
-        let ext = url.pathExtension.lowercased()
+        // The bytes decide, not the name (26 Dec).
+        let named = url.pathExtension.lowercased(), real = RealType.of(url).ext
+        let ext = real.isEmpty || real == "txt" ? named : real
         let type = UTType(filenameExtension: ext)
         if ext == "pdf" || type?.conforms(to: .pdf) == true {
             return (try? Data(contentsOf: url)).map { Given(payload: .file($0, ext: "pdf"), label: "A PDF") }
@@ -988,6 +992,13 @@ struct BuilderView: View {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 1) { buildFromAsk() }
             }
         }
+        .onReceive(NotificationCenter.default.publisher(for: .buildThis)) { _ in
+            // "Every time I …" said on a file's page: the sentence is built here, once that page has closed.
+            guard let words = BuildThis.words else { return }
+            BuildThis.words = nil; ask = words
+            NotificationCenter.default.post(name: .showTab, object: RootTab.home.rawValue)
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { buildFromAsk() }
+        }
         .onReceive(NotificationCenter.default.publisher(for: .openTool)) { _ in
             // A tool opened from a link was saved before this arrived, so pick it up.
             let saved = ChainStore.load()
@@ -1041,7 +1052,7 @@ struct BuilderView: View {
     @MainActor private func takePhotos(_ picked: [(Data, String)], asked: Int) async {
         let made: [(UIImage, ChainPayload)] = await Task.detached(priority: .userInitiated) {
             picked.compactMap { d, ext -> (UIImage, ChainPayload)? in
-                guard let small = UIImage.downsampled(d, maxDimension: 2048) else { return nil }
+                guard let small = autoreleasepool(invoking: { UIImage.downsampled(d, maxDimension: FileLanding.shown(of: picked.count)) }) else { return nil }
                 return (small, ChainPayload.isPhoto(ext) ? .file(d, ext: ext) : .image(BigPhoto.open(d) ?? small))
             }
         }.value
@@ -1096,7 +1107,7 @@ struct BuilderView: View {
         // Pure scale ladder — no step changes the CONTENT. Earlier the last two steps flipped Most loved from 6 tiles
         // to 3 mid-fit, which Manan saw as the Home "drawing 6 then dropping to 3" flicker on a tab change.
         return FitSteps(steps: [(1.1, false), (1.0, false), (0.94, false), (0.88, false), (0.82, false), (0.76, false), (0.7, false)],
-                        minScale: 0.7, resetKey: "\(ask.isEmpty)|\(shownCards.count)|\(ready.count)|\(note ?? "")|\(canDictate)|\(quickAnswer != nil)", fill: true, freeze: askFocused) { k, compact in
+                        minScale: 0.7, resetKey: "\(ask.isEmpty)|\(shownCards.count)|\(ready.count)|\(note ?? "")|\(canDictate)|\(quickAnswer != nil)", fill: true, freeze: askFocused, keepSize: !ask.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty) { k, compact in
             pad(AnyView(homeFace(k, compact: compact)))
         }
         .frame(maxHeight: .infinity, alignment: .top)
@@ -1249,7 +1260,7 @@ struct BuilderView: View {
                     gettingReady = true; note = nil
                     Task { await takePhotos(files, asked: files.count) }
                 }) { HaveTile(kind: "photo", title: "Photo", icon: "photo.on.rectangle.angled", hex: 0xF97316, height: h) }.buttonStyle(.plain).accessibilityIdentifier("have-photo")
-                PhotosPicker(selection: $anyVideos, maxSelectionCount: 20, selectionBehavior: .ordered, matching: .videos) { HaveTile(kind: "video", title: "Video", icon: "play.fill", hex: 0xEC4899, height: h) }
+                TenzyPhotosPicker(selection: $anyVideos, maxSelectionCount: 20, selectionBehavior: .ordered, matching: .videos) { HaveTile(kind: "video", title: "Video", icon: "play.fill", hex: 0xEC4899, height: h) }
                     .buttonStyle(.plain).accessibilityIdentifier("have-video")
                 Button { pickTypes = [.pdf]; pickingAny = true } label: { HaveTile(kind: "pdf", title: "PDF", icon: "doc.richtext.fill", hex: 0x8B5CF6, height: h) }
                     .buttonStyle(.plain).accessibilityIdentifier("have-pdf")
@@ -1894,10 +1905,19 @@ struct BuilderView: View {
                 return h.kind == .tool ? ReadyNow.fits(tool: h.id, kinds: named)
                     : ReadyNow.fits(start: flows.first { $0.id == h.id }?.steps.first?.takes, kinds: named)
             }.prefix(4)
-            if !hits.isEmpty {
+            let receipts = BuilderView.aboutReceipts(q)
+            let shown = receipts ? Array(hits.filter { h in BuilderView.receiptJob(h, flows: flows) }) : Array(hits)
+            if !shown.isEmpty || receipts {
                 VStack(alignment: .leading, spacing: 8) {
                     SectionLabel(text: "Tools that do this", icon: "bolt.fill")
-                    ForEach(Array(hits), id: \.id) { h in
+                    if receipts {
+                        // Receipts into the expense sheet by themselves, every day: the autorun first (25 Dec, Manan).
+                        Button { Task { @MainActor in SmartRunsView.showKind = .receipts }; NotificationCenter.default.post(name: .openTool, object: "smartruns", userInfo: ["from": "builder"]); ask = "" } label: {
+                            ActionRow(icon: "doc.text.viewfinder", tint: Color(hex: 0x2FB57A), title: L("Add new receipts to my expense sheet every day"),
+                                      line: L("Finds receipt photos since the last run and adds each one as a row. Only new ones, never twice."))
+                        }.buttonStyle(.plain).accessibilityIdentifier("ready-runner-receipts")
+                    }
+                    ForEach(shown, id: \.id) { h in
                         if h.kind == .tool, let t = TOOLS.first(where: { $0.id == h.id }) {
                             Button { NotificationCenter.default.post(name: .openTool, object: t.id, userInfo: ["from": "builder"]); ask = "" } label: {
                                 ActionRow(icon: t.icon, tint: Color(hex: HomeShelves.shelf(of: t.id)?.hex ?? 0x7B5CFF), art: ToolArt.image(t.id),
@@ -1912,6 +1932,21 @@ struct BuilderView: View {
                 }
             }
         }
+    }
+
+    /// Receipts or expenses asked about: only receipt and expense jobs are offered (25 Dec: "scan my receipts… into my
+    /// Excel sheet" offered Watermark my ID and Hear the words in a photo).
+    nonisolated static func aboutReceipts(_ q: String) -> Bool {
+        q.range(of: #"(?i)\b(receipts?|expenses?|reimburs\w*|recibos?|gastos?|re[çc]us?|d[ée]penses?|quittungen?|belege?|ausgaben|ricevut\w+|spese|despesas?)\b"#, options: .regularExpression) != nil
+            // Hindi joins a vowel sign onto the last letter ("रसीदें"), so these are looked for code unit by code unit.
+            || ["रसीद", "खर्च", "レシート", "領収書", "経費", "收据", "发票", "报销", "支出"].contains { (q as NSString).range(of: $0, options: .literal).location != NSNotFound }
+    }
+    @MainActor static func receiptJob(_ h: MeaningSearch.Hit, flows: [Chain]) -> Bool {
+        let words: String
+        if h.kind == .tool, let t = TOOLS.first(where: { $0.id == h.id }) { words = t.id + " " + t.name + " " + t.blurb + " " + (HomeShelves.jobName(t.id) ?? "") }
+        else if let c = flows.first(where: { $0.id == h.id }) { words = c.name + " " + c.about }
+        else { return false }
+        return words.range(of: #"(?i)receipt|expense|invoice|spend"#, options: .regularExpression) != nil
     }
 
     /// Built-in tools and ready-made/saved tools, ranked by what the words mean. One result per job: when a tool and a
@@ -2033,6 +2068,16 @@ struct BuilderView: View {
         }
         planning = true; askFocused = false
         let request = ask
+        // One decision for what the words want (Wish): something of theirs is looked up, a tool asked for by name opens, a sum is already answered
+        // above the box; everything else is planned as steps, as before.
+        let w = Wish.read(request, tools: BuilderView.meaningHits(Wish.named(request), flows: []).filter { $0.kind == .tool }.map { "tool-" + $0.id })
+        if w.want == .find || (w.want == .open && w.sure) {
+            planning = false; ask = ""
+            if w.want == .find { AskStuffView.from = request }
+            NotificationCenter.default.post(name: .openTool, object: w.want == .find ? "askstuff" : String(w.jobs[0].dropFirst(5)), userInfo: ["from": "builder"])
+            return
+        }
+        if w.want == .ask, w.answer != nil { planning = false; return }
         Task {
             let said = await Ask.judged(request, await PlanModel.said(request))
             await MainActor.run { planning = false; planned = Planned(ask: request, said: said) }
@@ -3068,6 +3113,11 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
     @State private var runNotes: [String] = []        // said while it works: how long it usually takes, a low battery
     @State private var runSerial = 0
     @State private var scamChecked: String?
+    /// A receipt held back for a look (26 Dec): shown as the editable card, with "Add to sheet" right there.
+    @State private var reviewKey: String?
+    /// The run waiting for the first-time sheet choice.
+    @State private var sheetFirst: (() -> Void)?
+    @State private var pickingSheetFolder = false
     /// A video waiting for you to pick its part (tools that keep a stretch: stories, reels, first minute).
     @State private var choosing: URL?
     @State private var partRange: ClosedRange<Double>?
@@ -3437,6 +3487,20 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                     output(result).id(result.identity)
                     if case .text = result { NotRight(tool: chain.name) }      // files have it beside Save and Share
                     otherLooks
+                }
+                Color.clear.frame(height: 0)
+                    .sheet(isPresented: Binding(get: { sheetFirst != nil }, set: { if !$0 { sheetFirst = nil } })) {
+                        SheetChooser(pickFolder: {
+                            let next = sheetFirst; sheetFirst = nil
+                            ExpenseSheet.choose(ExpenseSheet.freshName(taken: Set(RunningList.all().map(\.file))))
+                            next?(); DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) { pickingSheetFolder = true }
+                        }) { file in let next = sheetFirst; sheetFirst = nil; ExpenseSheet.choose(file); next?() }
+                    }
+                    .fileImporter(isPresented: $pickingSheetFolder, allowedContentTypes: [.folder]) { res in
+                        if case .success(let u) = res { ExpenseSheet.remember(folder: u) }
+                    }
+                if !busy, let k = reviewKey, let held = DataGrab.recalled(k) {
+                    ReceiptResult(receipt: held, photo: inputPhoto ?? initial.flatMap(ToolHandoff.image)).id(k)
                 }
                 if !batch.isEmpty { batchView }
                 sendOn
@@ -4053,6 +4117,9 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
         if b.contains(.passportPhoto) { return .face }
         if b.contains(.readCode) { return .code }
         if !b.isDisjoint(with: [.emojiFaces, .hideSensitive]) { return .people }
+        if b.contains(.makeTable) { return .table }
+        if b.contains(.businessCard) { return .card }
+        if b.contains(.calendarEvent) { return .event }     // "Copy a table": photos with rows and columns, not any page of print
         if b.contains(.photoPdf) { return .document }
         if chain.name.lowercased().contains("screenshot") { return .screenshot }   // "Email today's screenshots…": today's first
         if BuilderView.pictureOnly(chain) { return .photo }   // photos you took, screenshots left out
@@ -4286,7 +4353,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                 Image(uiImage: img).resizable().scaledToFit().frame(maxWidth: .infinity).frame(maxHeight: 360)
                     .opensFullSize(img, tool: chain.name)
                     .cardStyle(padding: HandySpacing.s8)
-            } else if ext.lowercased() == "pdf", PDFDocument(data: d)?.page(at: 0) != nil {
+            } else if ext.lowercased() == "pdf", Guarded.pdf(data: d)?.page(at: 0) != nil {
                 if chain.steps.contains(where: { $0.block == .photoPdf }) {
                     ScanInsight(pdf: d, original: inputPhoto)
                 }
@@ -4384,6 +4451,10 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
             if chain.combine == true { let one = SampleAssets.pdf(); runMany(count: 2, noun: "PDF") { _ in .file(one, ext: "pdf") } }
             else { go(.file(SampleAssets.pdf(), ext: "pdf")) }
         default:
+            // A test can hand the tool one of its own photos ("-samplefile <path>"): the receipt tests use their receipts.
+            if let u = FileLanding.testURLs("-samplefile")?.first, let d = try? Data(contentsOf: u) {
+                go(.file(d, ext: u.pathExtension.isEmpty ? "jpg" : u.pathExtension.lowercased())); return
+            }
             let doc = first.map { reads.contains($0) } ?? false
             // The paper that fits the job: a card for a contact tool, a poster for an event, a shelf for a deal…
             let job = chain.steps.first { [.businessCard, .calendarEvent, .priceCompare, .actionItems, .wifiQr, .returnBy].contains($0.block) }?.block
@@ -4413,9 +4484,14 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
     /// `from`: go on where the last run of this tool stopped, keeping what its finished steps made.
     private func go(_ input: ChainPayload, from: ChainRunner.Checkpoint? = nil) {
         if needsSignatureFirst({ go(input, from: from) }) { return }
+        // The first receipt into a sheet: pick one or make Expenses.xlsx, then the run goes on by itself.
+        if sheetFile != nil, chain.steps.last?.settings["list"].map({ $0 == RunningList.defaultName }) ?? true, !ExpenseSheet.chosen,
+           !Launch.uitest || Launch.args.contains("-askSheet") {
+            sheetFirst = { go(input, from: from) }; return
+        }
         markedWith = watermarkWords
         runTask?.cancel()   // one job at a time: a new one replaces the old, so what's shown is always what was picked
-        busy = true; result = nil; message = nil; report = nil; batch = []; outbox = nil; progressValue = 0; watchLine = nil
+        busy = true; result = nil; message = nil; report = nil; batch = []; outbox = nil; progressValue = 0; watchLine = nil; reviewKey = nil
         // The photo as it came in, for the before/after on the finish. A picture handed over in memory (shared, pasted)
         // is kept as a JPEG of the same pixels.
         // Decoding and re-encoding the photo happens off the main thread at the start of the run (5 Dec: three decodes and
@@ -4468,6 +4544,11 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                 // what was skipped and why, and what (if anything) couldn't finish.
                 report = multiStep ? rep : nil
                 lastStepInput = rep.finalInput
+                if case .review(let k)? = rep.stopper {
+                    // Not a stop: the receipt to fix and add, in place. No step log, no raw text read from the photo.
+                    reviewKey = k; report = nil; result = nil; message = nil   // nothing is sent or kept until it's added
+                    return
+                }
                 if case .text(let t)? = rep.finalInput { scamChecked = t } else { scamChecked = nil }
                 if let p = rep.result {
                     result = p
@@ -4553,7 +4634,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
         case .video(let u): return L("Your video is ready") + (SizeTarget.fileSize(u).map { " — " + SizeTarget.format($0) } ?? "") + ". " + tap
         case .file(let d, let ext):
             let e = ext.lowercased()
-            if e == "pdf", let n = PDFDocument(data: d)?.pageCount { return "\(L("Your PDF is ready")) — \(n) \(L(n == 1 ? "page" : "pages")), \(SizeTarget.format(d.count)). " + tap }
+            if e == "pdf", let n = Guarded.pdf(data: d)?.pageCount { return "\(L("Your PDF is ready")) — \(n) \(L(n == 1 ? "page" : "pages")), \(SizeTarget.format(d.count)). " + tap }
             if ChainPayload.isPhoto(e) { return "\(L("Your picture is ready")) — \(SizeTarget.format(d.count)). " + tap }
             if ChainPayload.isAudio(e) { return "\(L("Your recording is ready")) — \(SizeTarget.format(d.count)). " + tap }
             return "\(L("Your file is ready")) — \(e.uppercased()), \(SizeTarget.format(d.count)). " + tap
@@ -4568,6 +4649,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
             let tail = b.takes == .image ? " " + L("Try a clearer or closer photo.") : ""
             return LF("%1$@ works best with %2$@.", L(b.title), L(b.needs)) + tail
         case .failed(let b): return LF("%@ couldn't finish. Give it another go.", L(b.title))
+        case .review(let key): return DataGrab.heldWords(key)
         }
     }
 
@@ -4576,6 +4658,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
     static func bestEffortNote(_ f: ChainRunner.Failure) -> String {
         switch f {
         case .invalid(let s): return L(s)
+        case .review(let key): return DataGrab.heldWords(key)
         case .wrongInput, .nothingFound, .failed:
             // The step card above ("Here's how far it got") already explains why the last step
             // stopped — don't repeat that reason here, just introduce the result it still produced.
@@ -4699,6 +4782,10 @@ struct FitSteps<Content: View>: View {
     /// While true (the search field has the keyboard), ignore the room shrinking: Home keeps its size and the keyboard
     /// just overlays the lower cards, instead of every font/tile scaling down to fit the squeezed space.
     var freeze = false
+    /// While true (words in the say-it box: typed, pasted or dictated), Home stays at full size and scrolls. 25 Dec,
+    /// Manan's TestFlight 1798233240: after the microphone filled the box, "Tools that do this" made Home taller and the
+    /// fit shrank every font and icon to keep it on one screen (the same as the old "everything gets smaller after search").
+    var keepSize = false
     @ViewBuilder var content: (CGFloat, Bool) -> Content
     @State private var step = 0
     @State private var natural: CGFloat = 0
@@ -4722,7 +4809,7 @@ struct FitSteps<Content: View>: View {
                     .scaleEffect(s, anchor: .topLeading)
                     .frame(width: g.size.width, height: natural * s, alignment: .topLeading)
             }
-            .scrollDisabled(natural * s <= g.size.height + 1)
+            .scrollDisabled(!keepSize && natural * s <= g.size.height + 1)
             .scrollDismissesKeyboard(.interactively)
             .overlay(alignment: .topLeading) {
                 // UI tests only: how the fit was worked out, so a Home that scrolls says why.
@@ -4734,6 +4821,8 @@ struct FitSteps<Content: View>: View {
             .onPreferenceChange(ShrinkHeightKey.self) { h in
                 guard abs(h - natural) > 0.5 else { return }
                 natural = h
+                // Words in the box: the size stays exactly as it was; what doesn't fit scrolls.
+                if keepSize { return }
                 // The room from state, not from `g`: this closure can hold an old `g` (5 Dec, from the test's own readout:
                 // natural 757 in 725 of room, still on the first step, because the height it saw was stale and settle
                 // did nothing), and nothing else came along to make it step down.
@@ -4754,7 +4843,9 @@ struct FitSteps<Content: View>: View {
             .onChange(of: g.size.height, initial: true) { _, r in
                 // Search focused: the keyboard squeezed the height. Hold the current fit (keep `room` as it was) so
                 // nothing shrinks; the keyboard overlays the lower cards and the inner ScrollView handles any reach.
-                if freeze, room > 0, r < room { return }
+                if (freeze || keepSize), room > 0, r < room { return }
+                // Words in the box: the keyboard going away doesn't re-fit either; the size stays as it was.
+                if keepSize, room > 0 { room = r; return }
                 let grew = room > 0 && r > room + 1   // the first measure is not "growing"
                 room = r
                 if grew {
@@ -4773,10 +4864,11 @@ struct FitSteps<Content: View>: View {
                     scale = nil; settle(r)
                 }
             }
-            .onChange(of: resetKey) { restart() }
+            .onChange(of: resetKey) { if !keepSize { restart() } }
+            .onChange(of: keepSize) { _, k in if !k { restart() } }
             .onChange(of: freeze) { _, nowFrozen in
                 // Keyboard just dismissed: the room grows back, so re-fit Home to the full height from the roomiest step.
-                if !nowFrozen { restart() }
+                if !nowFrozen, !keepSize { restart() }
             }
             .onChange(of: step) { _, _ in
                 // Two steps can lay out to the same height (spacing that bottoms out), and then no new height arrives to

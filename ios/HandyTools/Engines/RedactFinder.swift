@@ -47,7 +47,7 @@ enum RedactFinder {
 
     /// Every hidden word searched for in the finished file — its own text, and a fresh read of each page.
     static func proof(hidden: [String], result: Data) -> Proof {
-        guard let doc = PDFDocument(data: result) else { return Proof(checked: hidden.count, stillFound: hidden) }
+        guard let doc = Guarded.pdf(data: result) else { return Proof(checked: hidden.count, stillFound: hidden) }
         var text = norm(doc.string ?? ""), unread = 0
         for i in 0..<doc.pageCount {
             guard let p = doc.page(at: i) else { continue }

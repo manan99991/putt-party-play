@@ -60,6 +60,7 @@ struct QRWifiView: View {
         }
         .fullScreenCover(isPresented: $showScanner) { ScanSheet { scanned = $0; showScanner = false } }
         .onChange(of: photoItem) { _, item in scanPhoto(item) }
+        .handoffEach("qrwifi") { scanImage($0) }
     }
 
     // MARK: Scan

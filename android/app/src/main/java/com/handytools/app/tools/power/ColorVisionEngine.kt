@@ -83,4 +83,25 @@ object ColorVisionEngine {
         }
         Bitmap.createBitmap(px, w, h, Bitmap.Config.ARGB_8888)
     } catch (_: Throwable) { null }
+
+    /** The same correction for the camera, quick enough for every frame: worked out once for 32,768 colours, then looked up. */
+    class Live(type: Int, simulate: Boolean = false) {
+        private val table = IntArray(32 * 32 * 32).also { t ->
+            for (i in t.indices) t[i] = (0xFF shl 24) or (((i shr 10) and 31) * 255 / 31 shl 16) or (((i shr 5) and 31) * 255 / 31 shl 8) or ((i and 31) * 255 / 31)
+            val b = Bitmap.createBitmap(t, 256, 128, Bitmap.Config.ARGB_8888)
+            (if (simulate) simulate(b, type) else daltonize(b, type))?.getPixels(t, 0, 256, 0, 0, 256, 128)
+        }
+        fun of(src: Bitmap): Bitmap {
+            val w = src.width; val h = src.height; val p = IntArray(w * h); src.getPixels(p, 0, w, 0, 0, w, h)
+            for (i in p.indices) { val c = p[i]; p[i] = table[((c shr 19) and 31 shl 10) or ((c shr 11) and 31 shl 5) or ((c shr 3) and 31)] }
+            return Bitmap.createBitmap(p, w, h, Bitmap.Config.ARGB_8888)
+        }
+    }
+
+    /** The colour in the middle, from a small patch so one speck doesn't decide it. */
+    fun middle(b: Bitmap): Int {
+        val r = maxOf(1, minOf(b.width, b.height) / 40); var n = 0; var x = 0; var y = 0; var z = 0
+        for (i in -r..r step maxOf(1, r / 4)) for (j in -r..r step maxOf(1, r / 4)) { val c = b.getPixel((b.width / 2 + i).coerceIn(0, b.width - 1), (b.height / 2 + j).coerceIn(0, b.height - 1)); x += (c shr 16) and 255; y += (c shr 8) and 255; z += c and 255; n++ }
+        return (0xFF shl 24) or (x / n shl 16) or (y / n shl 8) or (z / n)
+    }
 }

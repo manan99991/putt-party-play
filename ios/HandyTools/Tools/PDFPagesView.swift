@@ -177,7 +177,7 @@ struct PDFPagesView: View {
                 let after = ticked.last.map { $0 + 1 } ?? items.count, size = thumbs.first?.size ?? CGSize(width: 612, height: 792), wide = thumbs.isEmpty ? 612 : 612.0
                 insert(PDFPages.blank(CGSize(width: wide, height: (wide * size.height / max(1, size.width)).rounded())), after: after, say: L("A blank page is in."))
             }
-            PhotosPicker(selection: $photoPicks, maxSelectionCount: 30, matching: .images) { Label(L("Add photos"), systemImage: "photo.badge.plus") }.compactButton().accessibilityIdentifier("pages-photos")
+            TenzyPhotosPicker(selection: $photoPicks, maxSelectionCount: 30, matching: .images) { Label(L("Add photos"), systemImage: "photo.badge.plus") }.compactButton().accessibilityIdentifier("pages-photos")
             Button { adding = true; showFiles = true } label: { Label(L("Add another PDF"), systemImage: "plus.rectangle.on.rectangle") }.compactButton().accessibilityIdentifier("pages-add")
             act("Drop blank pages", "doc.badge.ellipsis", "pages-blank") {
                 let rest = items.filter { !PDFPages.looksBlank(thumbs[$0.index]) }, gone = items.count - rest.count
@@ -201,7 +201,7 @@ struct PDFPagesView: View {
         note = L("Checking which pages are upside down…"); working = true
         Task {
             let flips = await Task.detached(priority: .userInitiated) { () -> [Int] in
-                guard let doc = PDFDocument(data: data) else { return [] }
+                guard let doc = Guarded.pdf(data: data) else { return [] }
                 return look.filter { i in autoreleasepool { doc.page(at: i).map { PDFPages.looksUpsideDown(PDFSearchable.render($0, maxWidth: 1200)) } ?? false } }
             }.value
             working = false
@@ -242,7 +242,7 @@ struct PDFPagesView: View {
     private func append(_ url: URL) {
         let access = url.startAccessingSecurityScopedResource()
         defer { if access { url.stopAccessingSecurityScopedResource() } }
-        guard let extra = try? Data(contentsOf: url), let more = PDFDocument(data: extra), !more.isLocked, more.pageCount > 0 else { errorText = PDFOpen.problem(try? Data(contentsOf: url)); return }
+        guard let extra = try? Data(contentsOf: url), let more = Guarded.pdf(data: extra), !more.isLocked, more.pageCount > 0 else { errorText = PDFOpen.problem(try? Data(contentsOf: url)); return }
         if !fileName.hasSuffix(" + more") { fileName += " + more" }
         insert(extra, after: ticked.last.map { $0 + 1 } ?? items.count, say: LF("%1$d pages from %2$@ are in.", more.pageCount, url.deletingPathExtension().lastPathComponent))
     }
@@ -308,7 +308,7 @@ struct PDFPagesView: View {
         let name = fileName.components(separatedBy: CharacterSet(charactersIn: "/\\:")).joined(separator: "-")
         Task { @MainActor in
             let out: URL? = await Task.detached(priority: .userInitiated) {
-                guard let pages = PDFPages.build(data, items: plan), let built = PDFPages.numbered(pages, how), PDFDocument(data: built)?.pageCount == plan.count else { return nil }
+                guard let pages = PDFPages.build(data, items: plan), let built = PDFPages.numbered(pages, how), Guarded.pdf(data: built)?.pageCount == plan.count else { return nil }
                 let url = FileManager.default.temporaryDirectory
                     .appendingPathComponent("\(name.isEmpty ? "Document" : String(name.prefix(50))) (organized).pdf")
                 try? FileManager.default.removeItem(at: url)
@@ -317,7 +317,7 @@ struct PDFPagesView: View {
             }.value
             working = false
             // Preview the REAL output: reopen the saved file and show its first page as it will look.
-            if let url = out, let doc = PDFDocument(url: url), doc.pageCount > 0, let first = doc.page(at: 0) {
+            if let url = out, let doc = Guarded.pdf(url: url), doc.pageCount > 0, let first = doc.page(at: 0) {
                 resultURL = url; resultPages = doc.pageCount
                 resultPreview = first.thumbnail(of: CGSize(width: 900, height: 1200), for: .mediaBox)
                 HandyHaptics.success()

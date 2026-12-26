@@ -1,0 +1,1 @@
+1.0.24 to internal testers. The app is commit 4925f875, where every test passed, with only the version name changed.

@@ -1,0 +1,771 @@
+@ sgen0 parking-sign sign en flat parksign,photo-words
+# NO PARKING
+ANY TIME
+TOW-AWAY ZONE
+@ sgen1 parking-sign sign en blur parksign,translate
+# ROAD WORK AHEAD
+Expect delays
+Speed limit 25
+@! sgen2 parking-sign sign en dark parksign,translate,photo-words
+# 2 HOUR PARKING
+8AM - 6PM
+MON - SAT
+Permit holders excepted
+@ sgen3 parking-sign sign en crooked parksign,translate
+# NO STOPPING
+7-9 AM  4-6 PM
+Violators towed
+@ sgen4 parking-sign sign en flat parksign,photo-words
+# NO PARKING
+ANY TIME
+TOW-AWAY ZONE
+@! sgen5 parking-sign sign en flat parksign,translate
+# ROAD WORK AHEAD
+Expect delays
+Speed limit 25
+@ sgen6 parking-sign sign en flat parksign,photo-words
+# 2 HOUR PARKING
+8AM - 6PM
+MON - SAT
+Permit holders excepted
+@ sgen7 parking-sign sign en dark parksign,photo-words
+# NO STOPPING
+7-9 AM  4-6 PM
+Violators towed
+@! sgid0 parking-sign sign id flat parksign,translate,photo-words
+# DILARANG PARKIR
+Kendaraan akan diderek
+Pukul 06.00 - 22.00
+@ sgid1 parking-sign sign id flat parksign,photo-words
+# AREA PARKIR
+Khusus Tamu
+Maks. 2 jam
+@ sgid2 parking-sign sign id flat parksign,translate,photo-words
+# DILARANG PARKIR
+Kendaraan akan diderek
+Pukul 06.00 - 22.00
+@! sgid3 parking-sign sign id crooked parksign,translate
+# AREA PARKIR
+Khusus Tamu
+Maks. 2 jam
+@ sgko0 parking-sign sign ko crooked parksign,translate,photo-words
+# 주차금지
+견인지역
+24시간
+@ sgko1 parking-sign sign ko blur parksign,translate,photo-words
+# 공사중
+서행하시오
+우회도로 이용
+@! sgko2 parking-sign sign ko crooked parksign,photo-words
+# 주차금지
+견인지역
+24시간
+@ sgko3 parking-sign sign ko crooked parksign,photo-words
+# 공사중
+서행하시오
+우회도로 이용
+@ sges0 parking-sign sign es crooked parksign,photo-words
+# PROHIBIDO ESTACIONAR
+Grúa permanente
+Lunes a viernes 8-20
+@! sges1 parking-sign sign es flat parksign,translate
+# OBRAS
+Desvío a 200 m
+@ sges2 parking-sign sign es flat parksign,translate,photo-words
+# PROHIBIDO ESTACIONAR
+Grúa permanente
+Lunes a viernes 8-20
+@ sges3 parking-sign sign es flat parksign,photo-words
+# OBRAS
+Desvío a 200 m
+@! sgde0 parking-sign sign de dark parksign,photo-words
+# PARKEN VERBOTEN
+Abschleppzone
+Mo-Fr 7-19 Uhr
+@ sgde1 parking-sign sign de dark parksign,translate,photo-words
+# BAUSTELLE
+Durchfahrt verboten
+@ sgde2 parking-sign sign de crooked parksign,translate
+# PARKEN VERBOTEN
+Abschleppzone
+Mo-Fr 7-19 Uhr
+@! sgde3 parking-sign sign de flat parksign,photo-words
+# BAUSTELLE
+Durchfahrt verboten
+@ sgfr0 parking-sign sign fr blur parksign,translate,photo-words
+# STATIONNEMENT INTERDIT
+Enlèvement immédiat
+Sauf livraisons 7h-11h
+@ sgfr1 parking-sign sign fr flat parksign,translate
+# STATIONNEMENT INTERDIT
+Enlèvement immédiat
+Sauf livraisons 7h-11h
+@! sgja0 parking-sign sign ja crooked parksign,translate,photo-words
+# 駐車禁止
+レッカー移動
+8時-20時
+@ sgja1 parking-sign sign ja blur parksign,translate,photo-words
+# 駐車禁止
+レッカー移動
+8時-20時
+@ pt0 price-tag tag es dark pricecheck,photo-words
+# REBAJAS
+JACKETS
+Antes 56.00
+# Ahora 35
+Todas las tallas
+@! pt1 price-tag tag fr blur pricecheck,photo-words
+# SOLDES
+T-SHIRTS
+Avant 56.00
+# Maintenant 35
+Toutes tailles
+@ pt2 price-tag tag de flat pricecheck,photo-words
+# SALE
+JEANS
+Vorher 31.98
+# Jetzt 19.99
+Alle Größen
+@ pt3 price-tag tag en blur pricecheck,photo-words
+# SALE
+T-SHIRTS
+Was 79.92
+# Now 49.95
+All sizes
+@! pt4 price-tag tag en dark pricecheck,photo-words
+# SALE
+DRESSES
+Was 56.00
+# Now 35
+All sizes
+@ pt5 price-tag tag it dark pricecheck,photo-words
+# SALDI
+DRESSES
+Prima 14.40
+# Ora 9.00
+Tutte le taglie
+@ pt6 price-tag tag it crooked pricecheck,photo-words
+# SALDI
+JEANS
+Prima 19.20
+# Ora 12
+Tutte le taglie
+@! pt7 price-tag tag de flat pricecheck,photo-words
+# SALE
+SHOES
+Vorher 39.20
+# Jetzt 24.50
+Alle Größen
+@ pt8 price-tag tag en dark pricecheck,photo-words
+# SALE
+DRESSES
+Was 19.20
+# Now 12
+All sizes
+@ pt9 price-tag tag de crooked pricecheck,photo-words
+# SALE
+JACKETS
+Vorher 31.98
+# Jetzt 19.99
+Alle Größen
+@! bt0 ticket roll it crooked scan,vault,photo-words
+# CITY BUS
+Ticket No. 79596
+Zone 1-2
+Valid 7/4/2004 18:32
+Fare 1.20
+Keep for inspection
+@ bt1 ticket roll it flat scan,vault,photo-words
+# CITY BUS
+Ticket No. 11946
+1 trip
+Valid 6/5/1998 16:51
+Fare 2.50
+Keep for inspection
+@ bt2 ticket roll en flat scan,vault,photo-words
+# AUTOBUS
+Ticket No. 33296
+Adult
+Valid 9/1/1998 14:02
+Fare 2.80
+Keep for inspection
+@! bt3 ticket roll es blur scan,vault,photo-words
+# AUTOBUS
+Ticket No. 26648
+Adult
+Valid 17/1/1998 21:31
+Fare 3.00
+Keep for inspection
+@ bt4 ticket roll es crooked scan,vault,photo-words
+# AUTOBUS
+Ticket No. 30256
+Single fare
+Valid 5/5/2011 9:19
+Fare 1.00
+Keep for inspection
+@ bt5 ticket roll en blur scan,vault,photo-words
+# STADTBUS
+Ticket No. 76517
+1 trip
+Valid 1/6/2011 8:11
+Fare 3.50
+Keep for inspection
+@! bt6 ticket roll es dark scan,vault,photo-words
+# CITY BUS
+Ticket No. 97602
+1 trip
+Valid 25/2/2011 6:58
+Fare 1.50
+Keep for inspection
+@ bt7 ticket roll es crooked scan,vault,photo-words
+# STADTBUS
+Ticket No. 75722
+Zone 1-2
+Valid 19/5/2004 10:24
+Fare 3.80
+Keep for inspection
+@ bt8 ticket roll de crooked scan,vault,photo-words
+# CITY BUS
+Ticket No. 96551
+Single fare
+Valid 27/8/2011 11:36
+Fare 1.80
+Keep for inspection
+@! bt9 ticket roll de blur scan,vault,photo-words
+# TRAMWAY
+Ticket No. 39946
+Adult
+Valid 7/9/2004 16:00
+Fare 3.80
+Keep for inspection
+@ lt0 ticket roll en dark scan,vault,photo-words
+#  LUCKY 6
+Draw 1374  20 MAR
+A  29 46 44 41 35 36
+B  34 34 36 40 21 48
+Price $6.00
+Serial 2050412222
+%BAR
+@ lt1 ticket roll en blur scan,vault,photo-words
+#  POWER DRAW
+Draw 4304  17 SEP
+A  13 42 34 30 42 42
+B  15 46 28 49 39 36
+Price $3.00
+Serial 6284077497
+%BAR
+@! lt2 ticket roll en flat scan,vault,photo-words
+#  POWER DRAW
+Draw 8182  18 MAR
+A  28 12 37 32 48 16
+B  36 14 38 37 18 39
+Price $9.00
+Serial 8415040529
+%BAR
+@ lt3 ticket roll en flat scan,vault,photo-words
+#  LOTTO
+Draw 5433  21 SEP
+A  11 46 16 20 46 29
+B  17 24 13 44 30 03
+Price $2.00
+Serial 2195215881
+%BAR
+@ lt4 ticket roll en flat scan,vault,photo-words
+#  STATE LOTTERY
+Draw 1601  21 JAN
+A  01 33 05 34 33 01
+B  14 16 19 05 38 23
+Price $7.00
+Serial 9272867413
+%BAR
+@! lt5 ticket roll en blur scan,vault,photo-words
+#  STATE LOTTERY
+Draw 3855  7 DEC
+A  02 13 18 28 18 11
+B  04 30 43 21 18 38
+Price $6.00
+Serial 9424404272
+%BAR
+@ lt6 ticket roll en dark scan,vault,photo-words
+#  POWER DRAW
+Draw 1323  24 JAN
+A  46 24 02 09 30 21
+B  35 31 27 01 18 22
+Price $9.00
+Serial 5108908408
+%BAR
+@ lt7 ticket roll en blur scan,vault,photo-words
+#  POWER DRAW
+Draw 3346  23 SEP
+A  22 36 17 48 09 23
+B  22 32 19 02 23 25
+Price $9.00
+Serial 7259171229
+%BAR
+@! lt8 ticket roll en dark scan,vault,photo-words
+#  STATE LOTTERY
+Draw 2229  10 JUN
+A  36 19 16 47 49 02
+B  24 14 05 01 16 13
+Price $4.00
+Serial 3616076524
+%BAR
+@ lt9 ticket roll en flat scan,vault,photo-words
+#  POWER DRAW
+Draw 8409  14 SEP
+A  38 41 38 34 49 28
+B  26 35 43 20 31 05
+Price $9.00
+Serial 5883746727
+%BAR
+@ rc0 receipt roll en crooked receipt-run,datagrab,photo-words
+#  FRESH MART
+23/10/2026 8:38
+Pasta | 4.49
+Bread | 8.99
+Coffee | 6.25
+TOTAL | 19.73
+CARD **** 6354
+Thank you
+@! rc1 receipt roll en crooked receipt-run,datagrab,photo-words
+#  DAILY GROCER
+6/11/2026 16:49
+Coffee | 5.99
+Soap | 3.49
+Soap | 5.49
+Coffee | 3.49
+TOTAL | 18.46
+CARD **** 3994
+Thank you
+@ rc2 receipt roll en dark receipt-run,datagrab,photo-words
+#  DAILY GROCER
+6/2/2026 19:56
+Eggs | 3.99
+Milk | 1.49
+Apples | 1.25
+TOTAL | 6.73
+CARD **** 7280
+Thank you
+@ rc3 receipt roll en flat receipt-run,datagrab,photo-words
+#  FRESH MART
+26/7/2026 8:38
+Soap | 4.25
+Rice | 2.25
+Milk | 6.49
+TOTAL | 12.99
+CARD **** 5593
+Thank you
+@! rc4 receipt roll en crooked receipt-run,datagrab,photo-words
+#  CORNER SHOP
+14/3/2026 15:15
+Soap | 7.25
+Pasta | 3.25
+Soap | 1.25
+TOTAL | 11.75
+CARD **** 2221
+Thank you
+@ rc5 receipt roll en flat receipt-run,datagrab,photo-words
+#  FRESH MART
+17/6/2026 9:07
+Coffee | 2.25
+Rice | 3.49
+Soap | 1.25
+Pasta | 1.49
+Soap | 3.25
+TOTAL | 11.73
+CARD **** 5557
+Thank you
+@ rc6 receipt roll en blur receipt-run,datagrab,photo-words
+#  CORNER SHOP
+22/9/2026 10:03
+Soap | 2.49
+Bread | 4.25
+Milk | 5.49
+TOTAL | 12.23
+CARD **** 1195
+Thank you
+@! rc7 receipt roll en flat receipt-run,datagrab,photo-words
+#  CORNER SHOP
+24/1/2026 17:26
+Eggs | 3.99
+Coffee | 7.99
+Bread | 4.25
+Eggs | 3.99
+Coffee | 8.49
+TOTAL | 28.71
+CARD **** 5521
+Thank you
+@ rc8 receipt roll en blur receipt-run,datagrab,photo-words
+#  CORNER SHOP
+20/9/2026 11:17
+Soap | 5.25
+Eggs | 5.25
+Rice | 7.99
+Bread | 6.25
+Pasta | 5.99
+TOTAL | 30.73
+CARD **** 8647
+Thank you
+@ rc9 receipt roll en dark receipt-run,datagrab,photo-words
+#  CORNER SHOP
+1/6/2026 12:55
+Pasta | 2.49
+Milk | 4.25
+Rice | 2.99
+Milk | 3.49
+Bread | 5.25
+Eggs | 8.99
+TOTAL | 27.46
+CARD **** 4165
+Thank you
+@! md0 medicine-label plain de crooked medreminder,photo-words,translate
+#  Paracetamol 500 mg
+24 tablets
+Höchstens 3 pro Tag
+Alle 8 Stunden 1 Tablette einnehmen
+Filmtabletten
+Verw. bis 08/2027  Ch.-B. A1234
+%BAR
+@ md1 medicine-label tag de crooked medreminder,photo-words,translate
+#  Ibuprofen 200 mg
+30 tablets
+Alle 8 Stunden 1 Tablette einnehmen
+Höchstens 3 pro Tag
+Filmtabletten
+Für Kinder unzugänglich aufbewahren
+@ md2 medicine-label tag fr crooked medreminder,photo-words,translate
+#  Cetirizine 10 mg
+24 tablets
+Comprimés pelliculés
+EXP 08/2027  LOT A1234
+Ne pas dépasser 3 par jour
+Prendre 1 comprimé toutes les 8 heures
+%BAR
+@! md3 medicine-label plain de dark medreminder,photo-words,translate
+#  Ibuprofen 200 mg
+24 tablets
+Verw. bis 08/2027  Ch.-B. A1234
+Filmtabletten
+Höchstens 3 pro Tag
+Für Kinder unzugänglich aufbewahren
+%BAR
+@ md4 medicine-label tag en dark medreminder,photo-words,translate
+#  Ibuprofen 200 mg
+20 tablets
+Keep out of reach of children
+Do not exceed 3 tablets in 24 hours
+Take 1 tablet every 8 hours
+Film-coated tablets
+@ md5 medicine-label tag de blur medreminder,photo-words,translate
+#  Amoxicillin 250 mg
+10 tablets
+Alle 8 Stunden 1 Tablette einnehmen
+Höchstens 3 pro Tag
+Verw. bis 08/2027  Ch.-B. A1234
+Für Kinder unzugänglich aufbewahren
+%BAR
+@! md6 medicine-label card en crooked medreminder,photo-words,translate
+#  Omeprazole 20 mg
+30 tablets
+Do not exceed 3 tablets in 24 hours
+Film-coated tablets
+EXP 08/2027  LOT A1234
+Take 1 tablet every 8 hours
+%BAR
+@ md7 medicine-label card es flat medreminder,photo-words,translate
+#  Amoxicillin 250 mg
+30 tablets
+Mantener fuera del alcance de los niños
+Comprimidos recubiertos
+Tomar 1 comprimido cada 8 horas
+No superar 3 al día
+%BAR
+@ md8 medicine-label card es flat medreminder,photo-words,translate
+#  Cetirizine 10 mg
+20 tablets
+Mantener fuera del alcance de los niños
+Comprimidos recubiertos
+No superar 3 al día
+Tomar 1 comprimido cada 8 horas
+%BAR
+@! md9 medicine-label plain en crooked medreminder,photo-words,translate
+#  Amoxicillin 250 mg
+24 tablets
+EXP 08/2027  LOT A1234
+Take 1 tablet every 8 hours
+Keep out of reach of children
+Film-coated tablets
+@ md10 medicine-label plain de dark medreminder,photo-words,translate
+#  Amoxicillin 250 mg
+10 tablets
+Höchstens 3 pro Tag
+Verw. bis 08/2027  Ch.-B. A1234
+Alle 8 Stunden 1 Tablette einnehmen
+Filmtabletten
+%BAR
+@ md11 medicine-label plain es flat medreminder,photo-words,translate
+#  Ibuprofen 200 mg
+30 tablets
+Tomar 1 comprimido cada 8 horas
+Mantener fuera del alcance de los niños
+No superar 3 al día
+CAD 08/2027  LOTE A1234
+%BAR
+@! om0 menu plain es flat menu,translate,photo-words
+#  CAFÉ ROYAL
+Today
+Tortilla | 17.00
+Gazpacho | 3.00
+Café con leche | 4.95
+Paella | 12.00
+@ om1 menu book it flat menu,translate,photo-words
+#  EL RINCÓN
+Menu du jour
+Risotto ai funghi | 6.95
+Minestrone | 15.00
+Spaghetti al ragù | 16.50
+Espresso | 16.00
+@ om2 menu plain it dark menu,translate,photo-words
+#  TRATTORIA
+Menu du jour
+Spaghetti al ragù | 14.50
+Espresso | 3.95
+Risotto ai funghi | 12.00
+Minestrone | 15.95
+@! om3 menu plain fr crooked menu,translate,photo-words
+#  EL RINCÓN
+Est. 1952
+Poulet rôti | 13.50
+Tarte Tatin | 11.95
+Café crème | 6.95
+Soupe à l'oignon | 3.50
+@ om4 menu plain es dark menu,translate,photo-words
+#  CAFÉ ROYAL
+Today
+Paella | 4.95
+Café con leche | 5.95
+Flan | 14.50
+Gazpacho | 8.95
+@ om5 menu plain fr dark menu,translate,photo-words
+#  THE OLD INN
+Menu du jour
+Croque-monsieur | 17.50
+Poulet rôti | 2.00
+Soupe à l'oignon | 16.95
+Café crème | 3.50
+@! om6 menu book es dark menu,translate,photo-words
+#  CAFÉ ROYAL
+Today
+Tortilla | 15.95
+Paella | 13.00
+Café con leche | 11.00
+Flan | 11.95
+@ om7 menu plain en flat menu,translate,photo-words
+#  THE OLD INN
+Est. 1952
+Tomato Soup | 2.00
+Roast Chicken | 17.50
+Fish & Chips | 4.95
+Pot of Tea | 7.00
+@ om8 menu plain it blur menu,translate,photo-words
+#  THE OLD INN
+Est. 1952
+Minestrone | 17.95
+Risotto ai funghi | 16.50
+Spaghetti al ragù | 15.50
+Tiramisù | 13.00
+@! om9 menu book en flat menu,translate,photo-words
+#  EL RINCÓN
+Bill of Fare
+Pot of Tea | 12.50
+Fish & Chips | 17.95
+Tomato Soup | 3.95
+Roast Chicken | 6.50
+@ bk0 business-card card en flat cards,photo-words
+# Alex Rivera
+Photographer
+North Dental
+www.example.com
+16 Market St, Springfield
+alex@example.com
+@ bk1 business-card card en dark cards,photo-words
+Sam Lee
+Plumber
+Rivera & Co.
+34 Market St, Springfield
+sam@example.com
++1 555 460 6031
+@! bk2 business-card card en crooked cards,photo-words
+# Alex Rivera
+Accountant
+Lee Accounting
+www.example.com
+50 Market St, Springfield
+@ bk3 business-card card en flat cards,photo-words
+Lee Chen
+Dentist
+Lee Accounting
+www.example.com
+13 Market St, Springfield
+lee@example.com
++1 555 787 2989
+@ bk4 business-card card en flat cards,photo-words
+Jo Patel
+Accountant
+North Dental
++1 555 701 8036
+93 Market St, Springfield
+www.example.com
+jo@example.com
+@! bk5 business-card card en flat cards,photo-words
+Alex Rivera
+Plumber
+Lee Accounting
+70 Market St, Springfield
++1 555 796 1421
+www.example.com
+alex@example.com
+@ bk6 business-card card en flat cards,photo-words
+Kim Novak
+Photographer
+Rivera & Co.
+kim@example.com
+www.example.com
++1 555 884 3844
+@ bk7 business-card card en crooked cards,photo-words
+Ana Costa
+Accountant
+North Dental
++1 555 674 4834
+11 Market St, Springfield
+@! bk8 business-card card en crooked cards,photo-words
+Jo Patel
+Dentist
+Bright Studio
+91 Market St, Springfield
+www.example.com
+@ bk9 business-card card en blur cards,photo-words
+# Kim Novak
+Sales Manager
+North Dental
+www.example.com
++1 555 590 1221
+@ bk10 business-card card en blur cards,photo-words
+Kim Novak
+Architect
+Bright Studio
++1 555 517 1418
+kim@example.com
+www.example.com
+@! bk11 business-card card en flat cards,photo-words
+# Jo Patel
+Photographer
+Rivera & Co.
+33 Market St, Springfield
++1 555 267 6970
+jo@example.com
+www.example.com
+@ sc0 recipe shot en flat photo-words,translate
+# Pancakes
+Serves 4 · 20 min
+Ingredients
+200 g flour
+2 eggs
+300 ml milk
+Method
+Whisk everything and rest 10 minutes.
+@ sc1 map shot en flat photo-words,translate
+Search here
+Coffee · Restaurants · Gas
+Main St
+2nd Ave
+Park Rd
+Directions
+12 min drive
+@! sc2 list shot en flat photo-words,translate
+# To-do
+☐ Call the bank
+☐ Buy milk
+☑ Pay rent
+☐ Book dentist
++ Add task
+@ sc3 writing shot en flat photo-words,translate
+# Weather warning
+Heavy rain expected from 6 pm
+Avoid low-lying roads
+Issued by the weather service
+@ sc4 error shot en flat photo-words,translate
+# Something went wrong
+The app could not connect.
+Error code 503
+Try again
+@! sc5 writing shot en flat photo-words,translate
+# Storage
+iPhone 61.2 GB of 128 GB used
+Photos 32 GB
+Apps 18 GB
+Messages 4 GB
+Recommendations
+@ sc6 email shot en flat photo-words,translate
+# Inbox
+Your order has shipped
+Order #48213 is on its way. Arriving Thursday.
+From: Example Store
+@ sc7 ticket shot en flat photo-words,translate
+# Flight update
+Flight XA 214 now departs 18:40
+Gate B12
+Boarding 18:10
+Seat 14C
+@! sc8 recipe shot en flat photo-words,translate
+# Pancakes
+Serves 4 · 20 min
+Ingredients
+200 g flour
+2 eggs
+300 ml milk
+Method
+Whisk everything and rest 10 minutes.
+@ sc9 map shot en flat photo-words,translate
+Search here
+Coffee · Restaurants · Gas
+Main St
+2nd Ave
+Park Rd
+Directions
+12 min drive
+@ sc10 list shot en flat photo-words,translate
+# To-do
+☐ Call the bank
+☐ Buy milk
+☑ Pay rent
+☐ Book dentist
++ Add task
+@! sc11 writing shot en flat photo-words,translate
+# Weather warning
+Heavy rain expected from 6 pm
+Avoid low-lying roads
+Issued by the weather service
+@ sc12 error shot en flat photo-words,translate
+# Something went wrong
+The app could not connect.
+Error code 503
+Try again
+@ sc13 writing shot en flat photo-words,translate
+# Storage
+iPhone 61.2 GB of 128 GB used
+Photos 32 GB
+Apps 18 GB
+Messages 4 GB
+Recommendations
+@! sc14 email shot en flat photo-words,translate
+# Inbox
+Your order has shipped
+Order #48213 is on its way. Arriving Thursday.
+From: Example Store
+@ sc15 ticket shot en flat photo-words,translate
+# Flight update
+Flight XA 214 now departs 18:40
+Gate B12
+Boarding 18:10
+Seat 14C

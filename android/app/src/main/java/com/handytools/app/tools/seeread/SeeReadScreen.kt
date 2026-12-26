@@ -116,9 +116,9 @@ class Speaker(ctx: Context) {
             @Deprecated("Deprecated in Java") override fun onError(id: String?) { speaking = false }
         })
     }
-    fun say(s: String) {
+    fun say(s: String, lang: Locale = Locale.getDefault()) {
         if (s.isBlank()) return
-        tts.language = Locale.getDefault(); tts.setSpeechRate(rate)
+        tts.language = lang; tts.setSpeechRate(rate)
         speaking = tts.speak(s, TextToSpeech.QUEUE_FLUSH, null, "see") == TextToSpeech.SUCCESS
     }
     fun stop() { tts.stop(); speaking = false }
@@ -130,7 +130,7 @@ class Speaker(ctx: Context) {
  * describer. Only while the page is open; [camera] gives zoom and the light.
  */
 @Composable
-private fun rememberFrames(onFrame: (Bitmap) -> Unit): Pair<Boolean, () -> Camera?> {
+internal fun rememberFrames(onFrame: (Bitmap) -> Unit): Pair<Boolean, () -> Camera?> {
     val ctx = LocalContext.current
     val lifecycle = LocalLifecycleOwner.current
     var granted by remember { mutableStateOf(ContextCompat.checkSelfPermission(ctx, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) }
@@ -195,14 +195,9 @@ fun SeeReadScreen() {
 
 @Composable
 private fun ReadPanel() {
-    val open = LocalOpenTool.current
-    HCard(Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(t("Read text"), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
-            Text(t("Snap or pick anything with words — a letter, a label, a sign — and hear it read aloud, in plain English or boiled down to the gist."),
-                fontSize = 13.sp, color = Handy.palette.textSecondary)
-            HPrimaryButton("Read some text", Modifier.testTag("seeread-read")) { open?.invoke("lens") }
-        }
+    // The reader right here, as on the iPhone's See & Read: snap or pick anything with words and hear it, without leaving the hub.
+    Column(Modifier.fillMaxWidth().testTag("seeread-reader"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        com.handytools.app.tools.lens.LensContent()
     }
 }
 
@@ -233,7 +228,7 @@ private fun DescribePanel() {
         description = text; busy = false
         if (speak) speaker.say(text)
     }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { u: Uri? ->
+    val picker = com.handytools.app.tools.rememberLinePhotos(busy = { busy }) { u: Uri? ->
         if (u != null) scope.launch { withContext(Dispatchers.IO) { SafeBitmap.decode(ctx, u, 1280) }?.let { describe(it, true) } }
     }
 
@@ -242,7 +237,7 @@ private fun DescribePanel() {
         .clickable { latest?.let { b -> scope.launch { describe(b, true) } } }) {
         latest?.let { Image(it.asImageBitmap(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
         if (!granted) Text(t("Camera access is off. Turn it on in Settings, or pick a photo with the photo button below."), Modifier.align(Alignment.Center).padding(16.dp), color = Color.White)
-        Row(Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        com.handytools.app.ui.ChipFlow(Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             HChip(if (continuous) "Stop narrating" else "Narrate continuously", continuous) {
                 continuous = !continuous
                 loop?.cancel()
@@ -259,13 +254,13 @@ private fun DescribePanel() {
     if (description.isNotEmpty()) HCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(description, fontSize = 20.sp, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.testTag("seeread-description"))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 HChip("Repeat", false) { speaker.say(description) }
                 HChip("Read the text", false) {
                     val b = latest ?: return@HChip
                     scope.launch {
                         val r = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
-                        val s = runCatching { r.process(InputImage.fromBitmap(b, 0)).await().text }.getOrDefault("").trim(); r.close()
+                        val s = runCatching { com.handytools.app.tools.ReadingOrder.of(r.process(InputImage.fromBitmap(b, 0)).await()) }.getOrDefault("").trim(); r.close()
                         if (s.isEmpty()) speaker.say(t("I don't see any text.")) else { description = s; speaker.say(s) }
                     }
                 }
@@ -274,7 +269,7 @@ private fun DescribePanel() {
         }
     }
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text("🐢"); Slider(rate, { rate = it; speaker.rate = it; ctx.getSharedPreferences("seeread", 0).edit().putFloat("rate", it).apply() }, Modifier.weight(1f), valueRange = 0.6f..1.6f); Text("🐇")
+        Text("🐢"); com.handytools.app.ui.HSlider(rate, { rate = it; speaker.rate = it; ctx.getSharedPreferences("seeread", 0).edit().putFloat("rate", it).apply() }, Modifier.weight(1f), valueRange = 0.6f..1.6f); Text("🐇")
     }
     Text(t(if (ai) "Uses the camera and the phone's on-device AI; nothing leaves the phone. Descriptions are best-effort — not a mobility or safety aid."
         else "Runs on the phone's vision engine; with on-device AI the sentences get more natural. Best-effort — not a mobility or safety aid."), fontSize = 12.sp, color = Handy.palette.textSecondary)
@@ -324,7 +319,7 @@ private fun MagnifyPanel() {
         if (!granted) Text(t("The magnifier needs the camera. Turn it on, then come back."), Modifier.align(Alignment.Center).padding(16.dp), color = Color.White)
         if (frozen != null) Text(t("Frozen · zoom in with the slider"), Modifier.align(Alignment.TopStart).padding(12.dp)
             .background(Color(0xAA000000), CircleShape).padding(horizontal = 10.dp, vertical = 4.dp), color = Color.White, fontSize = 12.sp)
-        Row(Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        com.handytools.app.ui.ChipFlow(Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             HChip(if (torch) "Light off" else "Light", torch) { torch = !torch; camera()?.cameraControl?.enableTorch(torch) }
             HChip("Save", false) {
                 val b = shown ?: return@HChip
@@ -341,8 +336,8 @@ private fun MagnifyPanel() {
     }
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Text("🔍", fontSize = 14.sp)
-        if (frozen != null) Slider(frozenZoom, { frozenZoom = it }, Modifier.weight(1f), valueRange = 1f..6f)
-        else Slider(zoom, { zoom = it }, Modifier.weight(1f), valueRange = 1f..12f)
+        if (frozen != null) com.handytools.app.ui.HSlider(frozenZoom, { frozenZoom = it }, Modifier.weight(1f), valueRange = 1f..6f)
+        else com.handytools.app.ui.HSlider(zoom, { zoom = it }, Modifier.weight(1f), valueRange = 1f..12f)
         Text(String.format(Locale.US, "%.1f×", if (frozen != null) zoom * frozenZoom else zoom), fontSize = 12.sp, color = Handy.palette.textSecondary)
     }
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -352,7 +347,7 @@ private fun MagnifyPanel() {
         Text(t("Sharpen text"), color = MaterialTheme.colorScheme.onSurface)
         Switch(sharpen, { sharpen = it })
         Text("☀︎", fontSize = 12.sp, color = Handy.palette.textSecondary)
-        Slider(bright, { bright = it }, Modifier.weight(1f), valueRange = -0.3f..0.4f)
+        com.handytools.app.ui.HSlider(bright, { bright = it }, Modifier.weight(1f), valueRange = -0.3f..0.4f)
         Text("☀", fontSize = 16.sp, color = Handy.palette.textSecondary)
     }
     note?.let { Text("✓ " + t(it), fontSize = 12.sp, color = HandyColors.Accent) }

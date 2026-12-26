@@ -81,7 +81,12 @@ struct IdentifyView: View {
                     }.frame(maxWidth: .infinity, alignment: .leading).cardStyle(padding: HandySpacing.s12)
                 }
 
-                if outcome.guesses.isEmpty && outcome.barcode == nil {
+                if let note = outcome.sceneNote, outcome.guesses.isEmpty, outcome.barcode == nil {
+                    Label(L(outcome.subject == .person ? "A person" : "A photo of people"), systemImage: outcome.subject == .person ? "person.fill" : "person.2.fill").font(HandyFont.bodyStrong)
+                        .accessibilityIdentifier("identify-person")
+                    if let w = outcome.wearing { Label(LF("Wearing: %@", w), systemImage: "tshirt").font(HandyFont.caption) }
+                    Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+                } else if outcome.guesses.isEmpty && outcome.barcode == nil {
                     Text(L("No confident guess. Try filling the frame with the subject, in good light, against a plain background."))
                         .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 } else if !outcome.guesses.isEmpty {
@@ -98,7 +103,7 @@ struct IdentifyView: View {
                     }
                     if let t = outcome.text { Label(LF("Reads: %@", t), systemImage: "text.viewfinder").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
                     if let best {
-                        ForEach(Identifier.steps(best.label, text: outcome.text, barcode: outcome.barcode)) { st in
+                        ForEach(Identifier.steps(best.label, text: outcome.text, barcode: outcome.barcode, category: outcome.category)) { st in
                             Link(destination: st.url) { Label(L(st.title), systemImage: st.icon).frame(maxWidth: .infinity) }.primaryButton().accessibilityIdentifier("identify-step")
                         }
                         Link(destination: searchURL(best.label)) {

@@ -1,0 +1,3 @@
+HandyToolsTests/WhatIsItScoreTests
+HandyToolsTests/WhatIsItPageTests
+HandyToolsTests/WhatIsItHintsTests

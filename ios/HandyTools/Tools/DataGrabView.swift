@@ -72,11 +72,12 @@ struct DataGrabView: View {
             guard let item else { return }
             Task { if let d = await item.loadData(), let img = BigPhoto.open(d) { await MainActor.run { usePhoto(img) } } }
         }
+        .handoffEach("datagrab") { usePhoto($0) }
     }
 
     /// What the smart picker should show first for the kind being grabbed.
     private var findKind: PhotoFinder.Kind {
-        switch kind { case .receipt: return .receipt; case .card: return .card; default: return .document }
+        switch kind { case .receipt: return .receipt; case .card: return .card; case .event: return .event; case .table, .text: return .table }
     }
 
     private func usePhoto(_ img: UIImage) {

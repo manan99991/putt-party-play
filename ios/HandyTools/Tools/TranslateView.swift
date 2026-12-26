@@ -135,6 +135,10 @@ struct TranslateView: View {
                 await readPhoto(img, id)
             }
         }
+        .handoff("translate") { p in
+            if case .text(let t) = p { input = t; translate(t, from: fromCode, to: toCode, speak: false) }
+            else if let img = ToolHandoff.image(p) { let id = beginJob("Reading the photo…"); Task { await readPhoto(img, id) } }
+        }
         .task {
             let ids = await LanguageAvailability().supportedLanguages.map(\.minimalIdentifier)
             var seen = Set<String>(); let all = (ids + [fromCode, toCode]).filter { seen.insert($0).inserted }

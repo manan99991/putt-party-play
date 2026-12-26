@@ -22,8 +22,12 @@ struct TenzyApp: App {
     @AppStorage(Localizer.key) private var language = ""
 
     init() {
+        // The Excel copy of the expense sheet (in the folder picked in Files) follows every change, whoever made it.
+        RunningList.didWrite = { ExpenseSheet.mirror($0) }
+        if Launch.uitest, Launch.args.contains("-askSheet") { RunningList.chosenExpenseSheet = nil }   // the first-time choice, tested
         if Launch.uitest { FreezeWatch.shared.start() }   // the "no freeze" gate: records the worst main-thread stall for the UI test to read
         Diagnostics.shared.start()
+        CrashReports.start()                 // iPhone's own crash and freeze reports, kept on the phone (Settings › Help)
         SafetyReader.start()   // Tenzy's own reader for the safety check, at low priority: the word lists decide until it's there
         ToolNotifications.shared.install()   // so a tapped tool reminder opens that tool
         SmartAlerts.registerBackground()      // "tell me when…" checks, when iPhone grants a background refresh
@@ -88,6 +92,8 @@ struct TenzyApp: App {
                 }
                 // A button outside the app (Control Center, Lock Screen, a Shortcuts automation) asked for something.
                 if p == .active { OutsideActions.run() }
+                // Diary days sealed with an earlier key are sealed again with today's (a copy of each is kept first), off the main thread.
+                if p == .active, !Launch.uitest { Task.detached(priority: .userInitiated) { DataGuard.onLaunch(); DiaryStore.shared.recoverOldDays() } }
                 // The "Next up" widget gets what's coming up when Tenzy opens and as it's left, whatever was changed in between.
                 if p != .inactive, !Launch.uitest { Task(priority: .utility) { await NextUpFeed.refresh() } }
                 // Automatic parking: a drive that ended while Tenzy wasn't watching gets its spot now (29 Nov).
@@ -128,7 +134,7 @@ struct TenzyApp: App {
                 Task { await Launch.settled(); await RecordingSafety.rescue() }      // a recording Tenzy was closed in the middle of
                 FileLanding.runTestHooks()   // UI tests only: a file handed in the way each door does
                 if Launch.shownAt == nil { Launch.shownAt = Date() }
-                Task { await Launch.settled(); TenzyShortcuts.updateAppShortcutParameters() }   // Siri learns every tool name, in the chosen language
+                Task { await Launch.settled(); TenzyShortcuts.updateAppShortcutParameters(); _ = await Task.detached(priority: .utility) { ExpenseSheet.mirror(ExpenseSheet.file) }.value }   // Siri learns every tool name, in the chosen language
             }
             .onOpenURL { url in
                 // A file opened in Tenzy from the Share sheet / "Open in…" (Files, Downloads, Mail, Safari…):
@@ -157,6 +163,14 @@ struct TenzyApp: App {
                     showOnboarding = false
                     DetailsInbox.shared.receive(r)
                     NotificationCenter.default.post(name: .openTool, object: "contacts")
+                    return
+                }
+                // tenzy://meds?d=... (or the m.html link itself): someone's medicine list — "Add these medicines?", one tap.
+                if (url.scheme == "tenzy" && url.host == "meds") || url.absoluteString.hasPrefix(MedCare.linkPage) {
+                    guard let list = MedCare.imported(url.absoluteString) else { return }
+                    showOnboarding = false
+                    Task { @MainActor in MedStore.shared.offered = list }
+                    NotificationCenter.default.post(name: .openTool, object: "medreminder")
                     return
                 }
                 // tenzy://import?d=... from a shared tool link: Build your own opens and shows its steps; it's added if they say so.

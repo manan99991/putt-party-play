@@ -443,7 +443,7 @@ struct ScanView: View {
     private func importPDFs(_ urls: [URL]) {
         let n = urls.reduce(0) { sum, u in
             let access = u.startAccessingSecurityScopedResource(); defer { if access { u.stopAccessingSecurityScopedResource() } }
-            return sum + (PDFDocument(url: u)?.pageCount ?? 0)
+            return sum + (Guarded.pdf(url: u)?.pageCount ?? 0)
         }
         guard n <= Self.mostPages else { errorText = "That's a long PDF. Scan takes up to 60 pages at a time. Make Searchable and Organize Pages take any length."; return }
         working = true

@@ -74,3 +74,12 @@ HandyToolsUITests/PurchaseScreenTests
 HandyToolsTests/ManyReceiptsTests
 HandyToolsUITests/FreshEyesUITests
 HandyToolsTests/PlanOppositesTests
+HandyToolsTests/ReceiptFixTests
+HandyToolsTests/SmartReceiptsTests
+HandyToolsTests/SheetPeriodTests
+HandyToolsUITests/ReceiptSheetUITests
+HandyToolsTests/MedFrequencyTests
+HandyToolsTests/MedicineAlertTests
+HandyToolsUITests/MedFrequencyUITests
+HandyToolsTests/DiaryUpgradeTests
+HandyToolsTests/DataUpgradeTests

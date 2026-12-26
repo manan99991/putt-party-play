@@ -106,9 +106,9 @@ enum SizeTarget {
     /// isn't enough the pages are drawn, the right way up, with their words kept underneath while there's room for them.
     static func pdfSync(_ data: Data, targetBytes: Int) -> Data? {
         if data.count <= targetBytes { return data }
-        guard let doc = PDFDocument(data: data), doc.pageCount > 0, !doc.isLocked else { return nil }
+        guard let doc = Guarded.pdf(data: data), doc.pageCount > 0, !doc.isLocked else { return nil }
         if let light = doc.dataRepresentation(options: [PDFDocumentWriteOption.saveImagesAsJPEGOption: true, PDFDocumentWriteOption.optimizeImagesForScreenOption: true]),
-           light.count <= targetBytes, PDFDocument(data: light)?.pageCount == doc.pageCount { return light }
+           light.count <= targetBytes, Guarded.pdf(data: light)?.pageCount == doc.pageCount { return light }
         // Pixels per point, JPEG quality. Ends around 24 dpi / q 0.3.
         let ladder: [(CGFloat, CGFloat)] = [(2.0, 0.8), (1.6, 0.7), (1.3, 0.6), (1.0, 0.55), (0.8, 0.5), (0.65, 0.45), (0.5, 0.4), (0.4, 0.35), (0.33, 0.3)]
         let words = (0..<doc.pageCount).map { i in autoreleasepool { doc.page(at: i).map(lines) ?? [] } }

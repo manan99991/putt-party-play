@@ -11,7 +11,9 @@ enum FileRules {
 
     static func kind(ext: String, bytes: Int, lastOpened: Date?, now: Date = Date()) -> Kind? {
         let e = ext.lowercased()
-        if videoTypes.contains(e) { return bytes >= least[.video]! ? .video : nil }
+        // UI tests (-seedfileclip) bring a real clip of a few MB; on a phone the floor is 25 MB.
+        let videoFloor = Launch.uitest && Launch.args.contains("-seedfileclip") ? 1_000_000 : least[.video]!
+        if videoTypes.contains(e) { return bytes >= videoFloor ? .video : nil }
         if e == "pdf" { return bytes >= least[.pdf]! ? .pdf : nil }
         if audioTypes.contains(e) { return bytes >= least[.audio]! ? .audio : nil }
         guard bytes >= least[.old]!, let d = lastOpened, now.timeIntervalSince(d) >= oldDays * 86_400 else { return nil }

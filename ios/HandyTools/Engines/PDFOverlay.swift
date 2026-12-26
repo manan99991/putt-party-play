@@ -43,7 +43,7 @@ enum PDFOverlay {
     /// (top-left origin) coordinates of the displayed page. `info` carries passwords and permissions; `flatten`
     /// turns each finished page into a picture so nothing drawn on it can be lifted off in a PDF editor.
     static func rewrite(_ data: Data, info: [String: Any] = [:], flatten: Bool = false, decorate: (Int, CGSize, CGContext) -> Void) -> Data? {
-        guard let doc = PDFDocument(data: data), doc.pageCount > 0, !doc.isLocked else { return nil }
+        guard let doc = Guarded.pdf(data: data), doc.pageCount > 0, !doc.isLocked else { return nil }
         let out = NSMutableData()
         guard let consumer = CGDataConsumer(data: out as CFMutableData) else { return nil }
         var firstBox = CGRect(x: 0, y: 0, width: 612, height: 792)
@@ -229,7 +229,7 @@ enum PDFSecure {
 
     /// Apply a whole Protection in one pass. nil for an unreadable or locked file.
     static func apply(_ data: Data, _ p: Protection, day: Date = Date(), progress: ((Double) -> Void)? = nil) -> Data? {
-        guard let doc = PDFDocument(data: data), !doc.isLocked else { return nil }
+        guard let doc = Guarded.pdf(data: data), !doc.isLocked else { return nil }
         let n = doc.pageCount
         var info: [String: Any] = [kCGPDFContextCreator as String: "Tenzy"]
         if p.encrypts {
@@ -248,7 +248,7 @@ enum PDFSecure {
 
     /// The first page with the watermark on it, exactly as it will be drawn — for the live preview.
     static func preview(_ data: Data, _ p: Protection, width: CGFloat = 900) -> UIImage? {
-        guard let doc = PDFDocument(data: data), !doc.isLocked, let page = doc.page(at: 0) else { return nil }
+        guard let doc = Guarded.pdf(data: data), !doc.isLocked, let page = doc.page(at: 0) else { return nil }
         let size = PDFOverlay.displaySize(page)
         let k = width / max(size.width, 1)
         let fmt = UIGraphicsImageRendererFormat(); fmt.scale = k; fmt.opaque = true
@@ -272,7 +272,7 @@ enum PDFSecure {
         var pages: Int
     }
     static func check(_ data: Data, password: String, watermark: String) -> Check? {
-        guard let doc = PDFDocument(data: data) else { return nil }
+        guard let doc = Guarded.pdf(data: data) else { return nil }
         let opensFree = !doc.isLocked
         var opens = opensFree
         if doc.isLocked { opens = doc.unlock(withPassword: password) }
@@ -283,12 +283,12 @@ enum PDFSecure {
     }
 
     /// Is this PDF password-locked (needs a password to open)?
-    static func isLocked(_ data: Data) -> Bool { PDFDocument(data: data)?.isLocked ?? false }
+    static func isLocked(_ data: Data) -> Bool { Guarded.pdf(data: data)?.isLocked ?? false }
 
     /// Lock a PDF so it asks for `password` to open (and to change). Nil for an empty password or an
     /// already-locked file.
     static func protect(_ data: Data, password: String) -> Data? {
-        guard !password.isEmpty, let doc = PDFDocument(data: data), !doc.isLocked else { return nil }
+        guard !password.isEmpty, let doc = Guarded.pdf(data: data), !doc.isLocked else { return nil }
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("tenzy-protect-\(UUID().uuidString).pdf")
         defer { try? FileManager.default.removeItem(at: url) }
         guard doc.write(to: url, withOptions: [.userPasswordOption: password, .ownerPasswordOption: password]) else { return nil }
@@ -298,7 +298,7 @@ enum PDFSecure {
     /// Remove the password: unlock with `password` and save a copy that opens freely. Nil if the
     /// password is wrong.
     static func unlock(_ data: Data, password: String) -> Data? {
-        guard let doc = PDFDocument(data: data) else { return nil }
+        guard let doc = Guarded.pdf(data: data) else { return nil }
         if doc.isLocked { guard doc.unlock(withPassword: password) else { return nil } }
         let out = PDFDocument()
         for i in 0..<doc.pageCount {

@@ -268,7 +268,8 @@ struct MenuView: View {
         guard let item else { return }
         reading = true; errorText = nil; items = []; translated = [:]; picks = []
         Task {
-            guard let d = await item.loadData(), let img = BigPhoto.open(d) else {
+            // 26 Dec: decoding a big photo took the screen for seconds (log: 6 s freezes in Menu Assistant) — off the main thread.
+            guard let d = await item.loadData(), let img = await OffPool.run({ BigPhoto.open(d) }) else {
                 await MainActor.run { reading = false; errorText = "Couldn't open that photo." }; return
             }
             await MainActor.run { read(img) }
@@ -289,7 +290,7 @@ struct MenuView: View {
                 await MainActor.run { reading = false; errorText = L("Reading this menu is taking too long. Try one page or column at a time, in good light.") }
                 return
             }
-            let parsed = MenuReader.parse(lines)
+            let parsed = await OffPool.run { MenuReader.parse(lines) }
             await MainActor.run {
                 reading = false
                 // A dish has a price, a description, or a real name — never a stray scrap of OCR.

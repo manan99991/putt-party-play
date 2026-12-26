@@ -22,6 +22,13 @@ jobs:
           df -h ~ | tail -1
           FREE=$(df -g ~ | tail -1 | awk '{print $4}')
           [ "$FREE" -ge 25 ] || { echo "::error::only ${FREE} GB free on the Mac mini"; exit 1; }
+      - name: Clean work folder on the mini (no sparse checkout left from another job; lesson iPhone 33)
+        working-directory: .
+        run: |
+          [ -d .git ] || exit 0
+          git sparse-checkout disable 2>/dev/null || true
+          git config --unset-all core.sparseCheckout 2>/dev/null; git config --unset-all core.sparseCheckoutCone 2>/dev/null; git config --unset-all extensions.worktreeConfig 2>/dev/null
+          rm -f .git/config.worktree .git/info/sparse-checkout .git/index.lock; true
       - uses: actions/checkout@v4
         with: { fetch-depth: 1 }
       - run: echo "DEVELOPER_DIR=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer" >> "$GITHUB_ENV"

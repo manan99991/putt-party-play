@@ -113,7 +113,7 @@ enum SmallerVideo {
         let k = how.longest.map { min(1, $0 / max(f.size.width, f.size.height, 1)) } ?? 1
         let w = max(2, Int(f.size.width * k / 2) * 2), h = max(2, Int(f.size.height * k / 2) * 2)
         let out = VideoEngine.tempURL("mov")
-        guard let reader = try? AVAssetReader(asset: asset), let writer = try? AVAssetWriter(outputURL: out, fileType: .mov) else { why = "reader or writer"; return nil }
+        guard let reader = try? Guarded.reader(asset: asset), let writer = try? AVAssetWriter(outputURL: out, fileType: .mov) else { why = "reader or writer"; return nil }
         if tags { writer.metadata = about }
 
         let vo = AVAssetReaderTrackOutput(track: vt, outputSettings: [kCVPixelBufferPixelFormatTypeKey as String: f.hdr ? kCVPixelFormatType_420YpCbCr10BiPlanarVideoRange : kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange,

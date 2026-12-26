@@ -627,7 +627,10 @@ extension ChainStep {
 }
 
 enum ChainRunner {
-    enum Failure: Error, Equatable { case invalid(String), wrongInput(Block), nothingFound(Block), failed(Block) }
+    /// `review`: a receipt whose numbers need one look before it goes into a sheet (26 Dec). Never a dead end: the run page
+    /// shows the receipt as an editable card with both numbers to pick from and "Add to sheet" right there. The value is the
+    /// key the receipt is remembered under (DataGrab.recalled).
+    enum Failure: Error, Equatable { case invalid(String), wrongInput(Block), nothingFound(Block), failed(Block), review(String) }
 
     /// Runs every step in order. Each step does its best with what it is given; a step that cannot
     /// produce anything stops the chain with a reason naming it (never a silent empty result).
@@ -773,7 +776,7 @@ enum ChainRunner {
             }
             return did == 0 ? .failure(last) : .success(.text(out.joined(separator: "\n")))
         case .file(let d, let ext) where ext.lowercased() == "pdf":
-            guard let doc = PDFDocument(data: d), !doc.isLocked, doc.pageCount > 0 else { return .failure(.failed(b)) }
+            guard let doc = Guarded.pdf(data: d), !doc.isLocked, doc.pageCount > 0 else { return .failure(.failed(b)) }
             let made = PDFDocument()
             var did = 0
             for i in 0..<doc.pageCount {
@@ -792,7 +795,7 @@ enum ChainRunner {
                         // A watermark hides nothing and moves nothing: the page's own words go under it, letter for letter.
                         let own = b == .watermark && abs(img.size.width / max(1, img.size.height) - shown.size.width / max(1, shown.size.height)) < 0.01 ? SizeTarget.lines(page) : []
                         guard let one = DocEngine.pdf(images: [img], ocr: [words ? (own.isEmpty ? DocEngine.recognize(img) : own) : nil], options: opts),
-                              let p = PDFDocument(data: one)?.page(at: 0), let copy = p.copy() as? PDFPage else { return false }
+                              let p = Guarded.pdf(data: one)?.page(at: 0), let copy = p.copy() as? PDFPage else { return false }
                         made.insert(copy, at: made.pageCount); return true
                     }
                     guard ok else { return .failure(.failed(b)) }
@@ -841,7 +844,7 @@ enum ChainRunner {
                 || (want.unicodeScalars.contains { $0.value > 0x2E7F } && inside.contains(r.value))      // Chinese and Japanese have no spaces
         case .overMB: yes = (size() ?? 0) > r.number * 1_000_000
         case .overPages:
-            if case .file(let d, let e) = p, e.lowercased() == "pdf" { yes = Double(PDFDocument(data: d)?.pageCount ?? 0) > r.number } else { yes = false }
+            if case .file(let d, let e) = p, e.lowercased() == "pdf" { yes = Double(Guarded.pdf(data: d)?.pageCount ?? 0) > r.number } else { yes = false }
         case .overWords: yes = Double(words().split { $0.isWhitespace }.count) > r.number
         case .overSeconds:
             switch p {
@@ -873,7 +876,7 @@ enum ChainRunner {
         case .image(let img): return redraw(img)
         case .file(let d, let ext) where ChainPayload.isPhoto(ext): return BigPhoto.open(d).flatMap(redraw)
         case .file(let d, let ext) where ext.lowercased() == "pdf":
-            guard let doc = PDFDocument(data: d), !doc.isLocked, let again = doc.dataRepresentation(), again != d else { return nil }
+            guard let doc = Guarded.pdf(data: d), !doc.isLocked, let again = doc.dataRepresentation(), again != d else { return nil }
             return .file(again, ext: ext)
         case .video(let u): return await VideoEngine.transcodeH264(AVURLAsset(url: u)).map { .video($0) }
         default: return nil
@@ -1039,6 +1042,7 @@ enum ChainRunner {
                 if !rest.isEmpty { lines.append("Also: " + rest.joined(separator: ", ")) }
             }
             if let t = o.text { lines.append("Text: \(t)") }
+            if !lines.isEmpty { lines.append("Kind: \(o.category.rawValue)") }
             if let code = o.barcode { lines.append("Barcode: \(code)" + (o.symbology.map { " (\($0))" } ?? "")) }
             return lines.isEmpty ? .failure(.nothingFound(b)) : .success(.text(lines.joined(separator: "\n")))
 
@@ -1084,7 +1088,7 @@ enum ChainRunner {
                 var rows: [String] = []
                 for p in papers {
                     var r = await ReceiptAI.read(p); guard let paid = r.total else { continue }
-                    if r.doubt || r.added || (!DataGrab.agrees(r) && !r.lines.isEmpty), let why = DataGrab.check(r) { return .failure(.invalid("\(L("Check this total.")) \(L(why)) \(L("Nothing was added yet. Open the photo with Read receipts to put it right and add it."))")) }
+                    if r.doubt || r.added || (!DataGrab.agrees(r) && !r.lines.isEmpty), DataGrab.check(r) != nil { return .failure(.review(DataGrab.held(r))) }
                     if ExpenseCheck.taxImpossible(r.tax, total: paid) { r.tax = nil }
                     let two = DataGrab.expenseRow(r).components(separatedBy: "\n"); rows += rows.isEmpty ? two : Array(two.dropFirst())
                 }
@@ -1096,8 +1100,9 @@ enum ChainRunner {
             guard r.total != nil, DataGrab.looksLikeReceipt(t) else {
                 return .failure(.invalid("That doesn't look like a receipt, so nothing was added to your sheet. Use a photo or screenshot of the receipt itself."))
             }
-            // A total that its own lines don't bear out never goes into the sheet unseen.
-            if r.doubt || r.added || (!DataGrab.agrees(r) && !r.lines.isEmpty), let why = DataGrab.check(r) { return .failure(.invalid("\(L("Check this total.")) \(L(why)) \(L("Nothing was added yet. Open the photo with Read receipts to put it right and add it."))")) }
+            // A total that its own lines don't bear out never goes into the sheet unseen, and never stops the person either:
+            // the run page shows the receipt to fix in place (both numbers one tap away) and adds it from there.
+            if r.doubt || r.added || (!DataGrab.agrees(r) && !r.lines.isEmpty), DataGrab.check(r) != nil { return .failure(.review(DataGrab.held(r))) }
             // A tax that can't be right isn't written; the result page says so and shows both numbers to check.
             var safe = r; if ExpenseCheck.taxImpossible(r.tax, total: r.total ?? 0) { safe.tax = nil }
             let row = DataGrab.expenseRow(safe)
@@ -2466,7 +2471,7 @@ enum ChainCombine {
         if !pdfs.isEmpty, images.isEmpty {
             let out = PDFDocument()
             for d in pdfs {
-                guard let doc = PDFDocument(data: d) else { return nil }
+                guard let doc = Guarded.pdf(data: d) else { return nil }
                 for i in 0..<doc.pageCount {
                     if let p = doc.page(at: i) { out.insert((p.copy() as? PDFPage) ?? p, at: out.pageCount) }
                 }
@@ -2726,8 +2731,12 @@ enum RunningList {
         // A sheet that is there but can't be read right now reads as empty, and writing then would replace every row it holds.
         let u = folder.appendingPathComponent(fileName)
         if FileManager.default.fileExists(atPath: u.path), (try? String(contentsOf: u, encoding: .utf8)) == nil { return false }
-        return (try? text.write(to: folder.appendingPathComponent(fileName), atomically: true, encoding: .utf8)) != nil
+        let ok = (try? text.write(to: folder.appendingPathComponent(fileName), atomically: true, encoding: .utf8)) != nil
+        if ok { didWrite?(fileName) }
+        return ok
     }
+    /// Told after every sheet is written: the app keeps the visible Excel copy (Files › … › Expenses.xlsx) in step.
+    nonisolated(unsafe) static var didWrite: ((String) -> Void)?
     // The sheet as it was before rows were taken out, for a month: "Undo" still works tomorrow.
     private static func beforeURL(_ fileName: String) -> URL {
         let d = base.appendingPathComponent("ListsBefore", isDirectory: true); try? FileManager.default.createDirectory(at: d, withIntermediateDirectories: true); return d.appendingPathComponent(fileName)

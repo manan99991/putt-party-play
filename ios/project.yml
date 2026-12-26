@@ -19,7 +19,7 @@ settings:
     # class of audio-callback crashes at once instead of annotating each callback individually.
     SWIFT_VERSION: "5.0"
     DEVELOPMENT_TEAM: "YOUR_TEAM_ID"      # <- Apple Developer team id
-    MARKETING_VERSION: "1.2.71"
+    MARKETING_VERSION: "1.2.72"
     CURRENT_PROJECT_VERSION: "1"
     TARGETED_DEVICE_FAMILY: "1,2"
     SWIFT_STRICT_CONCURRENCY: minimal
@@ -355,11 +355,24 @@ targets:
       - HandyTools/Engines/LinkCleaner.swift
       - HandyTools/Engines/PriceBrain.swift
       - HandyTools/Engines/Identifier.swift
+      - HandyTools/Engines/IdentifyRules.swift
       - HandyTools/Engines/SceneDescriber.swift
       - HandyTools/Engines/PageFlatten.swift
       - HandyTools/Engines/PaperSplit.swift
       - HandyTools/Engines/TableGrid.swift
       - HandyTools/Engines/ReceiptWords.swift
+      - HandyTools/Engines/ReceiptFix.swift
+      - HandyTools/Engines/ExpenseSheet.swift
+      - HandyTools/Engines/XLSXWriter.swift
+      - HandyTools/Engines/ZipWriter.swift
+      # "What is this", so the Share sheet says and orders the same as the app's page.
+      - HandyTools/Engines/WhatIsIt.swift
+      - HandyTools/Engines/WhatIsItModel.swift
+      - HandyTools/Engines/WhatIsItType.swift
+      - HandyTools/Engines/WhatIsItJobs.swift
+      - HandyTools/Engines/WhatIsItEyes.swift
+      - HandyTools/Engines/WhatIsItHints.swift
+      - HandyTools/Engines/MRZ.swift
       # The email / message composer, so a tool that ends with "Email it" can do that from the share sheet too.
       - HandyTools/Tools/BuilderSend.swift
       - HandyTools/Tools/BuilderStyle.swift

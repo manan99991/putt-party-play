@@ -5,6 +5,10 @@ name: Android on a device
 
 on:
   workflow_dispatch:
+    inputs:
+      classes:
+        description: "Only these test classes (comma-separated, full names); empty = the usual set"
+        default: ""
   push:
     branches: [handytools]
     paths:
@@ -85,22 +89,41 @@ jobs:
             echo "private photos pushed: $n"
             rm -rf "${RUNNER_TEMP:?}/real"
           fi
+          # 26 Dec: the Vault matrix's files, made here with FFmpeg (test patterns and tones only).
+          if [ "${{ github.ref_name }}" = "tenzy-vault-26dec" ]; then
+            command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
+            V="$RUNNER_TEMP/vault"; mkdir -p "$V"
+            ffmpeg -v error -y -f lavfi -i testsrc2=size=640x360:rate=30:duration=4 -f lavfi -i sine=frequency=440:duration=4 -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest "$V/v.mp4" || true
+            ffmpeg -v error -y -i "$V/v.mp4" -c copy -f mov "$V/v.mov" || true
+            ffmpeg -v error -y -f lavfi -i testsrc2=size=640x360:rate=30:duration=4 -c:v libx265 -pix_fmt yuv420p -tag:v hvc1 "$V/hevc.mp4" || true
+            ffmpeg -v error -y -f lavfi -i sine=frequency=330:duration=4 -c:a aac "$V/a.m4a" || true
+            ffmpeg -v error -y -f lavfi -i sine=frequency=550:duration=4 "$V/a.wav" || true
+            ffmpeg -v error -y -f lavfi -i testsrc2=size=1200x1600 -frames:v 1 "$V/p.jpg" || true
+            ffmpeg -v error -y -f lavfi -i testsrc2=size=900x1200 -frames:v 1 "$V/p.png" || true
+            ffmpeg -v error -y -f lavfi -i testsrc2=size=8000x6000 -frames:v 1 -q:v 3 "$V/big.jpg" || true
+            ls -la "$V"; adb shell mkdir -p /data/local/tmp/vault; for f in "$V"/*; do adb push "$f" /data/local/tmp/vault/ >/dev/null; done
+            adb shell chmod -R 755 /data/local/tmp/vault
+          fi
           adb logcat -G 16M || true
           adb logcat -c || true
           # LegacyVideoOnDeviceTest is back in: the cached `android-ffmpeg` build step now runs above (line ~42), so the
           # on-device build bundles the FFmpeg native libraries it needs and it no longer fails "FFmpeg libraries
           # missing". Proven green with the step in place — android-device.yml run 50503165880, "OK (55 tests)".
           CLASSES=com.handytools.app.ImageToolsDecodeOnDeviceTest,com.handytools.app.AnimateOnDeviceTest,com.handytools.app.StudioOnDeviceTest,com.handytools.app.AutorunsOnDeviceTest,com.handytools.app.FaceFunOnDeviceTest,com.handytools.app.TimeMachineOnDeviceTest,com.handytools.app.ModernVideoOnDeviceTest,com.handytools.app.LegacyVideoOnDeviceTest,com.handytools.app.ReclaimOnDeviceTest
+          # 25 Dec: the moments and table checks join the usual set; a dispatch can name its own classes.
+          CLASSES="$CLASSES,com.handytools.app.MomentsOnDeviceTest,com.handytools.app.TablesOnDeviceTest,com.handytools.app.MediaGridOnDeviceTest"
+          if [ -n "${{ github.event.inputs.classes }}" ]; then CLASSES="${{ github.event.inputs.classes }}"; fi
           # The parity branch runs the ported tools' output checks only.
           if [ "${{ github.ref_name }}" = "android-parity" ]; then CLASSES=com.handytools.app.ParityOnDeviceTest,com.handytools.app.ParityScreensTest; fi
           # The partial-tools branch runs its own output checks (made-up data only).
           if [ "${{ github.ref_name }}" = "android-parity-partials" ]; then CLASSES=com.handytools.app.PartialsOnDeviceTest; fi
+          if [ "${{ github.ref_name }}" = "tenzy-vault-26dec" ]; then CLASSES=com.handytools.app.VaultOnDeviceTest; fi
           adb shell am instrument -w -r -e class $CLASSES \
             com.tenzy.toolkit.test/androidx.test.runner.AndroidJUnitRunner 2>&1 | tee device-tests.log
           # What each test said, and why any failed (test names and assertion messages only).
           grep -E "INSTRUMENTATION_STATUS: test=|INSTRUMENTATION_STATUS_CODE|AssertionError|Exception:|^OK \(|FAILURES|Tests run" device-tests.log | head -80 || true
           echo "---- What the people tests measured (numbers only)"
-          adb logcat -d -v brief 2>/dev/null | grep -o -E "(PEOPLE|AUTORUN|FACEFUN|ANIMATE|PARITY|IMGDECODE)\|.*" | head -120 || true
+          adb logcat -d -v brief 2>/dev/null | grep -o -E "(PEOPLE|AUTORUN|FACEFUN|ANIMATE|PARITY|IMGDECODE|MOMENTS|TABLES|MENU|VAULT)\|.*" | head -120 || true
           # The Face fun pictures (a drawn face only — never a real photo), to look at.
           mkdir -p "$RUNNER_TEMP/facefun"
           adb exec-out run-as com.tenzy.toolkit tar -c -C files facefun > "$RUNNER_TEMP/facefun.tar" 2>/dev/null \
@@ -110,9 +133,21 @@ jobs:
           adb exec-out run-as com.tenzy.toolkit tar -c -C files animate > "$RUNNER_TEMP/animate.tar" 2>/dev/null \
             && tar -x -C "$RUNNER_TEMP" -f "$RUNNER_TEMP/animate.tar" && rm -f "$RUNNER_TEMP/animate.tar" || echo "the renders couldn't be pulled"
           echo "renders pulled: $(ls "$RUNNER_TEMP/animate" 2>/dev/null | wc -l)"
+          # The best moments each film gave (made-up portraits only), to look at.
+          adb exec-out run-as com.tenzy.toolkit tar -c -C files moments > "$RUNNER_TEMP/moments.tar" 2>/dev/null \
+            && tar -x -C "$RUNNER_TEMP" -f "$RUNNER_TEMP/moments.tar" && rm -f "$RUNNER_TEMP/moments.tar" || echo "the moments couldn't be pulled"
+          echo "moments pulled: $(ls "$RUNNER_TEMP/moments" 2>/dev/null | wc -l)"
+          # Medicine Reminders' screens (made-up medicines only), to look at.
+          adb exec-out run-as com.tenzy.toolkit tar -c -C files medshots > "$RUNNER_TEMP/medshots.tar" 2>/dev/null \
+            && tar -x -C "$RUNNER_TEMP" -f "$RUNNER_TEMP/medshots.tar" && rm -f "$RUNNER_TEMP/medshots.tar" || echo "the medicine screens couldn't be pulled"
+          echo "medicine screens pulled: $(ls "$RUNNER_TEMP/medshots" 2>/dev/null | wc -l)"
           adb logcat -d -v brief 2>/dev/null | grep -E "Animate" | head -40 || true
           echo "---- Media3 / app errors from the device log"
           adb logcat -d -v brief '*:E' 2>/dev/null | grep -E "Transformer|ExportException|media3|AndroidRuntime|com.tenzy" | head -60 || true
+          # The Vault matrix screenshots (test patterns only), to look at.
+          adb exec-out run-as com.tenzy.toolkit tar -c -C files vaultshots > "$RUNNER_TEMP/vaultshots.tar" 2>/dev/null \
+            && tar -x -C "$RUNNER_TEMP" -f "$RUNNER_TEMP/vaultshots.tar" && rm -f "$RUNNER_TEMP/vaultshots.tar" || true
+          if [ -n "$(ls -A "$RUNNER_TEMP/vaultshots" 2>/dev/null)" ]; then GITHUB_TOKEN="${{ secrets.GITHUB_TOKEN }}" bash .github/publish-log.sh android-vault-shots "$RUNNER_TEMP/vaultshots" || true; fi
           grep -q "^OK (" device-tests.log || exit 1
 
       - name: Publish Animate's renders (drawn pictures only)
@@ -120,6 +155,18 @@ jobs:
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: |
           if [ -n "$(ls -A "$RUNNER_TEMP/animate" 2>/dev/null)" ]; then bash .github/publish-log.sh android-animate "$RUNNER_TEMP/animate" || true; fi
+
+      - name: Publish Medicine Reminders' screens (made-up medicines only)
+        if: always()
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          if [ -n "$(ls -A "$RUNNER_TEMP/medshots" 2>/dev/null)" ]; then bash .github/publish-log.sh android-medshots "$RUNNER_TEMP/medshots" || true; fi
+
+      - name: Publish the best moments (made-up portraits only)
+        if: always()
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          if [ -n "$(ls -A "$RUNNER_TEMP/moments" 2>/dev/null)" ]; then bash .github/publish-log.sh android-moments "$RUNNER_TEMP/moments" || true; fi
 
       - name: Publish the Face fun pictures (a drawn face only)
         if: always()

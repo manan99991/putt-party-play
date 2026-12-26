@@ -15,12 +15,12 @@ final class MedicineAlertTests: XCTestCase {
         let r = MedSchedule.plans(meds, now: now, cal: cal); XCTAssertLessThanOrEqual(r.plans.count, MedSchedule.budget, what, line: line); XCTAssertEqual(Set(r.plans.map(\.id)).count, r.plans.count, "\(what): two alerts under one name", line: line)
         for m in meds {
             var d = now, want: Date?; while want == nil, d < now.addingTimeInterval(500 * 86_400) { want = MedSchedule.doses(m, on: d, cal: cal).first { $0 > now }; d = cal.date(byAdding: .day, value: 1, to: d)! }
-            let got = r.plans.filter { $0.id != "med-more" && ($0.medID == m.id || $0.also.contains(m.id)) }.map(fires).min()
+            let got = r.plans.filter { $0.id != "med-more" && !$0.early && ($0.medID == m.id || $0.also.contains(m.id)) }.map(fires).min()
             if let got { XCTAssertEqual(got, want, "\(what): \(m.name)", line: line) }
             else { XCTAssertTrue(r.later.contains { ($0.medID == m.id || $0.also.contains(m.id)) && $0.at == want }, "\(what): \(m.name) has no alert and isn't named as later", line: line) }
         }
         // Every alert rings at a real dose of every medicine it names; nothing that is put in comes after something that isn't.
-        for p in r.plans where p.id != "med-more" { for id in [p.medID] + p.also { let m = meds.first { $0.id == id }!; XCTAssertTrue(MedSchedule.doses(m, on: fires(p), cal: cal).contains(fires(p)) || p.id.hasSuffix("-follow"), "\(what): \(m.name) alert at \(fires(p)) isn't a dose", line: line) } }
+        for p in r.plans where p.id != "med-more" && !p.early { for id in [p.medID] + p.also { let m = meds.first { $0.id == id }!; XCTAssertTrue(MedSchedule.doses(m, on: fires(p), cal: cal).contains(fires(p)) || p.id.hasSuffix("-follow"), "\(what): \(m.name) alert at \(fires(p)) isn't a dose", line: line) } }
         if let first = r.later.first?.at, let last = r.plans.filter({ $0.id != "med-more" && !$0.repeats }).compactMap(\.at).max() { XCTAssertGreaterThanOrEqual(first, last, "\(what): a nearer dose was left out", line: line) }
         print("AUDIT| MEDS \(what): \(r.plans.count) alerts for \(meds.count) medicines, \(r.dropped) later")
     }

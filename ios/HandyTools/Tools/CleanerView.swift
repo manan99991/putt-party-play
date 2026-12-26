@@ -187,7 +187,8 @@ struct CleanerView: View {
 
     private func loadPlan() {
         guard authorized else { return }
-        freeBefore = PhotoCleaner.freeBytes()
+        // 26 Dec: asking iOS for free space can take seconds (log: 2 s freeze opening Free up space) — off the main thread.
+        Task { @MainActor in freeBefore = await OffPool.run { PhotoCleaner.freeBytes() } }
         planTask?.cancel()
         planTask = Task(priority: .utility) {
             let (b, old, sent) = await offMain { (PhotoCleaner.bursts(), PhotoCleaner.oldScreenshots(), PhotoCleaner.videos(receivedOnly: true)) }

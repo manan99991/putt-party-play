@@ -68,7 +68,7 @@ struct LinePhotosPicker<Content: View>: View {
     @ViewBuilder let label: () -> Content
     @State private var items: [PhotosPickerItem] = []
     var body: some View {
-        PhotosPicker(selection: $items, maxSelectionCount: 100, selectionBehavior: .ordered, matching: matching, photoLibrary: .shared()) { label() }
+        TenzyPhotosPicker(selection: $items, maxSelectionCount: 100, selectionBehavior: .ordered, matching: matching, photoLibrary: .shared()) { label() }
             .onChange(of: items) { _, picked in
                 guard !picked.isEmpty else { return }
                 items = []

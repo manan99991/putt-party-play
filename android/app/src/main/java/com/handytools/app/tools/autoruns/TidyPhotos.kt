@@ -54,7 +54,7 @@ object TidyPhotos {
     suspend fun scan(ctx: Context, now: Long = System.currentTimeMillis(), progress: (Double) -> Unit = {}): List<Group> = withContext(Dispatchers.Default) {
         val groups = ArrayList<Group>()
         // Old screenshots: read each (on the phone) and keep any with a code or the words of a ticket, booking or receipt.
-        val old = oldScreenshots(screenshots(ctx), now).take(400)
+        val old = oldScreenshots(screenshots(ctx), now)
         val text = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
         val codes = BarcodeScanning.getClient()
         val go = ArrayList<Shot>(); val stay = ArrayList<Shot>()
@@ -65,25 +65,23 @@ object TidyPhotos {
                 val b = PhotoDays.small(ctx, s.uri, 720)
                 val keep = b?.let { bmp ->
                     val img = InputImage.fromBitmap(bmp, 0)
-                    val hasCode = runCatching { Tasks.await(codes.process(img)).isNotEmpty() }.getOrDefault(false)
-                    hasCode || worthKeeping(runCatching { Tasks.await(text.process(img)).text }.getOrDefault(""))
+                    // Neither is waited for beyond ten seconds, and one that couldn't be read is kept, never offered for deletion.
+                    val code = runCatching { Tasks.await(codes.process(img), 10, java.util.concurrent.TimeUnit.SECONDS).isNotEmpty() }.getOrNull()
+                    val said = if (code == true) "" else runCatching { Tasks.await(text.process(img), 10, java.util.concurrent.TimeUnit.SECONDS).text }.getOrNull()
+                    if (code != null && said != null) bmp.recycle()
+                    code != false || said == null || worthKeeping(said)
                 } ?: true
-                b?.recycle()
                 if (keep) stay += s else go += s
             }
         } finally { text.close(); codes.close() }
         if (go.isNotEmpty()) groups += Group("screenshots", "%d old screenshots", go.map { it.uri }, stay.map { it.uri },
             if (stay.isEmpty()) "Older than a week." else "Older than a week. Ones with a code, ticket, booking or receipt are kept.", go.sumOf { it.bytes })
         progress(0.55)
-        // Copies and look-alikes across the library (one of each set is always kept).
+        // Copies across the library, never look-alikes (one of each set is always kept).
         val report = runCatching { SpaceCleanerEngine.scan(ctx) }.getOrNull()
         report?.exactDupes?.forEachIndexed { i, g ->
             groups += Group("copies-$i", "%d copies of the same photo", g.items.drop(1).map { it.uri }, listOf(g.items.first().uri),
-                "The same to the byte — one is kept.", g.reclaim)
-        }
-        report?.similar?.forEachIndexed { i, g ->
-            groups += Group("alike-$i", "%d look-alikes", g.items.drop(1).map { it.uri }, listOf(g.items.first().uri),
-                "Almost the same picture — the newest is kept.", g.reclaim)
+                "The same picture — one is kept.", g.reclaim)
         }
         progress(1.0)
         groups
@@ -92,6 +90,6 @@ object TidyPhotos {
     /** What the notification says. */
     fun notice(groups: List<Group>): String {
         val n = groups.sumOf { it.remove.size }
-        return com.handytools.app.I18n.fmt("%d photos could go to the bin and free %@ — you choose.", n, HeavyVideos.human(groups.sumOf { it.bytes }))
+        return com.handytools.app.I18n.fmt("%d photos could go to the trash and free %@ — you choose.", n, HeavyVideos.human(groups.sumOf { it.bytes }))
     }
 }

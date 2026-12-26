@@ -19,6 +19,7 @@ import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -115,14 +116,27 @@ fun VaultScreen() {
     var body by remember { mutableStateOf("") }
     var revealed by remember { mutableStateOf(setOf<String>()) }
     var toast by remember { mutableStateOf<String?>(null) }
-    var viewing by remember { mutableStateOf<Bitmap?>(null) }
+    var viewing by remember { mutableStateOf<VaultStore.Item?>(null) }
     var importing by remember { mutableStateOf<Pair<Int, Int>?>(null) }
     val prefs = remember { ctx.getSharedPreferences("vault", 0) }
     var moveOut by remember { mutableStateOf(prefs.getBoolean("moveOriginal", true)) }
     var pendingTrash by remember { mutableStateOf<List<Uri>>(emptyList()) }
 
     fun reload() { scope.launch { items = withContext(Dispatchers.IO) { VaultStore.all(ctx) } } }
-    fun lock() { unlocked = false; items = emptyList(); thumbs.clear(); revealed = emptySet(); viewing = null; VaultStore.clearTemp(ctx) }
+    var query by remember { mutableStateOf("") }
+    var editing by remember { mutableStateOf<VaultStore.Item?>(null) }
+    var draftTitle by remember { mutableStateOf("") }; var draftText by remember { mutableStateOf("") }
+    fun edit(i: VaultStore.Item) { draftTitle = i.title; draftText = i.text; editing = i }
+    /** Saved when it's closed, by Done, Back, or the Vault locking behind it. */
+    fun keepEdit() {
+        val e = editing ?: return; editing = null
+        if (draftTitle.trim() != e.title || draftText != e.text) {
+            val u = e.copy(title = draftTitle.trim().ifEmpty { e.title }, text = draftText, bytes = draftText.length.toLong())
+            if (runCatching { VaultStore.save(ctx, u) }.isSuccess) items = items.map { if (it.id == u.id) u else it }
+        }
+        draftTitle = ""; draftText = ""
+    }
+    fun lock() { keepEdit(); query = ""; unlocked = false; items = emptyList(); thumbs.clear(); revealed = emptySet(); viewing = null; VaultStore.clearTemp(ctx) }
 
     // Locks the moment Tenzy goes to the background — but not while the person is in the camera, the photo picker or a
     // viewer that the Vault itself opened (they come straight back).
@@ -138,7 +152,8 @@ fun VaultScreen() {
     }
 
     val confirm = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
-        if (r.resultCode == android.app.Activity.RESULT_OK) { unlocked = true; reload() } else toast = I18n.t("Still locked.")
+        if (r.resultCode == android.app.Activity.RESULT_OK && !VaultStore.ready(ctx)) toast = I18n.t("The Vault can't be opened right now. Everything in it is still there: try again in a moment.")
+        else if (r.resultCode == android.app.Activity.RESULT_OK) { unlocked = true; reload() } else toast = I18n.t("Still locked.")
     }
     @Suppress("DEPRECATION")
     fun unlock() {
@@ -162,7 +177,7 @@ fun VaultScreen() {
     }
 
     val trash = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { r ->
-        toast = if (r.resultCode == android.app.Activity.RESULT_OK) I18n.t("Locked in the Vault and moved out of your gallery to its bin — recoverable there for 30 days.")
+        toast = if (r.resultCode == android.app.Activity.RESULT_OK) I18n.t("Locked in the Vault and moved out of your gallery to its trash — recoverable there for 30 days.")
         else I18n.t("Locked in the Vault. Still in your gallery — the move wasn't confirmed.")
         if (r.resultCode == android.app.Activity.RESULT_OK) com.handytools.app.tools.bin.DeletedNotice.show(ctx, com.handytools.app.tools.bin.DeletedNotice.PHOTOS)
         pendingTrash = emptyList()
@@ -172,21 +187,8 @@ fun VaultScreen() {
         if (uris.isEmpty()) return
         scope.launch {
             importing = 0 to uris.size
-            var failed = 0; val done = mutableListOf<Uri>()
-            uris.forEachIndexed { i, u ->
-                val type = ctx.contentResolver.getType(u) ?: ""
-                val video = type.startsWith("video")
-                val size = runCatching { ctx.contentResolver.openAssetFileDescriptor(u, "r")?.use { it.length } }.getOrNull() ?: 0L
-                val data = if (size > VaultStore.MAX_BYTES) null else withContext(Dispatchers.IO) { runCatching { ctx.contentResolver.openInputStream(u)?.use { it.readBytes() } }.getOrNull() }
-                if (data == null) failed++ else {
-                    val ext = android.webkit.MimeTypeMap.getSingleton().getExtensionFromMimeType(type) ?: if (video) "mp4" else "jpg"
-                    val now = DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date())
-                    val item = withContext(Dispatchers.IO) { VaultStore.add(ctx, if (video) VaultStore.Kind.VIDEO else VaultStore.Kind.PHOTO, I18n.t(if (video) "Video" else "Photo") + " · " + now, data = data, ext = ext) }
-                    if (!video && uris.size <= 5) readExpiry(item, data)
-                    done += u
-                }
-                importing = (i + 1) to uris.size
-            }
+            val got = VaultStore.take(ctx, uris, { importing = it to uris.size }) { item, data -> if (item.kind == VaultStore.Kind.PHOTO && uris.size <= 5) readExpiry(item, data) }
+            val failed = got.failed; val done = got.safe
             importing = null; reload()
             val locked = uris.size - failed
             toast = I18n.f("Locked %@.", if (locked == 1) I18n.t("1 item") else I18n.f("%d items", locked)) +
@@ -203,18 +205,18 @@ fun VaultScreen() {
             }
         }
     }
-    val pickMedia = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(100)) { importMedia(it) }
-    val pickFile = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { u ->
-        if (u != null) scope.launch {
+    val pickMedia = com.handytools.app.tools.rememberManyPhotos(100, setOf(com.handytools.app.tools.builder.Kind.IMAGE, com.handytools.app.tools.builder.Kind.VIDEO)) { importMedia(it) }
+    val pickFile = com.handytools.app.tools.rememberManyFiles(setOf(com.handytools.app.tools.builder.Kind.PDF)) { picked ->
+        scope.launch { for (u in picked) {
             val name = runCatching { ctx.contentResolver.query(u, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c -> if (c.moveToFirst()) c.getString(0) else null } }.getOrNull() ?: "File"
             val ext = name.substringAfterLast('.', "")
             val data = withContext(Dispatchers.IO) { runCatching { ctx.contentResolver.openInputStream(u)?.use { it.readBytes() } }.getOrNull() }
-            if (data == null || data.size > VaultStore.MAX_BYTES) { toast = I18n.t("Couldn't read that file (the Vault takes files up to 150 MB)."); return@launch }
+            if (data == null || data.size > VaultStore.MAX_BYTES) { toast = I18n.t("Couldn't read that file (the Vault takes files up to 150 MB)."); continue }
             val now = DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date())
             withContext(Dispatchers.IO) { VaultStore.add(ctx, if (VaultLogic.isVideo(ext)) VaultStore.Kind.VIDEO else VaultStore.Kind.DOCUMENT,
                 VaultLogic.niceTitle(name.substringBeforeLast('.'), ext, now), data = data, ext = ext) }
             toast = I18n.t("Locked in the Vault."); reload()
-        }
+        } }
     }
     // A photo taken here goes straight into the Vault: the camera writes to Tenzy's private cache (never the gallery),
     // and that copy is deleted as soon as it's sealed.
@@ -230,6 +232,7 @@ fun VaultScreen() {
     }
 
     PowerToolPage("vault") {
+        com.handytools.app.tools.AskForWork(if (adding != null && (title.isNotBlank() || body.isNotBlank())) listOf(title, body) else editing?.takeIf { draftTitle.isNotBlank() || draftText.isNotBlank() }?.let { listOf(draftTitle, draftText) })
         if (!unlocked) {
             val secure = km?.isDeviceSecure == true
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -244,7 +247,7 @@ fun VaultScreen() {
             }
             if (secure) HPrimaryButton("Unlock", modifier = Modifier.testTag("vault-unlock")) { unlock() }
             else HPrimaryButton("Set a screen lock") { runCatching { ctx.startActivity(Intent(Settings.ACTION_SECURITY_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
-            toast?.let { Text(it, fontSize = 13.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 8.dp)) }
+            toast?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 8.dp)) }
             ExampleCard("Your passport photo, Wi-Fi password and door code — locked, with a reminder before the passport runs out.") {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     ExampleRow(Icons.Outlined.FlightTakeoff, "Passport", I18n.t("Expires") + " 12 Mar 2031")
@@ -268,7 +271,7 @@ fun VaultScreen() {
         Row(Modifier.fillMaxWidth().padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text(I18n.t("Take it out of the gallery"), fontSize = 14.sp, color = MaterialTheme.colorScheme.onBackground)
-                Text(I18n.t(if (moveOut) "Only the Vault keeps it. Android asks you to confirm; it goes to the gallery's bin." else "Off: a copy stays visible in your gallery."),
+                Text(I18n.t(if (moveOut) "Only the Vault keeps it. Android asks you to confirm; it goes to the gallery's trash." else "Off: a copy stays visible in your gallery."),
                     fontSize = 12.sp, color = Handy.palette.textSecondary)
             }
             Switch(moveOut, { moveOut = it; prefs.edit().putBoolean("moveOriginal", it).apply() })
@@ -278,7 +281,7 @@ fun VaultScreen() {
         if (kind != null) HCard(Modifier.fillMaxWidth().padding(top = 8.dp)) {
             Column(Modifier.padding(12.dp)) {
                 OutlinedTextField(title, { title = it }, singleLine = true, modifier = Modifier.fillMaxWidth(),
-                    label = { Text(I18n.t(if (kind == VaultStore.Kind.SECRET) "What is it? (Wi-Fi at mum's, garage code…)" else "Title")) })
+                    label = { Text(I18n.t(if (kind == VaultStore.Kind.SECRET) "What is it? (Wi-Fi at mom's, garage code…)" else "Title")) })
                 OutlinedTextField(body, { body = it }, singleLine = kind == VaultStore.Kind.SECRET, minLines = if (kind == VaultStore.Kind.NOTE) 4 else 1,
                     modifier = Modifier.fillMaxWidth().testTag("vault-body"), label = { Text(I18n.t(if (kind == VaultStore.Kind.SECRET) "The secret itself" else "Note")) })
                 Spacer(Modifier.height(8.dp))
@@ -303,15 +306,19 @@ fun VaultScreen() {
                 pack.forEach { p ->
                     val w = VaultLogic.warning(p.title, p.expires, now)
                     Text(p.title, fontSize = 14.sp, color = MaterialTheme.colorScheme.onBackground, modifier = Modifier.padding(top = 6.dp))
-                    if (w != null) Text(I18n.t(w), fontSize = 12.sp, color = Color(0xFFE53935))
+                    if (w != null) Text(I18n.t(w), fontSize = 12.sp, color = com.handytools.app.ui.HandyColors.Danger)
                     else p.expires?.let { Text(I18n.t("Valid until") + " " + DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(it)), fontSize = 12.sp, color = Color(0xFF22C55E)) }
                 }
             }
         }
-        toast?.let { Text(it, fontSize = 13.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 8.dp)) }
+        toast?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 8.dp)) }
         if (items.isEmpty()) Text(I18n.t("Nothing here yet. Add a note, a secret, a photo straight from the camera, or a file."),
             fontSize = 14.sp, color = Handy.palette.textSecondary, modifier = Modifier.padding(vertical = 16.dp))
-        items.forEach { item ->
+        // Search looks at names and notes. A secret is found by its name only, so typing here never gives one away.
+        if (items.size > 3) OutlinedTextField(query, { query = it }, singleLine = true, modifier = Modifier.fillMaxWidth().padding(top = 8.dp).testTag("vault-search"), label = { Text(I18n.t("Search the Vault")) })
+        val shown = if (items.size > 3) VaultLogic.found(items, query, { it.title }) { if (it.kind == VaultStore.Kind.NOTE) it.text else "" } else items
+        if (shown.isEmpty() && items.isNotEmpty()) Text(I18n.t("Nothing in the Vault matches."), fontSize = 13.sp, color = Handy.palette.textSecondary, modifier = Modifier.padding(vertical = 10.dp))
+        shown.forEach { item ->
             LaunchedEffect(item.id) {
                 if (item.kind == VaultStore.Kind.PHOTO && thumbs[item.id] == null) withContext(Dispatchers.IO) {
                     VaultStore.data(ctx, item)?.let { d ->
@@ -324,24 +331,18 @@ fun VaultScreen() {
             VaultRow(item, thumbs[item.id], item.id in revealed, now,
                 onOpen = {
                     when (item.kind) {
-                        VaultStore.Kind.PHOTO -> scope.launch { viewing = withContext(Dispatchers.IO) { VaultStore.data(ctx, item)?.let { BitmapFactory.decodeByteArray(it, 0, it.size) } } }
+                        // 26 Dec: photos, videos and files open in Tenzy's own viewer (VaultViewer.kt), named for what they really are.
+                        VaultStore.Kind.PHOTO, VaultStore.Kind.VIDEO, VaultStore.Kind.DOCUMENT -> viewing = item
                         VaultStore.Kind.SECRET -> revealed = if (item.id in revealed) revealed - item.id else revealed + item.id
-                        VaultStore.Kind.NOTE -> { copy(ctx, item.text, sensitive = false); toast = I18n.t("Note copied") }
-                        else -> scope.launch {
-                            val f = withContext(Dispatchers.IO) { VaultStore.tempFile(ctx, item) } ?: return@launch
-                            val u = FileProvider.getUriForFile(ctx, ctx.packageName + ".fileprovider", f)
-                            val type = android.webkit.MimeTypeMap.getSingleton().getMimeTypeFromExtension(item.ext.lowercase()) ?: "*/*"
-                            away = true
-                            runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW).setDataAndType(u, type).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)) }
-                                .onFailure { toast = I18n.t("No app on this phone opens this kind of file.") }
-                        }
+                        VaultStore.Kind.NOTE -> edit(item)
                     }
                 },
+                onEdit = { edit(item) },
                 onCopy = { copy(ctx, item.text, sensitive = true); toast = I18n.t("Copied — clears from the clipboard in 30 s") },
                 onExport = {
                     scope.launch {
-                        val f = withContext(Dispatchers.IO) { VaultStore.tempFile(ctx, item) } ?: return@launch
-                        com.handytools.app.tools.Share.file(ctx, f, android.webkit.MimeTypeMap.getSingleton().getMimeTypeFromExtension(item.ext.lowercase()) ?: "*/*")
+                        val f = withContext(Dispatchers.IO) { VaultStore.tempFile(ctx, item) } ?: run { toast = why("damaged", item.ext); return@launch }
+                        com.handytools.app.tools.Share.file(ctx, f, android.webkit.MimeTypeMap.getSingleton().getMimeTypeFromExtension(f.extension.lowercase()) ?: "application/octet-stream")
                     }
                 },
                 onExpiry = {
@@ -355,30 +356,37 @@ fun VaultScreen() {
             Text(I18n.f("%d items", items.size), fontSize = 12.sp, color = Handy.palette.textSecondary, modifier = Modifier.weight(1f))
             HTextButton(I18n.t("Lock now")) { lock() }
         }
-        Text(I18n.t("Camera photos never touch the gallery. Copied secrets leave the clipboard after 30 s. Deleted items wait 30 days in Settings › Recently deleted. Forget your screen lock and the Vault can't be opened — by design."),
+        Text(com.handytools.app.tools.bin.DeletedNotice.place(I18n.t("Camera photos never touch the gallery. Copied secrets leave the clipboard after 30 s. Deleted items wait 30 days in Settings › Recently deleted. Forget your screen lock and the Vault can't be opened — by design.")),
             fontSize = 12.sp, color = Handy.palette.textSecondary)
     }
 
-    viewing?.let { b ->
-        Dialog(onDismissRequest = { viewing = null }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-            Box(Modifier.fillMaxSize().background(Color.Black).clickable { viewing = null }) {
-                Image(remember(b) { b.asImageBitmap() }, I18n.t("Photo"), Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
-                Text(I18n.t("Tap to close"), color = Color.White, fontSize = 13.sp, modifier = Modifier.align(Alignment.TopCenter).padding(top = 40.dp))
+    editing?.let { e ->
+        com.handytools.app.ui.SolidDialog(onDismissRequest = { keepEdit() }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+            Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).verticalScroll(androidx.compose.foundation.rememberScrollState()).padding(16.dp).testTag("vault-note")) {
+                OutlinedTextField(draftTitle, { draftTitle = it }, singleLine = true, modifier = Modifier.fillMaxWidth().testTag("vault-note-title"), label = { Text(I18n.t("Title")) })
+                Spacer(Modifier.height(8.dp))
+                OutlinedTextField(draftText, { draftText = it }, minLines = if (e.kind == VaultStore.Kind.NOTE) 8 else 2, modifier = Modifier.fillMaxWidth().testTag("vault-note-text"), label = { Text(I18n.t(if (e.kind == VaultStore.Kind.SECRET) "The secret itself" else "Note")) })
+                Spacer(Modifier.height(10.dp))
+                HPrimaryButton("Done", Modifier.fillMaxWidth().testTag("vault-note-done")) { keepEdit() }
+                Spacer(Modifier.height(6.dp))
+                HSecondaryButton("Copy", Modifier.fillMaxWidth()) { copy(ctx, draftText, sensitive = e.kind == VaultStore.Kind.SECRET); toast = I18n.t(if (e.kind == VaultStore.Kind.SECRET) "Copied — clears from the clipboard in 30 s" else "Note copied") }
             }
         }
     }
+
+    viewing?.let { VaultViewer(it) { viewing = null } }
 }
 
 @Composable
 private fun ExampleRow(icon: androidx.compose.ui.graphics.vector.ImageVector, title: String, sub: String) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Icon(icon, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp)); Spacer(Modifier.width(8.dp))
-        Column { Text(I18n.t(title), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground); Text(sub, fontSize = 12.sp, color = Handy.palette.textSecondary) }
+        Column { Text(I18n.t(title), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground); Text(com.handytools.app.I18n.t(sub), fontSize = 12.sp, color = Handy.palette.textSecondary) }
     }
 }
 
 @Composable
-private fun VaultRow(item: VaultStore.Item, thumb: Bitmap?, revealed: Boolean, now: Long, onOpen: () -> Unit, onCopy: () -> Unit, onExport: () -> Unit,
+private fun VaultRow(item: VaultStore.Item, thumb: Bitmap?, revealed: Boolean, now: Long, onOpen: () -> Unit, onEdit: () -> Unit, onCopy: () -> Unit, onExport: () -> Unit,
                      onExpiry: () -> Unit, onTravel: () -> Unit, onDelete: () -> Unit) {
     var menu by remember { mutableStateOf(false) }
     HCard(Modifier.fillMaxWidth().padding(top = 8.dp), onClick = onOpen) {
@@ -408,13 +416,14 @@ private fun VaultRow(item: VaultStore.Item, thumb: Bitmap?, revealed: Boolean, n
             }
             Box {
                 IconButton(onClick = { menu = true }) { Icon(Icons.Outlined.MoreVert, I18n.t("More")) }
-                DropdownMenu(menu, { menu = false }) {
+                DropdownMenu(menu, { menu = false }, containerColor = com.handytools.app.tools.menuGround()) {
                     if (item.kind == VaultStore.Kind.PHOTO || item.kind == VaultStore.Kind.VIDEO || item.kind == VaultStore.Kind.DOCUMENT) {
                         DropdownMenuItem(text = { Text(I18n.t("Export")) }, onClick = { menu = false; onExport() })
                         if (item.expires != null) DropdownMenuItem(text = { Text(I18n.t("No expiry reminders")) }, onClick = { menu = false; onExpiry() })
                         else if (item.kind == VaultStore.Kind.PHOTO) DropdownMenuItem(text = { Text(I18n.t("Read the expiry date")) }, onClick = { menu = false; onExpiry() })
-                        DropdownMenuItem(text = { Text(I18n.t(if (VaultLogic.travel(item.title, item.travel)) "Take out of the travel pack" else "Add to the travel pack")) }, onClick = { menu = false; onTravel() })
+                        DropdownMenuItem(text = { Text(I18n.t(if (VaultLogic.travel(item.title, item.travel)) com.handytools.app.I18n.t("Take out of the travel pack") else com.handytools.app.I18n.t("Add to the travel pack"))) }, onClick = { menu = false; onTravel() })
                     }
+                    if (item.kind == VaultStore.Kind.NOTE || item.kind == VaultStore.Kind.SECRET) DropdownMenuItem(text = { Text(I18n.t("Change")) }, onClick = { menu = false; onEdit() })
                     DropdownMenuItem(text = { Text(I18n.t("Delete")) }, onClick = { menu = false; onDelete() })
                 }
             }

@@ -77,9 +77,9 @@ object TimeMachine {
     fun note(id: String?): String = when (id ?: "none") {
         "silent" -> "Black and white, a flickering projector, scratches and dust. It plays faster and silent, like the real thing — add music if you like. Starts with your title card."
         "western" -> "An old sepia print with worn edges. The last moment freezes into a WANTED poster."
-        "technicolor" -> "The rich, candy colours of a 1950s picture."
-        "homemovie" -> "Faded warm colours, the rounded corners of a home projector, and light leaking in."
-        "vhs" -> "Tracking lines, colours bleeding, PLAY ▶ and a date stamp, like a tape from 1987."
+        "technicolor" -> "The rich, candy colors of a 1950s picture."
+        "homemovie" -> "Faded warm colors, the rounded corners of a home projector, and light leaking in."
+        "vhs" -> "Tracking lines, colors bleeding, PLAY ▶ and a date stamp, like a tape from 1987."
         "news" -> "A red BREAKING NEWS banner, your words on the ticker and a LIVE sign."
         "doc" -> "A film grade, wide-screen bars and your name on screen."
         else -> "Send your video back in time. Pick an era."

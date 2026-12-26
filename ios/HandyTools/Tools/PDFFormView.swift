@@ -189,7 +189,7 @@ struct PDFFormView: View {
     private func load(_ url: URL) {
         let access = url.startAccessingSecurityScopedResource()
         defer { if access { url.stopAccessingSecurityScopedResource() } }
-        guard let data = try? Data(contentsOf: url), let doc = PDFDocument(data: data) else {
+        guard let data = try? Data(contentsOf: url), let doc = Guarded.pdf(data: data) else {
             errorText = "Couldn't open that PDF."; return
         }
         guard !doc.isLocked else { errorText = "That PDF is password-locked — remove the password with Protect first."; return }
@@ -231,7 +231,7 @@ struct PDFFormView: View {
             }.value
             working = false
             // Check the REAL output by reopening it.
-            guard let url = out, let doc = PDFDocument(url: url), let back = try? Data(contentsOf: url) else {
+            guard let url = out, let doc = Guarded.pdf(url: url), let back = try? Data(contentsOf: url) else {
                 errorText = "Couldn't save the form — try again."; return
             }
             let reread = PDFForm.fields(back)

@@ -60,10 +60,11 @@ fun ContactsTransferDialog(onDismiss: () -> Unit, onChanged: () -> Unit) {
     var progress by remember { mutableFloatStateOf(0f) }
     var outcome by remember { mutableStateOf<ContactsTransfer.Outcome?>(null) }
     var backup by remember { mutableStateOf<File?>(null) }
+    var noCopy by remember { mutableStateOf(false) }        // no safety copy, so nothing was moved
     var confirm by remember { mutableStateOf(false) }
 
     // A .vcf file (for example Google's "Export as vCard") is handed to the system importer, which asks which account to save into.
-    val vcfPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+    val vcfPicker = com.handytools.app.tools.rememberLineFiles(setOf(com.handytools.app.tools.builder.Kind.FILE), busy = { busy }) { uri ->
         if (uri != null) runCatching {
             ctx.startActivity(Intent(Intent.ACTION_VIEW).setDataAndType(uri, "text/x-vcard")
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK))
@@ -79,18 +80,18 @@ fun ContactsTransferDialog(onDismiss: () -> Unit, onChanged: () -> Unit) {
 
     fun run() {
         val f = fromAcc ?: return; val t = toAcc ?: return
-        busy = true; outcome = null; progress = 0f; backup = null
+        busy = true; noCopy = false; outcome = null; progress = 0f; backup = null
         scope.launch {
             val (b, o) = withContext(Dispatchers.IO) {
                 // A move saves a backup file of the source first, so nothing is ever only in the removed copy.
                 val bk = if (move) ContactsTransfer.backup(ctx, f) else null
-                bk to ContactsTransfer.transfer(ctx, f, t, move) { progress = it }
+                bk to if (move && bk == null) null else ContactsTransfer.transfer(ctx, f, t, move) { progress = it }
             }
-            backup = b; outcome = o; busy = false; onChanged(); reload()
+            noCopy = o == null; backup = b; outcome = o; busy = false; onChanged(); reload()
         }
     }
 
-    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+    com.handytools.app.ui.SolidDialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp)) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
@@ -108,7 +109,7 @@ fun ContactsTransferDialog(onDismiss: () -> Unit, onChanged: () -> Unit) {
                     style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = 6.dp))
 
                 SectionLabel("3. How")
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     HChip("Copy (keep originals)", !move) { move = false }
                     HChip("Move (remove from old)", move) { move = true }
                 }
@@ -119,21 +120,23 @@ fun ContactsTransferDialog(onDismiss: () -> Unit, onChanged: () -> Unit) {
                 val n = fromAcc?.count ?: 0
                 HPrimaryButton(
                     if (fromAcc == null || toAcc == null) "Pick two accounts"
-                    else "${if (move) "Move" else "Copy"} $n contact${if (n == 1) "" else "s"} to ${toAcc.name ?: toAcc.kind}",
+                    else com.handytools.app.I18n.f(if (move) "Move contacts (%@) to %@" else "Copy contacts (%@) to %@", n, toAcc.name ?: toAcc.kind),
                     enabled = ready
                 ) { if (move) confirm = true else run() }
-                if (busy) { Spacer(Modifier.height(8.dp)); LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth()) }
+                if (busy) { Spacer(Modifier.height(8.dp)); com.handytools.app.ui.ThinBar(progress = { progress }, modifier = Modifier.fillMaxWidth()) }
 
                 TextButton(onClick = { vcfPicker.launch(arrayOf("text/x-vcard", "text/vcard", "text/directory", "*/*")) }) { Text(com.handytools.app.I18n.t("Or add contacts from a .vcf file")) }
 
+                if (noCopy) Text(com.handytools.app.I18n.t("The safety copy couldn't be saved, so nothing was moved. Free some space, then try again."), Modifier.padding(top = 12.dp), color = MaterialTheme.colorScheme.error)
                 outcome?.let { o ->
                     Spacer(Modifier.height(12.dp))
                     HCard(Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(14.dp)) {
-                            Text("${o.copied} added", style = MaterialTheme.typography.titleMedium)
-                            if (o.alreadyThere > 0) NoteText("${o.alreadyThere} already there, so skipped")
-                            if (o.failed > 0) NoteText("${o.failed} couldn't be added. They were left where they are.")
-                            if (o.removed > 0) NoteText("${o.removed} removed from the old account")
+                            Text(com.handytools.app.I18n.f("%@ added", o.copied), style = MaterialTheme.typography.titleMedium)
+                            if (o.alreadyThere > 0) NoteText(com.handytools.app.I18n.f("%@ already there, so skipped", o.alreadyThere))
+                            if (o.failed > 0) NoteText(com.handytools.app.I18n.f("%@ couldn't be added. They were left where they are.", o.failed))
+                            if (o.kept > 0) NoteText(com.handytools.app.I18n.fmt("%d stayed where they were: they hold something the other account doesn't.", o.kept))
+                            if (o.removed > 0) NoteText(com.handytools.app.I18n.f("%@ removed from the old account", o.removed))
                             backup?.let { f -> TextButton(onClick = { Share.file(ctx, f, "text/x-vcard") }) { Text(com.handytools.app.I18n.t("Save the backup file")) } }
                         }
                     }
@@ -144,8 +147,8 @@ fun ContactsTransferDialog(onDismiss: () -> Unit, onChanged: () -> Unit) {
 
     if (confirm) AlertDialog(
         onDismissRequest = { confirm = false },
-        title = { Text("Move ${fromAcc?.count ?: 0} contacts?") },
-        text = { Text("They're copied into ${toAcc?.title ?: "the new account"} first, then removed from ${fromAcc?.title ?: "the old one"}. Contacts have no Trash, so removing can't be undone. A backup file is saved first.") },
+        title = { Text(com.handytools.app.I18n.f("Move %@ contacts?", fromAcc?.count ?: 0)) },
+        text = { Text(com.handytools.app.I18n.f("They're copied into %@ first, then removed from %@. Contacts have no Trash, so removing can't be undone. A backup file is saved first.", toAcc?.title ?: com.handytools.app.I18n.t("the new account"), fromAcc?.title ?: com.handytools.app.I18n.t("the old one"))) },
         confirmButton = { TextButton(onClick = { confirm = false; run() }) { Text(com.handytools.app.I18n.t("Move")) } },
         dismissButton = { TextButton(onClick = { confirm = false }) { Text(com.handytools.app.I18n.t("Cancel")) } }
     )
@@ -157,7 +160,7 @@ private fun AccountRow(a: ContactAccount, selected: Boolean, onClick: () -> Unit
         RadioButton(selected = selected, onClick = onClick)
         Column(Modifier.padding(start = 4.dp)) {
             Text(a.name?.takeIf { it.isNotBlank() } ?: a.kind, style = MaterialTheme.typography.titleSmall)
-            Text("${a.count} contacts · ${a.kind}", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+            Text(com.handytools.app.I18n.f("%@ contacts · %@", a.count, a.kind), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
         }
     }
 }

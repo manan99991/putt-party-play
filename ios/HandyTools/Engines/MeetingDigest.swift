@@ -77,15 +77,10 @@ enum MeetingDigest {
     private static let weak: Set<String> = ["yeah", "okay", "gonna", "wanna", "thing", "things", "stuff", "whatever", "really", "maybe", "something", "anything", "everything", "know", "mean", "said", "says", "say", "think", "guess", "well", "good", "right", "sure", "kinda", "sorta"]
 
     /// Cuts the cleaned transcript into parts of about `words` words, at sentence ends.
+    /// 26 Dec: a sentence longer than a part (speech-to-text often has no full stops; Chinese and Japanese have no spaces)
+    /// used to make one part far over the model's memory; such a sentence is now cut too (ModelFit.pieces).
     static func chunks(_ text: String, words: Int = 850) -> [String] {
-        var out: [String] = [], cur: [String] = [], n = 0
-        for s in TextTools.sentences(text) {
-            let w = s.split(separator: " ").count
-            if n + w > words, !cur.isEmpty { out.append(cur.joined(separator: " ")); cur = []; n = 0 }
-            cur.append(s); n += w
-        }
-        if !cur.isEmpty { out.append(cur.joined(separator: " ")) }
-        return out
+        ModelFit.pieces(TextTools.sentences(text), words: words, tokens: 1500)
     }
 
     // MARK: - Reading the model's notes (pure)

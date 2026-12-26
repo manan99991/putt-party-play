@@ -1,0 +1,50 @@
+name: What-is-this lab
+# Runs the app's own "What is this?" rules (IdentifyRules.swift) on the real test photos with the Mac's Vision models,
+# which the simulator doesn't have. Mac mini only, a minute or two. Starts when the lab folder changes.
+on:
+  push:
+    branches: [tenzy-upgrades-21dec]
+    paths: ['.github/wit-lab/**']
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: wit-lab, cancel-in-progress: true }
+jobs:
+  lab:
+    runs-on: [self-hosted, tenzy-mac]
+    timeout-minutes: 20
+    steps:
+      - name: Undo a sparse checkout left from an earlier run
+        run: |
+          git -C "$GITHUB_WORKSPACE" sparse-checkout disable 2>/dev/null || true
+          git -C "$GITHUB_WORKSPACE" config --unset-all core.sparseCheckout 2>/dev/null || true
+          git -C "$GITHUB_WORKSPACE" config --worktree --unset-all core.sparseCheckout 2>/dev/null || true
+          git -C "$GITHUB_WORKSPACE" config --unset-all core.sparseCheckoutCone 2>/dev/null || true
+          rm -f "$GITHUB_WORKSPACE/.git/info/sparse-checkout"
+          git -C "$GITHUB_WORKSPACE" read-tree -mu HEAD 2>/dev/null || true
+          ls "$GITHUB_WORKSPACE/ios/project.yml" || true
+      - name: Clean work folder on the mini (no sparse checkout left from another job; lesson iPhone 33)
+        working-directory: .
+        run: |
+          [ -d .git ] || exit 0
+          git sparse-checkout disable 2>/dev/null || true
+          git config --unset-all core.sparseCheckout 2>/dev/null; git config --unset-all core.sparseCheckoutCone 2>/dev/null; git config --unset-all extensions.worktreeConfig 2>/dev/null
+          rm -f .git/config.worktree .git/info/sparse-checkout .git/index.lock; true
+      - uses: actions/checkout@v4
+        # A full checkout: a sparse one stays set in the mini's shared work folder and the next iOS job found no
+        # ios/project.yml (quick look 51874754141). Lesson iPhone 27.
+        with: { fetch-depth: 1 }
+      - name: Build and run
+        run: |
+          set -o pipefail
+          xcrun swiftc -O -module-cache-path "$RUNNER_TEMP/witcache" -o "$RUNNER_TEMP/witlab" ios/HandyTools/Engines/IdentifyRules.swift .github/wit-lab/main.swift
+          "$RUNNER_TEMP/witlab" ios/HandyToolsTests/Fixtures/identify
+      - if: always()
+        run: |
+          rm -rf "$RUNNER_TEMP/witlab" "$RUNNER_TEMP/witcache"
+          git -C "$GITHUB_WORKSPACE" sparse-checkout disable 2>/dev/null || true
+          git -C "$GITHUB_WORKSPACE" config --unset-all core.sparseCheckout 2>/dev/null || true
+          git -C "$GITHUB_WORKSPACE" config --worktree --unset-all core.sparseCheckout 2>/dev/null || true
+          git -C "$GITHUB_WORKSPACE" config --unset-all core.sparseCheckoutCone 2>/dev/null || true
+          rm -f "$GITHUB_WORKSPACE/.git/info/sparse-checkout"
+          git -C "$GITHUB_WORKSPACE" read-tree -mu HEAD 2>/dev/null || true
+          ls "$GITHUB_WORKSPACE/ios/project.yml" || true

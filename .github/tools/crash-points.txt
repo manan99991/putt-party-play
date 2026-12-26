@@ -1,0 +1,5 @@
+try!	try!	32
+fatalError	fatalError\(	3
+preconditionFailure	preconditionFailure\(	0
+as!	as! 	0
+force unwrap	[]A-Za-z0-9_)]!([.,) ]|$)	216

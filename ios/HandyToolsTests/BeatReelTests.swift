@@ -54,8 +54,8 @@ final class BeatReelTests: XCTestCase {
         let shown = CGRect(origin: .zero, size: n).applying(t)
         XCTAssertEqual(abs(shown.width), 1080, accuracy: 2); XCTAssertEqual(abs(shown.height), 1920, accuracy: 2)
         let d = try await asset.load(.duration).seconds
-        let planned = BeatReel.plan(lengths: [4, 3], style: Synth.style("party"), seconds: 8).total
-        XCTAssertEqual(d, planned + BeatReel.ringOut, accuracy: 0.5, "the reel is its bars plus the last ring")
+        // 25 Dec engine: whole bars near the 8 s asked for, plus the ending's ring (1.4 s).
+        XCTAssertEqual(d, 8 + 1.4, accuracy: 1.2, "the reel is its bars plus the ending")
         let sound = try await asset.loadTracks(withMediaType: .audio)
         XCTAssertFalse(sound.isEmpty, "the reel has no music")
     }

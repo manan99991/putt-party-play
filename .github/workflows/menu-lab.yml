@@ -1,0 +1,157 @@
+name: Menu lab (GitHub Mac)
+
+# Runs only the tests named in ios/../.github/menu-lab/tests.txt (one -only-testing target per line), so a crash
+# from a tester can be reproduced and its fix proven in ~20 minutes instead of the full 75-minute run.
+# Never uploads anything to TestFlight or the store.
+on:
+  push:
+    branches: [tenzy-upgrades-21dec]
+    paths: [".github/menu-lab/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  # Per branch (14 Dec): a repro started from one branch must never cancel another branch's run on the one Mac.
+  group: menu-lab
+  cancel-in-progress: true
+
+jobs:
+  repro:
+    runs-on: xcode-27
+    timeout-minutes: 150
+    defaults:
+      run: { working-directory: ios }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - name: Select newest Xcode
+        run: sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)"
+      - name: Generate project
+        run: brew install xcodegen >/dev/null && xcodegen generate
+      - name: Manan's private test photos (decrypted for tests that ask for them)
+        env: { TEST_PHOTOS_KEY: "${{ secrets.TEST_PHOTOS_KEY }}" }
+        run: |
+          if [ -n "$TEST_PHOTOS_KEY" ]; then
+            OSSL=$( [ -x /opt/homebrew/opt/openssl@3/bin/openssl ] && echo /opt/homebrew/opt/openssl@3/bin/openssl || echo openssl )
+            mkdir -p "$RUNNER_TEMP/real/private"
+            $OSSL enc -d -aes-256-cbc -pbkdf2 -iter 100000 -md sha256 -in RealPhotos/private.zip.enc -out "$RUNNER_TEMP/private.zip" -pass env:TEST_PHOTOS_KEY \
+              && unzip -q -o "$RUNNER_TEMP/private.zip" -d "$RUNNER_TEMP/real/private" && rm -f "$RUNNER_TEMP/private.zip" && ls "$RUNNER_TEMP/real/private" | wc -l
+          fi
+      - name: Manan's private test video (decrypted for the effects reel)
+        env: { TEST_VIDEO_KEY: "${{ secrets.TEST_VIDEO_KEY }}" }
+        run: |
+          if [ -n "$TEST_VIDEO_KEY" ] && [ -f RealPhotos/video.zip.enc ]; then
+            OSSL=$( [ -x /opt/homebrew/opt/openssl@3/bin/openssl ] && echo /opt/homebrew/opt/openssl@3/bin/openssl || echo openssl )
+            mkdir -p "$RUNNER_TEMP/real/video"
+            printf '%s' "$TEST_VIDEO_KEY" > "$RUNNER_TEMP/vk"
+            $OSSL enc -d -aes-256-cbc -pbkdf2 -iter 100000 -md sha256 -in RealPhotos/video.zip.enc -out "$RUNNER_TEMP/video.zip" -pass file:"$RUNNER_TEMP/vk" \
+              && unzip -q -o "$RUNNER_TEMP/video.zip" -d "$RUNNER_TEMP/real/video"; rm -f "$RUNNER_TEMP/video.zip" "$RUNNER_TEMP/vk"; ls "$RUNNER_TEMP/real/video" | wc -l
+          fi
+      - name: Manan's Chinese menu picture (decrypted for the translate hang test)
+        env: { TEST_VIDEO_KEY: "${{ secrets.TEST_VIDEO_KEY }}" }
+        run: |
+          if [ -n "$TEST_VIDEO_KEY" ] && [ -f RealPhotos/menu.jpg.enc ]; then
+            OSSL=$( [ -x /opt/homebrew/opt/openssl@3/bin/openssl ] && echo /opt/homebrew/opt/openssl@3/bin/openssl || echo openssl )
+            mkdir -p "$RUNNER_TEMP/real/menu"
+            printf '%s' "$TEST_VIDEO_KEY" > "$RUNNER_TEMP/mk"
+            $OSSL enc -d -aes-256-cbc -pbkdf2 -iter 100000 -md sha256 -in RealPhotos/menu.jpg.enc -out "$RUNNER_TEMP/real/menu/menu.jpg" -pass file:"$RUNNER_TEMP/mk"; rm -f "$RUNNER_TEMP/mk"; ls -la "$RUNNER_TEMP/real/menu"
+          fi
+      - name: Run the repro tests
+        timeout-minutes: 135
+        run: |
+          set -o pipefail
+          # A "#device: iPad" line in ../.github/menu-lab/tests.txt runs the tests on an iPad simulator (iPhone otherwise).
+          DEV=$( (grep -m1 '^#device:' ../.github/menu-lab/tests.txt || true) | cut -d: -f2 | tr -d ' '); DEV=${DEV:-iPhone}
+          UDID=$(xcrun simctl list devices available -j | python3 -c '
+          import json,sys
+          d=json.load(sys.stdin)["devices"]
+          dev=sys.argv[1]
+          c=[x for k,v in d.items() if "iOS" in k for x in v if x["name"].startswith(dev)]
+          c.sort(key=lambda x:(not x["name"].startswith("iPhone 17 Pro"), not x["name"].startswith("iPhone 16 Pro"), "Duo" in x["name"] or "Fold" in x["name"], x["name"]) if dev == "iPhone" else x["name"])
+          print((c[0] if dev == "iPhone" else c[-1])["udid"])' "$DEV")
+          ONLY=$(grep -v '^#' ../.github/menu-lab/tests.txt | sed '/^$/d' | sed 's/^/-only-testing:/' | tr '\n' ' ')
+          echo "simulator=$DEV $UDID tests=$ONLY"; xcrun simctl list devices | grep "$UDID" || true; xcodebuild -version | head -1
+          # Boot and settle the simulator first: a cold one makes the UI test runner stall before any test starts.
+          # Same three-try boot as ios.yml. 29 Nov (twice): the simulator died mid-boot ("Invalid device state",
+          # "server died") and the run ended with no tests at all.
+          for try in 1 2 3; do
+            xcrun simctl bootstatus "$UDID" -b || xcrun simctl boot "$UDID" || true
+            if xcrun simctl list devices | grep "$UDID" | grep -q "(Booted)"; then echo "simulator booted (try $try)"; break; fi
+            echo "::warning::simulator didn't boot (try $try); wiping it and trying again"
+            xcrun simctl shutdown "$UDID" 2>/dev/null || true; xcrun simctl erase "$UDID" || true
+            [ "$try" = 3 ] && { echo "::error::the simulator wouldn't boot after three tries"; exit 1; }
+          done
+          for p in camera microphone photos location contacts; do xcrun simctl privacy "$UDID" grant $p com.tenzy.toolkit 2>/dev/null || true; done
+          xcodebuild build-for-testing -project HandyTools.xcodeproj -scheme HandyTools -destination "id=$UDID" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO -skipPackagePluginValidation -skipMacroValidation 2>&1 | tee build.log | tail -3
+          # Every compile error, so one run shows them all (14 Dec).
+          grep -E "\.swift:[0-9]+:[0-9]+: error:" build.log | sed 's#/Users/runner/work/[^/]*/[^/]*/##' | sort -u | head -40 || true
+          # Every 20 s, a 1-second sample of the app: if its main thread is stuck (the app stopped answering), where.
+          # Function names only (tools/main_stack.py); nothing when the main thread is idle.
+          ( while sleep 20; do
+              for P in $(pgrep -x HandyTools); do
+                sudo sample "$P" 1 -mayDie -file "$RUNNER_TEMP/sample.txt" >/dev/null 2>&1 || continue
+                xcrun swift-demangle --simplified < "$RUNNER_TEMP/sample.txt" | python3 ../tools/main_stack.py >> "$RUNNER_TEMP/hang.txt" || true
+              done
+            done ) & SAMPLER=$!
+          for attempt in 1 2; do
+          mkdir -p "$RUNNER_TEMP/shots"; TEST_RUNNER_SHOTS_DIR="$RUNNER_TEMP/shots" TEST_RUNNER_FACEFUN_OUT="$RUNNER_TEMP/facefun" TEST_RUNNER_REEL_OUT="$RUNNER_TEMP/reel" TEST_RUNNER_MENU_DUMP="$RUNNER_TEMP/menu-dump.json" TEST_RUNNER_REAL_PHOTOS="$RUNNER_TEMP/real" TEST_RUNNER_GOLDEN="$PWD/RealPhotos/golden.json" xcodebuild test-without-building -project HandyTools.xcodeproj -scheme HandyTools -destination "id=$UDID" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO -skipPackagePluginValidation -skipMacroValidation \
+            -test-timeouts-enabled YES -default-test-execution-time-allowance 240 -maximum-test-execution-time-allowance 600 \
+            $ONLY 2>&1 | tee repro.log | grep -E "error:|Test Case .*(started|passed|failed)|Executed .* test|TEST (SUCCEEDED|FAILED)|crashed|BUILD|REALINPUT|TOOLINPUT|RESULTPAGE|WAYSOUT\||SHORTCUTS\||ALERTS\||AUTOPARK\||DIAG\||SMOKE|MENU\||IDENTIFY\||VIDEOFX\||FACEENGINE\||STICKER\||RECEIPTRUN\||REEL\||Failed to|accessibility" || true
+            # Only when the test runner never launched (the simulator died) — never to retry tests that ran and failed.
+            grep -q "Failed to install or launch the test runner" repro.log || break
+            echo "::warning::the simulator died before any test ran (attempt $attempt); rebooting it once"
+            xcrun simctl shutdown "$UDID" 2>/dev/null || true; xcrun simctl erase "$UDID" || true; xcrun simctl boot "$UDID" || true; xcrun simctl bootstatus "$UDID" -b || true
+            for p in camera microphone photos location contacts; do xcrun simctl privacy "$UDID" grant $p com.tenzy.toolkit 2>/dev/null || true; done
+          done
+          kill $SAMPLER 2>/dev/null || true
+          head -200 "$RUNNER_TEMP/hang.txt" 2>/dev/null || echo "main thread never stuck"
+          # Any crash the simulator recorded for the app, newest first.
+          ls -t ~/Library/Logs/DiagnosticReports/HandyTools-* 2>/dev/null | head -2 | xargs python3 ../tools/ips_summary.py > crashes.txt 2>&1 || true
+          grep -qE "TEST (EXECUTE )?SUCCEEDED" repro.log
+      - name: Publish log
+        if: always()
+        working-directory: .
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          { grep -E "error:|Test Case|Executed|TEST (SUCCEEDED|FAILED)|crashed|failed -|XCTAssert|BISECT|REALINPUT|TOOLINPUT|RESULTPAGE|WAYSOUT\||SHORTCUTS\||ALERTS\||AUTOPARK\||DIAG\||SMOKE|MENU\||IDENTIFY\||VIDEOFX\||FACEENGINE\||STICKER\||RECEIPTRUN\||REEL\||Failed to|accessibility|Elapsed" ios/repro.log | grep -v "MENUREAD" | grep -v "Requesting snapshot" | head -400; echo "== main thread when stuck"; head -200 "$RUNNER_TEMP/hang.txt" 2>/dev/null || echo "never stuck"; echo "== crash reports"; cat ios/crashes.txt 2>/dev/null; } > ios-repro.log
+          bash .github/publish-log.sh menu-lab ios-repro.log || true
+          [ -z "$(ls "$RUNNER_TEMP/shots" 2>/dev/null)" ] || bash .github/publish-log.sh menu-lab-shots "$RUNNER_TEMP/shots" || true
+      - name: Encrypt the effects reel (real faces never leave the runner unencrypted)
+        if: always()
+        working-directory: .
+        run: |
+          if [ -d "$RUNNER_TEMP/reel" ]; then
+            OSSL=$( [ -x /opt/homebrew/opt/openssl@3/bin/openssl ] && echo /opt/homebrew/opt/openssl@3/bin/openssl || echo openssl )
+            mkdir -p "$RUNNER_TEMP/reelpub"
+            tar -C "$RUNNER_TEMP" -cf "$RUNNER_TEMP/reel.tar" reel && rm -rf "$RUNNER_TEMP/reel"
+            $OSSL rand -hex 32 > "$RUNNER_TEMP/reel.pass"
+            $OSSL enc -aes-256-cbc -pbkdf2 -iter 100000 -md sha256 -in "$RUNNER_TEMP/reel.tar" -out "$RUNNER_TEMP/reelpub/reel.tar.enc" -pass file:"$RUNNER_TEMP/reel.pass"
+            $OSSL pkeyutl -encrypt -pubin -inkey ios/RealPhotos/reel.pub -pkeyopt rsa_padding_mode:oaep -in "$RUNNER_TEMP/reel.pass" -out "$RUNNER_TEMP/reelpub/reel.pass.enc"
+            rm -f "$RUNNER_TEMP/reel.tar" "$RUNNER_TEMP/reel.pass"; ls -la "$RUNNER_TEMP/reelpub"
+          fi
+      - name: Publish the encrypted reel (artifact downloads are blocked where Claude runs)
+        if: always()
+        working-directory: .
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          if [ -d "$RUNNER_TEMP/reelpub" ]; then bash .github/publish-log.sh menu-lab-reel "$RUNNER_TEMP/reelpub" || true; fi
+      - name: Publish the Face fun pictures (a drawn face only — never a real photo)
+        if: always()
+        working-directory: .
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          if [ -d "$RUNNER_TEMP/facefun" ]; then bash .github/publish-log.sh ios-repro-facefun "$RUNNER_TEMP/facefun" || true; fi
+      - name: Publish what the camera read on the private menus (encrypted)
+        if: always()
+        working-directory: .
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}", TEST_PHOTOS_KEY: "${{ secrets.TEST_PHOTOS_KEY }}" }
+        run: |
+          if [ -f "$RUNNER_TEMP/menu-dump.json" ] && [ -n "$TEST_PHOTOS_KEY" ]; then
+            mkdir -p "$RUNNER_TEMP/menupub"
+            openssl enc -aes-256-cbc -pbkdf2 -iter 100000 -md sha256 -in "$RUNNER_TEMP/menu-dump.json" -out "$RUNNER_TEMP/menupub/menu-dump.json.enc" -pass env:TEST_PHOTOS_KEY
+            bash .github/publish-log.sh ios-repro-menu "$RUNNER_TEMP/menupub" || true
+          fi

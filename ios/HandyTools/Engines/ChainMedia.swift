@@ -735,7 +735,7 @@ enum Transcriber {
         // WhatsApp/Telegram voice notes (Ogg-Opus) are decoded to .m4a up front; the result then flows through
         // the normal readable path. If the decode fails we fall through to the old behaviour rather than crash.
         if oggOpusExts.contains(url.pathExtension.lowercased()), let decoded = oggOpusToM4A(url) { return decoded }
-        guard needsTranscode(url.pathExtension) || (!SoundFile.steps(url) && (try? AVAudioFile(forReading: url)) != nil) else { return url }
+        guard needsTranscode(url.pathExtension) || (!SoundFile.steps(url) && (try? Guarded.audioFile(forReading: url)) != nil) else { return url }
         let asset = AVURLAsset(url: url)
         guard let export = AVAssetExportSession(asset: asset, presetName: AVAssetExportPresetAppleM4A) else { return url }
         let out = FileManager.default.temporaryDirectory.appendingPathComponent("tenzy-stt-\(UUID().uuidString).m4a")

@@ -104,6 +104,28 @@ enum Respeed {
     }
 
     /// Can every picture in the video be opened? No when one is damaged or missing.
+    /// 26 Dec (owner's log: real videos "damaged: left alone"): the full-decode check failed good 10-bit HDR and very long
+    /// videos (8-bit read-out refused, or the time limit), and it decoded the whole video once more before shrinking. This
+    /// one looks at the bytes first (a real size, a readable container with a picture track and a length), then decodes
+    /// just a few pictures across the video. Truly broken files still fail here, or at the shrink itself, which checks too.
+    static func playable(_ url: URL) async -> Bool {
+        guard let size = (try? url.resourceValues(forKeys: [.fileSizeKey]))?.fileSize, size > 1_024 else { return false }
+        guard let h = try? FileHandle(forReadingFrom: url) else { return false }
+        let head = (try? h.read(upToCount: 12)) ?? Data(); try? h.close()
+        guard head.count == 12 else { return false }
+        let a = AVURLAsset(url: url)
+        guard let v = try? await a.loadTracks(withMediaType: .video).first, let d = try? await a.load(.duration), d.seconds > 0 else { return false }
+        _ = v
+        let g = AVAssetImageGenerator(asset: a)
+        g.appliesPreferredTrackTransform = true; g.maximumSize = CGSize(width: 320, height: 320)
+        g.requestedTimeToleranceBefore = CMTime(seconds: 1, preferredTimescale: 600); g.requestedTimeToleranceAfter = CMTime(seconds: 1, preferredTimescale: 600)
+        var ok = 0
+        for f in [0.1, 0.5, 0.9] {
+            if (try? await g.image(at: CMTime(seconds: d.seconds * f, preferredTimescale: 600))) != nil { ok += 1 }
+        }
+        return ok >= 2
+    }
+
     static func whole(_ url: URL) async -> Bool {
         let a = AVURLAsset(url: url); guard let v = try? await a.loadTracks(withMediaType: .video).first else { return false }
         return await opens(a, v, nil, progress: nil)
@@ -112,7 +134,7 @@ enum Respeed {
         let length = max(0.1, ((try? await asset.load(.duration)) ?? .zero).seconds)
         nonisolated(unsafe) let v = v, tell = progress
         return await Deadline.moving(for: .export) { beat -> Bool in
-            guard let r = try? AVAssetReader(asset: asset) else { return false }
+            guard let r = try? Guarded.reader(asset: asset) else { return false }
             let o = AVAssetReaderTrackOutput(track: v, outputSettings: [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange]); o.alwaysCopiesSampleData = false
             guard r.canAdd(o) else { return false }
             r.add(o); guard r.startReading() else { return false }
@@ -128,7 +150,7 @@ enum Respeed {
 
     /// Pictures in the file, hidden ones too, without decoding any.
     private static func count(_ asset: AVURLAsset, _ v: AVAssetTrack) -> Int {
-        guard let r = try? AVAssetReader(asset: asset) else { return .max }
+        guard let r = try? Guarded.reader(asset: asset) else { return .max }
         let o = AVAssetReaderTrackOutput(track: v, outputSettings: nil); o.alwaysCopiesSampleData = false
         guard r.canAdd(o) else { return .max }
         r.add(o); guard r.startReading() else { return .max }
@@ -193,7 +215,7 @@ enum Respeed {
             if s.mSampleRate >= 8_000 { hz = min(48_000, s.mSampleRate) }
             ch = min(2, max(1, Int(s.mChannelsPerFrame)))
         }
-        guard let reader = try? AVAssetReader(asset: comp) else { return nil }
+        guard let reader = try? Guarded.reader(asset: comp) else { return nil }
         let out = AVAssetReaderAudioMixOutput(audioTracks: comp.tracks(withMediaType: .audio), audioSettings: [
             AVFormatIDKey: kAudioFormatLinearPCM, AVLinearPCMBitDepthKey: 32, AVLinearPCMIsFloatKey: true, AVLinearPCMIsBigEndianKey: false, AVLinearPCMIsNonInterleaved: false, AVSampleRateKey: hz, AVNumberOfChannelsKey: ch])
         out.audioTimePitchAlgorithm = .spectral
@@ -216,7 +238,7 @@ enum Respeed {
 
     private static func write(_ asset: AVAsset, _ v: AVAssetTrack, whole: CMTime, rate r: Double, fps: Double, copy: CMFormatDescription?, bits fixed: Double? = nil, own: (rate: Double, said: [AVMetadataItem])? = nil, all: Int? = nil, even: Bool = false, progress: ((Double) -> Void)?) async -> URL? {
         let out = VideoEngine.tempURL("mp4")
-        guard let size = try? await v.load(.naturalSize), size.width > 1, size.height > 1, let reader = try? AVAssetReader(asset: asset), let writer = try? AVAssetWriter(outputURL: out, fileType: .mp4) else { return nil }
+        guard let size = try? await v.load(.naturalSize), size.width > 1, size.height > 1, let reader = try? Guarded.reader(asset: asset), let writer = try? AVAssetWriter(outputURL: out, fileType: .mp4) else { return nil }
         let kind = (try? await v.load(.formatDescriptions))?.first, turn = (try? await v.load(.preferredTransform)) ?? .identity
         let length = CMTimeMultiplyByFloat64(whole, multiplier: 1 / r)
         @Sendable func again(_ t: CMTime) -> CMTime { t.isNumeric ? CMTimeConvertScale(CMTimeMultiplyByFloat64(t, multiplier: 1 / r), timescale: 90_000, method: .default) : t }

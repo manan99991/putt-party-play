@@ -259,7 +259,7 @@ enum AudioClean {
         if options.normalize, peak > 1e-6 { gain = min(10, 0.891 / peak) }
         let out = VideoEngine.tempURL(format.ext)
         guard let w = AudioStream.Writer(url: out, settings: AudioStream.settings(format, rate: rate, channels: ch), channels: ch),
-              let f = try? AVAudioFile(forReading: scratch, commonFormat: .pcmFormatFloat32, interleaved: false),
+              let f = try? Guarded.audioFile(forReading: scratch, commonFormat: .pcmFormatFloat32, interleaved: false),
               let buf = AVAudioPCMBuffer(pcmFormat: f.processingFormat, frameCapacity: 16_384),
               let data = buf.floatChannelData else {
             return .failure(.cannotWrite)

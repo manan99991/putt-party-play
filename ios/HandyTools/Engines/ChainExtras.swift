@@ -59,7 +59,7 @@ enum ChainExtras {
             return .success(.file(textPDF(words), ext: "pdf"))
 
         case (.pdfShrink, .file(let d, _)):
-            guard PDFDocument(data: d) != nil else { return .failure(.invalid(cantOpen(b))) }
+            guard Guarded.pdf(data: d) != nil else { return .failure(.invalid(cantOpen(b))) }
             // Best effort: the smallest copy that fits the limit, or the smallest one this PDF allows. Never bigger than it came in.
             var target = ChainText.bytes(ChainText.pdfLimit(step.settings["mb"]))   // "1 MB" as upload sites count it, same as photos
             while target < d.count {
@@ -81,12 +81,12 @@ enum ChainExtras {
             p.openPassword = wantsOpen ? password : ""
             guard !wantsOpen || !password.isEmpty else { return .failure(.invalid("Lock with a password needs a password. Edit the tool and type one in.")) }
             guard p.hasWatermark || p.encrypts else { return .failure(.invalid("Turn on a watermark, a password or a block on printing or copying.")) }
-            guard PDFDocument(data: d) != nil else { return .failure(.invalid(cantOpen(b))) }
+            guard Guarded.pdf(data: d) != nil else { return .failure(.invalid(cantOpen(b))) }
             guard let out = PDFSecure.apply(d, p) else { return .failure(.failed(b)) }
             return .success(.file(out, ext: "pdf"))
 
         case (.pdfPages, .file(let d, _)):
-            guard let doc = PDFDocument(data: d), doc.pageCount > 0 else { return .failure(.invalid(cantOpen(b))) }
+            guard let doc = Guarded.pdf(data: d), doc.pageCount > 0 else { return .failure(.invalid(cantOpen(b))) }
             let out = PDFDocument()
             for i in ChainText.pageList(step.settings["pages"] ?? "", count: doc.pageCount) {
                 if let p = doc.page(at: i) { out.insert((p.copy() as? PDFPage) ?? p, at: out.pageCount) }
@@ -95,7 +95,7 @@ enum ChainExtras {
             return .success(.file(data, ext: "pdf"))
 
         case (.pdfText, .file(let d, _)):
-            guard let doc = PDFDocument(data: d), doc.pageCount > 0, !doc.isLocked else { return .failure(.invalid(cantOpen(b))) }
+            guard let doc = Guarded.pdf(data: d), doc.pageCount > 0, !doc.isLocked else { return .failure(.invalid(cantOpen(b))) }
             // The same reader as "PDF to Word or photos": every page, typed or scanned.
             let words = DocEngine.pdfText(d).trimmingCharacters(in: .whitespacesAndNewlines)
             return words.isEmpty ? .failure(.invalid("Read the PDF's words found no words in that PDF.")) : .success(.text(words))

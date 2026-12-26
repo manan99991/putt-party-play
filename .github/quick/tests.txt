@@ -1,1 +1,5 @@
-HandyToolsTests/PlanKeepTests HandyToolsTests/SameFaultTests HandyToolsTests/SafetyGateTests HandyToolsTests/DescribeTests HandyToolsTests/DescribeFrenchCutTests
+HandyToolsTests/GigabytesRunTests
+HandyToolsTests/MomentTableRuleTests
+HandyToolsTests/MomentPickTests
+HandyToolsTests/TableFinderTests
+HandyToolsUITests/MediaGridUITests

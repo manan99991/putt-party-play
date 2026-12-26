@@ -48,7 +48,7 @@ enum MedCare {
     /// The text a caregiver gets: always something useful — how the week went (or that nothing was due yet), today's
     /// doses and whether each is taken, and the medicines with their times. Pure.
     static func update(to name: String, meds: [Med], taken: Int, due: Int, missed: [String],
-                       today: [(name: String, at: Date, taken: Bool)]) -> String {
+                       today: [(name: String, at: Date, taken: Bool)], lastTaken: ((Med) -> Date?)? = nil, now: Date = Date()) -> String {
         var lines: [String] = []
         let first = name.split(separator: " ").first.map(String.init) ?? ""
         lines.append(first.isEmpty ? L("My medicines — an update from Tenzy:") : LF("Hi %@ — my medicines, from Tenzy:", first))
@@ -64,7 +64,10 @@ enum MedCare {
             lines.append(LF("Today: %@.", today.map { "\($0.name) \($0.at.saidTime) \(L($0.taken ? "✓ taken" : "not yet"))" }.joined(separator: ", ")))
         }
         let active = meds.filter { !$0.paused }
-        if !active.isEmpty {
+        if let lastTaken, !active.isEmpty {
+            // What a caregiver wants to know: when each was last taken and when the next one is due.
+            lines.append(medLines(active, lastTaken: lastTaken, now: now).map { "• " + $0 }.joined(separator: "\n"))
+        } else if !active.isEmpty {
             lines.append(L("My medicines:") + "\n" + active.map { "• \($0.name) — \(MedSchedule.summary($0))" }.joined(separator: "\n"))
         }
         return lines.joined(separator: "\n")
@@ -115,13 +118,44 @@ enum MedCare {
         let d = (try? JSONEncoder().encode(clean)) ?? Data()
         return sharePrefix + d.base64EncodedString()
     }
-    /// Medicines from text someone sent, or nil if it isn't a Tenzy medicine list.
+    /// Medicines from text someone sent, or nil if it isn't a Tenzy medicine list: the link
+    /// (…/tenzy/m.html#…, tenzy://meds?d=…), or the older "tenzy-meds:" code.
     static func imported(_ text: String) -> [Med]? {
         let t = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard let r = t.range(of: sharePrefix) else { return nil }
-        let b64 = t[r.upperBound...].prefix { !$0.isWhitespace }
-        guard let d = Data(base64Encoded: String(b64)), let meds = try? JSONDecoder().decode([Med].self, from: d), !meds.isEmpty, meds.count <= 40 else { return nil }
-        return meds.map { var m = $0; m.id = UUID(); return m }
+        var packed: Substring?, url = false
+        for mark in [linkPage + "#", "tenzy://meds?d="] { if let r = t.range(of: mark) { packed = t[r.upperBound...]; url = true; break } }
+        if packed == nil, let r = t.range(of: sharePrefix) { packed = t[r.upperBound...] }
+        guard let raw = packed?.prefix(while: { !$0.isWhitespace }) else { return nil }
+        var b64 = String(raw)
+        if url { b64 = b64.replacingOccurrences(of: "-", with: "+").replacingOccurrences(of: "_", with: "/"); while b64.count % 4 != 0 { b64 += "=" } }
+        guard let d = Data(base64Encoded: b64), let meds = try? SafeList.decode([Med].self, from: d, aside: nil), !meds.isEmpty, meds.count <= 40 else { return nil }
+        return meds.map { var m = $0; m.id = UUID(); m.paused = false; m.added = nil; return m }
+    }
+
+    /// 26 Dec (owner: "Send the list does nothing, and copy/paste is too complex"): the list travels as a link. The medicines
+    /// are packed after "#", a part of an address browsers never send to any website, so nothing is uploaded; the page
+    /// only hands them to Tenzy (tenzy://meds?d=…) or says how to get Tenzy. Android reads and writes the same link.
+    static let linkPage = "https://manan99991.github.io/tenzy/m.html"
+    static func shareLink(_ meds: [Med]) -> URL {
+        let b64 = String(shareText(meds).dropFirst(sharePrefix.count))
+            .replacingOccurrences(of: "+", with: "-").replacingOccurrences(of: "/", with: "_").replacingOccurrences(of: "=", with: "")
+        return URL(string: linkPage + "#" + b64)!
+    }
+    /// The words that go with the link in Messages or WhatsApp.
+    static func linkMessage(_ meds: [Med]) -> String {
+        L("Your medicine reminders — tap the link to add them to Tenzy:") + "\n" + meds.map { "• \($0.name) — \(MedSchedule.summary($0))" }.joined(separator: "\n")
+    }
+
+    /// "Took Skyrizi Mar 25, next due Jun 25." — one line per medicine for the caregiver. Pure.
+    static func medLines(_ meds: [Med], lastTaken: (Med) -> Date?, now: Date = Date()) -> [String] {
+        let day = Date.FormatStyle(locale: Localizer.shared.locale).month(.abbreviated).day()
+        return meds.filter { !$0.paused }.map { m in
+            let last = lastTaken(m).map { LF("Took %1$@ %2$@", m.name, $0.formatted(day)) } ?? LF("%@: not taken yet", m.name)
+            if m.pattern == .asNeeded { return last + "." }
+            guard let next = MedSchedule.next(m, after: now, count: 1).first else { return last + "." }
+            let when = Calendar.current.isDateInToday(next) ? L("today") + " " + next.saidTime : Calendar.current.isDateInTomorrow(next) ? L("tomorrow") + " " + next.saidTime : next.formatted(day)
+            return last + ", " + LF("next due %@", when) + "."
+        }
     }
 
     // MARK: booking the follow-ups

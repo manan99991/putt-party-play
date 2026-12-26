@@ -15,25 +15,33 @@ import android.util.LruCache
 import android.util.Size
 import com.handytools.app.tools.contacts.ContactRec
 import com.handytools.app.tools.spaceclean.SpaceCleanerEngine
-import com.handytools.app.tools.storage.StorageEngine
 import java.io.File
 
 internal data class CleanItem(val uri: Uri, val name: String, val size: Long, val isVideo: Boolean, val group: Int = -1, val why: String? = null)
 
 internal class CleanCategory(val id: String, val title: String, val grouped: Boolean, items: List<CleanItem>) {
     var items: List<CleanItem> = items
-    val bytes: Long get() = items.sumOf { it.size }
+    /** The sets of copies in it (none when it isn't about copies). */
+    val sets: List<List<CleanItem>> get() = if (grouped) items.groupBy { it.group }.values.toList() else emptyList()
+    /** What can go: of copies, all but one of each. */
+    val spare: List<CleanItem> get() = if (grouped) KeepOne.extras(sets) { it.size } else items
+    val bytes: Long get() = spare.sumOf { it.size }
+    /** What is ticked when it opens: the extra copies. Videos and blurry shots are only shown; choosing is the person's. */
+    val suggested: List<CleanItem> get() = if (grouped) spare else emptyList()
 }
 
-internal data class CleanScan(val usedBytes: Long, val totalBytes: Long, val categories: List<CleanCategory>)
+/** [photos] and [videos]: how many were looked through. */
+internal data class CleanScan(val photos: Int, val videos: Int, val categories: List<CleanCategory>) {
+    val sets: List<List<CleanItem>> get() = categories.flatMap { it.sets }
+}
 
-/** A file we moved to the pre-Android-11 folder trash (Pictures/Tenzy/.trash), so it can come back. */
-internal data class LegacyTrashRecord(val original: String, val trashed: String, val name: String, val size: Long, val isVideo: Boolean)
+/** A file we moved to the pre-Android-11 folder trash (Pictures/Tenzy/.trash), so it can come back. [uri]: what it was in the gallery. */
+internal data class LegacyTrashRecord(val original: String, val trashed: String, val name: String, val size: Long, val isVideo: Boolean, val uri: Uri? = null)
 
-/** Clean Up: builds on SpaceCleanerEngine (dupes/look-alikes/screenshots) and StorageEngine (used space). */
+/** Clean Up: builds on SpaceCleanerEngine (exact copies, screenshots). */
 internal object CleanupEngine {
     private const val LARGE_VIDEO = 100L * 1024 * 1024
-    private const val BLUR_CAP = 500
+    private const val BLUR_CAP = 3_000
     private const val PREFS = "tenzy_cleanup_trash"
 
     /** "Free 1 GB" — the biggest items first until [target] bytes are covered. Pure and generic, so a JVM test
@@ -45,26 +53,28 @@ internal object CleanupEngine {
         return out
     }
 
-    /** The biggest things across every category to free [targetBytes] (defaults to 1 GB), each once. */
-    fun pickBiggest(scan: CleanScan, targetBytes: Long = 1_000_000_000L): List<CleanItem> =
-        biggestUntil(scan.categories.flatMap { it.items }.distinctBy { it.uri.toString() }, targetBytes) { it.size }
+    /** The biggest things across every category to free [targetBytes] (defaults to 1 GB), each once, one of every set of copies left out. */
+    fun pickBiggest(scan: CleanScan, targetBytes: Long = 1_000_000_000L): List<CleanItem> {
+        val stays = scan.sets.mapNotNull { s -> KeepOne.best(s) { it.size }?.uri }.toSet()
+        return biggestUntil(scan.categories.flatMap { it.spare }.filter { it.uri !in stays }.distinctBy { it.uri }, targetBytes) { it.size }
+    }
 
     fun scan(ctx: Context, onPhase: (String, Float) -> Unit): CleanScan {
-        onPhase("Measuring storage…", 0.08f)
-        val storage = runCatching { StorageEngine.scan(ctx) }.getOrNull()
-        onPhase("Finding duplicate copies…", 0.2f)
+        onPhase("Counting your photos and videos…", 0.08f)
+        val photos = count(ctx, MediaStore.Images.Media.EXTERNAL_CONTENT_URI); val clips = count(ctx, MediaStore.Video.Media.EXTERNAL_CONTENT_URI)
+        onPhase(com.handytools.app.I18n.t("Finding duplicate copies…"), 0.2f)
         val report = SpaceCleanerEngine.scan(ctx)
         val dupes = ArrayList<CleanItem>()
         var g = 0
         // Exact copies only (26 Nov, Manan: "people will delete non-duplicates because the app said so"). Look-alikes —
         // two shots of the same scene, two screenshots of the same app with a different number — are never offered.
         report.exactDupes.forEach { grp ->
-            grp.items.sortedByDescending { it.size }.forEach { dupes.add(CleanItem(it.uri, it.name, it.size, false, g)) }
+            grp.items.sortedByDescending { it.size }.forEach { dupes.add(CleanItem(it.uri, it.name, it.size, it.uri.toString().contains("/video/"), g)) }
             g++
         }
-        onPhase("Checking videos…", 0.6f)
+        onPhase(com.handytools.app.I18n.t("Checking videos…"), 0.6f)
         val videos = largeVideos(ctx)
-        onPhase("Looking for blurry & dark shots…", 0.75f)
+        onPhase(com.handytools.app.I18n.t("Looking for blurry & dark shots…"), 0.75f)
         val skip = dupes.map { it.uri }.toHashSet()
         val blurry = blurryOrDark(ctx, skip)
         onPhase("Done", 1f)
@@ -72,10 +82,12 @@ internal object CleanupEngine {
             CleanCategory("dupes", "Duplicate copies", true, dupes),
             CleanCategory("videos", "Large videos", false, videos),
             CleanCategory("shots", "Screenshots", false, report.screenshots?.items?.map { CleanItem(it.uri, it.name, it.size, false) } ?: emptyList()),
-            CleanCategory("blurry", "Blurry & dark shots", false, blurry),
+            CleanCategory("blurry", com.handytools.app.I18n.t("Blurry & dark shots"), false, blurry),
         )
-        return CleanScan(storage?.usedBytes ?: report.totalBytes, storage?.totalBytes ?: 0L, cats)
+        return CleanScan(photos, clips, cats)
     }
+
+    private fun count(ctx: Context, what: Uri): Int = runCatching { ctx.contentResolver.query(what, arrayOf(MediaStore.MediaColumns._ID), null, null, null)?.use { it.count } }.getOrNull() ?: 0
 
     private fun largeVideos(ctx: Context): List<CleanItem> {
         val out = ArrayList<CleanItem>()
@@ -94,7 +106,10 @@ internal object CleanupEngine {
         return out
     }
 
-    /** Laplacian variance + mean luminance on a 64 px thumbnail: cheap, newest 500 photos, screenshots skipped. */
+    /** How many of the newest photos were looked at for blur, when that isn't all of them. */
+    @Volatile var looked = 0; private set
+
+    /** Laplacian variance + mean luminance on a 64 px thumbnail: cheap, newest [BLUR_CAP] photos, screenshots skipped. */
     private fun blurryOrDark(ctx: Context, skip: Set<Uri>): List<CleanItem> {
         val out = ArrayList<CleanItem>()
         val proj = arrayOf(MediaStore.Images.Media._ID, MediaStore.Images.Media.DISPLAY_NAME, MediaStore.Images.Media.SIZE, MediaStore.Images.Media.BUCKET_DISPLAY_NAME)
@@ -105,6 +120,7 @@ internal object CleanupEngine {
                 val iN = c.getColumnIndexOrThrow(MediaStore.Images.Media.DISPLAY_NAME)
                 val iS = c.getColumnIndexOrThrow(MediaStore.Images.Media.SIZE)
                 val iB = c.getColumnIndexOrThrow(MediaStore.Images.Media.BUCKET_DISPLAY_NAME)
+                looked = if (c.count > BLUR_CAP) BLUR_CAP else 0
                 while (c.moveToNext() && candidates.size < BLUR_CAP) {
                     if ((c.getString(iB) ?: "").equals("Screenshots", true)) continue
                     val uri = ContentUris.withAppendedId(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, c.getLong(iId))
@@ -120,7 +136,7 @@ internal object CleanupEngine {
             val (lapVar, mean) = sharpnessAndLight(bmp)
             bmp.recycle()
             val why = when {
-                mean < 35 -> "Very dark"
+                mean < 35 -> com.handytools.app.I18n.t("Very dark")
                 lapVar < 45.0 -> "Looks blurry"
                 else -> null
             }
@@ -231,7 +247,7 @@ internal object CleanupEngine {
             val dst = File(dir, "${System.currentTimeMillis()}_${src.name}")
             if (src.renameTo(dst)) {
                 runCatching { ctx.contentResolver.delete(item.uri, null, null) }
-                moved.add(LegacyTrashRecord(path, dst.absolutePath, item.name, item.size, item.isVideo))
+                moved.add(LegacyTrashRecord(path, dst.absolutePath, item.name, item.size, item.isVideo, item.uri))
             }
         }
         if (moved.isNotEmpty()) saveLegacy(ctx, legacyRecords(ctx) + moved)

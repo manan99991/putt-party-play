@@ -68,4 +68,10 @@ class TermsExplainerTest {
         assertEquals(listOf("You can't sue."), p.second[1])
         assertEquals(listOf("Read the link."), p.second[2])
     }
+
+    @Test fun aLetterIsNotACompanysTerms() {
+        val letter = "Riverside Dental Clinic\nDear Sam Taylor,\nThis is a reminder of your appointment. Please arrive 15 minutes early and bring your insurance card."
+        assertEquals(null, TermsExplainer.company(letter)); assertEquals("Acme Plus", TermsExplainer.company("Changes to your Acme Plus subscription"))
+        assertEquals(false, TermsExplainer.legal(letter)); assertEquals(true, TermsExplainer.legal("By using it you agree to these terms and our privacy policy."))
+    }
 }

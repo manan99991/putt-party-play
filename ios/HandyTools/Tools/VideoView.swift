@@ -91,7 +91,7 @@ struct VideoView: View {
                 }
                 PickAnyFileButton(accepts: [.movie]) { open($0) }
                 Text(L("Or make a GIF from photos:")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
-                PhotosPicker(selection: $gifPhotoItems, maxSelectionCount: 30, matching: .images) {
+                TenzyPhotosPicker(selection: $gifPhotoItems, maxSelectionCount: 30, matching: .images) {
                     Label(L("Choose photos for a GIF"), systemImage: "photo.stack").frame(maxWidth: .infinity)
                 }.secondaryButton()
                 PickUpTo(30)

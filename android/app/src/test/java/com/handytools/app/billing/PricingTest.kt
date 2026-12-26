@@ -23,4 +23,11 @@ class PricingTest {
         assertEquals("7 days free, then $29.99 a year", I18n.f("%@ free, then %@ a year", "7 days", "$29.99"))
         assertEquals("Save 16%", I18n.f("Save %d%%", 16))
     }
+
+    @org.junit.Test fun aFailedPlayCheckNeverTakesProAway() {
+        org.junit.Assert.assertTrue(proAfterCheck(answered = false, owns = false, before = true))
+        org.junit.Assert.assertFalse(proAfterCheck(answered = false, owns = false, before = false))
+        org.junit.Assert.assertFalse("ended or refunded", proAfterCheck(answered = true, owns = false, before = true))
+        org.junit.Assert.assertTrue("a restore on a new phone", proAfterCheck(answered = true, owns = true, before = false))
+    }
 }

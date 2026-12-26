@@ -25,7 +25,7 @@ class PeopleEffect(private val people: People, private val background: String, p
     override fun toGlShaderProgram(context: Context, useHdr: Boolean): GlShaderProgram = Program(people, background, funny, amount, useHdr, photo)
 
     companion object {
-        val backgroundCodes = mapOf("none" to 0f, "blur" to 1f, "colorpop" to 2f, "studio" to 3f, "sunset" to 4f, "night" to 5f, "pastel" to 6f, "photo" to 7f)
+        val backgroundCodes = mapOf("none" to 0f, "blur" to 1f, "colorpop" to 2f, "studio" to 3f, "sunset" to 4f, "night" to 5f, "pastel" to 6f, "photo" to 7f, "ai_tokyo" to 8f, "ai_beach" to 9f)
         val funnyCodes = mapOf("none" to 0f, "bighead" to 1f, "tinyhead" to 2f, "bigeyes" to 3f, "stretchy" to 4f, "wobbly" to 5f)
 
         /**
@@ -154,6 +154,36 @@ vec3 backdrop(vec2 px) {
     return bg;
   }
   if (uBackground < 6.5) return grad(px, vec3(1.0, 0.80, 0.88), vec3(0.70, 0.86, 1.0));
+  if (uBackground > 7.5 && uBackground < 8.5) {
+    // Neon Tokyo night: a deep sky, a skyline and drifting signs out of focus (the iPhone's recipe).
+    vec3 bg = grad(px, vec3(0.04, 0.03, 0.12), vec3(0.30, 0.10, 0.36));
+    float bw = uSize.x / 9.0;
+    for (int i = 0; i < 9; i++) {
+      float fi = float(i);
+      float bx = fi * bw + 3.0 * sin(uTime * 0.2 + fi);
+      float bh = uSize.y * (0.12 + 0.18 * mod(fi * 53.0, 10.0) / 10.0);
+      if (px.x >= bx && px.x <= bx + bw * 0.92 && px.y <= bh) bg = vec3(0.02, 0.02, 0.06);
+    }
+    for (int i = 0; i < 9; i++) {
+      float fi = float(i);
+      vec2 c = vec2(uSize.x * fract(fi * 0.12 + 0.05 * sin(uTime * 0.5 + fi) + 1.0), uSize.y * (0.18 + 0.5 * mod(fi * 29.0, 10.0) / 10.0));
+      float m = mod(fi, 4.0);
+      vec3 neon = m < 0.5 ? vec3(1.0, 0.2, 0.6) : (m < 1.5 ? vec3(0.3, 0.9, 1.0) : (m < 2.5 ? vec3(1.0, 0.85, 0.2) : vec3(0.7, 0.3, 1.0)));
+      float g = 0.7 * (1.0 - smoothstep(0.0, side * 0.12, length(px - c)));
+      bg = 1.0 - (1.0 - bg) * (1.0 - neon * g);
+    }
+    return bg;
+  }
+  if (uBackground > 8.5) {
+    // A warm shore: bright sky, a sea with a moving streak of light, and a soft drifting sun.
+    vec3 bg = px.y <= uSize.y * 0.42 ? vec3(0.12, 0.42, 0.62) : grad(px, vec3(0.55, 0.78, 0.98), vec3(0.98, 0.90, 0.74));
+    float wy = uSize.y * (0.30 + 0.05 * sin(uTime * 1.2));
+    float streak = 0.5 * (1.0 - smoothstep(0.0, side * 0.5, length(vec2(px.x - uSize.x * 0.5, (px.y - wy) * 10.0))));
+    bg = 1.0 - (1.0 - bg) * (1.0 - vec3(0.8, 0.95, 1.0) * streak);
+    vec2 sc = vec2(uSize.x * (0.5 + 0.08 * sin(uTime * 0.3)), uSize.y * 0.82);
+    float sun = 0.95 * (1.0 - smoothstep(0.0, side * 0.4, length(px - sc)));
+    return 1.0 - (1.0 - bg) * (1.0 - vec3(1.0, 0.95, 0.7) * sun);
+  }
   // Their own photo, filling the frame (cropped evenly, never stretched).
   float k = max(uSize.x / max(uPhotoSize.x, 1.0), uSize.y / max(uPhotoSize.y, 1.0));
   vec2 shown = uPhotoSize * k;

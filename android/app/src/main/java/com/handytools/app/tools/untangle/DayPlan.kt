@@ -1,5 +1,6 @@
 package com.handytools.app.tools.untangle
 
+import com.handytools.app.tools.health.HealthTools
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
@@ -19,7 +20,7 @@ object DayPlan {
         CARE, GET_UP, HYGIENE, FOOD, GROCERIES("grocery store"), PHARMACY("pharmacy"), ERRAND, WORK, CHORES, CALL, EXERCISE, APPOINTMENT, OTHER;
         val needsTrip get() = this == GROCERIES || this == PHARMACY || this == ERRAND || this == APPOINTMENT
         val icon get() = when (this) {
-            CARE -> "💗"; GET_UP -> "🌅"; HYGIENE -> "🚿"; FOOD -> "🍽"; GROCERIES -> "🛒"; PHARMACY -> "💊"; ERRAND -> "🛍"; WORK -> "💻"
+            CARE -> if (HealthTools.ON) "💗" else "☕"; GET_UP -> "🌅"; HYGIENE -> "🚿"; FOOD -> "🍽"; GROCERIES -> "🛒"; PHARMACY -> if (HealthTools.ON) "💊" else "🛍"; ERRAND -> "🛍"; WORK -> "💻"
             CHORES -> "🏠"; CALL -> "📞"; EXERCISE -> "🚶"; APPOINTMENT -> "📅"; OTHER -> "✓"
         }
     }
@@ -72,12 +73,14 @@ object DayPlan {
         return has(s, states) && !has(s, taskVerbs) && words <= 9
     }
 
-    fun situation(text: String) = Situation(has(text, unwellWords), has(text, lowWords), has(text, bedWords), has(text, rushWords))
+    /** Without the health tools, "not feeling well" only makes the day lighter, like "tired": no care step, no shopping for it, no advice. */
+    fun situation(text: String) = if (HealthTools.ON) Situation(has(text, unwellWords), has(text, lowWords), has(text, bedWords), has(text, rushWords))
+        else Situation(false, has(text, lowWords) || has(text, unwellWords), has(text, bedWords), has(text, rushWords))
 
     fun kind(task: String): Kind {
         fun any(ws: List<String>) = has(task, ws)
         return when {
-            any(listOf("pharmacy", "medicine", "medication", "meds", "prescription", "tylenol", "ibuprofen", "advil", "chemist", "cvs", "walgreens")) -> Kind.PHARMACY
+            any(listOf("pharmacy", "medicine", "medication", "meds", "prescription", "tylenol", "ibuprofen", "advil", "chemist", "cvs", "walgreens")) -> if (HealthTools.ON) Kind.PHARMACY else Kind.ERRAND
             any(listOf("grocery", "groceries", "supermarket", "milk", "eggs", "bread", "vegetables", "costco", "walmart", "trader joe", "aldi", "food shopping", "shopping list", "fruit", "veggies")) -> Kind.GROCERIES
             any(listOf("shower", "bath", "bathe", "brush teeth", "get dressed", "shave", "wash hair", "skincare")) -> Kind.HYGIENE
             any(listOf("breakfast", "lunch", "dinner", "cook", "cooking", "eat", "meal", "meals", "snack")) -> Kind.FOOD
@@ -131,12 +134,12 @@ object DayPlan {
         if (lines.isEmpty() && text.isNotBlank() && !isStateLine(text)) lines = listOf(text)
         var steps = lines.map { line ->
             val k = kind(line)
-            Step(title = tidy(line), kind = k, minutes = minutes(k, detail, energy), feel = feel(k), substeps = substeps(k), items = items(line),
+            Step(title = tidy(line), kind = k, minutes = length(line) ?: minutes(k, detail, energy), feel = feel(k), substeps = substeps(k), items = items(line),
                 tripMinutes = if (k.needsTrip) tripMinutes * 2 else 0, fixedAt = clock(line, start))
         }.toMutableList()
-        if (sit.unwell) {
+        if (HealthTools.ON && sit.unwell) {
             steps.add(0, Step(title = "Rest, water and something light to eat", kind = Kind.CARE, minutes = if (energy == Energy.LOW) 20 else 15,
-                why = "Your body's asking for it — everything after goes easier on a little fuel.", feel = "A bit steadier, and ready for the next small thing.",
+                why = com.handytools.app.I18n.t("Your body's asking for it — everything after goes easier on a little fuel."), feel = "A bit steadier, and ready for the next small thing.",
                 substeps = listOf("A full glass of water", "Something light — toast, fruit, soup", "Sit or lie down for a few minutes")))
             if (steps.none { it.kind == Kind.PHARMACY }) {
                 val g = steps.indexOfFirst { it.kind == Kind.GROCERIES || it.kind == Kind.ERRAND }
@@ -150,14 +153,14 @@ object DayPlan {
         if (sit.stuckInBed || (energy == Energy.LOW && steps.isNotEmpty())) {
             steps.add(0, Step(title = "Two-minute start", kind = Kind.GET_UP, minutes = 2, why = "The hardest part is the first move — this one is tiny on purpose.",
                 feel = "You're up. That was the hardest step of the day.",
-                substeps = listOf("Sit up and put your feet on the floor", "Open the curtains — let light in", "Three slow breaths", "Stand up and stretch your arms up once")))
+                substeps = listOf("Sit up and put your feet on the floor", "Open the curtains — let light in", if (HealthTools.ON) "Three slow breaths" else "Drink some water", "Stand up and stretch your arms up once")))
         }
         steps = order(steps, energy).toMutableList()
         for (i in steps.indices) if (steps[i].why.isEmpty()) steps[i] = steps[i].copy(why = why(steps[i], i, energy))
         var all = withRests(steps.filter { it.fixedAt == null }, energy) + steps.filter { it.fixedAt != null }
         if (detail == Detail.QUICK) all = all.map { it.copy(substeps = emptyList()) }
         if (detail == Detail.BALANCED) all = all.map { it.copy(substeps = it.substeps.take(2)) }
-        val plan = Plan(all, sit, detail, energy, start, encouragement(sit, energy, all.count { !it.isRest }), if (sit.unwell) CARE_NOTE else null)
+        val plan = Plan(all, sit, detail, energy, start, encouragement(sit, energy, all.count { !it.isRest }), if (HealthTools.ON && sit.unwell) CARE_NOTE else null)
         return retime(plan, start)
     }
 
@@ -243,6 +246,38 @@ object DayPlan {
         return d
     }
 
+    /** "45 min", "2 hours", "1h 30m", "half an hour" in a line: how long it takes. "In 20 minutes" and "every hour" aren't lengths. Pure. */
+    fun length(line: String): Int? {
+        val l = line.lowercase(); fun has(p: String) = Regex(p).containsMatchIn(l)
+        if (has("""\b(in|within|every) (an?|\d+) ?(h|hr|hour|m|min|minute)s?\b""")) return null
+        if (has("""\bhalf an hour\b""")) return 30
+        if (has("""\b(an|one) hour and a half\b""")) return 90
+        if (has("""\b(for )?an hour\b""")) return 60
+        val m = Regex("""\b(\d+(?:[.,]5)?)\s?(?:h|hrs?|hours?)(?:\s?(?:and )?(\d{1,2})\s?(?:m|min|mins|minutes)?)?\b|\b(\d{1,3})\s?(?:m|min|mins|minutes)\b""").find(l) ?: return null
+        val part = m.value; val nums = part.replace(',', '.').split(Regex("[^0-9.]+")).filter { it.isNotEmpty() && it != "." }.mapNotNull { it.toDoubleOrNull() }
+        val a = nums.firstOrNull() ?: return null
+        val mins = if (Regex("""\d\s?h""").containsMatchIn(part)) (a * 60 + (nums.getOrNull(1) ?: 0.0)).toInt() else a.toInt()
+        return if (mins in 1..720) mins else null
+    }
+    /** How long a step takes, set by hand (5 minutes to 12 hours); what comes after moves along. */
+    fun setLength(p: Plan, id: String, minutes: Int): Plan {
+        if (p.steps.none { it.id == id }) return p
+        val q = p.copy(steps = p.steps.map { if (it.id == id) it.copy(minutes = minutes.coerceIn(5, 720)) else it })
+        return retime(q, q.remaining.minOfOrNull { it.start } ?: q.startAt)
+    }
+    /** The step a "−" or "+" gives: 5 minutes, 15 above an hour. */
+    fun nudge(minutes: Int, more: Boolean): Int = if (more) minutes + if (minutes >= 60) 15 else 5 else minutes - if (minutes > 60) 15 else 5
+    /** Minutes with nothing planned before a step (shown when 10 or more). */
+    fun free(before: Step, p: Plan): Int? {
+        val i = p.steps.indexOfFirst { it.id == before.id }
+        if (i <= 0 || p.steps[i].status == Status.SKIPPED) return null
+        val was = p.steps.take(i).lastOrNull { it.status != Status.SKIPPED && it.status != Status.DONE } ?: return null
+        val m = java.time.Duration.between(was.end, before.start).toMinutes().toInt(); return if (m >= 10) m else null
+    }
+    /** What goes into the calendar: every step still to do, at its time. Rests stay out. */
+    fun events(p: Plan): List<Triple<String, Pair<LocalDateTime, LocalDateTime>, String>> =
+        p.remaining.filter { !it.isRest }.map { Triple(it.title, it.start to it.end, it.items.joinToString("\n") { i -> "• $i" }) }
+
     fun markDone(p: Plan, id: String, now: LocalDateTime) = retime(p.copy(steps = p.steps.map { if (it.id == id) it.copy(status = Status.DONE) else it }), now)
     fun skip(p: Plan, id: String, now: LocalDateTime) = retime(p.copy(steps = p.steps.map { if (it.id == id) it.copy(status = Status.SKIPPED) else it }), now)
     fun extend(p: Plan, id: String, by: Int, now: LocalDateTime): Plan {
@@ -256,6 +291,19 @@ object DayPlan {
         if (i < 0 || j !in l.indices) return p
         val x = l[i]; l[i] = l[j]; l[j] = x
         return retime(p.copy(steps = l), now)
+    }
+
+    /** Dragged [by] places (minus: up). A step at a fixed time stays where it is, and the others go round it. Pure. */
+    fun drag(p: Plan, id: String, by: Int, now: LocalDateTime): Plan {
+        var out = p; val dir = by > 0
+        repeat(kotlin.math.abs(by)) {
+            val l = out.steps; val i = l.indexOfFirst { it.id == id }; if (i < 0 || l[i].fixedAt != null) return out
+            var j = if (dir) i + 1 else i - 1
+            while (j in l.indices && l[j].fixedAt != null) j += if (dir) 1 else -1
+            if (j !in l.indices) return out
+            val m = l.toMutableList(); val x = m.removeAt(i); m.add(j, x); out = retime(out.copy(steps = m), now)
+        }
+        return out
     }
 
     fun tidy(s: String): String {
@@ -278,7 +326,7 @@ object DayPlan {
         Kind.HYGIENE -> "Fresh and more like yourself — this one lifts the whole day."
         Kind.FOOD -> "Fuelled. Focus comes back after you eat."
         Kind.GROCERIES -> "Fridge stocked — one less thing on your mind all week."
-        Kind.PHARMACY -> "You've got what you need to feel better."
+        Kind.PHARMACY -> if (HealthTools.ON) com.handytools.app.I18n.t("You've got what you need to feel better.") else "Done and off the list."
         Kind.ERRAND -> "Done and off the list."
         Kind.WORK -> "The work weight is lighter, and you can stop thinking about it."
         Kind.CHORES -> "A calmer space — you'll notice it every time you walk in."
@@ -289,9 +337,9 @@ object DayPlan {
     }
 
     fun substeps(k: Kind): List<String> = when (k) {
-        Kind.HYGIENE -> listOf("Warm water, not hot, if you're unwell", "Clean, comfy clothes after", "Drink a glass of water")
-        Kind.GROCERIES -> listOf("Check the fridge and write the list first", "Go to the nearest store — the map button shows them", "Easy foods if you're unwell: soup, fruit, crackers, tea")
-        Kind.PHARMACY -> listOf("Ask the pharmacist what suits your symptoms", "Check what you already have at home first")
+        Kind.HYGIENE -> listOf(if (HealthTools.ON) "Warm water, not hot, if you're unwell" else "Put a towel within reach", "Clean, comfy clothes after", "Drink a glass of water")
+        Kind.GROCERIES -> listOf("Check the fridge and write the list first", "Go to the nearest store — the map button shows them", if (HealthTools.ON) "Easy foods if you're unwell: soup, fruit, crackers, tea" else "Bring bags, and something cold for the frozen things")
+        Kind.PHARMACY -> if (!HealthTools.ON) emptyList() else listOf("Ask the pharmacist what suits your symptoms", "Check what you already have at home first")
         Kind.WORK -> listOf("Pick the ONE thing that matters most today", "Phone face-down, start a focus timer", "Stop at a natural break and note where you left off")
         Kind.CHORES -> listOf("Set a timer — stop when it rings", "Start with the spot you see most")
         Kind.FOOD -> listOf("Keep it simple", "Water with it")
@@ -316,18 +364,18 @@ object DayPlan {
     }
 
     fun encouragement(s: Situation, energy: Energy, count: Int): String = when {
-        s.unwell -> "You don't have to do it all at full speed today. Small steps, rest in between — doing it gently still gets it done."
+        HealthTools.ON && s.unwell -> com.handytools.app.I18n.t("You don't have to do it all at full speed today. Small steps, rest in between — doing it gently still gets it done.")
         s.stuckInBed -> "Just the two-minute start. Nothing else yet. Once you're up, the next step is waiting and it's small."
-        energy == Energy.LOW -> "Low days count too. $count small steps, one at a time — you only ever have to do the next one."
+        energy == Energy.LOW -> com.handytools.app.I18n.f("Low days count too. %@ small steps, one at a time — you only ever have to do the next one.", count)
         s.shortOnTime -> "Tight on time, so it's ordered for speed — the must-dos first."
-        else -> "$count steps, in the order that makes the rest easier. Start with the first one and let the plan carry you."
+        else -> com.handytools.app.I18n.f("%@ steps, in the order that makes the rest easier. Start with the first one and let the plan carry you.", count)
     }
 
     const val CARE_NOTE = "Not a diagnosis. Call your doctor or go to urgent care if you have trouble breathing, chest pain, a high fever that won't come down, you can't keep fluids down, or you're getting worse or not better after a few days. In an emergency, call your local emergency number."
 
     fun text(p: Plan): String {
         val tf = DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT)
-        val lines = arrayListOf("My plan · " + (if (p.totalMinutes / 60 > 0) "${p.totalMinutes / 60}h " else "") + "${p.totalMinutes % 60}m · done by ${tf.format(p.finishAt)}", "")
+        val lines = arrayListOf(com.handytools.app.I18n.t("My plan · %@").substringBefore("%@") + (if (p.totalMinutes / 60 > 0) "${p.totalMinutes / 60}h " else "") + com.handytools.app.I18n.f("%@m · done by %@", p.totalMinutes % 60, tf.format(p.finishAt)), "")
         for (s in p.steps.filter { it.status != Status.SKIPPED }) {
             lines.add((if (s.status == Status.DONE) "✓" else "○") + " ${tf.format(s.start)}  ${s.title} — ${s.totalMinutes} min" + if (s.tripMinutes > 0) " incl. travel" else "")
             s.items.forEach { lines.add("     • $it") }

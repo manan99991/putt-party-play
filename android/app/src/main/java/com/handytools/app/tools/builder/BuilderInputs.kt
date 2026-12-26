@@ -23,28 +23,34 @@ object BuilderInputs {
         } ?: ""
     }.getOrDefault("")
 
-    /** The words in a PDF (first 150 pages). Null if it can't be opened; blank if it has no text (a scan). */
+    /** The words in a PDF . Null if it can't be opened; blank if it has no text (a scan). */
     fun pdfText(ctx: Context, uri: Uri): String? = try {
         if (!pdfboxReady) { PDFBoxResourceLoader.init(ctx.applicationContext); pdfboxReady = true }
         ctx.contentResolver.openInputStream(uri)?.use { ins ->
             PDDocument.load(ins).use { doc ->
                 val stripper = PDFTextStripper()
                 stripper.startPage = 1
-                stripper.endPage = minOf(doc.numberOfPages, 150)
                 (stripper.getText(doc) ?: "").trim()
             }
         }
     } catch (_: Throwable) { null }
 
+    /** Every page's words: typed ones as they are, a scanned page read. Null when it can't be opened. [onPage] hears each page that has to be read. */
+    suspend fun words(ctx: Context, uri: Uri, onPage: (Int, Int) -> Unit = { _, _ -> }): String? = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+        val f = com.handytools.app.tools.pdf.PdfCore.copy(ctx, uri) ?: return@withContext null
+        try { if (com.handytools.app.tools.pdf.PdfSecure.isLocked(ctx, f) || com.handytools.app.tools.pdf.PdfCore.pageCount(f) == 0) null else com.handytools.app.tools.pdf.PdfConvert.text(ctx, f, onPage = onPage) }
+        catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (_: Throwable) { null } finally { f.delete() }
+    }
+
     /** Each page as a picture sharp enough to read (long side about 2000 px), saved in the cache. Empty if the PDF can't be opened. */
-    fun pdfPages(ctx: Context, uri: Uri, limit: Int): List<Uri> = try {
-        val dir = File(ctx.cacheDir, "pdf-in").also { it.deleteRecursively(); it.mkdirs() }
+    fun pdfPages(ctx: Context, uri: Uri): List<Uri> = try {
+        val dir = File(ctx.cacheDir, "pdf-in/${System.nanoTime()}").also { it.mkdirs() }      // one for each PDF: the next one used to wipe the pages before it
         val copy = File(dir, "in.pdf")
         ctx.contentResolver.openInputStream(uri)?.use { ins -> copy.outputStream().use { ins.copyTo(it) } }
         val out = ArrayList<Uri>()
         ParcelFileDescriptor.open(copy, ParcelFileDescriptor.MODE_READ_ONLY).use { fd ->
             PdfRenderer(fd).use { r ->
-                for (i in 0 until minOf(r.pageCount, limit)) {
+                for (i in 0 until r.pageCount) {
                     r.openPage(i).use { page ->
                         val scale = minOf(3f, 2000f / maxOf(page.width, page.height, 1))
                         val bmp = Bitmap.createBitmap((page.width * scale).toInt().coerceAtLeast(1), (page.height * scale).toInt().coerceAtLeast(1), Bitmap.Config.ARGB_8888)

@@ -18,7 +18,7 @@ struct PriceReadCard: View {
             HStack(spacing: HandySpacing.s8) {
                 Button { camera = true } label: { Label(L("Take a photo"), systemImage: "camera.fill").frame(maxWidth: .infinity) }
                     .secondaryButton().accessibilityIdentifier("price-camera")
-                PhotosPicker(selection: $picked, maxSelectionCount: 10, selectionBehavior: .ordered, matching: .images) {
+                TenzyPhotosPicker(selection: $picked, maxSelectionCount: 10, selectionBehavior: .ordered, matching: .images) {
                     Label(L("Choose photos"), systemImage: "photo.on.rectangle").frame(maxWidth: .infinity)
                 }.secondaryButton().accessibilityIdentifier("price-photos")
             }

@@ -18,7 +18,7 @@ enum PDFForm {
 
     /// Every fillable field in reading order (page, then top-to-bottom). Empty for a PDF without a form.
     static func fields(_ data: Data) -> [Field] {
-        guard let doc = PDFDocument(data: data), !doc.isLocked else { return [] }
+        guard let doc = Guarded.pdf(data: data), !doc.isLocked else { return [] }
         var out: [Field] = []
         for p in 0..<doc.pageCount {
             guard let page = doc.page(at: p) else { continue }
@@ -45,7 +45,7 @@ enum PDFForm {
     /// Write `values` (field id → value; "1"/"" for checkboxes) into the form. Fields not mentioned keep
     /// what they had. Nil if the PDF can't be read or is locked.
     static func fill(_ data: Data, values: [String: String]) -> Data? {
-        guard let doc = PDFDocument(data: data), doc.pageCount > 0, !doc.isLocked else { return nil }
+        guard let doc = Guarded.pdf(data: data), doc.pageCount > 0, !doc.isLocked else { return nil }
         for p in 0..<doc.pageCount {
             guard let page = doc.page(at: p) else { continue }
             for (i, a) in page.annotations.enumerated() {
@@ -66,7 +66,7 @@ enum PDFForm {
 
     /// The blanks of a flat or scanned form, read from its pages. 22 Dec: a form without fields only got "use Sign and type it yourself".
     static func blanks(_ data: Data, pages: Int = 20) -> [Blank] {
-        guard let doc = PDFDocument(data: data), !doc.isLocked else { return [] }
+        guard let doc = Guarded.pdf(data: data), !doc.isLocked else { return [] }
         var out: [Blank] = []
         for p in 0..<min(pages, doc.pageCount) {
             if Task.isCancelled { return [] }
@@ -143,7 +143,7 @@ enum PDFForm {
 
     /// The answers typed onto the page, each on its own line and small enough to fit it.
     static func type(_ data: Data, blanks: [Blank], answers: [String]) -> Data? {
-        guard let doc = PDFDocument(data: data), !doc.isLocked else { return nil }
+        guard let doc = Guarded.pdf(data: data), !doc.isLocked else { return nil }
         var stamps: [Int: [DocEngine.Stamp]] = [:]
         for (b, a) in zip(blanks, answers) {
             let s = a.trimmingCharacters(in: .whitespacesAndNewlines)

@@ -32,7 +32,7 @@ struct ShieldView: View {
                     // 11 Dec deep pass: the usual case is "I just screenshotted a weird text" — one tap checks it.
                     Button { Task { await newest() } } label: { Label(L("Newest screenshot"), systemImage: "camera.viewfinder").lineLimit(1).minimumScaleFactor(0.7).padding(.horizontal, HandySpacing.s8).frame(maxWidth: .infinity) }
                         .secondaryButton().accessibilityIdentifier("shield-newest")
-                    PhotosPicker(selection: $picks, maxSelectionCount: 10, selectionBehavior: .ordered, matching: .images) { Label(L("Choose"), systemImage: "photo").lineLimit(1).frame(maxWidth: .infinity) }.secondaryButton()
+                    TenzyPhotosPicker(selection: $picks, maxSelectionCount: 10, selectionBehavior: .ordered, matching: .images) { Label(L("Choose"), systemImage: "photo").lineLimit(1).frame(maxWidth: .infinity) }.secondaryButton()
                 }
                 // A scam letter on paper, or a PDF that came by email, can be checked too (13 Dec).
                 PictureIn(title: "Choose", id: "shield", maxCount: 10, pickToo: false) { imgs in
@@ -64,7 +64,11 @@ struct ShieldView: View {
             }
         }
         // A screenshot handed over from Home ("Check it before you reply") is read and checked straight away.
-        .handoffPhotos("shield") { imgs in busy = true; Task { await read(imgs) } }
+        // Text from "What now?" is checked as words; photos (one or several) are read together (merged 26 Dec).
+        .handoffAll("shield") { all in
+            if case .text(let t)? = all.first { text = t; analyze() }
+            else { let imgs = all.compactMap(ToolHandoff.image); if !imgs.isEmpty { busy = true; Task { await read(imgs) } } }
+        }
     }
 
     /// The newest screenshot in Photos, read and checked.

@@ -1,0 +1,1273 @@
+@ xb0 business-card card de blur cards,photo-words
+# Novak Group
+Luca Rivera
+Vertriebsleiter
+luca.rivera@example.com
+Madrid
+@ xb1 business-card card fr flat cards,photo-words
+Patel LLC
+Chen Patel
+Dentiste
+chen.patel@example.com
+www.example.com
+Paris
+T +1 555 949 1939
+68 Hauptstraße
+@ xb2 business-card card es dark cards,photo-words
+# Nina Müller
+Berg Studio
+Arquitecta
+151 Via Roma
+T +49 30 716 3680
+Paris
+@ xb3 business-card card de flat cards,photo-words
+# Lee Ltd
+Hugo Novak
+Zahnarzt
+Milano
+hugo.novak@example.com
+@ xb4 business-card card it blur cards,photo-words
+Rossi SARL
+Sofia Novak
+Direttore vendite
+www.example.com
+Madrid
+M +49 30 516 5589
+sofia.novak@example.com
+151 Calle Mayor
+@ xb5 business-card card fr blur cards,photo-words
+Berg S.r.l.
+Marta Kowalski
+Directeur commercial
+marta.kowalski@example.com
+85 Via Roma
+Springfield
+M +39 02 386 1664
+www.example.com
+@ xb6 business-card card it flat cards,photo-words
+# Jo Patel
+Müller S.r.l.
+Fotografo
+56 Via Roma
+M +34 91 678 8316
+Paris
+@ xb7 business-card card es dark cards,photo-words
+# Kim Tanaka
+Müller LLC
+Abogado
+www.example.com
+Phone +49 30 966 9397
+@ xb8 business-card card de blur cards,photo-words
+# Ravi Tanaka
+Novak GmbH
+Architektin
+Milano
+www.example.com
+@ xb9 business-card card en blur cards,photo-words
+# Omar Patel
+Tanaka Group
+Photographer
+Madrid
+www.example.com
+M +39 02 280 6746
+139 Hauptstraße
+@ xb10 business-card card it dark cards,photo-words
+# Ravi Dubois
+Berg Ltd
+Direttore vendite
+Berlin
+ravi.dubois@example.com
+101 Rue de la Paix
+%QR
+@ xb11 business-card card en crooked cards,photo-words
+# Jo Müller
+Rivera GmbH
+Plumber
+T +39 02 222 1215
+37 Hauptstraße
+jo.muller@example.com
+www.example.com
+@ xb12 business-card card es dark cards,photo-words
+# Silva Ltd
+Omar Haddad
+Dentista
+omar.haddad@example.com
+Phone +49 30 675 7011
+@ xb13 business-card card es dark cards,photo-words
+Tanaka GmbH
+Kim Dubois
+Gerente de ventas
+www.example.com
++44 20 959 8609
+@ xb14 business-card card de flat cards,photo-words
+Lee LLC
+Yuki Berg
+Steuerberater
+49 Via Roma
+Phone +34 91 714 6171
+Berlin
+yuki.berg@example.com
+www.example.com
+@ xb15 business-card card fr dark cards,photo-words
+# Jo Tanaka
+Rossi SARL
+Architecte
+Tel +44 20 606 6499
+jo.tanaka@example.com
+Milano
+%QR
+@ xb16 business-card card de dark cards,photo-words
+Kowalski S.L.
+Alex Müller
+Architektin
+14 Calle Mayor
+www.example.com
+alex.muller@example.com
+Madrid
+Phone +49 30 336 7714
+@ xb17 business-card card es crooked cards,photo-words
+Rossi Ltd
+Sam Kowalski
+Dentista
+156 Via Roma
+Phone +44 20 938 6781
+Berlin
+sam.kowalski@example.com
+www.example.com
+@ xb18 business-card card en flat cards,photo-words
+# Rivera GmbH
+Luca Lee
+Dentist
+luca.lee@example.com
+76 Via Roma
+www.example.com
+@ xb19 business-card card fr flat cards,photo-words
+# Chen Novak
+Dubois & Co.
+Architecte
+chen.novak@example.com
+www.example.com
+Springfield
+M +39 02 282 5976
+15 Calle Mayor
+%QR
+@ xb20 business-card card fr crooked cards,photo-words
+# Silva Studio
+Lena Haddad
+Architecte
+Springfield
+83 Market St
+www.example.com
+M +1 555 910 9404
+%QR
+@ xb21 business-card card en blur cards,photo-words
+# Jo Costa
+Chen Partners
+Real Estate Agent
+M +49 30 147 4449
+119 Via Roma
+jo.costa@example.com
+Berlin
+@ xb22 business-card card fr flat cards,photo-words
+Rivera & Co.
+Jo Berg
+Architecte
+Springfield
+www.example.com
+@ xb23 business-card card en flat cards,photo-words
+# Rossi LLC
+Kim Costa
+Dentist
+98 Via Roma
+kim.costa@example.com
+www.example.com
+@ xb24 business-card card es flat cards,photo-words
+Costa GmbH
+Sam Novak
+Gerente de ventas
+M +34 91 477 3494
+sam.novak@example.com
+Berlin
+www.example.com
+@ xb25 business-card card de crooked cards,photo-words
+# Silva Group
+Nina Chen
+Fotograf
+www.example.com
+Madrid
+@ xb26 business-card card en flat cards,photo-words
+Lee Studio
+Luca Rossi
+Plumber
+Paris
+www.example.com
++44 20 891 6248
+121 Calle Mayor
+luca.rossi@example.com
+@ xb27 business-card card es flat cards,photo-words
+# Rossi Ltd
+Ana Lee
+Dentista
+Berlin
+56 Rue de la Paix
+www.example.com
+ana.lee@example.com
+@ xb28 business-card card es flat cards,photo-words
+Müller GmbH
+Lee Rivera
+Dentista
+22 Market St
+Paris
+lee.rivera@example.com
+M +44 20 668 5428
+%QR
+@ xb29 business-card card fr flat cards,photo-words
+# Patel Ltd
+Marta Berg
+Photographe
+marta.berg@example.com
+173 Hauptstraße
+@ xb30 business-card card it dark cards,photo-words
+# Rivera S.L.
+Sam Berg
+Direttore vendite
+Milano
+sam.berg@example.com
+36 Market St
+Phone +39 02 591 4138
+@ xb31 business-card card it blur cards,photo-words
+# Haddad Partners
+Nina Silva
+Fotografo
+T +34 91 429 9459
+56 Market St
+nina.silva@example.com
+Madrid
+@ xb32 business-card card fr dark cards,photo-words
+# Sam Kowalski
+Berg LLC
+Photographe
+Phone +44 20 203 9935
+sam.kowalski@example.com
+Madrid
+@ xb33 business-card card fr blur cards,photo-words
+# Marta Kowalski
+Silva S.r.l.
+Photographe
+Madrid
+marta.kowalski@example.com
+@ xb34 business-card card es blur cards,photo-words
+Rossi S.r.l.
+Lena Kowalski
+Gerente de ventas
+www.example.com
+Springfield
+%QR
+@ xb35 business-card card it blur cards,photo-words
+# Marta Kowalski
+Müller GmbH
+Avvocato
+marta.kowalski@example.com
+47 Hauptstraße
+www.example.com
+Madrid
+Mob +44 20 484 8879
+@ xb36 business-card card fr flat cards,photo-words
+Müller Group
+Hugo Chen
+Dentiste
+hugo.chen@example.com
+13 Rue de la Paix
+Milano
+@ xb37 business-card card de blur cards,photo-words
+# Berg Partners
+Alex Chen
+Architektin
+alex.chen@example.com
+www.example.com
+@ xb38 business-card card it crooked cards,photo-words
+Dubois S.r.l.
+Ana Müller
+Dentista
+www.example.com
+ana.muller@example.com
+@ xb39 business-card card en dark cards,photo-words
+Silva SARL
+Luca Müller
+Dentist
+luca.muller@example.com
++34 91 968 4123
+Berlin
+www.example.com
+@ xb40 business-card card fr dark cards,photo-words
+# Novak GmbH
+Nina Haddad
+Dentiste
+169 Hauptstraße
+nina.haddad@example.com
+Phone +44 20 548 6483
+Springfield
+%QR
+@ xb41 business-card card de flat cards,photo-words
+# Omar Tanaka
+Patel Group
+Steuerberater
+30 Market St
+Mob +49 30 666 6607
+omar.tanaka@example.com
+Springfield
+www.example.com
+@ xb42 business-card card de blur cards,photo-words
+# Kowalski LLC
+Hugo Dubois
+Zahnarzt
+hugo.dubois@example.com
+Phone +33 1 358 5753
+%QR
+@ xb43 business-card card fr dark cards,photo-words
+# Kim Berg
+Rossi SARL
+Avocat
+www.example.com
+Milano
+@ xb44 business-card card fr blur cards,photo-words
+# Chen SARL
+Hugo Kowalski
+Avocat
+177 Calle Mayor
+T +34 91 728 3318
+Madrid
+www.example.com
+@ xb45 business-card card fr flat cards,photo-words
+Lee Partners
+Yuki Patel
+Photographe
+yuki.patel@example.com
+185 Calle Mayor
+www.example.com
+@ xb46 business-card card en crooked cards,photo-words
+# Luca Kowalski
+Rivera S.L.
+Plumber
+www.example.com
+Mob +39 02 597 4234
+@ xb47 business-card card en flat cards,photo-words
+# Marta Chen
+Rossi LLC
+Lawyer
+Paris
+Tel +44 20 768 1761
+173 Via Roma
+www.example.com
+marta.chen@example.com
+@ xb48 business-card card de flat cards,photo-words
+# Hugo Dubois
+Novak Group
+Zahnarzt
+85 Via Roma
+www.example.com
+@ xb49 business-card card de flat cards,photo-words
+# Alex Dubois
+Lee & Co.
+Steuerberater
+www.example.com
+21 Via Roma
+@ xb50 business-card card es flat cards,photo-words
+# Ana Novak
+Patel & Co.
+Gerente de ventas
+ana.novak@example.com
+Mob +44 20 733 5013
+@ xb51 business-card card de flat cards,photo-words
+Berg Group
+Lee Patel
+Architektin
+www.example.com
+111 Hauptstraße
+Madrid
++39 02 825 5362
+@ xb52 business-card card it dark cards,photo-words
+# Omar Haddad
+Patel & Co.
+Direttore vendite
+51 Market St
+www.example.com
+@ xb53 business-card card en flat cards,photo-words
+# Silva Group
+Hugo Tanaka
+Real Estate Agent
+M +34 91 732 8995
+Paris
+@ xb54 business-card card es blur cards,photo-words
+Rivera Group
+Omar Berg
+Gerente de ventas
+www.example.com
+47 Hauptstraße
+%QR
+@ xb55 business-card card en flat cards,photo-words
+Patel & Co.
+Omar Kowalski
+Software Engineer
+omar.kowalski@example.com
+Paris
+Tel +44 20 451 9518
+www.example.com
+42 Market St
+@ xb56 business-card card fr dark cards,photo-words
+# Lee S.r.l.
+Omar Lee
+Architecte
+Berlin
+M +39 02 788 7899
+152 Hauptstraße
+omar.lee@example.com
+@ xb57 business-card card en blur cards,photo-words
+Rossi Partners
+Sofia Haddad
+Sales Manager
+Madrid
+Tel +1 555 274 6193
+www.example.com
+sofia.haddad@example.com
+%QR
+@ xb58 business-card card it flat cards,photo-words
+Tanaka S.L.
+Alex Tanaka
+Dentista
+alex.tanaka@example.com
+M +1 555 880 6635
+@ xb59 business-card card en crooked cards,photo-words
+# Haddad S.L.
+Sam Chen
+Accountant
+Springfield
+Phone +34 91 957 8856
+@ xb60 business-card card de crooked cards,photo-words
+# Nina Silva
+Rivera Ltd
+Fotograf
+Springfield
+nina.silva@example.com
+www.example.com
+@ xb61 business-card card de crooked cards,photo-words
+Lee Studio
+Ana Rossi
+Steuerberater
+Milano
++49 30 709 2136
+185 Market St
+@ xb62 business-card card en flat cards,photo-words
+# Patel Partners
+Chen Costa
+Architect
+Springfield
+www.example.com
+Phone +39 02 458 6142
+@ xb63 business-card card it blur cards,photo-words
+# Lee Ltd
+Ana Tanaka
+Fotografo
+www.example.com
+Phone +1 555 882 3700
+Paris
+%QR
+@ xb64 business-card card es flat cards,photo-words
+# Jo Lee
+Chen S.r.l.
+Abogado
+www.example.com
+Madrid
+@ xb65 business-card card fr flat cards,photo-words
+# Chen Berg
+Rivera Ltd
+Dentiste
+www.example.com
+Tel +1 555 733 6761
+Berlin
+chen.berg@example.com
+@ xb66 business-card card de flat cards,photo-words
+# Haddad S.r.l.
+Hugo Berg
+Steuerberater
+24 Via Roma
+Milano
+hugo.berg@example.com
+@ xb67 business-card card es flat cards,photo-words
+# Luca Müller
+Müller Ltd
+Fotógrafo
+22 Hauptstraße
+Paris
+www.example.com
+T +33 1 161 2620
+luca.muller@example.com
+@ xb68 business-card card de dark cards,photo-words
+# Patel SARL
+Ravi Silva
+Steuerberater
+www.example.com
+123 Market St
++49 30 722 6186
+%QR
+@ xb69 business-card card es flat cards,photo-words
+# Silva Studio
+Alex Rossi
+Gerente de ventas
+M +49 30 412 9546
+alex.rossi@example.com
+@ xb70 business-card card es crooked cards,photo-words
+Kowalski & Co.
+Yuki Kowalski
+Abogado
+Paris
+yuki.kowalski@example.com
+73 Calle Mayor
+www.example.com
+Phone +39 02 507 5126
+@ xb71 business-card card de flat cards,photo-words
+# Luca Patel
+Berg Group
+Vertriebsleiter
+Tel +49 30 896 9146
+www.example.com
+Berlin
+%QR
+@ xb72 business-card card en blur cards,photo-words
+Rossi Studio
+Yuki Costa
+Architect
+161 Market St
+www.example.com
++39 02 165 5090
+yuki.costa@example.com
+Paris
+@ xb73 business-card card fr crooked cards,photo-words
+# Lee S.L.
+Kim Rossi
+Architecte
+Paris
+www.example.com
+kim.rossi@example.com
+%QR
+@ xb74 business-card card fr dark cards,photo-words
+Dubois S.L.
+Lena Lee
+Dentiste
+www.example.com
+159 Market St
+lena.lee@example.com
+Berlin
+Tel +49 30 881 9197
+%QR
+@ xb75 business-card card it flat cards,photo-words
+# Müller GmbH
+Luca Haddad
+Direttore vendite
+luca.haddad@example.com
+www.example.com
+95 Hauptstraße
+Tel +33 1 251 4423
+Milano
+@ xb76 business-card card it crooked cards,photo-words
+# Ravi Rivera
+Lee Ltd
+Direttore vendite
+144 Hauptstraße
+Madrid
+@ xb77 business-card card it crooked cards,photo-words
+# Luca Patel
+Dubois Ltd
+Avvocato
+M +33 1 657 7336
+luca.patel@example.com
+87 Rue de la Paix
+www.example.com
+Paris
+@ xb78 business-card card en flat cards,photo-words
+# Chen Berg
+Chen Ltd
+Lawyer
+chen.berg@example.com
+Springfield
+@ xb79 business-card card it flat cards,photo-words
+# Lena Lee
+Berg Ltd
+Dentista
++1 555 299 3218
+www.example.com
+lena.lee@example.com
+Springfield
+5 Market St
+@ xb80 business-card card de flat cards,photo-words
+# Patel SARL
+Kim Kowalski
+Vertriebsleiter
+kim.kowalski@example.com
+35 Rue de la Paix
++34 91 990 4575
+www.example.com
+Springfield
+@ xb81 business-card card es crooked cards,photo-words
+# Omar Rossi
+Kowalski S.L.
+Fotógrafo
+Paris
+Tel +34 91 918 8091
+www.example.com
+omar.rossi@example.com
+@ xb82 business-card card fr flat cards,photo-words
+# Chen S.r.l.
+Lee Berg
+Architecte
+177 Rue de la Paix
+lee.berg@example.com
+Paris
+www.example.com
+%QR
+@ xb83 business-card card de crooked cards,photo-words
+Patel & Co.
+Nina Novak
+Steuerberater
+Phone +34 91 358 8520
+www.example.com
+159 Rue de la Paix
+Milano
+@ xb84 business-card card de dark cards,photo-words
+# Marta Müller
+Tanaka Studio
+Fotograf
+T +33 1 156 4064
+www.example.com
+marta.muller@example.com
+Madrid
+@ xb85 business-card card it flat cards,photo-words
+# Hugo Chen
+Lee & Co.
+Dentista
++1 555 827 3834
+Paris
+www.example.com
+hugo.chen@example.com
+41 Rue de la Paix
+@ xb86 business-card card fr flat cards,photo-words
+Novak & Co.
+Hugo Lee
+Dentiste
+97 Via Roma
+www.example.com
+hugo.lee@example.com
+Tel +49 30 537 9346
+@ xb87 business-card card de crooked cards,photo-words
+# Nina Dubois
+Rossi SARL
+Architektin
+96 Rue de la Paix
+Tel +1 555 705 8884
+%QR
+@ xb88 business-card card de crooked cards,photo-words
+# Lena Dubois
+Kowalski Group
+Steuerberater
++39 02 833 9464
+196 Calle Mayor
+@ xb89 business-card card fr blur cards,photo-words
+# Chen Tanaka
+Dubois & Co.
+Avocat
+Phone +34 91 566 7240
+26 Market St
+@ xm0 medicine-label plain it dark medreminder,photo-words
+# Ranitidine 500 mg
+14 capsule
+Tenere fuori dalla portata dei bambini
+Non superare 6 al giorno
+Read the leaflet before use
+SCAD 02/2028  Lotto G5801
+@ xm1 medicine-label plain en flat medreminder,photo-words
+# Simvastatin 250 mg
+14 tablets
+EXP 03/2028  Lot H6200
+Take 1 tablets every 4 hours
+Film-coated
+Keep out of reach of children
+@ xm2 medicine-label plain en flat medreminder,photo-words
+# Naproxen 100 mg
+56 tablets
+Do not exceed 3 in 24 hours
+Oral use
+@ xm3 medicine-label tag it crooked medreminder,photo-words
+# Metformin 100 mg
+28 compresse
+Oral use
+Non superare 3 al giorno
+%BAR
+@ xm4 medicine-label card es blur medreminder,photo-words
+# Paracetamol 40 mg
+10 comprimidos
+Mantener fuera del alcance de los niños
+Tomar 1 cada 6 horas
+No superar 6 al día
+Read the leaflet before use
+@ xm5 medicine-label plain fr crooked medreminder,photo-words
+# Ibuprofen 20 mg
+20 gélules
+Tenir hors de portée des enfants
+Ne pas dépasser 4 par jour
+@ xm6 medicine-label plain es blur medreminder,photo-words
+# Simvastatin 40 mg
+28 cápsulas
+Tomar 1 cada 4 horas
+CAD 10/2029  Lote E1656
+Mantener fuera del alcance de los niños
+Oral use
+%BAR
+@ xm7 medicine-label plain fr flat medreminder,photo-words
+# Ibuprofen 500 mg
+14 gélules
+Prendre 1 toutes les 6 heures
+Tenir hors de portée des enfants
+Rx only
+%BAR
+@ xm8 medicine-label card en flat medreminder,photo-words
+# Paracetamol 10 mg
+28 tablets
+EXP 05/2029  Lot B6979
+Read the leaflet before use
+@ xm9 medicine-label card it crooked medreminder,photo-words
+# Naproxen 850 mg
+14 compresse
+Tenere fuori dalla portata dei bambini
+Non superare 3 al giorno
+Film-coated
+@ xm10 medicine-label plain it dark medreminder,photo-words
+# Omeprazole 400 mg
+20 capsule
+Prendere 1 ogni 6 ore
+SCAD 01/2029  Lotto D4896
+Non superare 3 al giorno
+@ xm11 medicine-label tag fr crooked medreminder,photo-words
+# Ranitidine 250 mg
+10 comprimés
+EXP 05/2027  Lot B7395
+Tenir hors de portée des enfants
+%BAR
+@ xm12 medicine-label card it flat medreminder,photo-words
+# Ranitidine 5 mg
+28 compresse
+Tenere fuori dalla portata dei bambini
+Prendere 1 ogni 12 ore
+SCAD 07/2027  Lotto C3598
+Non superare 6 al giorno
+%BAR
+@ xm13 medicine-label tag it flat medreminder,photo-words
+# Omeprazole 10 mg
+20 capsule
+Prendere 1 ogni 12 ore
+SCAD 04/2028  Lotto G4939
+Rx only
+Tenere fuori dalla portata dei bambini
+%BAR
+@ xm14 medicine-label card es flat medreminder,photo-words
+# Ranitidine 20 mg
+30 comprimidos
+Mantener fuera del alcance de los niños
+Rx only
+No superar 4 al día
+Tomar 1 cada 4 horas
+@ xm15 medicine-label tag es crooked medreminder,photo-words
+# Metformin 20 mg
+28 comprimidos
+Rx only
+CAD 08/2029  Lote G9429
+Mantener fuera del alcance de los niños
+@ xm16 medicine-label plain fr blur medreminder,photo-words
+# Aspirin 100 mg
+28 gélules
+Ne pas dépasser 6 par jour
+Tenir hors de portée des enfants
+Film-coated
+%BAR
+@ xm17 medicine-label card es blur medreminder,photo-words
+# Simvastatin 40 mg
+30 cápsulas
+Film-coated
+CAD 03/2028  Lote H6929
+Mantener fuera del alcance de los niños
+%BAR
+@ xm18 medicine-label card en flat medreminder,photo-words
+# Paracetamol 100 mg
+14 capsules
+Take 1 capsules every 4 hours
+Keep out of reach of children
+Film-coated
+EXP 08/2028  Lot G6508
+%BAR
+@ xm19 medicine-label tag es flat medreminder,photo-words
+# Paracetamol 200 mg
+28 comprimidos
+No superar 6 al día
+CAD 08/2029  Lote A2503
+Tomar 1 cada 12 horas
+@ xm20 medicine-label tag es flat medreminder,photo-words
+# Cetirizine 400 mg
+14 comprimidos
+Tomar 1 cada 8 horas
+Mantener fuera del alcance de los niños
+@ xm21 medicine-label plain de blur medreminder,photo-words
+# Simvastatin 10 mg
+20 Tabletten
+Alle 6 Stunden 1 einnehmen
+Für Kinder unzugänglich aufbewahren
+Verw. bis 02/2028  Ch.-B. E8035
+Rx only
+%BAR
+@ xm22 medicine-label plain fr flat medreminder,photo-words
+# Cetirizine 400 mg
+20 comprimés
+Film-coated
+Prendre 1 toutes les 6 heures
+Tenir hors de portée des enfants
+EXP 05/2027  Lot B8352
+%BAR
+@ xm23 medicine-label card es dark medreminder,photo-words
+# Simvastatin 250 mg
+28 cápsulas
+Tomar 1 cada 8 horas
+Mantener fuera del alcance de los niños
+Rx only
+CAD 05/2027  Lote B5483
+%BAR
+@ xm24 medicine-label plain es flat medreminder,photo-words
+# Cetirizine 850 mg
+14 comprimidos
+Rx only
+No superar 3 al día
+Mantener fuera del alcance de los niños
+%BAR
+@ xm25 medicine-label card en flat medreminder,photo-words
+# Loratadine 10 mg
+14 tablets
+EXP 02/2027  Lot G4498
+Keep out of reach of children
+Do not exceed 6 in 24 hours
+Take 1 tablets every 4 hours
+%BAR
+@ xm26 medicine-label plain de dark medreminder,photo-words
+# Paracetamol 400 mg
+30 Tabletten
+Für Kinder unzugänglich aufbewahren
+Alle 6 Stunden 1 einnehmen
+Höchstens 6 pro Tag
+@ xm27 medicine-label plain de flat medreminder,photo-words
+# Cetirizine 100 mg
+10 Kapseln
+Höchstens 6 pro Tag
+Für Kinder unzugänglich aufbewahren
+Verw. bis 01/2027  Ch.-B. H5612
+@ xm28 medicine-label card fr dark medreminder,photo-words
+# Simvastatin 20 mg
+30 gélules
+Ne pas dépasser 6 par jour
+Prendre 1 toutes les 12 heures
+%BAR
+@ xm29 medicine-label tag it dark medreminder,photo-words
+# Diclofenac 200 mg
+56 compresse
+Oral use
+Tenere fuori dalla portata dei bambini
+SCAD 02/2026  Lotto D2879
+Non superare 6 al giorno
+@ xm30 medicine-label tag it dark medreminder,photo-words
+# Metformin 850 mg
+20 capsule
+Tenere fuori dalla portata dei bambini
+Non superare 3 al giorno
+@ xm31 medicine-label tag it flat medreminder,photo-words
+# Paracetamol 500 mg
+10 compresse
+Prendere 1 ogni 4 ore
+Read the leaflet before use
+Tenere fuori dalla portata dei bambini
+Non superare 6 al giorno
+%BAR
+@ xm32 medicine-label card fr crooked medreminder,photo-words
+# Loratadine 400 mg
+30 comprimés
+Read the leaflet before use
+Ne pas dépasser 4 par jour
+EXP 07/2028  Lot B6619
+Prendre 1 toutes les 12 heures
+%BAR
+@ xm33 medicine-label plain it blur medreminder,photo-words
+# Amoxicillin 10 mg
+28 capsule
+Pharmacy medicine
+Non superare 3 al giorno
+Tenere fuori dalla portata dei bambini
+SCAD 06/2028  Lotto B6019
+@ xm34 medicine-label card fr crooked medreminder,photo-words
+# Diclofenac 400 mg
+14 gélules
+Prendre 1 toutes les 12 heures
+EXP 01/2026  Lot B2485
+@ xm35 medicine-label tag it dark medreminder,photo-words
+# Aspirin 10 mg
+56 capsule
+Rx only
+SCAD 07/2028  Lotto H7808
+%BAR
+@ xm36 medicine-label tag it dark medreminder,photo-words
+# Paracetamol 500 mg
+10 compresse
+Non superare 6 al giorno
+Tenere fuori dalla portata dei bambini
+SCAD 03/2027  Lotto C1960
+Oral use
+%BAR
+@ xm37 medicine-label plain es dark medreminder,photo-words
+# Paracetamol 250 mg
+14 comprimidos
+Mantener fuera del alcance de los niños
+Tomar 1 cada 6 horas
+@ xm38 medicine-label card es flat medreminder,photo-words
+# Metformin 500 mg
+20 comprimidos
+No superar 6 al día
+Film-coated
+Mantener fuera del alcance de los niños
+@ xm39 medicine-label tag en blur medreminder,photo-words
+# Metformin 850 mg
+24 capsules
+Do not exceed 4 in 24 hours
+Take 1 capsules every 8 hours
+EXP 10/2026  Lot G6491
+Pharmacy medicine
+@ xm40 medicine-label card de dark medreminder,photo-words
+# Amoxicillin 250 mg
+20 Kapseln
+Verw. bis 01/2029  Ch.-B. B8057
+Höchstens 6 pro Tag
+%BAR
+@ xm41 medicine-label tag it blur medreminder,photo-words
+# Omeprazole 850 mg
+56 capsule
+Prendere 1 ogni 4 ore
+SCAD 09/2027  Lotto G1608
+%BAR
+@ xm42 medicine-label card es flat medreminder,photo-words
+# Diclofenac 40 mg
+28 cápsulas
+Pharmacy medicine
+CAD 10/2029  Lote G9031
+%BAR
+@ xm43 medicine-label tag it flat medreminder,photo-words
+# Ranitidine 100 mg
+28 capsule
+SCAD 02/2026  Lotto D6478
+Non superare 6 al giorno
+Tenere fuori dalla portata dei bambini
+Prendere 1 ogni 6 ore
+@ xm44 medicine-label plain de flat medreminder,photo-words
+# Omeprazole 5 mg
+56 Tabletten
+Read the leaflet before use
+Höchstens 4 pro Tag
+Verw. bis 02/2027  Ch.-B. A1660
+Für Kinder unzugänglich aufbewahren
+@ xm45 medicine-label tag it dark medreminder,photo-words
+# Naproxen 10 mg
+14 compresse
+Prendere 1 ogni 4 ore
+Read the leaflet before use
+SCAD 05/2028  Lotto A3611
+%BAR
+@ xm46 medicine-label tag de flat medreminder,photo-words
+# Naproxen 250 mg
+14 Kapseln
+Alle 6 Stunden 1 einnehmen
+Read the leaflet before use
+Verw. bis 01/2026  Ch.-B. C6166
+@ xm47 medicine-label card fr blur medreminder,photo-words
+# Aspirin 5 mg
+24 gélules
+Ne pas dépasser 4 par jour
+Pharmacy medicine
+@ xm48 medicine-label tag fr dark medreminder,photo-words
+# Metformin 850 mg
+20 comprimés
+Ne pas dépasser 6 par jour
+EXP 04/2026  Lot B7439
+Tenir hors de portée des enfants
+@ xm49 medicine-label plain de flat medreminder,photo-words
+# Paracetamol 500 mg
+56 Kapseln
+Alle 6 Stunden 1 einnehmen
+Für Kinder unzugänglich aufbewahren
+Verw. bis 04/2029  Ch.-B. B8154
+Höchstens 3 pro Tag
+%BAR
+@ xm50 medicine-label card de blur medreminder,photo-words
+# Diclofenac 5 mg
+24 Kapseln
+Read the leaflet before use
+Für Kinder unzugänglich aufbewahren
+Höchstens 6 pro Tag
+Alle 8 Stunden 1 einnehmen
+@ xm51 medicine-label plain es dark medreminder,photo-words
+# Metformin 400 mg
+24 comprimidos
+Tomar 1 cada 4 horas
+No superar 4 al día
+@ xm52 medicine-label plain fr crooked medreminder,photo-words
+# Ranitidine 40 mg
+56 gélules
+Tenir hors de portée des enfants
+Pharmacy medicine
+Ne pas dépasser 6 par jour
+%BAR
+@ xm53 medicine-label plain fr crooked medreminder,photo-words
+# Diclofenac 250 mg
+20 gélules
+Ne pas dépasser 6 par jour
+Prendre 1 toutes les 6 heures
+Tenir hors de portée des enfants
+EXP 06/2027  Lot H3126
+@ xm54 medicine-label plain en flat medreminder,photo-words
+# Ranitidine 250 mg
+24 capsules
+Keep out of reach of children
+Do not exceed 4 in 24 hours
+%BAR
+@ xm55 medicine-label plain es flat medreminder,photo-words
+# Diclofenac 400 mg
+24 comprimidos
+Mantener fuera del alcance de los niños
+CAD 07/2028  Lote H1169
+@ xm56 medicine-label plain fr crooked medreminder,photo-words
+# Omeprazole 850 mg
+30 comprimés
+Prendre 1 toutes les 12 heures
+Film-coated
+Ne pas dépasser 4 par jour
+%BAR
+@ xm57 medicine-label card it flat medreminder,photo-words
+# Metformin 5 mg
+10 compresse
+SCAD 10/2029  Lotto G7855
+Non superare 4 al giorno
+Prendere 1 ogni 12 ore
+Rx only
+%BAR
+@ xm58 medicine-label card fr dark medreminder,photo-words
+# Omeprazole 40 mg
+56 comprimés
+Rx only
+EXP 06/2029  Lot B1288
+Tenir hors de portée des enfants
+Prendre 1 toutes les 6 heures
+%BAR
+@ xm59 medicine-label plain en blur medreminder,photo-words
+# Ibuprofen 500 mg
+56 tablets
+EXP 10/2027  Lot F9864
+Pharmacy medicine
+Do not exceed 3 in 24 hours
+Keep out of reach of children
+%BAR
+@ xm60 medicine-label tag es blur medreminder,photo-words
+# Simvastatin 10 mg
+14 cápsulas
+Read the leaflet before use
+CAD 05/2029  Lote C3366
+@ xm61 medicine-label plain fr flat medreminder,photo-words
+# Loratadine 400 mg
+56 comprimés
+Prendre 1 toutes les 12 heures
+Film-coated
+EXP 11/2027  Lot G1530
+Tenir hors de portée des enfants
+%BAR
+@ xm62 medicine-label card de blur medreminder,photo-words
+# Diclofenac 400 mg
+20 Tabletten
+Oral use
+Höchstens 4 pro Tag
+%BAR
+@ xm63 medicine-label plain en flat medreminder,photo-words
+# Simvastatin 400 mg
+24 capsules
+Take 1 capsules every 4 hours
+Do not exceed 4 in 24 hours
+EXP 07/2026  Lot B5557
+%BAR
+@ xm64 medicine-label card es blur medreminder,photo-words
+# Aspirin 200 mg
+24 cápsulas
+CAD 11/2028  Lote A6087
+No superar 4 al día
+Film-coated
+Tomar 1 cada 12 horas
+%BAR
+@ xm65 medicine-label card fr flat medreminder,photo-words
+# Cetirizine 400 mg
+56 comprimés
+EXP 04/2026  Lot E7658
+Read the leaflet before use
+Ne pas dépasser 6 par jour
+Prendre 1 toutes les 8 heures
+%BAR
+@ xm66 medicine-label card de flat medreminder,photo-words
+# Aspirin 250 mg
+20 Kapseln
+Verw. bis 03/2026  Ch.-B. D1082
+Für Kinder unzugänglich aufbewahren
+Höchstens 3 pro Tag
+Alle 12 Stunden 1 einnehmen
+@ xm67 medicine-label plain de crooked medreminder,photo-words
+# Aspirin 100 mg
+56 Tabletten
+Alle 6 Stunden 1 einnehmen
+Höchstens 6 pro Tag
+Für Kinder unzugänglich aufbewahren
+Verw. bis 08/2029  Ch.-B. D9809
+%BAR
+@ xm68 medicine-label plain it flat medreminder,photo-words
+# Metformin 5 mg
+14 capsule
+Rx only
+SCAD 09/2029  Lotto G5242
+Tenere fuori dalla portata dei bambini
+Prendere 1 ogni 4 ore
+%BAR
+@ xm69 medicine-label plain de flat medreminder,photo-words
+# Diclofenac 250 mg
+20 Tabletten
+Oral use
+Verw. bis 03/2028  Ch.-B. B7806
+Höchstens 3 pro Tag
+Alle 6 Stunden 1 einnehmen
+@ xm70 medicine-label plain it flat medreminder,photo-words
+# Aspirin 40 mg
+56 capsule
+Non superare 6 al giorno
+Oral use
+%BAR
+@ xm71 medicine-label plain it flat medreminder,photo-words
+# Ibuprofen 5 mg
+14 compresse
+Rx only
+SCAD 10/2029  Lotto E1504
+Tenere fuori dalla portata dei bambini
+Prendere 1 ogni 8 ore
+@ xm72 medicine-label tag es flat medreminder,photo-words
+# Omeprazole 500 mg
+56 cápsulas
+No superar 6 al día
+Mantener fuera del alcance de los niños
+@ xm73 medicine-label card en flat medreminder,photo-words
+# Ranitidine 250 mg
+30 capsules
+EXP 08/2029  Lot E3465
+Keep out of reach of children
+%BAR
+@ xm74 medicine-label tag en flat medreminder,photo-words
+# Omeprazole 250 mg
+20 tablets
+Take 1 tablets every 4 hours
+Rx only
+@ xm75 medicine-label card fr flat medreminder,photo-words
+# Ranitidine 20 mg
+24 gélules
+Rx only
+Tenir hors de portée des enfants
+%BAR
+@ xm76 medicine-label tag en dark medreminder,photo-words
+# Metformin 200 mg
+24 capsules
+EXP 05/2029  Lot H3891
+Read the leaflet before use
+Keep out of reach of children
+Take 1 capsules every 4 hours
+@ xm77 medicine-label tag de flat medreminder,photo-words
+# Ranitidine 850 mg
+56 Tabletten
+Alle 4 Stunden 1 einnehmen
+Für Kinder unzugänglich aufbewahren
+Verw. bis 04/2028  Ch.-B. A2300
+@ xm78 medicine-label tag de blur medreminder,photo-words
+# Omeprazole 400 mg
+56 Kapseln
+Alle 6 Stunden 1 einnehmen
+Rx only
+Für Kinder unzugänglich aufbewahren
+@ xm79 medicine-label card en crooked medreminder,photo-words
+# Simvastatin 5 mg
+10 tablets
+Keep out of reach of children
+Take 1 tablets every 8 hours
+%BAR
+@ xm80 medicine-label tag it blur medreminder,photo-words
+# Loratadine 500 mg
+10 compresse
+SCAD 03/2029  Lotto E7073
+Oral use
+@ xm81 medicine-label tag es dark medreminder,photo-words
+# Ranitidine 20 mg
+28 comprimidos
+Read the leaflet before use
+No superar 6 al día
+%BAR
+@ xm82 medicine-label tag en dark medreminder,photo-words
+# Metformin 40 mg
+14 tablets
+EXP 04/2028  Lot B4019
+Take 1 tablets every 4 hours
+Do not exceed 6 in 24 hours
+Rx only
+%BAR
+@ xm83 medicine-label plain de flat medreminder,photo-words
+# Cetirizine 10 mg
+24 Tabletten
+Für Kinder unzugänglich aufbewahren
+Höchstens 4 pro Tag
+Verw. bis 06/2027  Ch.-B. C4347
+Alle 8 Stunden 1 einnehmen
+@ xm84 medicine-label plain fr flat medreminder,photo-words
+# Ibuprofen 20 mg
+24 gélules
+Pharmacy medicine
+Tenir hors de portée des enfants
+%BAR
+@ xm85 medicine-label card fr blur medreminder,photo-words
+# Diclofenac 250 mg
+30 gélules
+Rx only
+EXP 04/2026  Lot D4621
+Tenir hors de portée des enfants
+Ne pas dépasser 4 par jour
+@ xm86 medicine-label plain en flat medreminder,photo-words
+# Loratadine 20 mg
+14 capsules
+Take 1 capsules every 6 hours
+EXP 04/2027  Lot C2175
+Keep out of reach of children
+@ xm87 medicine-label plain fr dark medreminder,photo-words
+# Metformin 100 mg
+24 comprimés
+Prendre 1 toutes les 6 heures
+Tenir hors de portée des enfants
+Ne pas dépasser 6 par jour
+%BAR
+@ xm88 medicine-label tag fr blur medreminder,photo-words
+# Diclofenac 10 mg
+24 comprimés
+Ne pas dépasser 6 par jour
+Prendre 1 toutes les 8 heures
+%BAR
+@ xm89 medicine-label tag es blur medreminder,photo-words
+# Simvastatin 200 mg
+30 cápsulas
+Mantener fuera del alcance de los niños
+CAD 05/2026  Lote F7525
+No superar 6 al día

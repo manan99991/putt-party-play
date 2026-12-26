@@ -9,7 +9,11 @@ enum DataGrab {
 
     struct Receipt: Equatable {
         /// One bought line: what it was, how many, the price of one, and the line's amount.
-        struct Line: Equatable { var name: String; var qty: Double?; var unit: Double?; var amount: Double }
+        struct Line: Equatable {
+            var name: String; var qty: Double?; var unit: Double?; var amount: Double
+            /// Only one price was printed on the line, so it may be the price of one rather than of all of them.
+            var single = false
+        }
         var merchant = ""; var date: Date?; var items: [(String, Double)] = []; var subtotal: Double?; var tax: Double?; var tip: Double?; var total: Double?; var currency = ""
         var number = ""          // the receipt or invoice number
         var payment = ""         // how it was paid, when the receipt says
@@ -83,7 +87,8 @@ enum DataGrab {
     /// The receipt as read, in whatever language it's printed. On a rupee receipt whose numbers don't agree, a "7" in front of an amount may
     /// be the ₹ sign: the reading in which the lines, the tax and the total agree is the right one, and without one the total is doubted.
     static func receipt(_ given: String) -> Receipt {
-        let text = ReceiptWords.prepared(given)
+        // Camera junk put right first: "$12.0šł" is $12.00, an item code isn't part of the name, a tax flag isn't a word.
+        let text = ReceiptFix.clean(ReceiptWords.prepared(given))
         var r = parsed(text)
         // A 7 most of all; and, as Android's reader gave for the same photos, a 1 or another digit. Only when the sums then agree.
         for d in ["7", "1", "2", "4", "3"] {
@@ -100,6 +105,8 @@ enum DataGrab {
             else if sevens.count > (d == "7" ? 7 : 4), case let all = parsed(ReceiptWords.without(sevens, in: text)), agrees(all), !all.added { r = all; break }
             else if d == "7", let t = r.total, String(format: "%.2f", t).hasPrefix("7") { r.doubt = true }
         }
+        // One price per line that is the price of ONE: five at 5.60 is 28.00, when only that reading adds up.
+        r = ReceiptFix.unitPricesSettled(r)
         if let c = ReceiptWords.currency(given) { r.currency = c }
         return r
     }
@@ -191,12 +198,30 @@ enum DataGrab {
             guard let amt = amounts.last else { continue }
             var cells = columns(l).map { $0.replacingOccurrences(of: moneyPattern, with: "", options: .regularExpression).trimmingCharacters(in: CharacterSet(charactersIn: " .:-\t$€£₹")) }.filter { !$0.isEmpty }
             var qty: Double?
+            // "2 @ 3.49  6.98", "3 x $1.99", "2.31 lb @ 0.59/lb  1.36": how many and the price of one. A line with no words
+            // of its own belongs to the item above it.
+            if let at = ReceiptFix.atPrice(l) {
+                let line = amounts.count >= 2 && abs(amt - at.unit) > 0.001 ? amt : ((at.qty * at.unit) * 100).rounded() / 100
+                let words = ReceiptFix.withoutAt(cells.joined(separator: " ")).replacingOccurrences(of: #"^\d{1,3}\s+"#, with: "", options: .regularExpression)
+                let bare = words.replacingOccurrences(of: #"(?i)\b(lb|lbs|kg|g|oz|ea|pcs?|wt)\b"#, with: "", options: .regularExpression)
+                if bare.filter(\.isLetter).count < 2 {
+                    if let last = r.lines.indices.last { r.lines[last] = Receipt.Line(name: r.lines[last].name, qty: at.qty, unit: at.unit, amount: line); r.items[r.items.count - 1].1 = line }
+                    continue
+                }
+                let low = words.lowercased()
+                if low.range(of: #"\b(total|subtotal|tax|vat|gst|change|cash|tendered|balance)\b"#, options: .regularExpression) == nil {
+                    r.lines.append(Receipt.Line(name: words, qty: at.qty, unit: at.unit, amount: line)); r.items.append((words, line))
+                    continue
+                }
+            }
             if let first = cells.first, let q = Double(first), q > 0, q < 1000, first.range(of: #"^\d{1,3}$"#, options: .regularExpression) != nil, cells.count > 1 { qty = q; cells.removeFirst() }
             else if cells.count == 1, amounts.count >= 2, let m = matches(#"^\d{1,3}\s+(?=\D)"#, in: cells[0]).first, let q = Double(m.trimmingCharacters(in: .whitespaces)), q > 0,
                     abs(q * amounts[amounts.count - 2] - amt) <= 0.02 {
                 qty = q; cells[0] = String(cells[0].dropFirst(m.count))     // "2 New set of pedal arms 15.00 30.00" read as one piece
             }
+            // "3 x Pens 1.99  5.97": the x after the quantity isn't part of the name.
             let label = cells.joined(separator: " ").trimmingCharacters(in: .whitespaces)
+                .replacingOccurrences(of: qty == nil ? "^$" : #"^[x×@]\s+"#, with: "", options: .regularExpression)
             let lowLabel = label.lowercased()
             // Cash handed over, however it's worded ("ACCEPTED TOTAL 10.00" on a parking ticket is the note, not the bill).
             if lowLabel.range(of: #"\b(accepted|tendered|cash\s*received|amount\s*received|cash\s*paid)\b"#, options: .regularExpression) != nil { tendered = amt; continue }
@@ -229,7 +254,7 @@ enum DataGrab {
                     lowLabel.range(of: #"\b(due date|p\.?o\.?|invoice|receipt (date|number|#))\b"#, options: .regularExpression) == nil {
                 // "1  Front and rear brake cables  100.00  100.00": quantity, item, price of one, line amount.
                 let unit = amounts.count >= 2 ? amounts[amounts.count - 2] : (qty.map { amt / max($0, 1) })
-                r.lines.append(Receipt.Line(name: label, qty: qty, unit: unit, amount: amt))
+                r.lines.append(Receipt.Line(name: label, qty: qty, unit: unit, amount: amt, single: qty != nil && amounts.count < 2))
                 r.items.append((label, amt))
             }
         }
@@ -297,6 +322,17 @@ enum DataGrab {
     static func heights(for text: String) -> [String: CGFloat] {
         memoLock.lock(); defer { memoLock.unlock() }
         return layout[text] ?? [:]
+    }
+    /// A receipt held back for a look: remembered under a key of its own, which the run page uses to show it.
+    static func held(_ r: Receipt) -> String {
+        let key = "review:" + UUID().uuidString
+        remember(key, r)
+        return key
+    }
+    /// The plain sentence for a held receipt: what to look at, said on the field itself.
+    static func heldWords(_ key: String) -> String {
+        let why = recalled(key).flatMap(check) ?? "Check the total against the receipt."
+        return L(why) + " " + L("Fix it below and tap Add to sheet.")
     }
     static func recalled(_ key: String) -> Receipt? {
         memoLock.lock(); defer { memoLock.unlock() }

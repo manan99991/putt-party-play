@@ -1,0 +1,340 @@
+@ wb1 whiteboard board en flat planner,whiteboard-email
+~ LAUNCH PLAN
+~ - finalize pricing (Sam)
+~ - record demo video
+~ - email beta users
+~ Q1 goal: 500 signups
+@ wb2 whiteboard board en crooked planner,whiteboard-email
+~ TO DO | DOING | DONE
+~ export button | dark mode | search
+~ onboarding | API keys | billing
+~ Blocked: design review
+@! wb3 whiteboard board es dark planner,whiteboard-email
+~ Reunión equipo
+~ 1. revisar presupuesto
+~ 2. llamar a proveedor
+~ Entrega: viernes!
+@! wb4 whiteboard board en flat planner,whiteboard-email
+~ Ideas for the fair
+~ face painting -> Mia
+~ raffle prizes?
+~ who has a speaker?
+@ hand1 handwriting note en flat photo-words,planner
+~ Mom called about Sunday.
+~ She will bring the pie and wants us
+~ there by noon. Don't forget the
+~ photos from the lake!
+@ hand2 list note en crooked planner
+~ Groceries
+~ milk
+~ eggs
+~ spinach
+~ rice
+~ birthday candles
+@ hand3 handwriting note fr dark photo-words,planner
+~ Cher Paul,
+~ merci pour les fleurs, elles sont
+~ magnifiques. On se voit samedi
+~ chez Sophie ? Bises, Claire
+@! hand4 list note de flat planner
+~ Einkauf
+~ Brot
+~ Käse
+~ Äpfel
+~ Zahnpasta
+@! hand5 handwriting note en blur photo-words,planner
+~ The meeting went better than I
+~ thought. Tom agreed to move the
+~ deadline and we can start on the
+~ garden in spring.
+@ time1 timetable a4 en flat planner,datagrab,photo-words
+# Class Timetable 7B
+Time | Mon | Tue | Wed | Thu | Fri
+8:30 | Math | English | Science | Math | Art
+9:20 | English | Math | History | Science | Music
+10:30 | PE | Science | Math | English | Math
+@ time2 timetable a4 en crooked planner,datagrab,photo-words
+# Route 14 - Weekdays
+Central Station | 6:10 | 6:40 | 7:10 | 7:40
+Market Square | 6:18 | 6:48 | 7:18 | 7:48
+Hospital | 6:27 | 6:57 | 7:27 | 7:57
+Airport | 6:45 | 7:15 | 7:45 | 8:15
+@! time3 timetable a4 de flat planner,datagrab,photo-words
+# Stundenplan
+Zeit | Montag | Dienstag | Mittwoch | Donnerstag | Freitag
+7:50 | Deutsch | Mathe | Sport | Englisch | Musik
+8:40 | Mathe | Deutsch | Sport | Mathe | Kunst
+@! time4 timetable a4 en dark planner,datagrab,photo-words
+# Staff Rota w/c 11 Jan
+ | Mon | Tue | Wed | Thu | Fri | Sat
+Aisha | 9-5 | 9-5 | OFF | 12-8 | 9-5 | OFF
+Ben | OFF | 12-8 | 9-5 | 9-5 | 12-8 | 9-1
+Carla | 12-8 | OFF | 9-5 | OFF | 9-5 | 9-5
+@ chat1 chat chat en flat photo-words,translate
+# Maya
+L: hey are you still coming tonight?
+R: yes! leaving in 10
+L: can you grab ice on the way
+R: sure, anything else?
+L: maybe chips lol
+@ chat2 chat chat es flat photo-words,translate
+# Familia
+L: Mañana comemos en casa de la abuela
+R: Vale, ¿a qué hora?
+L: Sobre las dos
+R: Llevo el postre
+@! chat3 chat chat en flat photo-words,translate
+# Coach Dan
+L: Practice moved to 5:30 because of rain
+R: Same field?
+L: No, indoor gym at the rec center
+R: Got it thanks
+@! chat4 chat chat ja flat photo-words,translate
+# ゆき
+L: 明日の映画、何時からだっけ？
+R: 7時半だよ
+L: じゃあ7時に駅前で
+R: 了解！
+@ mail1 email shot en flat photo-words,textstudio
+Inbox
+# Project update and next steps
+Laura Chen
+to me
+Hi team,
+Thanks for a productive call today. I attached the revised schedule. Please review section two and send comments by Thursday.
+Best,
+Laura
+Reply | Forward
+@ mail2 email shot en flat photo-words,textstudio
+Inbox
+# Your package has shipped
+Northwind Shoes <orders@northwind.example>
+to me
+Good news! Order NW-20391 is on its way and should arrive Tuesday.
+Tracking number 1Z999AA10123456784
+Reply | Forward
+@! mail3 email shot fr flat photo-words,textstudio
+Boîte de réception
+# Compte rendu de la réunion
+Julien Morel
+À : moi
+Bonjour à tous,
+Vous trouverez ci-joint le compte rendu de la réunion de lundi. Merci de me signaler toute erreur avant vendredi.
+Cordialement,
+Répondre | Transférer
+@! mail4 email shot en flat photo-words,textstudio
+# Dentist appointment confirmation
+Bright Smiles Dental
+to me
+Hello Chris,
+This confirms your cleaning on Monday, January 18 at 2:15 PM with Dr. Patel. Reply to this email if you need to reschedule.
+Reply | Reply all | Forward
+@ scam1 scam-like chat en flat shield
+# +1 (555) 019-8821
+L: USPS: Your package could not be delivered due to an incomplete address. Update your details within 24 hours at http://usps-redelivery.top/verify or it will be returned.
+@ scam2 scam-like chat en flat shield
+# Unknown
+L: Your bank account has been locked due to suspicious activity. Verify your identity immediately: http://secure-bank-login.xyz
+L: Failure to act today will result in permanent suspension
+@! scam3 scam-like chat en flat shield
+# +44 7700 900123
+L: Congratulations!! You have won a $1000 gift card. Claim your prize now, reply with your card number to pay the $2 delivery fee
+@! scam4 scam-like shot en flat shield
+Inbox
+# FINAL NOTICE: unpaid toll
+Toll Services <notice@toll-pay.icu>
+You have an outstanding toll balance. To avoid a late fee and legal action pay now with gift cards or crypto at the link below
+http://toll-pay.icu/settle
+@ qr1 qr plain en flat qrwifi
+%BIGQR https://example.org/menu
+@ qr2 qr poster en crooked qrwifi
+Scan to join our Wi-Fi
+%BIGQR WIFI:T:WPA;S:CafeGuest;P:welcome123;;
+@! qr3 qr label en dark qrwifi
+%BIGBAR 0036000291452
+@ addr1 address note en flat photo-words
+~ New place!
+~ 418 Alder Court, Apt 6
+~ Naperville, IL 60540
+@! addr2 address a4 en flat photo-words
+SHIP TO:
+JORDAN SAMPLE
+2207 LAKESHORE DR UNIT 14
+MADISON WI 53703
+UNITED STATES
+%BAR
+@ book1 book-page book en flat photo-words,seeread
+Chapter Four
+The rain had stopped by the time they reached the old bridge, and the river ran brown and fast beneath it. Eleanor leaned over the rail and watched a branch turn slowly in the current. She had not spoken since the village.
+"We could go back," said Thomas. He did not sound as if he believed it.
+She shook her head. Behind them the road was already growing dark, and somewhere in the hills a dog was barking at nothing.
+47
+@ book2 book-page book es crooked photo-words,seeread
+CAPÍTULO II
+Aquella mañana el puerto amaneció cubierto de niebla. Los pescadores hablaban en voz baja, como si temieran despertar al mar. Julián caminó hasta el final del muelle y se sentó sobre una caja vacía.
+No esperaba a nadie, o al menos eso repetía cada vez que alguien le preguntaba. Pero cada tarde, cuando sonaba la campana, levantaba la vista.
+23
+@! book3 book-page book en dark photo-words,seeread
+Photosynthesis takes place mainly in the leaves of green plants. Light energy is absorbed by chlorophyll, a pigment found in the chloroplasts, and is used to convert carbon dioxide and water into glucose and oxygen.
+Figure 3.2 shows the structure of a leaf. The upper epidermis is transparent and allows light to reach the palisade cells below.
+112
+@! book4 book-page book fr flat photo-words,seeread
+Le lendemain, la maison était silencieuse. Marguerite ouvrit les volets et la lumière entra d'un seul coup, poussiéreuse et dorée. Sur la table, la lettre n'avait pas bougé.
+Elle la relut une dernière fois avant de la glisser entre deux pages d'un dictionnaire. Puis elle mit son manteau et sortit sans fermer la porte à clé.
+158
+@ hw1 homework a4 en flat scan,photo-words,thinking
+# Math Worksheet - Fractions
+Name ____________ Date ________
+Solve each problem. Show your work.
+1) 1/2 + 1/4 = ____
+2) 3/5 - 1/5 = ____
+3) 2/3 x 3/4 = ____
+4) Order from least to greatest: 1/3, 1/2, 2/5
+@ hw2 homework note en crooked scan,photo-words,thinking
+~ Solve for x
+~ 1) 3x + 5 = 20
+~ 2) 2(x - 4) = 10
+~ 3) 5x - 7 = 2x + 8
+@! hw3 homework a4 en dark scan,photo-words,thinking
+# Reading Comprehension
+Read the passage and answer the questions in complete sentences.
+1. Who is the main character?
+2. Why did the boat turn back?
+3. Circle the adjectives in paragraph two.
+4. Fill in the blank: The harbor was ______.
+@! hw4 homework a4 es flat scan,photo-words,thinking
+# Ejercicios de matemáticas
+Nombre: __________ Curso: ______
+1) Calcula: 48 x 7 = ____
+2) 156 ÷ 12 = ____
+3) ¿Cuál es el área de un cuadrado de lado 6 cm?
+Nota: ____ / 10
+@ err1 error screen en flat fixit,photo-words
+Your device ran into a problem and needs to restart.
+We're just collecting some error info, and then we'll restart for you.
+20% complete
+Stop code: DRIVER_IRQL_NOT_LESS_OR_EQUAL
+@ err2 error shot en flat fixit,photo-words
+# Something went wrong
+We couldn't connect to the server.
+Error code 0x80072EE7
+Check your internet connection and try again.
+Retry | Cancel
+@! err3 error screen en crooked fixit,photo-words
+Traceback (most recent call last):
+File "app.py", line 42, in <module>
+main()
+File "app.py", line 17, in main
+total = sum(values) / len(values)
+ZeroDivisionError: division by zero
+@! err4 error screen de flat fixit,photo-words
+Fehler E24
+Wasser läuft nicht ab.
+Bitte Sieb und Ablaufschlauch prüfen.
+Zum Fortfahren Start drücken
+@ recipe1 recipe a4 en flat photo-words,planner
+# Banana Bread
+Ingredients
+3 ripe bananas
+1/3 cup melted butter
+3/4 cup sugar
+1 1/2 cups flour
+1 tsp baking soda
+Method
+1. Heat the oven to 350°F.
+2. Mash the bananas and stir in the butter.
+3. Bake for 50 minutes. Cool before slicing.
+@! recipe2 recipe a4 fr crooked photo-words,planner
+# Quiche aux poireaux
+Pour 6 personnes
+Préparation : 20 min | Cuisson : 40 min
+3 poireaux
+20 cl de crème fraîche
+3 oeufs
+Battre les oeufs avec la crème, saler, poivrer.
+Enfourner à 180 °C pendant 40 minutes.
+@ cv1 cv a4 en flat pdfconvert,photo-words,scan
+# Alex Sample
+alex@sample.example | 555-0102 | Chicago, IL
+Summary
+Project lead with eight years of experience in logistics and retail.
+Experience
+Senior Coordinator, Lakefront Supply | 2021 - Present
+- Led a team of six and cut delivery delays by 30%
+Education
+B.A. Business Administration, Example State University, 2017
+Skills
+Planning, budgeting, spreadsheets, Spanish
+@! cv2 cv a4 es flat pdfconvert,photo-words,scan
+# Marina Ejemplo
+marina@ejemplo.example | 600 555 033
+Perfil profesional
+Enfermera con diez años de experiencia en urgencias.
+Experiencia laboral
+Hospital San Lucas, 2018 - actualidad
+Formación académica
+Grado en Enfermería, Universidad Ejemplo, 2013
+@ slide1 slides slide en flat pdfconvert,photo-words,scan
+# Q3 Results
+- Revenue up 12% year over year
+- Two new regions opened
+- Customer churn down to 3.1%
+@! slide2 slides slide en flat pdfconvert,photo-words,scan
+# Why cities need trees
+- Shade lowers street temperature
+- Roots soak up storm water
+- Homes near parks sell for more
+@ look1 receipt roll en flat receipt-run,warranty
+# OFFICE DEPOT WEST
+COPY PAPER 5 REAM | 38.99
+GEL PENS 12PK | 14.29
+SUBTOTAL | 53.28
+TAX | 4.40
+TOTAL | 57.68
+AMEX ****1008 | 57.68
+@ look2 menu a4 en flat menu
+# Takeaway Price List
+Margherita | 8.50
+Pepperoni | 9.95
+Garlic bread | 3.50
+Cola 330ml | 1.60
+Minimum order for delivery 12.00
+Total orders over 25.00 get free delivery
+Cash or card accepted
+@ look3 invoice a4 en flat sorted,receipt-run
+# Invoice
+Riverbend Catering
+To: Alder Street School
+Invoice 334 | 4 December 2026
+60 lunch boxes | 9.50 | 570.00
+Coffee and tea service | 1 | 85.00
+Total | 655.00
+Payable within 30 days
+@ look4 expense-sheet a4 en flat datagrab
+# Club accounts 2026
+Month | Income | Spending | Balance
+September | 540.00 | 212.50 | 327.50
+October | 480.00 | 390.00 | 417.50
+November | 610.00 | 288.75 | 738.75
+@! look5 receipt roll en flat receipt-run,warranty
+# Sunrise Bakery & Cafe
+Take-out
+2 BAGEL PLAIN | 3.50
+1 COFFEE LG | 2.95
+TOTAL | 6.45
+CASH | 20.00
+CHANGE | 13.55
+@! look6 bill a4 fr flat sorted
+# Électricité Lumière
+Facture du 25/11/2026 | Client 440 118
+Consommation du 24/09 au 23/11
+Abonnement | 28,40 €
+Consommation 412 kWh | 86,52 €
+Montant à payer | 114,92 €
+Prélèvement le 12/12/2026
+@! look7 expense-sheet a4 en crooked datagrab
+# Donations received
+Donor | Date | Amount
+A. Lin | 11/02 | 50.00
+P. Gomez | 11/09 | 25.00
+R. Shah | 11/12 | 100.00

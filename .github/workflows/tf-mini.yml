@@ -1,0 +1,35 @@
+name: TestFlight from the Mac mini
+# 25 Dec: GitHub's Macs took no jobs and the Mac's own Ruby can't install fastlane. Archive, check and (only when
+# .github/tf-mini/upload says yes) upload with Xcode itself, signed with the shared distribution certificate and
+# App Store profiles made through the API. Nothing is installed on the Mac; a temporary keychain only.
+on:
+  push:
+    branches: [tenzy-upgrades-21dec]
+    paths: ['.github/tf-mini/**']
+permissions: { contents: write }
+concurrency: { group: tenzy-mini, cancel-in-progress: false }
+jobs:
+  tf:
+    runs-on: [self-hosted, tenzy-mac]
+    timeout-minutes: 120
+    defaults: { run: { working-directory: ios } }
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8_B64: ${{ secrets.ASC_KEY_P8_B64 }}
+      TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Archive, check, upload
+        env:
+          IOS_DIST_P12_B64: ${{ secrets.IOS_DIST_P12_B64 }}
+        run: bash "$GITHUB_WORKSPACE/.github/tools/tf-mini.sh" "$(tr -d ' \n' < "$GITHUB_WORKSPACE/.github/tf-mini/upload")"
+      - name: Put everything back
+        if: always()
+        working-directory: .
+        run: bash .github/tools/tf-mini-cleanup.sh
+      - name: Publish
+        if: always()
+        working-directory: .
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: bash .github/publish-log.sh ios-tf-mini tf.log || true

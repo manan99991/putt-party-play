@@ -168,6 +168,7 @@ struct SettingsView: View {
     }
 
     @State private var showHelp = false
+    @State private var showCrashes = false
     private var storeLink: URL { URL(string: "https://apps.apple.com/app/id\(APP_STORE_ID)")! }
 
     var body: some View {
@@ -251,6 +252,9 @@ struct SettingsView: View {
                             if HowToVideo.available.isEmpty { showGuide = true } else { showHelp = true }
                         }
                         .accessibilityIdentifier("settings-help")
+                        divider
+                        row(icon: "stethoscope", hex: 0xEF4444, title: L("Crashes and freezes"), sub: L("Send them to the developer")) { showCrashes = true }
+                            .accessibilityIdentifier("settings-crashes")
                         divider
                         row(icon: "star.fill", hex: 0xF59E0B, title: L("Rate Tenzy"), sub: L("30 seconds, means a lot")) {
                             UIApplication.shared.open(URL(string: "https://apps.apple.com/app/id\(APP_STORE_ID)?action=write-review")!)
@@ -344,6 +348,7 @@ struct SettingsView: View {
                 .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Done")) { showGuide = false } } }
             }
         }
+        .sheet(isPresented: $showCrashes) { NavigationStack { CrashReportsView() }.sheetCloseButton { showCrashes = false } }
         .sheet(isPresented: $showDiagnostics) { DiagnosticsView().sheetCloseButton { showDiagnostics = false } }
         .confirmationDialog(L("Help and how-tos"), isPresented: $showHelp) {
             Button(L("How Tenzy works")) { showGuide = true }
@@ -540,6 +545,17 @@ struct DiagnosticsView: View {
 
 // MARK: - Privacy
 
+/// Clears what the "What is it?" card learned from this person's own answers (26 Dec).
+struct ForgetTaught: View {
+    @State private var has = WhatIsItHints.hasTaught
+    var body: some View {
+        if has {
+            Button { WhatIsItHints.forget(); has = false; HandyHaptics.success() } label: { Label(L("Forget what I taught it"), systemImage: "arrow.counterclockwise").frame(maxWidth: .infinity) }
+                .secondaryButton().accessibilityIdentifier("forget-taught")
+        }
+    }
+}
+
 struct PrivacyView: View {
     var body: some View {
         ScrollView {
@@ -555,7 +571,9 @@ struct PrivacyView: View {
                     "What Memory indexes from your photos — the index is built and kept on this iPhone",
                     "Vault items — encrypted with a key only your Face ID or passcode can release",
                     "Your saved tools, clips, notes and settings",
+                    "What you told Tenzy a file was, so it guesses better next time",
                 ], note: "Deleting the app deletes it from your phone. If iCloud Backup is on, a copy can be in your own Apple account. We can't see any of it.")
+                ForgetTaught()
                 Block("Never collected", check: true, [
                     "Your name, email, or any account — there isn't one",
                     "Analytics, tracking of what you do inside the app, or crash reports — Tenzy has none",

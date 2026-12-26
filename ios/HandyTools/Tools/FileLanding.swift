@@ -21,19 +21,25 @@ enum FileLanding {
     nonisolated static func stage(_ url: URL) -> URL? {
         guard let u = brought(url) else { return nil }
         let was = u.pathExtension.lowercased()
-        guard FileSniff.vague.contains(was) || FileKind.of(ext: was) == .other && UTType(filenameExtension: was)?.isDeclared != true, let real = FileSniff.ext(of: u) else { return u }
+        // 25 Dec (Manan: an MP4 named ".webm" opened as the wrong kind): what it is comes from the file itself. A name that
+        // says nothing, or a known name that the content contradicts, gets the ending of what it really is.
+        guard let real = FileSniff.ext(of: u), FileSniff.vague.contains(was) || FileKind.of(ext: was) == .other && UTType(filenameExtension: was)?.isDeclared != true
+                || FileSniff.contradicts(name: was, content: real) else { return u }
         let dir = FileManager.default.temporaryDirectory.appendingPathComponent("landed-\(UUID().uuidString.prefix(8))", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        let stem = FileSniff.vague.contains(was) ? u.deletingPathExtension().lastPathComponent : u.lastPathComponent
+        let stem = FileSniff.vague.contains(was) || FileSniff.contradicts(name: was, content: real) ? u.deletingPathExtension().lastPathComponent : u.lastPathComponent
         let named = dir.appendingPathComponent((stem.isEmpty ? "File" : stem) + "." + real)
         return (try? FileManager.default.copyItem(at: u, to: named)) != nil ? named : u
     }
     /// A picture as every photo tool takes it: the file itself when it's a JPEG, PNG or HEIC (hidden details kept), anything else opened.
     /// What it is comes from the file, not its name.
-    nonisolated static func photo(_ u: URL) -> (small: UIImage, item: ChainPayload)? {
-        guard let real = FileSniff.pictureExt(u), let d = try? Data(contentsOf: u), let small = UIImage.downsampled(d, maxDimension: 2048) else { return nil }
+    nonisolated static func photo(_ u: URL, of count: Int = 1) -> (small: UIImage, item: ChainPayload)? {
+        guard let real = FileSniff.pictureExt(u), let d = try? Data(contentsOf: u, options: .mappedIfSafe), let small = UIImage.downsampled(d, maxDimension: shown(of: count)) else { return nil }
         return (small, ChainPayload.isPhoto(real) ? .file(d, ext: real) : .image(BigPhoto.open(d) ?? small))
     }
+    /// How large each opened picture is when so many are held at once: fifty at full size were 630 MB, and the phone closes an app for less. The files themselves
+    /// are kept beside them, whole, for every tool that saves one.
+    nonisolated static func shown(of count: Int) -> CGFloat { count <= 8 ? 2048 : count <= 20 ? 1400 : 900 }
     nonisolated private static func brought(_ url: URL) -> URL? {
         let fm = FileManager.default
         let home = URL(fileURLWithPath: NSHomeDirectory()).standardizedFileURL.path
@@ -61,7 +67,7 @@ enum FileLanding {
             // Several photos and nothing else: the photo page that already handles many (collage, one PDF, GIF…).
             // 23 Dec: any kind of picture counts (WebP, GIF, TIFF, BMP, AVIF…). One WebP among four receipts used to turn the whole page
             // into a bare list of files.
-            if staged.allSatisfy({ FileSniff.pictureExt($0) != nil }), case let photos = staged.compactMap({ u in autoreleasepool { photo(u) } }), photos.count == staged.count {
+            if staged.allSatisfy({ FileSniff.pictureExt($0) != nil }), case let photos = staged.compactMap({ u in autoreleasepool { photo(u, of: staged.count) } }), photos.count == staged.count {
                 let rest = photos.dropFirst()
                 var g = Given(payload: photos[0].item, label: "\(staged.count) photos", more: rest.map { $0.small }, moreFiles: rest.map { $0.item })
                 g.files = staged
@@ -91,14 +97,18 @@ enum FileLanding {
     }
 
     /// One file → its page: a video, a PDF, a recording, a photo, a document's words, a link — or any other file.
-    nonisolated static func given(for url: URL) -> Given {
+    nonisolated static func given(for picked: URL) -> Given {
+        // 26 Dec: what a file is comes from its bytes on every path (a ZIP called .pdf, a sound-only .mp4, an MP4 called .webm).
+        let url = stage(picked) ?? picked
         var g = opened(url)
         if let f = FileHealth.fault(url) { g = other(url); g.fault = f }
         return g
     }
     nonisolated private static func opened(_ url: URL) -> Given {
         let name = url.lastPathComponent
-        let ext = url.pathExtension.lowercased()
+        // The bytes decide what it is, never the name (26 Dec: a 35 MB MP4 named .webm was turned away as broken Matroska).
+        let named = url.pathExtension.lowercased(), real = RealType.of(url).ext
+        let ext = real.isEmpty || real == "txt" ? named : real
         // Old video (VOB, MPEG-2, WMV, Flash, Real, camcorder): a video page. Open converts it to an MP4 and plays it;
         // every video tool gets that MP4 first.
         if FileReaders.legacyVideoExts.contains(ext) {
@@ -112,7 +122,8 @@ enum FileLanding {
         if FileKind.of(ext: ext) == .archive || ["zipx", "tgz", "tbz", "tbz2", "txz", "cbz", "cbr", "cb7", "apk", "iso"].contains(ext) { return other(url) }
         // Matroska and WebM: Open plays them (moved into an MP4, or the web engine); the page is the generic one, since
         // the video tools need an MP4 first.
-        if ["mkv", "mk3d", "webm"].contains(ext) { return other(url) }
+        // The bytes decide, never the name: an MP4 renamed .webm is an MP4 (26 Dec).
+        if ["mkv", "mk3d", "webm"].contains(ext), RealType.of(url).ext != "mp4", RealType.of(url).ext != "mov" { return other(url) }
         if var g = Given.from(file: url) {
             g.name = name; g.source = url
             return g

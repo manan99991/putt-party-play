@@ -334,7 +334,7 @@ enum VideoFX {
     static func beats(_ url: URL) async -> [Double] {
         let asset = AVURLAsset(url: url)
         let dur = (try? await asset.load(.duration).seconds) ?? 0
-        guard let track = try? await asset.loadTracks(withMediaType: .audio).first, let reader = try? AVAssetReader(asset: asset) else { return steady(dur) }
+        guard let track = try? await asset.loadTracks(withMediaType: .audio).first, let reader = try? Guarded.reader(asset: asset) else { return steady(dur) }
         let rate = 8000.0, hop = 0.05
         let out = AVAssetReaderTrackOutput(track: track, outputSettings: [
             AVFormatIDKey: kAudioFormatLinearPCM, AVLinearPCMBitDepthKey: 16, AVLinearPCMIsFloatKey: false,

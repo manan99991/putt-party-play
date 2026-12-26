@@ -92,20 +92,34 @@ class CardEntry(val id: String = UUID.randomUUID().toString(), card: CardReader.
     var card by mutableStateOf(card)
 }
 
-/** Text from a card photo, row by row, so a two-column card's sides stay apart ("Name    Company"). */
-suspend fun cardText(photo: Bitmap): String {
+/** The cards in a photo, usually one: each one's part of the picture and its text, row by row, so a two-column card's sides stay apart ("Name    Company"). */
+suspend fun cardsIn(photo: Bitmap): List<Pair<Bitmap, String>> {
     val r = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
-    return try {
-        val t = r.process(InputImage.fromBitmap(photo, 0)).await()
-        val lines = t.textBlocks.flatMap { it.lines }.mapNotNull { l -> l.boundingBox?.let { it to l.text } }
+    fun words(lines: List<Pair<android.graphics.Rect, String>>): String {
         val rows = ArrayList<MutableList<Pair<android.graphics.Rect, String>>>()
         for (p in lines.sortedBy { it.first.centerY() }) {
             val row = rows.lastOrNull { r0 -> r0.any { kotlin.math.abs(it.first.centerY() - p.first.centerY()) < 0.5 * maxOf(it.first.height(), p.first.height()) } }
             if (row != null) row.add(p) else rows.add(arrayListOf(p))
         }
-        rows.joinToString("\n") { r0 -> r0.sortedBy { it.first.left }.joinToString("    ") { it.second } }
-    } catch (_: Throwable) { "" } finally { r.close() }
+        return rows.joinToString("\n") { r0 -> r0.sortedBy { it.first.left }.joinToString("    ") { it.second } }
+    }
+    return try {
+        val t = r.process(InputImage.fromBitmap(photo, 0)).await()
+        val lines = t.textBlocks.flatMap { it.lines }.mapNotNull { l -> l.boundingBox?.let { it to l.text } }
+        val spots = lines.map { (b, s) -> com.handytools.app.tools.receipts.ReceiptRows.Spot(s, b.left, b.top, b.right, b.bottom) }
+        val parts = CardReader.apart(spots)
+        if (parts.size < 2) listOf(photo to words(lines)) else parts.sortedBy { p -> p.minOf { it.top } * 4L + p.minOf { it.left } }.map { part ->
+            // A little room round the words, up to where the next card's begin.
+            val pad = part.maxOf { it.bottom - it.top }
+            val x = (part.minOf { it.left } - pad).coerceAtLeast(0); val y = (part.minOf { it.top } - pad).coerceAtLeast(0)
+            val w = (part.maxOf { it.right } + pad).coerceAtMost(photo.width) - x; val h = (part.maxOf { it.bottom } + pad).coerceAtMost(photo.height) - y
+            Bitmap.createBitmap(photo, x, y, w.coerceAtLeast(1), h.coerceAtLeast(1)) to words(lines.filterIndexed { i, _ -> spots[i] in part })
+        }
+    } catch (_: Throwable) { listOf(photo to "") } finally { r.close() }
 }
+
+/** All the words of a card photo, one card after another. */
+suspend fun cardText(photo: Bitmap): String = cardsIn(photo).joinToString("\n") { it.second }
 
 /**
  * Business Cards (the iPhone's BusinessCardsView, ported 14 Dec): scan one card or a whole stack (front and back), see
@@ -136,7 +150,9 @@ fun BusinessCardsScreen() {
             val texts = ArrayList<Pair<Bitmap?, String>>()
             uris.take(30).forEachIndexed { i, u ->
                 val b = withContext(Dispatchers.IO) { SafeBitmap.decode(ctx, u, 2400) }
-                texts.add(b to (if (b != null) cardText(b) else ""))
+                // Front and back are one card each; otherwise a photo may hold several.
+                val cards = if (b == null) emptyList() else cardsIn(b)
+                if (b == null) texts.add(null to "") else if (pair) texts.add(b to cards.joinToString("\n") { it.second }) else texts.addAll(cards)
                 progress = (i + 1f) / minOf(30, uris.size)
             }
             val found = ArrayList<CardEntry>(); val other = ArrayList<String>()
@@ -159,7 +175,7 @@ fun BusinessCardsScreen() {
             if (found.isEmpty() && other.isEmpty()) error = t("Couldn't read any words in that — try a sharper photo with the card filling the frame.")
         }
     }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(30)) { read(it) }
+    val picker = com.handytools.app.tools.rememberManyPhotos(30) { read(it) }
     val scanner = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { res ->
         val uris = com.google.mlkit.vision.documentscanner.GmsDocumentScanningResult.fromActivityResultIntent(res.data)?.pages?.map { it.imageUri } ?: emptyList()
         read(uris)
@@ -177,6 +193,8 @@ fun BusinessCardsScreen() {
         } catch (_: Throwable) { fallback() }
     }
     var pendingAll by remember { mutableStateOf(false) }
+    // The ones that are in Contacts now, so leaving loses nothing of them.
+    var inContacts by remember { mutableStateOf<Set<String>>(emptySet()) }
     val askWrite = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { r ->
         if (r.values.all { it }) pendingAll = true else error = t("Tenzy needs Contacts access to save them all at once — allow it in Settings, or save each card on its own.")
     }
@@ -189,19 +207,23 @@ fun BusinessCardsScreen() {
             withContext(Dispatchers.IO) {
                 for (e in list) {
                     if (CardContacts.existing(ctx, e.card) != null) { skipped++; continue }
-                    if (CardContacts.insert(ctx, e.card, CardReader.metNote(where))) { added++; FollowUp.set(ctx, e.card, where, days) }
+                    if (CardContacts.insert(ctx, e.card, CardReader.metNote(where), e.front)) { added++; FollowUp.set(ctx, e.card, where, days) }
                 }
             }
+            inContacts = inContacts + list.map { it.id }
             note = t("Saved") + " $added " + t("to Contacts") + (if (skipped > 0) " · $skipped " + t("already there") else "")
         }
     }
     androidx.compose.runtime.LaunchedEffect(pendingAll) { if (pendingAll) { pendingAll = false; saveAll() } }
 
     PowerToolPage("cards", compactHeader = entries.isNotEmpty()) {
+        com.handytools.app.tools.AskForWork(entries.filter { it.id !in inContacts }.map { it.card }.ifEmpty { null })
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            // Cards that were read come first; the ways to add more go under them.
+            val more: @Composable () -> Unit = {
             HCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    if (reading) WorkProgress("Reading your cards…", (progress * 100).toInt(), 100, started)
+                    if (reading) WorkProgress("Reading your cards…", (progress * 10_000).toInt(), 10_000, started)
                     else {
                         HPrimaryButton("Scan cards with the camera", Modifier.fillMaxWidth().testTag("cards-scan")) { scan() }
                         HSecondaryButton("Choose card photos", Modifier.fillMaxWidth().testTag("cards-pick")) {
@@ -212,6 +234,8 @@ fun BusinessCardsScreen() {
                     Text(t("Scan a whole stack in one go — each card becomes its own contact."), fontSize = 12.sp, color = Handy.palette.textSecondary)
                 }
             }
+            }
+            if (entries.isEmpty() || reading) more()
             if (entries.isNotEmpty()) {
                 HCard(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -227,12 +251,13 @@ fun BusinessCardsScreen() {
                 }
                 if (entries.size > 1) Text(t("Tap ✕ on any card you don't want — it won't be saved."), fontSize = 12.sp, color = Handy.palette.textSecondary)
                 entries.toList().forEach { e ->
-                    androidx.compose.runtime.key(e.id) { CardEditor(e, place, followUp, onRemove = { entries.remove(e) }, onSaved = { msg -> note = msg }) }
+                    androidx.compose.runtime.key(e.id) { CardEditor(e, place, followUp, onRemove = { entries.remove(e) }, onSaved = { msg -> note = msg }, onAdded = { inContacts = inContacts + e.id }) }
                 }
             }
+            if (entries.isNotEmpty() && !reading) more()
             notCards.toList().forEach { txt -> NotACard(txt) { notCards.remove(txt) } }
             note?.let { Text("✓ $it", fontSize = 13.sp, color = Color(0xFF16A34A)) }
-            error?.let { Text(it, fontSize = 13.sp, color = MaterialTheme.colorScheme.error) }
+            error?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = MaterialTheme.colorScheme.error) }
         }
     }
 }
@@ -246,7 +271,7 @@ private fun NotACard(text: String, onDismiss: () -> Unit) {
             Text(t("There's no phone number or email laid out like a card. Here's what it says — copy it, or try a clearer photo of the card."), fontSize = 12.sp, color = Handy.palette.textSecondary)
             Text(text, fontFamily = FontFamily.Monospace, fontSize = 12.sp, maxLines = 8, color = MaterialTheme.colorScheme.onSurface)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                HSecondaryButton("Copy text", Modifier.weight(1f)) { ctx.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText("Card", text)) }
+                HSecondaryButton("Copy text", Modifier.weight(1f)) { com.handytools.app.tools.LongCopy.copy(ctx, "Card", text) }
                 HSecondaryButton("Dismiss", Modifier.weight(1f)) { onDismiss() }
             }
         }
@@ -255,12 +280,12 @@ private fun NotACard(text: String, onDismiss: () -> Unit) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun CardEditor(e: CardEntry, place: String, followUp: Int, onRemove: () -> Unit, onSaved: (String) -> Unit) {
+private fun CardEditor(e: CardEntry, place: String, followUp: Int, onRemove: () -> Unit, onSaved: (String) -> Unit, onAdded: () -> Unit) {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
     var showQr by remember { mutableStateOf(false) }
     val c = e.card
-    val add = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { }
+    val add = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { if (it.resultCode == android.app.Activity.RESULT_OK) onAdded() }
     HCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.Top) {
@@ -287,9 +312,9 @@ private fun CardEditor(e: CardEntry, place: String, followUp: Int, onRemove: () 
                 scope.launch {
                     val dup = withContext(Dispatchers.IO) { CardContacts.existing(ctx, e.card) }
                     FollowUp.set(ctx, e.card, place, followUp)
-                    if (dup != null) { onSaved(dup + " " + t("is already in your Contacts — nothing duplicated.")); return@launch }
+                    if (dup != null) { onAdded(); onSaved(dup + " " + t("is already in your Contacts — nothing duplicated.")); return@launch }
                     // The phone's own contact screen: check once more, then Save keeps it.
-                    runCatching { add.launch(CardContacts.insertIntent(e.card, CardReader.metNote(place))) }
+                    runCatching { add.launch(CardContacts.insertIntent(e.card, CardReader.metNote(place), e.front)) }
                         .onFailure { onSaved(t("Couldn't open Contacts. Use Share contact instead.")) }
                 }
             }
@@ -331,7 +356,14 @@ object CardContacts {
     }
 
     /** The phone's own "new contact" screen, filled in, so the person checks it and taps Save (no permission needed). */
-    fun insertIntent(c: CardReader.Card, note: String): Intent {
+    /** The card's picture as the contact's photo (the iPhone's: 600 px, a light JPEG), so the person is recognised later. */
+    fun photoBytes(front: Bitmap?): ByteArray? = front?.let { b ->
+        val k = minOf(1f, 600f / maxOf(b.width, b.height))
+        val s = if (k < 1f) Bitmap.createScaledBitmap(b, maxOf(1, (b.width * k).toInt()), maxOf(1, (b.height * k).toInt()), true) else b
+        java.io.ByteArrayOutputStream().also { s.compress(Bitmap.CompressFormat.JPEG, 70, it) }.toByteArray()
+    }
+
+    fun insertIntent(c: CardReader.Card, note: String, front: Bitmap? = null): Intent {
         val i = Intent(ContactsContract.Intents.Insert.ACTION).setType(ContactsContract.RawContacts.CONTENT_TYPE)
         i.putExtra(ContactsContract.Intents.Insert.NAME, c.name)
         if (c.company.isNotEmpty()) i.putExtra(ContactsContract.Intents.Insert.COMPANY, c.company)
@@ -351,12 +383,14 @@ object CardContacts {
             put(ContactsContract.Data.MIMETYPE, ContactsContract.CommonDataKinds.StructuredPostal.CONTENT_ITEM_TYPE)
             put(ContactsContract.CommonDataKinds.StructuredPostal.FORMATTED_ADDRESS, c.address)
             put(ContactsContract.CommonDataKinds.StructuredPostal.TYPE, ContactsContract.CommonDataKinds.StructuredPostal.TYPE_WORK) })
+        photoBytes(front)?.let { bytes -> data.add(ContentValues().apply {
+            put(ContactsContract.Data.MIMETYPE, ContactsContract.CommonDataKinds.Photo.CONTENT_ITEM_TYPE); put(ContactsContract.CommonDataKinds.Photo.PHOTO, bytes) }) }
         i.putParcelableArrayListExtra(ContactsContract.Intents.Insert.DATA, data)
         return i
     }
 
     /** Saves straight into the phone's contacts (for Save all). True when it worked. */
-    fun insert(ctx: Context, c: CardReader.Card, note: String): Boolean {
+    fun insert(ctx: Context, c: CardReader.Card, note: String, front: Bitmap? = null): Boolean {
         val ops = arrayListOf(ContentProviderOperation.newInsert(ContactsContract.RawContacts.CONTENT_URI)
             .withValue(ContactsContract.RawContacts.ACCOUNT_TYPE, null).withValue(ContactsContract.RawContacts.ACCOUNT_NAME, null).build())
         fun data(mime: String, vararg kv: Pair<String, Any>) {
@@ -375,6 +409,7 @@ object CardContacts {
         if (c.website.isNotBlank()) data(ContactsContract.CommonDataKinds.Website.CONTENT_ITEM_TYPE, ContactsContract.CommonDataKinds.Website.URL to c.website)
         if (c.address.isNotBlank()) data(ContactsContract.CommonDataKinds.StructuredPostal.CONTENT_ITEM_TYPE, ContactsContract.CommonDataKinds.StructuredPostal.FORMATTED_ADDRESS to c.address)
         if (note.isNotBlank()) data(ContactsContract.CommonDataKinds.Note.CONTENT_ITEM_TYPE, ContactsContract.CommonDataKinds.Note.NOTE to note)
+        photoBytes(front)?.let { data(ContactsContract.CommonDataKinds.Photo.CONTENT_ITEM_TYPE, ContactsContract.CommonDataKinds.Photo.PHOTO to it) }
         return runCatching { ctx.contentResolver.applyBatch(ContactsContract.AUTHORITY, ops) }.isSuccess
     }
 }

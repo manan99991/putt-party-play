@@ -165,7 +165,7 @@ struct AccidentKitView: View {
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
             HStack(spacing: 8) {
                 Button { shot = .scene } label: { Label(L("Take a photo"), systemImage: "camera.fill").frame(maxWidth: .infinity) }.secondaryButton()
-                PhotosPicker(selection: $scenePicks, maxSelectionCount: 100, matching: .images) { Label(L("From Photos"), systemImage: "photo.on.rectangle").frame(maxWidth: .infinity) }.secondaryButton()
+                TenzyPhotosPicker(selection: $scenePicks, maxSelectionCount: 100, matching: .images) { Label(L("From Photos"), systemImage: "photo.on.rectangle").frame(maxWidth: .infinity) }.secondaryButton()
             }
             if !report.photos.isEmpty {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 72), spacing: 6)], spacing: 6) {

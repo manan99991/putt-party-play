@@ -28,6 +28,8 @@ object TermsExplainer {
             "You can say no to part of this, usually by a deadline. Look for how in the terms.", false),
         r("autorenew", """\bauto(matic(ally)?)?[- ]?renew|\brenews? automatically\b|\brecurring (charge|payment|billing)s?\b""", "It renews and charges you automatically",
             "You'll keep paying until you cancel. Set a reminder before the renewal date if you might not want it.", true),
+        r("price", """\b(change|increase|raise|adjust|modify)\b[^.]{0,50}\b(prices?|pricing|subscription (fee|price|cost)|fees)\b|\b(prices?|pricing|subscription fees?)\b[^.]{0,40}\b(may|can|will|could)\b[^.]{0,20}\b(change|increase|go up|rise)""", "They can raise the price",
+            "What you pay can go up later. Watch for their notice, and cancel before the new price starts if it's too much.", true),
         r("fees", """\b(fee|fees|surcharge|penalty|late charge)\b""", "There are fees",
             "Some actions cost money. Check which ones apply to how you use it.", true),
         r("nofund", """\bnon-?refundable\b|\bno refunds?\b|\brefunds? (are|will) not\b""", "No refunds",
@@ -86,6 +88,8 @@ object TermsExplainer {
             out += Flag(r.id, r.title, r.meaning, r.watch, s.take(320), if (r.id == "optout" || r.id == "cancel") days(s) else null)
         }
         if (out.any { it.id == "continueuse" }) out.removeAll { it.id == "changeanytime" }
+        // "We may change our fees" is one thing, not two.
+        out.firstOrNull { it.id == "price" }?.let { p -> out.removeAll { it.id == "fees" && it.quote == p.quote } }
         return out.sortedBy { if (it.watch) 0 else 1 }
     }
 
@@ -104,7 +108,7 @@ object TermsExplainer {
     /** The company the text is about: a name ending in LLC/Inc./Ltd…, else the "Your X account" name. */
     fun company(text: String): String? {
         Regex("""\b([A-Z][\w&.'-]*(?: [A-Z][\w&.'-]*){0,4}) (LLC|L\.L\.C\.|Inc\.?|Ltd\.?|Limited|Corp\.?|Corporation|GmbH|PLC|N\.A\.)""").find(text)?.let { return it.value.trim() }
-        Regex("""(?i)\byour ([A-Z][\w+]*(?: [A-Z][\w+]*){0,2}) (account|subscription|card|membership)\b""").find(text)?.let { m ->
+        Regex("""\b[Yy]our ([A-Z][\w+]*(?: [A-Z][\w+]*){0,2}) (account|subscription|card|membership)\b""").find(text)?.let { m ->
             val words = m.value.split(" ").drop(1).dropLast(1)
             if (words.isNotEmpty()) return words.joinToString(" ")
         }
@@ -140,6 +144,7 @@ object TermsExplainer {
     data class Explanation(
         val company: String?, val whatItIs: String, val agreeing: List<String>, val forYou: List<String>, val actions: List<String>,
         val flags: List<Flag>, val byAI: Boolean, val noticeOnly: Boolean, val changed: Pair<Int, Int>?,
+        /** The phone's AI was given the parts that matter most, not every word. */ val chosen: Boolean = false,
     )
 
     private const val INSTRUCTIONS = "You explain terms of service, privacy policies, account agreements and \"we've updated our terms\" emails to ordinary people. " +
@@ -187,19 +192,23 @@ object TermsExplainer {
             (if (clues.isEmpty()) "" else "Important clauses found:\n$clues\n\n") + "Text:\n" + excerpt(source, 4_000) + "\n\n" + FORMAT
         val lang = Locale.getDefault().getDisplayLanguage(Locale.ENGLISH).ifEmpty { "English" }
         val ai = OnDeviceAI.ask("$INSTRUCTIONS Write your answer in $lang.", prompt, 30_000)?.let { parse(it) }
-        if (ai != null) return Explanation(who, ai.first, ai.second[0], ai.second[1], ai.second[2], flags, true, notice, changed)
-        return fallback(flags, notice, who, changed, tr)
+        if (ai != null) return Explanation(who, ai.first, ai.second[0], ai.second[1], ai.second[2], flags, true, notice, changed, chosen = source.length > 4_000)
+        return fallback(flags, notice, who, changed, legal(text), tr)
     }
 
+    /** Words that terms, policies and contracts are made of. */
+    fun legal(text: String): Boolean = Regex("""(?i)\b(terms|agreement|policy|policies|contract|conditions|hereby|herein|liab(?:le|ility)|arbitration|subscription|auto-?renew\w*|governing law|licen[sc]e|consent|you agree)\b""").findAll(text).map { it.value.lowercase() }.toSet().size >= 2
+
     /** Without a model: the same cards, from the clauses the rules found. */
-    fun fallback(flags: List<Flag>, notice: Boolean, company: String?, changed: Pair<Int, Int>?, tr: (String) -> String): Explanation {
+    fun fallback(flags: List<Flag>, notice: Boolean, company: String?, changed: Pair<Int, Int>?, legal: Boolean = true, tr: (String) -> String): Explanation {
         val lead = company?.let { "$it: " } ?: ""
         val what = lead + tr(when {
             notice -> "A reminder about the terms and policies. This email doesn't say what's in them or what changed; that's behind the link in the email."
+            flags.isEmpty() && !legal -> "This doesn't read like terms or a contract, and nothing in it looks like a clause to worry about."
             flags.isEmpty() -> "Terms from a company. Tenzy didn't find any of the clauses people most often regret, but read anything about money closely."
             else -> "Terms from a company. Here are the parts that matter most, in plain words."
         })
-        val agreeing = flags.take(6).map { tr(it.title) }
+        val agreeing = flags.take(8).map { tr(it.title) }
         var forYou = flags.filter { it.watch }.take(4).map { tr(it.meaning) }
         if (forYou.isEmpty() && notice) forYou = listOf(tr("You agree to the terms by keeping on using the service, even if you never open them."))
         val actions = ArrayList<String>()

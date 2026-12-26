@@ -1,0 +1,3084 @@
+{
+"AccidentKit.swift:Driver": {
+"custom": false,
+"fields": {
+"address": {
+"default": true,
+"let": false,
+"type": ""
+},
+"birth": {
+"default": true,
+"let": false,
+"type": ""
+},
+"car": {
+"default": true,
+"let": false,
+"type": ""
+},
+"damage": {
+"default": false,
+"let": false,
+"type": "Set<Spot>?"
+},
+"insurer": {
+"default": true,
+"let": false,
+"type": ""
+},
+"licence": {
+"default": true,
+"let": false,
+"type": ""
+},
+"name": {
+"default": true,
+"let": false,
+"type": ""
+},
+"phone": {
+"default": true,
+"let": false,
+"type": ""
+},
+"plate": {
+"default": true,
+"let": false,
+"type": ""
+},
+"policy": {
+"default": true,
+"let": false,
+"type": ""
+},
+"state": {
+"default": true,
+"let": false,
+"type": ""
+}
+}
+},
+"AccidentKit.swift:Saved": {
+"custom": false,
+"fields": {
+"when": {
+"default": false,
+"let": false,
+"type": "Date; var place: String; var mine, other: AccidentKit.Driver; var witness, notes: String; var injuries: Bool; var police: String; var photos: [String]; var others: [AccidentKit.Driver]?; var sketch: Bool? }"
+}
+}
+},
+"AppBin.swift:Entry": {
+"custom": false,
+"fields": {
+"date": {
+"default": false,
+"let": false,
+"type": "Date"
+},
+"files": {
+"default": true,
+"let": false,
+"type": "[String: String]"
+},
+"id": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"kind": {
+"default": false,
+"let": false,
+"type": "Kind"
+},
+"title": {
+"default": false,
+"let": false,
+"type": "String"
+}
+}
+},
+"AppBin.swift:SheetCopy": {
+"custom": false,
+"fields": {
+"file": {
+"default": false,
+"let": false,
+"type": "String; var text: String }"
+}
+}
+},
+"AutoPark.swift:Row": {
+"custom": false,
+"fields": {}
+},
+"BuilderHistory.swift:HistoryItem": {
+"custom": false,
+"fields": {
+"files": {
+"default": true,
+"let": false,
+"type": "[String]"
+},
+"id": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"text": {
+"default": false,
+"let": false,
+"type": "String?"
+},
+"tooBig": {
+"default": false,
+"let": false,
+"type": "Bool?"
+},
+"tool": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"when": {
+"default": false,
+"let": false,
+"type": "Date"
+}
+}
+},
+"BusinessBooks.swift:Item": {
+"custom": false,
+"fields": {
+"group": {
+"default": true,
+"let": false,
+"type": "String?"
+},
+"id": {
+"default": true,
+"let": false,
+"type": ""
+},
+"name": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"price": {
+"default": false,
+"let": false,
+"type": "Double"
+},
+"unit": {
+"default": true,
+"let": false,
+"type": "String"
+}
+}
+},
+"BusinessBooks.swift:Trip": {
+"custom": false,
+"fields": {
+"date": {
+"default": false,
+"let": false,
+"type": "Date"
+},
+"from": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"id": {
+"default": true,
+"let": false,
+"type": ""
+},
+"km": {
+"default": false,
+"let": false,
+"type": "Double?"
+},
+"miles": {
+"default": false,
+"let": false,
+"type": "Double"
+},
+"purpose": {
+"default": true,
+"let": false,
+"type": "Purpose"
+},
+"roundTrip": {
+"default": true,
+"let": false,
+"type": "Bool"
+},
+"to": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"why": {
+"default": false,
+"let": false,
+"type": "String"
+}
+}
+},
+"CelebrateDraft.swift:CelebrateDraft": {
+"custom": false,
+"fields": {
+"captionText": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"exporting": {
+"default": false,
+"let": false,
+"type": "Bool"
+},
+"recipe": {
+"default": false,
+"let": false,
+"type": "VideoFX.Recipe"
+},
+"showWords": {
+"default": false,
+"let": false,
+"type": "Bool"
+},
+"sourceFile": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"themeID": {
+"default": false,
+"let": false,
+"type": "String"
+}
+}
+},
+"ChainRunner.swift:Chain": {
+"custom": false,
+"fields": {
+"blurb": {
+"default": false,
+"let": false,
+"type": "String?"
+},
+"collage": {
+"default": false,
+"let": false,
+"type": "Bool?"
+},
+"combine": {
+"default": false,
+"let": false,
+"type": "Bool?"
+},
+"fileName": {
+"default": false,
+"let": false,
+"type": "String?"
+},
+"finish": {
+"default": false,
+"let": false,
+"type": "ChainFinish?"
+},
+"flipbook": {
+"default": false,
+"let": false,
+"type": "Bool?"
+},
+"gif": {
+"default": false,
+"let": false,
+"type": "Bool?"
+},
+"id": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"name": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"onePage": {
+"default": false,
+"let": false,
+"type": "Bool?"
+},
+"schedule": {
+"default": false,
+"let": false,
+"type": "ChainSchedule?"
+},
+"steps": {
+"default": false,
+"let": false,
+"type": "[ChainStep]"
+},
+"versus": {
+"default": false,
+"let": false,
+"type": "Bool?"
+},
+"watch": {
+"default": false,
+"let": false,
+"type": "NumberWatch?"
+}
+}
+},
+"ChainRunner.swift:ChainFinish": {
+"custom": true,
+"fields": {
+"kind": {
+"default": true,
+"let": false,
+"type": "Kind"
+},
+"to": {
+"default": true,
+"let": false,
+"type": "String"
+}
+}
+},
+"ChainRunner.swift:ChainSchedule": {
+"custom": true,
+"fields": {
+"days": {
+"default": true,
+"let": false,
+"type": "[Int]"
+},
+"hour": {
+"default": true,
+"let": false,
+"type": "Int"
+},
+"minute": {
+"default": true,
+"let": false,
+"type": "Int"
+}
+}
+},
+"ChainRunner.swift:ChainStep": {
+"custom": false,
+"fields": {
+"block": {
+"default": false,
+"let": false,
+"type": "Block"
+},
+"each": {
+"default": true,
+"let": false,
+"type": "Bool?"
+},
+"only": {
+"default": true,
+"let": false,
+"type": "StepRule?"
+},
+"settings": {
+"default": true,
+"let": false,
+"type": "[String: String]"
+}
+}
+},
+"ChainRunner.swift:StepRule": {
+"custom": false,
+"fields": {
+"not": {
+"default": true,
+"let": false,
+"type": "Bool?"
+},
+"test": {
+"default": false,
+"let": false,
+"type": "Test"
+},
+"value": {
+"default": true,
+"let": false,
+"type": "String"
+}
+}
+},
+"ContactDelete.swift:Gone": {
+"custom": false,
+"fields": {
+"accounts": {
+"default": false,
+"let": false,
+"type": "[String]"
+},
+"at": {
+"default": true,
+"let": false,
+"type": "Date"
+},
+"emails": {
+"default": false,
+"let": false,
+"type": "[String]"
+},
+"name": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"phones": {
+"default": false,
+"let": false,
+"type": "[String]"
+},
+"redeleted": {
+"default": true,
+"let": false,
+"type": ""
+}
+}
+},
+"DayDiary.swift:Day": {
+"custom": false,
+"fields": {
+"did": {
+"default": false,
+"let": false,
+"type": "[String]?"
+},
+"key": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"level": {
+"default": false,
+"let": false,
+"type": "Int?"
+},
+"mood": {
+"default": false,
+"let": false,
+"type": "Mood"
+},
+"notes": {
+"default": true,
+"let": false,
+"type": "[Note]"
+},
+"updated": {
+"default": false,
+"let": false,
+"type": "Date"
+}
+}
+},
+"DayDiary.swift:Note": {
+"custom": false,
+"fields": {
+"at": {
+"default": false,
+"let": false,
+"type": "Date"
+},
+"audio": {
+"default": false,
+"let": false,
+"type": "String?"
+},
+"id": {
+"default": true,
+"let": false,
+"type": ""
+},
+"mood": {
+"default": false,
+"let": false,
+"type": "Mood"
+},
+"seconds": {
+"default": true,
+"let": false,
+"type": "Double"
+},
+"transcript": {
+"default": false,
+"let": false,
+"type": "String?"
+}
+}
+},
+"DetailsAsk.swift:Ask": {
+"custom": false,
+"fields": {
+"v": {
+"default": true,
+"let": false,
+"type": ""
+}
+}
+},
+"DetailsAsk.swift:Reply": {
+"custom": false,
+"fields": {
+"company": {
+"default": false,
+"let": false,
+"type": "String?; var title: String?; var note: String?"
+},
+"name": {
+"default": false,
+"let": false,
+"type": "String?; var birthday: String?; var phone: String?; var email: String?; var address: String?"
+},
+"v": {
+"default": false,
+"let": false,
+"type": "Int?; var id: String?; var k: String?"
+}
+}
+},
+"DetailsAsk.swift:Sent": {
+"custom": false,
+"fields": {
+"id": {
+"default": true,
+"let": false,
+"type": "String; var to: String; var at: Date; var answered"
+}
+}
+},
+"DriveStore.swift:Drive": {
+"custom": false,
+"fields": {
+"end": {
+"default": false,
+"let": false,
+"type": "Date"
+},
+"fromLat": {
+"default": false,
+"let": false,
+"type": "Double"
+},
+"fromLng": {
+"default": false,
+"let": false,
+"type": "Double"
+},
+"id": {
+"default": true,
+"let": false,
+"type": ""
+},
+"metres": {
+"default": false,
+"let": false,
+"type": "Double"
+},
+"reviewed": {
+"default": true,
+"let": false,
+"type": ""
+},
+"start": {
+"default": false,
+"let": false,
+"type": "Date"
+},
+"toLat": {
+"default": false,
+"let": false,
+"type": "Double"
+},
+"toLng": {
+"default": false,
+"let": false,
+"type": "Double"
+}
+}
+},
+"FixIt.swift:Answer": {
+"custom": false,
+"fields": {
+"guessed": {
+"default": true,
+"let": false,
+"type": ""
+},
+"icon": {
+"default": true,
+"let": false,
+"type": "String"
+},
+"id": {
+"default": false,
+"let": true,
+"type": "String"
+},
+"meaning": {
+"default": false,
+"let": true,
+"type": "String"
+},
+"steps": {
+"default": false,
+"let": true,
+"type": "[String]"
+},
+"title": {
+"default": false,
+"let": true,
+"type": "String"
+},
+"urgency": {
+"default": false,
+"let": true,
+"type": "Urgency"
+}
+}
+},
+"FixKept.swift:Item": {
+"custom": false,
+"fields": {}
+},
+"HomeInventory.swift:Item": {
+"custom": false,
+"fields": {
+"added": {
+"default": true,
+"let": false,
+"type": ""
+},
+"id": {
+"default": true,
+"let": false,
+"type": ""
+},
+"name": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"photo": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"room": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"serial": {
+"default": true,
+"let": false,
+"type": ""
+},
+"value": {
+"default": false,
+"let": false,
+"type": "Double?"
+}
+}
+},
+"InvoiceEngine.swift:Doc": {
+"custom": false,
+"fields": {
+"currency": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"date": {
+"default": false,
+"let": false,
+"type": "Date"
+},
+"discount": {
+"default": false,
+"let": false,
+"type": "Double?"
+},
+"due": {
+"default": false,
+"let": false,
+"type": "Date?"
+},
+"from": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"id": {
+"default": true,
+"let": false,
+"type": ""
+},
+"kind": {
+"default": false,
+"let": false,
+"type": "Kind"
+},
+"lines": {
+"default": false,
+"let": false,
+"type": "[Line]"
+},
+"notes": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"number": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"paid": {
+"default": true,
+"let": false,
+"type": "Bool"
+},
+"taxPercent": {
+"default": false,
+"let": false,
+"type": "Double"
+},
+"to": {
+"default": false,
+"let": false,
+"type": "String"
+}
+}
+},
+"InvoiceEngine.swift:Line": {
+"custom": false,
+"fields": {
+"id": {
+"default": true,
+"let": false,
+"type": ""
+},
+"price": {
+"default": false,
+"let": false,
+"type": "Double"
+},
+"qty": {
+"default": false,
+"let": false,
+"type": "Double"
+},
+"what": {
+"default": false,
+"let": false,
+"type": "String"
+}
+}
+},
+"InvoiceView.swift:Draft": {
+"custom": false,
+"fields": {
+"id": {
+"default": true,
+"let": false,
+"type": ""
+}
+}
+},
+"InvoiceView.swift:Kept": {
+"custom": false,
+"fields": {
+"quote": {
+"default": true,
+"let": false,
+"type": ""
+}
+}
+},
+"MedReminders.swift:DoseLog": {
+"custom": false,
+"fields": {
+"id": {
+"default": true,
+"let": false,
+"type": ""
+},
+"medID": {
+"default": false,
+"let": false,
+"type": "UUID"
+},
+"scheduled": {
+"default": false,
+"let": false,
+"type": "Date"
+},
+"skipped": {
+"default": false,
+"let": false,
+"type": "Bool?"
+},
+"taken": {
+"default": false,
+"let": false,
+"type": "Date?"
+}
+}
+},
+"MedReminders.swift:Med": {
+"custom": false,
+"fields": {
+"added": {
+"default": false,
+"let": false,
+"type": "Date?"
+},
+"dose": {
+"default": true,
+"let": false,
+"type": "String"
+},
+"end": {
+"default": false,
+"let": false,
+"type": "Date?"
+},
+"everyHours": {
+"default": true,
+"let": false,
+"type": "Int"
+},
+"firstHour": {
+"default": true,
+"let": false,
+"type": "Int"
+},
+"followUp": {
+"default": false,
+"let": false,
+"type": "Date?"
+},
+"followUpNote": {
+"default": true,
+"let": false,
+"type": "String"
+},
+"gapHours": {
+"default": false,
+"let": false,
+"type": "Int?"
+},
+"id": {
+"default": true,
+"let": false,
+"type": ""
+},
+"lastHour": {
+"default": true,
+"let": false,
+"type": "Int"
+},
+"maxADay": {
+"default": false,
+"let": false,
+"type": "Int?"
+},
+"name": {
+"default": true,
+"let": false,
+"type": "String"
+},
+"note": {
+"default": true,
+"let": false,
+"type": "String"
+},
+"pattern": {
+"default": true,
+"let": false,
+"type": "Pattern"
+},
+"paused": {
+"default": true,
+"let": false,
+"type": ""
+},
+"perDose": {
+"default": false,
+"let": false,
+"type": "Int?"
+},
+"refillAt": {
+"default": false,
+"let": false,
+"type": "Int?"
+},
+"start": {
+"default": true,
+"let": false,
+"type": "Date"
+},
+"supply": {
+"default": false,
+"let": false,
+"type": "Int?"
+},
+"times": {
+"default": true,
+"let": false,
+"type": "[TimeOfDay]"
+},
+"weekdays": {
+"default": true,
+"let": false,
+"type": "Set<Int>"
+}
+}
+},
+"MedReminders.swift:Saved": {
+"custom": false,
+"fields": {
+"meds": {
+"default": false,
+"let": false,
+"type": "[Med]; var log: [DoseLog] }"
+}
+}
+},
+"MedReminders.swift:TimeOfDay": {
+"custom": false,
+"fields": {
+"hour": {
+"default": false,
+"let": false,
+"type": "Int"
+},
+"minute": {
+"default": false,
+"let": false,
+"type": "Int"
+}
+}
+},
+"MemoryEngine.swift:Entry": {
+"custom": false,
+"fields": {
+"colors": {
+"default": true,
+"let": false,
+"type": "[String]?"
+},
+"date": {
+"default": false,
+"let": true,
+"type": "Date"
+},
+"id": {
+"default": false,
+"let": true,
+"type": "String"
+},
+"isScreenshot": {
+"default": true,
+"let": false,
+"type": "Bool?"
+},
+"isVideo": {
+"default": true,
+"let": false,
+"type": "Bool?"
+},
+"labels": {
+"default": true,
+"let": false,
+"type": "[String]?"
+},
+"modified": {
+"default": false,
+"let": false,
+"type": "Date"
+},
+"readOK": {
+"default": true,
+"let": false,
+"type": "Bool?"
+},
+"text": {
+"default": false,
+"let": true,
+"type": "String"
+}
+}
+},
+"MyDetails.swift:MyDetails": {
+"custom": false,
+"fields": {
+"first": {
+"default": true,
+"let": false,
+"type": ""
+}
+}
+},
+"NextUp.swift:Item": {
+"custom": false,
+"fields": {
+"at": {
+"default": true,
+"let": false,
+"type": "Date?"
+},
+"every": {
+"default": true,
+"let": false,
+"type": "DateComponents?"
+},
+"icon": {
+"default": true,
+"let": false,
+"type": ""
+},
+"id": {
+"default": false,
+"let": true,
+"type": "String"
+},
+"link": {
+"default": true,
+"let": false,
+"type": ""
+},
+"title": {
+"default": false,
+"let": false,
+"type": "String"
+}
+}
+},
+"NextUp.swift:NextUp": {
+"custom": false,
+"fields": {
+"heading": {
+"default": true,
+"let": false,
+"type": ""
+},
+"items": {
+"default": true,
+"let": false,
+"type": "[Item]"
+}
+}
+},
+"NightSounds.swift:OwnMix": {
+"custom": false,
+"fields": {
+"id": {
+"default": true,
+"let": false,
+"type": ""
+}
+}
+},
+"NoteSound.swift:NoteLine": {
+"custom": false,
+"fields": {
+"at": {
+"default": false,
+"let": false,
+"type": "Double?"
+},
+"text": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"who": {
+"default": false,
+"let": false,
+"type": "String?"
+}
+}
+},
+"NumberWatch.swift:NumberWatch": {
+"custom": false,
+"fields": {
+"condition": {
+"default": true,
+"let": false,
+"type": "Condition"
+},
+"near": {
+"default": true,
+"let": false,
+"type": "String"
+},
+"value": {
+"default": true,
+"let": false,
+"type": "Double"
+}
+}
+},
+"NumberWatch.swift:WatchMemory": {
+"custom": false,
+"fields": {
+"armed": {
+"default": true,
+"let": false,
+"type": ""
+},
+"fired": {
+"default": false,
+"let": false,
+"type": "Date?"
+},
+"last": {
+"default": false,
+"let": false,
+"type": "Double?"
+}
+}
+},
+"PageFlatten.swift:Quad": {
+"custom": false,
+"fields": {}
+},
+"PhotoCleaner.swift:DupHashIndex": {
+"custom": false,
+"fields": {}
+},
+"PhotoCleaner.swift:Entry": {
+"custom": false,
+"fields": {
+"m": {
+"default": false,
+"let": false,
+"type": "Double; var h: UInt64; var v: UInt64 }"
+}
+}
+},
+"PhotoFinder.swift:Seen": {
+"custom": false,
+"fields": {
+"checked": {
+"default": false,
+"let": false,
+"type": "Bool?"
+},
+"codes": {
+"default": false,
+"let": false,
+"type": "Int"
+},
+"faces": {
+"default": false,
+"let": false,
+"type": "Int"
+},
+"labels": {
+"default": false,
+"let": false,
+"type": "[String]"
+},
+"modified": {
+"default": false,
+"let": false,
+"type": "Double"
+},
+"screenshot": {
+"default": false,
+"let": false,
+"type": "Bool"
+},
+"text": {
+"default": false,
+"let": false,
+"type": "String"
+}
+}
+},
+"PhotoTranslate.swift:Item": {
+"custom": false,
+"fields": {
+"id": {
+"default": true,
+"let": false,
+"type": ""
+}
+}
+},
+"PlannerStore.swift:Entry": {
+"custom": false,
+"fields": {
+"added": {
+"default": true,
+"let": false,
+"type": ""
+},
+"dayOfMonth": {
+"default": false,
+"let": false,
+"type": "Int?"
+},
+"done": {
+"default": true,
+"let": false,
+"type": ""
+},
+"due": {
+"default": false,
+"let": false,
+"type": "Date?"
+},
+"hasTime": {
+"default": true,
+"let": false,
+"type": ""
+},
+"id": {
+"default": true,
+"let": false,
+"type": ""
+},
+"isEvent": {
+"default": true,
+"let": false,
+"type": ""
+},
+"list": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"person": {
+"default": false,
+"let": false,
+"type": "String?"
+},
+"place": {
+"default": true,
+"let": false,
+"type": ""
+},
+"reminds": {
+"default": false,
+"let": false,
+"type": "Bool?"
+},
+"repeats": {
+"default": false,
+"let": false,
+"type": "Repeats?"
+},
+"source": {
+"default": true,
+"let": false,
+"type": ""
+},
+"text": {
+"default": false,
+"let": false,
+"type": "String"
+}
+}
+},
+"PriceMath.swift:CartLine": {
+"custom": false,
+"fields": {
+"id": {
+"default": true,
+"let": false,
+"type": ""
+}
+}
+},
+"PriceWatch.swift:PageWatch": {
+"custom": false,
+"fields": {
+"etag": {
+"default": false,
+"let": false,
+"type": "String?"
+},
+"id": {
+"default": true,
+"let": false,
+"type": ""
+},
+"lastChecked": {
+"default": false,
+"let": false,
+"type": "Date?"
+},
+"lastValue": {
+"default": false,
+"let": false,
+"type": "Double?"
+},
+"memory": {
+"default": true,
+"let": false,
+"type": ""
+},
+"name": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"problem": {
+"default": false,
+"let": false,
+"type": "String?"
+},
+"url": {
+"default": false,
+"let": false,
+"type": "URL"
+},
+"watch": {
+"default": true,
+"let": false,
+"type": ""
+}
+}
+},
+"ReadingPlace.swift:ReadingPlace": {
+"custom": false,
+"fields": {
+"text": {
+"default": false,
+"let": false,
+"type": "String, sentence: Int, of: Int, date: Date"
+}
+}
+},
+"ReadyForYou.swift:Item": {
+"custom": false,
+"fields": {
+"id": {
+"default": false,
+"let": true,
+"type": "String"
+},
+"kind": {
+"default": false,
+"let": true,
+"type": "Kind"
+},
+"taken": {
+"default": false,
+"let": true,
+"type": "Date"
+}
+}
+},
+"ReceiptVault.swift:Receipt": {
+"custom": false,
+"fields": {
+"addedAt": {
+"default": true,
+"let": false,
+"type": ""
+},
+"id": {
+"default": true,
+"let": false,
+"type": ""
+},
+"imageFile": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"items": {
+"default": true,
+"let": false,
+"type": "[String]"
+},
+"note": {
+"default": true,
+"let": false,
+"type": "String"
+},
+"purchaseDate": {
+"default": false,
+"let": false,
+"type": "Date?"
+},
+"rawText": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"returnDays": {
+"default": true,
+"let": false,
+"type": "Int?"
+},
+"store": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"total": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"warrantyMonths": {
+"default": false,
+"let": false,
+"type": "Int?"
+}
+}
+},
+"RecentFiles.swift:Item": {
+"custom": false,
+"fields": {
+"id": {
+"default": true,
+"let": false,
+"type": ""
+}
+}
+},
+"Reframe.swift:StudioLook": {
+"custom": false,
+"fields": {
+"id": {
+"default": true,
+"let": false,
+"type": ""
+}
+}
+},
+"ReminderMakerView.swift:OwnReminder": {
+"custom": false,
+"fields": {
+"id": {
+"default": true,
+"let": false,
+"type": ""
+},
+"once": {
+"default": true,
+"let": false,
+"type": ""
+},
+"onceAt": {
+"default": false,
+"let": false,
+"type": "Date?"
+},
+"opens": {
+"default": false,
+"let": false,
+"type": "String?"
+},
+"schedule": {
+"default": true,
+"let": false,
+"type": ""
+},
+"text": {
+"default": false,
+"let": false,
+"type": "String"
+}
+}
+},
+"RestView.swift:Event": {
+"custom": false,
+"fields": {
+"id": {
+"default": true,
+"let": false,
+"type": ""
+},
+"what": {
+"default": false,
+"let": false,
+"type": "String?"
+}
+}
+},
+"RoomMath.swift:Saved": {
+"custom": false,
+"fields": {
+"date": {
+"default": true,
+"let": false,
+"type": ""
+},
+"id": {
+"default": true,
+"let": false,
+"type": ""
+},
+"name": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"photo": {
+"default": false,
+"let": false,
+"type": "String?"
+},
+"value": {
+"default": false,
+"let": false,
+"type": "String"
+}
+}
+},
+"ScanDraft.swift:Kept": {
+"custom": false,
+"fields": {
+"saved": {
+"default": false,
+"let": false,
+"type": "Date; var sheets: [Sheet] }"
+}
+}
+},
+"ScanDraft.swift:Mark": {
+"custom": false,
+"fields": {
+"text": {
+"default": false,
+"let": false,
+"type": "String?; var picture: String?; var x, y, width: CGFloat }"
+}
+}
+},
+"ScanDraft.swift:Sheet": {
+"custom": false,
+"fields": {
+"id": {
+"default": false,
+"let": false,
+"type": "String; var rotation: Int; var filter: Int"
+},
+"ink": {
+"default": true,
+"let": false,
+"type": "Data?; var inkWidth: CGFloat"
+},
+"photo": {
+"default": true,
+"let": false,
+"type": ""
+}
+}
+},
+"SharedStores.swift:Clip": {
+"custom": false,
+"fields": {
+"createdAt": {
+"default": true,
+"let": false,
+"type": ""
+},
+"id": {
+"default": true,
+"let": false,
+"type": ""
+},
+"pinned": {
+"default": true,
+"let": false,
+"type": ""
+},
+"text": {
+"default": false,
+"let": false,
+"type": "String"
+}
+}
+},
+"SharedStores.swift:Snippet": {
+"custom": false,
+"fields": {
+"createdAt": {
+"default": true,
+"let": false,
+"type": ""
+},
+"id": {
+"default": true,
+"let": false,
+"type": ""
+},
+"text": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"title": {
+"default": false,
+"let": false,
+"type": "String"
+}
+}
+},
+"ShotFinder.swift:Seen": {
+"custom": false,
+"fields": {
+"m": {
+"default": false,
+"let": false,
+"type": "Double; var s: Double?; var g: Data }"
+}
+}
+},
+"SmartAlerts.swift:Rule": {
+"custom": false,
+"fields": {
+"kind": {
+"default": false,
+"let": false,
+"type": "SmartAlerts.Kind"
+},
+"lastChecked": {
+"default": false,
+"let": false,
+"type": "Date?"
+},
+"lastFired": {
+"default": false,
+"let": false,
+"type": "Date?"
+},
+"lastValue": {
+"default": false,
+"let": false,
+"type": "Double?"
+},
+"limit": {
+"default": false,
+"let": false,
+"type": "Double"
+},
+"on": {
+"default": true,
+"let": false,
+"type": ""
+}
+}
+},
+"SmartCards.swift:Entry": {
+"custom": false,
+"fields": {
+"already": {
+"default": false,
+"let": false,
+"type": "String?"
+},
+"id": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"name": {
+"default": true,
+"let": false,
+"type": ""
+},
+"phones": {
+"default": true,
+"let": false,
+"type": "[String]"
+},
+"taken": {
+"default": false,
+"let": false,
+"type": "Date"
+},
+"website": {
+"default": true,
+"let": false,
+"type": ""
+}
+}
+},
+"SmartCollage.swift:Result": {
+"custom": false,
+"fields": {
+"count": {
+"default": false,
+"let": false,
+"type": "Int"
+},
+"file": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"id": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"ids": {
+"default": false,
+"let": false,
+"type": "[String]"
+},
+"layout": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"saved": {
+"default": true,
+"let": false,
+"type": ""
+}
+}
+},
+"SmartContacts.swift:Person": {
+"custom": false,
+"fields": {
+"card": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"emails": {
+"default": false,
+"let": false,
+"type": "[String]"
+},
+"name": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"phones": {
+"default": false,
+"let": false,
+"type": "[String]"
+}
+}
+},
+"SmartContacts.swift:Report": {
+"custom": false,
+"fields": {
+"added": {
+"default": false,
+"let": false,
+"type": "[String]"
+},
+"at": {
+"default": false,
+"let": false,
+"type": "Date"
+},
+"file": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"gone": {
+"default": false,
+"let": false,
+"type": "[Person]"
+},
+"restored": {
+"default": true,
+"let": false,
+"type": "[String]"
+},
+"total": {
+"default": false,
+"let": false,
+"type": "Int"
+}
+}
+},
+"SmartPapers.swift:Entry": {
+"custom": false,
+"fields": {
+"file": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"id": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"pages": {
+"default": false,
+"let": false,
+"type": "[String]"
+},
+"saved": {
+"default": true,
+"let": false,
+"type": ""
+},
+"taken": {
+"default": false,
+"let": false,
+"type": "Date"
+},
+"title": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"words": {
+"default": true,
+"let": false,
+"type": ""
+}
+}
+},
+"SmartPosts.swift:Result": {
+"custom": false,
+"fields": {
+"created": {
+"default": false,
+"let": false,
+"type": "Date?"
+},
+"file": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"id": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"look": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"saved": {
+"default": true,
+"let": false,
+"type": ""
+},
+"savedID": {
+"default": false,
+"let": false,
+"type": "String?"
+},
+"seconds": {
+"default": false,
+"let": false,
+"type": "Double"
+},
+"size": {
+"default": false,
+"let": false,
+"type": "[Int]?"
+}
+}
+},
+"SmartReceipts.swift:Dealt": {
+"custom": false,
+"fields": {
+"ids": {
+"default": true,
+"let": false,
+"type": "[String]"
+}
+}
+},
+"SmartReceipts.swift:Entry": {
+"custom": false,
+"fields": {
+"amounts": {
+"default": false,
+"let": false,
+"type": "[Double]"
+},
+"block": {
+"default": false,
+"let": false,
+"type": "String?"
+},
+"category": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"confirmed": {
+"default": true,
+"let": false,
+"type": ""
+},
+"currency": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"date": {
+"default": false,
+"let": false,
+"type": "Date?"
+},
+"dated": {
+"default": true,
+"let": false,
+"type": "Bool?"
+},
+"from": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"id": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"keep": {
+"default": true,
+"let": false,
+"type": "Bool?"
+},
+"lines": {
+"default": false,
+"let": false,
+"type": "[String]"
+},
+"looks": {
+"default": true,
+"let": false,
+"type": "UInt64?"
+},
+"merchant": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"number": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"payment": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"returnDays": {
+"default": true,
+"let": false,
+"type": "Int?"
+},
+"saved": {
+"default": true,
+"let": false,
+"type": "Date?"
+},
+"subtotal": {
+"default": false,
+"let": false,
+"type": "Double?"
+},
+"taken": {
+"default": false,
+"let": false,
+"type": "Date"
+},
+"tax": {
+"default": false,
+"let": false,
+"type": "Double?"
+},
+"tip": {
+"default": false,
+"let": false,
+"type": "Double?"
+},
+"total": {
+"default": false,
+"let": false,
+"type": "Double?"
+},
+"unsure": {
+"default": false,
+"let": false,
+"type": "[String]"
+},
+"warrantyMonths": {
+"default": true,
+"let": false,
+"type": "Int?"
+}
+}
+},
+"SmartReceipts.swift:Kept": {
+"custom": false,
+"fields": {
+"reads": {
+"default": true,
+"let": false,
+"type": "[String: Read]"
+}
+}
+},
+"SmartReceipts.swift:Look": {
+"custom": false,
+"fields": {
+"looks": {
+"default": false,
+"let": false,
+"type": "UInt64; var total: Double? }"
+}
+}
+},
+"SmartReceipts.swift:Read": {
+"custom": false,
+"fields": {
+"modified": {
+"default": true,
+"let": false,
+"type": "Double; var entry: Entry?; var more: [Entry]?"
+}
+}
+},
+"SmartRuns.swift:Plan": {
+"custom": false,
+"fields": {
+"auto": {
+"default": false,
+"let": false,
+"type": "Bool?"
+},
+"folderName": {
+"default": false,
+"let": false,
+"type": "String?"
+},
+"hour": {
+"default": true,
+"let": false,
+"type": ""
+},
+"look": {
+"default": false,
+"let": false,
+"type": "String?"
+},
+"minute": {
+"default": true,
+"let": false,
+"type": ""
+},
+"on": {
+"default": true,
+"let": false,
+"type": ""
+},
+"twice": {
+"default": true,
+"let": false,
+"type": ""
+},
+"weekday": {
+"default": false,
+"let": false,
+"type": "Int?"
+}
+}
+},
+"SmartTidy.swift:Group": {
+"custom": false,
+"fields": {
+"bytes": {
+"default": false,
+"let": false,
+"type": "Int64"
+},
+"id": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"ids": {
+"default": false,
+"let": false,
+"type": "[String]"
+},
+"kept": {
+"default": false,
+"let": false,
+"type": "Int"
+},
+"selected": {
+"default": true,
+"let": false,
+"type": ""
+},
+"unread": {
+"default": false,
+"let": false,
+"type": "[String]?"
+}
+}
+},
+"SmartVideos.swift:Result": {
+"custom": false,
+"fields": {
+"after": {
+"default": false,
+"let": false,
+"type": "Int"
+},
+"before": {
+"default": false,
+"let": false,
+"type": "Int"
+},
+"created": {
+"default": false,
+"let": false,
+"type": "Date?"
+},
+"file": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"id": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"saved": {
+"default": true,
+"let": false,
+"type": ""
+},
+"savedID": {
+"default": false,
+"let": false,
+"type": "String?"
+},
+"seconds": {
+"default": false,
+"let": false,
+"type": "Double"
+},
+"worstDB": {
+"default": false,
+"let": false,
+"type": "Double"
+}
+}
+},
+"SmartVoice.swift:Entry": {
+"custom": false,
+"fields": {
+"byAI": {
+"default": true,
+"let": false,
+"type": ""
+},
+"decisions": {
+"default": false,
+"let": false,
+"type": "[String]"
+},
+"done": {
+"default": true,
+"let": false,
+"type": ""
+},
+"headline": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"id": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"name": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"people": {
+"default": false,
+"let": false,
+"type": "[String]"
+},
+"points": {
+"default": false,
+"let": false,
+"type": "[String]"
+},
+"recorded": {
+"default": false,
+"let": false,
+"type": "Date"
+},
+"seconds": {
+"default": false,
+"let": false,
+"type": "Double"
+},
+"todos": {
+"default": false,
+"let": false,
+"type": "[Todo]"
+},
+"transcript": {
+"default": false,
+"let": false,
+"type": "[String]"
+}
+}
+},
+"SmartVoice.swift:Todo": {
+"custom": false,
+"fields": {
+"task": {
+"default": false,
+"let": false,
+"type": "String; var owner: String?; var due: String? }"
+}
+}
+},
+"SmartWeek.swift:Result": {
+"custom": false,
+"fields": {
+"clips": {
+"default": false,
+"let": false,
+"type": "Int"
+},
+"days": {
+"default": false,
+"let": false,
+"type": "Int"
+},
+"file": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"id": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"photos": {
+"default": false,
+"let": false,
+"type": "Int"
+},
+"saved": {
+"default": true,
+"let": false,
+"type": ""
+},
+"seconds": {
+"default": false,
+"let": false,
+"type": "Double"
+},
+"song": {
+"default": false,
+"let": false,
+"type": "String?"
+},
+"title": {
+"default": false,
+"let": false,
+"type": "String"
+}
+}
+},
+"SortedLetters.swift:Item": {
+"custom": false,
+"fields": {
+"added": {
+"default": true,
+"let": false,
+"type": ""
+},
+"alsoOnDay": {
+"default": false,
+"let": false,
+"type": "Bool?"
+},
+"amount": {
+"default": false,
+"let": false,
+"type": "String?"
+},
+"day": {
+"default": false,
+"let": false,
+"type": "Int?"
+},
+"done": {
+"default": true,
+"let": false,
+"type": ""
+},
+"due": {
+"default": false,
+"let": false,
+"type": "Date?"
+},
+"id": {
+"default": true,
+"let": false,
+"type": ""
+},
+"kind": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"page": {
+"default": false,
+"let": false,
+"type": "String?"
+},
+"remindDays": {
+"default": false,
+"let": false,
+"type": "Int?"
+},
+"remindHour": {
+"default": true,
+"let": false,
+"type": ""
+},
+"repeats": {
+"default": false,
+"let": false,
+"type": "Repeats?"
+},
+"series": {
+"default": false,
+"let": false,
+"type": "UUID?"
+},
+"summary": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"title": {
+"default": false,
+"let": false,
+"type": "String"
+}
+}
+},
+"SubExtras.swift:Saved": {
+"custom": false,
+"fields": {
+"subs": {
+"default": false,
+"let": false,
+"type": "[SubFinder.Sub]; var at: Date }"
+}
+}
+},
+"SubFinder.swift:Sub": {
+"custom": false,
+"fields": {
+"amount": {
+"default": false,
+"let": false,
+"type": "Double"
+},
+"byHand": {
+"default": false,
+"let": false,
+"type": "Bool?"
+},
+"cancelURL": {
+"default": false,
+"let": false,
+"type": "URL?"
+},
+"currency": {
+"default": false,
+"let": false,
+"type": "String?"
+},
+"every": {
+"default": false,
+"let": false,
+"type": "PayEvery?"
+},
+"known": {
+"default": false,
+"let": false,
+"type": "Bool"
+},
+"lastCharged": {
+"default": false,
+"let": false,
+"type": "Date?"
+},
+"name": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"times": {
+"default": false,
+"let": false,
+"type": "Int"
+},
+"was": {
+"default": false,
+"let": false,
+"type": "Double?"
+},
+"yearly": {
+"default": false,
+"let": false,
+"type": "Bool"
+}
+}
+},
+"ThinkBrain.swift:Answer": {
+"custom": false,
+"fields": {
+"caution": {
+"default": false,
+"let": false,
+"type": "String?"
+},
+"engine": {
+"default": true,
+"let": false,
+"type": "Engine"
+},
+"followUps": {
+"default": true,
+"let": false,
+"type": "[String]"
+},
+"headline": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"kind": {
+"default": false,
+"let": false,
+"type": "Kind"
+},
+"options": {
+"default": true,
+"let": false,
+"type": "[Option]"
+},
+"places": {
+"default": true,
+"let": false,
+"type": "[String]?"
+},
+"recommendation": {
+"default": true,
+"let": false,
+"type": "String"
+},
+"rewrite": {
+"default": true,
+"let": false,
+"type": "String"
+},
+"sections": {
+"default": true,
+"let": false,
+"type": "[Section]"
+},
+"steps": {
+"default": true,
+"let": false,
+"type": "[Step]"
+},
+"support": {
+"default": false,
+"let": false,
+"type": "Support?"
+},
+"tone": {
+"default": false,
+"let": false,
+"type": "String?"
+},
+"understood": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"variants": {
+"default": true,
+"let": false,
+"type": "[Variant]"
+}
+}
+},
+"ThinkBrain.swift:Option": {
+"custom": false,
+"fields": {
+"cons": {
+"default": false,
+"let": false,
+"type": "[Point]"
+},
+"name": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"pros": {
+"default": false,
+"let": false,
+"type": "[Point]"
+}
+}
+},
+"ThinkBrain.swift:Point": {
+"custom": false,
+"fields": {}
+},
+"ThinkBrain.swift:Saved": {
+"custom": false,
+"fields": {
+"id": {
+"default": false,
+"let": true,
+"type": "UUID; var date: Date; var turns: [ThinkBrain.Turn]"
+}
+}
+},
+"ThinkBrain.swift:Section": {
+"custom": false,
+"fields": {}
+},
+"ThinkBrain.swift:Step": {
+"custom": false,
+"fields": {}
+},
+"ThinkBrain.swift:Support": {
+"custom": false,
+"fields": {
+"line": {
+"default": false,
+"let": true,
+"type": "String; let call: String?; let text: String?; let web: String }"
+}
+}
+},
+"ThinkBrain.swift:Turn": {
+"custom": false,
+"fields": {
+"asked": {
+"default": false,
+"let": true,
+"type": "String; let answer: Answer }"
+}
+}
+},
+"ThinkBrain.swift:Variant": {
+"custom": false,
+"fields": {}
+},
+"ToolDraft.swift:Draft": {
+"custom": false,
+"fields": {
+"at": {
+"default": false,
+"let": false,
+"type": "Date"
+},
+"id": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"summary": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"text": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"toolName": {
+"default": false,
+"let": false,
+"type": "String"
+}
+}
+},
+"TripLog.swift:SavedDrive": {
+"custom": false,
+"fields": {
+"id": {
+"default": true,
+"let": false,
+"type": ""
+}
+}
+},
+"TripLog.swift:Spot": {
+"custom": false,
+"fields": {
+"la": {
+"default": false,
+"let": false,
+"type": "Double, lo: Double, al: Double?, t: Date }"
+}
+}
+},
+"Understand.swift:Event": {
+"custom": false,
+"fields": {
+"date": {
+"default": false,
+"let": false,
+"type": "Date?"
+},
+"hasTime": {
+"default": true,
+"let": false,
+"type": ""
+},
+"id": {
+"default": true,
+"let": false,
+"type": ""
+},
+"include": {
+"default": true,
+"let": false,
+"type": ""
+},
+"place": {
+"default": true,
+"let": false,
+"type": ""
+},
+"title": {
+"default": false,
+"let": false,
+"type": "String"
+}
+}
+},
+"Understand.swift:Item": {
+"custom": false,
+"fields": {
+"done": {
+"default": true,
+"let": false,
+"type": ""
+},
+"due": {
+"default": false,
+"let": false,
+"type": "Date?"
+},
+"id": {
+"default": true,
+"let": false,
+"type": ""
+},
+"include": {
+"default": true,
+"let": false,
+"type": ""
+},
+"person": {
+"default": false,
+"let": false,
+"type": "String?"
+},
+"section": {
+"default": true,
+"let": false,
+"type": "String"
+},
+"text": {
+"default": false,
+"let": false,
+"type": "String"
+}
+}
+},
+"Understand.swift:PersonDay": {
+"custom": false,
+"fields": {
+"day": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"id": {
+"default": true,
+"let": false,
+"type": ""
+},
+"person": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"what": {
+"default": false,
+"let": false,
+"type": "String"
+}
+}
+},
+"UntanglePlan.swift:Kept": {
+"custom": false,
+"fields": {
+"plan": {
+"default": false,
+"let": false,
+"type": "Plan; var words: String }"
+}
+}
+},
+"UntanglePlan.swift:Plan": {
+"custom": false,
+"fields": {
+"careNote": {
+"default": false,
+"let": false,
+"type": "String?"
+},
+"detail": {
+"default": false,
+"let": false,
+"type": "Detail"
+},
+"encouragement": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"energy": {
+"default": false,
+"let": false,
+"type": "Energy"
+},
+"situation": {
+"default": false,
+"let": false,
+"type": "Situation"
+},
+"startAt": {
+"default": false,
+"let": false,
+"type": "Date"
+},
+"steps": {
+"default": false,
+"let": false,
+"type": "[Step]"
+}
+}
+},
+"UntanglePlan.swift:Situation": {
+"custom": false,
+"fields": {
+"lowEnergy": {
+"default": true,
+"let": false,
+"type": ""
+},
+"shortOnTime": {
+"default": true,
+"let": false,
+"type": ""
+},
+"stuckInBed": {
+"default": true,
+"let": false,
+"type": ""
+},
+"unwell": {
+"default": true,
+"let": false,
+"type": ""
+}
+}
+},
+"UntanglePlan.swift:Step": {
+"custom": false,
+"fields": {
+"feel": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"fixedAt": {
+"default": true,
+"let": false,
+"type": "Date?"
+},
+"id": {
+"default": true,
+"let": false,
+"type": ""
+},
+"isRest": {
+"default": true,
+"let": false,
+"type": ""
+},
+"items": {
+"default": true,
+"let": false,
+"type": "[String]"
+},
+"kind": {
+"default": false,
+"let": false,
+"type": "Kind"
+},
+"minutes": {
+"default": false,
+"let": false,
+"type": "Int"
+},
+"start": {
+"default": true,
+"let": false,
+"type": "Date"
+},
+"status": {
+"default": true,
+"let": false,
+"type": "Status"
+},
+"substeps": {
+"default": true,
+"let": false,
+"type": "[String]"
+},
+"title": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"tripMinutes": {
+"default": true,
+"let": false,
+"type": "Int"
+},
+"why": {
+"default": false,
+"let": false,
+"type": "String"
+}
+}
+},
+"VaultCrypto.swift:Item": {
+"custom": false,
+"fields": {
+"bytes": {
+"default": true,
+"let": false,
+"type": "Int"
+},
+"date": {
+"default": true,
+"let": false,
+"type": ""
+},
+"deletedAt": {
+"default": true,
+"let": false,
+"type": "Date?"
+},
+"expires": {
+"default": true,
+"let": false,
+"type": "Date?"
+},
+"file": {
+"default": true,
+"let": false,
+"type": "String?"
+},
+"fileExt": {
+"default": true,
+"let": false,
+"type": "String?"
+},
+"id": {
+"default": true,
+"let": false,
+"type": ""
+},
+"kind": {
+"default": false,
+"let": false,
+"type": "Kind"
+},
+"text": {
+"default": true,
+"let": false,
+"type": "String"
+},
+"title": {
+"default": false,
+"let": false,
+"type": "String"
+},
+"travel": {
+"default": true,
+"let": false,
+"type": "Bool?"
+}
+}
+},
+"VideoFX.swift:Recipe": {
+"custom": false,
+"fields": {
+"amount": {
+"default": true,
+"let": false,
+"type": ""
+},
+"backdrop": {
+"default": false,
+"let": false,
+"type": "URL?"
+},
+"background": {
+"default": true,
+"let": false,
+"type": ""
+},
+"era": {
+"default": false,
+"let": false,
+"type": "String?"
+},
+"eraText": {
+"default": false,
+"let": false,
+"type": "String?"
+},
+"funny": {
+"default": true,
+"let": false,
+"type": ""
+},
+"keep": {
+"default": true,
+"let": false,
+"type": ""
+},
+"light": {
+"default": true,
+"let": false,
+"type": ""
+},
+"look": {
+"default": true,
+"let": false,
+"type": ""
+},
+"motion": {
+"default": true,
+"let": false,
+"type": ""
+},
+"music": {
+"default": true,
+"let": false,
+"type": ""
+},
+"song": {
+"default": false,
+"let": false,
+"type": "URL?"
+},
+"sparkle": {
+"default": true,
+"let": false,
+"type": ""
+},
+"stage": {
+"default": false,
+"let": false,
+"type": "String?"
+},
+"texture": {
+"default": true,
+"let": false,
+"type": ""
+},
+"words": {
+"default": true,
+"let": false,
+"type": ""
+}
+}
+},
+"VoiceNotesView.swift:VoiceNote": {
+"custom": false,
+"fields": {
+"id": {
+"default": true,
+"let": false,
+"type": ""
+},
+"kind": {
+"default": false,
+"let": false,
+"type": "Kind?"
+},
+"lines": {
+"default": false,
+"let": false,
+"type": "[NoteLine]?"
+},
+"sound": {
+"default": false,
+"let": false,
+"type": "String?"
+}
+}
+}
+}

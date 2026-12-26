@@ -146,7 +146,8 @@ final class ToolNotifications: NSObject, UNUserNotificationCenterDelegate {
             switch response.actionIdentifier {
             case MedSchedule.takenAction:
                 let ids = (content.userInfo["meds"] as? [String])?.compactMap(UUID.init(uuidString:)) ?? [medID].compactMap { $0 }
-                Task { @MainActor in for id in ids { MedStore.shared.takenFromAlert(medID: id) } }
+                let dose = (content.userInfo["dose"] as? Double).map { Date(timeIntervalSince1970: $0) }
+                Task { @MainActor in for id in ids { MedStore.shared.takenFromAlert(medID: id, dose: dose) } }
             case MedSchedule.snoozeAction:
                 MedSchedule.snooze(content)
             case MedCare.textAction:
@@ -157,6 +158,9 @@ final class ToolNotifications: NSObject, UNUserNotificationCenterDelegate {
                     if let u = MedCare.smsURL(MedCare.caregiverPhone, body: body) { _ = await UIApplication.shared.open(u) }
                 }
             default:
+                // A tap opens that medicine with Taken and Snooze at the top (26 Dec), not just the list.
+                let dose = (content.userInfo["dose"] as? Double).map { Date(timeIntervalSince1970: $0) }
+                if let medID { Task { @MainActor in MedStore.shared.focus = .init(med: medID, dose: dose, soon: false) } }
                 OpenFromAlert.go("medreminder")
             }
             completionHandler(); return
@@ -180,6 +184,11 @@ final class ToolNotifications: NSObject, UNUserNotificationCenterDelegate {
             completionHandler(); return
         }
         if let tool = content.userInfo["open"] as? String {
+            // A medicine heads-up ("Skyrizi in 2 days"): open that medicine.
+            if tool == "medreminder", let id = (content.userInfo["med"] as? String).flatMap(UUID.init(uuidString:)) {
+                let dose = (content.userInfo["dose"] as? Double).map { Date(timeIntervalSince1970: $0) }
+                Task { @MainActor in MedStore.shared.focus = .init(med: id, dose: dose, soon: content.userInfo["soon"] as? Bool == true) }
+            }
             if let k = (content.userInfo["kind"] as? String).flatMap(SmartRuns.Kind.init(rawValue:)), tool == "smartruns" {
                 Task { @MainActor in SmartRunsView.showKind = k }
             }

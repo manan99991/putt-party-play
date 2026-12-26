@@ -60,6 +60,7 @@ private data class IdResult(val labels: List<Pair<String, Int>>, val barcode: St
 fun IdentifyToolScreen() {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
+    var source by remember { mutableStateOf<Uri?>(null) }
     var preview by remember { mutableStateOf<Bitmap?>(null) }
     var result by remember { mutableStateOf<IdResult?>(null) }
     var working by remember { mutableStateOf(false) }
@@ -71,7 +72,8 @@ fun IdentifyToolScreen() {
         scope.launch {
             val bmp = withContext(Dispatchers.IO) { SafeBitmap.decode(ctx, uri, 1600) }
             if (bmp == null) { working = false; error = "Couldn't read that photo. Try another."; return@launch }
-            preview = bmp
+            if (withContext(Dispatchers.IO) { com.handytools.app.tools.DamagedPhoto.looks(ctx, uri) }) { working = false; error = com.handytools.app.tools.DamagedPhoto.SAY; return@launch }
+            preview = bmp; source = uri
             val res = withContext(Dispatchers.IO) {
                 try {
                     val image = InputImage.fromBitmap(bmp, 0)
@@ -88,7 +90,7 @@ fun IdentifyToolScreen() {
             else result = res
         }
     }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri -> usePhoto(uri) }
+    val picker = com.handytools.app.tools.rememberLinePhotos(busy = { working }) { uri -> usePhoto(uri) }
     val camera = com.handytools.app.ui.rememberCamera { usePhoto(it) }
 
     fun lookUp(q: String) {
@@ -96,19 +98,31 @@ fun IdentifyToolScreen() {
         runCatching { ctx.startActivity(intent) }
     }
 
-    PowerToolPage("identify") {
+    /** The exact breed, plant or product is on the web, not on the phone: Google Lens gets the photo when the person asks for it (the iPhone hands it to Apple's lookup). */
+    fun exactName() {
+        val u = source ?: return
+        scope.launch {
+            val f = withContext(Dispatchers.IO) { runCatching { java.io.File(ctx.cacheDir, "lens.jpg").also { o -> SafeBitmap.decode(ctx, u, 1600)!!.let { b -> o.outputStream().use { b.compress(Bitmap.CompressFormat.JPEG, 90, it) } } } }.getOrNull() } ?: return@launch
+            val shared = androidx.core.content.FileProvider.getUriForFile(ctx, ctx.packageName + ".fileprovider", f)
+            fun ask(pkg: String?) = Intent(Intent.ACTION_SEND).setType("image/jpeg").putExtra(Intent.EXTRA_STREAM, shared).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION).also { i -> i.clipData = android.content.ClipData.newRawUri(null, shared); pkg?.let(i::setPackage) }
+            // The Lens app, else Google's own app (Lens lives in it), else whatever the phone has.
+            if (listOf("com.google.ar.lens", "com.google.android.googlequicksearchbox").none { p -> runCatching { ctx.startActivity(ask(p)) }.isSuccess }) com.handytools.app.tools.Share.file(ctx, f, "image/jpeg")
+        }
+    }
+
+    PowerToolPage("identify", compactHeader = preview != null) {
         PreviewBox(minHeight = 200.dp) {
             val p = preview
             if (p != null) Image(p.asImageBitmap(), null, Modifier.fillMaxWidth().height(200.dp).clip(RoundedCornerShape(16.dp)), contentScale = ContentScale.Fit)
-            else Text(if (working) "Looking…" else "Pick a photo of a thing, plant, animal or product.", style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary, modifier = Modifier.padding(horizontal = 20.dp))
+            else Text(if (working) com.handytools.app.I18n.t("Looking…") else com.handytools.app.I18n.t("Pick a photo of a thing, plant, animal or product."), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary, modifier = Modifier.padding(horizontal = 20.dp))
         }
         Spacer(Modifier.height(12.dp))
-        HPrimaryButton(if (working) "Looking…" else if (result != null) "Identify another" else "Choose a photo", enabled = !working) {
+        HPrimaryButton(if (working) com.handytools.app.I18n.t("Looking…") else if (result != null) "Identify another" else "Choose a photo", enabled = !working) {
             picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
         }
         Spacer(Modifier.height(8.dp))
         HSecondaryButton(com.handytools.app.I18n.t("Take a photo"), Modifier.testTag("tool-camera"), enabled = !working) { camera() }
-        error?.let { Spacer(Modifier.height(12.dp)); Text(it, color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodyMedium) }
+        error?.let { Spacer(Modifier.height(12.dp)); Text(com.handytools.app.I18n.t(it), color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodyMedium) }
 
         result?.let { r ->
             if (r.labels.isNotEmpty()) {
@@ -123,7 +137,10 @@ fun IdentifyToolScreen() {
                     }
                     Spacer(Modifier.height(8.dp))
                 }
-                HSecondaryButton("Search the web for \"${r.labels.first().first}\"", Modifier.fillMaxWidth()) { lookUp(r.labels.first().first) }
+                HPrimaryButton("Get the exact name", Modifier.fillMaxWidth().testTag("identify-lens")) { exactName() }
+                NoteText(com.handytools.app.I18n.t("Opens Google Lens with this photo. The photo goes to Google when you do."))
+                Spacer(Modifier.height(8.dp))
+                HSecondaryButton(com.handytools.app.I18n.f("Search the web for \"%@\"", r.labels.first().first), Modifier.fillMaxWidth()) { lookUp(r.labels.first().first) }
             }
             if (r.barcode != null) {
                 Spacer(Modifier.height(16.dp))
@@ -137,6 +154,6 @@ fun IdentifyToolScreen() {
                 }
             }
         }
-        NoteText(com.handytools.app.I18n.t("Recognises everyday objects, plants, animals and products on-device — the photo never leaves your phone. For a web lookup it opens your browser."))
+        NoteText(com.handytools.app.I18n.t("The photo stays on your phone. Looking it up on the web opens your browser."))
     }
 }
