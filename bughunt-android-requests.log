@@ -32,7 +32,7 @@
 - **zh/terse: 把视频静音** — no right tool in the top list (0 shown)
 - …and 739 more in findings.json
 
-## request-wrong-first (578)
+## request-wrong-first (577)
 - **en/rambling: so I've been meaning to sort this out for ages and I'm not very good with phones, but basically I want to cut the first ten seconds off my video, if that makes sense** — top list shows t-ringtone, t-media, t-untangle, t-quick; wanted video|videofx|+videoTrim
 - **en/rambling: so I've been meaning to sort this out for ages and I'm not very good with phones, but basically I want to trim the start of this clip, if that makes sense** — top list shows t-ringtone, t-quick, t-post, t-planner; wanted video|videofx|+videoTrim
 - **en/rambling: so I've been meaning to sort this out for ages and I'm not very good with phones, but basically I want to shorten my video, if that makes sense** — top list shows t-ringtone, t-untangle, t-quick, t-post; wanted video|videofx|+videoTrim
@@ -58,7 +58,7 @@
 - **es/polite: por favor, hacer mi vídeo más pequeño** — top list shows t-mileage, t-comicstrip, t-medreminder; wanted video|videofx|fitit|shrinkvideos|post|+videoShrink
 - **pt/terse: diminuir o tamanho do vídeo** — top list shows t-docs, t-gpsdash, t-untangle, t-medreminder; wanted video|videofx|fitit|shrinkvideos|post|+videoShrink
 - **pt/polite: por favor, diminuir o tamanho do vídeo** — top list shows t-docs, t-gpsdash, t-untangle, t-medreminder; wanted video|videofx|fitit|shrinkvideos|post|+videoShrink
-- …and 553 more in findings.json
+- …and 552 more in findings.json
 
 ## describe-miss (489)
 - **en/terse: shorten my video** — Describe gave videoShrink
@@ -88,7 +88,7 @@
 - **fr/terse: améliorer la qualité de la photo** — Describe gave stripLocation+shrinkImage
 - …and 464 more in findings.json
 
-## request-extra (213)
+## request-extra (214)
 - **en/terse: cut the first ten seconds off my video** — top list shows f-video-boomerang, f-video-gif, t-media; wanted video|videofx|+videoTrim
 - **en/polite: Could you please cut the first ten seconds off my video?** — top list shows f-video-boomerang, f-video-gif, t-media; wanted video|videofx|+videoTrim
 - **en/spoken: um hey tenzy, cut the first ten seconds off my video please** — top list shows t-media, t-untangle, t-shrinkvideos; wanted video|videofx|+videoTrim
@@ -114,4 +114,4 @@
 - **it/terse: togliere l'audio dal video** — top list shows t-shrinkvideos, t-animate; wanted video|videofx|+videoMute
 - **it/polite: per favore, togliere l'audio dal video** — top list shows t-shrinkvideos, t-animate; wanted video|videofx|+videoMute
 - **en/terse: make my video smaller to send on whatsapp** — top list shows t-media; wanted video|videofx|fitit|shrinkvideos|post|+videoShrink
-- …and 188 more in findings.json
+- …and 189 more in findings.json
