@@ -16,7 +16,7 @@ import org.junit.runner.RunWith
  *  (Thai, Russian). Every menu must give 80% of its dishes with the right price. */
 @RunWith(AndroidJUnit4::class)
 class MenuLanguagesOnDeviceTest {
-    private fun squash(s: String) = s.filter { !it.isWhitespace() && it != '·' }.lowercase()
+    private fun squash(s: String) = s.replace("\u0E4D\u0E32", "\u0E33").filter { !it.isWhitespace() && it != '·' }.lowercase()
     /** The dish is there when its name is in the line, allowing one misread letter in a name of four or more. */
     private fun has(line: String, name: String): Boolean {
         val a = squash(line); val b = squash(name)

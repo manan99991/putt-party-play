@@ -410,7 +410,11 @@ object MenuReader {
     private val aboutLine = Regex("""^(includes?|including|all (selections|entrees|entrées|items|dishes)|served with|items marked|consuming|for parties|choice of|comes with|add\b|substitute|please|ask your server|available)""", RegexOption.IGNORE_CASE)
     private val newTag = Regex("""\[\s*new\s*\]|\(\s*new\s*\)""", RegexOption.IGNORE_CASE)
 
-    fun cleanName(s: String): String {
+    /** Thai from OCR can split sara-am (ำ) into nikhahit + sara-aa (ํา); menus and the dictionary use the single form. */
+    fun thaiNorm(s: String): String = s.replace("\u0E4D\u0E32", "\u0E33")
+
+    fun cleanName(input: String): String {
+        val s = thaiNorm(input)
         var t = newTag.replace(s, " ")
         while (t.isNotEmpty() && !(t[0].isLetterOrDigit() || "(（【[$€£¥￥₹₩".contains(t[0]))) t = t.substring(1)
         while (t.isNotEmpty() && ("•·*:|-–—_~.,".contains(t.last()) || t.last().isWhitespace())) t = t.dropLast(1)
