@@ -185,8 +185,11 @@ enum Shrinker {
     /// with the original over the whole picture.
     static func photo(_ c: Candidate) async -> Made? {
         guard !PhotoPlace.special(c.asset), let data = await PhotoFetch.data(c.asset)?.0 else { return nil }
-        let out = folder.appendingPathComponent("\(UUID().uuidString).heic")
-        guard HeicCopy.write(data, to: out), let after = SizeTarget.fileSize(out) else { return nil }
+        // 26 Dec: a PNG stays a PNG (its type is never changed): written again losslessly, and brought down to 4096 px on its
+        // long side when it's bigger than that. JPEGs become HEIC, as before.
+        let png = uti(c.asset) == UTType.png.identifier
+        let out = folder.appendingPathComponent("\(UUID().uuidString).\(png ? "png" : "heic")")
+        guard png ? pngCopy(data, to: out) : HeicCopy.write(data, to: out), let after = SizeTarget.fileSize(out) else { return nil }
         let before = max(c.bytes, data.count)
         guard photoWorthIt(original: before, smaller: after) else { try? FileManager.default.removeItem(at: out); return nil }
         guard let a = UIImage(data: data), let b = UIImage(contentsOfFile: out.path) else { try? FileManager.default.removeItem(at: out); return nil }
@@ -195,6 +198,21 @@ enum Shrinker {
         let db = n > 0 ? SmartRuns.psnr(Array(pa.px.prefix(n)), Array(pb.px.prefix(n))) : 0
         guard db >= SmartRuns.samePictureDB else { try? FileManager.default.removeItem(at: out); return nil }
         return Made(id: c.id, file: out, before: before, after: after, worstDB: db)
+    }
+
+    static let pngLongest = 4096
+    /// A PNG written again with ImageIO (lossless), its metadata kept, scaled to `pngLongest` when larger.
+    static func pngCopy(_ data: Data, to out: URL) -> Bool {
+        guard let src = CGImageSourceCreateWithData(data as CFData, nil), let props = CGImageSourceCopyPropertiesAtIndex(src, 0, nil) as? [CFString: Any] else { return false }
+        let w = props[kCGImagePropertyPixelWidth] as? Int ?? 0, h = props[kCGImagePropertyPixelHeight] as? Int ?? 0
+        let img: CGImage?
+        if max(w, h) > pngLongest {
+            img = CGImageSourceCreateThumbnailAtIndex(src, 0, [kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceThumbnailMaxPixelSize: pngLongest, kCGImageSourceCreateThumbnailWithTransform: false] as CFDictionary)
+        } else { img = CGImageSourceCreateImageAtIndex(src, 0, nil) }
+        guard let img, let dst = CGImageDestinationCreateWithURL(out as CFURL, UTType.png.identifier as CFString, 1, nil) else { return false }
+        var keep = props; keep[kCGImagePropertyPixelWidth] = nil; keep[kCGImagePropertyPixelHeight] = nil
+        CGImageDestinationAddImage(dst, img, keep as CFDictionary)
+        return CGImageDestinationFinalize(dst)
     }
 
     // MARK: Keeping

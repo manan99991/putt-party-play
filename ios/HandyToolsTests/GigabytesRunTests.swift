@@ -1,4 +1,6 @@
 import XCTest
+import UniformTypeIdentifiers
+import ImageIO
 @testable import HandyTools
 
 /// 25 Dec batch: Free up gigabytes (order, lanes, time left from bytes, save after each item), crash reports, Most loved by use.
@@ -76,5 +78,36 @@ final class GigabytesRunTests: XCTestCase {
     }
     func testOnceADay() {
         XCTAssertTrue(HomeLoved.fresh(savedDay: 5, today: 5)); XCTAssertFalse(HomeLoved.fresh(savedDay: 4, today: 5))
+    }
+
+    // MARK: "damaged: left alone" (owner's log, 26 Dec): a real video is never called damaged; a broken one is.
+    func testRealVideoIsPlayable() async throws {
+        let u = try await ShrinkKeepsTests.clip("giga")
+        let ok = await Respeed.playable(u)
+        XCTAssertTrue(ok, "a good clip was called damaged")
+    }
+    func testCutOffOrEmptyVideoIsNot() async throws {
+        let u = try await ShrinkKeepsTests.clip("giga2")
+        let d = try Data(contentsOf: u)
+        let cut = FileManager.default.temporaryDirectory.appendingPathComponent("cut-\(UUID().uuidString).mov")
+        try d.prefix(d.count / 8).write(to: cut)
+        let a = await Respeed.playable(cut)
+        XCTAssertFalse(a, "an eighth of a file passed")
+        let junk = FileManager.default.temporaryDirectory.appendingPathComponent("junk-\(UUID().uuidString).mov")
+        try Data(repeating: 7, count: 50_000).write(to: junk)
+        let b = await Respeed.playable(junk)
+        XCTAssertFalse(b)
+    }
+
+    /// 26 Dec: a PNG stays a PNG; a huge one comes down to 4096 px on its long side.
+    func testPNGStaysPNG() throws {
+        let r = UIGraphicsImageRenderer(size: CGSize(width: 5000, height: 300), format: { let f = UIGraphicsImageRendererFormat(); f.scale = 1; return f }())
+        let big = r.pngData { c in UIColor.systemBlue.setFill(); c.fill(CGRect(x: 0, y: 0, width: 5000, height: 300)); UIColor.white.setFill(); c.fill(CGRect(x: 100, y: 100, width: 3000, height: 50)) }
+        let out = FileManager.default.temporaryDirectory.appendingPathComponent("p-\(UUID().uuidString).png")
+        XCTAssertTrue(Shrinker.pngCopy(big, to: out))
+        let src = try XCTUnwrap(CGImageSourceCreateWithURL(out as CFURL, nil))
+        XCTAssertEqual(CGImageSourceGetType(src) as String?, UTType.png.identifier, "the type changed")
+        let p = try XCTUnwrap(CGImageSourceCopyPropertiesAtIndex(src, 0, nil) as? [CFString: Any])
+        XCTAssertEqual(p[kCGImagePropertyPixelWidth] as? Int, 4096)
     }
 }

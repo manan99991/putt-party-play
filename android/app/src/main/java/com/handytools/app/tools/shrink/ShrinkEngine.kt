@@ -58,7 +58,7 @@ object ShrinkEngine {
         if (videos) proj += MediaStore.Video.Media.DURATION
         if (Build.VERSION.SDK_INT >= 29) proj += MediaStore.MediaColumns.RELATIVE_PATH
         val min = if (videos) 25_000_000L else 1_000_000L
-        val sel = "${MediaStore.MediaColumns.SIZE} >= ?" + if (videos) "" else " AND ${MediaStore.MediaColumns.MIME_TYPE} = 'image/jpeg'"
+        val sel = "${MediaStore.MediaColumns.SIZE} >= ?" + if (videos) "" else " AND ${MediaStore.MediaColumns.MIME_TYPE} IN ('image/jpeg', 'image/png')"
         val out = ArrayList<Item>()
         runCatching {
             ctx.contentResolver.query(base, proj.toTypedArray(), sel, arrayOf(min.toString()), "${MediaStore.MediaColumns.SIZE} DESC")?.use { c ->
@@ -118,9 +118,14 @@ object ShrinkEngine {
     /** JPEG again at quality 85 with every EXIF detail copied, checked over the whole picture. */
     suspend fun photo(ctx: Context, it: Item): Made? = withContext(Dispatchers.Default) {
         val bytes = runCatching { ctx.contentResolver.openInputStream(it.uri)?.use { s -> s.readBytes() } }.getOrNull() ?: return@withContext null
-        val bmp = BitmapFactory.decodeByteArray(bytes, 0, bytes.size) ?: return@withContext null
-        val out = File(outDir(ctx), "tenzy-${java.util.UUID.randomUUID()}.jpg")
-        out.outputStream().use { bmp.compress(Bitmap.CompressFormat.JPEG, 85, it) }
+        val bmp0 = BitmapFactory.decodeByteArray(bytes, 0, bytes.size) ?: return@withContext null
+        // 26 Dec: PNGs stay PNG (the type is never changed). Written again losslessly; a very large one (over 4096 px on
+        // its long side) is also brought down to 4096 px. A PNG that gets no smaller is counted as "left as it is".
+        val png = it.mime == "image/png" || it.name.endsWith(".png", true)
+        val long = maxOf(bmp0.width, bmp0.height)
+        val bmp = if (png && long > PNG_LONGEST) Bitmap.createScaledBitmap(bmp0, (bmp0.width.toLong() * PNG_LONGEST / long).toInt().coerceAtLeast(1), (bmp0.height.toLong() * PNG_LONGEST / long).toInt().coerceAtLeast(1), true) else bmp0
+        val out = File(outDir(ctx), "tenzy-${java.util.UUID.randomUUID()}." + if (png) "png" else "jpg")
+        out.outputStream().use { o -> if (png) bmp.compress(Bitmap.CompressFormat.PNG, 100, o) else bmp.compress(Bitmap.CompressFormat.JPEG, 85, o) }
         runCatching {
             val src = ExifInterface(bytes.inputStream()); val dst = ExifInterface(out.absolutePath)
             EXIF_TAGS.forEach { tag -> src.getAttribute(tag)?.let { v -> dst.setAttribute(tag, v) } }
@@ -129,11 +134,13 @@ object ShrinkEngine {
         val after = out.length()
         if (!photoWorthIt(it.bytes, after)) { out.delete(); return@withContext null }
         val again = BitmapFactory.decodeFile(out.absolutePath) ?: run { out.delete(); return@withContext null }
-        val db = psnr(gray(bmp, 640), gray(again, 640))
-        bmp.recycle(); again.recycle()
+        val db = psnr(gray(bmp0, 640), gray(again, 640))
+        if (bmp !== bmp0) bmp.recycle(); bmp0.recycle(); again.recycle()
         if (db < SAME_PICTURE_DB) { out.delete(); return@withContext null }
         Made(it, out, after, db)
     }
+
+    const val PNG_LONGEST = 4096
 
     private val EXIF_TAGS = listOf(ExifInterface.TAG_DATETIME, ExifInterface.TAG_DATETIME_ORIGINAL, ExifInterface.TAG_DATETIME_DIGITIZED,
         ExifInterface.TAG_OFFSET_TIME_ORIGINAL, ExifInterface.TAG_ORIENTATION, ExifInterface.TAG_MAKE, ExifInterface.TAG_MODEL,
@@ -180,10 +187,11 @@ object ShrinkEngine {
     /** Adds the new copy next to the original (same album, same date). Null if the phone wouldn't take it. */
     fun saveCopy(ctx: Context, m: Made, videos: Boolean): Uri? {
         val base = if (videos) MediaStore.Video.Media.EXTERNAL_CONTENT_URI else MediaStore.Images.Media.EXTERNAL_CONTENT_URI
-        val name = m.item.name.substringBeforeLast('.') + (if (videos) ".mp4" else ".jpg")
+        val png = m.file.extension.equals("png", true)
+        val name = m.item.name.substringBeforeLast('.') + (if (videos) ".mp4" else if (png) ".png" else ".jpg")
         val v = ContentValues().apply {
             put(MediaStore.MediaColumns.DISPLAY_NAME, name)
-            put(MediaStore.MediaColumns.MIME_TYPE, if (videos) "video/mp4" else "image/jpeg")
+            put(MediaStore.MediaColumns.MIME_TYPE, if (videos) "video/mp4" else if (png) "image/png" else "image/jpeg")
             if (m.item.taken > 0) put("datetaken", m.item.taken)
             if (Build.VERSION.SDK_INT >= 29) {
                 put(MediaStore.MediaColumns.RELATIVE_PATH, m.item.folder ?: (if (videos) Environment.DIRECTORY_MOVIES else Environment.DIRECTORY_PICTURES))

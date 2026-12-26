@@ -40,7 +40,7 @@ class ReclaimService : Service() {
         h.removeCallbacksAndMessages(null)
         h.post(object : Runnable {
             override fun run() {
-                if (!ReclaimJob.state.running) { stopSelf(); return }
+                if (!ReclaimJob.state.running && !com.handytools.app.tools.audio.AudioJobs.anyRunning()) { stopSelf(); return }
                 runCatching { getSystemService(NotificationManager::class.java)?.notify(ID, note()) }
                 h.postDelayed(this, 2_000)
             }
@@ -52,6 +52,12 @@ class ReclaimService : Service() {
         val nm = getSystemService(NotificationManager::class.java)
         nm?.createNotificationChannel(NotificationChannel(CHANNEL, I18n.t("Free up gigabytes"), NotificationManager.IMPORTANCE_LOW))
         val s = ReclaimJob.state
+        val audio = if (!s.running) com.handytools.app.tools.audio.AudioJobs.runningOne() else null
+        if (audio != null) return NotificationCompat.Builder(this, CHANNEL).setSmallIcon(R.drawable.ic_notif)
+            .setContentTitle(I18n.t("Working on it")).setProgress(1000, (audio.progress * 1000).toInt(), audio.progress <= 0f)
+            .setContentIntent(PendingIntent.getActivity(this, audio.tool.hashCode(), Intent(this, MainActivity::class.java).putExtra("route", audio.tool)
+                .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE))
+            .setOngoing(true).setOnlyAlertOnce(true).build()
         val open = PendingIntent.getActivity(this, "reclaim".hashCode(),
             Intent(this, MainActivity::class.java).putExtra("route", "reclaim").addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_NEW_TASK),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)

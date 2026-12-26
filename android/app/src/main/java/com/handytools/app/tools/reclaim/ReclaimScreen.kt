@@ -134,7 +134,7 @@ fun ReclaimScreen() {
     val pickFiles = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
         scope.launch {
             val add = withContext(Dispatchers.IO) { uris.mapNotNull { ReclaimFiles.item(ctx, it) } }.filter { a -> found.none { it.first.uri == a.first.uri } }
-            if (add.isEmpty()) { if (uris.isNotEmpty()) note = I18n.t("Only videos and JPEG photos can be made smaller here."); return@launch }
+            if (add.isEmpty()) { if (uris.isNotEmpty()) note = I18n.t("Only videos, JPEG and PNG pictures can be made smaller here."); return@launch }
             val all = ReclaimRun.order(found + add) { it.first.bytes }
             found.clear(); found.addAll(all); picked.addAll(add.map { it.first.uri })
             stage = "picking"
@@ -201,7 +201,7 @@ fun ReclaimScreen() {
                     }
                 }
                 HPrimaryButton(I18n.t("Find the biggest photos & videos"), Modifier.fillMaxWidth().testTag("reclaim-find")) { askAndScan() }
-                HSecondaryButton(I18n.t("Add files from Downloads or Documents"), Modifier.fillMaxWidth().testTag("reclaim-add-files")) { pickFiles.launch(arrayOf("video/*", "image/jpeg")) }
+                HSecondaryButton(I18n.t("Add files from Downloads or Documents"), Modifier.fillMaxWidth().testTag("reclaim-add-files")) { pickFiles.launch(arrayOf("video/*", "image/jpeg", "image/png")) }
             }
             "picking" -> {
                 if (found.isEmpty()) {
@@ -229,7 +229,7 @@ fun ReclaimScreen() {
                             }
                         }
                     }
-                    HSecondaryButton(I18n.t("Add files from Downloads or Documents"), Modifier.fillMaxWidth().testTag("reclaim-add-files")) { pickFiles.launch(arrayOf("video/*", "image/jpeg")) }
+                    HSecondaryButton(I18n.t("Add files from Downloads or Documents"), Modifier.fillMaxWidth().testTag("reclaim-add-files")) { pickFiles.launch(arrayOf("video/*", "image/jpeg", "image/png")) }
                     HPrimaryButton("${I18n.t("Shrink")} ${picked.size}", Modifier.fillMaxWidth().testTag("reclaim-run"), enabled = picked.isNotEmpty()) { run() }
                 }
             }

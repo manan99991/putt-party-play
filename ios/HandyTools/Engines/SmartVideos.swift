@@ -67,7 +67,7 @@ enum SmartVideos {
         guard before > 0 else { note("size unknown"); return nil }
         guard let url = (src as? AVURLAsset)?.url else { note("no readable file for this video"); return nil }
         guard !PhotoPlace.special(asset) else { note("slow motion, cinematic or 3D: left as it is"); return nil }
-        guard await Respeed.whole(url) else { note("damaged: left alone"); return nil }
+        guard await Respeed.playable(url) else { note("damaged: left alone (no pictures could be read)"); return nil }
         guard let made = await SmallerVideo.make(url, strength, progress: { p in progress?(0.2 + 0.8 * p) }) else {
             note("couldn't shrink this video"); return nil
         }

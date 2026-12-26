@@ -29,7 +29,7 @@ object ReclaimFiles {
             if (c.moveToFirst()) { name = c.getString(0) ?: ""; size = c.getLong(1) }
         }
         val video = mime.startsWith("video/")
-        if (!video && mime != "image/jpeg") return null
+        if (!video && mime != "image/jpeg" && mime != "image/png") return null
         var dur = 0L; var w = 0; var h = 0
         if (video) runCatching {
             val r = android.media.MediaMetadataRetriever()
