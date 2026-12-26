@@ -10,7 +10,22 @@ object OldOffice {
     fun isCompound(h: ByteArray) = h.size >= 8 && MAGIC.indices.all { h[it] == MAGIC[it] }
 
     /** What kind of old Office file it is, by the streams inside: "doc", "xls", "ppt", or null. */
-    fun kind(b: ByteArray): String? = runCatching { val names = Cfb(b).names(); when { "WordDocument" in names -> "doc"; "Workbook" in names || "Book" in names -> "xls"; "PowerPoint Document" in names -> "ppt"; else -> null } }.getOrNull()
+    fun kind(b: ByteArray): String? = runCatching { val names = Cfb(b).names(); when { "WordDocument" in names -> "doc"; "Workbook" in names || "Book" in names -> "xls"; "PowerPoint Document" in names -> "ppt"; names.any { it.startsWith("__substg1.0_") } -> "msg"; else -> null } }.getOrNull()
+
+    /** 26 Dec (formats-100): an Outlook message (.msg / .oft) as people read it: subject, from, to, date and the words. */
+    fun msg(b: ByteArray): FormatReaders.Readable? = runCatching {
+        val f = Cfb(b)
+        fun prop(id: String): String? = f.stream("__substg1.0_${id}001F")?.let { String(it, Charsets.UTF_16LE) }
+            ?: f.stream("__substg1.0_${id}001E")?.let { String(it, Charsets.ISO_8859_1) }
+        fun clean(x: String?) = x?.trimEnd('\u0000')?.trim()?.ifEmpty { null }
+        val subject = clean(prop("0037")); val from = clean(prop("0C1A")) ?: clean(prop("0065")); val to = clean(prop("0E04"))
+        val email = clean(prop("0C1F")) ?: clean(prop("5D01"))
+        var body = clean(prop("1000"))
+        if (body == null) body = f.stream("__substg1.0_10130102")?.let { String(it, Charsets.UTF_8) }?.replace(Regex("(?i)<br\\s*/?>|</p>"), "\n")?.replace(Regex("(?s)<[^>]+>"), "")?.trim()
+        if (subject == null && body == null && from == null) return null
+        val lines = listOfNotNull(from?.let { "From: " + it + (email?.let { e -> " <$e>" } ?: "") }, to?.let { "To: $it" }, (body ?: "").take(6000))
+        FormatReaders.Readable("Mail", listOf(FormatReaders.Card(subject ?: "(no subject)", lines)), null)
+    }.getOrNull()
 
     /** The text of a .doc, in reading order (paragraphs on their own lines). Null when it can't be read. */
     fun docText(b: ByteArray): String? = runCatching {

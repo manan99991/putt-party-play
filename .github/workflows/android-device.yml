@@ -144,6 +144,10 @@ jobs:
           adb logcat -d -v brief 2>/dev/null | grep -E "Animate" | head -40 || true
           echo "---- Media3 / app errors from the device log"
           adb logcat -d -v brief '*:E' 2>/dev/null | grep -E "Transformer|ExportException|media3|AndroidRuntime|com.tenzy" | head -60 || true
+          # formats-100: each new kind's page (made-up samples only), to look at.
+          adb exec-out run-as com.tenzy.toolkit tar -c -C files fmtshots > "$RUNNER_TEMP/fmtshots.tar" 2>/dev/null \
+            && tar -x -C "$RUNNER_TEMP" -f "$RUNNER_TEMP/fmtshots.tar" && rm -f "$RUNNER_TEMP/fmtshots.tar" || true
+          if [ -n "$(ls -A "$RUNNER_TEMP/fmtshots" 2>/dev/null)" ]; then GITHUB_TOKEN="${{ secrets.GITHUB_TOKEN }}" bash .github/publish-log.sh android-formats-shots "$RUNNER_TEMP/fmtshots" || true; fi
           # The Vault matrix screenshots (test patterns only), to look at.
           adb exec-out run-as com.tenzy.toolkit tar -c -C files vaultshots > "$RUNNER_TEMP/vaultshots.tar" 2>/dev/null \
             && tar -x -C "$RUNNER_TEMP" -f "$RUNNER_TEMP/vaultshots.tar" && rm -f "$RUNNER_TEMP/vaultshots.tar" || true

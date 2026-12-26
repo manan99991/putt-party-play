@@ -273,7 +273,8 @@ fun FileOptionsScreen(uris: List<Uri>, onOpen: (Uri) -> Unit, onOpenAll: () -> U
         OpenFirstRow(line) { onOpen(u) }
         OptionRow(Icons.Outlined.OpenInNew, "Open with another app", "Send it to an app made for it", Modifier.testTag("file-open-with")) { openExternally(ctx, u, m.mime) }
         OptionRow(Icons.Outlined.Share, "Share or save", "Send it on, or keep a copy", Modifier.testTag("file-share")) { shareAll(ctx, listOf(u)) }
-        if (m.kind == FileViewer.Kind.BINARY) AskForType(m.name)
+        // A kind Tenzy reads (an Outlook message) isn't one to ask us for.
+        if (m.kind == FileViewer.Kind.BINARY && m.typeLabel != "Outlook message") AskForType(m.name)
     }
 }
 
