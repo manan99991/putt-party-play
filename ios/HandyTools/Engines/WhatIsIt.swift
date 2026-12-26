@@ -305,17 +305,18 @@ struct Joining: Sendable {
         kinds = f.kinds; groups = f.groups.map { ($0[0], Array($0.dropFirst())) }; w = f.w; a = f.a
     }
     static let shared: Joining? = WhatIsItModel.file("json").flatMap(Joining.init)
-    static let base = ["one", "body", "few", "none", "cover", "tall", "face", "faces", "pet", "qr", "bar", "screen", "wide", "dose", "seat", "money", "tag"]
+    static let base = ["one", "body", "few", "none", "cover", "tall", "face", "faces", "pet", "qr", "bar", "screen", "wide", "dose", "seat", "money", "tag", "contact"]
     // Layout cues (26 Dec): the same patterns as cues() in .github/what-lab/train/fit.py; keep both in step.
     private static let dose = try! NSRegularExpression(pattern: #"\b\d+(?:[.,]\d+)?\s?(?:mg|mcg|ml|iu)\b|\b(?:tablets?|capsules?|comprim[eé]s?|comprimidos?|compresse|tabletten|kapseln|dosage|dose)\b|錠|カプセル|片"#, options: .caseInsensitive)
     private static let seat = try! NSRegularExpression(pattern: #"\b(?:seat|row|gate|platform|sitz|reihe|fila|asiento|rang|posto|coach|car|wagen|voiture)\s*:?\s*\w{1,4}\b|座|席"#, options: .caseInsensitive)
     private static let date = try! NSRegularExpression(pattern: #"\b\d{1,2}[./-]\d{1,2}[./-]\d{2,4}\b"#), time = try! NSRegularExpression(pattern: #"\b\d{1,2}[:h]\d{2}\b"#)
+    private static let contact = try! NSRegularExpression(pattern: #"[\w.+-]+@[\w-]+\.\w+|\bwww\.|\b(?:tel|phone|mob|fax|t|m)\s*[.:]\s*\+?\d|\+\d{1,3}[\s\d()-]{7,}"#, options: .caseInsensitive)
     private static let money = try! NSRegularExpression(pattern: #"[$€£¥₹]\s?\d|\d(?:[.,]\d{2})?\s?(?:[$€£¥₹]|eur|usd|kr|zł|円|元)(?!\w)"#, options: .caseInsensitive)
     static func cues(_ texts: [String], words: Double) -> [Double] {
         let t = texts.joined(separator: "\n"), r = NSRange(t.startIndex..., in: t)
         func hit(_ x: NSRegularExpression) -> Bool { x.firstMatch(in: t, range: r) != nil }
         let m: Double = hit(money) ? 1 : 0
-        return [hit(dose) ? 1 : 0, hit(seat) || (hit(date) && hit(time)) ? 1 : 0, m, words <= 15 ? m : 0]
+        return [hit(dose) ? 1 : 0, hit(seat) || (hit(date) && hit(time)) ? 1 : 0, m, words <= 15 ? m : 0, hit(contact) && words <= 40 ? 1 : 0]
     }
 
     func marks(_ l: WhatIsIt.Look, qr: Bool, bar: Bool) -> [Double] {

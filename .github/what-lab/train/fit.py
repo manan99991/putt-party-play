@@ -11,16 +11,17 @@ GROUPS = dict(doc='document', printed='printed_page', hand='handwriting', shot='
               sign='sign', street='street_sign', billboard='billboards banner', art='illustrations painting art', people='people adult child baby', clothes='clothing', animal='animal mammal bird fish insect reptile', plant='plant flower', food='food fruit vegetable dessert', table='tableware utensil plate bowl', drink='drink liquid',
               bottle='bottle', box='carton cardboard_box', container='container jar', medicine='medicine', computer='computer computer_monitor laptop television', phone='phone', electronic='consumer_electronics', machine='machine', car='vehicle automobile car', plate='license_plate', money='money coin currency', clock='timepiece clock watch dial',
               tool='tool cord office_supplies', furniture='furniture bookshelf', outdoor='outdoor land grass', sky='sky', building='building domicile structure_house tower', road='road street path', shop='interior_shop', room='interior_room', sport='sport recreation', wood='wood_processed', glass='raw_glass', cloth='material textile', toy='toy', passport='passport', chart='chart diagram')
-BASE = ['one', 'body', 'few', 'none', 'cover', 'tall', 'face', 'faces', 'pet', 'qr', 'bar', 'screen', 'wide', 'dose', 'seat', 'money', 'tag']
+BASE = ['one', 'body', 'few', 'none', 'cover', 'tall', 'face', 'faces', 'pet', 'qr', 'bar', 'screen', 'wide', 'dose', 'seat', 'money', 'tag', 'contact']
 # Layout cues (26 Dec): the same patterns as Joining.cues in WhatIsIt.swift; keep both in step.
 import re as _re
 _DOSE = _re.compile(r'\b\d+(?:[.,]\d+)?\s?(?:mg|mcg|ml|iu)\b|\b(?:tablets?|capsules?|comprim[eé]s?|comprimidos?|compresse|tabletten|kapseln|dosage|dose)\b|錠|カプセル|片', _re.I)
 _SEAT = _re.compile(r'\b(?:seat|row|gate|platform|sitz|reihe|fila|asiento|rang|posto|coach|car|wagen|voiture)\s*:?\s*\w{1,4}\b|座|席', _re.I)
 _DATE = _re.compile(r'\b\d{1,2}[./-]\d{1,2}[./-]\d{2,4}\b'); _TIME = _re.compile(r'\b\d{1,2}[:h]\d{2}\b')
+_CONTACT = _re.compile(r'[\w.+-]+@[\w-]+\.\w+|\bwww\.|\b(?:tel|phone|mob|fax|t|m)\s*[.:]\s*\+?\d|\+\d{1,3}[\s\d()-]{7,}', _re.I)
 _MONEY = _re.compile(r'[$€£¥₹]\s?\d|\d(?:[.,]\d{2})?\s?(?:[$€£¥₹]|eur|usd|kr|zł|円|元)(?!\w)', _re.I)
 def cues(texts, words):
     t = '\n'.join(texts); money = 1.0 if _MONEY.search(t) else 0.0
-    return dict(dose=1.0 if _DOSE.search(t) else 0.0, seat=1.0 if _SEAT.search(t) or (_DATE.search(t) and _TIME.search(t)) else 0.0, money=money, tag=money if words <= 15 else 0.0)
+    return dict(dose=1.0 if _DOSE.search(t) else 0.0, seat=1.0 if _SEAT.search(t) or (_DATE.search(t) and _TIME.search(t)) else 0.0, money=money, tag=money if words <= 15 else 0.0, contact=1.0 if _CONTACT.search(t) and words <= 40 else 0.0)
 MARKS = BASE + ['g:' + g for g in GROUPS]
 def row(j, p, l, meta):
     """The marks of one picture. p: the word model's chances in KINDS order (None with no words)."""
