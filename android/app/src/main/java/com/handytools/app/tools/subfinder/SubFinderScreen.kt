@@ -84,7 +84,7 @@ fun SubFinderScreen() {
             busy = false
         }
     }
-    val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(12)) { read(it) }
+    val pick = com.handytools.app.ui.rememberTenzyPicker(12) { read(it) }
     val askNotes = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
         if (!ok) note = t("Notifications are off for Tenzy. Turn them on in Settings to get the reminder.")
     }

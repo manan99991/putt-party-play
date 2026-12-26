@@ -13,6 +13,7 @@ import com.google.mlkit.vision.text.TextRecognizer
 import com.google.mlkit.vision.text.chinese.ChineseTextRecognizerOptions
 import com.google.mlkit.vision.text.japanese.JapaneseTextRecognizerOptions
 import com.google.mlkit.vision.text.korean.KoreanTextRecognizerOptions
+import com.google.mlkit.vision.text.devanagari.DevanagariTextRecognizerOptions
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import kotlinx.coroutines.tasks.await
 import kotlin.math.abs
@@ -30,6 +31,7 @@ object MenuOcr {
         "zh" -> ChineseTextRecognizerOptions.Builder().build()
         "ja" -> JapaneseTextRecognizerOptions.Builder().build()
         "ko" -> KoreanTextRecognizerOptions.Builder().build()
+        "hi" -> DevanagariTextRecognizerOptions.Builder().build()
         else -> TextRecognizerOptions.DEFAULT_OPTIONS
     })
 
@@ -56,22 +58,36 @@ object MenuOcr {
     private fun score(b: List<MenuReader.Box>) = b.sumOf { x -> x.confidence.toDouble() * x.text.count { it.isLetterOrDigit() } }
 
     /** Every piece of text on [photo], placed on the page. */
-    suspend fun read(photo: Bitmap, tiles: Boolean = true): List<MenuReader.Box> {
+    suspend fun read(photo: Bitmap, tiles: Boolean = true, ctx: android.content.Context? = null): List<MenuReader.Box> {
         val page = scaled(photo, 2400)
         var best = boxes(pass(page, "latin"), 0, 0, page.width.toFloat() / page.width, page.width, page.height)
         var script = "latin"
-        // A page in another script reads better with that script's reader (which also reads Latin letters).
-        val cjkHint = MenuReader.cjkShare(best.joinToString("") { it.text }) > 0.2 || best.size < 3
-        if (cjkHint || best.any { b -> b.text.any { it.code > 0x2E80 } }) {
-            for (s in listOf("zh", "ja", "ko")) {
+        // A page in another script reads better with that script's reader (which also reads Latin letters). 26 Dec: a
+        // Hindi menu read with the Latin reader gave scraps and was never tried in Devanagari, and a Chinese menu whose
+        // Latin read happened to give enough scraps never tried Chinese. Every reader is tried unless the page is plainly
+        // Latin; the one that reads the most wins.
+        val all = best.joinToString("") { it.text }
+        val letters = all.count { it.isLetter() }
+        val plainLatin = best.size >= 8 && letters > 0 && all.count { it.isLetter() && it.code < 0x250 }.toDouble() / letters > 0.97 && best.count { b -> b.text.any { it.isDigit() } } >= 3
+        if (!plainLatin) {
+            for (s in listOf("zh", "ja", "ko", "hi")) {
                 val next = boxes(pass(page, s), 0, 0, 1f, page.width, page.height)
                 if (score(next) > score(best) * 1.15) { best = next; script = s }
+            }
+        }
+        // Thai and Russian: Google's reader has no model for either, so the Tesseract reader tries them; it wins only
+        // when it reads clearly more and most of its letters are really in that script (26 Dec).
+        if (ctx != null && !plainLatin || ctx != null && best.size < 8) {
+            for (l in TessReader.SCRIPTS) {
+                val next = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { TessReader.read(ctx, page, l) }
+                if (TessReader.scriptShare(next, l) > 0.5 && score(next) > score(best) * 1.15) { best = next; script = "tess-$l" }
             }
         }
         val heights = best.map { MenuReader.lineHeight(it) }.sorted()
         val median = if (heights.isEmpty()) 1.0 else heights[heights.size / 2]
         val full = scaled(photo, 4800)
         val W = full.width.toFloat(); val H = full.height.toFloat()
+        if (script.startsWith("tess-")) return best
         if (!tiles || !(best.size >= 30 || median < 0.02 || best.isEmpty()) || max(W, H) <= 1200) return best
         val side = min(max(max(W, H) / 3, 700f), 1400f)
         val cols = max(1, ceil(W / side).toInt()); val rows = max(1, ceil(H / side).toInt())

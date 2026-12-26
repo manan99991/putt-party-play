@@ -1,3 +1,5 @@
 HandyToolsTests/GigabytesRunTests
-HandyToolsTests/HomePicksTests
-HandyToolsTests/TryNewTests
+HandyToolsTests/MomentTableRuleTests
+HandyToolsTests/MomentPickTests
+HandyToolsTests/TableFinderTests
+HandyToolsUITests/MediaGridUITests

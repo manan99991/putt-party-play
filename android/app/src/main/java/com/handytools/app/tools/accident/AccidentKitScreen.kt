@@ -156,7 +156,7 @@ fun AccidentKitScreen() {
         }
     }
     val camera = rememberCamera { handle(it, shot) }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(20)) { list -> list.forEach { handle(it, "scene") } }
+    val picker = com.handytools.app.ui.rememberTenzyPicker(20) { list -> list.forEach { handle(it, "scene") } }
     fun take(kind: String) { shot = kind; camera() }
 
     PowerToolPage("accident") {

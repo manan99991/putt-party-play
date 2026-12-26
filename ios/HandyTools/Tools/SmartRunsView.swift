@@ -162,6 +162,8 @@ struct SmartRunsView: View {
         input.markAsFinished()
         await writer.finishWriting()
         guard writer.status == .completed else { return }
+        // Free up gigabytes UI test: the same clip also as a file in Tenzy's own files, so files join the batch too.
+        if Launch.args.contains("-seedfileclip") { try? FileManager.default.copyItem(at: url, to: FileSpace.own.appendingPathComponent("Big clip.mp4")) }
         do {
             try await PHPhotoLibrary.shared().performChanges {
                 let r = PHAssetCreationRequest.forAsset()

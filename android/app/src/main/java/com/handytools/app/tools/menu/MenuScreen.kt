@@ -96,7 +96,7 @@ object MenuSession {
         scope.launch {
             // A big menu gets a minute a page (two at most); after that the person is told, never left waiting.
             val got = withTimeoutOrNull(minOf(120_000L, 60_000L * pages.size)) {
-                pages.take(6).flatMap { MenuReader.lines(MenuOcr.read(it)) }
+                pages.take(6).flatMap { MenuReader.lines(MenuOcr.read(it, ctx = app)) }
             }
             if (got == null) {
                 withContext(Dispatchers.Main) { reading = false; error = t("Reading this menu is taking too long. Try one page or column at a time, in good light.") }
@@ -221,7 +221,7 @@ fun MenuScreen() {
             if (pages.isEmpty()) s.error = t("Couldn't open that photo.") else { picks = emptyList(); s.read(ctx, pages) }
         }
     }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(6)) { load(it) }
+    val picker = com.handytools.app.ui.rememberTenzyPicker(6) { load(it) }
     val camera = rememberCamera { load(listOf(it)) }
     val pdf = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { u ->
         if (u != null) scope.launch {
@@ -279,6 +279,7 @@ fun MenuScreen() {
                             HSecondaryButton("Choose menu photos", Modifier.fillMaxWidth().testTag("menu-pick")) {
                                 picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
                             }
+                            com.handytools.app.tools.power.SuggestedPhotos(com.handytools.app.tools.power.PhotoKinds.Kind.MENU) { load(listOf(it)) }
                             TextButton({ pdf.launch(arrayOf("application/pdf")) }, Modifier.testTag("menu-pdf")) { Text(t("Open a PDF menu"), color = HandyColors.Accent) }
                         }
                         s.error?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }

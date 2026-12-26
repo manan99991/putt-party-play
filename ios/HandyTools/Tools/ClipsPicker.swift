@@ -61,7 +61,7 @@ struct ClipsPicker: View {
                 } else { Text(L("They play in this order. Tap one to move it.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
             }
             HStack(spacing: HandySpacing.s8) {
-                PhotosPicker(selection: $picks, maxSelectionCount: 12, matching: .any(of: [.videos, .images])) {
+                TenzyPhotosPicker(selection: $picks, maxSelectionCount: 12, matching: .any(of: [.videos, .images])) {
                     Label(L(pieces.isEmpty ? "Choose" : "Add more"), systemImage: "photo.on.rectangle.angled").frame(maxWidth: .infinity)
                 }.primaryButton().accessibilityIdentifier("\(prefix)-pick")
                 CameraButton(video: true, took: { t in if case .video(let u) = t { Task { await add([u]) } } }) {

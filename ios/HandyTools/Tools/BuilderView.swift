@@ -1249,7 +1249,7 @@ struct BuilderView: View {
                     gettingReady = true; note = nil
                     Task { await takePhotos(files, asked: files.count) }
                 }) { HaveTile(kind: "photo", title: "Photo", icon: "photo.on.rectangle.angled", hex: 0xF97316, height: h) }.buttonStyle(.plain).accessibilityIdentifier("have-photo")
-                PhotosPicker(selection: $anyVideos, maxSelectionCount: 20, selectionBehavior: .ordered, matching: .videos) { HaveTile(kind: "video", title: "Video", icon: "play.fill", hex: 0xEC4899, height: h) }
+                TenzyPhotosPicker(selection: $anyVideos, maxSelectionCount: 20, selectionBehavior: .ordered, matching: .videos) { HaveTile(kind: "video", title: "Video", icon: "play.fill", hex: 0xEC4899, height: h) }
                     .buttonStyle(.plain).accessibilityIdentifier("have-video")
                 Button { pickTypes = [.pdf]; pickingAny = true } label: { HaveTile(kind: "pdf", title: "PDF", icon: "doc.richtext.fill", hex: 0x8B5CF6, height: h) }
                     .buttonStyle(.plain).accessibilityIdentifier("have-pdf")
@@ -4073,6 +4073,9 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
         if b.contains(.passportPhoto) { return .face }
         if b.contains(.readCode) { return .code }
         if !b.isDisjoint(with: [.emojiFaces, .hideSensitive]) { return .people }
+        if b.contains(.makeTable) { return .table }
+        if b.contains(.businessCard) { return .card }
+        if b.contains(.calendarEvent) { return .event }     // "Copy a table": photos with rows and columns, not any page of print
         if b.contains(.photoPdf) { return .document }
         if chain.name.lowercased().contains("screenshot") { return .screenshot }   // "Email today's screenshots…": today's first
         if BuilderView.pictureOnly(chain) { return .photo }   // photos you took, screenshots left out

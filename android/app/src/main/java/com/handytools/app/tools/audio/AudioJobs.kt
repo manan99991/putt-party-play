@@ -52,6 +52,10 @@ object AudioJobs {
     private val states = HashMap<String, State>()
 
     fun state(tool: String): State = synchronized(states) { states.getOrPut(tool) { State(tool) } }
+    /** Any audio job (meeting notes, transcripts, conversions) still running: the long-job service stays while one is. */
+    fun anyRunning(): Boolean = synchronized(states) { states.values.any { it.running } }
+    /** The running one, for the service's notification. */
+    fun runningOne(): State? = synchronized(states) { states.values.firstOrNull { it.running } }
 
     /**
      * Runs [work] off the main thread for [tool]. [work] reports 0…1 through its argument and returns the [Result], or
@@ -63,6 +67,8 @@ object AudioJobs {
         val app = ctx.applicationContext
         s.result = null; s.error = null; s.progress = 0f; s.label = label
         s.startedAt = System.currentTimeMillis(); s.running = true
+        // 26 Dec owner rule: same pace in the background, and it runs to the end: the long-job service keeps the app at full speed.
+        com.handytools.app.tools.reclaim.ReclaimService.start(app)
         var lastTick = 0L
         s.job = scope.launch {
             val me = this

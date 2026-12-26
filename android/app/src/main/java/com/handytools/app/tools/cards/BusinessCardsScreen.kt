@@ -159,7 +159,7 @@ fun BusinessCardsScreen() {
             if (found.isEmpty() && other.isEmpty()) error = t("Couldn't read any words in that — try a sharper photo with the card filling the frame.")
         }
     }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(30)) { read(it) }
+    val picker = com.handytools.app.ui.rememberTenzyPicker(30) { read(it) }
     val scanner = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { res ->
         val uris = com.google.mlkit.vision.documentscanner.GmsDocumentScanningResult.fromActivityResultIntent(res.data)?.pages?.map { it.imageUri } ?: emptyList()
         read(uris)
@@ -207,6 +207,7 @@ fun BusinessCardsScreen() {
                         HSecondaryButton("Choose card photos", Modifier.fillMaxWidth().testTag("cards-pick")) {
                             picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
                         }
+                        com.handytools.app.tools.power.SuggestedPhotos(com.handytools.app.tools.power.PhotoKinds.Kind.CARD) { read(listOf(it)) }
                     }
                     BigToggle(t("My cards have a back side — pair them front, back"), twoSided) { twoSided = it }
                     Text(t("Scan a whole stack in one go — each card becomes its own contact."), fontSize = 12.sp, color = Handy.palette.textSecondary)

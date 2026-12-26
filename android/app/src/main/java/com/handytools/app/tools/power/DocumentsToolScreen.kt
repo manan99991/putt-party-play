@@ -178,7 +178,7 @@ internal fun DocScanPanel(st: DocScanState) {
         val result = GmsDocumentScanningResult.fromActivityResultIntent(res.data)
         addPages(result?.pages?.map { it.imageUri } ?: emptyList())
     }
-    val libraryPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(10)) { addPages(it) }
+    val libraryPicker = com.handytools.app.ui.rememberTenzyPicker(10) { addPages(it) }
     val askNotif = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
         if (ok) st.billFound?.let { f -> BillReminder.schedule(ctx, f.date, f.amount); st.billSet = true; st.billStatus = "Reminder set — we'll nudge you the day before." }
         else st.billStatus = "Turn on notifications for Tenzy in Settings to get the reminder."

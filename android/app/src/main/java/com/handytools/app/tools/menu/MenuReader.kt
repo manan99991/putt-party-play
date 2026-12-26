@@ -80,11 +80,11 @@ object MenuReader {
 
     // ------------------------------------------------------------------ prices
 
-    private val priceRE = Regex("""(?:[.\-–—·_~]{2,}|\s[.\-–—·_~]?|^|(?<=[^\x00-\x7F]))((?:[€£$¥￥₹₩₺฿]|usd|eur|gbp|chf|rmb|cny|rs\.?)\s?)?(\d{1,5}(?:[.,]\d{1,2})?)\s?(€|£|\$|¥|￥|₹|₩|₺|฿|元|円|원|块|eur|usd|chf|kr|zł|rmb|yuan|tl)?\s*$""", RegexOption.IGNORE_CASE)
+    private val priceRE = Regex("""(?:[.\-–—·_~…•]{2,}|…|\s[.\-–—·_~…•]?|^|(?<=[^\x00-\x7F]))((?:[€£$¥￥₹₩₺฿₽₫]|usd|eur|gbp|chf|rmb|cny|rs\.?)\s?)?(\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{1,2})?|\d{1,6}(?:[.,]\d{1,2})?)\s?(€|£|\$|¥|￥|₹|₩|₺|฿|₽|₫|đ|元|円|원|块|บาท|руб\.?|р\.|eur|usd|chf|kr|zł|rmb|yuan|tl|vnd|vnđ)?\s*$""", RegexOption.IGNORE_CASE)
     private val spacedDigits = Regex("""(?<=\d) (?=\d)""")
     private val trailingMarks = Regex("""(?:\s*(?:\b(?:gf|df|v|vg|ve|gf\s*/\s*df|df\s*/\s*gf|new)\b|\[\s*new\s*\]|\(\s*new\s*\)|[*†‡\-–—]))+\s*$""", RegexOption.IGNORE_CASE)
     private val sizeWords = Regex("""(?:\s*[/|]\s*|\s+)(?:full|half|single|family|small|medium|large|regular|reg|sm|lg|glass|bottle|cup|bowl|pint|1\s?scoop|2\s?scoops?)\s*[/|]?\s*$""", RegexOption.IGNORE_CASE)
-    private const val CUR_MARKS = "$€£¥￥₹₩₺฿元円원"
+    private const val CUR_MARKS = "$€£¥￥₹₩₺฿₽₫đ元円원"
 
     fun marks(raw: String): List<String> {
         val m = trailingMarks.find(raw) ?: return emptyList()
@@ -112,7 +112,7 @@ object MenuReader {
             val f = firstHasCents
             if (f != null && f != hasDecimals) break
             firstHasCents = hasDecimals
-            val v = num.replace(',', '.').toDoubleOrNull() ?: break
+            val v = priceValue(num) ?: break
             shown.add(0, trimChars(m.value, " .-–—_~·"))
             value = v
             rest = rest.substring(0, m.range.first)
@@ -128,6 +128,13 @@ object MenuReader {
         val v = value ?: return null
         val name = trimChars(rest, " .·-–—_~:|\t")
         return Price(name, shown.joinToString(" / "), v)
+    }
+
+    /** "9,000" (원), "55.000" (đ) are thousands; "12,50" is twelve and a half (26 Dec: Korean and Vietnamese prices were lost). */
+    fun priceValue(num: String): Double? {
+        if (Regex("""^\d{1,3}([.,]\d{3})+$""").matches(num)) return num.filter { it.isDigit() }.toDoubleOrNull()
+        val m = Regex("""[.,](\d{1,2})$""").find(num) ?: return num.toDoubleOrNull()
+        return (num.substring(0, m.range.first).filter { it.isDigit() } + "." + m.groupValues[1]).toDoubleOrNull()
     }
 
     fun fixPriceReads(input: String): String {
@@ -159,7 +166,7 @@ object MenuReader {
     fun strictPrices(lines: List<String>): Boolean {
         val priced = lines.mapNotNull { splitPrice(it) }
         if (priced.size < 8) return false
-        val styled = priced.count { p -> p.shown.any { CUR_MARKS.contains(it) } || Regex("""\d[.,]\d{2}\b""").containsMatchIn(p.shown) }
+        val styled = priced.count { p -> p.shown.any { CUR_MARKS.contains(it) } || p.shown.contains("บาท") || Regex("""\d[.,]\d{2}\b""").containsMatchIn(p.shown) }
         return styled >= 0.9 * priced.size
     }
 
@@ -207,7 +214,8 @@ object MenuReader {
     /** The menu as lines in reading order: lone prices join their dish along the row, then the page is cut into its
      *  blocks (columns, sections) and each block read row by row. */
     fun lines(boxes: List<Box>): List<String> {
-        var parts = boxes.filter { it.text.isNotBlank() }.flatMap { splitPriceThenDish(it) }.map { it.copy() }.toMutableList()
+        // Leader dots read as their own piece stopped a dish and its price pairing (26 Dec). No letter or digit, nothing to keep.
+        var parts = boxes.filter { b -> b.text.any { it.isLetterOrDigit() } }.flatMap { splitPriceThenDish(it) }.map { it.copy() }.toMutableList()
         val prices = parts.indices.filter { isPriceOnly(parts[it].text) }.sortedBy { parts[it].rect.minX }
         for (pi in prices) {
             if (parts[pi].text.isEmpty()) continue
@@ -217,7 +225,9 @@ object MenuReader {
                 if (ni == pi || parts[ni].text.isEmpty() || isPriceOnly(parts[ni].text)) continue
                 val name = parts[ni]
                 val gap = price.rect.minX - name.rect.maxX
-                if (gap <= -0.02 || gap >= 0.3 || !sameRow(name, price)) continue
+                // A price set flush right (unread dotted leaders) is far from its dish (26 Dec). Nothing may sit between.
+                val reach = if (price.rect.maxX > 0.7) 0.85 else 0.3
+                if (gap <= -0.02 || gap >= reach || !sameRow(name, price)) continue
                 if (splitPrice(name.text) != null && gap > 0.06) continue
                 val slope = (name.slope + price.slope) / 2
                 val off = abs(name.rect.midY + slope * (price.rect.midX - name.rect.midX) - price.rect.midY) / max(lineHeight(name), lineHeight(price))
@@ -372,11 +382,14 @@ object MenuReader {
         return true
     }
 
+    fun isMark(c: Char): Boolean { val t = Character.getType(c); return t == Character.NON_SPACING_MARK.toInt() || t == Character.COMBINING_SPACING_MARK.toInt() }
+
     fun isJunk(line: String): Boolean {
         val low = line.lowercase()
         if (low.contains("www.") || low.contains("http") || Regex("""\.(com|net|cn|org)\b""").containsMatchIn(low)) return true
         if (Regex("""^(by|no)\s*[:：]""").containsMatchIn(low) || Regex("""\bno[:：]\s*\d{6,}""").containsMatchIn(low)) return true
-        val useful = line.count { it.isLetterOrDigit() }
+        // Vowel signs and tone marks (Hindi, Thai) are part of the word, not noise: Kotlin counts them as non-letters.
+        val useful = line.count { it.isLetterOrDigit() || isMark(it) }
         val all = line.count { !it.isWhitespace() }
         return all == 0 || useful.toDouble() / all < 0.5
     }
@@ -506,7 +519,7 @@ object MenuReader {
             if (letters < 2) continue
             val words = line.split(' ').filter { it.isNotEmpty() }.size
             val isCaps = line == line.uppercase() && letters >= 3
-            val looksHeading = (isCaps || words <= 3) && !line.endsWith(",") && line[0].isUpperCase() && words <= 4
+            val looksHeading = (isCaps || words <= 3) && !line.endsWith(",") && (line[0].isUpperCase() || (line[0].isLetter() && !line[0].isUpperCase() && !line[0].isLowerCase())) && words <= 4
             val last = items.lastOrNull()
             if (looksHeading) {
                 heading = line to section

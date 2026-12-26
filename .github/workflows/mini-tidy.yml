@@ -1,0 +1,24 @@
+name: Tidy the mini (Tenzy only)
+# Removes only Tenzy CI leftovers on the Mac mini (see .github/tools/tenzy-tidy.sh). Starts when .github/mini-tidy changes.
+on:
+  push:
+    branches: [tenzy-upgrades-21dec]
+    paths: ['.github/mini-tidy/**']
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  tidy:
+    runs-on: [self-hosted, tenzy-mac]
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1, sparse-checkout: .github/tools }
+      - name: Look first (what is big in Tenzy's places)
+        run: |
+          df -h /System/Volumes/Data | tail -1
+          du -sh "$HOME"/Library/Developer/Xcode/DerivedData/HandyTools-* 2>/dev/null || true
+          du -sh "$HOME"/Library/Developer/Xcode/Archives 2>/dev/null || true
+          du -sh "$RUNNER_WORKSPACE" 2>/dev/null || true
+          xcrun simctl list devices unavailable | head -40
+      - name: Tidy
+        run: bash "$GITHUB_WORKSPACE/.github/tools/tenzy-tidy.sh"

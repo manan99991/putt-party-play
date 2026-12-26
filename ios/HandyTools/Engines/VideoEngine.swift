@@ -42,10 +42,13 @@ enum VideoEngine {
         return UIImage(cgImage: cg)
     }
 
-    /// The BEST still from a clip, not a blind midpoint grab: samples frames across the middle of the
+    /// The BEST still from a clip, not a blind midpoint grab. Fallback: samples frames across the middle of the
     /// clip, scores each for sharpness (edge energy) and good exposure, and returns the sharpest,
     /// well-exposed one at full size. Falls back to the midpoint if scoring can't run.
     static func bestFrame(_ url: URL, maxDim: CGFloat = 1920) async -> UIImage? {
+        // 25 Dec: the best MOMENT, not just the sharpest frame: smiles, open eyes, a good face shot, Vision's aesthetics, the action
+        // and the loudest instant (MomentFinder). The sharpest-frame pick below is only for a clip that can't be read that way.
+        if let best = await MomentFinder.moments(url).first, let img = await thumbnail(url, at: best.t, maxDim: maxDim) { return img }
         let asset = AVURLAsset(url: url)
         let dur = (try? await asset.load(.duration).seconds) ?? 0
         guard dur > 0.2 else { return await thumbnail(url, at: max(0, dur / 2), maxDim: maxDim) }

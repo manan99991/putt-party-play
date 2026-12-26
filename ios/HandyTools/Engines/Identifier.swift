@@ -9,12 +9,6 @@ import UIKit
 enum Identifier {
     struct Guess: Identifiable { let id = UUID(); let label: String; let confidence: Double }
 
-    /// What the picture mainly is. `.people` means "a photo of people / a scene", not a single object to name.
-    enum Subject { case object, animal, people }
-
-    /// The kind of thing, so the result can offer the right next step. Drives the action buttons on the card.
-    enum Category: String { case plant, animal, food, product, vehicle, place, art, money, object }
-
     struct Outcome {
         let subject: Subject
         let guesses: [Guess]
@@ -26,6 +20,8 @@ enum Identifier {
         /// Set when the photo is mostly writing — a schedule board, a receipt, a menu, a poster — named the way a
         /// person would, so the answer isn't "Document". Leads the result when present.
         var paper: Paper.Read? = nil
+        /// For a person: clothing the classifier can name ("Sari"), said instead of a name.
+        var wearing: String? = nil
     }
 
     static func identify(_ image: UIImage) async -> Outcome {
@@ -44,9 +40,10 @@ enum Identifier {
         // Writing on the thing — a brand or model number names it better than any classifier.
         let onThing = readText(cg)
 
-        // How much of the frame is people — so a group photo is called what it is, not "Lamp".
-        let people = peopleCoverage(cg)
-
+        // Who or what is in the photo, decided FIRST (26 Dec, Manan: a woman in a green sari came back "Plant 82%" with
+        // "About this breed"). Person pixels come from Apple's person cut-out, which sees a whole draped figure where
+        // the body box missed it; faces back it up.
+        let person = personSignals(cg)
         // Is it an animal? Apple recognises cats and dogs directly.
         let animal = recognisedAnimal(cg)
 
@@ -73,7 +70,9 @@ enum Identifier {
         let isFood = foodWords.contains { (best[$0] ?? 0) >= 0.3 }
         let ranked = best.map { kv -> (id: String, conf: Double, score: Double) in
             let k = kv.key.lowercased()
-            var w = generic.contains(k) ? 0.3 : 1.0
+            // A broad word ("Plant", "Tree", "Animal") ties with the name under it ("Oak Tree", "Palm Tree", "Squirrel")
+            // at the same confidence; the name leads (26 Dec: trees came back only "Plant").
+            var w = generic.contains(k) ? 0.3 : (broad.contains(k) ? 0.85 : 1.0)
             if isFood { if tableware.contains(k) { w = 0.15 } else if foodWords.contains(k) { w = k == "food" ? 0.9 : 1.25 } }
             return (id: kv.key, conf: kv.value, score: kv.value * w)
         }
@@ -86,25 +85,24 @@ enum Identifier {
         let specific = ranked.filter { !generic.contains($0.id.lowercased()) && !(screen != nil && onScreen.contains($0.id.lowercased())) }
         let topSpecific = specific.first
 
-        // Decide what the picture mainly is.
-        let subject: Subject
+        // Decide what the picture mainly is — the subject first, the label after.
+        let subject = mainSubject(MainSignals(faces: person.faces, faceArea: person.faceArea, personPixels: person.pixels,
+                                              bodies: person.bodies, animal: animal != nil, barcode: barcode != nil, screen: screen != nil))
         var sceneNote: String? = nil
-        if animal != nil {
-            subject = .animal
-        } else if barcode != nil {
-            subject = .object
-        } else if screen == nil && people > 0.3 && (topSpecific?.conf ?? 0) < 0.5 {
-            // People fill the frame and nothing else stands out — don't invent an object name.
-            subject = .people
+        var wearing: String? = nil
+        switch subject {
+        case .person:
+            wearing = ranked.first { wearWords.contains($0.id.lowercased()) && $0.conf >= 0.2 }.map { cleanLabel($0.id) }
+            sceneNote = "A person. Tenzy never puts a name to a face. To name something else, get in close on just that thing."
+        case .people:
             sceneNote = "This looks like a photo of people, not a single object. To name something, point at the one thing you want — get in close on just that."
-        } else {
-            subject = .object
+        default: break
         }
 
         // Build the guess list. For an animal, lead with the recognised kind, then the breed if the classifier found one.
         var guesses: [Guess]
         switch subject {
-        case .people:
+        case .people, .person:
             guesses = []
         case .animal:
             var g: [Guess] = []
@@ -120,11 +118,12 @@ enum Identifier {
         }
 
         let topLabel = guesses.first?.label
-        let category = categoryFor(topLabel, animal: animal != nil, barcode: barcode != nil)
+        let category = subject == .person || subject == .people ? .person : categoryFor(topLabel, animal: animal != nil, barcode: barcode != nil)
         var out = Outcome(subject: subject, guesses: guesses, barcode: barcode, symbology: symbology, text: onThing, category: category, sceneNote: sceneNote)
+        out.wearing = wearing
         // A photo that's mostly writing is a written thing first: read all of it and name what kind. A product
         // with a barcode stays a product.
-        if barcode == nil, animal == nil {
+        if barcode == nil, animal == nil, subject != .person {
             let all = DocEngine.recognize(image.normalizedUp())
             out.paper = await PaperAI.classify(all)
         }
@@ -134,38 +133,22 @@ enum Identifier {
     // MARK: - Category → the useful next step
 
     /// Work out the category from the best label, so the card can offer the right action (plant care, where to buy…).
-    static func categoryFor(_ label: String?, animal: Bool, barcode: Bool) -> Category {
-        if animal { return .animal }
-        if barcode { return .product }
-        let l = (label ?? "").lowercased()
-        func has(_ words: [String]) -> Bool { words.contains { l.contains($0) } }
-        if has(["dog", "cat", "bird", "fish", "retriever", "terrier", "spaniel", "poodle", "bulldog", "tabby", "kitten", "puppy", "horse", "rabbit", "hamster", "reptile", "snake", "lizard", "turtle", "spider", "insect", "bee", "butterfly", "beetle", "frog", "ant"]) { return .animal }
-        if has(["plant", "flower", "tree", "leaf", "succulent", "fern", "cactus", "rose", "orchid", "monstera", "houseplant", "shrub", "moss", "bonsai", "mushroom", "fungus", "ivy", "palm"]) { return .plant }
-        if has(["food", "dish", "cake", "pizza", "bread", "fruit", "vegetable", "meal", "dessert", "soup", "salad", "burger", "sandwich", "coffee", "sushi", "pasta", "rice", "noodle", "cheese", "pie", "cookie", "banana", "apple", "drink"]) { return .food }
-        if has(["car", "truck", "suv", "motorcycle", "bicycle", "bike", "vehicle", "van", "bus", "scooter", "sedan", "automobile"]) { return .vehicle }
-        if has(["building", "landmark", "tower", "bridge", "monument", "church", "temple", "castle", "statue", "skyscraper", "mountain", "architecture", "palace", "cathedral", "lighthouse"]) { return .place }
-        if has(["painting", "sculpture", "artwork", "portrait", "drawing", "mural", "fresco"]) { return .art }
-        if has(["coin", "currency", "banknote", "cash", "stamp", "medal", "bill"]) { return .money }
-        if has(["phone", "laptop", "camera", "headphone", "earbud", "watch", "appliance", "gadget", "device", "bottle", "shoe", "bag", "furniture", "chair", "lamp", "tool", "keyboard", "mouse", "speaker", "console", "controller"]) { return .product }
-        return .object
-    }
-
     /// A useful next step on the web or in Maps, chosen by what the thing is. The same ones wherever a thing is named.
     struct Step: Identifiable, Equatable { let title: String; let icon: String; let url: URL; var id: String { title } }
-    static func steps(_ label: String, text: String? = nil, barcode: String? = nil) -> [Step] {
+    static func steps(_ label: String, text: String? = nil, barcode: String? = nil, category: Category? = nil) -> [Step] {
         func web(_ q: String) -> URL? { q.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed).flatMap { URL(string: "https://www.google.com/search?q=\($0)") } }
         func maps(_ q: String) -> URL? { q.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed).flatMap { URL(string: "https://maps.apple.com/?q=\($0)") } }
         func step(_ t: String, _ i: String, _ u: URL?) -> [Step] { u.map { [Step(title: t, icon: i, url: $0)] } ?? [] }
-        switch categoryFor(label, animal: false, barcode: barcode != nil) {
+        switch category ?? categoryFor(label, animal: false, barcode: barcode != nil) {
         case .plant:   return step("Care & is it pet-safe", "leaf", web("\(label) plant care toxic to pets"))
-        case .animal:  return step("About this breed", "pawprint", web("\(label) breed facts temperament"))
+        case .animal:  return step(breedy(label) ? "About this breed" : "About this animal", "pawprint", web(breedy(label) ? "\(label) breed facts temperament" : "\(label) animal facts"))
         case .food:    return step("What it is & recipe", "fork.knife", web("\(label) recipe"))
         case .product: return step("Where to buy", "cart", web([text, label].compactMap { $0 }.joined(separator: " ") + " buy price")) + (barcode.flatMap { $0.isEmpty ? nil : step("Look up barcode", "barcode", web($0)) } ?? [])
         case .vehicle: return step("About this", "car", web([text, label].compactMap { $0 }.joined(separator: " ")))
         case .place:   return step("Open in Maps", "map", maps(label)) + step("Facts", "info.circle", web(label))
         case .money:   return step("Identify & value", "dollarsign.circle", web("\(label) value"))
         case .art:     return step("About this work", "paintpalette", web(label))
-        case .object:  return []
+        case .object, .person: return []
         }
     }
 
@@ -262,6 +245,11 @@ enum Identifier {
         }
     }
 
+    /// Words for a whole family of things; the specific name under them leads when it's as sure.
+    static let broad: Set<String> = ["plant", "tree", "flower", "decorative_plant", "foliage", "animal", "mammal", "bird", "insect", "arthropods",
+        "canine", "feline", "ungulates", "rodent", "building", "structure", "vehicle", "automobile", "music", "musical_instrument", "string_instrument",
+        "computer", "light", "utensil", "cookware", "arch", "luggage"]
+
     /// Vision's food labels — the specific ones lead a dish.
     static let foodWords: Set<String> = ["food", "seafood", "shellfish", "mussel", "clam", "oyster", "shrimp", "crab", "lobster", "fish", "sushi",
         "pasta", "spaghetti", "noodles", "pizza", "burger", "sandwich", "salad", "soup", "curry", "rice", "fried_rice", "dumpling", "taco",
@@ -271,18 +259,6 @@ enum Identifier {
     static let tableware: Set<String> = ["utensil", "tableware", "plate", "bowl", "spoon", "fork", "knife", "cup", "dishware", "kitchenware",
         "cookware", "pot", "pan", "tray", "cutlery", "chopsticks", "napkin", "tablecloth", "dining_table", "placemat", "saucer", "mug"]
 
-    /// Labels that describe nearly any photo with people, sky or ground in it — including the people words that
-    /// let "Child" slip through before. These are demoted, and people words never become a guess.
-    private static let generic: Set<String> = [
-        "clothing", "jeans", "footwear", "shoes", "shoe", "boot", "people", "adult", "crowd", "person", "child", "children",
-        "baby", "toddler", "man", "woman", "boy", "girl", "human", "kid", "family", "group", "outerwear", "jacket", "hat",
-        "headwear", "portrait", "face", "hair", "sky", "cloudy", "cloud", "outdoor", "indoor", "structure", "water", "material",
-        "wood_processed", "textile", "fabric", "denim", "sportswear", "t_shirt", "shirt", "pants", "coat", "sweater", "hoodie",
-        "sunglasses", "glasses", "machine", "land", "ground", "floor", "wall", "ceiling", "room", "furniture", "table",
-        // Words that fit almost anything and named nothing useful (23 Nov: "Container", "Document", "Screenshot" for a TV).
-        "container", "decoration", "art", "document", "screenshot", "interior_room", "interior_shop", "consumer_electronics",
-        "electronics", "appliance", "object", "equipment", "liquid_container", "vessel"
-    ]
 
     /// Read the most prominent writing on the thing (a brand, a model number). The two largest text lines, joined.
     private static func readText(_ cg: CGImage) -> String? {
@@ -304,17 +280,13 @@ enum Identifier {
         return joined.isEmpty ? nil : joined
     }
 
-    /// Fraction of the frame covered by people (faces and bodies), used to tell a scene from a single object.
-    private static func peopleCoverage(_ cg: CGImage) -> CGFloat {
-        let faces = VNDetectFaceRectanglesRequest()
-        let bodies = VNDetectHumanRectanglesRequest()
-        do { let one = VNImageRequestHandler(cgImage: cg, orientation: .up); for r in [faces, bodies] as [VNRequest] { try? one.look([r]) } }   // each on its own: one failing model must not blank the rest
-        func cover(_ boxes: [CGRect]) -> CGFloat { min(1, boxes.reduce(0) { $0 + $1.width * $1.height }) }
-        let faceCover = cover((faces.results ?? []).map { $0.boundingBox })
-        let bodyCover = cover((bodies.results ?? []).map { $0.boundingBox })
-        // Faces are small but reliable; count several faces as a strong people signal too.
-        let faceCount = CGFloat((faces.results ?? []).count)
-        return max(bodyCover, faceCover, min(1, faceCount * 0.12))
+    /// Clothing the classifier can name, said about a person instead of naming them.
+    static let wearWords: Set<String> = ["sari", "saree", "kimono", "wedding_dress", "dress", "suit", "uniform", "costume", "turban", "hijab", "kilt", "tuxedo", "gown", "robe", "lehenga"]
+
+    /// A dog, cat or horse has breeds; a frog doesn't.
+    static func breedy(_ label: String) -> Bool {
+        let l = label.lowercased()
+        return ["dog", "cat", "retriever", "terrier", "spaniel", "poodle", "bulldog", "tabby", "kitten", "puppy", "horse", "shepherd", "labrador", "husky", "beagle", "rabbit", "canine", "feline"].contains { l.split { !$0.isLetter }.map(String.init).contains($0) }
     }
 
     /// Apple's on-device cat/dog recogniser. Returns the kind and how sure it is.

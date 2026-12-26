@@ -101,8 +101,8 @@ fun ComicScreen() {
         }
     }
 
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(4)) { uris: List<Uri> ->
-        if (uris.isEmpty()) return@rememberLauncherForActivityResult
+    val picker = com.handytools.app.ui.rememberTenzyPicker(4) { uris: List<Uri> ->
+        if (uris.isEmpty()) return@rememberTenzyPicker
         scope.launch {
             val imgs = withContext(Dispatchers.IO) { uris.take(4).mapNotNull { SafeBitmap.decode(ctx, it, 1400) } }
             if (imgs.isEmpty()) { note = t("Couldn't open those photos — try others."); return@launch }

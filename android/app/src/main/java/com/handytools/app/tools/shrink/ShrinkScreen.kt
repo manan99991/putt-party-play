@@ -108,18 +108,14 @@ fun ShrinkScreen(videos: Boolean) {
         perm.launch(p)
     }
 
+    // 26 Dec (owner rule: every long job runs to the end at the same pace in the background): the batch runs as the one
+    // Free up gigabytes job (its service, saved after each item, live results, compare and Keep), not in this page.
+    val openTool = com.handytools.app.LocalOpenTool.current
     fun run() {
         val chosen = found.filter { it.uri in picked }
-        made.clear(); skipped = 0; progress = 0f; current = 0; stage = "working"
-        job = scope.launch {
-            for ((i, it) in chosen.withIndex()) {
-                current = i
-                val r = if (videos) ShrinkEngine.video(ctx, it) { p -> progress = (i + p) / chosen.size } else ShrinkEngine.photo(ctx, it)
-                progress = (i + 1f) / chosen.size
-                if (r != null) made += r else skipped++
-            }
-            stage = "results"
-        }
+        if (chosen.isEmpty()) return
+        com.handytools.app.tools.reclaim.ReclaimJob.start(ctx, chosen.map { it to videos })
+        openTool?.invoke("reclaim")
     }
 
     fun keep() {

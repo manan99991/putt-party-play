@@ -231,7 +231,7 @@ struct SmartPhotoPicker: View {
                     }
                     .secondaryButton().accessibilityIdentifier("finder-camera")
                 }
-                PhotosPicker(selection: $allItems, maxSelectionCount: maxCount, matching: .images) {
+                TenzyPhotosPicker(selection: $allItems, maxSelectionCount: maxCount, matching: .images) {
                     HStack { if loading { ProgressView() }; Label(L("All photos"), systemImage: "photo.on.rectangle") }.frame(maxWidth: .infinity)
                 }
                 .secondaryButton().accessibilityIdentifier("finder-all")
@@ -336,7 +336,7 @@ struct SmartPhotoButton<Content: View>: View {
     }
 }
 
-private struct CellFrames: PreferenceKey {
+struct CellFrames: PreferenceKey {
     static var defaultValue: [String: CGRect] = [:]
     static func reduce(value: inout [String: CGRect], nextValue: () -> [String: CGRect]) { value.merge(nextValue()) { $1 } }
 }
@@ -357,8 +357,10 @@ struct SmartPhotoFilesButton<Content: View>: View {
 /// The sideways swipe, done in UIKit so it wins over the page's scrolling only when the finger moves sideways: a
 /// SwiftUI drag inside a scroll view gets cancelled the moment the scroll view's own pan starts (the first swipe test
 /// picked just one photo). Mostly-vertical drags fail at once and the page scrolls as normal.
-private struct SwipeSelect: UIGestureRecognizerRepresentable {
+struct SwipeSelect: UIGestureRecognizerRepresentable {
     var enabled: Bool
+    /// The coordinate space the points are given in.
+    var space: String = "finder-grid"
     var began: (CGPoint) -> Void
     var moved: (CGPoint) -> Void
     var ended: () -> Void
@@ -372,7 +374,7 @@ private struct SwipeSelect: UIGestureRecognizerRepresentable {
     }
     func updateUIGestureRecognizer(_ g: PressPan, context: Context) { g.isEnabled = enabled }
     func handleUIGestureRecognizerAction(_ g: PressPan, context: Context) {
-        let p = context.converter.location(in: .named("finder-grid"))
+        let p = context.converter.location(in: .named(space))
         switch g.state {
         case .began:
             // The press point, recorded by the recogniser itself on touch-down (the delegate isn't guaranteed to be

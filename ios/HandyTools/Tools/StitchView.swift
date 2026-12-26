@@ -40,7 +40,7 @@ struct StitchView: View {
                 HStack { if finding { BusySpinner().tint(.white) }; Label(L("Use the screenshots I just took"), systemImage: "sparkles.rectangle.stack") }.frame(maxWidth: .infinity)
             }
             .primaryButton().disabled(finding).accessibilityIdentifier("stitch-latest")
-            PhotosPicker(selection: $items, maxSelectionCount: StitchExtras.most, matching: .screenshots) {
+            TenzyPhotosPicker(selection: $items, maxSelectionCount: StitchExtras.most, matching: .screenshots) {
                 Label(L(shots.isEmpty ? "Choose screenshots (top to bottom)" : "Choose different screenshots"), systemImage: "rectangle.stack").frame(maxWidth: .infinity)
             }
             .secondaryButton()

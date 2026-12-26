@@ -1,0 +1,3 @@
+Copy a table test pictures: drawn by us (tables of invented names and numbers in many looks, some photographed at an angle by a
+perspective warp with shading and noise), plus a letter, an essay and a to-do list that are not tables. tables-truth.json holds each
+table's cells.

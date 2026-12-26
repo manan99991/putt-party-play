@@ -84,8 +84,8 @@ fun MemeScreen() {
             got.firstOrNull()?.let { top = it.top; bottom = it.bottom }
         }
     }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri: Uri? ->
-        if (uri == null) return@rememberLauncherForActivityResult
+    fun onPicked(uri: Uri?) {
+        if (uri == null) return
         scope.launch {
             val b = withContext(Dispatchers.IO) { SafeBitmap.decode(ctx, uri, 1400) }
             if (b == null) { note = t("Couldn't open that photo — try another."); return@launch }
@@ -94,6 +94,7 @@ fun MemeScreen() {
             write()   // jokes written straight away, so the first look is already funny
         }
     }
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { onPicked(it) }
 
     // All six looks again with the current words, after a short pause while typing.
     LaunchedEffect(photo, top, bottom) {
@@ -111,6 +112,7 @@ fun MemeScreen() {
                     Text("😂", fontSize = 52.sp)
                     Text(t("Pick a photo. Tenzy writes the jokes and shows it as six kinds of meme."), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
                     HPrimaryButton("Choose a photo", Modifier.fillMaxWidth().testTag("meme-pick")) { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+                    com.handytools.app.tools.power.SuggestedPhotos(com.handytools.app.tools.power.PhotoKinds.Kind.PHOTO) { onPicked(it) }
                     note?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
                 }
             }

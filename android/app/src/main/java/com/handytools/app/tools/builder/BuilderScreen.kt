@@ -979,8 +979,9 @@ private fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kind
         val uris = com.google.mlkit.vision.documentscanner.GmsDocumentScanningResult.fromActivityResultIntent(res.data)?.pages?.map { it.imageUri } ?: emptyList()
         if (uris.isNotEmpty()) runBatch(uris)
     }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.GetMultipleContents()) { uris: List<Uri> ->
-        if (uris.isEmpty()) return@rememberLauncherForActivityResult
+    // Tenzy's own grid: slide a finger across to pick several (26 Dec).
+    val picker = com.handytools.app.ui.rememberTenzyPicker(MAX_BATCH) { uris: List<Uri> ->
+        if (uris.isEmpty()) return@rememberTenzyPicker
         if (uris.size == 1 && !chain.combine && !chain.collage && !chain.gif && !chain.versus) {
             val bmp = com.handytools.app.SafeBitmap.decode(ctx, uris[0], 4096)
             if (bmp != null) go(Payload.Pic(bmp)) else message = "That photo couldn't be opened. Try another."
@@ -1071,7 +1072,7 @@ private fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kind
     }
 
     fun scan() {
-        val noScanner = { message = "The camera scanner isn't available on this phone, so choose photos instead."; picker.launch("image/*") }
+        val noScanner = { message = "The camera scanner isn't available on this phone, so choose photos instead."; picker.launch(androidx.activity.result.PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
         val activity = com.handytools.app.tools.power.DocEngine.findActivity(ctx) ?: return noScanner()
         try {
             val options = com.google.mlkit.vision.documentscanner.GmsDocumentScannerOptions.Builder()
@@ -1135,7 +1136,7 @@ private fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kind
             HPrimaryButton("Choose a video", enabled = !busy) { videoPicker.launch("video/*") }
             Text(com.handytools.app.I18n.t("Long videos take a little while. Keep Tenzy open until it finishes."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
         } else {
-            HPrimaryButton("Choose photos", enabled = !busy) { picker.launch("image/*") }
+            HPrimaryButton("Choose photos", enabled = !busy) { picker.launch(androidx.activity.result.PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
             HSecondaryButton("Scan a document") { scan() }
             HSecondaryButton("Choose a PDF") { pdf.launch("application/pdf") }
             Text(if (chain.combine) "Pick or scan as many pages as you need. They all go into one PDF." else if (chain.collage) "Pick up to $MAX_BATCH photos. They are laid out as one picture." else if (chain.gif) "Pick up to $MAX_BATCH photos. They play one after another as a GIF." else if (chain.versus) "Pick two photos: the before, then the after." else "Pick one, or up to $MAX_BATCH at once. Each one gets the same steps.", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
@@ -1154,6 +1155,8 @@ private fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kind
                 Image(r.bmp.asImageBitmap(), null, Modifier.heightIn(max = 320.dp))
                 // Fun photos: every other look one tap away on the same photo (the same as the iPhone's finish card).
                 val last = live().steps.lastOrNull()
+                // A still from a video: the other best moments, one tap away (the same as the iPhone's still card).
+                (runInput as? Payload.Clip)?.uri?.let { clip -> if (last?.block == Block.VIDEO_STILL) com.handytools.app.tools.power.BestMomentsRow(clip) { result = Payload.Pic(it) } }
                 val looks = when (last?.block) {
                     Block.EMOJI_MOSAIC -> TextTidy.MOSAIC_STYLES
                     Block.MEME -> TextTidy.MEME_STYLES

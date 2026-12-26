@@ -89,8 +89,8 @@ fun FaceEmojiScreen() {
     var result by remember { mutableStateOf<Pair<Bitmap, File>?>(null) }
     var note by remember { mutableStateOf<String?>(null) }
 
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri: Uri? ->
-        if (uri == null) return@rememberLauncherForActivityResult
+    fun onPicked(uri: Uri?) {
+        if (uri == null) return
         note = null; result = null; covers = emptyList(); finding = true
         scope.launch {
             val b = withContext(Dispatchers.IO) { ScrubberEngine.loadBitmap(ctx, uri, 3000) }
@@ -104,6 +104,7 @@ fun FaceEmojiScreen() {
             addMode = covers.isEmpty(); finding = false
         }
     }
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { onPicked(it) }
 
     PowerToolPage("faceemoji") {
         val img = photo
@@ -114,6 +115,7 @@ fun FaceEmojiScreen() {
                     Text(t("Pick a photo. Tenzy finds the faces — tap to choose which get an emoji. Great for kids' photos before posting."),
                         style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
                     HPrimaryButton("Choose a photo", Modifier.fillMaxWidth().testTag("faceemoji-pick")) { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+                    com.handytools.app.tools.power.SuggestedPhotos(com.handytools.app.tools.power.PhotoKinds.Kind.PEOPLE) { onPicked(it) }
                     if (finding) NoteText(t("Finding faces…"))
                     note?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
                 }

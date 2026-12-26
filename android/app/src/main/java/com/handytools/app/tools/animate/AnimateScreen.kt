@@ -70,7 +70,7 @@ fun AnimateScreen() {
         }
     }
 
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(80)) { uris: List<Uri> ->
+    val picker = com.handytools.app.ui.rememberTenzyPicker(80) { uris: List<Uri> ->
         if (uris.isNotEmpty()) scope.launch {
             status = null; video = null
             val loaded = withContext(Dispatchers.IO) { AnimateRender.load(ctx, uris) }

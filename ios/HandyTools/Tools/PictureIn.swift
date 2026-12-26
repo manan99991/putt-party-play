@@ -30,7 +30,7 @@ struct PictureIn: View {
     var body: some View {
         VStack(spacing: 10) {
             if pickToo {
-                PhotosPicker(selection: $picks, maxSelectionCount: maxCount, matching: .images) {
+                TenzyPhotosPicker(selection: $picks, maxSelectionCount: maxCount, matching: .images) {
                     Label(L(title), systemImage: "photo.stack").frame(maxWidth: .infinity)
                 }
                 .primaryButton().accessibilityIdentifier(id + "-pick")

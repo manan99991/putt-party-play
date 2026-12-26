@@ -18,7 +18,7 @@ struct IdentifyResult: View {
                     Image(uiImage: photo).resizable().scaledToFit().frame(maxHeight: 200).frame(maxWidth: .infinity)
                         .clipShape(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
                 }
-                if isScene { scene } else { answer }
+                if isScene { scene } else if topLine == nil && barcode == nil { unsure } else { answer }
                 CopyButton(text: text)
             }
         }
@@ -69,11 +69,21 @@ struct IdentifyResult: View {
         .cardStyle(padding: HandySpacing.s16)
     }
 
+    private var unsure: some View {
+        VStack(alignment: .leading, spacing: HandySpacing.s8) {
+            Label(L("No confident guess"), systemImage: "questionmark.circle").font(HandyFont.body)
+            Text(L("No confident guess. Try filling the frame with the subject, in good light, against a plain background.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .cardStyle(padding: HandySpacing.s16)
+    }
+
     // MARK: - A people / scene, not an object
 
     private var scene: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
-            Label(L("A photo of people"), systemImage: "person.2").font(HandyFont.body)
+            Label(L(text.hasPrefix("A person") ? "A person" : "A photo of people"), systemImage: text.hasPrefix("A person") ? "person.fill" : "person.2").font(HandyFont.body)
             Text(text).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -97,7 +107,9 @@ struct IdentifyResult: View {
     private var also: String? { value("Also:") }
     private var ocr: String? { value("Text:") }
     private var barcode: String? { value("Barcode:") }
-    private var isScene: Bool { topLine == nil && barcode == nil }
+    /// Only the honest people notes are a scene; an empty answer is "not sure", never "a photo of people" (26 Dec: a
+    /// tree with no guess was shown as people).
+    private var isScene: Bool { topLine == nil && barcode == nil && (text.hasPrefix("A person") || text.hasPrefix("This looks like a photo of people")) }
     private var sure: Bool { (confidence ?? 0) >= 45 }
 
     private var confirmURL: URL? {
@@ -105,7 +117,9 @@ struct IdentifyResult: View {
         return q.isEmpty ? nil : search(q)
     }
 
-    private var actions: [Identifier.Step] { label.map { Identifier.steps($0, text: ocr, barcode: barcode?.components(separatedBy: " ").first) } ?? [] }
+    /// The card's own decision about what the thing is drives the buttons, never the label text alone.
+    private var kind: Identifier.Category? { value("Kind:").flatMap(Identifier.Category.init(rawValue:)) }
+    private var actions: [Identifier.Step] { label.map { Identifier.steps($0, text: ocr, barcode: barcode?.components(separatedBy: " ").first, category: kind) } ?? [] }
 
     private func search(_ q: String) -> URL? {
         guard let s = q.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) else { return nil }

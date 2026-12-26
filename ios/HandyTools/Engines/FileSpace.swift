@@ -60,7 +60,8 @@ enum FileSpace {
         why = ""
         let root = roots.indices.contains(it.folder) ? roots[it.folder] : nil
         let scoped = root?.startAccessingSecurityScopedResource() ?? false; defer { if scoped { root?.stopAccessingSecurityScopedResource() } }
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("filespace-\(UUID().uuidString)", isDirectory: true)
+        // In Application Support, so a stopped Free up gigabytes run finds its finished copies again after a restart.
+        let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("SmartRuns/Files/\(UUID().uuidString)", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         let dest = dir.appendingPathComponent(it.url.deletingPathExtension().lastPathComponent)
         var made: URL?, note = ""

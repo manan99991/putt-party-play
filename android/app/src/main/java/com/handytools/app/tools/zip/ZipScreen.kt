@@ -139,7 +139,7 @@ fun ZipScreen() {
     var error by remember { mutableStateOf<String?>(null) }
     fun add(list: List<Uri>) { list.forEach { u -> if (items.none { it.uri == u }) items += Zipper.Item(u, Zipper.name(ctx, u), Zipper.bytes(ctx, u)) } }
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { add(it) }
-    val photos = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(100)) { add(it) }
+    val photos = com.handytools.app.ui.rememberTenzyPicker(100) { add(it) }
     val total = items.sumOf { it.bytes }
     val photoCount = items.count { Zipper.isPhoto(it.name) }
 

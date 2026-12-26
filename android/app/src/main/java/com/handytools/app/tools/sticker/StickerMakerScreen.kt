@@ -214,7 +214,7 @@ fun StickerMakerScreen() {
     var waResult by remember { mutableStateOf<String?>(null) }
 
     fun resetActions() { saved = false; copied = false; message = null; waResult = null }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(12)) { uris: List<Uri> ->
+    val picker = com.handytools.app.ui.rememberTenzyPicker(12) { uris: List<Uri> ->
         if (uris.isNotEmpty()) { current = 0; preview = null; resetActions(); s.cut(ctx, uris.take(12)) }
     }
     val camera = rememberCamera { u -> current = 0; preview = null; resetActions(); s.cut(ctx, listOf(u)) }
