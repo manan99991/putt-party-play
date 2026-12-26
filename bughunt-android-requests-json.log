@@ -12230,7 +12230,7 @@
  {
   "class": "request-wrong-first",
   "where": "en/owner: I have a bunch of receipts, put them in a spreadsheet",
-  "why": "top list shows t-meetingnotes, t-ringtone, t-cards, t-scenes; wanted autoruns|+expenseRow|+pullReceipt",
+  "why": "top list shows t-meetingnotes, t-ringtone, t-cards, t-scenes; wanted receipts|details|autoruns|+expenseRow|+pullReceipt|+addToList",
   "shot": ""
  },
  {
@@ -12242,25 +12242,25 @@
  {
   "class": "request-extra",
   "where": "en/owner: scan my receipts",
-  "why": "top list shows f-return-by; wanted autoruns|docs|scancsv|scansort|+expenseRow|+pullReceipt",
+  "why": "top list shows f-return-by; wanted receipts|details|autoruns|docs|scancsv|scansort|+expenseRow|+pullReceipt|+addToList",
   "shot": ""
  },
  {
   "class": "request-extra",
   "where": "en/owner: track my expenses from receipt photos",
-  "why": "top list shows t-memory, t-docs; wanted autoruns|+expenseRow|+pullReceipt",
+  "why": "top list shows t-memory, t-docs; wanted receipts|details|autoruns|+expenseRow|+pullReceipt|+addToList",
   "shot": ""
  },
  {
-  "class": "request-wrong-first",
+  "class": "request-extra",
   "where": "en/owner: receipts",
-  "why": "top list shows t-receipts, t-billsplit, t-invoice; wanted autoruns|docs|scancsv|scansort|+expenseRow|+pullReceipt",
+  "why": "top list shows t-billsplit, t-invoice; wanted receipts|details|autoruns|docs|scancsv|scansort|+expenseRow|+pullReceipt|+addToList",
   "shot": ""
  },
  {
   "class": "request-extra",
   "where": "en/owner: add my receipts to excel every day",
-  "why": "top list shows t-untangle, t-ringtone, t-daydiary; wanted autoruns|+expenseRow",
+  "why": "top list shows t-untangle, t-ringtone, t-daydiary; wanted receipts|details|autoruns|+expenseRow|+addToList",
   "shot": ""
  }
 ]
