@@ -176,7 +176,7 @@ private fun FileShown(u: Uri, m: FileViewer.Meta) {
             when (m.kind) {
                 FileViewer.Kind.IMAGE -> ImageRenderer(u)
                 FileViewer.Kind.PDF -> LockedFirst(u) { PdfView(it) }
-                FileViewer.Kind.TEXT, FileViewer.Kind.JSON, FileViewer.Kind.XML -> TextRenderer(u, m.kind)
+                FileViewer.Kind.TEXT, FileViewer.Kind.JSON, FileViewer.Kind.XML -> { ReadableView(u, m.name); TextRenderer(u, m.kind) }
                 FileViewer.Kind.CSV -> CsvRenderer(u)
                 FileViewer.Kind.ARCHIVE -> ArchiveRenderer(u)
                 FileViewer.Kind.SQLITE -> SqliteRenderer(u)
@@ -185,7 +185,8 @@ private fun FileShown(u: Uri, m: FileViewer.Meta) {
                 FileViewer.Kind.VIDEO -> VideoRenderer(u, m)
                 FileViewer.Kind.EBOOK -> EbookRenderer(u)
                 FileViewer.Kind.DOC -> DocRenderer(u)
-                FileViewer.Kind.BINARY -> BinaryRenderer(u, m.name)
+                FileViewer.Kind.FONT -> FontRenderer(u, m.name)
+                FileViewer.Kind.BINARY -> BinaryRenderer(u, m.name, m.label)
             }
     }
 }
@@ -243,6 +244,7 @@ private fun kindIcon(k: FileViewer.Kind) = when (k) {
     FileViewer.Kind.TEXT, FileViewer.Kind.JSON, FileViewer.Kind.XML, FileViewer.Kind.CSV -> Icons.Outlined.Article
     FileViewer.Kind.EBOOK -> Icons.Outlined.MenuBook
     FileViewer.Kind.DOC -> Icons.Outlined.Description
+    FileViewer.Kind.FONT -> Icons.Outlined.Article
     else -> Icons.Outlined.InsertDriveFile
 }
 
@@ -859,7 +861,19 @@ private fun DocRenderer(uri: Uri) {
 }
 
 @Composable
-private fun BinaryRenderer(uri: Uri, name: String) {
+private fun BinaryRenderer(uri: Uri, name: String, label: String = "") {
+    val ctx = LocalContext.current
+    // 26 Dec (formats-100): an ISO disc lists what's on it; a known kind is named in plain words.
+    val disc by androidx.compose.runtime.produceState<List<FormatReaders.DiscFile>?>(null, uri) {
+        value = if (label == "ISO disc image") withContext(Dispatchers.IO) { FileViewer.isoFiles(ctx, uri) } else null }
+    disc?.takeIf { it.isNotEmpty() }?.let { files ->
+        HCard(Modifier.fillMaxWidth().testTag("viewer-disc")) { Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(com.handytools.app.I18n.t("On this disc") + " · ${files.size}", style = MaterialTheme.typography.titleSmall, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold)
+            files.take(60).forEach { f -> Text(f.path + "  ·  " + android.text.format.Formatter.formatShortFileSize(ctx, f.size), style = MaterialTheme.typography.bodySmall) }
+        } }
+        Spacer(Modifier.height(10.dp))
+    }
+    if (label == "JPEG XL picture") NoteText(com.handytools.app.I18n.t("This phone can't draw JPEG XL pictures yet. Tap Open with to use another app."))
     // 25 Dec: no hex or byte strings on a page people see. Plain words, and the ways on: Open with (above) or ask for it.
     HCard(Modifier.fillMaxWidth().testTag("viewer-unknown")) { Column(Modifier.padding(14.dp)) {
         // 26 Dec: an archive Tenzy can't unpack (7-Zip, RAR) is named as one, with the way on.
@@ -894,4 +908,61 @@ internal fun AskForType(name: String) {
         val subject = "Please support " + (if (ext.isEmpty()) "this file type" else ".$ext files") + " in Tenzy"
         runCatching { ctx.startActivity(Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:" + com.handytools.app.ui.SUPPORT_EMAIL + "?subject=" + Uri.encode(subject))).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
     }
+}
+
+
+/** 26 Dec (formats-100): a font is shown in itself, with the alphabet and a sample line. WOFF is unwrapped first. */
+@Composable
+private fun FontRenderer(uri: Uri, name: String) {
+    val ctx = LocalContext.current
+    val face by androidx.compose.runtime.produceState<android.graphics.Typeface?>(null, uri) {
+        value = withContext(Dispatchers.IO) { runCatching {
+            val raw = ctx.contentResolver.openInputStream(uri)!!.use { it.readNBytesUpTo(30_000_000) }
+            val bytes = if (raw.size > 4 && String(raw, 0, 4, Charsets.ISO_8859_1) == "wOFF") FormatReaders.woffToSfnt(raw) ?: return@runCatching null else raw
+            val f = java.io.File(ctx.cacheDir, "font-" + java.util.UUID.randomUUID() + ".ttf").apply { writeBytes(bytes) }
+            try { android.graphics.Typeface.createFromFile(f).takeIf { it != android.graphics.Typeface.DEFAULT } } finally { f.delete() }
+        }.getOrNull() } }
+    HCard(Modifier.fillMaxWidth().testTag("viewer-font")) { Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        val t = face
+        if (t == null) {
+            Text(com.handytools.app.I18n.t("Tenzy can't show this kind of file yet."), style = MaterialTheme.typography.bodyMedium, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold)
+            Text(com.handytools.app.I18n.t("Tap Open with to use another app on your phone."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+        } else {
+            val fam = androidx.compose.ui.text.font.FontFamily(t)
+            Text("Aa", fontFamily = fam, fontSize = androidx.compose.ui.unit.TextUnit(56f, androidx.compose.ui.unit.TextUnitType.Sp))
+            Text("ABCDEFGHIJKLM NOPQRSTUVWXYZ\nabcdefghijklm nopqrstuvwxyz\n0123456789", fontFamily = fam, style = MaterialTheme.typography.bodyLarge)
+            Text(com.handytools.app.I18n.t("The quick brown fox jumps over the lazy dog."), fontFamily = fam, style = MaterialTheme.typography.titleMedium)
+        }
+    } }
+}
+
+/** 26 Dec (formats-100): calendars, contacts, mail, subtitles and map tracks read as cards, with the one tap that
+ *  lands them where they belong (Calendar, Contacts, Maps). Nothing shows for other text. */
+@Composable
+private fun ReadableView(uri: Uri, name: String) {
+    val ctx = LocalContext.current
+    val r by androidx.compose.runtime.produceState<FormatReaders.Readable?>(null, uri) {
+        value = withContext(Dispatchers.IO) { runCatching {
+            val b = ctx.contentResolver.openInputStream(uri)!!.use { it.readNBytesUpTo(2_000_000) }
+            FormatReaders.readable(name, String(b, Charsets.UTF_8))
+        }.getOrNull() } }
+    val v = r ?: return
+    HCard(Modifier.fillMaxWidth().testTag("viewer-readable")) { Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(com.handytools.app.I18n.t(v.heading), style = MaterialTheme.typography.titleSmall, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold)
+        v.cards.take(40).forEach { c ->
+            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(MaterialTheme.colorScheme.surface).padding(10.dp)) {
+                Text(c.title, style = MaterialTheme.typography.bodyMedium, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold)
+                c.lines.forEach { Text(it, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
+            }
+        }
+        when (v.action) {
+            "calendar" -> com.handytools.app.ui.HPrimaryButton(com.handytools.app.I18n.t("Add to Calendar")) { openExternally(ctx, uri, "text/calendar") }
+            "contacts" -> com.handytools.app.ui.HPrimaryButton(com.handytools.app.I18n.t("Add to Contacts")) { openExternally(ctx, uri, "text/x-vcard") }
+            "map" -> v.cards.firstNotNullOfOrNull { c -> c.lines.firstNotNullOfOrNull { Regex("(-?\\d+\\.\\d+), (-?\\d+\\.\\d+)").find(it) } }?.let { m ->
+                com.handytools.app.ui.HPrimaryButton(com.handytools.app.I18n.t("Show on the map")) {
+                    runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("geo:${m.groupValues[1]},${m.groupValues[2]}?q=${m.groupValues[1]},${m.groupValues[2]}")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+                } }
+        }
+    } }
+    Spacer(Modifier.height(10.dp))
 }

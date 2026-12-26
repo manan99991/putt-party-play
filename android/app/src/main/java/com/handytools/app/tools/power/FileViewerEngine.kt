@@ -22,7 +22,7 @@ import java.util.zip.ZipInputStream
  */
 object FileViewer {
 
-    enum class Kind { IMAGE, PDF, TEXT, JSON, XML, CSV, ARCHIVE, SQLITE, APK, AUDIO, VIDEO, EBOOK, DOC, BINARY }
+    enum class Kind { IMAGE, PDF, TEXT, JSON, XML, CSV, ARCHIVE, SQLITE, APK, AUDIO, VIDEO, EBOOK, DOC, FONT, BINARY }
 
     data class Meta(
         val name: String,
@@ -75,6 +75,18 @@ object FileViewer {
         val h = header(ctx, uri, 64)
         val declared = (ctx.contentResolver.getType(uri) ?: "").lowercase()
 
+        // 26 Dec (formats-100): Photoshop, fonts, icons, JPEG XL, MIDI, RAR, ISO discs and Kindle books by their first bytes.
+        when (FormatReaders.extOf(header(ctx, uri, 128)) ?: ext.takeIf { it in setOf("psd", "psb", "ttf", "otf", "woff", "woff2", "ttc", "jxl") }) {
+            "psd", "psb" -> return Meta(name, size, "image/vnd.adobe.photoshop", Kind.IMAGE, "Photoshop picture", null)
+            "ttf", "otf", "ttc" -> return Meta(name, size, "font/" + (if (ext == "otf") "otf" else "ttf"), Kind.FONT, com.handytools.app.I18n.t("Font"), null)
+            "woff", "woff2" -> return Meta(name, size, "font/woff", Kind.FONT, com.handytools.app.I18n.t("Web font"), null)
+            "ico" -> return img(ctx, uri, name, size, "image/x-icon", "Icon")
+            "jxl" -> return Meta(name, size, "image/jxl", Kind.BINARY, "JPEG XL picture", null)
+            "mid" -> return Meta(name, size, "audio/midi", Kind.AUDIO, "MIDI music", null)
+            "rar" -> return Meta(name, size, "application/vnd.rar", Kind.BINARY, "RAR archive", null)
+            "mobi" -> if (ext !in EBOOK_EXT) return Meta(name, size, "application/x-mobipocket-ebook", Kind.EBOOK, "Mobipocket book", null)
+        }
+        if (ext == "iso" || FormatReaders.isIso(header(ctx, uri, 32774))) return Meta(name, size, "application/x-iso9660-image", Kind.BINARY, "ISO disc image", null)
         // --- content signatures (magic numbers) ---
         when {
             startsWith(h, 0x25, 0x50, 0x44, 0x46) -> // %PDF
@@ -635,8 +647,34 @@ object FileViewer {
      *  JPEG preview that cameras embed inside RAW files — that's how you view a RAW on a phone. */
     fun decodeImageSmart(ctx: Context, uri: Uri): Bitmap? {
         loadBitmap(ctx, uri, 2400)?.let { return it }
+        psdBitmap(ctx, uri)?.let { return it }
         return rawEmbeddedPreview(ctx, uri)
     }
+
+    /** A Photoshop file's flattened picture (FormatReaders.psd), scaled to at most 2400 px. */
+    fun psdBitmap(ctx: Context, uri: Uri): Bitmap? = runCatching {
+        val h = header(ctx, uri, 4)
+        if (h.size < 4 || String(h, Charsets.ISO_8859_1) != "8BPS") return null
+        val p = FormatReaders.psd(readBytes(ctx, uri, 200 * 1024 * 1024)) ?: return null
+        val b = Bitmap.createBitmap(p.argb, p.width, p.height, Bitmap.Config.ARGB_8888)
+        val k = 2400f / maxOf(p.width, p.height)
+        if (k < 1f) Bitmap.createScaledBitmap(b, (p.width * k).toInt().coerceAtLeast(1), (p.height * k).toInt().coerceAtLeast(1), true) else b
+    }.getOrNull()
+
+    /** The files on an ISO disc, read a piece at a time (never the whole disc). */
+    fun isoFiles(ctx: Context, uri: Uri): List<FormatReaders.DiscFile>? = runCatching {
+        ctx.contentResolver.openFileDescriptor(uri, "r")?.use { pfd ->
+            java.io.FileInputStream(pfd.fileDescriptor).channel.use { ch ->
+                FormatReaders.isoFiles({ off, len ->
+                    if (off < 0 || len <= 0 || off + len > ch.size()) null else {
+                        val buf = java.nio.ByteBuffer.allocate(len); ch.position(off)
+                        while (buf.hasRemaining() && ch.read(buf) > 0) {}
+                        buf.array()
+                    }
+                })
+            }
+        }
+    }.getOrNull()
 
     /** Scan the file for the largest embedded JPEG (SOI … EOI) and decode it — works for most RAW. */
     fun rawEmbeddedPreview(ctx: Context, uri: Uri): Bitmap? {
