@@ -14,7 +14,7 @@ final class GigabytesUITests: XCTestCase {
 
     func testFreeUpGigabytesOnARealVideo() {
         let app = XCUIApplication.tenzy()
-        app.launchArguments = ["-route", "reclaim", "-uitest", "-seedheavyvideo"]
+        app.launchArguments = ["-route", "reclaim", "-uitest", "-seedheavyvideo", "-seedfileclip"]
         addUIInterruptionMonitor(withDescription: "photos") { alert in
             for b in ["Delete", "Allow Full Access", "Allow", "OK"] where alert.buttons[b].exists { alert.buttons[b].tap(); return true }
             return false
@@ -28,6 +28,9 @@ final class GigabytesUITests: XCTestCase {
         XCTAssertTrue(run.waitForExistence(timeout: 240), "the scan found nothing to shrink")
         for _ in 0..<4 where !run.isHittable { app.swipeUp(velocity: .slow) }
         shot(app, "picked")
+        // Files join the same batch: the clip saved in Tenzy's own files is listed with the Photos.
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Big clip'")).firstMatch.exists || app.buttons.matching(NSPredicate(format: "label CONTAINS 'Big clip'")).firstMatch.exists,
+                      "the big file isn't in the batch")
         run.tap()
         XCTAssertTrue(any["reclaim-eta"].firstMatch.waitForExistence(timeout: 30), "no time left while working")
         shot(app, "working")
@@ -60,7 +63,14 @@ final class GigabytesUITests: XCTestCase {
         XCTAssertTrue(keep.waitForExistence(timeout: 900), "Keep isn't offered")
         for _ in 0..<4 where !keep.isHittable { app.swipeUp(velocity: .slow) }
         keep.tap()
-        app.tap()   // lets the interruption monitor answer iPhone's delete prompt
+        // iPhone's own "Allow Tenzy to delete N items?" is drawn by the system: answer it there.
+        let sb = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        for _ in 0..<3 {
+            let del = sb.buttons["Delete"].firstMatch
+            if del.waitForExistence(timeout: 15) { shot(app, "delete-prompt"); del.tap(); break }
+            let inApp = app.alerts.buttons["Delete"].firstMatch
+            if inApp.exists { inApp.tap(); break }
+        }
         let ok = any["deleted-ok"].firstMatch
         if ok.waitForExistence(timeout: 20) { shot(app, "recoverable-notice"); ok.tap() }
         let ba = any["reclaim-before-after"].firstMatch

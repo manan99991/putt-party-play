@@ -1,6 +1,7 @@
 import SwiftUI
 import Photos
 import AVKit
+import QuickLookThumbnailing
 
 /// Free up space (bulk) — Part A, the iOS mirror of the Android `ReclaimScreen`. Scans photos AND videos together,
 /// pre-picks the biggest (Biggest 20 by default, Biggest 50, Pick all, or swipe to multi-select), shrinks the whole
@@ -12,10 +13,14 @@ import AVKit
 struct ReclaimView: View {
     /// One scanned candidate plus whether it's a video — the list mixes both, so each row carries its own kind.
     struct Item: Identifiable, Equatable {
-        let candidate: Shrinker.Candidate
+        /// A photo or video in Photos, or (25 Dec, Manan: many videos and files in one go) a big file in Tenzy's files or a folder added.
+        var candidate: Shrinker.Candidate? = nil
+        var file: FileSpace.Item? = nil
         let isVideo: Bool
-        var id: String { candidate.id }
-        var bytes: Int { candidate.bytes }
+        init(candidate: Shrinker.Candidate, isVideo: Bool) { self.candidate = candidate; self.isVideo = isVideo }
+        init(file: FileSpace.Item) { self.file = file; isVideo = file.kind == .video }
+        var id: String { candidate?.id ?? file?.id ?? "" }
+        var bytes: Int { candidate?.bytes ?? file?.bytes ?? 0 }
     }
 
     enum Stage { case start, scanning, picking, working, results, done }
@@ -50,6 +55,8 @@ struct ReclaimView: View {
     @State private var comparing: Shrinker.Made?
     @State private var resumable: ReclaimRun.State?
     @State private var keeping = false
+    @State private var fileMade: [String: FileSpace.Made] = [:]
+    private var fileRoots: [URL] { [FileSpace.own] + FileSpace.folders() }
 
     var body: some View {
         ToolPage(title: "Free up space",
@@ -78,7 +85,7 @@ struct ReclaimView: View {
         }
         .sheet(item: Binding(get: { playing.map { ReclaimPlay(url: $0) } }, set: { playing = $0?.url })) { MediaPlayerSheet(url: $0.url) }
         .sheet(item: $looking) { m in PhotoCompare(made: m) }
-        .sheet(item: $comparing) { m in VideoSideBySide(made: m) }
+        .sheet(item: $comparing) { m in VideoSideBySide(made: m, originalFile: fileMade[m.id]?.item.url, roots: fileRoots) }
         .onAppear {
             freeNow = ReclaimRun.freeBytes()
             if stage == .start, job == nil { resumable = ReclaimRun.unfinished }
@@ -234,10 +241,10 @@ struct ReclaimView: View {
     /// One result: its picture, the sizes, a side-by-side look, and keep new or keep original.
     @ViewBuilder private func row(_ m: Binding<Shrinker.Made>) -> some View {
         let it = m.wrappedValue
-        let isVid = found.first { $0.id == it.id }?.isVideo ?? (it.file.pathExtension.lowercased() != "heic")
+        let isVid = found.first { $0.id == it.id }?.isVideo ?? ["mov", "mp4", "m4v"].contains(it.file.pathExtension.lowercased())
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
             HStack(spacing: HandySpacing.s12) {
-                Button { if isVid { comparing = it } else { looking = it } } label: {
+                Button { if isVid { comparing = it } else if fileMade[it.id] == nil { looking = it } else { playing = it.file } } label: {
                     ZStack { thumb(it.id); Image(systemName: "rectangle.split.2x1.fill").font(.title3).foregroundStyle(.white).shadow(radius: 3) }
                 }
                 .buttonStyle(.plain).accessibilityLabel(L("Compare with the original")).accessibilityIdentifier("reclaim-preview")
@@ -327,7 +334,8 @@ struct ReclaimView: View {
     }
 
     private func line(_ it: Item) -> String {
-        let c = it.candidate
+        if let f = it.file { return [L("File"), f.url.lastPathComponent].joined(separator: " · ") }
+        guard let c = it.candidate else { return "" }
         let when = c.asset.creationDate?.formatted(date: .abbreviated, time: .omitted) ?? ""
         let kind = L(it.isVideo ? "Video" : "Photo")
         let detail = it.isVideo ? GeoFormat.duration(c.seconds) : "\(c.asset.pixelWidth)×\(c.asset.pixelHeight)"
@@ -335,7 +343,14 @@ struct ReclaimView: View {
     }
 
     private func loadThumb(_ id: String) async {
-        guard thumbs[id] == nil, let a = PHAsset.fetchAssets(withLocalIdentifiers: [id], options: nil).firstObject else { return }
+        guard thumbs[id] == nil else { return }
+        if id.hasPrefix("/") {
+            // A file: Quick Look draws its first page or frame.
+            let r = QLThumbnailGenerator.Request(fileAt: URL(fileURLWithPath: id), size: CGSize(width: 80, height: 80), scale: 2, representationTypes: .thumbnail)
+            if let t = try? await QLThumbnailGenerator.shared.generateBestRepresentation(for: r) { thumbs[id] = t.uiImage }
+            return
+        }
+        guard let a = PHAsset.fetchAssets(withLocalIdentifiers: [id], options: nil).firstObject else { return }
         if let img = await PhotoFetch.picture(a, size: CGSize(width: 160, height: 160), fill: true) { thumbs[id] = img }
     }
 
@@ -370,7 +385,10 @@ struct ReclaimView: View {
                     var byID: [String: Item] = [:]
                     photos.forEach { byID[$0.id] = Item(candidate: $0, isVideo: false) }
                     videos.forEach { byID[$0.id] = Item(candidate: $0, isVideo: true) }
-                    let list = order.compactMap { byID[$0.id] }
+                    // Big files too (videos, PDFs, recordings in Tenzy's files and folders added), in the same batch, biggest first.
+                    let roots = await MainActor.run { fileRoots }
+                    let files = FileSpace.scan(roots).filter { $0.kind != .old }.map { Item(file: $0) }
+                    let list = ReclaimRun.order(order.compactMap { byID[$0.id] } + files) { $0.bytes }
                     let big = Set(Reclaim.biggest(photos: photos.map { Reclaim.Pick(id: $0.id, bytes: $0.bytes, isVideo: false) },
                                                   videos: videos.map { Reclaim.Pick(id: $0.id, bytes: $0.bytes, isVideo: true) },
                                                   n: 20).map(\.id))
@@ -399,7 +417,7 @@ struct ReclaimView: View {
     private func go(_ chosen: [Item]) {
         stage = .working; current = 0; progress = 0; pending = chosen.count; startedAt = Date(); leftLine = ""
         totalBytes = chosen.reduce(0) { $0 + $1.bytes }
-        let how = strength, total = Double(max(1, totalBytes))
+        let how = strength, total = Double(max(1, totalBytes)), roots = fileRoots
         let lanes = ReclaimRun.atOnce(lowPower: ProcessInfo.processInfo.isLowPowerModeEnabled, thermal: ProcessInfo.processInfo.thermalState, cores: ProcessInfo.processInfo.activeProcessorCount)
         job = Task {
             let out: [Shrinker.Made] = await Completion.run("Free up gigabytes",
@@ -411,7 +429,15 @@ struct ReclaimView: View {
                                                  JobLive.report(p); progress = max(progress, p); current = min(chosen.count - 1, max(current, n))
                                                  leftLine = ReclaimRun.leftLine(ReclaimRun.secondsLeft(doneBytes: progress * total, totalBytes: total, elapsed: Date().timeIntervalSince(startedAt)))
                                              } }) { it, part in
-                    let r: Shrinker.Made? = it.isVideo ? await Shrinker.video(it.candidate, strength: how, progress: part) : await Shrinker.photo(it.candidate)
+                    var r: Shrinker.Made?
+                    if let f = it.file {
+                        if let m = await FileSpace.shrink(f, roots: roots, progress: part) {
+                            r = Shrinker.Made(id: f.id, file: m.copy, before: f.bytes, after: m.after, worstDB: Reclaim.samePictureDB)
+                            await MainActor.run { fileMade[f.id] = m }
+                        }
+                    } else if let c = it.candidate {
+                        r = it.isVideo ? await Shrinker.video(c, strength: how, progress: part) : await Shrinker.photo(c)
+                    }
                     // Saved at once, so a stopped run carries on from here; and shown at once, so it can be kept now.
                     ReclaimRun.update { ReclaimRun.finish($0, id: it.id, made: r.map { ReclaimRun.Done(id: $0.id, file: $0.file.path, before: $0.before, after: $0.after, worstDB: $0.worstDB, isVideo: it.isVideo) }) }
                     await MainActor.run { pending -= 1; if let r { made.append(r) } else { skipped += 1 } }
@@ -422,6 +448,7 @@ struct ReclaimView: View {
             await MainActor.run {
                 _ = out
                 progress = 1; stage = .results; freeNow = ReclaimRun.freeBytes()
+                if !made.isEmpty { finishIfDecided() }
                 if Task.isCancelled { note = "Stopped. Here's what was finished — tap Carry on next time to do the rest." }
             }
         }
@@ -439,7 +466,11 @@ struct ReclaimView: View {
         let fetched = PHAsset.fetchAssets(withLocalIdentifiers: r.todo, options: nil)
         var byID: [String: PHAsset] = [:]
         fetched.enumerateObjects { a, _, _ in byID[a.localIdentifier] = a }
-        for id in r.todo { if let a = byID[id] { items.append(Item(candidate: Shrinker.Candidate(asset: a, bytes: r.bytes[id] ?? Shrinker.bytes(a)), isVideo: a.mediaType == .video)) } }
+        let fileIDs = Set((r.todo + r.done.map(\.id)).filter { $0.hasPrefix("/") })
+        let files = fileIDs.isEmpty ? [:] : Dictionary(FileSpace.scan(fileRoots).filter { fileIDs.contains($0.id) }.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+        for d in r.done where !r.kept.contains(d.id) { if let f = files[d.id], FileManager.default.fileExists(atPath: d.file) { fileMade[d.id] = FileSpace.Made(item: f, copy: URL(fileURLWithPath: d.file), after: d.after, note: "") } }
+        made.removeAll { $0.id.hasPrefix("/") && fileMade[$0.id] == nil }
+        for id in r.todo { if let f = files[id] { items.append(Item(file: f)); continue }; if let a = byID[id] { items.append(Item(candidate: Shrinker.Candidate(asset: a, bytes: r.bytes[id] ?? Shrinker.bytes(a)), isVideo: a.mediaType == .video)) } }
         found = items + found.filter { f in !items.contains { $0.id == f.id } }
         picked = Set(items.map(\.id))
         if items.isEmpty { stage = .results; return }
@@ -454,16 +485,32 @@ struct ReclaimView: View {
     /// Keeps the given smaller copies (any time, even while the rest are still being made). The originals go to Recently Deleted.
     @MainActor private func keep(_ these: [Shrinker.Made]) async {
         keeping = true; defer { keeping = false }
-        let r = await Shrinker.keep(these)
+        // Files: the copy goes next to the original, and the original to Files' Recently Deleted (or Tenzy's bin for 30 days).
+        let files = these.compactMap { m in fileMade[m.id].map { f -> FileSpace.Made in var x = f; x.keep = true; return x } }
+        if !files.isEmpty {
+            let o = FileSpace.keep(files, roots: fileRoots)
+            let done = files.prefix(o.kept).map(\.id)
+            for id in files.map(\.id) where !(FileManager.default.fileExists(atPath: id)) || done.contains(id) { kept.insert(id) }
+            freed += o.freed
+            if o.kept > 0 { DeletedNote.show(.app) }
+        }
+        let media = these.filter { fileMade[$0.id] == nil }
+        if media.isEmpty { freeNow = ReclaimRun.freeBytes(); HandyHaptics.success(); finishIfDecided(); return }
+        let r = await Shrinker.keep(media)
         freeNow = ReclaimRun.freeBytes()
         if r.kept == 0 && !r.deleted { note = "Photos didn't take the new copies, so nothing changed. Try again."; return }
         if r.deleted {
-            for m in these { kept.insert(m.id) }
-            ReclaimRun.update { var s = $0; s.kept = Array(Set(s.kept).union(these.map(\.id))); return s }
+            for m in media { kept.insert(m.id) }
+            ReclaimRun.update { var s = $0; s.kept = Array(Set(s.kept).union(media.map(\.id))); return s }
             freed += r.freed
         } else { keptBoth += r.kept }
         HandyHaptics.success()
         // Everything finished is decided and nothing is still running: done.
+        finishIfDecided()
+    }
+
+    /// Everything finished is decided and nothing is still running: the done card, with free space before and after.
+    private func finishIfDecided() {
         if stage == .results, !made.contains(where: { $0.keepNew && !kept.contains($0.id) }) { ReclaimRun.clear(); stage = .done }
     }
 
@@ -492,8 +539,12 @@ struct ReclaimDoor: View {
 /// One play button runs both from the same moment; scrubbing one moves the other.
 struct VideoSideBySide: View {
     let made: Shrinker.Made
+    /// A file's original (Files too); nil for a video in Photos.
+    var originalFile: URL? = nil
+    var roots: [URL] = []
     @Environment(\.dismiss) private var dismiss
     @State private var original: AVPlayer?
+    @State private var opened: [URL] = []
     @State private var smaller: AVPlayer?
     @State private var playing = false
 
@@ -517,11 +568,14 @@ struct VideoSideBySide: View {
         }
         .task {
             smaller = AVPlayer(url: made.file); smaller?.isMuted = true
-            if let a = PHAsset.fetchAssets(withLocalIdentifiers: [made.id], options: nil).firstObject, let v = await PhotoFetch.video(a) {
+            if let f = originalFile {
+                opened = roots.filter { $0.startAccessingSecurityScopedResource() }
+                original = AVPlayer(url: f)
+            } else if let a = PHAsset.fetchAssets(withLocalIdentifiers: [made.id], options: nil).firstObject, let v = await PhotoFetch.video(a) {
                 original = AVPlayer(playerItem: AVPlayerItem(asset: v))
             }
         }
-        .onDisappear { original?.pause(); smaller?.pause() }
+        .onDisappear { original?.pause(); smaller?.pause(); opened.forEach { $0.stopAccessingSecurityScopedResource() } }
     }
 
     private func side(_ p: AVPlayer?, title: String, id: String) -> some View {
