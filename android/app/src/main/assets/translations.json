@@ -57099,6 +57099,7 @@
   "pt": "%@ prontos a guardar — toque para escolher o que manter.",
   "zh": "%@ 已可保存 — 轻点选择要保留的内容。"
  },
+<<<<<<< Updated upstream
 "A person": {"de": "Eine Person", "es": "Una persona", "fr": "Une personne", "hi": "एक व्यक्ति", "it": "Una persona", "ja": "人物", "pt": "Uma pessoa", "zh": "一个人"},
 "A photo of people": {"de": "Ein Foto von Menschen", "es": "Una foto de personas", "fr": "Une photo de personnes", "hi": "लोगों की फ़ोटो", "it": "Una foto di persone", "ja": "人物の写真", "pt": "Uma foto de pessoas", "zh": "一张人物照片"},
 "About this animal": {"es": "Sobre este animal", "fr": "À propos de cet animal", "de": "Über dieses Tier", "it": "Su questo animale", "pt": "Sobre este animal", "hi": "इस जानवर के बारे में", "ja": "この動物について", "zh": "关于这种动物"},
@@ -57111,4 +57112,128 @@
 "Identify & value": {"de": "Erkennen & bewerten", "es": "Identificar y valorar", "fr": "Identifier et estimer", "hi": "पहचानें और कीमत जानें", "it": "Identifica e valuta", "ja": "識別と査定", "pt": "Identificar e avaliar", "zh": "识别与估价"},
 "About this work": {"de": "Über dieses Werk", "es": "Sobre esta obra", "fr": "À propos de cette œuvre", "hi": "इस कृति के बारे में", "it": "Su quest'opera", "ja": "この作品について", "pt": "Sobre esta obra", "zh": "关于这件作品"},
 "A person. Tenzy never puts a name to a face. To name something else, get in close on just that thing.": {"es": "Una persona. Tenzy nunca pone nombre a una cara. Para identificar otra cosa, acércate solo a ella.", "fr": "Une personne. Tenzy ne met jamais de nom sur un visage. Pour nommer autre chose, rapprochez-vous de cette seule chose.", "de": "Eine Person. Tenzy gibt einem Gesicht nie einen Namen. Um etwas anderes zu benennen, geh nah an genau dieses Ding heran.", "it": "Una persona. Tenzy non dà mai un nome a un volto. Per riconoscere altro, avvicinati solo a quella cosa.", "pt": "Uma pessoa. O Tenzy nunca põe nome num rosto. Para identificar outra coisa, aproxime-se só dela.", "hi": "एक व्यक्ति। Tenzy किसी चेहरे को कभी नाम नहीं देता। कुछ और पहचानने के लिए सिर्फ़ उसी चीज़ के पास जाएँ।", "ja": "人物です。Tenzyは顔に名前を付けません。ほかの物を調べるには、その物だけに近づいて撮ってください。", "zh": "这是一个人。Tenzy 从不给人脸标名字。想识别别的东西，请只对准那样东西拍近一点。"}
+||||||| Stash base
+ }
+=======
+ "Best moments": {
+  "de": "Beste Momente",
+  "es": "Mejores momentos",
+  "fr": "Meilleurs moments",
+  "hi": "सबसे अच्छे पल",
+  "it": "Momenti migliori",
+  "ja": "ベストな瞬間",
+  "pt": "Melhores momentos",
+  "zh": "最佳瞬间"
+ },
+ "Big smile": {
+  "de": "Breites Lächeln",
+  "es": "Gran sonrisa",
+  "fr": "Grand sourire",
+  "hi": "बड़ी मुस्कान",
+  "it": "Gran sorriso",
+  "ja": "満面の笑み",
+  "pt": "Grande sorriso",
+  "zh": "灿烂笑容"
+ },
+ "Smiles": {
+  "de": "Lächeln",
+  "es": "Sonrisas",
+  "fr": "Sourires",
+  "hi": "मुस्कानें",
+  "it": "Sorrisi",
+  "ja": "笑顔",
+  "pt": "Sorrisos",
+  "zh": "笑容"
+ },
+ "Eyes open": {
+  "de": "Augen offen",
+  "es": "Ojos abiertos",
+  "fr": "Yeux ouverts",
+  "hi": "आँखें खुली",
+  "it": "Occhi aperti",
+  "ja": "目が開いている",
+  "pt": "Olhos abertos",
+  "zh": "睁着眼"
+ },
+ "Loudest moment": {
+  "de": "Lautester Moment",
+  "es": "Momento más fuerte",
+  "fr": "Moment le plus fort",
+  "hi": "सबसे तेज़ आवाज़ का पल",
+  "it": "Momento più forte",
+  "ja": "一番大きな音",
+  "pt": "Momento mais alto",
+  "zh": "最响的瞬间"
+ },
+ "Most action": {
+  "de": "Meiste Action",
+  "es": "Más acción",
+  "fr": "Le plus d'action",
+  "hi": "सबसे ज़्यादा हलचल",
+  "it": "Più azione",
+  "ja": "一番動きがある",
+  "pt": "Mais ação",
+  "zh": "动作最多"
+ },
+ "Sharpest": {
+  "de": "Am schärfsten",
+  "es": "Más nítido",
+  "fr": "Le plus net",
+  "hi": "सबसे साफ़",
+  "it": "Più nitido",
+  "ja": "一番くっきり",
+  "pt": "Mais nítido",
+  "zh": "最清晰"
+ },
+ "Clear shot": {
+  "de": "Klares Bild",
+  "es": "Toma clara",
+  "fr": "Image nette",
+  "hi": "साफ़ तस्वीर",
+  "it": "Scatto chiaro",
+  "ja": "はっきりした一枚",
+  "pt": "Imagem nítida",
+  "zh": "清晰画面"
+ },
+ "Tables and spreadsheets": {
+  "de": "Tabellen",
+  "es": "Tablas y hojas de cálculo",
+  "fr": "Tableaux et feuilles de calcul",
+  "hi": "टेबल और स्प्रेडशीट",
+  "it": "Tabelle e fogli di calcolo",
+  "ja": "表とスプレッドシート",
+  "pt": "Tabelas e planilhas",
+  "zh": "表格和电子表格"
+ },
+ "Looking for tables: rows and columns, ruled grids, timetables and spreadsheets.": {
+  "de": "Sucht nach Tabellen: Zeilen und Spalten, Raster, Fahrpläne und Tabellenblätter.",
+  "es": "Buscando tablas: filas y columnas, cuadrículas, horarios y hojas de cálculo.",
+  "fr": "Recherche de tableaux : lignes et colonnes, grilles, horaires et feuilles de calcul.",
+  "hi": "टेबल ढूँढ रहा है: पंक्तियाँ और कॉलम, ग्रिड, समय-सारिणी और स्प्रेडशीट।",
+  "it": "Cerco tabelle: righe e colonne, griglie, orari e fogli di calcolo.",
+  "ja": "表を探しています：行と列、罫線の表、時刻表、スプレッドシート。",
+  "pt": "Procurando tabelas: linhas e colunas, grades, horários e planilhas.",
+  "zh": "正在查找表格：行和列、格线表、时刻表和电子表格。"
+ },
+ "Posters, flyers and invitations": {
+  "de": "Plakate, Flyer und Einladungen",
+  "es": "Carteles, folletos e invitaciones",
+  "fr": "Affiches, flyers et invitations",
+  "hi": "पोस्टर, पर्चे और निमंत्रण",
+  "it": "Locandine, volantini e inviti",
+  "ja": "ポスター、チラシ、招待状",
+  "pt": "Cartazes, folhetos e convites",
+  "zh": "海报、传单和邀请函"
+ },
+ "Looking for posters, flyers and invitations with a date on them.": {
+  "de": "Sucht nach Plakaten, Flyern und Einladungen mit einem Datum.",
+  "es": "Buscando carteles, folletos e invitaciones con fecha.",
+  "fr": "Recherche d'affiches, de flyers et d'invitations avec une date.",
+  "hi": "तारीख वाले पोस्टर, पर्चे और निमंत्रण ढूँढ रहा है।",
+  "it": "Cerco locandine, volantini e inviti con una data.",
+  "ja": "日付のあるポスター、チラシ、招待状を探しています。",
+  "pt": "Procurando cartazes, folhetos e convites com data.",
+  "zh": "正在查找带日期的海报、传单和邀请函。"
+ }
+>>>>>>> Stashed changes
 }

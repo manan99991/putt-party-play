@@ -9,9 +9,7 @@ read = lambda p: open(p, encoding='utf-8').read()
 def put(name, s): open(f'{src}/{name}.swift', 'w').write(s)
 NET = 'import Foundation\n#if canImport(FoundationNetworking)\nimport FoundationNetworking\n#endif\n'
 
-for f in ('NumberWatch', 'Trip', 'Amount', 'MomentPick'): put(f, read(E + f + '.swift'))
-# 25 Dec: the table finder's rule (CGRect is Foundation's on Linux).
-put('TableShape', read(E + 'TableShape.swift').replace('import CoreGraphics\n', ''))
+for f in ('NumberWatch', 'Trip', 'Amount'): put(f, read(E + f + '.swift'))
 p = read(E + 'PriceWatch.swift').replace('import Foundation\n', NET, 1)
 put('PriceWatch', re.sub(r'\n[^\n]*allowsExpensiveNetworkAccess[^\n]*', '', p))
 m = read(E + 'ParkingMeter.swift').replace('import ActivityKit\n', '')
@@ -59,7 +57,7 @@ open(out + '/Sources/CoreLocation/C.swift', 'w').write('''public struct CLLocati
 public final class CLLocation { let c: CLLocationCoordinate2D; public init(latitude: Double, longitude: Double) { c = .init(latitude: latitude, longitude: longitude) }
   public func distance(from o: CLLocation) -> Double { 0 } }
 ''')
-WHOLE = ('NextUpTests', 'PriceWatchOutputTests', 'EverydayOutputTests', 'MomentTableRuleTests')
+WHOLE = ('NextUpTests', 'PriceWatchOutputTests', 'EverydayOutputTests')
 for f in WHOLE: shutil.copy(T + f + '.swift', tst)
 shutil.copy('ios/HandyTools/translations.json', out)
 open(out + '/Package.swift', 'w').write('''// swift-tools-version:5.9
