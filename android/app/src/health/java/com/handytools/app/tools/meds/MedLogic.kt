@@ -10,7 +10,13 @@ import java.util.UUID
  * optional end date and follow-up, and an optional pill count with a refill alert. Pure, so it's JVM-tested with the
  * same cases as the iPhone. A reminder tool, not medical advice: it never suggests a dose.
  */
-enum class Pattern(val key: String) { DAILY("daily"), WEEKDAYS("weekdays"), EVERY_HOURS("everyHours"), AS_NEEDED("asNeeded");
+/** How often, in plain words; saved by the same names the iPhone uses, so lists move both ways (26 Dec: any frequency). */
+enum class Pattern(val key: String, val words: String) {
+    DAILY("daily", "Every day"), WEEKDAYS("weekdays", "Some days of the week"), EVERY_HOURS("everyHours", "Every few hours"),
+    EVERY_DAYS("everyDays", "Every few days"), EVERY_WEEKS("everyWeeks", "Every few weeks"), EVERY_MONTHS("everyMonths", "Every few months"),
+    MONTH_DAY("monthDay", "Same date each month"), CYCLE("cycle", "Days on, days off"), ONCE("once", "Just once"), AS_NEEDED("asNeeded", "When I need it");
+    /** Far enough apart for a heads-up days before and a Calendar entry. */
+    val longGap get() = this in setOf(EVERY_WEEKS, EVERY_MONTHS, MONTH_DAY, ONCE)
     companion object { fun of(k: String) = values().firstOrNull { it.key == k } ?: DAILY }
 }
 
@@ -33,12 +39,22 @@ data class Med(
     val supply: Int? = null,
     val perDose: Int? = null,
     val refillAt: Int? = null,
+    // 26 Dec, same meaning and names as the iPhone's:
+    val every: Int? = null,
+    val dayOfMonth: Int? = null,
+    val daysOn: Int? = null,
+    val daysOff: Int? = null,
+    val earlyDays: Int? = null,
+    val strength: String? = null,
+    val form: String? = null,
     /** "As needed" only: what the label says, typed or read by the person. Tenzy counts, it never works a dose out. */
     val gapHours: Int? = null,
     val maxADay: Int? = null,
 ) {
     /** The times it's due, without the words around them. Changed times say nothing about the days before. */
-    val timing: List<String> get() = listOf(pattern.key, times.sorted().joinToString { "${it.hour}:${it.minute}" }, weekdays.sorted().toString(), "$everyHours $firstHour $lastHour")
+    val timing: List<String> get() = listOf(pattern.key, times.sorted().joinToString { "${it.hour}:${it.minute}" }, weekdays.sorted().toString(), "$everyHours $firstHour $lastHour", "$every $dayOfMonth $daysOn $daysOff")
+    /** What the alert says under the name: the dose, the strength, the note. */
+    val alertBody: String get() = listOf(dose, strength ?: "", note).filter { it.isNotBlank() }.joinToString(" · ")
 }
 
 /** [skipped]: left out on purpose: not taken, and not forgotten either. */
@@ -59,7 +75,8 @@ object MedLogic {
 
     /** The clock times a medicine is due on any day it's due. */
     fun clockTimes(m: Med): List<TimeOfDay> = when (m.pattern) {
-        Pattern.DAILY, Pattern.WEEKDAYS -> m.times.toSet().sorted()
+        Pattern.AS_NEEDED -> emptyList()
+        Pattern.DAILY, Pattern.WEEKDAYS, Pattern.EVERY_DAYS, Pattern.EVERY_WEEKS, Pattern.EVERY_MONTHS, Pattern.MONTH_DAY, Pattern.CYCLE, Pattern.ONCE -> m.times.toSet().sorted()
         Pattern.EVERY_HOURS -> {
             val step = m.everyHours.coerceIn(1, 24)
             val last = if (m.lastHour >= m.firstHour) m.lastHour else m.firstHour
@@ -73,8 +90,72 @@ object MedLogic {
         val d = startOfDay(day)
         if (d < startOfDay(m.start)) return false
         if (m.end != null && d > startOfDay(m.end)) return false
-        if (m.pattern == Pattern.WEEKDAYS) return Calendar.getInstance().apply { timeInMillis = d }.get(Calendar.DAY_OF_WEEK) in m.weekdays
-        return true
+        val first = startOfDay(m.start)
+        val c = Calendar.getInstance().apply { timeInMillis = d }
+        return when (m.pattern) {
+            Pattern.WEEKDAYS -> c.get(Calendar.DAY_OF_WEEK) in m.weekdays
+            Pattern.DAILY, Pattern.EVERY_HOURS, Pattern.AS_NEEDED -> true
+            Pattern.EVERY_DAYS -> daysBetween(first, d) % maxOf(1, m.every ?: 2) == 0
+            Pattern.EVERY_WEEKS -> daysBetween(first, d) % (7 * maxOf(1, m.every ?: 1)) == 0
+            Pattern.EVERY_MONTHS -> isMonthStep(first, d, maxOf(1, m.every ?: 1))
+            Pattern.MONTH_DAY -> {
+                val want = minOf(maxOf(1, m.dayOfMonth ?: Calendar.getInstance().apply { timeInMillis = first }.get(Calendar.DAY_OF_MONTH)), c.getActualMaximum(Calendar.DAY_OF_MONTH))
+                c.get(Calendar.DAY_OF_MONTH) == want
+            }
+            Pattern.CYCLE -> { val on = maxOf(1, m.daysOn ?: 21); val off = maxOf(0, m.daysOff ?: 7); daysBetween(first, d) % (on + off) < on }
+            Pattern.ONCE -> d == first
+        }
+    }
+
+    /** Whole calendar days from a to b, counted on the calendar so a clock change never shifts it. */
+    fun daysBetween(a: Long, b: Long): Int {
+        val z = java.time.ZoneId.systemDefault()
+        return java.time.temporal.ChronoUnit.DAYS.between(java.time.Instant.ofEpochMilli(a).atZone(z).toLocalDate(), java.time.Instant.ofEpochMilli(b).atZone(z).toLocalDate()).toInt()
+    }
+
+    /** Every N months, always counted from the first day (Jan 31 → Apr 30 → Jul 31); a short month uses its last day. */
+    fun isMonthStep(first: Long, d: Long, n: Int): Boolean {
+        val f = Calendar.getInstance().apply { timeInMillis = first }; val t = Calendar.getInstance().apply { timeInMillis = d }
+        val rough = (t.get(Calendar.YEAR) - f.get(Calendar.YEAR)) * 12 + t.get(Calendar.MONTH) - f.get(Calendar.MONTH)
+        for (k in listOf(rough - 1, rough, rough + 1)) {
+            if (k < 0 || k % n != 0) continue
+            val x = Calendar.getInstance().apply { timeInMillis = first; add(Calendar.MONTH, k) }
+            if (startOfDay(x.timeInMillis) == startOfDay(d)) return true
+        }
+        return false
+    }
+
+    /** The next [count] doses after [after], however far off (up to 5 years). */
+    fun next(m: Med, after: Long, count: Int = 3): List<Long> {
+        if (m.pattern == Pattern.AS_NEEDED || m.paused) return emptyList()
+        val out = mutableListOf<Long>()
+        var day = maxOf(startOfDay(after), startOfDay(m.start))
+        val stop = Calendar.getInstance().apply { timeInMillis = day; add(Calendar.YEAR, 5) }.timeInMillis
+        while (out.size < count && day <= stop) {
+            if (m.end != null && day > startOfDay(m.end)) break
+            out += doses(m, day).filter { it > after }.take(count - out.size)
+            day = addDays(day, 1)
+        }
+        return out
+    }
+
+    /** "Next: Mar 25, 2027 at 9:00 AM, then Jun 25, Sep 25". */
+    fun preview(m: Med, now: Long, is24: Boolean, t: (String) -> String = { it }): String? {
+        val n = next(m, now, 3); val first = n.firstOrNull() ?: return null
+        val loc = java.util.Locale.getDefault()
+        val full = java.text.SimpleDateFormat("MMM d, yyyy", loc)
+        val c = Calendar.getInstance().apply { timeInMillis = first }
+        var s = t("Next: %@").replace("%@", full.format(java.util.Date(first)) + " " + t("at") + " " + TimeOfDay(c.get(Calendar.HOUR_OF_DAY), c.get(Calendar.MINUTE)).label(is24))
+        return s
+    }
+
+    /** The second row under it, short and never wrapping: "then Mar 25 · Jun 25" (a year only when it isn't this one). */
+    fun previewThen(m: Med, now: Long, t: (String) -> String = { it }): String? {
+        val n = next(m, now, 3).drop(1); if (n.isEmpty()) return null
+        val loc = java.util.Locale.getDefault(); val year = Calendar.getInstance().apply { timeInMillis = now }.get(Calendar.YEAR)
+        return t("then %@").replace("%@", n.joinToString(" · ") { at ->
+            val y = Calendar.getInstance().apply { timeInMillis = at }.get(Calendar.YEAR)
+            java.text.SimpleDateFormat(if (y == year) "MMM d" else "MMM d, yyyy", loc).format(java.util.Date(at)) })
     }
 
     fun doses(m: Med, day: Long): List<Long> = if (!isDue(m, day)) emptyList() else clockTimes(m).map { at(day, it) }
@@ -93,14 +174,14 @@ object MedLogic {
             val day = addDays(startOfDay(now), offset)
             meds.filter { it.name.isNotBlank() }.forEach { m -> doses(m, day).filter { it > now }.forEach { out += m to it } }
         }
+        // 26 Dec: every medicine's next doses however far off (every 3 months), so it rings even if Tenzy isn't opened.
+        meds.filter { it.name.isNotBlank() && !it.paused }.forEach { m -> next(m, now, if (m.pattern.longGap || m.pattern == Pattern.EVERY_DAYS) 3 else 1).forEach { at -> if (out.none { it.first.id == m.id && it.second == at }) out += m to at } }
         val soon = out.sortedBy { it.second }.take(cap)
         // A weekly medicine, or one that starts later: its next dose is set however far off it is. Nothing else may ring before then to set it.
-        val far = meds.filter { m -> m.name.isNotBlank() && !m.paused && soon.none { it.first.id == m.id } }.mapNotNull { m -> next(m, now)?.let { m to it } }
+        val far = meds.filter { m -> m.name.isNotBlank() && !m.paused && soon.none { it.first.id == m.id } }.mapNotNull { m -> next(m, now, 1).firstOrNull()?.let { m to it } }
         return (soon + far).sortedBy { it.second }
     }
 
-    /** The next dose after [now], looked for from the day it starts on. */
-    fun next(m: Med, now: Long): Long? { val from = maxOf(startOfDay(now), startOfDay(m.start)); return (0..8).firstNotNullOfOrNull { n -> doses(m, addDays(from, n)).firstOrNull { it > now } } }
 
     /** One alarm that was set: for the dose at [dose], to ring at [due]. */
     data class Alarm(val kind: String, val med: String, val dose: Long, val due: Long)
@@ -114,13 +195,33 @@ object MedLogic {
         return wait to (past - wait.toSet()).filter { now - it.due < DAY }.groupBy { it.med }.map { (_, l) -> l.maxBy { it.due } }
     }
 
+    /** The heads-ups days before long-gap doses: (medicine, when it rings, the dose it is about). */
+    fun headsUps(meds: List<Med>, now: Long): List<Triple<Med, Long, Long>> = meds.filter { it.name.isNotBlank() && it.pattern.longGap && (it.earlyDays ?: 0) > 0 }
+        .flatMap { m -> next(m, now, 3).mapNotNull { at -> val soon = Calendar.getInstance().apply { timeInMillis = at; add(Calendar.DAY_OF_YEAR, -(m.earlyDays ?: 0)) }.timeInMillis; if (soon > now) Triple(m, soon, at) else null } }
+
+    fun earlyTitle(m: Med, days: Int, t: (String) -> String = { it }): String =
+        if (days == 1) t("%@ tomorrow").replace("%@", m.name) else t("%1\$@ in %2\$d days").replace("%1\$@", m.name).replace("%2\$d", days.toString())
+
     // ---- pill count ----
 
-    fun dosesPerWeek(m: Med): Int = clockTimes(m).size * (if (m.pattern == Pattern.WEEKDAYS) m.weekdays.size else 7)
+    fun dosesPerDay(m: Med): Double {
+        val t = clockTimes(m).size.toDouble()
+        return when (m.pattern) {
+            Pattern.DAILY, Pattern.EVERY_HOURS -> t
+            Pattern.WEEKDAYS -> t * m.weekdays.size / 7
+            Pattern.EVERY_DAYS -> t / maxOf(1, m.every ?: 2)
+            Pattern.EVERY_WEEKS -> t / (7 * maxOf(1, m.every ?: 1))
+            Pattern.EVERY_MONTHS -> t / (30.44 * maxOf(1, m.every ?: 1))
+            Pattern.MONTH_DAY -> t / 30.44
+            Pattern.CYCLE -> { val on = maxOf(1, m.daysOn ?: 21).toDouble(); t * on / (on + maxOf(0, m.daysOff ?: 7)) }
+            Pattern.ONCE, Pattern.AS_NEEDED -> 0.0
+        }
+    }
+    fun dosesPerWeek(m: Med): Int = (dosesPerDay(m) * 7).toInt()
 
     fun daysLeft(m: Med): Int? {
         val left = m.supply ?: return null
-        val perDay = dosesPerWeek(m) * maxOf(1, m.perDose ?: 1) / 7.0
+        val perDay = dosesPerDay(m) * maxOf(1, m.perDose ?: 1)
         return if (perDay > 0) Math.floor(left / perDay).toInt() else null
     }
 
@@ -155,9 +256,16 @@ object MedLogic {
             Pattern.DAILY -> com.handytools.app.I18n.f("Every day at %@", timeText)
             Pattern.EVERY_HOURS -> "Every ${m.everyHours} h, $timeText"
             Pattern.WEEKDAYS -> listOf(2, 3, 4, 5, 6, 7, 1).filter { it in m.weekdays }.joinToString(", ") { dayNames.getValue(it) } + " at $timeText"
+            Pattern.EVERY_DAYS -> "Every ${maxOf(1, m.every ?: 2)} days at $timeText"
+            Pattern.EVERY_WEEKS -> if ((m.every ?: 1) <= 1) "Every week at $timeText" else "Every ${m.every} weeks at $timeText"
+            Pattern.EVERY_MONTHS -> if ((m.every ?: 1) <= 1) "Every month at $timeText" else "Every ${m.every} months at $timeText"
+            Pattern.MONTH_DAY -> "Day ${m.dayOfMonth ?: Calendar.getInstance().apply { timeInMillis = m.start }.get(Calendar.DAY_OF_MONTH)} of each month at $timeText"
+            Pattern.CYCLE -> "${maxOf(1, m.daysOn ?: 21)} days on, ${maxOf(0, m.daysOff ?: 7)} off, at $timeText"
+            Pattern.ONCE -> "Once, ${java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM).format(java.util.Date(m.start))} at $timeText"
             Pattern.AS_NEEDED -> com.handytools.app.I18n.t("When you need it") +
                 (m.gapHours?.let { " · " + com.handytools.app.I18n.fmt("at least %d hours apart", it) } ?: "") + (m.maxADay?.let { " · " + com.handytools.app.I18n.fmt("at most %d a day", it) } ?: "")
         }
+        if (m.pattern.longGap && (m.earlyDays ?: 0) > 0) s += if (m.earlyDays == 1) " · heads-up the day before" else " · heads-up ${m.earlyDays} days before"
         m.supply?.let { left -> s += " · $left left" + (daysLeft(m)?.let { " (about $it d)" } ?: "") }
         return s
     }
@@ -182,13 +290,28 @@ object MedLogic {
     }
 
     /** The text a caregiver gets: how the week went, today's doses, and the medicines with their times. */
-    fun update(name: String, meds: List<Med>, taken: Int, due: Int, missed: List<String>, today: List<Triple<String, String, Boolean>>): String {
+    /** "Took Skyrizi Mar 25, next due Jun 25." — one line per medicine for the caregiver. */
+    fun medLines(meds: List<Med>, lastTaken: (Med) -> Long?, now: Long, is24: Boolean = false): List<String> {
+        val day = java.text.SimpleDateFormat("MMM d", java.util.Locale.getDefault())
+        return meds.filter { !it.paused }.map { m ->
+            val last = lastTaken(m)?.let { "Took ${m.name} ${day.format(java.util.Date(it))}" } ?: "${m.name}: not taken yet"
+            val nx = next(m, now, 1).firstOrNull()
+            if (m.pattern == Pattern.AS_NEEDED || nx == null) "$last." else {
+                val c = Calendar.getInstance().apply { timeInMillis = nx }; val tl = TimeOfDay(c.get(Calendar.HOUR_OF_DAY), c.get(Calendar.MINUTE)).label(is24)
+                val d = daysBetween(now, nx)
+                "$last, next due " + (if (d == 0) "today $tl" else if (d == 1) "tomorrow $tl" else day.format(java.util.Date(nx))) + "."
+            }
+        }
+    }
+
+    fun update(name: String, meds: List<Med>, taken: Int, due: Int, missed: List<String>, today: List<Triple<String, String, Boolean>>, lastTaken: ((Med) -> Long?)? = null, now: Long = System.currentTimeMillis()): String {
         val first = name.trim().split(" ").firstOrNull().orEmpty()
         val lines = mutableListOf(if (first.isEmpty()) com.handytools.app.I18n.t("My medicines — an update from Tenzy:") else com.handytools.app.I18n.f("Hi %@ — my medicines, from Tenzy:", first))
         lines += weekSummary(taken, due, missed)
         if (today.isNotEmpty()) lines += "Today: " + today.joinToString(", ") { "${it.first} ${it.second} ${if (it.third) "✓ taken" else "not yet"}" } + "."
         val active = meds.filter { !it.paused }
-        if (active.isNotEmpty()) lines += com.handytools.app.I18n.t("My medicines:\n") + active.joinToString("\n") { "• ${it.name} — ${summary(it)}" }
+        if (active.isNotEmpty() && lastTaken != null) lines += medLines(active, lastTaken, now).joinToString("\n") { "• $it" }
+        else if (active.isNotEmpty()) lines += com.handytools.app.I18n.t("My medicines:\n") + active.joinToString("\n") { "• ${it.name} — ${summary(it)}" }
         return lines.joinToString("\n")
     }
 }

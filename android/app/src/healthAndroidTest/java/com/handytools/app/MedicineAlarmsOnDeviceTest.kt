@@ -76,7 +76,7 @@ class MedicineAlarmsOnDeviceTest {
         ctx.getSharedPreferences("medcare", 0).edit().putInt("followup", 30).commit(); MedStore.save(ctx, twenty, emptyList())
         val all = alarms("com.tenzy.med."); log("twenty medicines, four times a day, and two far off: $all alarms, Android allows 500")
         assertEquals("each has its next one", twenty.map { it.id }.toSet(), set().map { it.first }.toSet()); assertTrue("$all", all in 1..400)
-        twenty.forEach { m -> assertTrue(m.name, set().any { it.first == m.id && it.second == MedLogic.next(m, System.currentTimeMillis()) }) }
+        twenty.forEach { m -> assertTrue(m.name, set().any { it.first == m.id && it.second == MedLogic.next(m, System.currentTimeMillis(), 1).firstOrNull() }) }
     }
 
     /** Far off is not forgotten: after a restart, and after another medicine rang, it's still set. */

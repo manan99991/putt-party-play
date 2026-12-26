@@ -78,3 +78,6 @@ HandyToolsTests/ReceiptFixTests
 HandyToolsTests/SmartReceiptsTests
 HandyToolsTests/SheetPeriodTests
 HandyToolsUITests/ReceiptSheetUITests
+HandyToolsTests/MedFrequencyTests
+HandyToolsTests/MedicineAlertTests
+HandyToolsUITests/MedFrequencyUITests

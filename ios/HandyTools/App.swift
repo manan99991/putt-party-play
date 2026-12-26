@@ -163,6 +163,14 @@ struct TenzyApp: App {
                     NotificationCenter.default.post(name: .openTool, object: "contacts")
                     return
                 }
+                // tenzy://meds?d=... (or the m.html link itself): someone's medicine list — "Add these medicines?", one tap.
+                if (url.scheme == "tenzy" && url.host == "meds") || url.absoluteString.hasPrefix(MedCare.linkPage) {
+                    guard let list = MedCare.imported(url.absoluteString) else { return }
+                    showOnboarding = false
+                    Task { @MainActor in MedStore.shared.offered = list }
+                    NotificationCenter.default.post(name: .openTool, object: "medreminder")
+                    return
+                }
                 // tenzy://import?d=... from a shared tool link: Build your own opens and shows its steps; it's added if they say so.
                 if url.scheme == "tenzy", url.host == "import" {
                     guard let tool = ToolLink.chain(from: url.absoluteString) else { return }
