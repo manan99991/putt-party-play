@@ -1,146 +1,41 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.OldKindsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.MenuLanguagesOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: numtests=1
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.OldKindsOnDeviceTest:
-INSTRUMENTATION_STATUS: test=theirPagesSayWhatTheyAre
+com.handytools.app.MenuLanguagesOnDeviceTest:
+INSTRUMENTATION_STATUS: test=menusInNineLanguagesAreRead
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.OldKindsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.MenuLanguagesOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=theirPagesSayWhatTheyAre
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.OldKindsOnDeviceTest
-INSTRUMENTATION_STATUS: current=2
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=soundThePhoneCantPlayBecomesAnM4a
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.OldKindsOnDeviceTest
-INSTRUMENTATION_STATUS: current=2
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=soundThePhoneCantPlayBecomesAnM4a
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.OldKindsOnDeviceTest
-INSTRUMENTATION_STATUS: current=3
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=readableFilesAreNeverCalledDamaged
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.OldKindsOnDeviceTest
-INSTRUMENTATION_STATUS: current=3
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=readableFilesAreNeverCalledDamaged
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.OldKindsOnDeviceTest
-INSTRUMENTATION_STATUS: current=4
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=oldWordAndExcelAreRead
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.OldKindsOnDeviceTest
-INSTRUMENTATION_STATUS: current=4
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=oldWordAndExcelAreRead
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.OldKindsOnDeviceTest
-INSTRUMENTATION_STATUS: current=5
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=tiffAndDngOpenAsPhotos
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.OldKindsOnDeviceTest
-INSTRUMENTATION_STATUS: current=5
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=tiffAndDngOpenAsPhotos
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ScreensSteadyOnDeviceTest
-INSTRUMENTATION_STATUS: current=6
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stream=
-com.handytools.app.ScreensSteadyOnDeviceTest:
-INSTRUMENTATION_STATUS: test=sizesStayPutDarkBiggestText
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ScreensSteadyOnDeviceTest
-INSTRUMENTATION_STATUS: current=6
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=sizesStayPutDarkBiggestText
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ScreensSteadyOnDeviceTest
-INSTRUMENTATION_STATUS: current=7
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=randomTapsNeverFreezeTheScreen
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ScreensSteadyOnDeviceTest
-INSTRUMENTATION_STATUS: current=7
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[audioedit held 1522 ms: Modifier$Node.onDetach:328 < Modifier$Node.runDetachLifecycle$ui_release:282 < NodeChain.runDetachLifecycle$ui_release:359 < LayoutNode.detach$ui_release:542 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.onChildRe]>
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: menus read under 80%: [menu-hi-flat.jpg 5/10, menu-hi-photo.jpg 4/10, menu-ja-photo.jpg 7/10, menu-ru-photo.jpg 0/10, menu-th-flat.jpg 0/10, menu-th-photo.jpg 0/10, menu-vi-flat.jpg 6/10, menu-vi-photo.jpg 6/10, menu-zh-Hans-flat.jpg 4/10, menu-zh-Hans-photo.jpg 7/10, menu-zh-Hant-photo.jpg 3/10]
 	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.ScreensSteadyOnDeviceTest.randomTapsNeverFreezeTheScreen(ScreensSteadyOnDeviceTest.kt:116)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.MenuLanguagesOnDeviceTest.menusInNineLanguagesAreRead(MenuLanguagesOnDeviceTest.kt:44)
 
 INSTRUMENTATION_STATUS: stream=
-Error in randomTapsNeverFreezeTheScreen(com.handytools.app.ScreensSteadyOnDeviceTest):
-java.lang.AssertionError: expected:<[]> but was:<[audioedit held 1522 ms: Modifier$Node.onDetach:328 < Modifier$Node.runDetachLifecycle$ui_release:282 < NodeChain.runDetachLifecycle$ui_release:359 < LayoutNode.detach$ui_release:542 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.onChildRe]>
+Error in menusInNineLanguagesAreRead(com.handytools.app.MenuLanguagesOnDeviceTest):
+java.lang.AssertionError: menus read under 80%: [menu-hi-flat.jpg 5/10, menu-hi-photo.jpg 4/10, menu-ja-photo.jpg 7/10, menu-ru-photo.jpg 0/10, menu-th-flat.jpg 0/10, menu-th-photo.jpg 0/10, menu-vi-flat.jpg 6/10, menu-vi-photo.jpg 6/10, menu-zh-Hans-flat.jpg 4/10, menu-zh-Hans-photo.jpg 7/10, menu-zh-Hant-photo.jpg 3/10]
 	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.ScreensSteadyOnDeviceTest.randomTapsNeverFreezeTheScreen(ScreensSteadyOnDeviceTest.kt:116)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.MenuLanguagesOnDeviceTest.menusInNineLanguagesAreRead(MenuLanguagesOnDeviceTest.kt:44)
 
-INSTRUMENTATION_STATUS: test=randomTapsNeverFreezeTheScreen
+INSTRUMENTATION_STATUS: test=menusInNineLanguagesAreRead
 INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: class=com.handytools.app.ScreensSteadyOnDeviceTest
-INSTRUMENTATION_STATUS: current=8
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=sizesStayPut
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ScreensSteadyOnDeviceTest
-INSTRUMENTATION_STATUS: current=8
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=sizesStayPut
-INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 633.092
+Time: 613.159
 There was 1 failure:
-1) randomTapsNeverFreezeTheScreen(com.handytools.app.ScreensSteadyOnDeviceTest)
-java.lang.AssertionError: expected:<[]> but was:<[audioedit held 1522 ms: Modifier$Node.onDetach:328 < Modifier$Node.runDetachLifecycle$ui_release:282 < NodeChain.runDetachLifecycle$ui_release:359 < LayoutNode.detach$ui_release:542 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.detach$ui_release:545 < LayoutNode.onChildRe]>
+1) menusInNineLanguagesAreRead(com.handytools.app.MenuLanguagesOnDeviceTest)
+java.lang.AssertionError: menus read under 80%: [menu-hi-flat.jpg 5/10, menu-hi-photo.jpg 4/10, menu-ja-photo.jpg 7/10, menu-ru-photo.jpg 0/10, menu-th-flat.jpg 0/10, menu-th-photo.jpg 0/10, menu-vi-flat.jpg 6/10, menu-vi-photo.jpg 6/10, menu-zh-Hans-flat.jpg 4/10, menu-zh-Hans-photo.jpg 7/10, menu-zh-Hant-photo.jpg 3/10]
 	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.ScreensSteadyOnDeviceTest.randomTapsNeverFreezeTheScreen(ScreensSteadyOnDeviceTest.kt:116)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.MenuLanguagesOnDeviceTest.menusInNineLanguagesAreRead(MenuLanguagesOnDeviceTest.kt:44)
 
 FAILURES!!!
-Tests run: 8,  Failures: 1
+Tests run: 1,  Failures: 1
 
 
 INSTRUMENTATION_CODE: -1
