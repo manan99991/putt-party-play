@@ -15,6 +15,10 @@ enum PhotoFinder {
     /// What a tool is looking for.
     enum Kind: String, CaseIterable, Codable {
         case receipt, document, card, menu, face, people, board, screenshot, code, product
+        /// Tables: rows and columns of writing, or a ruled grid (25 Dec: "Copy a table" was offered letters and pages of prose).
+        case table
+        /// Posters, flyers and invitations: a date and a time, or the words events use (25 Dec audit: Data Grabber's Event looked for pages of print).
+        case event
         /// No filter: every recent photo, newest first — for tools that take any photos, with swipe-to-select.
         case any
         /// Every recent photo you took, newest first, screenshots left out — for stickers, collages, memes, a better look
@@ -25,6 +29,8 @@ enum PhotoFinder {
             switch self {
             case .receipt: return "Receipts and warranty cards"
             case .document: return "Documents and letters"
+            case .table: return "Tables and spreadsheets"
+            case .event: return "Posters, flyers and invitations"
             case .card: return "Business cards"
             case .menu: return "Menus"
             case .face: return "Photos of a face"
@@ -42,6 +48,8 @@ enum PhotoFinder {
             switch self {
             case .receipt: return "Looking for receipts, invoices and warranty cards — paper or screenshots."
             case .document: return "Looking for letters, bills, forms and pages of print."
+            case .table: return "Looking for tables: rows and columns, ruled grids, timetables and spreadsheets."
+            case .event: return "Looking for posters, flyers and invitations with a date on them."
             case .card: return "Looking for business cards — a name with a phone number or email."
             case .menu: return "Looking for restaurant menus and price boards, in any language."
             case .face: return "Looking for photos with one clear face."
@@ -58,6 +66,8 @@ enum PhotoFinder {
             switch self {
             case .receipt: return "receipt"
             case .document: return "doc.text"
+            case .table: return "tablecells"
+            case .event: return "calendar"
             case .card: return "person.text.rectangle"
             case .menu: return "fork.knife"
             case .face: return "person.crop.square"
@@ -82,6 +92,8 @@ enum PhotoFinder {
         /// Faces, codes and writing were all really looked for. nil: looked at before 23 Dec, or only in part. Only a picture that
         /// was fully looked at may ever be called clutter.
         var checked: Bool?
+        /// 0…1: how much it looks like a table (TableShape: rows and columns of writing, ruled lines). nil: looked at before 25 Dec.
+        var table: Double? = nil
     }
 
     // MARK: scoring (pure)
@@ -127,6 +139,19 @@ enum PhotoFinder {
         case .document:
             return (words > 60 ? 2.5 : words > 25 ? 1.5 : 0) + label(["document", "paper", "text", "letter"]) * 1.5
                 + Double(hits(t, ["dear", "sincerely", "page ", "account", "date:", "re:", "agreement", "form"])) * 0.6 - (s.screenshot ? 1.5 : 0)
+        case .table:
+            // Rows and columns, measured from where the writing stands and the ruled lines, never from how much writing there is.
+            let heads = Double(min(3, hits(t, ["total", "qty", "quantity", "amount", "date", "price", "item", "name", "no.", "units"])))
+            return (s.table ?? 0) * 4 + (s.table ?? 0 > 0 ? heads * 0.2 : 0)
+        case .event:
+            let mon = "(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|ene|abr|ago|dic|janv|févr|fev|avr|mai|juin|juil|août|aout|déc|märz|maerz|okt|dez|gen|mag|giu|lug|set|ott)"
+            let months = matches(t, #"\b"# + mon + #"[a-zé]*\.?\s+\d{1,2}\b|\b\d{1,2}\.?\s+(de\s+|di\s+)?"# + mon + #"|\b\d{1,2}[/.]\d{1,2}([/.]\d{2,4})?\b"#) > 0 ? 1.4 : 0
+            let time = matches(t, #"\b\d{1,2}(:\d{2})?\s?(am|pm)\b|\b\d{1,2}:\d{2}\b"#) > 0 ? 1.0 : 0
+            let what = Double(min(3, hits(t, ["join us", "invite", "invitation", "rsvp", "party", "concert", "festival", "workshop", "webinar", "meeting",
+                                               "conference", "doors", "tickets", "admission", "celebrate", "wedding", "birthday", "saturday", "sunday", "friday", "venue",
+                                               "invit", "cumplea", "fiesta", "boda", "sábado", "domingo", "anniversaire", "fête", "samedi", "einladung", "geburtstag",
+                                               "samstag", "festa", "compleanno", "sabato", "aniversário", "convite"])))
+            return months + time + what * 0.6 - (s.screenshot ? 0.5 : 0) - (money >= 4 ? 1.5 : 0) - (words > 200 ? 1 : 0)
         case .card:
             let phone = matches(t, #"\+?\d[\d\s().-]{7,}\d"#) > 0 ? 1.5 : 0
             let email = matches(t, #"[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}"#) > 0 ? 1.5 : 0
@@ -274,7 +299,7 @@ enum PhotoFinder {
     /// answer in time: it isn't remembered, so it's looked at again next time.
     static func look(at img: UIImage, modified: Double, screenshot shot: Bool, forReceipts brief: Bool = false, sharper: @escaping @Sendable (CGFloat) async -> UIImage?) async -> Seen? {
         guard let cg = img.cgImage else { return nil }
-        let seen = await Deadline.wait(for: .vision, 10) { await OffPool.run { () -> (labels: [String], text: String, faces: Int, codes: Int, dense: Bool, checked: Bool)? in
+        let seen = await Deadline.wait(for: .vision, 10) { await OffPool.run { () -> (labels: [String], text: String, faces: Int, codes: Int, dense: Bool, checked: Bool, table: Double)? in
             var checked = !brief
             let cls = VNClassifyImageRequest()
             let lines = VNDetectTextRectanglesRequest()      // where writing is, in any script — cheap
@@ -302,7 +327,11 @@ enum PhotoFinder {
                 if !handler.surely(txt) { return nil }
                 text = (txt.results ?? []).compactMap { $0.topCandidates(1).first?.string }.joined(separator: "\n")
             }
-            return (labels: Array(labels), text: text, faces: face.results?.count ?? 0, codes: code.results?.count ?? 0, dense: found >= 25, checked: checked)
+            // Is it a table? Where the writing stands (rows and columns) and any ruled lines (TableShape) — no words needed.
+            let boxes = (lines.results ?? []).map { o in CGRect(x: o.boundingBox.minX, y: 1 - o.boundingBox.maxY, width: o.boundingBox.width, height: o.boundingBox.height) }
+            let gw = TableShape.lineWidth, gh = max(8, Int(Double(gw) * Double(cg.height) / Double(max(1, cg.width))))
+            let table = boxes.count >= 6 ? GrayPixels.read(cg, w: gw, h: gh, quality: .medium).map { TableShape.score(boxes: boxes, grey: $0, w: gw, h: gh) } ?? TableShape.layoutScore(boxes) : 0
+            return (labels: Array(labels), text: text, faces: face.results?.count ?? 0, codes: code.results?.count ?? 0, dense: found >= 25, checked: checked, table: table)
         } } ?? nil
         guard let quick = seen else { return nil }
         // A page packed with small writing (a menu board, a full menu, a statement) is unreadable at 720 px: read it
@@ -319,7 +348,7 @@ enum PhotoFinder {
             } } ?? text
         }
         return Seen(modified: modified, labels: quick.labels, text: String(text.prefix(2000)),
-                    faces: quick.faces, codes: quick.codes, screenshot: shot, checked: quick.checked)
+                    faces: quick.faces, codes: quick.codes, screenshot: shot, checked: quick.checked, table: quick.table)
     }
 }
 
@@ -340,7 +369,7 @@ enum PhotoFinder {
             guard access == .authorized || access == .limited else { finished = true; return }
             // Kinds found by their words can use what Search My Photos already read (the whole library); the rest look
             // through the newest photos themselves.
-            let byText: Set<PhotoFinder.Kind> = [.receipt, .document, .card, .menu, .board]
+            let byText: Set<PhotoFinder.Kind> = [.receipt, .document, .card, .menu, .board, .event]   // not .table: the word index has no layout
             let index: [String: MemoryEngine.Entry] = byText.contains(kind)
                 ? Dictionary(MemoryEngine.loadCache().map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a }) : [:]
             let assets = PhotoFinder.recentPhotos(limit: kind == .any || kind == .photo ? 2000 : (index.count > 200 ? 12000 : limit))
@@ -356,11 +385,12 @@ enum PhotoFinder {
             var todo: [PHAsset] = [], known: [(PHAsset, Double)] = [], passed = 0
             for (n, a) in assets.enumerated() {
                 let mod = a.modificationDate?.timeIntervalSince1970 ?? 0
-                if let s = cache[a.localIdentifier], s.modified == mod { passed += 1; let sc = PhotoFinder.score(s, for: kind); if sc >= PhotoFinder.threshold { known.append((a, sc)) } }
+                // A table needs where the writing stood, which readings before 25 Dec didn't keep: those are looked at again.
+                if let s = cache[a.localIdentifier], s.modified == mod, kind != .table || s.table != nil { passed += 1; let sc = PhotoFinder.score(s, for: kind); if sc >= PhotoFinder.threshold { known.append((a, sc)) } }
                 else if n < limit { todo.append(a) }
                 else {
                     passed += 1
-                    if let e = index[a.localIdentifier], e.readOK ?? true {
+                    if kind != .table, let e = index[a.localIdentifier], e.readOK ?? true {
                         let sc = PhotoFinder.score(PhotoFinder.Seen(modified: mod, labels: e.labels ?? [], text: String(e.text.prefix(1200)), faces: 0, codes: 0, screenshot: e.isScreenshot ?? a.mediaSubtypes.contains(.photoScreenshot)), for: kind)
                         if sc >= PhotoFinder.threshold { known.append((a, sc)) }
                     }

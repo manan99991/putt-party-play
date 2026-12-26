@@ -4073,6 +4073,9 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
         if b.contains(.passportPhoto) { return .face }
         if b.contains(.readCode) { return .code }
         if !b.isDisjoint(with: [.emojiFaces, .hideSensitive]) { return .people }
+        if b.contains(.makeTable) { return .table }
+        if b.contains(.businessCard) { return .card }
+        if b.contains(.calendarEvent) { return .event }     // "Copy a table": photos with rows and columns, not any page of print
         if b.contains(.photoPdf) { return .document }
         if chain.name.lowercased().contains("screenshot") { return .screenshot }   // "Email today's screenshots…": today's first
         if BuilderView.pictureOnly(chain) { return .photo }   // photos you took, screenshots left out

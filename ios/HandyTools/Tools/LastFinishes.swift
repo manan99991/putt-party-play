@@ -178,19 +178,24 @@ struct DealFinishCard: View {
     }
 }
 
-/// A still from a video: the sharpest frame Tenzy picked, a slider to choose any other moment, then Photos / Copy / Share.
+/// A still from a video: the best moment Tenzy picked (smiles, open eyes, the action, the loudest instant — MomentFinder), the other
+/// best moments side by side to choose from, a slider for any other moment, then Photos / Copy / Share.
 struct StillFinishCard: View {
     let video: URL?
     @State var image: UIImage
     @State private var at: Double = 0
     @State private var length: Double = 0
     @State private var loading = false
+    /// The best moments, best first, each with its small picture.
+    @State private var moments: [(MomentPick.Moment, UIImage)] = []
+    @State private var chosen = 0
 
     var body: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s12) {
             Image(uiImage: image).resizable().scaledToFit().frame(maxWidth: .infinity).frame(maxHeight: 380).opensFullSize(image)
                 .clipShape(RoundedRectangle(cornerRadius: 12))
                 .overlay(alignment: .topTrailing) { if loading { BusySpinner().padding(8) } }
+            if moments.count > 1 { bestMoments }
             if video != nil, length > 0 {
                 Text("\(L("Pick another moment")) · \(VideoFacts.clock(at))").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).monospacedDigit()
                 Slider(value: $at, in: 0...max(0.1, length - 0.05)) { editing in if !editing { grab() } }
@@ -204,7 +209,39 @@ struct StillFinishCard: View {
         }
         .cardStyle(padding: HandySpacing.s12)
         .accessibilityElement(children: .contain).accessibilityIdentifier("still-finish")
-        .task { if let v = video, let d = try? await AVURLAsset(url: v).load(.duration) { length = d.seconds.isFinite ? d.seconds : 0 } }
+        .task {
+            guard let v = video else { return }
+            if let d = try? await AVURLAsset(url: v).load(.duration) { length = d.seconds.isFinite ? d.seconds : 0 }
+            // Worked out once per clip (the still above came from the same answer), so this is instant.
+            let found = await MomentFinder.moments(v)
+            var row: [(MomentPick.Moment, UIImage)] = []
+            for m in found { if let i = await VideoEngine.thumbnail(v, at: m.t, maxDim: 360) { row.append((m, i)) } }
+            moments = row
+            if let first = row.first { at = first.0.t }
+        }
+    }
+
+    /// The best moments side by side (never a sideways scroller): tap one to use it.
+    private var bestMoments: some View {
+        VStack(alignment: .leading, spacing: HandySpacing.s8) {
+            Text(L("Best moments")).font(HandyFont.bodyStrong)
+            HStack(alignment: .top, spacing: HandySpacing.s8) {
+                ForEach(Array(moments.enumerated()), id: \.offset) { n, m in
+                    Button { chosen = n; at = m.0.t; grab() } label: {
+                        VStack(spacing: 4) {
+                            Image(uiImage: m.1).resizable().scaledToFill().frame(maxWidth: .infinity).frame(height: 76).clipped()
+                                .clipShape(RoundedRectangle(cornerRadius: 8))
+                                .overlay(RoundedRectangle(cornerRadius: 8).stroke(n == chosen ? HandyColor.accent : .clear, lineWidth: 3))
+                            Text(L(m.0.why.components(separatedBy: " · ").first ?? m.0.why)).font(HandyFont.micro).lineLimit(1).minimumScaleFactor(0.7)
+                                .foregroundStyle(n == chosen ? HandyColor.accent : HandyColor.textSecondary)
+                            Text(VideoFacts.clock(m.0.t)).font(HandyFont.micro.monospacedDigit()).foregroundStyle(HandyColor.textSecondary)
+                        }
+                    }
+                    .buttonStyle(.plain).frame(maxWidth: .infinity)
+                    .accessibilityLabel("\(m.0.why.components(separatedBy: " · ").map { L($0) }.joined(separator: ", ")), \(VideoFacts.clock(m.0.t))").accessibilityIdentifier("still-best-\(n)")
+                }
+            }
+        }
     }
 
     private func grab() {
