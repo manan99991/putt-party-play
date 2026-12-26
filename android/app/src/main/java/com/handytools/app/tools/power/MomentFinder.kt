@@ -94,8 +94,8 @@ object MomentFinder {
         val g = grey(bmp, w, h); val thumb = grey(bmp, 32, 32)
         var f = MomentPick.Frame(t = t, crisp = MomentPick.crispness(g, w, h), luma = thumb.average(), thumb = thumb)
         val faces = runCatching { withTimeoutOrNull(8_000) { detector.process(InputImage.fromBitmap(bmp, 0)).await() } }.getOrNull().orEmpty()
-        if (faces.isNotEmpty()) {
-            val best = faces.maxByOrNull { it.boundingBox.width() * it.boundingBox.height() }!!
+        val best = faces.maxByOrNull { it.boundingBox.width() * it.boundingBox.height() }
+        if (best != null) {
             val eyes = listOfNotNull(best.leftEyeOpenProbability, best.rightEyeOpenProbability).map { it.toDouble() }
             // How well the face is shot (ML Kit has no quality score): big enough in the frame and turned to the camera.
             val size = sqrt(best.boundingBox.width().toDouble() * best.boundingBox.height() / (bmp.width.toDouble() * bmp.height))
@@ -114,7 +114,8 @@ object MomentFinder {
             val track = (0 until ex.trackCount).firstOrNull { ex.getTrackFormat(it).getString(MediaFormat.KEY_MIME)?.startsWith("audio/") == true } ?: return emptyList()
             ex.selectTrack(track)
             val fmt = ex.getTrackFormat(track)
-            val c = MediaCodec.createDecoderByType(fmt.getString(MediaFormat.KEY_MIME)!!); codec = c
+            val mime = fmt.getString(MediaFormat.KEY_MIME) ?: return emptyList()
+            val c = MediaCodec.createDecoderByType(mime); codec = c
             c.configure(fmt, null, null, 0); c.start()
             var rate = fmt.getInteger(MediaFormat.KEY_SAMPLE_RATE); var channels = fmt.getInteger(MediaFormat.KEY_CHANNEL_COUNT)
             val info = MediaCodec.BufferInfo(); val carry = DoubleArray(2)
@@ -123,7 +124,8 @@ object MomentFinder {
                 if (!inputDone) {
                     val i = c.dequeueInputBuffer(10_000)
                     if (i >= 0) {
-                        val n = ex.readSampleData(c.getInputBuffer(i)!!, 0)
+                        val buf = c.getInputBuffer(i) ?: break
+                        val n = ex.readSampleData(buf, 0)
                         if (n < 0) { c.queueInputBuffer(i, 0, 0, 0, MediaCodec.BUFFER_FLAG_END_OF_STREAM); inputDone = true }
                         else { c.queueInputBuffer(i, 0, n, ex.sampleTime, 0); ex.advance() }
                     }
@@ -131,8 +133,9 @@ object MomentFinder {
                 val o = c.dequeueOutputBuffer(info, 10_000)
                 if (o == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) { val f = c.outputFormat; rate = f.getInteger(MediaFormat.KEY_SAMPLE_RATE); channels = f.getInteger(MediaFormat.KEY_CHANNEL_COUNT) }
                 else if (o >= 0) {
-                    if (info.size > 0) {
-                        val sb = c.getOutputBuffer(o)!!.order(ByteOrder.LITTLE_ENDIAN).asShortBuffer()
+                    val ob = if (info.size > 0) c.getOutputBuffer(o) else null
+                    if (ob != null) {
+                        val sb = ob.order(ByteOrder.LITTLE_ENDIAN).asShortBuffer()
                         val all = ShortArray(sb.remaining()); sb.get(all)
                         val mono = ShortArray(all.size / maxOf(1, channels)) { all[it * maxOf(1, channels)] }
                         MomentPick.rmsWindows(mono, mono.size, maxOf(1, rate / 10), carry, out)

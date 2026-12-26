@@ -168,7 +168,7 @@ object TableShape {
                 val cells = MutableList(width) { "" }
                 for (p in ps) {
                     val c = (0 until width).maxWithOrNull(compareBy<Int> { max(0.0, min(p.x + p.w, cols[it].second) - max(p.x, cols[it].first)) }
-                        .thenBy { -abs(p.x + p.w / 2 - (cols[it].first + cols[it].second) / 2) })!!
+                        .thenBy { -abs(p.x + p.w / 2 - (cols[it].first + cols[it].second) / 2) }) ?: 0
                     cells[c] = (cells[c] + " " + p.text).trim()
                 }
                 cells
