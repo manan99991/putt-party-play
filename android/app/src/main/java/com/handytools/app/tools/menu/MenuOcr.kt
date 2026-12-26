@@ -63,7 +63,15 @@ object MenuOcr {
     suspend fun read(photo: Bitmap, tiles: Boolean = true, until: Long = Long.MAX_VALUE, ctx: Context? = null, first: suspend (List<MenuReader.Box>) -> Unit = {}): List<MenuReader.Box> {
         var page = scaled(photo, 2400)
         var turned = false
-        var best = boxes(pass(page, "latin"), 0, 0, page.width.toFloat() / page.width, page.width, page.height)
+        var best = boxes(pass(page, "latin"), 0, 0, 1f, page.width, page.height)
+        // A photo a few degrees off is turned straight FIRST, from the lean of the Latin read's long lines, so every
+        // reader (Google's and Tesseract's) sees a level page — on a slant a dish and its far-right price sit a whole
+        // line apart and never pair (26 Dec, emulator: tilted Japanese, Thai, Russian and Traditional Chinese read 0-2/10).
+        val tilt0 = tiltDegrees(best, page.width, page.height)
+        if (abs(tilt0) in 0.6..12.0) {
+            page = Bitmap.createBitmap(page, 0, 0, page.width, page.height, android.graphics.Matrix().apply { setRotate(-tilt0.toFloat()) }, true)
+            best = boxes(pass(page, "latin"), 0, 0, 1f, page.width, page.height); turned = true
+        }
         var script = "latin"
         // Every reader is tried and the one that reads the most wins (26 Dec, emulator: a Chinese, Japanese or Hindi menu
         // whose Latin read was only prices like "127t" counted as "plainly Latin" and never met its own reader).
@@ -74,14 +82,6 @@ object MenuOcr {
         // Thai and Russian have no Google reader: Tesseract's wins when most of its letters are really in that script,
         // it is reasonably sure, and it reads about as much as the best so far. Google's reader turns Cyrillic and Thai
         // into Latin look-alikes ("Bopщ"), so plain letter counts can't decide it.
-        // A menu photographed a few degrees off: a dish and its price at the far right sit a whole line apart, so they
-        // never pair (26 Dec, emulator: the tilted Korean, Japanese and Traditional Chinese menus read 0/10). The page is
-        // turned straight by the lean of the chosen reader's long lines, then read again with it.
-        val tilt = tiltDegrees(best, page.width, page.height)
-        if (abs(tilt) in 0.6..12.0) {
-            page = Bitmap.createBitmap(page, 0, 0, page.width, page.height, android.graphics.Matrix().apply { setRotate(-tilt.toFloat()) }, true)
-            best = boxes(pass(page, script), 0, 0, 1f, page.width, page.height); turned = true
-        }
         // A Latin page with its own accents (Vietnamese, Spanish) is read right already; Tesseract's Thai or Russian
         // would only be noise there (26 Dec: a Vietnamese menu was taken as "Thai").
         val readText = best.joinToString(" ") { it.text }
