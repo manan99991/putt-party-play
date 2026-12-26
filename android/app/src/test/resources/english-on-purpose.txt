@@ -571,3 +571,5 @@ Write badly first. Correct tomorrow.
 Mostly finding the papers. With them all in one folder, a simple return takes about an hour.
 Gather first, fill in later.
 A usual range, not a promise. Add half again if it's your first time.
+||||||| base
+Date,Merchant,Total,Tax,Currency,Category

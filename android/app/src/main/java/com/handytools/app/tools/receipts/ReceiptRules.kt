@@ -97,7 +97,9 @@ object ReceiptRules {
         return money(ReceiptMoney.plain(text)).size >= 5 && !ReceiptMoney.totalWord(text)
     }
 
-    fun read(text: String): Read {
+    fun read(given: String): Read {
+        // Camera junk put right first (26 Dec): "$12.0šł" is $12.00, an item code isn't part of the name, a tax flag isn't a word.
+        val text = ReceiptFix.clean(given)
         val place = PaperPlace.of(text)
         // Lines that are only punctuation (":" "=") or only a currency ("RM", "$") sit between a label and its amount.
         val noted = ReceiptMoney.noted(text, place)
@@ -127,6 +129,8 @@ object ReceiptRules {
         var balance: Double? = null; var strong: Double? = null; var rounded: Double? = null; var change: Double? = null; var tendered: Double? = null
         val items = ArrayList<Double>()
         val named = ArrayList<Pair<String, Double>>()
+        /** How many of each named line, when only one price was printed on it (it may be the price of one). */
+        val counts = ArrayList<Double?>()
         seen.clear()
         var summary = false
         for ((at, raw) in rows.withIndex()) {
@@ -139,10 +143,20 @@ object ReceiptRules {
             val l = raw.replace(ReceiptMoney.SURE, "").replace(ReceiptMoney.ODD, "").replace(Regex("\\d{1,2}(?:[.,]\\d{1,3})?\\s?%"), " ")
             val amt = put[at] ?: money(l).mapNotNull { amount(it) }.lastOrNull() ?: continue
             val amounts = money(l).mapNotNull { amount(it) }
+            // "  4 @ 1.25" or "2.31 lb @ 0.59/lb" under an item, with no words of its own: that item's quantity and amount.
+            val atp = ReceiptFix.atPrice(l)
+            if (atp != null && named.isNotEmpty() && items.isNotEmpty() && items.last() == named.last().second &&
+                l.replace(moneyRe, " ").replace(Regex("(?i)\\b(lb|lbs|kg|g|oz|ea|pcs?)\\b"), "").count { it.isLetter() } < 2) {
+                val line = if (amounts.size >= 2 && kotlin.math.abs(amt - atp.second) > 0.001) amt else Math.round(atp.first * atp.second * 100) / 100.0
+                val k = named.size - 1
+                items[items.size - 1] = line; named[k] = named[k].first to line; counts[k] = null
+                continue
+            }
             // The letter a till prints behind a price is its tax rate, not part of the name.
             val cells = columns(l.replace(Regex("(?<=[.,]\\d{2}) ?[A-Z]{1,2}\\*?\\s*$"), "")).map { it.replace(moneyRe, "").trim(' ', '.', ':', '-', '\t', '$', '€', '£', '₹') }.filter { it.isNotEmpty() }.toMutableList()
             // "1  Front brake cables  100.00": a leading count is the quantity, not part of the name.
-            if (cells.size > 1 && Regex("^\\d{1,3}$").matches(cells[0])) cells.removeAt(0)
+            var count: Double? = null
+            if (cells.size > 1 && Regex("^\\d{1,3}$").matches(cells[0])) { if (amounts.size < 2) count = cells[0].toDoubleOrNull(); cells.removeAt(0) }
             else if (cells.size == 1 && amounts.size >= 2) {
                 val m = Regex("^\\d{1,3}\\s+(?=\\D)").find(cells[0])
                 val q = m?.value?.trim()?.toDoubleOrNull()
@@ -173,7 +187,7 @@ object ReceiptRules {
                 foreign == ReceiptMoney.Kind.DISCOUNT -> row(ReceiptMoney.Kind.DISCOUNT)
                 label.count { it.isLetter() } >= 2 && amt > 0 && label.split(" ").size <= 9 -> {
                     items += amt; row(ReceiptMoney.Kind.ITEM)
-                    if (!has("\\b(due date|p\\.?o\\.?|invoice|receipt (date|number|#))\\b", low)) named += label.replace(Regex("\\s+\\d{1,3} ?[xX×*]$"), "").trim() to amt
+                    if (!has("\\b(due date|p\\.?o\\.?|invoice|receipt (date|number|#))\\b", low)) { named += label.replace(Regex("\\s+\\d{1,3} ?[xX×*]$"), "").replace(Regex("^[xX×@]\\s+"), "").trim() to amt; counts += count }
                 }
             }
         }
@@ -190,13 +204,20 @@ object ReceiptRules {
         // No line names the sum: what was bought isn't it (a blurred 186.38 was filed as the one price that could be read, 3.25).
         guessed = total == null && items.isNotEmpty()
         val odd = ExpenseCheck.taxImpossible(tax, total)
+        // One price per line that was the price of ONE: five at 5.60 is 28.00, when only that reading adds up.
+        ReceiptFix.unitPrices(counts.zip(named.map { it.second }), total, tax, tip, sub)?.let { times ->
+            val k = items.size - named.size
+            times.forEachIndexed { i, v -> named[i] = named[i].first to v; if (k + i in items.indices) items[k + i] = v }
+        }
         return Read(merchant, total, named, if (odd) null else tax, tip, sub, odd)
         }
         val asRead = pass(emptyMap()); val sums = ReceiptMoney.settle(seen, place.currency == "INR", signs = Regex("(?:^|\\s)" + ReceiptMoney.SURE + "\\d{1,3}\\.").containsMatchIn(noted))
         val r = if (sums.changes.isEmpty()) asRead else pass(sums.changes)
         // A rupee sign is never read as one, so a lone total that begins with one of the digits it's taken for can't be trusted by itself.
         val sign = place.currency == "INR" && !sums.agrees && r.total?.let { it >= 100 && it.toString()[0] in "712" } == true
-        return r.copy(check = guessed || ReceiptMoney.BLURRED in text || r.total != null && ( (sums.could && !sums.agrees) || sums.either || sign), agrees = sums.agrees && !guessed,
+        // The lines as finally read (quantities, @-lines) bear the total out: that settles it too.
+        val linesAgree = r.items.isNotEmpty() && r.total != null && ReceiptFix.mismatch(r.items.map { it.second }, r.total, r.tax, r.tip, r.subtotal) == null
+        return r.copy(check = guessed || ReceiptMoney.BLURRED in text || r.total != null && ( (sums.could && !sums.agrees && !linesAgree) || sums.either || sign), agrees = (sums.agrees || linesAgree) && !guessed,
             taxInside = r.total != null && (r.tax ?: 0.0) > 0 && r.items.isNotEmpty() && kotlin.math.abs(r.items.sumOf { it.second } + (r.tip ?: 0.0) - r.total) < 0.025)
     }
 }
