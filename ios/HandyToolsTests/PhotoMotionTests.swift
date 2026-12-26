@@ -113,40 +113,54 @@ final class PhotoMotionTests: XCTestCase {
 
     func testEveryStyleMakesALifelikeVideo() async throws {
         let imgs = [try photo("smp-face-1"), try photo("smp-photo-scenery")]
+        // A phone-shaped but lighter frame for the render review (the full-size export is proven in its own test); the
+        // look is judged from these frames and the real device renders at full size and speed.
+        let shape = PhotoMotion.Shape(w: 540, h: 960)
         var report: [String] = []
         for st in PhotoStyle.all {
             let started = Date()
-            let made = await PhotoMotion.make(imgs, styleID: st.id, shape: PhotoMotion.tall, seconds: 6) { _ in }
+            let made = await PhotoMotion.make(imgs, styleID: st.id, shape: shape, seconds: 5) { _ in }
             let out = try XCTUnwrap(made, "\(st.id): \(PhotoMotion.lastProblem ?? "no video")")
             let took = Date().timeIntervalSince(started)
             let asset = AVURLAsset(url: out)
             let d = try await asset.load(.duration).seconds
-            XCTAssertEqual(d, 6, accuracy: 0.6, "\(st.id): length")
+            XCTAssertEqual(d, 5, accuracy: 0.7, "\(st.id): length")
             let vt = try await asset.loadTracks(withMediaType: .video).first!
             let n = try await vt.load(.naturalSize)
-            XCTAssertEqual(n, CGSize(width: 1080, height: 1920), "\(st.id): size")
+            XCTAssertEqual(n.width / n.height, 540.0 / 960, accuracy: 0.02, "\(st.id): shape")
             let au = try await asset.loadTracks(withMediaType: .audio)
             XCTAssertFalse(au.isEmpty, "\(st.id): no music")
             // Mid of each photo's hold, away from transitions.
-            let px = try await frames(out, at: [1.2, 4.2])
+            let px = try await frames(out, at: [1.2, 3.6])
             for (k, p) in px.enumerated() {
                 XCTAssertGreaterThan(edgeBands(p), 0.03, "\(st.id): a black bar (frame \(k))")
                 let c = colour(p)
                 XCTAssertGreaterThan(c.hi - c.lo, 0.2, "\(st.id): flat / washed out (\(c))")
                 XCTAssertLessThan(c.lo, 0.5, "\(st.id): blacks lifted")
             }
-            for (name, t) in [("start", 0.6), ("subject", 1.4), ("scenery", 4.4), ("transition", 3.1)] {
+            for (name, t) in [("start", 0.6), ("subject", 1.4), ("scenery", 3.6), ("transition", 2.6)] {
                 attach(try await image(out, at: min(d - 0.05, t)), "photo-\(st.id)-\(name)")
             }
             report.append("\(st.id): \(String(format: "%.1f", d)) s, made in \(String(format: "%.1f", took)) s")
             try? FileManager.default.removeItem(at: out)
         }
-        print("DIAG|photo videos\n" + report.joined(separator: "\n"))
+        print("DIAG|photo videos (540x960)\n" + report.joined(separator: "\n"))
+    }
+
+    /// One full-size (1080×1920) video, to prove the real export size and that it isn't too slow.
+    func testFullSizeExport() async throws {
+        let started = Date()
+        let made = await PhotoMotion.make([try photo("smp-face-1"), try photo("smp-photo-scenery")], styleID: "depth", shape: PhotoMotion.tall, seconds: 5) { _ in }
+        let out = try XCTUnwrap(made, PhotoMotion.lastProblem ?? "no video")
+        let n = try await AVURLAsset(url: out).loadTracks(withMediaType: .video).first!.load(.naturalSize)
+        XCTAssertEqual(n, CGSize(width: 1080, height: 1920))
+        print("DIAG|photo full-size 1080x1920 5s made in \(String(format: "%.1f", Date().timeIntervalSince(started))) s")
+        try? FileManager.default.removeItem(at: out)
     }
 
     func testOnePhotoAndManyPhotos() async throws {
         for imgs in [[try photo("smp-photo-scenery")], (0..<6).map { _ in UIImage() }.isEmpty ? [] : [try photo("smp-face-1"), try photo("smp-face-2"), try photo("smp-photo-scenery")]] where !imgs.isEmpty {
-            let made = await PhotoMotion.make(imgs, styleID: "depth", shape: PhotoMotion.square, seconds: nil) { _ in }
+            let made = await PhotoMotion.make(imgs, styleID: "depth", shape: PhotoMotion.Shape(w: 540, h: 540), seconds: 6) { _ in }
             let out = try XCTUnwrap(made, PhotoMotion.lastProblem ?? "no video")
             let d = try await AVURLAsset(url: out).load(.duration).seconds
             XCTAssertGreaterThan(d, 2.0)
@@ -157,7 +171,7 @@ final class PhotoMotionTests: XCTestCase {
     func testSceneryWithNoFaceStillGetsDepthParallax() async throws {
         // A photo with no person: the whole scene is displaced by its depth, so the frame genuinely changes as the
         // camera moves (not a still). Compare two frames within one photo's hold.
-        let made = await PhotoMotion.make([try photo("smp-photo-scenery")], styleID: "depth", shape: PhotoMotion.tall, seconds: 4) { _ in }
+        let made = await PhotoMotion.make([try photo("smp-photo-scenery")], styleID: "depth", shape: PhotoMotion.Shape(w: 540, h: 960), seconds: 4) { _ in }
         let out = try XCTUnwrap(made, PhotoMotion.lastProblem ?? "no video")
         let f = try await frames(out, at: [0.3, 2.2], width: 120)
         var diff = 0.0

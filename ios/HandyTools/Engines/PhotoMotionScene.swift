@@ -11,11 +11,13 @@ extension PhotoMotion {
         let size: CGSize
         let rect: CGRect
         let st: PhotoStyle
-        let dot: CIImage
+        let dot: CIImage          // a soft dot, and a softer pre-blurred one for far bokeh — blurred once, never per frame
+        let blurredDot: CIImage
         let particles: [Particle]
         init(plan: Plan) {
             self.plan = plan; size = plan.size; rect = CGRect(origin: .zero, size: plan.size); st = plan.style
-            dot = Scene.softDot()
+            dot = Scene.softDot(blur: 0)
+            blurredDot = Scene.softDot(blur: 10)
             particles = st.particle == .none ? [] : Scene.makeParticles(st.particle, size: plan.size, seconds: plan.total)
         }
 
@@ -178,7 +180,7 @@ extension PhotoMotion {
 
         static func makeParticles(_ kind: PhotoParticle, size: CGSize, seconds: Double) -> [Particle] {
             var rng = SeededRandom(seed: 42)
-            let n = kind == .bokeh ? 16 : kind == .confetti ? 44 : 60
+            let n = kind == .bokeh ? 14 : kind == .confetti ? 28 : 34
             return (0..<n).map { _ in
                 let d = rng.next(0, 1)
                 let hue: (Double, Double, Double)
@@ -196,19 +198,22 @@ extension PhotoMotion {
             }
         }
 
-        static func softDot() -> CIImage {
-            CIFilter(name: "CIRadialGradient", parameters: ["inputCenter": CIVector(x: 32, y: 32), "inputRadius0": 0, "inputRadius1": 32,
+        static func softDot(blur: Double) -> CIImage {
+            let g = CIFilter(name: "CIRadialGradient", parameters: ["inputCenter": CIVector(x: 32, y: 32), "inputRadius0": blur > 0 ? 6 : 0, "inputRadius1": 32,
                 "inputColor0": CIColor(red: 1, green: 1, blue: 1, alpha: 1), "inputColor1": CIColor(red: 1, green: 1, blue: 1, alpha: 0)])!.outputImage!.cropped(to: CGRect(x: 0, y: 0, width: 64, height: 64))
+            return blur > 0 ? g.clampedToExtent().applyingGaussianBlur(sigma: blur).cropped(to: CGRect(x: 0, y: 0, width: 64, height: 64)) : g
         }
 
+        /// All the particles drawn onto one clear layer (cheap source-overs, the blur baked into the sprite once) and
+        /// screen-blended over the picture in a single pass — fast enough for a long video and the live preview.
         func drawParticles(over img: CIImage, t: Double, camDx: Double, camDy: Double) -> CIImage {
             guard !particles.isEmpty else { return img }
             let W = size.width, H = size.height
-            var out = img
             let fall = st.particle == .snow || st.particle == .confetti || st.particle == .petals
             let rise = st.particle == .embers
+            let soft = st.particle == .bokeh
+            var layer = CIImage.empty()
             for p in particles {
-                // Position over time: fall, rise, or float; wrap around; near particles (big depth) move faster and parallax more.
                 var py = p.y
                 let v = (p.speed * (0.3 + p.depth)) * (fall ? 0.08 : rise ? -0.06 : 0.02)
                 py = (p.y + t * v).truncatingRemainder(dividingBy: 1.4)
@@ -217,17 +222,15 @@ extension PhotoMotion {
                 let cy = (1 - py) * H + camDy * p.depth * 1.5 * H
                 let cx = px * W
                 let twinkle = st.particle == .fireflies ? (0.4 + 0.6 * (0.5 + 0.5 * sin(t * 2 + p.phase))) : 1.0
-                let rr = p.r * Double(min(W, H))
-                let scale = rr / 32
-                var sprite = dot.transformed(by: CGAffineTransform(scaleX: scale, y: scale))
+                let scale = p.r * Double(min(W, H)) / 32
+                let base = (soft || p.depth < 0.35) ? blurredDot : dot
+                let sprite = base.transformed(by: CGAffineTransform(scaleX: scale, y: scale))
                     .applyingFilter("CIColorMatrix", parameters: ["inputRVector": CIVector(x: p.hue.0, y: 0, z: 0, w: 0), "inputGVector": CIVector(x: 0, y: p.hue.1, z: 0, w: 0),
                         "inputBVector": CIVector(x: 0, y: 0, z: p.hue.2, w: 0), "inputAVector": CIVector(x: 0, y: 0, z: 0, w: 0.6 * twinkle)])
-                // Far particles are softer (bokeh); the camera's depth sells it.
-                if st.particle == .bokeh || p.depth < 0.35 { sprite = sprite.clampedToExtent().applyingGaussianBlur(sigma: scale * 6).cropped(to: sprite.extent.insetBy(dx: -scale * 12, dy: -scale * 12)) }
-                let placed = sprite.transformed(by: CGAffineTransform(translationX: cx - sprite.extent.midX, y: cy - sprite.extent.midY))
-                out = placed.applyingFilter("CIScreenBlendMode", parameters: [kCIInputBackgroundImageKey: out])
+                    .transformed(by: CGAffineTransform(translationX: cx - 32 * scale, y: cy - 32 * scale))
+                layer = sprite.composited(over: layer)
             }
-            return out.cropped(to: rect)
+            return layer.applyingFilter("CIScreenBlendMode", parameters: [kCIInputBackgroundImageKey: img]).cropped(to: rect)
         }
     }
 }
