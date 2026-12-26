@@ -94,7 +94,10 @@ fun ShareToToolScreen(uri: Uri?, mime: String? = "image/*", text: String? = null
     running?.let { c -> ChainRunScreen(c, initial = uri, initialKind = kind, initialText = if (kind == Kind.TEXT) text else null) { running = null }; return }
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(HandyTokens.Gutter), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
         ToolHeader(com.handytools.app.I18n.t(when (kind) { Kind.IMAGE -> "What to do with this photo"; Kind.VIDEO -> "What to do with this video"; Kind.AUDIO -> "What to do with this recording"; Kind.PDF -> "What to do with this PDF"; else -> "What to do with this" }), com.handytools.app.I18n.t("Pick a job. Your file is already in it."))
-        if (kind == Kind.TEXT && text != null) Text(text.take(200), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, maxLines = 3)
+        // formats-100: a calendar, contact card, mail, subtitle or map file is summed up as people read it, not shown as its raw lines.
+        val said = remember(text, uri) { text?.let { t -> runCatching { com.handytools.app.tools.power.FormatReaders.readable(uri?.lastPathSegment ?: "", t) }.getOrNull() }
+            ?.let { r -> r.cards.firstOrNull()?.let { c -> listOfNotNull(c.title, c.lines.firstOrNull()).joinToString(" · ") + if (r.cards.size > 1) "  (+${r.cards.size - 1})" else "" } } }
+        if (kind == Kind.TEXT && text != null) Text(said ?: text.take(200), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, maxLines = 3)
         head?.invoke()
         lead?.invoke()
         // 14 Dec (file page): Open comes first, from every way a file comes in.

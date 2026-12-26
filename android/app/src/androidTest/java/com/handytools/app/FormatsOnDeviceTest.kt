@@ -90,6 +90,18 @@ class FormatsOnDeviceTest {
                 File(shots, "formats-" + name.replace('.', '-') + ".jpg").outputStream().use { s.compress(Bitmap.CompressFormat.JPEG, 84, it) }
             }
             log("$name page: " + texts.take(16).joinToString(" | ").take(500))
+            // Then Open, and a picture of what's inside.
+            device.findObject(By.pkg(ctx.packageName).text("Open"))?.let { o ->
+                o.click(); device.waitForIdle(8_000); Thread.sleep(2_500)
+                inst.uiAutomation.takeScreenshot()?.let { b ->
+                    val s = Bitmap.createScaledBitmap(b.copy(Bitmap.Config.ARGB_8888, false), 720, 720 * b.height / b.width, true)
+                    File(shots, "formats-" + name.replace('.', '-') + "-open.jpg").outputStream().use { s.compress(Bitmap.CompressFormat.JPEG, 84, it) }
+                }
+                val inside = device.findObjects(By.pkg(ctx.packageName)).flatMap { all(it) }.mapNotNull { runCatching { it.text ?: it.contentDescription }.getOrNull() }.filter { it.isNotBlank() }
+                log("$name opened: " + inside.take(16).joinToString(" | ").take(500))
+                inside.firstOrNull { Regex("(?i)damaged|corrupt").containsMatchIn(it) }?.let { bad += "$name (opened) says “$it”" }
+                inside.firstOrNull { Regex("""(?:\b[0-9A-Fa-f]{2}\s){6,}""").containsMatchIn(it) }?.let { bad += "$name (opened) shows bytes: $it" }
+            }
             texts.firstOrNull { Regex("(?i)damaged|corrupt").containsMatchIn(it) }?.let { bad += "$name says “$it”" }
             texts.firstOrNull { Regex("""(?:\b[0-9A-Fa-f]{2}\s){6,}""").containsMatchIn(it) }?.let { bad += "$name shows bytes: $it" }
             if (texts.none { name in it }) bad += "$name: its page didn't open"
