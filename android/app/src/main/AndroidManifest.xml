@@ -131,6 +131,13 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="tenzy" android:host="meds" />
             </intent-filter>
+            <!-- The medicine list link itself opens Tenzy (Android offers "Open with Tenzy"; with assetlinks.json it opens directly). -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="manan99991.github.io" android:path="/tenzy/m.html" />
+            </intent-filter>
             <!-- A reply to "Ask for details": the web page hands the answers to the app as tenzy://details?d=... -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />

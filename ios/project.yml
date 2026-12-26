@@ -111,6 +111,9 @@ targets:
       properties:
         com.apple.security.application-groups: [group.com.tenzy.toolkit]
         com.apple.developer.weatherkit: true
+        # A medicine list link (https://manan99991.github.io/tenzy/m.html#…) opens Tenzy in one tap. Needs the Associated
+        # Domains capability on the App ID and the site's /.well-known/apple-app-site-association (both owner yes, 26 Dec).
+        com.apple.developer.associated-domains: [applinks:manan99991.github.io]
     info:
       path: HandyTools/Info.plist
       properties:
