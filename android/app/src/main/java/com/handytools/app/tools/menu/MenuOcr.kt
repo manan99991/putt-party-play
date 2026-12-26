@@ -82,13 +82,19 @@ object MenuOcr {
         }
         // A Latin page with its own accents (Vietnamese, Spanish) is read right already; Tesseract's Thai or Russian
         // would only be noise there (26 Dec: a Vietnamese menu was taken as "Thai").
-        val accented = best.joinToString("") { it.text }.let { t -> val l = t.count { it.isLetter() }; l > 0 && t.count { it.code in 0xC0..0x24F || it.code in 0x1E00..0x1EFF }.toDouble() / l > 0.04 }
+        val readText = best.joinToString(" ") { it.text }
+        val accentSet = "áàảãạăắằẳẵặâấầẩẫậéèẻẽẹêếềểễệíìỉĩịóòỏõọôốồổỗộơớờởỡợúùủũụưứừửữựýỳỷỹỵđñüçëïœ"
+        val accented = readText.lowercase().let { t -> val l = t.count { it.isLetter() }; l > 0 && t.count { it in accentSet }.toDouble() / l > 0.04 }
+        // Cyrillic read by the Latin reader comes out as look-alikes with capitals inside words ("CoIAHKa", "IleTbMeHH").
+        val words = readText.split(' ').filter { w -> w.count { it.isLetter() } >= 3 }
+        val garbled = words.isNotEmpty() && words.count { w -> w.drop(1).any { it.isUpperCase() } && w.any { it.isLowerCase() } }.toDouble() / words.size > 0.25
         if (ctx != null && !accented && script == "latin") {
-            fun letters(b: List<MenuReader.Box>) = b.sumOf { x -> x.text.count { it.isLetter() } }
+            var bestTess = 0.0
             for (l in TessReader.SCRIPTS) {
                 val next = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { TessReader.read(ctx, page, l) }
                 val sure = if (next.isEmpty()) 0.0 else next.map { it.confidence.toDouble() }.average()
-                if (TessReader.scriptShare(next, l) > 0.6 && sure > 0.6 && letters(next) > 0.7 * letters(best)) { best = next; script = "tess-$l" }
+                val need = if (garbled) 0.25 else 0.5
+                if (TessReader.scriptShare(next, l) > 0.6 && sure > need && next.size >= 0.6 * best.size && sure >= bestTess) { best = next; script = "tess-$l"; bestTess = sure }
             }
         }
         if (script.startsWith("tess-")) return best
