@@ -87,6 +87,7 @@ jobs:
           fi
           # 26 Dec: the Vault matrix's files, made here with FFmpeg (test patterns and tones only).
           if [ "${{ github.ref_name }}" = "tenzy-vault-26dec" ]; then
+            command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
             V="$RUNNER_TEMP/vault"; mkdir -p "$V"
             ffmpeg -v error -y -f lavfi -i testsrc2=size=640x360:rate=30:duration=4 -f lavfi -i sine=frequency=440:duration=4 -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest "$V/v.mp4" || true
             ffmpeg -v error -y -i "$V/v.mp4" -c copy -f mov "$V/v.mov" || true
