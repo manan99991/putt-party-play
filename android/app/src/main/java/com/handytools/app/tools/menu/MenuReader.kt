@@ -257,6 +257,26 @@ object MenuReader {
             parts[bestI].rect = parts[bestI].rect.union(price.rect)
             parts[pi].text = ""
         }
+        // Two-column menus whose OCR split the names and the prices into separate columns that never shared a row
+        // (26 Dec, emulator: a Thai menu read every dish and every price perfectly but as two blocks): pair what's left
+        // — the price-only boxes on the right with the name-only boxes on the left — down the page, in order.
+        run {
+            val leftover = parts.filter { it.text.isNotEmpty() }
+            val priceCol = leftover.filter { isPriceOnly(it.text) }.sortedBy { it.rect.minY }
+            val nameCol = leftover.filter { !isPriceOnly(it.text) && it.text.count { c -> c.isLetter() } >= 2 && splitPrice(it.text) == null }.sortedBy { it.rect.minY }
+            if (priceCol.size >= 3 && nameCol.size >= 3 && kotlin.math.abs(priceCol.size - nameCol.size) <= 2 &&
+                (priceCol.map { it.rect.minX }.average() > nameCol.map { it.rect.maxX }.average())) {
+                val n = minOf(priceCol.size, nameCol.size)
+                for (i in 0 until n) {
+                    val price = priceCol[i]
+                    // Only when this price lines up best with the i-th name (both columns rise together down the page).
+                    val near = nameCol.minByOrNull { kotlin.math.abs(it.rect.midY - price.rect.midY) }
+                    if (near === nameCol[i] && kotlin.math.abs(nameCol[i].rect.midY - price.rect.midY) < 0.06) {
+                        nameCol[i].text = nameCol[i].text + " " + price.text.trim(); price.text = ""
+                    }
+                }
+            }
+        }
         parts = parts.filter { it.text.isNotEmpty() }.toMutableList()
         dishCards(parts)?.let { return it }
         return xyCut(parts).flatMap { rows(it) }
