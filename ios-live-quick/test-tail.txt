@@ -1,40 +1,40 @@
-Test Suite 'HowToVideosTests' passed at 2026-12-25 20:25:42.363.
-	 Executed 2 tests, with 0 failures (0 unexpected) in 0.007 (0.008) seconds
-Test Suite 'IdentifyRealTests' started at 2026-12-25 20:25:42.363.
-Test Case '-[HandyToolsTests.IdentifyRealTests testALivingRoomWithABigTVIsCalledATV]' started.
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/IdentifyRealTests.swift:87: -[HandyToolsTests.IdentifyRealTests testALivingRoomWithABigTVIsCalledATV] : Test skipped - private photos not decrypted
-Test Case '-[HandyToolsTests.IdentifyRealTests testALivingRoomWithABigTVIsCalledATV]' skipped (0.020 seconds).
-Test Case '-[HandyToolsTests.IdentifyRealTests testDoesTheClassifierWorkOnThisMachine]' started.
-2026-12-25 20:25:42.387423-0600 HandyTools[53356:2643066] [default] CSU exception: Failed to create espresso context.
-IDENTIFY| control red square: 
-IDENTIFY| classifier works on this machine: true
-Test Case '-[HandyToolsTests.IdentifyRealTests testDoesTheClassifierWorkOnThisMachine]' passed (0.005 seconds).
-Test Case '-[HandyToolsTests.IdentifyRealTests testTheTVIsFoundByItsShape]' started.
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/IdentifyRealTests.swift:78: -[HandyToolsTests.IdentifyRealTests testTheTVIsFoundByItsShape] : Test skipped - private photos not decrypted
-Test Case '-[HandyToolsTests.IdentifyRealTests testTheTVIsFoundByItsShape]' skipped (0.001 seconds).
-Test Case '-[HandyToolsTests.IdentifyRealTests testWhatEachViewOfTheLivingRoomIsCalled]' started.
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/IdentifyRealTests.swift:21: -[HandyToolsTests.IdentifyRealTests testWhatEachViewOfTheLivingRoomIsCalled] : Test skipped - private photos not decrypted
-Test Case '-[HandyToolsTests.IdentifyRealTests testWhatEachViewOfTheLivingRoomIsCalled]' skipped (0.001 seconds).
-Test Case '-[HandyToolsTests.IdentifyRealTests testWhatTheClassifierCanNameForATV]' started.
-IDENTIFY| classifier knows 1303 labels; TV and room ones: atv, bathroom, bathroom_faucet, bathroom_room, bedroom, broom, classroom, computer_monitor, dining_room, groom, interior_room, kitchen_room, living_room, monitor_lizard, mushroom, screenshot, sofa, television
-Test Case '-[HandyToolsTests.IdentifyRealTests testWhatTheClassifierCanNameForATV]' passed (0.016 seconds).
-Test Suite 'IdentifyRealTests' passed at 2026-12-25 20:25:42.406.
-	 Executed 5 tests, with 3 tests skipped and 0 failures (0 unexpected) in 0.041 (0.042) seconds
-Test Suite 'InputIntakeMatrixTests' started at 2026-12-25 20:25:42.406.
-Test Case '-[HandyToolsTests.InputIntakeMatrixTests testEveryToolIngestsTextAndProducesAResult]' started.
-Test Case '-[HandyToolsTests.InputIntakeMatrixTests testEveryToolIngestsTextAndProducesAResult]' passed (0.029 seconds).
-Test Case '-[HandyToolsTests.InputIntakeMatrixTests testImageExposingToolsIngestViaOCRThenProduceAResult]' started.
-Test Case '-[HandyToolsTests.InputIntakeMatrixTests testImageExposingToolsIngestViaOCRThenProduceAResult]' passed (4.383 seconds).
-Test Case '-[HandyToolsTests.InputIntakeMatrixTests testPasteControlIngestsBothTextAndImage]' started.
-Test Case '-[HandyToolsTests.InputIntakeMatrixTests testPasteControlIngestsBothTextAndImage]' passed (0.097 seconds).
-Test Suite 'InputIntakeMatrixTests' passed at 2026-12-25 20:25:46.915.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 4.508 (4.509) seconds
-Test Suite 'InputKitTests' started at 2026-12-25 20:25:46.915.
-Test Case '-[HandyToolsTests.InputKitTests testScamCheckTakesScreenshotsAndPhotosNotSpeechOrLocation]' started.
-Test Case '-[HandyToolsTests.InputKitTests testScamCheckTakesScreenshotsAndPhotosNotSpeechOrLocation]' passed (0.000 seconds).
-Test Suite 'InputKitTests' passed at 2026-12-25 20:25:46.916.
-	 Executed 1 test, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
-Test Suite 'InputTests' started at 2026-12-25 20:25:46.916.
-Test Case '-[HandyToolsTests.InputTests testAContactBecomesLinesTheTextStepsCanRead]' started.
-Test Case '-[HandyToolsTests.InputTests testAContactBecomesLinesTheTextStepsCanRead]' passed (0.011 seconds).
-Test Case '-[HandyToolsTests.InputTests testAPdfGivesItsWordsAndItsPages]' started.
+2026-12-25 20:32:32.161524-0600 HandyTools[53356:2651966] [AQ]        LoudnessManager.mm:1673  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 20:32:32.161554-0600 HandyTools[53356:2651966] [AQ]        LoudnessManager.mm:1673  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 20:32:32.164024-0600 HandyTools[53356:2645139] [] <<<< FigExportCommmon >>>> signalled err=-12785 at <>:4515
+2026-12-25 20:33:04.492326-0600 HandyTools[53356:2645289] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-25 20:33:08.854655-0600 HandyTools[53356:2645289] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-25 20:33:09.016876-0600 HandyTools[53356:2645139] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-25 20:34:21.419905-0600 HandyTools[53356:2645138] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-25 20:34:21.596237-0600 HandyTools[53356:2645289] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-25 20:34:21.936219-0600 HandyTools[53356:2645138] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-25 20:34:22.193287-0600 HandyTools[53356:2645138] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-25 20:34:22.445381-0600 HandyTools[53356:2645291] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-25 20:34:23.379063-0600 HandyTools[53356:2645291] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-25 20:34:24.873365-0600 HandyTools[53356:2645138] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-25 20:34:25.028235-0600 HandyTools[53356:2645138] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-25 20:34:25.097540-0600 HandyTools[53356:2645291] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-25 20:34:25.164287-0600 HandyTools[53356:2645138] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-25 20:34:25.355988-0600 HandyTools[53356:2645289] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-25 20:34:27.264051-0600 HandyTools[53356:2645291] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-25 20:34:27.340260-0600 HandyTools[53356:2645138] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-25 20:34:28.301431-0600 HandyTools[53356:2645289] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-25 20:34:31.389001-0600 HandyTools[53356:2645289] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-25 20:34:31.467714-0600 HandyTools[53356:2645139] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-25 20:34:31.841104-0600 HandyTools[53356:2645139] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+AUDIT| meeting meet-mp3-called.m4a: staged as .mp3, opens true, plays true, readable .m4a, 91072 frames, still working after 120 s, 120 s
+2026-12-25 20:34:32.255204-0600 HandyTools[53356:2645139] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-25 20:34:32.255320-0600 HandyTools[53356:2645139] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-25 20:34:32.255371-0600 HandyTools[53356:2645139] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-25 20:34:32.255399-0600 HandyTools[53356:2645139] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-25 20:34:32.260994-0600 HandyTools[53356:2645139] [AQ]        LoudnessManager.mm:1673  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 20:34:32.261041-0600 HandyTools[53356:2645139] [AQ]        LoudnessManager.mm:1673  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 20:34:32.268190-0600 HandyTools[53356:2654266] [AQ]        LoudnessManager.mm:1673  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 20:34:32.268234-0600 HandyTools[53356:2654266] [AQ]        LoudnessManager.mm:1673  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 20:34:32.279480-0600 HandyTools[53356:2645139] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-25 20:34:32.279510-0600 HandyTools[53356:2645139] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-25 20:34:32.279544-0600 HandyTools[53356:2645139] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-25 20:34:32.279565-0600 HandyTools[53356:2645139] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-25 20:34:32.280120-0600 HandyTools[53356:2645139] [AQ]        LoudnessManager.mm:1673  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 20:34:32.280178-0600 HandyTools[53356:2645139] [AQ]        LoudnessManager.mm:1673  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 20:34:32.280768-0600 HandyTools[53356:2654268] [AQ]        LoudnessManager.mm:1673  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 20:34:32.280806-0600 HandyTools[53356:2654268] [AQ]        LoudnessManager.mm:1673  [static] IsHardwareSupported: no plist loaded, disallowing hardware
