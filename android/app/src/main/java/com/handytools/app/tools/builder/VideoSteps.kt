@@ -41,6 +41,16 @@ object VideoSteps {
     private fun rescue(ctx: Context, uri: Uri, sound: Boolean, from: Long = 0L, to: Long = Long.MAX_VALUE): File? =
         com.handytools.app.tools.power.VideoRescue.copyOut(ctx, uri, sound, from, to)?.first
 
+    /** 26 Dec (never-freeze): the File page's quick bytes-first + decode-a-sample check before an export that could
+     *  spin on a damaged file. A non-null result means "don't run the export": a salvaged file, or null when nothing
+     *  could be saved. A null return means the file looks fine — run the normal export. */
+    private suspend fun guardOrNull(ctx: Context, uri: Uri, sound: Boolean, from: Long = 0L, to: Long = Long.MAX_VALUE): Pair<Boolean, File?> {
+        val mime = runCatching { com.handytools.app.tools.power.FileArrivals.mimeOf(ctx, uri) }.getOrDefault("video/mp4")
+        val name = runCatching { com.handytools.app.tools.power.FileViewer.displayName(ctx, uri) }.getOrDefault("")
+        val fault = withContext(Dispatchers.IO) { runCatching { com.handytools.app.tools.DamagedFile.why(ctx, uri, mime, name) }.getOrNull() }
+        return if (fault != null) true to rescue(ctx, uri, sound, from, to) else false to null
+    }
+
     private suspend fun exportNow(ctx: Context, item: EditedMediaItem, out: File, bitrate: Int?): Boolean = com.handytools.app.tools.power.VideoJob.run(ctx, listOfNotNull(item.mediaItem.localConfiguration?.uri), out, {}) { l ->
         val b = com.handytools.app.tools.power.VideoJob.builder(ctx).setVideoMimeType(MimeTypes.VIDEO_H264).addListener(l)
         if (bitrate != null) b.setEncoderFactory(DefaultEncoderFactory.Builder(ctx).setRequestedVideoEncoderSettings(VideoEncoderSettings.Builder().setBitrate(bitrate).build()).build())
@@ -73,6 +83,7 @@ object VideoSteps {
 
     /** Re-encode to a plain H.264 MP4 — the one format Windows, Android, WhatsApp and the web all play. Drops metadata. */
     suspend fun toMp4(ctx: Context, uri: Uri): File? {
+        guardOrNull(ctx, uri, sound = true).let { (bad, f) -> if (bad) return f }
         val out = outFile(ctx, "mp4")
         val ok = tried { export(ctx, EditedMediaItem.Builder(com.handytools.app.tools.power.Hidden.film(ctx, uri)).build(), out, null) } ?: false
         return if (ok && out.length() > 0L) out else { out.delete(); rescue(ctx, uri, sound = true) }
@@ -97,6 +108,7 @@ object VideoSteps {
 
     /** The same video with no sound. */
     suspend fun mute(ctx: Context, uri: Uri): File? {
+        guardOrNull(ctx, uri, sound = false).let { (bad, f) -> if (bad) return f }
         val out = outFile(ctx, "mp4")
         val ok = tried { export(ctx, EditedMediaItem.Builder(com.handytools.app.tools.power.Hidden.film(ctx, uri)).setRemoveAudio(true).build(), out, null) } ?: false
         return if (ok && out.length() > 0L) out else { out.delete(); rescue(ctx, uri, sound = false) }
@@ -104,6 +116,7 @@ object VideoSteps {
 
     /** Only the part between [startMs] and [endMs]. */
     suspend fun trim(ctx: Context, uri: Uri, startMs: Long, endMs: Long): File? {
+        guardOrNull(ctx, uri, sound = true, startMs, endMs).let { (bad, f) -> if (bad) return f }
         val out = outFile(ctx, "mp4")
         val ok = tried {
             val clip = MediaItem.Builder().setUri(uri)
