@@ -12,6 +12,16 @@ on:
         description: "'mac' = Manan's Mac mini (self-hosted, waits in its queue as long as it needs); empty = GitHub's Macs"
         required: false
         default: ""
+      scope:
+        description: "'affected' = only the tests the change touches + a smoke set; 'full' = everything. Empty = full on tenzy-integration-*/tenzy-upgrades-21dec and nightly, affected elsewhere"
+        required: false
+        default: ""
+      workers:
+        description: "Parallel simulator clones for the test runs (26 Dec: start 3 on the mini)"
+        required: false
+        default: "3"
+  schedule:
+    - cron: "17 8 * * *"   # nightly full suite (runs only from the default branch's copy of this file)
 
 permissions:
   contents: write
@@ -19,6 +29,11 @@ permissions:
 concurrency:
   group: ios-buildcheck-${{ github.ref }}   # not ios-check-: that is ios.yml's group, and pushes here cancelled full test runs (29 Nov, twice)
   cancel-in-progress: true
+
+env:
+  # 26 Dec speed-up: affected-only on feature branches, full on the integration lane and nightly.
+  SCOPE: ${{ inputs.scope != '' && inputs.scope || ((startsWith(github.ref_name, 'tenzy-integration') || github.ref_name == 'tenzy-upgrades-21dec' || github.event_name == 'schedule') && 'full' || 'affected') }}
+  WORKERS: ${{ inputs.workers != '' && inputs.workers || '3' }}
 
 jobs:
   build:
@@ -52,6 +67,21 @@ jobs:
         # "cannot execute tool 'metal' due to missing Metal Toolchain". Download it (a no-op where it's already present,
         # e.g. the Mac mini). Keep going if the component can't be fetched — the build then fails with the clear metal error.
         run: xcodebuild -downloadComponent MetalToolchain || true
+      - name: Keep DerivedData between runs on the mini (Tenzy only, per branch)
+        # 26 Dec: wiping DD every run made each job a cold compile. On the self-hosted mini DD now lives in
+        # ~/tenzy-dd/<branch> and ios/DD is a link to it; only stale Tenzy caches are removed, and all but this
+        # branch's go when free space drops under 20 GB. Nothing outside ~/tenzy-dd is touched.
+        run: |
+          [ "$RUNNER_ENVIRONMENT" = github-hosted ] && exit 0
+          ROOT="$HOME/tenzy-dd"; mkdir -p "$ROOT"
+          SLUG=$(echo "$GITHUB_REF_NAME" | tr -c 'A-Za-z0-9._-' '_'); KEEP="$ROOT/$SLUG"
+          find "$ROOT" -mindepth 1 -maxdepth 1 -type d -mtime +2 ! -path "$KEEP" -print -exec rm -rf {} + | sed 's/^/ROOM stale cache removed /'
+          free=$(df -g /System/Volumes/Data | tail -1 | awk '{print $4}')
+          if [ "$free" -lt 20 ]; then find "$ROOT" -mindepth 1 -maxdepth 1 -type d ! -path "$KEEP" -print -exec rm -rf {} + | sed 's/^/ROOM low-space cache removed /'; fi
+          [ "$(ls "$ROOT" | wc -l)" -gt 4 ] && ls -t "$ROOT" | tail -n +5 | while read d; do [ "$ROOT/$d" = "$KEEP" ] || { echo "ROOM cache cap removed $d"; rm -rf "$ROOT/$d"; }; done
+          mkdir -p "$KEEP"; touch "$KEEP"; rm -rf DD; ln -s "$KEEP" DD
+          du -sh "$KEEP" | sed 's/^/ROOM cache for this branch /'; df -h . | tail -1 | awk '{print "ROOM " $4 " free"}'
+          echo "DD_CACHED=1" >> "$GITHUB_ENV"
       - name: Install XcodeGen + generate + resolve
         run: |
           set -o pipefail
@@ -80,8 +110,10 @@ jobs:
       - name: What is really in the built app
         run: bash ../.github/tools/built-app.sh DD/Build/Products
       - name: Pack the build for the test job
+        if: env.DD_CACHED != '1'   # on the mini the test job reads the cached DD directly: no tar/upload round trip
         run: tar -C DD/Build -czf testbuild.tgz Products && ls -lh testbuild.tgz
       - uses: actions/upload-artifact@v4
+        if: env.DD_CACHED != '1'
         with: { name: checkbuild, path: ios/testbuild.tgz, retention-days: 1, compression-level: 0 }
       - name: Publish the compile log
         if: failure()
@@ -110,9 +142,18 @@ jobs:
       - name: Room for it on this Mac?
         run: bash ../.github/tools/room.sh 9
       - run: echo "DEVELOPER_DIR=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer" >> "$GITHUB_ENV"
+      - name: Use the cached build (mini) or fetch it (GitHub's Macs)
+        run: |
+          if [ "$RUNNER_ENVIRONMENT" != github-hosted ]; then
+            KEEP="$HOME/tenzy-dd/$(echo "$GITHUB_REF_NAME" | tr -c 'A-Za-z0-9._-' '_')"
+            [ -d "$KEEP/Build/Products" ] || { echo "::error::no cached build at $KEEP"; exit 1; }
+            rm -rf DD; ln -s "$KEEP" DD; echo "DD_CACHED=1" >> "$GITHUB_ENV"; ls DD/Build/Products/*.xctestrun
+          fi
       - uses: actions/download-artifact@v4
+        if: env.DD_CACHED != '1'
         with: { name: checkbuild, path: ios }
       - name: Unpack the build
+        if: env.DD_CACHED != '1'
         run: rm -rf DD && mkdir -p DD/Build && tar -C DD/Build -xzf testbuild.tgz && rm testbuild.tgz && ls DD/Build/Products/*.xctestrun && df -h / | tail -1
       - name: Boot a clean simulator (once, reused by both test runs)
         run: |
@@ -165,12 +206,12 @@ jobs:
                 fi; quiet=0
               fi
               n=$((n+1)); [ $((n % 3)) = 1 ] || continue
-              { echo "commit $GITHUB_SHA run $GITHUB_RUN_ID (still running, $(date -u +%T))"; cat upgrade-stuck.txt 2>/dev/null || true; grep -aE "error: -|Test Case .*(started|passed|failed|skipped)|Executed .* test|TEST EXECUTE|UPG\||PLANNER-|MATRIX\||ENTRY\|" upgrade.log | tail -1500; } > upgrade-live.log
+              { echo "commit $GITHUB_SHA run $GITHUB_RUN_ID (still running, $(date -u +%T))"; cat upgrade-stuck.txt 2>/dev/null || true; grep -aE "error: -|Test [Cc]ase .*(started|passed|failed|skipped)|Executed .* test|TEST EXECUTE|UPG\||PLANNER-|MATRIX\||ENTRY\|" upgrade.log | tail -1500; } > upgrade-live.log
               bash ../.github/publish-small.sh upgrade-live upgrade-live.log > publish-small.txt 2>&1 || echo "live publish failed at $(date -u +%T)" >> upgrade-stuck.txt
             done ) &
           trap 'touch upgrade.done' EXIT
-          TEST_RUNNER_RENDERS_DIR="$PWD/renders" xcodebuild test-without-building -derivedDataPath DD -xctestrun "$(ls DD/Build/Products/*.xctestrun | head -1)" -destination "id=$SIM_UDID" $ONLY \
-            2>&1 | tee upgrade.log | grep -E "error:|Test Case .*(passed|failed)|Executed .* test" || true
+          TEST_RUNNER_RENDERS_DIR="$PWD/renders" xcodebuild test-without-building -derivedDataPath DD -xctestrun "$(ls -t DD/Build/Products/*.xctestrun | head -1)" -destination "id=$SIM_UDID" $ONLY \
+            2>&1 | tee upgrade.log | grep -E "error:|Test [Cc]ase .*(passed|failed)|Executed .* test" || true
           grep -q "TEST EXECUTE SUCCEEDED" upgrade.log
       - name: Their verdict and pictures (published even when the step above ran out of time)
         if: always() && hashFiles('.github/upgrade-tests.txt') != ''
@@ -179,12 +220,30 @@ jobs:
         run: |
           [ -f upgrade.log ] || exit 0
           grep -E "error: -\[" upgrade.log | sed 's#/Users/runner/work/[^/]*/[^/]*/##' | sort -u | head -30 | sed 's/^/::error::/' || true
-          { echo "commit $GITHUB_SHA run $GITHUB_RUN_ID"; cat upgrade-stuck.txt 2>/dev/null || true; grep -aE "error: -|Test Case .*(passed|failed)|Executed .* test|TEST EXECUTE|UPG\||PLANNER-|MATRIX\||ENTRY\|" upgrade.log | sort -u | tail -1500; } > upgrade-short.log
+          { echo "commit $GITHUB_SHA run $GITHUB_RUN_ID"; cat upgrade-stuck.txt 2>/dev/null || true; grep -aE "error: -|Test [Cc]ase .*(passed|failed)|Executed .* test|TEST EXECUTE|UPG\||PLANNER-|MATRIX\||ENTRY\|" upgrade.log | sort -u | tail -1500; } > upgrade-short.log
           bash ../.github/publish-small.sh upgrade-check upgrade-short.log || true
           cat upgrade-short.log | cut -c1-600   # and in the job's own log
           if [ -d "$PWD/renders" ]; then perl -e 'alarm 300; exec @ARGV' bash ../.github/publish-log.sh upgrade-renders "$PWD/renders" || true; rm -rf "$PWD/renders"; fi
+      - name: Which tests (scope)
+        run: |
+          echo "SCOPE=$SCOPE workers=$WORKERS"
+          if [ "$SCOPE" = affected ]; then
+            (cd .. && bash .github/tools/affected-tests.sh origin/tenzy-upgrades-21dec) > affected.txt
+            if grep -q FULL affected.txt; then echo "SCOPE| change can't be mapped: full run"; echo "SCOPE=full" >> "$GITHUB_ENV"
+            else echo "SCOPE| $(wc -l < affected.txt) test classes"; cat affected.txt; fi
+          fi
+      - name: Affected tests only (quick check) — parallel
+        if: ${{ !cancelled() && env.SCOPE == 'affected' }}
+        timeout-minutes: 60
+        run: |
+          set -o pipefail
+          rm -rf TestResults-aff.xcresult
+          xcodebuild test-without-building -derivedDataPath DD -xctestrun "$(ls -t DD/Build/Products/*.xctestrun | head -1)" \
+            -destination "id=$SIM_UDID" -parallel-testing-enabled YES -parallel-testing-worker-count "$WORKERS" $(cat affected.txt) \
+            -resultBundlePath TestResults-aff.xcresult 2>&1 | tee unit.log | grep -E "error:|Test [Cc]ase .*(passed|failed)|Executed .* test|TEST (SUCCEEDED|FAILED)" || true
+          bash ../.github/tools/serial-retry.sh unit.log "id=$SIM_UDID"
       - name: Unit tests (engine) — reuse DD, no rebuild
-        if: ${{ !cancelled() }}   # after a failing changed-tools step too: one run should show everything
+        if: ${{ !cancelled() && env.SCOPE == 'full' }}   # after a failing changed-tools step too: one run should show everything
         timeout-minutes: 90
         run: |
           set -o pipefail
@@ -194,18 +253,19 @@ jobs:
           # No per-test -*-execution-time-allowance flags here: xcodebuild rejects them alongside -xctestrun (ran 0 tests).
           # ios.yml's proven test-without-building omits them too — the step timeout-minutes + hangwatch bound a hang instead.
           rm -rf TestResults-unit.xcresult
-          xcodebuild test-without-building -derivedDataPath DD -xctestrun "$(ls DD/Build/Products/*.xctestrun | head -1)" \
-            -destination "id=$SIM_UDID" -only-testing:HandyToolsTests -resultBundlePath TestResults-unit.xcresult \
-            2>&1 | tee unit.log | grep -E "error:|Test Case .*(passed|failed)|Executed .* test|TEST (SUCCEEDED|FAILED)" || true
+          xcodebuild test-without-building -derivedDataPath DD -xctestrun "$(ls -t DD/Build/Products/*.xctestrun | head -1)" \
+            -destination "id=$SIM_UDID" -parallel-testing-enabled YES -parallel-testing-worker-count "$WORKERS" -only-testing:HandyToolsTests -resultBundlePath TestResults-unit.xcresult \
+            2>&1 | tee unit.log | grep -E "error:|Test [Cc]ase .*(passed|failed)|Executed .* test|TEST (SUCCEEDED|FAILED)" || true
           rm -rf TestResults-unit.xcresult DD/Logs/Test; df -h . | tail -1 | awk '{print "ROOM " $4 " free after the unit tests"}'
-          grep -E "error: -\[|Test Case .*failed|exceeded|timed out" unit.log | sed 's#/Users/runner/work/[^/]*/[^/]*/##' | sort -u | head -20 | sed 's/^/::error::/' || true
+          grep -E "error: -\[|Test [Cc]ase .*failed|exceeded|timed out" unit.log | sed 's#/Users/runner/work/[^/]*/[^/]*/##' | sort -u | head -20 | sed 's/^/::error::/' || true
+          bash ../.github/tools/serial-retry.sh unit.log "id=$SIM_UDID" && exit 0
           if ! grep -q "TEST EXECUTE SUCCEEDED" unit.log; then
             # Nothing ran / failed to launch: surface the raw tail as annotations (readable via the API).
             tail -25 unit.log | grep -vaE "DVTPlugIn|DVTCoreDevice|CoreDevice\.framework|Symbol not found|Referenced from|Expected in|dlopen|NSLocalized|prerequisite|could.* be loaded|^\s*$" | tail -12 | sed 's/^/::error::unit: /'
             exit 1
           fi
       - name: UI smoke + freeze gates (every tool) — reuse DD, no rebuild
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && env.SCOPE == 'full' }}
         timeout-minutes: 60
         run: |
           set -o pipefail
@@ -220,20 +280,21 @@ jobs:
           HW_LOG=smoke.log HW_PART=check-smoke GITHUB_TOKEN="${{ secrets.GITHUB_TOKEN }}" bash ../.github/tools/hangwatch.sh > hangwatch-smoke.log 2>&1 &
           HW=$!; trap 'kill $HW 2>/dev/null || true' EXIT
           rm -rf TestResults-smoke.xcresult
-          xcodebuild test-without-building -derivedDataPath DD -xctestrun "$(ls DD/Build/Products/*.xctestrun | head -1)" \
-            -destination "id=$SIM_UDID" -resultBundlePath TestResults-smoke.xcresult \
+          xcodebuild test-without-building -derivedDataPath DD -xctestrun "$(ls -t DD/Build/Products/*.xctestrun | head -1)" \
+            -destination "id=$SIM_UDID" -parallel-testing-enabled YES -parallel-testing-worker-count "$WORKERS" -resultBundlePath TestResults-smoke.xcresult \
             -only-testing:HandyToolsUITests/ToolSmokeTests -only-testing:HandyToolsUITests/SendSheetTests \
             -only-testing:HandyToolsUITests/FreezeGateTests -only-testing:HandyToolsUITests/NoInstantTimerTests \
-            2>&1 | tee smoke.log | grep -E "FREEZE\||error:|Test Case .*(passed|failed)|Executed .* test|TEST (SUCCEEDED|FAILED)" || true
+            2>&1 | tee smoke.log | grep -E "FREEZE\||error:|Test [Cc]ase .*(passed|failed)|Executed .* test|TEST (SUCCEEDED|FAILED)" || true
           rm -rf TestResults-smoke.xcresult DD/Logs/Test; df -h . | tail -1 | awk '{print "ROOM " $4 " free after the screens"}'
-          grep -E "error: -\[|Test Case .*failed|exceeded|timed out" smoke.log | sed 's#/Users/runner/work/[^/]*/[^/]*/##' | sort -u | head -20 | sed 's/^/::error::/' || true
+          grep -E "error: -\[|Test [Cc]ase .*failed|exceeded|timed out" smoke.log | sed 's#/Users/runner/work/[^/]*/[^/]*/##' | sort -u | head -20 | sed 's/^/::error::/' || true
+          bash ../.github/tools/serial-retry.sh smoke.log "id=$SIM_UDID" && exit 0
           if ! grep -q "TEST EXECUTE SUCCEEDED" smoke.log; then
             tail -25 smoke.log | grep -vaE "DVTPlugIn|DVTCoreDevice|CoreDevice\.framework|Symbol not found|Referenced from|Expected in|dlopen|NSLocalized|prerequisite|could.* be loaded|^\s*$" | tail -12 | sed 's/^/::error::smoke: /'
             exit 1
           fi
       # Apple reviews on an iPad (iPad Air 11-inch M3, 23 Dec): the purchase screen, Settings and the pages the notes name, there too.
       - name: iPad, the purchase screen and first pages
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && env.SCOPE == 'full' }}
         timeout-minutes: 40
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: |
@@ -249,9 +310,9 @@ jobs:
           echo "PAD_UDID=$PAD" >> "$GITHUB_ENV"; xcrun simctl shutdown "$PAD" 2>/dev/null || true; xcrun simctl erase "$PAD" || true; xcrun simctl boot "$PAD" || true; xcrun simctl bootstatus "$PAD" -b
           for p in camera microphone photos location contacts speech-recognition; do xcrun simctl privacy "$PAD" grant $p com.tenzy.toolkit 2>/dev/null || true; done
           D="$PWD/ipad"; rm -rf "$D"; mkdir -p "$D"
-          TEST_RUNNER_LOOKS_DIR="$D" xcodebuild test-without-building -derivedDataPath DD -xctestrun "$(ls DD/Build/Products/*.xctestrun | head -1)" -destination "id=$PAD" \
+          TEST_RUNNER_LOOKS_DIR="$D" xcodebuild test-without-building -derivedDataPath DD -xctestrun "$(ls -t DD/Build/Products/*.xctestrun | head -1)" -destination "id=$PAD" \
             -only-testing:HandyToolsUITests/PurchaseScreenTests -only-testing:HandyToolsUITests/ToolSmokeTests/testPaywallAndSettingsRender -only-testing:HandyToolsTests/NoTrackingTests \
-            2>&1 | tee ipad.log | grep -E "error:|Test Case .*(passed|failed)|Executed .* test|TEST (SUCCEEDED|FAILED)" || true
+            2>&1 | tee ipad.log | grep -E "error:|Test [Cc]ase .*(passed|failed)|Executed .* test|TEST (SUCCEEDED|FAILED)" || true
           xcrun simctl shutdown "$PAD" 2>/dev/null || true
           (cd .. && bash .github/publish-log.sh ios-ipad "$D") || true
           grep -E "error: -\[" ipad.log | sort -u | head -20 | sed 's/^/::error::iPad: /' || true
@@ -262,7 +323,7 @@ jobs:
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: |
           set +e  # diagnostics: a grep with no match must never fail this publish step
-          { echo "== setup.log"; cat ios/setup.log 2>/dev/null; echo "== build.log (compile errors)"; grep -E "error:|\*\* .*(SUCCEEDED|FAILED)" ios/build.log 2>/dev/null | head -200; echo "== unit ($(grep -cE "Test Case .*passed" ios/unit.log 2>/dev/null) passed) + smoke ($(grep -cE "Test Case .*passed" ios/smoke.log 2>/dev/null) passed) failures"; grep -hE "\.swift:[0-9]+:[0-9]*:? error:|error: -\[|Test Case .*failed|with [1-9][0-9]* failures?|\*\* (TEST|BUILD)" ios/unit.log ios/smoke.log 2>/dev/null | sort -u | head -60; echo "== tests (last 80; a final 'started' with no result is the one that hung)"; grep -hE "Test Case|Executed|exceeded|timed out|Restarting after|SMOKE\\|" ios/unit.log ios/smoke.log 2>/dev/null | tail -80; echo "== unit.log raw tail (for when nothing ran)"; tail -30 ios/unit.log 2>/dev/null | grep -vE "DVTPlugIn|DVTCoreDevice|CoreDevice\.framework|Symbol not found|Referenced from|Expected in|dlopen|NSLocalized|NSDebug|NSBundle|NSFile|NSUnderlying|prerequisite|could.* be loaded"; echo "== smoke.log raw tail"; tail -30 ios/smoke.log 2>/dev/null | grep -vE "DVTPlugIn|DVTCoreDevice|CoreDevice\.framework|Symbol not found|Referenced from|Expected in|dlopen|NSLocalized|NSDebug|NSBundle|NSFile|NSUnderlying|prerequisite|could.* be loaded"; } > ios-check.log
+          { echo "== setup.log"; cat ios/setup.log 2>/dev/null; echo "== build.log (compile errors)"; grep -E "error:|\*\* .*(SUCCEEDED|FAILED)" ios/build.log 2>/dev/null | head -200; echo "== unit ($(grep -cE "Test [Cc]ase .*passed" ios/unit.log 2>/dev/null) passed) + smoke ($(grep -cE "Test [Cc]ase .*passed" ios/smoke.log 2>/dev/null) passed) failures"; grep -hE "\.swift:[0-9]+:[0-9]*:? error:|error: -\[|Test [Cc]ase .*failed|with [1-9][0-9]* failures?|\*\* (TEST|BUILD)" ios/unit.log ios/smoke.log 2>/dev/null | sort -u | head -60; echo "== tests (last 80; a final 'started' with no result is the one that hung)"; grep -hE "Test Case|Executed|exceeded|timed out|Restarting after|SMOKE\\|" ios/unit.log ios/smoke.log 2>/dev/null | tail -80; echo "== unit.log raw tail (for when nothing ran)"; tail -30 ios/unit.log 2>/dev/null | grep -vE "DVTPlugIn|DVTCoreDevice|CoreDevice\.framework|Symbol not found|Referenced from|Expected in|dlopen|NSLocalized|NSDebug|NSBundle|NSFile|NSUnderlying|prerequisite|could.* be loaded"; echo "== smoke.log raw tail"; tail -30 ios/smoke.log 2>/dev/null | grep -vE "DVTPlugIn|DVTCoreDevice|CoreDevice\.framework|Symbol not found|Referenced from|Expected in|dlopen|NSLocalized|NSDebug|NSBundle|NSFile|NSUnderlying|prerequisite|could.* be loaded"; } > ios-check.log
           bash .github/publish-log.sh ios-check ios-check.log || true
       # Nothing of ours stays on the Mac: this job's own build, results and pictures, in its own folder and nowhere else.
       - name: Leave nothing behind
