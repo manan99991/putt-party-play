@@ -1,0 +1,400 @@
+12-26 01:25:29.102 E/FileSource( 5091): Failed to open file 'content://com.tenzy.toolkit.fileprovider/cache/oldkinds/old.avi'. (No such file or directory)
+12-26 01:25:29.859 D/UiDevice( 5091): Retrieving nodes with selector: BySelector [PKG='\Qcom.tenzy.toolkit\E'].
+12-26 01:25:30.507 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 1 line
+12-26 01:25:32.382 W/BroadcastQueue(  502): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tenzy.toolkit flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+12-26 01:25:32.382 W/BroadcastQueue(  502): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tenzy.toolkit flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-26 01:25:32.382 W/BroadcastQueue(  502): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tenzy.toolkit flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-26 01:25:32.382 W/BroadcastQueue(  502): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tenzy.toolkit flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-26 01:25:32.382 W/BroadcastQueue(  502): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tenzy.toolkit flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-26 01:25:32.382 W/BroadcastQueue(  502): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tenzy.toolkit flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+12-26 01:25:32.711 V/AvrcpMediaPlayerList(  715): mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-26 01:25:32.711 D/AvrcpMediaPlayerList(  715): Name of package changed: com.google.android.gms
+12-26 01:25:33.559 D/ProfileInstaller( 5091): Installing profile for com.tenzy.toolkit
+12-26 01:25:33.957 W/BroadcastQueue(  502): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tenzy.toolkit.test flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+12-26 01:25:33.957 W/BroadcastQueue(  502): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tenzy.toolkit.test flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-26 01:25:33.957 W/BroadcastQueue(  502): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tenzy.toolkit.test flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-26 01:25:33.957 W/BroadcastQueue(  502): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tenzy.toolkit.test flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-26 01:25:33.957 W/BroadcastQueue(  502): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tenzy.toolkit.test flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-26 01:25:33.957 W/BroadcastQueue(  502): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tenzy.toolkit.test flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+12-26 01:25:34.223 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 25 lines
+12-26 01:25:34.269 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 18 lines
+12-26 01:25:34.386 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 49 lines
+12-26 01:25:34.389 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 2 lines
+12-26 01:25:34.420 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 24 lines
+12-26 01:25:34.454 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 19 lines
+12-26 01:25:34.461 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 3 lines
+12-26 01:25:34.504 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 3 lines
+12-26 01:25:34.568 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 33 lines
+12-26 01:25:34.593 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 11 lines
+12-26 01:25:34.616 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 6 lines
+12-26 01:25:34.646 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 20 lines
+12-26 01:25:34.659 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 5 lines
+12-26 01:25:34.684 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 16 lines
+12-26 01:25:34.696 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 10 lines
+12-26 01:25:35.648 I/NEWWORK ( 5091): NEWWORK|oldkinds|old.avi page: Back | What to do with this video | Pick a job. Your file is already in it. | File 1 | File 1 | old.avi | AVI video · 114 KB | File 1 | old.avi | AVI video · 114 KB | Open | Play it here | Open | Play it here
+12-26 01:25:35.790 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@cb8efd9 in: PAUSED
+12-26 01:25:35.929 V/AvrcpMediaPlayerList(  715): mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-26 01:25:35.929 D/AvrcpMediaPlayerList(  715): Name of package changed: com.google.android.gms
+12-26 01:25:36.284 I/ActivityTaskManager(  502): START u0 {act=android.intent.action.VIEW dat=content://com.tenzy.toolkit.fileprovider/cache/oldkinds/flash.flv typ=video/x-flv flg=0x10008001 pkg=com.tenzy.toolkit cmp=com.tenzy.toolkit/com.handytools.app.MainActivity} from uid 10167
+12-26 01:25:36.479 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@cb8efd9 in: STOPPED
+12-26 01:25:39.957 D/UiDevice( 5091): Retrieving nodes with selector: BySelector [PKG='\Qcom.tenzy.toolkit\E'].
+12-26 01:25:40.219 I/NEWWORK ( 5091): NEWWORK|oldkinds|flash.flv page: 
+12-26 01:25:40.509 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@cb8efd9 in: DESTROYED
+12-26 01:25:41.270 I/ActivityTaskManager(  502): START u0 {act=android.intent.action.VIEW dat=content://com.tenzy.toolkit.fileprovider/cache/oldkinds/tone.aiff typ=audio/x-aiff flg=0x10008001 pkg=com.tenzy.toolkit cmp=com.tenzy.toolkit/com.handytools.app.MainActivity} from uid 10167
+12-26 01:25:41.459 I/AppsFilter(  502): interaction: PackageSetting{766e928 com.tenzy.toolkit/10167} -> PackageSetting{6034222 com.google.android.gm/10133} BLOCKED
+12-26 01:25:41.459 I/AppsFilter(  502): interaction: PackageSetting{5d5b4b3 com.tenzy.toolkit.test/10168} -> PackageSetting{6034222 com.google.android.gm/10133} BLOCKED
+12-26 01:25:41.467 V/AvrcpMediaPlayerList(  715): mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-26 01:25:41.467 D/AvrcpMediaPlayerList(  715): Name of package changed: com.google.android.gm
+12-26 01:25:43.991 I/chatty  ( 5109): uid=50167(com.tenzy.toolkit) /apex/com.android.art/bin/dex2oat32 identical 1 line
+12-26 01:25:44.271 D/UiDevice( 5091): Retrieving nodes with selector: BySelector [PKG='\Qcom.tenzy.toolkit\E'].
+12-26 01:25:44.399 I/NEWWORK ( 5091): NEWWORK|oldkinds|tone.aiff page: 
+12-26 01:25:45.372 V/installd(  441): DexInv: --- END '/data/app/~~42_zwa7rsjvH_gFt4Vok4Q==/com.tenzy.toolkit-hf5toBgEkd9E_hATMNLs7Q==/base.apk' (success) ---
+12-26 01:25:45.462 I/ActivityTaskManager(  502): START u0 {act=android.intent.action.VIEW dat=content://com.tenzy.toolkit.fileprovider/cache/oldkinds/tone.wma typ=audio/x-ms-wma flg=0x10008001 pkg=com.tenzy.toolkit cmp=com.tenzy.toolkit/com.handytools.app.MainActivity} from uid 10167
+12-26 01:25:45.650 I/BackgroundDexOptService(  502): Pinning optimized code {android, com.tenzy.toolkit}
+12-26 01:25:45.655 D/IorapForwardingService(  502): onPackagesUpdated: com.tenzy.toolkit
+12-26 01:25:48.463 D/UiDevice( 5091): Retrieving nodes with selector: BySelector [PKG='\Qcom.tenzy.toolkit\E'].
+12-26 01:25:48.579 I/NEWWORK ( 5091): NEWWORK|oldkinds|tone.wma page: 
+12-26 01:25:49.665 I/ActivityTaskManager(  502): START u0 {act=android.intent.action.VIEW dat=content://com.tenzy.toolkit.fileprovider/cache/oldkinds/tone.caf typ=audio/x-caf flg=0x10008001 pkg=com.tenzy.toolkit cmp=com.tenzy.toolkit/com.handytools.app.MainActivity} from uid 10167
+12-26 01:25:52.667 D/UiDevice( 5091): Retrieving nodes with selector: BySelector [PKG='\Qcom.tenzy.toolkit\E'].
+12-26 01:25:52.766 I/NEWWORK ( 5091): NEWWORK|oldkinds|tone.caf page: 
+12-26 01:25:53.827 I/ActivityTaskManager(  502): START u0 {act=android.intent.action.VIEW dat=content://com.tenzy.toolkit.fileprovider/cache/oldkinds/photo.tiff typ=image/tiff flg=0x10008001 pkg=com.tenzy.toolkit cmp=com.tenzy.toolkit/com.handytools.app.MainActivity} from uid 10167
+12-26 01:25:56.828 D/UiDevice( 5091): Retrieving nodes with selector: BySelector [PKG='\Qcom.tenzy.toolkit\E'].
+12-26 01:25:56.935 I/NEWWORK ( 5091): NEWWORK|oldkinds|photo.tiff page: 
+12-26 01:25:58.011 I/ActivityTaskManager(  502): START u0 {act=android.intent.action.VIEW dat=content://com.tenzy.toolkit.fileprovider/cache/oldkinds/camera.dng typ=image/x-adobe-dng flg=0x10008001 pkg=com.tenzy.toolkit cmp=com.tenzy.toolkit/com.handytools.app.MainActivity} from uid 10167
+12-26 01:26:01.012 D/UiDevice( 5091): Retrieving nodes with selector: BySelector [PKG='\Qcom.tenzy.toolkit\E'].
+12-26 01:26:01.114 I/NEWWORK ( 5091): NEWWORK|oldkinds|camera.dng page: 
+12-26 01:26:02.164 I/ActivityTaskManager(  502): START u0 {act=android.intent.action.VIEW dat=content://com.tenzy.toolkit.fileprovider/cache/oldkinds/letter.doc typ=application/msword flg=0x10008001 pkg=com.tenzy.toolkit cmp=com.tenzy.toolkit/com.handytools.app.MainActivity} from uid 10167
+12-26 01:26:05.165 D/UiDevice( 5091): Retrieving nodes with selector: BySelector [PKG='\Qcom.tenzy.toolkit\E'].
+12-26 01:26:05.274 I/NEWWORK ( 5091): NEWWORK|oldkinds|letter.doc page: 
+12-26 01:26:06.332 I/ActivityTaskManager(  502): START u0 {act=android.intent.action.VIEW dat=content://com.tenzy.toolkit.fileprovider/cache/oldkinds/costs.xls typ=application/vnd.ms-excel flg=0x10008001 pkg=com.tenzy.toolkit cmp=com.tenzy.toolkit/com.handytools.app.MainActivity} from uid 10167
+12-26 01:26:09.334 D/UiDevice( 5091): Retrieving nodes with selector: BySelector [PKG='\Qcom.tenzy.toolkit\E'].
+12-26 01:26:09.438 I/NEWWORK ( 5091): NEWWORK|oldkinds|costs.xls page: 
+12-26 01:26:10.507 I/ActivityTaskManager(  502): START u0 {act=android.intent.action.VIEW dat=content://com.tenzy.toolkit.fileprovider/cache/oldkinds/bundle.7z typ=application/x-7z-compressed flg=0x10008001 pkg=com.tenzy.toolkit cmp=com.tenzy.toolkit/com.handytools.app.MainActivity} from uid 10167
+12-26 01:26:13.508 D/UiDevice( 5091): Retrieving nodes with selector: BySelector [PKG='\Qcom.tenzy.toolkit\E'].
+12-26 01:26:13.616 I/NEWWORK ( 5091): NEWWORK|oldkinds|bundle.7z page: 
+12-26 01:26:14.646 I/ActivityTaskManager(  502): START u0 {act=android.intent.action.VIEW dat=content://com.tenzy.toolkit.fileprovider/cache/oldkinds/really-zip.pdf typ=application/pdf flg=0x10008001 pkg=com.tenzy.toolkit cmp=com.tenzy.toolkit/com.handytools.app.MainActivity} from uid 10167
+12-26 01:26:15.652 I/AppsFilter(  502): interaction: PackageSetting{766e928 com.tenzy.toolkit/10167} -> PackageSetting{c1cf283 com.google.android.googlequicksearchbox/10123} BLOCKED
+12-26 01:26:15.652 I/AppsFilter(  502): interaction: PackageSetting{5d5b4b3 com.tenzy.toolkit.test/10168} -> PackageSetting{c1cf283 com.google.android.googlequicksearchbox/10123} BLOCKED
+12-26 01:26:15.656 V/AvrcpMediaPlayerList(  715): mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-26 01:26:15.656 D/AvrcpMediaPlayerList(  715): Name of package changed: com.google.android.googlequicksearchbox
+12-26 01:26:17.648 D/UiDevice( 5091): Retrieving nodes with selector: BySelector [PKG='\Qcom.tenzy.toolkit\E'].
+12-26 01:26:17.765 I/NEWWORK ( 5091): NEWWORK|oldkinds|really-zip.pdf page: 
+12-26 01:26:18.802 I/ActivityTaskManager(  502): START u0 {act=android.intent.action.VIEW dat=content://com.tenzy.toolkit.fileprovider/cache/oldkinds/audio-only.mp4 typ=video/mp4 flg=0x10008001 pkg=com.tenzy.toolkit cmp=com.tenzy.toolkit/com.handytools.app.MainActivity} from uid 10167
+12-26 01:26:21.803 D/UiDevice( 5091): Retrieving nodes with selector: BySelector [PKG='\Qcom.tenzy.toolkit\E'].
+12-26 01:26:21.907 I/NEWWORK ( 5091): NEWWORK|oldkinds|audio-only.mp4 page: 
+12-26 01:26:22.936 I/ActivityTaskManager(  502): START u0 {act=android.intent.action.VIEW dat=content://com.tenzy.toolkit.fileprovider/cache/oldkinds/mpeg2.vob typ=application/octet-stream flg=0x10008001 pkg=com.tenzy.toolkit cmp=com.tenzy.toolkit/com.handytools.app.MainActivity} from uid 10167
+12-26 01:26:25.938 D/UiDevice( 5091): Retrieving nodes with selector: BySelector [PKG='\Qcom.tenzy.toolkit\E'].
+12-26 01:26:26.039 I/NEWWORK ( 5091): NEWWORK|oldkinds|mpeg2.vob page: 
+12-26 01:26:27.082 I/TestRunner( 5091): finished: theirPagesSayWhatTheyAre(com.handytools.app.OldKindsOnDeviceTest)
+12-26 01:26:27.084 I/TestRunner( 5091): started: readableFilesAreNeverCalledDamaged(com.handytools.app.OldKindsOnDeviceTest)
+12-26 01:26:27.107 E/FileSource( 5091): Failed to open file 'content://com.tenzy.toolkit.fileprovider/cache/oldkinds/old.avi'. (No such file or directory)
+12-26 01:26:27.107 I/NEWWORK ( 5091): NEWWORK|oldkinds|old.avi mime=video/x-msvideo fault=- kind=VIDEO label=AVI video
+12-26 01:26:27.111 I/NEWWORK ( 5091): NEWWORK|oldkinds|flash.flv mime=video/x-flv fault=- kind=VIDEO label=Flash video
+12-26 01:26:27.116 I/NEWWORK ( 5091): NEWWORK|oldkinds|mpeg2.vob mime=video/mpeg fault=- kind=VIDEO label=DVD video
+12-26 01:26:27.126 E/FileSource( 5091): Failed to open file 'content://com.tenzy.toolkit.fileprovider/cache/oldkinds/tone.aiff'. (No such file or directory)
+12-26 01:26:27.191 E/MediaPlayerNative( 5091): error (1, -2147483648)
+12-26 01:26:27.192 V/MediaPlayer( 5091): resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-26 01:26:27.192 V/MediaPlayer( 5091): cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-26 01:26:27.197 I/NEWWORK ( 5091): NEWWORK|oldkinds|tone.aiff mime=audio/aiff fault=This phone can't play this kind of recording. Open it in another app, or convert it to MP3 there. kind=AUDIO label=AIFF audio
+12-26 01:26:27.209 I/NEWWORK ( 5091): NEWWORK|oldkinds|tone.wma mime=audio/x-ms-wma fault=- kind=AUDIO label=WMA audio
+12-26 01:26:27.218 E/FileSource( 5091): Failed to open file 'content://com.tenzy.toolkit.fileprovider/cache/oldkinds/tone.caf'. (No such file or directory)
+12-26 01:26:27.223 E/MediaPlayerNative( 5091): error (1, -2147483648)
+12-26 01:26:27.223 V/MediaPlayer( 5091): resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-26 01:26:27.223 V/MediaPlayer( 5091): cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-26 01:26:27.226 I/NEWWORK ( 5091): NEWWORK|oldkinds|tone.caf mime=audio/x-caf fault=This phone can't play this kind of recording. Open it in another app, or convert it to MP3 there. kind=AUDIO label=CAF audio
+12-26 01:26:27.244 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 2 lines
+12-26 01:26:27.251 I/NEWWORK ( 5091): NEWWORK|oldkinds|audio-only.mp4 mime=audio/mp4 fault=- kind=AUDIO label=M4A audio
+12-26 01:26:27.272 I/NEWWORK ( 5091): NEWWORK|oldkinds|photo.tiff mime=image/tiff fault=- kind=IMAGE label=TIFF image
+12-26 01:26:27.279 I/NEWWORK ( 5091): NEWWORK|oldkinds|photo-lzw.tiff mime=image/tiff fault=- kind=IMAGE label=TIFF image
+12-26 01:26:27.285 I/NEWWORK ( 5091): NEWWORK|oldkinds|camera.dng mime=image/tiff fault=- kind=IMAGE label=DNG camera RAW
+12-26 01:26:27.285 I/TestRunner( 5091): finished: readableFilesAreNeverCalledDamaged(com.handytools.app.OldKindsOnDeviceTest)
+12-26 01:26:27.287 I/TestRunner( 5091): started: oldWordAndExcelAreRead(com.handytools.app.OldKindsOnDeviceTest)
+12-26 01:26:27.295 I/NEWWORK ( 5091): NEWWORK|oldkinds|doc=Quote/Paint the fence: $120/Second line with café ünïcode
+12-26 01:26:27.299 I/TestRunner( 5091): finished: oldWordAndExcelAreRead(com.handytools.app.OldKindsOnDeviceTest)
+12-26 01:26:27.301 I/TestRunner( 5091): started: tiffAndDngOpenAsPhotos(com.handytools.app.OldKindsOnDeviceTest)
+12-26 01:26:27.319 I/TestRunner( 5091): finished: tiffAndDngOpenAsPhotos(com.handytools.app.OldKindsOnDeviceTest)
+12-26 01:26:27.320 I/TestRunner( 5091): started: sizesStayPutDarkBiggestText(com.handytools.app.ScreensSteadyOnDeviceTest)
+12-26 01:26:30.103 I/ActivityTaskManager(  502): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-26 01:26:31.093 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@228ec0c in: PRE_ON_CREATE
+12-26 01:26:31.127 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@228ec0c in: CREATED
+12-26 01:26:31.131 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@228ec0c in: STARTED
+12-26 01:26:31.135 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@228ec0c in: RESUMED
+12-26 01:26:31.558 I/m.tenzy.toolki( 5091): Compiler allocated 5296KB to compile void com.handytools.app.ui.PowerToolKt.PowerToolPage-cE-mTA8(java.lang.String, java.util.List, int, kotlin.jvm.functions.Function1, java.util.List, androidx.compose.ui.graphics.Color, boolean, kotlin.jvm.functions.Function3, androidx.compose.runtime.Composer, int, int)
+12-26 01:26:32.635 D/ArtManagerInternalImpl(  502): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-26 01:26:32.636 I/ActivityTaskManager(  502): Displayed com.tenzy.toolkit/com.handytools.app.MainActivity: +1s398ms
+12-26 01:26:33.105 D/UiDevice( 5091): Retrieving nodes with selector: BySelector [PKG='\Qcom.tenzy.toolkit\E'].
+12-26 01:26:33.739 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 18 lines
+12-26 01:26:33.756 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 4 lines
+12-26 01:26:33.767 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 13 lines
+12-26 01:26:33.786 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 19 lines
+12-26 01:26:33.801 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 16 lines
+12-26 01:26:33.832 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 35 lines
+12-26 01:26:33.846 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 19 lines
+12-26 01:26:33.863 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 17 lines
+12-26 01:26:33.878 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 11 lines
+12-26 01:26:33.893 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 19 lines
+12-26 01:26:34.573 W/UiObject2( 5091): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@cc97; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(53, 673 - 553, 799); packageName: com.tenzy.toolkit; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: Speaker test; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]
+12-26 01:26:39.655 D/UiDevice( 5091): Retrieving nodes with selector: BySelector [PKG='\Qcom.tenzy.toolkit\E'].
+12-26 01:26:39.885 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 298 lines
+12-26 01:26:40.893 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@228ec0c in: PAUSED
+12-26 01:26:40.979 V/AvrcpMediaPlayerList(  715): onActiveSessionsChanged: number of controllers: 0
+12-26 01:26:41.187 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@228ec0c in: STOPPED
+12-26 01:26:42.476 I/ActivityTaskManager(  502): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 pkg=com.tenzy.toolkit cmp=com.tenzy.toolkit/com.handytools.app.MainActivity} from uid 10167
+12-26 01:26:44.977 D/UiDevice( 5091): Retrieving nodes with selector: BySelector [PKG='\Qcom.tenzy.toolkit\E'].
+12-26 01:26:45.934 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@228ec0c in: RESTARTED
+12-26 01:26:45.939 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@228ec0c in: STARTED
+12-26 01:26:45.940 I/PlayCore( 5091): UID: [10167]  PID: [5091] AppUpdateService : requestUpdateInfo(com.tenzy.toolkit)
+12-26 01:26:45.941 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@228ec0c in: RESUMED
+12-26 01:26:46.320 D/ArtManagerInternalImpl(  502): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-26 01:26:51.594 D/UiDevice( 5091): Retrieving nodes with selector: BySelector [PKG='\Qcom.tenzy.toolkit\E'].
+12-26 01:26:51.822 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 298 lines
+12-26 01:26:52.916 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@228ec0c in: PAUSED
+12-26 01:26:52.975 I/ActivityTaskManager(  502): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-26 01:26:53.171 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@228ec0c in: STOPPED
+12-26 01:26:56.712 D/UiDevice( 5091): Retrieving nodes with selector: BySelector [PKG='\Qcom.tenzy.toolkit\E'].
+12-26 01:26:56.933 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@228ec0c in: DESTROYED
+12-26 01:26:59.372 I/ActivityTaskManager(  502): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 pkg=com.tenzy.toolkit cmp=com.tenzy.toolkit/com.handytools.app.MainActivity} from uid 10167
+12-26 01:27:01.872 D/UiDevice( 5091): Retrieving nodes with selector: BySelector [PKG='\Qcom.tenzy.toolkit\E'].
+12-26 01:27:01.889 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@26b6772 in: PRE_ON_CREATE
+12-26 01:27:01.902 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@26b6772 in: CREATED
+12-26 01:27:01.908 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@26b6772 in: STARTED
+12-26 01:27:01.909 I/PlayCore( 5091): UID: [10167]  PID: [5091] AppUpdateService : requestUpdateInfo(com.tenzy.toolkit)
+12-26 01:27:01.909 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@26b6772 in: RESUMED
+12-26 01:27:03.004 D/ArtManagerInternalImpl(  502): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-26 01:27:08.434 D/UiDevice( 5091): Retrieving nodes with selector: BySelector [PKG='\Qcom.tenzy.toolkit\E'].
+12-26 01:27:09.107 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 4 lines
+12-26 01:27:09.114 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 3 lines
+12-26 01:27:09.120 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 2 lines
+12-26 01:27:09.130 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 4 lines
+12-26 01:27:09.134 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 2 lines
+12-26 01:27:09.266 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 166 lines
+12-26 01:27:10.016 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@26b6772 in: PAUSED
+12-26 01:27:10.288 I/ActivityTaskManager(  502): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-26 01:27:10.815 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@26b6772 in: STOPPED
+12-26 01:27:13.875 D/UiDevice( 5091): Retrieving nodes with selector: BySelector [PKG='\Qcom.tenzy.toolkit\E'].
+12-26 01:27:14.233 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@26b6772 in: DESTROYED
+12-26 01:27:16.576 I/ActivityTaskManager(  502): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 pkg=com.tenzy.toolkit cmp=com.tenzy.toolkit/com.handytools.app.MainActivity} from uid 10167
+12-26 01:27:19.071 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@42f0293 in: PRE_ON_CREATE
+12-26 01:27:19.079 D/UiDevice( 5091): Retrieving nodes with selector: BySelector [PKG='\Qcom.tenzy.toolkit\E'].
+12-26 01:27:19.084 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@42f0293 in: CREATED
+12-26 01:27:19.085 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@42f0293 in: STARTED
+12-26 01:27:19.086 I/PlayCore( 5091): UID: [10167]  PID: [5091] AppUpdateService : requestUpdateInfo(com.tenzy.toolkit)
+12-26 01:27:19.086 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@42f0293 in: RESUMED
+12-26 01:27:19.899 D/ArtManagerInternalImpl(  502): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-26 01:27:21.050 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 207 lines
+12-26 01:27:28.156 D/UiDevice( 5091): Retrieving nodes with selector: BySelector [PKG='\Qcom.tenzy.toolkit\E'].
+12-26 01:27:28.313 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 208 lines
+12-26 01:27:28.985 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@42f0293 in: PAUSED
+12-26 01:27:29.024 I/ActivityTaskManager(  502): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-26 01:27:29.559 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@42f0293 in: STOPPED
+12-26 01:27:32.996 D/UiDevice( 5091): Retrieving nodes with selector: BySelector [PKG='\Qcom.tenzy.toolkit\E'].
+12-26 01:27:33.233 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@42f0293 in: DESTROYED
+12-26 01:27:35.653 I/ActivityTaskManager(  502): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 pkg=com.tenzy.toolkit cmp=com.tenzy.toolkit/com.handytools.app.MainActivity} from uid 10167
+12-26 01:27:38.141 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@9270107 in: PRE_ON_CREATE
+12-26 01:27:38.158 D/UiDevice( 5091): Retrieving nodes with selector: BySelector [PKG='\Qcom.tenzy.toolkit\E'].
+12-26 01:27:38.194 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@9270107 in: CREATED
+12-26 01:27:38.197 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@9270107 in: STARTED
+12-26 01:27:38.197 I/PlayCore( 5091): UID: [10167]  PID: [5091] AppUpdateService : requestUpdateInfo(com.tenzy.toolkit)
+12-26 01:27:38.198 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@9270107 in: RESUMED
+12-26 01:27:38.530 W/GooglePlayServicesUtil( 5091): Google Play services out of date for com.tenzy.toolkit.  Requires 203400000 but found 201817023
+12-26 01:27:38.531 W/GooglePlayServicesUtil( 5091): Google Play services out of date for com.tenzy.toolkit.  Requires 203400000 but found 201817023
+12-26 01:27:38.822 D/ArtManagerInternalImpl(  502): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-26 01:27:39.116 E/native  ( 5091): E0000 00:00:1798248459.116277    6214 proto_data_store.cc:36] Could not open file /data/user/0/com.tenzy.toolkit/files/com.google.mlkit.acceleration/com.google.perception.acceleration_analytics_storage_v2.: No such file or directory
+12-26 01:27:39.153 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 27 lines
+12-26 01:27:39.156 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 1 line
+12-26 01:27:39.158 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 1 line
+12-26 01:27:39.171 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 22 lines
+12-26 01:27:39.207 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 49 lines
+12-26 01:27:39.220 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 11 lines
+12-26 01:27:44.603 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 1 line
+12-26 01:27:44.628 I/CameraService(  437): CameraService::connect call (PID -1 "com.tenzy.toolkit", camera ID 1) for HAL version default and Camera API version 2
+12-26 01:27:44.629 I/Camera2ClientBase(  437): Camera 1: Opened. Client: com.tenzy.toolkit (PID 5091, UID 10167)
+12-26 01:27:45.124 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 1 line
+12-26 01:27:46.558 D/UiDevice( 5091): Retrieving nodes with selector: BySelector [PKG='\Qcom.tenzy.toolkit\E'].
+12-26 01:27:47.616 W/GooglePlayServicesUtil( 5091): Google Play services out of date for com.tenzy.toolkit.  Requires 203400000 but found 201817023
+12-26 01:27:48.684 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 125 lines
+12-26 01:27:48.716 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 3 lines
+12-26 01:27:49.115 W/GooglePlayServicesUtil( 5091): Google Play services out of date for com.tenzy.toolkit.  Requires 203400000 but found 201817023
+12-26 01:27:57.759 I/ActivityTaskManager(  502): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-26 01:27:58.006 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@9270107 in: PAUSED
+12-26 01:27:58.734 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@9270107 in: STOPPED
+12-26 01:28:01.859 D/UiDevice( 5091): Retrieving nodes with selector: BySelector [PKG='\Qcom.tenzy.toolkit\E'].
+12-26 01:28:02.029 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@9270107 in: DESTROYED
+12-26 01:28:04.518 I/ActivityTaskManager(  502): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 pkg=com.tenzy.toolkit cmp=com.tenzy.toolkit/com.handytools.app.MainActivity} from uid 10167
+12-26 01:28:07.015 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@1151a86 in: PRE_ON_CREATE
+12-26 01:28:07.024 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@1151a86 in: CREATED
+12-26 01:28:07.026 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@1151a86 in: STARTED
+12-26 01:28:07.026 D/UiDevice( 5091): Retrieving nodes with selector: BySelector [PKG='\Qcom.tenzy.toolkit\E'].
+12-26 01:28:07.034 I/PlayCore( 5091): UID: [10167]  PID: [5091] AppUpdateService : requestUpdateInfo(com.tenzy.toolkit)
+12-26 01:28:07.034 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@1151a86 in: RESUMED
+12-26 01:28:07.362 W/GooglePlayServicesUtil( 5091): Google Play services out of date for com.tenzy.toolkit.  Requires 203400000 but found 201817023
+12-26 01:28:07.588 D/ArtManagerInternalImpl(  502): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-26 01:28:07.632 I/CameraService(  437): CameraService::connect call (PID -1 "com.tenzy.toolkit", camera ID 1) for HAL version default and Camera API version 2
+12-26 01:28:07.632 I/Camera2ClientBase(  437): Camera 1: Opened. Client: com.tenzy.toolkit (PID 5091, UID 10167)
+12-26 01:28:08.641 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 111 lines
+12-26 01:28:08.701 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 1 line
+12-26 01:28:08.707 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 1 line
+12-26 01:28:08.727 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 12 lines
+12-26 01:28:09.247 W/GooglePlayServicesUtil( 5091): Google Play services out of date for com.tenzy.toolkit.  Requires 203400000 but found 201817023
+12-26 01:28:16.005 D/UiDevice( 5091): Retrieving nodes with selector: BySelector [PKG='\Qcom.tenzy.toolkit\E'].
+12-26 01:28:16.294 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 67 lines
+12-26 01:28:16.481 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 65 lines
+12-26 01:28:18.258 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@1151a86 in: PAUSED
+12-26 01:28:18.672 I/NEWWORK ( 5091): NEWWORK|steady|dark-bigtext audiolab after the microphone: [android.view.View|null|#10 1080×2400→974×236, android.view.View|null|#11 1080×2400→974×232, android.view.View|null|#1 1080×2400→310×143, android.view.View|null|#2 1080×2400→311×143, android.view.View|null|#5 1080×2400→974×232]
+12-26 01:28:18.672 I/NEWWORK ( 5091): NEWWORK|steady|dark-bigtext audiolab after turning: [android.view.View|null|#10 1080×2400→974×236, android.view.View|null|#11 1080×2400→974×232, android.view.View|null|#1 1080×2400→310×143, android.view.View|null|#2 1080×2400→311×143, android.view.View|null|#5 1080×2400→974×232]
+12-26 01:28:18.782 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@1151a86 in: STOPPED
+12-26 01:28:19.568 E/TestRunner( 5091): failed: sizesStayPutDarkBiggestText(com.handytools.app.ScreensSteadyOnDeviceTest)
+12-26 01:28:19.568 E/TestRunner( 5091): ----- begin exception -----
+12-26 01:28:19.568 E/TestRunner( 5091): java.lang.AssertionError: expected:<[]> but was:<[dark-bigtext audiolab after the microphone: [android.view.View|null|#10 1080×2400→974×236, android.view.View|null|#11 1080×2400→974×232, android.view.View|null|#1 1080×2400→310×143, android.view.View|null|#2 1080×2400→311×143, android.view.View|null|#5 1080×2400→974×232], dark-bigtext audiolab after turning: [android.view.View|null|#10 1080×2400→974×236, android.view.View|null|#11 1080×2400→974×232, android.view.View|null|#1 1080×2400→310×143, android.view.View|null|#2 1080×2400→311×143, android.view.View|null|#5 1080×2400→974×232]]>
+12-26 01:28:19.568 E/TestRunner( 5091): 	at org.junit.Assert.fail(Assert.java:89)
+12-26 01:28:19.568 E/TestRunner( 5091): 	at org.junit.Assert.failNotEquals(Assert.java:835)
+12-26 01:28:19.568 E/TestRunner( 5091): 	at org.junit.Assert.assertEquals(Assert.java:120)
+12-26 01:28:19.568 E/TestRunner( 5091): 	at org.junit.Assert.assertEquals(Assert.java:146)
+12-26 01:28:19.568 E/TestRunner( 5091): 	at com.handytools.app.ScreensSteadyOnDeviceTest.sizes(ScreensSteadyOnDeviceTest.kt:69)
+12-26 01:28:19.568 E/TestRunner( 5091): 	at com.handytools.app.ScreensSteadyOnDeviceTest.sizesStayPutDarkBiggestText(ScreensSteadyOnDeviceTest.kt:74)
+12-26 01:28:19.568 E/TestRunner( 5091): 	at java.lang.reflect.Method.invoke(Native Method)
+12-26 01:28:19.568 E/TestRunner( 5091): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-26 01:28:19.568 E/TestRunner( 5091): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-26 01:28:19.568 E/TestRunner( 5091): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-26 01:28:19.568 E/TestRunner( 5091): 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+12-26 01:28:19.568 E/TestRunner( 5091): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-26 01:28:19.568 E/TestRunner( 5091): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-26 01:28:19.568 E/TestRunner( 5091): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-26 01:28:19.568 E/TestRunner( 5091): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-26 01:28:19.568 E/TestRunner( 5091): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-26 01:28:19.568 E/TestRunner( 5091): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-26 01:28:19.568 E/TestRunner( 5091): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-26 01:28:19.568 E/TestRunner( 5091): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-26 01:28:19.568 E/TestRunner( 5091): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-26 01:28:19.568 E/TestRunner( 5091): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-26 01:28:19.568 E/TestRunner( 5091): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-26 01:28:19.568 E/TestRunner( 5091): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-26 01:28:19.568 E/TestRunner( 5091): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-26 01:28:19.568 E/TestRunner( 5091): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-26 01:28:19.568 E/TestRunner( 5091): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-26 01:28:19.568 E/TestRunner( 5091): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-26 01:28:19.568 E/TestRunner( 5091): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-26 01:28:19.568 E/TestRunner( 5091): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-26 01:28:19.568 E/TestRunner( 5091): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-26 01:28:19.568 E/TestRunner( 5091): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-26 01:28:19.568 E/TestRunner( 5091): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-26 01:28:19.568 E/TestRunner( 5091): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-26 01:28:19.568 E/TestRunner( 5091): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-26 01:28:19.568 E/TestRunner( 5091): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-26 01:28:19.568 E/TestRunner( 5091): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-26 01:28:19.568 E/TestRunner( 5091): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-26 01:28:19.568 E/TestRunner( 5091): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+12-26 01:28:19.568 E/TestRunner( 5091): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2205)
+12-26 01:28:19.568 E/TestRunner( 5091): ----- end exception -----
+12-26 01:28:19.569 I/TestRunner( 5091): finished: sizesStayPutDarkBiggestText(com.handytools.app.ScreensSteadyOnDeviceTest)
+12-26 01:28:19.578 I/TestRunner( 5091): started: randomTapsNeverFreezeTheScreen(com.handytools.app.ScreensSteadyOnDeviceTest)
+12-26 01:28:19.580 I/MonitoringInstr( 5091): Finishing activity: com.handytools.app.MainActivity@1151a86
+12-26 01:28:19.588 I/ActivityTaskManager(  502): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-26 01:28:19.625 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@1151a86 in: DESTROYED
+12-26 01:28:23.258 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@b3816f2 in: PRE_ON_CREATE
+12-26 01:28:23.290 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@b3816f2 in: CREATED
+12-26 01:28:23.291 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@b3816f2 in: STARTED
+12-26 01:28:23.292 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@b3816f2 in: RESUMED
+12-26 01:28:23.923 D/ArtManagerInternalImpl(  502): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-26 01:28:23.955 I/ActivityTaskManager(  502): Displayed com.tenzy.toolkit/com.handytools.app.MainActivity: +663ms
+12-26 01:28:24.651 I/Camera2ClientBase(  437): Closed Camera 1. Client was: com.tenzy.toolkit (PID 5091, UID 10167)
+12-26 01:28:24.651 I/Camera2ClientBase(  437): Closed Camera 1. Client was: com.tenzy.toolkit (PID 5091, UID 10167)
+12-26 01:28:24.770 D/AndroidRuntime( 6303): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 01:28:24.781 I/AndroidRuntime( 6303): Using default boot image
+12-26 01:28:24.781 I/AndroidRuntime( 6303): Leaving lock profiling enabled
+12-26 01:28:24.969 D/AndroidRuntime( 6303): Calling main entry com.android.commands.monkey.Monkey
+12-26 01:28:24.969 W/Monkey  ( 6303): args: [-p, com.tenzy.toolkit, --throttle, 120, --pct-syskeys, 0, --pct-appswitch, 0, --ignore-security-exceptions, -s, 11, 350]
+12-26 01:28:24.970 W/Monkey  ( 6303):  arg: "com.tenzy.toolkit"
+12-26 01:28:24.970 W/Monkey  ( 6303): data="com.tenzy.toolkit"
+12-26 01:28:25.007 I/ActivityTaskManager(  502): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity} from uid 2000
+12-26 01:28:25.009 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@b3816f2 in: PAUSED
+12-26 01:28:25.009 I/PlayCore( 5091): UID: [10167]  PID: [5091] AppUpdateService : requestUpdateInfo(com.tenzy.toolkit)
+12-26 01:28:25.010 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@b3816f2 in: RESUMED
+12-26 01:28:25.892 D/InputDispatcher(  502): Waiting to send key to Window{9cb8701 u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 01:28:26.119 D/InputDispatcher(  502): Waiting to send key to Window{9cb8701 u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 01:28:26.257 W/InputDispatcher(  502): Waiting because no window has focus but ActivityRecord{c0730cc u0 com.tenzy.toolkit/com.handytools.app.MainActivity t10} may eventually add a window when it finishes starting up. Will wait for 5000ms
+12-26 01:28:26.464 D/InputDispatcher(  502): Waiting to send key to Window{9585af u0 AtchDlg:com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 01:28:26.843 D/InputDispatcher(  502): Waiting to send key to Window{9585af u0 AtchDlg:com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 01:28:26.968 W/InputDispatcher(  502): Window Window{9585af u0 AtchDlg:com.tenzy.toolkit/com.handytools.app.MainActivity} already unregistered input channel
+12-26 01:28:26.970 W/InputDispatcher(  502): Window Window{9585af u0 AtchDlg:com.tenzy.toolkit/com.handytools.app.MainActivity} already unregistered input channel
+12-26 01:28:27.625 D/InputDispatcher(  502): Waiting to send key to Window{9cb8701 u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 01:28:27.637 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@b3816f2 in: PAUSED
+12-26 01:28:28.521 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@b3816f2 in: STOPPED
+12-26 01:28:28.648 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@b3816f2 in: DESTROYED
+12-26 01:28:42.328 I/AndroidRuntime( 6303): VM exiting with result code 0.
+12-26 01:28:42.473 I/ActivityTaskManager(  502): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-26 01:28:42.648 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@b03f7cf in: PRE_ON_CREATE
+12-26 01:28:42.658 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@b03f7cf in: CREATED
+12-26 01:28:42.725 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@b03f7cf in: STARTED
+12-26 01:28:42.726 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@b03f7cf in: RESUMED
+12-26 01:28:43.691 D/ArtManagerInternalImpl(  502): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-26 01:28:43.694 I/ActivityTaskManager(  502): Displayed com.tenzy.toolkit/com.handytools.app.MainActivity: +1s156ms
+12-26 01:28:45.658 D/AndroidRuntime( 6474): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 01:28:45.661 I/AndroidRuntime( 6474): Using default boot image
+12-26 01:28:45.661 I/AndroidRuntime( 6474): Leaving lock profiling enabled
+12-26 01:28:45.842 D/AndroidRuntime( 6474): Calling main entry com.android.commands.monkey.Monkey
+12-26 01:28:45.842 W/Monkey  ( 6474): args: [-p, com.tenzy.toolkit, --throttle, 120, --pct-syskeys, 0, --pct-appswitch, 0, --ignore-security-exceptions, -s, 23, 350]
+12-26 01:28:45.843 W/Monkey  ( 6474):  arg: "com.tenzy.toolkit"
+12-26 01:28:45.844 W/Monkey  ( 6474): data="com.tenzy.toolkit"
+12-26 01:28:45.876 I/ActivityTaskManager(  502): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity} from uid 2000
+12-26 01:28:45.880 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@b03f7cf in: PAUSED
+12-26 01:28:45.880 I/PlayCore( 5091): UID: [10167]  PID: [5091] AppUpdateService : requestUpdateInfo(com.tenzy.toolkit)
+12-26 01:28:45.880 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@b03f7cf in: RESUMED
+12-26 01:28:46.132 D/InputDispatcher(  502): Waiting to send key to Window{553e8dc u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 01:28:46.332 D/InputDispatcher(  502): Waiting to send key to Window{553e8dc u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 01:28:46.519 D/InputDispatcher(  502): Waiting to send key to Window{553e8dc u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 01:28:46.567 D/InputDispatcher(  502): Waiting to send key to Window{553e8dc u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 01:28:46.689 D/InputDispatcher(  502): Waiting to send key to Window{553e8dc u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 01:28:47.072 W/InputDispatcher(  502): Waiting because no window has focus but ActivityRecord{c8a9db2 u0 com.tenzy.toolkit/com.handytools.app.MainActivity t11} may eventually add a window when it finishes starting up. Will wait for 5000ms
+12-26 01:28:47.127 D/InputDispatcher(  502): Waiting to send key to Window{bbca6d2 u0 AtchDlg:com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 01:28:47.168 D/InputDispatcher(  502): Waiting to send key to Window{bbca6d2 u0 AtchDlg:com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 01:28:47.447 D/InputDispatcher(  502): Waiting to send key to Window{bbca6d2 u0 AtchDlg:com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 01:28:47.956 W/InputDispatcher(  502): Waiting because no window has focus but ActivityRecord{c8a9db2 u0 com.tenzy.toolkit/com.handytools.app.MainActivity t11} may eventually add a window when it finishes starting up. Will wait for 5000ms
+12-26 01:28:48.057 D/InputDispatcher(  502): Waiting to send key to Window{553e8dc u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 01:28:48.298 D/InputDispatcher(  502): Waiting to send key to Window{553e8dc u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 01:28:48.563 D/InputDispatcher(  502): Waiting to send key to Window{553e8dc u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 01:28:48.918 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@b03f7cf in: PAUSED
+12-26 01:28:50.095 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@b03f7cf in: STOPPED
+12-26 01:28:50.101 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@b03f7cf in: DESTROYED
+12-26 01:28:50.119 E/WindowManager( 5091): android.view.WindowLeaked: Activity com.handytools.app.MainActivity has leaked window DecorView@2e6017e[MainActivity] that was originally added here
+12-26 01:28:50.372 I/chatty  ( 5091): uid=10167(com.tenzy.toolkit) identical 1 line
+12-26 01:28:50.608 D/NotificationService(  502): 0|com.tenzy.toolkit|7339|null|10167: granting content://settings/system/notification_sound
+12-26 01:28:50.610 D/NotificationService(  502): 0|com.tenzy.toolkit|7339|null|10167: granting content://settings/system/notification_sound
+12-26 01:28:50.667 D/InterruptionStateProvider(  733): No bubble up: not allowed to bubble: 0|com.tenzy.toolkit|7339|null|10167
+12-26 01:28:50.667 D/InterruptionStateProvider(  733): No heads up: unimportant notification: 0|com.tenzy.toolkit|7339|null|10167
+12-26 01:29:01.371 I/AndroidRuntime( 6474): VM exiting with result code 0.
+12-26 01:29:01.497 I/ActivityTaskManager(  502): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-26 01:29:01.547 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@5730f8d in: PRE_ON_CREATE
+12-26 01:29:01.570 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@5730f8d in: CREATED
+12-26 01:29:01.574 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@5730f8d in: STARTED
+12-26 01:29:01.575 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@5730f8d in: RESUMED
+12-26 01:29:02.270 D/ArtManagerInternalImpl(  502): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-26 01:29:02.270 I/ActivityTaskManager(  502): Displayed com.tenzy.toolkit/com.handytools.app.MainActivity: +766ms
+12-26 01:29:04.550 I/NEWWORK ( 5091): NEWWORK|steady|audiotags longest hold 931 ms at BinderProxy.transactNative:-2 < BinderProxy.transact:540 < IAccessibilityManager$Stub$Proxy.sendAccessibilityEvent:580 < AccessibilityManager.sendAccessibilityEvent:606 < ViewRootImpl.requestSendAccessibilityEvent:8618 < View.requestParentSendAccessibilityEvent:8333 < View.sendAccessibilityEventUncheckedInternal:8326 < View.sendAccessibilityEventUnchecked:8297 < View.sendAccessibilityEventInternal:8274 < View.sendAccessibilityEvent:8238 < DecorView.sendAccessibilityEvent:624 < ViewRootImpl.performTraversals:3066 < ViewRootImpl.doTraversal:1952 < ViewRootImpl$TraversalRunnable.run:8171 < Choreographer$CallbackRecord.run:972 < Choreographer.doCallbacks:796 < Choreographer.doFrame:731 < Choreographer$FrameDisplayEventReceiver.run:957 < Handler.handleCallback:938 < Handler.dispatchMessage:99 < Looper.loop:223 < ActivityThread.main:7656 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run
+12-26 01:29:04.591 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@5730f8d in: PAUSED
+12-26 01:29:04.668 I/ActivityTaskManager(  502): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-26 01:29:05.319 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@5730f8d in: STOPPED
+12-26 01:29:08.764 D/AndroidRuntime( 6568): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 01:29:08.767 I/AndroidRuntime( 6568): Using default boot image
+12-26 01:29:08.767 I/AndroidRuntime( 6568): Leaving lock profiling enabled
+12-26 01:29:08.861 D/AndroidRuntime( 6568): Calling main entry com.android.commands.monkey.Monkey
+12-26 01:29:08.862 W/Monkey  ( 6568): args: [-p, com.tenzy.toolkit, --throttle, 120, --pct-syskeys, 0, --pct-appswitch, 0, --ignore-security-exceptions, -s, 11, 350]
+12-26 01:29:08.862 W/Monkey  ( 6568):  arg: "com.tenzy.toolkit"
+12-26 01:29:08.862 W/Monkey  ( 6568): data="com.tenzy.toolkit"
+12-26 01:29:08.879 I/ActivityTaskManager(  502): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity} from uid 2000
+12-26 01:29:08.937 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@5730f8d in: DESTROYED
+12-26 01:29:09.006 W/InputDispatcher(  502): Waiting because no window has focus but ActivityRecord{92ef638 u0 com.tenzy.toolkit/com.handytools.app.MainActivity t12} may eventually add a window when it finishes starting up. Will wait for 5000ms
+12-26 01:29:09.012 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@72a9e0c in: PRE_ON_CREATE
+12-26 01:29:09.026 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@72a9e0c in: CREATED
+12-26 01:29:09.030 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@72a9e0c in: STARTED
+12-26 01:29:09.031 I/PlayCore( 5091): UID: [10167]  PID: [5091] AppUpdateService : requestUpdateInfo(com.tenzy.toolkit)
+12-26 01:29:09.031 D/LifecycleMonitor( 5091): Lifecycle status change: com.handytools.app.MainActivity@72a9e0c in: RESUMED
+12-26 01:29:09.963 D/ArtManagerInternalImpl(  502): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-26 01:29:09.990 D/InputDispatcher(  502): Waiting to send key to Window{d8f1a7b u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 01:29:10.200 D/InputDispatcher(  502): Waiting to send key to Window{d8f1a7b u0 com.tenzy.toolkit/com.handytools.app.MainActivity} because there are unprocessed events that may cause focus to change
+12-26 01:29:11.126 W/InputDispatcher(  502): Waiting because no window has focus but ActivityRecord{92ef638 u0 com.tenzy.toolkit/com.handytools.app.MainActivity t12} may eventually add a window when it finishes starting up. Will wait for 5000ms
+12-26 01:29:15.975 I/WindowManager(  502): Input event dispatching timed out sending to com.tenzy.toolkit/com.handytools.app.MainActivity.  Reason: d8f1a7b com.tenzy.toolkit/com.handytools.app.MainActivity (server) is not responding. Waited 5001ms for MotionEvent(deviceId=-1, source=0x00010004, displayId=0, action=MOVE, actionButton=0x00000000, flags=0x00000000, metaState=0x00000000, buttonState=0x00000000, classification=NONE, edgeFlags=0x00000000, xPrecision=1.0, yPrecision=1.0, xCursorPosition=nan, yCursorPosition=nan, pointers=[0: (3.0, -1.0)]), policyFlags=0x6b000000
+12-26 01:29:16.010 I/ActivityManager(  502): Force stopping com.tenzy.toolkit appid=10167 user=0: finished inst
+12-26 01:29:16.010 I/ActivityManager(  502): Killing 5091:com.tenzy.toolkit/u0a167 (adj 0): stop com.tenzy.toolkit due to finished inst
+12-26 01:29:16.015 I/AndroidRuntime( 5070): VM exiting with result code 0.
+12-26 01:29:16.015 W/ActivityTaskManager(  502): Force removing ActivityRecord{92ef638 u0 com.tenzy.toolkit/com.handytools.app.MainActivity t12 f}}: app died, no saved state
