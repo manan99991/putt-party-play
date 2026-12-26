@@ -170,7 +170,7 @@ final class WhatIsThisMenuTests: XCTestCase {
                 guard let f = fixture(file), let img = UIImage(contentsOfFile: f.path) else { XCTFail("no \(file)"); continue }
                 let lines = MenuReader.lines(from: MenuReader.read(img))
                 let items = MenuReader.parse(lines).filter { !$0.note }
-                func squash(_ s: String) -> String { s.filter { !$0.isWhitespace && $0 != "·" }.lowercased() }
+                func squash(_ s: String) -> String { MenuReader.thaiNorm(s).filter { !$0.isWhitespace && $0 != "·" }.lowercased() }
                 let exp = want[lang] ?? []
                 let hit = exp.filter { w in items.contains { squash($0.name).contains(squash(w.name)) || (squash(w.name).count > 4 && squash(w.name).contains(squash($0.name)) && squash($0.name).count >= squash(w.name).count - 2) } }
                 func near(_ line: String, _ name: String) -> Bool {

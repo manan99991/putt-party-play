@@ -717,7 +717,11 @@ enum MenuReader {
         options: [.caseInsensitive])
 
     /// Tidies a dish name: no leading bullets or veg/non-veg marks the camera read as symbols, no "[New]" tags.
-    static func cleanName(_ s: String) -> String {
+    /// Thai OCR can split sara-am (ำ) into nikhahit + sara-aa; menus use the single form.
+    static func thaiNorm(_ s: String) -> String { s.replacingOccurrences(of: "\u{0E4D}\u{0E32}", with: "\u{0E33}") }
+
+    static func cleanName(_ raw: String) -> String {
+        let s = thaiNorm(raw)
         var t = s.replacingOccurrences(of: #"\[\s*new\s*\]|\(\s*new\s*\)"#, with: " ", options: [.regularExpression, .caseInsensitive])
         while let f = t.first, !(f.isLetter || f.isNumber || "(（【[$€£¥￥₹₩".contains(f)) { t.removeFirst() }
         while let l = t.last, "•·*:|-–—_~.,".contains(l) || l.isWhitespace { t.removeLast() }
