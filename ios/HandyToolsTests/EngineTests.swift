@@ -2201,7 +2201,10 @@ final class EngineTests: XCTestCase {
             c.cgContext.draw(ca, in: rect); c.cgContext.setAlpha(0.5); c.cgContext.draw(cb, in: rect)
         }.cgImage)
         let pa = Self.rgb(ca), pb = Self.rgb(cb), pm = Self.rgb(mixed)
-        let off = zip(pm.indices, pm).map { i, m in abs(Double(m) - (Double(pa[i]) + Double(pb[i])) / 2) }.reduce(0, +) / Double(max(1, pm.count))
+        // In parts: Xcode 26 gave up type-checking the one-line form.
+        var total = 0.0
+        for i in pm.indices { let half: Double = (Double(pa[i]) + Double(pb[i])) / 2; total += abs(Double(pm[i]) - half) }
+        let off: Double = total / Double(max(1, pm.count))
         XCTAssertLessThan(off, 6, "half of each photo, channel by channel (average miss \(off))")
     }
 

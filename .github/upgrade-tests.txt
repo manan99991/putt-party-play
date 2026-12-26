@@ -83,3 +83,7 @@ HandyToolsTests/MedicineAlertTests
 HandyToolsUITests/MedFrequencyUITests
 HandyToolsTests/DiaryUpgradeTests
 HandyToolsTests/DataUpgradeTests
+HandyToolsTests/MomentTableRuleTests
+HandyToolsTests/MomentPickTests
+HandyToolsTests/TableFinderTests
+HandyToolsUITests/MediaGridUITests

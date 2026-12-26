@@ -25,10 +25,14 @@ object KeepGoing {
     fun begin(ctx: Context, key: String) {
         val first = synchronized(this) { val was = going.isEmpty(); going.add(key); was && open == null }
         if (first) schedule(ctx.applicationContext)
+        // Owner rule: same pace in the background and always to the end: a foreground service while anything runs.
+        LongJobService.start(ctx.applicationContext)
     }
 
     fun end(key: String) {
-        val done = synchronized(this) { going.remove(key); if (going.isEmpty()) open.also { open = null } else null } ?: return
+        val done = synchronized(this) { going.remove(key); if (going.isEmpty()) open.also { open = null } else null }
+        // The service stops itself within two seconds once nothing is going (LongJobService checks busy()).
+        done ?: return
         Handler(Looper.getMainLooper()).post { runCatching { done.first.jobFinished(done.second, false) } }
     }
 

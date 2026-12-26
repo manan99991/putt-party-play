@@ -78,7 +78,7 @@ object ExpenseCheck {
         }
         return out + sb.toString()
     }
-    private fun cell(s: String) = if (s.any { it == ',' || it == '"' || it == '\n' }) "\"" + s.replace("\"", "\"\"") + "\"" else s
+    fun cell(s: String) = if (s.any { it == ',' || it == '"' || it == '\n' }) "\"" + s.replace("\"", "\"\"") + "\"" else s
     private fun lines(csv: String) = csv.lines().map { it.trim() }.filter { it.isNotEmpty() }
 
     fun isExpenseHeader(line: String): Boolean = fields(line).map { it.trim() }.let { "Date" in it && "Merchant" in it && "Total" in it }

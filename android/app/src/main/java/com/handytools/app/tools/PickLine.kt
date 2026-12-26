@@ -122,9 +122,10 @@ private fun owned(takes: Set<Kind>, busy: () -> Boolean, use: (Uri) -> Unit): St
 
 /** Photos (or videos) for a tool that works on one at a time. */
 @Composable
-fun rememberLinePhotos(takes: Set<Kind> = setOf(Kind.IMAGE), busy: () -> Boolean = { false }, use: (Uri?) -> Unit): ManagedActivityResultLauncher<PickVisualMediaRequest, List<@JvmSuppressWildcards Uri>> {
+fun rememberLinePhotos(takes: Set<Kind> = setOf(Kind.IMAGE), busy: () -> Boolean = { false }, use: (Uri?) -> Unit): com.handytools.app.ui.TenzyPicker {
     val id = owned(takes, busy) { use(it) }
-    return rememberLauncherForActivityResult(UpTo(20)) { PickLine.start(id, it) }
+    // Tenzy's own grid (26 Dec): slide a finger across to pick several, the phone's picker only when access is refused.
+    return com.handytools.app.ui.rememberTenzyPicker(20) { PickLine.start(id, it) }
 }
 
 /** Files for a tool that works on one at a time. */
@@ -161,13 +162,14 @@ private fun TooMany(all: List<Uri>, max: Int, use: (List<Uri>) -> Unit) {
 
 /** Photos (or videos) for a tool that takes several together. */
 @Composable
-fun rememberManyPhotos(max: Int, takes: Set<Kind> = setOf(Kind.IMAGE), use: (List<Uri>) -> Unit): ManagedActivityResultLauncher<PickVisualMediaRequest, List<@JvmSuppressWildcards Uri>> {
+fun rememberManyPhotos(max: Int, takes: Set<Kind> = setOf(Kind.IMAGE), use: (List<Uri>) -> Unit): com.handytools.app.ui.TenzyPicker {
     val now by rememberUpdatedState(use)
     // More than it holds is never dropped in silence: which ones stay out is asked.
     var over by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf<List<Uri>>(emptyList()) }
     LaunchedEffect(Unit) { ToolInbox.take(takes).let { if (it.size > max) over = it else if (it.isNotEmpty()) { Trouble.picked = it; now(it) } } }
     if (over.isNotEmpty()) TooMany(over, max) { over = emptyList(); Trouble.picked = it; now(it) }
-    return rememberLauncherForActivityResult(UpTo(max)) { if (it.isNotEmpty()) { Trouble.picked = it; now(it) } }
+    // Tenzy's own grid (26 Dec): slide a finger across to pick several; it never takes more than [max].
+    return com.handytools.app.ui.rememberTenzyPicker(max) { if (it.isNotEmpty()) { Trouble.picked = it; now(it) } }
 }
 
 /** Files for a tool that takes several together. */

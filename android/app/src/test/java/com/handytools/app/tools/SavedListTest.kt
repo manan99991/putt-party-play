@@ -23,7 +23,8 @@ class SavedListTest {
         repeat(3) { assertTrue(SavedList.write(f, list("z" to 3, "y" to 2), this::one)) }
         assertEquals(listOf("z" to 3, "y" to 2), SavedList.read(f, this::one))
         val raw = JSONArray(f.readText()); assertEquals(4, raw.length()); assertEquals("many", raw.getJSONObject(2).getString("n")); assertEquals(7, raw.getInt(3))
-        assertEquals("nothing half written is left", listOf("a.json"), dir.root.list()!!.toList())
+        assertEquals("nothing half written is left", listOf("a.json"), dir.root.list()!!.filterNot { it.endsWith(".prev1") || it.endsWith(".prev2") })
+        assertTrue("the copy before the last change is kept (diary-recover)", java.io.File(dir.root, "a.json.prev1").exists())
     }
     @Test fun aFileThatCantBeReadAtAllIsPutAside() {
         val f = File(dir.root, "b.json").apply { writeText("""[{"id":"x","n":1},{"id":"y",""") }        // the phone died halfway through a save, in an older version

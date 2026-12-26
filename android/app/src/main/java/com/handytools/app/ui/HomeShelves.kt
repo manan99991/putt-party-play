@@ -104,6 +104,45 @@ object HomeShelves {
         Loved("collage", "Make a collage", "Many photos, one", 0xFFEC4899),
     )
 
+    // 26 Dec (Manan): Most loved goes by real use, counted on the phone (ToolDays: the days each tool was opened).
+    // Until a tool has been used on ENOUGH days the first three are Audio to transcript, Free up gigabytes and Contacts
+    // clean-up. Worked out at most once a day so the tiles never jump.
+    val lovedDefaults = listOf(
+        Loved("voice", "Audio to transcript", "Every word, written", 0xFF22C55E),
+        Loved("reclaim", "Free up gigabytes", "Shrink big videos", 0xFF3B82F6),
+        Loved("contacts", "Contacts clean-up", "Merge the doubles", 0xFF06B6D4),
+        Loved("findphone", "Clap to find your phone", "Even on silent", 0xFF14B8A6),
+        Loved("safety", "Is this a scam?", "Spot fake links", 0xFFEF4444),
+        Loved("videofx", "Add effects to a video", "Funny faces, music", 0xFF8B5CF6),
+    )
+    const val ENOUGH = 2
+    private val notTiles = setOf("settings", "home", "homepro", "alltools", "paywall")
+
+    /** Pure: the six to show. Tools used on [ENOUGH] days or more first (most first), then the defaults. */
+    fun rankLoved(uses: Map<String, Int>, known: (String) -> Loved?, count: Int = 6): List<Loved> {
+        val out = mutableListOf<Loved>()
+        uses.filter { it.value >= ENOUGH && it.key !in notTiles }.entries
+            .sortedWith(compareByDescending<Map.Entry<String, Int>> { it.value }.thenBy { it.key })
+            .forEach { e -> if (out.size < count) (lovedDefaults.firstOrNull { it.route == e.key } ?: known(e.key))?.let { out += it } }
+        lovedDefaults.forEach { d -> if (out.size < count && out.none { it.route == d.route }) out += d }
+        return out
+    }
+
+    /** Today's six, from the phone's own counts, worked out once a day. */
+    fun mostLoved(ctx: Context): List<Loved> {
+        val prefs = ctx.getSharedPreferences(PREFS, 0)
+        val today = com.handytools.app.tools.autoruns.ToolDays.day(System.currentTimeMillis())
+        val known: (String) -> Loved? = { r -> ALL_TOOLS.firstOrNull { it.route == r }?.let { Loved(it.route, it.name, it.blurb, 0xFF7B5CFF) } }
+        if (prefs.getInt("tenzy.loved.day", -1) == today) {
+            val ids = prefs.getString("tenzy.loved.order", "")!!.split(',').filter { it.isNotEmpty() }
+            val list = ids.mapNotNull { id -> lovedDefaults.firstOrNull { it.route == id } ?: known(id) }
+            if (list.size == lovedDefaults.size) return list
+        }
+        val uses = com.handytools.app.tools.autoruns.ToolDays.all(ctx).mapValues { it.value.size }
+        val list = rankLoved(uses, known)
+        prefs.edit().putInt("tenzy.loved.day", today).putString("tenzy.loved.order", list.joinToString(",") { it.route }).apply()
+        return list
+    }
     /** Home's three tiles: what the person said they want help with first (two of its tools), then the most loved. */
     fun lovedFor(tab: String?): List<Loved> {
         val shelf = tabs(true).firstOrNull { it.id == tab } ?: return mostLoved.take(3)

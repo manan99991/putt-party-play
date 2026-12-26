@@ -211,7 +211,9 @@ object ChainRunner {
                 b == Block.VIDEO_MUTE && input is Payload.Clip ->
                     VideoSteps.mute(com.handytools.app.HandyApp.instance, input.uri)?.let { Outcome.Done(Payload.Clip(android.net.Uri.fromFile(it))) } ?: fail()
                 b == Block.VIDEO_STILL && input is Payload.Clip ->
-                    MediaEngine.videoFrame(com.handytools.app.HandyApp.instance, input.uri)?.let { Outcome.Done(Payload.Pic(it)) } ?: fail()
+                    // 25 Dec: the best MOMENT (smiles, open eyes, a well-shot face, the action, the loudest instant), not just the sharpest frame.
+                    (com.handytools.app.tools.power.MomentFinder.bestFrame(com.handytools.app.HandyApp.instance, input.uri)
+                        ?: MediaEngine.videoFrame(com.handytools.app.HandyApp.instance, input.uri))?.let { Outcome.Done(Payload.Pic(it)) } ?: fail()
                 b == Block.VIDEO_AUDIO && input is Payload.Clip ->
                     VideoSteps.audio(com.handytools.app.HandyApp.instance, input.uri)?.let { Outcome.Done(Payload.Doc(it, "m4a"), damaged = withContext(Dispatchers.IO) { com.handytools.app.tools.Hollow.say(com.handytools.app.HandyApp.instance, listOf(com.handytools.app.tools.Hollow.Used(input.uri)), sound = true) }) }
                         ?: Outcome.Stopped(com.handytools.app.I18n.t("Keep only the sound didn't find any sound in that video."))
@@ -295,17 +297,32 @@ object ChainRunner {
                 }
                 b == Block.EXPENSE_ROW && input is Payload.Words -> {
                     val r = CaptureClassifier.classify(input.text)
-                    // A total nothing on the receipt bears out isn't written down as if it were right: its place stays empty.
-                    if (r.total.isBlank() && r.items.isEmpty()) none() else Outcome.Done(Payload.Words(TextTidy.expenseRow(r.purchaseMs, r.merchant, if (r.check) "" else r.total, r.tax)))
+                    if (r.total.isBlank() && r.items.isEmpty()) none()
+                    else if (r.check) {
+                        // 26 Dec: a total nothing on the receipt bears out never goes into the sheet unseen, and never stops the person
+                        // either: the run page shows the receipt to fix in place (both totals one tap away) and adds it from there.
+                        val rules = com.handytools.app.tools.receipts.ReceiptRules.read(input.text)
+                        val items = r.items.mapNotNull { (n, a) -> a.toDoubleOrNull()?.let { n to it } }
+                        val m = com.handytools.app.tools.receipts.ReceiptFix.mismatch(items.map { it.second }, rules.total, rules.tax, rules.tip, rules.subtotal)
+                        val money = { v: Double -> String.format(java.util.Locale.US, "%.2f", v) }
+                        val why = if (m != null) com.handytools.app.I18n.fmt("Total looks off: the items add to %@, the receipt says %@. Pick one below and tap Add to sheet.", money(m.fromLines), money(m.printed))
+                                  else com.handytools.app.I18n.t("Check the total against the receipt below, then tap Add to sheet.")
+                        com.handytools.app.tools.receipts.ExpenseSheet.hold(why, com.handytools.app.tools.receipts.ExpenseSheet.Held(r.merchant, r.purchaseMs, rules.total ?: r.total.filter { it.isDigit() || it == '.' }.toDoubleOrNull(),
+                            rules.tax, rules.tip, rules.subtotal, com.handytools.app.tools.receipts.ReceiptExtras.currency(input.text), items, com.handytools.app.tools.receipts.ReceiptExtras.category(r.merchant + " " + input.text)))
+                        Outcome.Stopped(why)
+                    }
+                    else Outcome.Done(Payload.Words(TextTidy.expenseRow(r.purchaseMs, r.merchant, r.total, r.tax)))
                 }
                 b == Block.ADD_TO_LIST && input is Payload.Words -> {
                     // Every run adds to the same sheet (one per month by default) and hands back the whole sheet.
-                    val name = TextTidy.fileName(step.settings["list"] ?: TextTidy.DEFAULT_LIST, "List", ext = "csv")
+                    // The expense sheet the person picked or made (26 Dec) is the one every receipt helper fills.
+                    val name = runCatching { com.handytools.app.tools.receipts.ExpenseSheet.target(com.handytools.app.HandyApp.instance, step.settings["list"]) { TextTidy.fileName(it, "List", ext = "csv") } }
+                        .getOrElse { TextTidy.fileName(step.settings["list"] ?: TextTidy.DEFAULT_LIST, "List", ext = "csv") }
                     val file = runCatching { java.io.File(java.io.File(com.handytools.app.HandyApp.instance.filesDir, "lists").also { it.mkdirs() }, name) }.getOrNull()
                     val old = if (dryRun) "" else runCatching { file?.takeIf { it.exists() }?.readText() ?: "" }.getOrDefault("")
                     val merged = TextTidy.mergedList(old, if ('\t' in input.text) StepReading.sheet(input.text) else input.text)
                     if (merged.isEmpty()) none()
-                    else if (!dryRun && (file == null || runCatching { file.writeText(merged) }.isFailure)) fail()
+                    else if (!dryRun && (file == null || runCatching { file.writeText(merged); if (com.handytools.app.tools.receipts.ExpenseCheck.isExpenseHeader(merged.lines().first())) com.handytools.app.tools.receipts.ExpenseSheet.mirror(com.handytools.app.HandyApp.instance, name) }.isFailure)) fail()
                     else Outcome.Done(Payload.Doc(merged.toByteArray(), "csv"))
                 }
                 b == Block.SUMMARIZE && input is Payload.Words -> {
