@@ -48,7 +48,9 @@ extension Identifier {
     /// person, is the subject; a barcode makes it a product; a TV on the wall is named for itself.
     static func mainSubject(_ s: MainSignals) -> Subject {
         if s.barcode { return .object }
-        let personThere = (s.faces > 0 && s.faceArea >= 0.002 && s.personPixels >= 0.04) || s.personPixels >= 0.15 || (s.bodies > 0 && s.personPixels >= 0.08) || s.faceArea >= 0.02
+        // The person cut-out alone isn't proof: on the Mac lab (26 Dec) it marked 43% of a cow and 61% of a sunflower.
+        // A face or a body has to back it.
+        let personThere = (s.faces > 0 && s.faceArea >= 0.002 && s.personPixels >= 0.04) || (s.bodies > 0 && s.personPixels >= 0.08) || s.faceArea >= 0.02
         if s.animal && !(personThere && s.personPixels >= 0.35) { return .animal }
         if s.screen && s.personPixels < 0.3 { return .object }
         guard personThere else { return .object }
@@ -90,6 +92,9 @@ extension Identifier {
         "sunglasses", "glasses", "machine", "land", "ground", "floor", "wall", "ceiling", "room", "furniture", "table",
         // Words that fit almost anything and named nothing useful (23 Nov: "Container", "Document", "Screenshot" for a TV).
         "container", "decoration", "art", "document", "screenshot", "interior_room", "interior_shop", "consumer_electronics",
-        "electronics", "appliance", "object", "equipment", "liquid_container", "vessel"
+        "electronics", "appliance", "object", "equipment", "liquid_container", "vessel",
+        // The ground and sky round the thing (Mac lab, 26 Dec: a cow and a red car both led with "grass").
+        "grass", "blue_sky", "road", "road_other", "street", "path", "trail", "sidewalk", "fence", "rocks", "snow", "frozen",
+        "liquid", "water_body", "lake", "conveyance", "portal", "window", "vegetation", "wood_natural", "raw_glass", "recreation", "sport"
     ]
 }

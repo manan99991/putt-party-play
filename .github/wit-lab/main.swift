@@ -46,3 +46,4 @@ for f in files {
 }
 print("LAB| \(files.count) photos; person mistakes \(personWrong); kind mistakes \(kindWrong.count): \(kindWrong)")
 exit(personWrong.isEmpty && kindWrong.count * 10 <= files.count ? 0 : 1)
+// run 1798246876

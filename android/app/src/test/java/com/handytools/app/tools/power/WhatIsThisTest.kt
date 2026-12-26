@@ -11,7 +11,8 @@ import org.junit.Test
 class WhatIsThisTest {
     @Test fun aPersonComesFirst() {
         assertEquals(Subject.PERSON, WhatIsThis.mainSubject(Signals(1, 0.01, 0.3)))
-        assertEquals(Subject.PERSON, WhatIsThis.mainSubject(Signals(0, 0.0, 0.22)))
+        assertEquals(Subject.PERSON, WhatIsThis.mainSubject(Signals(0, 0.0, 0.4)))
+        assertEquals(Subject.OBJECT, WhatIsThis.mainSubject(Signals(0, 0.0, 0.2)))
         assertEquals(Subject.PEOPLE, WhatIsThis.mainSubject(Signals(4, 0.01, 0.4)))
         assertEquals(Subject.OBJECT, WhatIsThis.mainSubject(Signals(3, 0.0004, 0.05)))
         assertEquals(Subject.ANIMAL, WhatIsThis.mainSubject(Signals(animal = true)))

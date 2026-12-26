@@ -19,8 +19,10 @@ object WhatIsThis {
     /** Person first: a person is never called a plant or a breed; a barcode makes it a product. */
     fun mainSubject(s: Signals): Subject {
         if (s.barcode) return Subject.OBJECT
-        val personThere = (s.faces > 0 && s.faceArea >= 0.002 && s.personPixels >= 0.04) || s.personPixels >= 0.15 || s.faceArea >= 0.02
-        if (s.animal && !(personThere && s.personPixels >= 0.35)) return Subject.ANIMAL
+        // The cut-out alone isn't proof (the Mac lab, 26 Dec: 43% of a cow, 61% of a sunflower). Android has no body
+        // finder, so without a face it must be a big share of the frame and nothing names an animal.
+        val personThere = (s.faces > 0 && s.faceArea >= 0.002 && s.personPixels >= 0.04) || s.faceArea >= 0.02 || (s.personPixels >= 0.35 && !s.animal)
+        if (s.animal && !(s.faces > 0 && s.personPixels >= 0.35)) return Subject.ANIMAL
         if (!personThere) return Subject.OBJECT
         return if (s.faces >= 3) Subject.PEOPLE else Subject.PERSON
     }
@@ -59,7 +61,7 @@ object WhatIsThis {
     }
 
     /** Labels that describe nearly any photo; never the answer when something better is there. */
-    val GENERIC = setOf("person", "people", "smile", "selfie", "fun", "event", "sky", "cool", "pattern", "room", "leisure", "vacation", "jacket", "sleeve", "hand", "beard", "hair", "eyelash", "flesh", "textile", "fabric", "musical")
+    val GENERIC = setOf("grass", "sky", "road", "fence", "rock", "snow", "water", "person", "people", "smile", "selfie", "fun", "event", "sky", "cool", "pattern", "room", "leisure", "vacation", "jacket", "sleeve", "hand", "beard", "hair", "eyelash", "flesh", "textile", "fabric", "musical")
 
     /** The best kind across the labels: the first label that has a kind other than OBJECT/PERSON, else the top one's. */
     fun kindOf(labels: List<String>): Kind {

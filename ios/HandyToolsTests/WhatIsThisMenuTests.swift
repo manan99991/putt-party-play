@@ -33,7 +33,9 @@ final class WhatIsThisMenuTests: XCTestCase {
         typealias S = Identifier.MainSignals
         XCTAssertEqual(Identifier.mainSubject(S(faces: 1, faceArea: 0.01, personPixels: 0.3, bodies: 1)), .person)
         // Seen from behind: no face, the cut-out sees her.
-        XCTAssertEqual(Identifier.mainSubject(S(faces: 0, faceArea: 0, personPixels: 0.22, bodies: 0)), .person)
+        XCTAssertEqual(Identifier.mainSubject(S(faces: 0, faceArea: 0, personPixels: 0.29, bodies: 2)), .person)
+        // The cut-out alone (a cow, a sunflower on the Mac lab) is not a person.
+        XCTAssertEqual(Identifier.mainSubject(S(faces: 0, faceArea: 0, personPixels: 0.61, bodies: 0)), .object)
         XCTAssertEqual(Identifier.mainSubject(S(faces: 4, faceArea: 0.01, personPixels: 0.4, bodies: 4)), .people)
         // Tourists far away in front of a temple are not the subject.
         XCTAssertEqual(Identifier.mainSubject(S(faces: 3, faceArea: 0.0004, personPixels: 0.05, bodies: 3)), .object)
