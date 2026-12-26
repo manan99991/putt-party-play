@@ -1,38 +1,59 @@
-commit d4c9a2bacb69addd7fd2b8f7b562e920187f4fd8 run 51860382490 (requests are in bughunt-android-requests)
+commit cea13ad485e1d570782e2c03f2e0b39c556d3a12 run 51872743204 (requests are in bughunt-android-requests)
 # Bug hunt findings
 
-55 findings in 5 classes.
+58 findings in 4 classes.
 
 
-## format (27)
-- **light · portrait-1080x1920.mp4 (view)** — on screen: “portrait-1080x1920.mp4” (0x[0-9A-Fa-f]{4,}) (screenshot `light-portrait-1080x1920.mp4__view_-format-1.png`)
+## format (25)
 - **light · audio-only.mp4** — seen as video/mp4, not audio — its tools are missing
 - **light · mpeg2.vob** — seen as application/octet-stream, not video — its tools are missing
 - **light · old.avi** — called “This video is damaged and can't be played.” but it's a readable avi
-- **light · old.avi (view)** — says “This video is damaged and can't be played.” for a readable avi (screenshot `light-old.avi__view_-format-14.png`)
-- **light · old.avi (send)** — says “This video is damaged and can't be played.” for a readable avi (screenshot `light-old.avi__send_-format-15.png`)
+- **light · old.avi (view)** — says “This video is damaged and can't be played.” for a readable avi (screenshot `light-old.avi__view_-format-4.png`)
+- **light · old.avi (send)** — says “This video is damaged and can't be played.” for a readable avi (screenshot `light-old.avi__send_-format-5.png`)
 - **light · flash.flv** — called “This video is damaged and can't be played.” but it's a readable flv
-- **light · flash.flv (view)** — says “This video is damaged and can't be played.” for a readable flv (screenshot `light-flash.flv__view_-format-17.png`)
-- **light · flash.flv (send)** — says “This video is damaged and can't be played.” for a readable flv (screenshot `light-flash.flv__send_-format-18.png`)
+- **light · flash.flv (view)** — says “This video is damaged and can't be played.” for a readable flv (screenshot `light-flash.flv__view_-format-7.png`)
+- **light · flash.flv (send)** — says “This video is damaged and can't be played.” for a readable flv (screenshot `light-flash.flv__send_-format-8.png`)
 - **light · tone.aiff** — called “This recording is damaged and can't be played.” but it's a readable aiff
-- **light · tone.aiff (view)** — says “This recording is damaged and can't be played.” for a readable aiff (screenshot `light-tone.aiff__view_-format-20.png`)
-- **light · tone.aiff (send)** — says “This recording is damaged and can't be played.” for a readable aiff (screenshot `light-tone.aiff__send_-format-21.png`)
+- **light · tone.aiff (view)** — says “This recording is damaged and can't be played.” for a readable aiff (screenshot `light-tone.aiff__view_-format-10.png`)
+- **light · tone.aiff (send)** — says “This recording is damaged and can't be played.” for a readable aiff (screenshot `light-tone.aiff__send_-format-11.png`)
 - **light · tone.caf** — seen as application/octet-stream, not audio — its tools are missing
 - **light · tone.caf** — shown as raw data (BINARY) — a readable caf
 - **light · tone.wma** — called “This recording is damaged and can't be played.” but it's a readable wma
-- **light · tone.wma (view)** — says “This recording is damaged and can't be played.” for a readable wma (screenshot `light-tone.wma__view_-format-25.png`)
+- **light · tone.wma (view)** — says “This recording is damaged and can't be played.” for a readable wma (screenshot `light-tone.wma__view_-format-15.png`)
 - **light · photo.tiff** — called “This photo is damaged and can't be opened.” but it's a readable tiff
-- **light · photo.tiff (view)** — says “This photo is damaged and can't be opened.” for a readable tiff (screenshot `light-photo.tiff__view_-format-27.png`)
-- **light · huge-48mp.jpg** — seen as video/mp4, not photo — its tools are missing
+- **light · photo.tiff (view)** — says “This photo is damaged and can't be opened.” for a readable tiff (screenshot `light-photo.tiff__view_-format-17.png`)
 - **light · camera.dng** — called “This photo is damaged and can't be opened.” but it's a readable dng
-- **light · camera.dng (view)** — says “This photo is damaged and can't be opened.” for a readable dng (screenshot `light-camera.dng__view_-format-30.png`)
-- **light · camera.dng (send)** — says “This photo is damaged and can't be opened.” for a readable dng (screenshot `light-camera.dng__send_-format-31.png`)
+- **light · camera.dng (view)** — says “This photo is damaged and can't be opened.” for a readable dng (screenshot `light-camera.dng__view_-format-19.png`)
+- **light · camera.dng (send)** — says “This photo is damaged and can't be opened.” for a readable dng (screenshot `light-camera.dng__send_-format-20.png`)
 - **light · letter.doc** — shown as raw data (BINARY) — a readable doc
 - **light · costs.xls** — shown as raw data (BINARY) — a readable xls
 - **light · bundle.7z** — shown as raw data (BINARY) — a readable 7z
-- …and 2 more in findings.json
+- **light · really-zip.pdf** — called “This PDF is damaged and can't be opened.” but it's a readable zip
+- **light · really-zip.pdf (view)** — says “This PDF is damaged and can't be opened.” for a readable zip (screenshot `light-really-zip.pdf__view_-format-27.png`)
 
-## size-change (15)
+## freeze (20)
+- **monkey · audiolab** — the screen froze ~3 s (202 frames skipped)
+- **monkey · details** — the screen froze ~2 s (135 frames skipped)
+- **monkey · fixit** — the screen froze ~2 s (125 frames skipped)
+- **monkey · gpsdash** — the screen froze ~2 s (131 frames skipped)
+- **monkey · hearing** — the screen froze ~2 s (158 frames skipped)
+- **monkey · identify** — the screen froze ~3 s (223 frames skipped)
+- **monkey · measure** — the screen froze ~1 s (123 frames skipped)
+- **monkey · meetingnotes** — the screen froze ~1 s (121 frames skipped)
+- **monkey · meme** — the screen froze ~1 s (121 frames skipped)
+- **monkey · menu** — the screen froze ~3 s (227 frames skipped)
+- **monkey · myphone** — the screen froze ~3 s (208 frames skipped)
+- **monkey · parked** — the screen froze ~1 s (123 frames skipped)
+- **monkey · pdfannotate** — the screen froze ~2 s (134 frames skipped)
+- **monkey · planner** — the screen froze ~2 s (138 frames skipped)
+- **monkey · pricecheck** — the screen froze ~3 s (223 frames skipped)
+- **monkey · ringtone** — the screen froze ~2 s (165 frames skipped)
+- **monkey · storage** — the screen froze ~2 s (152 frames skipped)
+- **monkey · terms** — the screen froze ~3 s (226 frames skipped)
+- **monkey · trailer** — the screen froze ~3 s (215 frames skipped)
+- **monkey · voice** — the screen froze ~2 s (139 frames skipped)
+
+## size-change (11)
 - **light · audiolab** — after using the microphone 42 things changed size: null #1 152×101→310×137; null #2 152×101→310×137; null #3 152×101→311×137; null #4 152×101→311×137 (screenshot `light-audiolab-size-change-1.png`)
 - **light · audiolab** — after going to the background and back 42 things changed size: null #1 152×101→310×137; null #2 152×101→310×137; null #3 152×101→311×137; null #4 152×101→311×137 (screenshot `light-audiolab-size-change-2.png`)
 - **light · audiolab** — after turning the phone and back 42 things changed size: null #1 152×101→310×137; null #2 152×101→310×137; null #3 152×101→311×137; null #4 152×101→311×137 (screenshot `light-audiolab-size-change-3.png`)
@@ -42,37 +63,19 @@ commit d4c9a2bacb69addd7fd2b8f7b562e920187f4fd8 run 51860382490 (requests are in
 - **light · codes** — after turning the phone and back 6 things changed size: null #1 1080×2400→974×1299; null #2 1080×2400→974×1299; null #6 1080×2400→974×1299; null #3 1080×2400→974×1299 (screenshot `light-codes-size-change-1.png`)
 - **dark-bigtext · parked** — after going to the background and back 8 things changed size: null #35 974×1102→974×1313; null #30 974×1102→974×1313; null #25 974×1102→974×1313; null #20 974×1102→974×1313 (screenshot `dark-bigtext-parked-size-change-1.png`)
 - **dark-bigtext · parked** — after turning the phone and back 8 things changed size: null #35 974×1102→974×1313; null #30 974×1102→974×1313; null #25 974×1102→974×1313; null #20 974×1102→974×1313 (screenshot `dark-bigtext-parked-size-change-2.png`)
-- **dark-bigtext · audiolab** — after using the microphone 11 things changed size: null #10 1080×2400→974×236; null #11 1080×2400→974×232; null #1 1080×2400→310×143; null #2 1080×2400→311×143 (screenshot `dark-bigtext-audiolab-size-change-3.png`)
-- **dark-bigtext · audiolab** — after going to the background and back 11 things changed size: null #10 1080×2400→974×236; null #11 1080×2400→974×232; null #1 1080×2400→310×143; null #2 1080×2400→311×143 (screenshot `dark-bigtext-audiolab-size-change-4.png`)
-- **dark-bigtext · audiolab** — after turning the phone and back 11 things changed size: null #10 1080×2400→974×236; null #11 1080×2400→974×232; null #1 1080×2400→310×143; null #2 1080×2400→311×143 (screenshot `dark-bigtext-audiolab-size-change-5.png`)
-- **dark-bigtext · procam** — after going to the background and back 4 things changed size: null #11 1080×2400→974×1299; null #2 1080×2400→974×1299; null #5 1080×2400→974×1299; null #8 1080×2400→974×1299 (screenshot `dark-bigtext-procam-size-change-6.png`)
-- **dark-bigtext · procam** — after turning the phone and back 6 things changed size: null #1 1080×2400→974×1299; null #2 1080×2400→974×1299; null #6 1080×2400→974×1299; null #3 1080×2400→974×1299 (screenshot `dark-bigtext-procam-size-change-7.png`)
+- **dark-bigtext · procam** — after turning the phone and back 6 things changed size: null #1 1080×2400→974×1299; null #2 1080×2400→974×1299; null #6 1080×2400→974×1299; null #3 1080×2400→974×1299 (screenshot `dark-bigtext-procam-size-change-3.png`)
 - **dark-bigtext · codes** — after turning the phone and back 13 things changed size: null #19 974×122→1080×2400; null #16 974×122→974×1299; null #17 1080×2400→974×122; null #12 1080×2400→974×1299 (screenshot `dark-bigtext-codes-size-change-1.png`)
-
-## freeze (10)
-- **monkey · accident** — the screen froze ~3 s (217 frames skipped)
-- **monkey · animate** — the screen froze ~2 s (172 frames skipped)
-- **monkey · audioclean** — the screen froze ~2 s (185 frames skipped)
-- **monkey · audiocompress** — the screen froze ~2 s (176 frames skipped)
-- **monkey · audioconvert** — the screen froze ~2 s (168 frames skipped)
-- **monkey · audioedit** — the screen froze ~2 s (166 frames skipped)
-- **monkey · audiolab** — the screen froze ~3 s (208 frames skipped)
-- **monkey · audiomix** — the screen froze ~2 s (164 frames skipped)
-- **monkey · audiostudio** — the screen froze ~2 s (147 frames skipped)
-- **monkey · audiotags** — the screen froze ~4 s (293 frames skipped)
 
 ## corpus (2)
 - **light · bundle.tar.gz** — not in the test build
 - **light · log.txt.gz** — not in the test build
-
-## slow (1)
-- **light · portrait-1080x1920.mp4 (view)** — the page took over 15 s (screenshot `light-portrait-1080x1920.mp4__view_-slow-10.png`)
 
 ## every file
 BUGHUNT|FILE|IMG_0001|renamed|mime=image/jpeg|fault=-|kind=IMAGE|JPEG image
 BUGHUNT|FILE|audio-only.mp4|open|mime=video/mp4|fault=-|kind=VIDEO|MP4 video
 BUGHUNT|FILE|av1-opus.webm|open|mime=video/webm|fault=-|kind=VIDEO|WebM video
 BUGHUNT|FILE|av1.mp4|open|mime=video/mp4|fault=-|kind=VIDEO|MP4 video
+BUGHUNT|FILE|big-48mp.jpg|open|mime=image/jpeg|fault=-|kind=IMAGE|JPEG image
 BUGHUNT|FILE|bundle.7z|open|mime=application/x-7z-compressed|fault=-|kind=BINARY|7-Zip archive
 BUGHUNT|FILE|bundle.zip|open|mime=application/zip|fault=-|kind=ARCHIVE|ZIP archive
 BUGHUNT|FILE|cam.mts|open|mime=video/mp2t|fault=-|kind=VIDEO|MTS video
@@ -110,7 +113,6 @@ BUGHUNT|FILE|hevc-hdr-hlg.mov|open|mime=video/quicktime|fault=-|kind=VIDEO|MOV v
 BUGHUNT|FILE|hevc-hdr-pq.mp4|open|mime=video/mp4|fault=-|kind=VIDEO|MP4 video
 BUGHUNT|FILE|hevc.mp4|open|mime=video/mp4|fault=-|kind=VIDEO|MP4 video
 BUGHUNT|FILE|html-called.pdf|honest|mime=application/pdf|fault=This PDF is damaged and can't be opened.|kind=XML|XML/markup
-BUGHUNT|FILE|huge-48mp.jpg|open|mime=video/mp4|fault=-|kind=VIDEO|MP4 video
 BUGHUNT|FILE|letter-really-docx.zip|open|mime=application/zip|fault=-|kind=ARCHIVE|ZIP archive
 BUGHUNT|FILE|letter.docx|open|mime=application/vnd.openxmlformats-officedocument.wordprocessingml.document|fault=-|kind=DOC|Word document
 BUGHUNT|FILE|letter.doc|open|mime=application/msword|fault=-|kind=BINARY|DOC file
