@@ -18,6 +18,10 @@ enum MeaningSearch {
         let keywords: [String]
     }
 
+    struct Prepared { let doc: Doc; let title: Set<String>; let keys: Set<String>; let body: Set<String>; let titleLine: String; let keyLines: [String] }
+    nonisolated(unsafe) private static var kept: [String: Prepared] = [:]
+    private static let lock = NSLock()
+
     struct Hit: Equatable { let id: String; let kind: Doc.Kind; let score: Double }
 
     static let stop: Set<String> = ["a", "an", "the", "to", "of", "and", "or", "for", "with", "into", "in", "on", "my", "me", "i",
@@ -70,12 +74,16 @@ enum MeaningSearch {
         guard !q.isEmpty else { return [] }
         let phrase = q.joined(separator: " ")
 
-        struct Prepared { let doc: Doc; let title: Set<String>; let keys: Set<String>; let body: Set<String>; let titleLine: String; let keyLines: [String] }
+        // Each document is read once and kept (26 Dec: on Android, reading every tool's words again each keystroke took most of a second).
         let prepared = docs.map { d -> Prepared in
+            let key = d.id + "\u{1}" + d.title + "\u{1}" + String(d.body.count) + "\u{1}" + d.keywords.joined(separator: ",")
+            lock.lock(); if let p = kept[key] { lock.unlock(); return p }; lock.unlock()
             let kw = d.keywords.map { words($0) }
-            return Prepared(doc: d, title: Set(words(d.title)), keys: Set(kw.flatMap { $0 }), body: Set(words(d.body)),
+            let p = Prepared(doc: d, title: Set(words(d.title)), keys: Set(kw.flatMap { $0 }), body: Set(words(d.body)),
                             titleLine: core(d.title).joined(separator: " "),
                             keyLines: d.keywords.map { core($0).joined(separator: " ") })
+            lock.lock(); if kept.count > 2000 { kept.removeAll() }; kept[key] = p; lock.unlock()
+            return p
         }
         let vocab = prepared.reduce(into: Set<String>()) { $0.formUnion($1.title); $0.formUnion($1.keys); $0.formUnion($1.body) }
 
