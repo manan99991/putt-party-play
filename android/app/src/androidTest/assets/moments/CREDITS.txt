@@ -1,3 +1,0 @@
-Pick a moment test films (mom-*.mp4): made by us with ffmpeg from portraits made by an image model (Z-Image Turbo), not real people.
-Each film has one known best moment (a sharp, smiling, eyes-open stretch, or for the two without people the one burst of action and
-sound); moments-truth.json says where. The sound is made too: a quiet hiss, and in some films a loud burst at or away from the moment.
