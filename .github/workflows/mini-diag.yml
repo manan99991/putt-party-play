@@ -13,6 +13,13 @@ jobs:
         run: |
           echo "WS=$GITHUB_WORKSPACE"; ls -la "$GITHUB_WORKSPACE" 2>&1 | head -30
           ls -la "$(dirname "$GITHUB_WORKSPACE")" | head; ls -la ~/actions-runner* -d 2>&1; ps -Ao pid,comm | grep -i Runner.Listener
+      - name: Clean work folder on the mini (no sparse checkout left from another job; lesson iPhone 33)
+        working-directory: .
+        run: |
+          [ -d .git ] || exit 0
+          git sparse-checkout disable 2>/dev/null || true
+          git config --unset-all core.sparseCheckout 2>/dev/null; git config --unset-all core.sparseCheckoutCone 2>/dev/null; git config --unset-all extensions.worktreeConfig 2>/dev/null
+          rm -f .git/config.worktree .git/info/sparse-checkout .git/index.lock; true
       - uses: actions/checkout@v4
         with: { fetch-depth: 1 }
       - name: After checkout

@@ -11,6 +11,13 @@ jobs:
     runs-on: [self-hosted, tenzy-mac]
     timeout-minutes: 20
     steps:
+      - name: Clean work folder on the mini (no sparse checkout left from another job; lesson iPhone 33)
+        working-directory: .
+        run: |
+          [ -d .git ] || exit 0
+          git sparse-checkout disable 2>/dev/null || true
+          git config --unset-all core.sparseCheckout 2>/dev/null; git config --unset-all core.sparseCheckoutCone 2>/dev/null; git config --unset-all extensions.worktreeConfig 2>/dev/null
+          rm -f .git/config.worktree .git/info/sparse-checkout .git/index.lock; true
       - uses: actions/checkout@v4
         with: { fetch-depth: 1, sparse-checkout: .github/tools }
       - name: Look first (what is big in Tenzy's places)
