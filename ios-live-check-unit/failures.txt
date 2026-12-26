@@ -1,5 +1,11 @@
-passed: 583
+passed: 723
 	 Executed 18 tests, with 2 failures (0 unexpected) in 2.186 (2.191) seconds
+	 Executed 6 tests, with 4 failures (0 unexpected) in 8.733 (8.741) seconds
 /Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/GuideMenuReceiptTests.swift:133: error: -[HandyToolsTests.GuideMenuReceiptTests testReceiptReadsShopDateNumberLinesAndTax] : XCTAssertEqual failed: ("nil") is not equal to ("Optional(6.25)")
 /Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/GuideMenuReceiptTests.swift:136: error: -[HandyToolsTests.GuideMenuReceiptTests testReceiptReadsShopDateNumberLinesAndTax] : XCTAssertTrue failed
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/LegacyVideoDecoderTests.swift:118: error: -[HandyToolsTests.LegacyVideoDecoderTests testPauseAndJumpAnswerWhileItPlays] : XCTAssertEqual failed: ("ended") is not equal to ("playing")
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/LegacyVideoDecoderTests.swift:119: error: -[HandyToolsTests.LegacyVideoDecoderTests testPauseAndJumpAnswerWhileItPlays] : XCTAssertEqual failed: ("ended") is not equal to ("paused")
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/LegacyVideoDecoderTests.swift:123: error: -[HandyToolsTests.LegacyVideoDecoderTests testPauseAndJumpAnswerWhileItPlays] : XCTAssertEqual failed: ("ended") is not equal to ("paused") - a jump shouldn't start it
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/LegacyVideoDecoderTests.swift:123: error: -[HandyToolsTests.LegacyVideoDecoderTests testPauseAndJumpAnswerWhileItPlays] : XCTAssertEqualWithAccuracy failed: ("0.865117999") is not equal to ("0.504") +/- ("0.2")
 Test Case '-[HandyToolsTests.GuideMenuReceiptTests testReceiptReadsShopDateNumberLinesAndTax]' failed (0.235 seconds).
+Test Case '-[HandyToolsTests.LegacyVideoDecoderTests testPauseAndJumpAnswerWhileItPlays]' failed (8.420 seconds).
