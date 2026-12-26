@@ -811,7 +811,7 @@ private struct CareCard: View {
                     Text(L("Add their medicines here, then send the link. On their phone, one tap on it adds them all.")).font(HandyFont.caption)
                         .foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
                     HStack(spacing: HandySpacing.s8) {
-                        ShareLink(item: MedCare.shareLink(store.meds), message: Text(MedCare.linkMessage(store.meds))) {
+                        ShareButton(item: MedCare.linkMessage(store.meds) + "\n" + MedCare.shareLink(store.meds).absoluteString) {
                             Label(L("Send the list"), systemImage: "paperplane.fill").lineLimit(1).frame(maxWidth: .infinity)
                         }.secondaryButton().disabled(store.meds.isEmpty).accessibilityIdentifier("care-share")
                         Button { showQR = true } label: { Label(L("Show QR"), systemImage: "qrcode").lineLimit(1).frame(maxWidth: .infinity) }
