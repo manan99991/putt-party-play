@@ -20,9 +20,8 @@ object SafetyReader {
         reader?.let { return it }
         val t0 = System.nanoTime()
         fun res(n: String) = SafetyReader::class.java.getResourceAsStream("/tenzy/reader/$n")
-        val r = runCatching {
-            OwnReader(res("reader.bin")!!, res("pieces.tsv")!!, res("labels.txt")!!).also { it.loadLimits(res("limits.txt")!!.bufferedReader().use { b -> b.readText() }) }
-        }.getOrNull() ?: return null
+        val bin = res("reader.bin") ?: return null; val pieces = res("pieces.tsv") ?: return null; val labels = res("labels.txt") ?: return null; val lim = res("limits.txt") ?: return null
+        val r = runCatching { OwnReader(bin, pieces, labels).also { it.loadLimits(lim.bufferedReader().use { b -> b.readText() }) } }.getOrNull() ?: return null
         reader = r; loadMs = (System.nanoTime() - t0) / 1_000_000
         SafetyLimits.check = { words, steps -> limitedIn(r, words, steps).isNotEmpty() }
         SafetyLimits.any = { words -> heard(r, words).limits >= r.limitsAt }
