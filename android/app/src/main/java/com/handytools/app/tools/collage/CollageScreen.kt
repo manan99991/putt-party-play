@@ -105,7 +105,7 @@ fun CollageScreen() {
 
     fun changed() { result = null; resultBmp = null; version++ }
 
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(12)) { uris: List<Uri> ->
+    val picker = com.handytools.app.ui.rememberTenzyPicker(12) { uris: List<Uri> ->
         if (uris.isEmpty()) return@rememberLauncherForActivityResult
         loading = true; note = null
         scope.launch {

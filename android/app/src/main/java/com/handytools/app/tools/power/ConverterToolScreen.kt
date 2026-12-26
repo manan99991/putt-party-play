@@ -120,9 +120,7 @@ fun ConverterToolScreen() {
     }
     // Several photos at once via the Android photo picker — reliable multi-select (checkboxes), unlike
     // the document picker which needed a long-press selection mode and often picked just one.
-    val pickPhotos = rememberLauncherForActivityResult(
-        ActivityResultContracts.PickMultipleVisualMedia(30)
-    ) { picked ->
+    val pickPhotos = com.handytools.app.ui.rememberTenzyPicker(30) { picked ->
         if (!picked.isNullOrEmpty()) {
             reset(); single = null; skipped = 0
             if (picked.size == 1) single = ConverterEngine.Src(picked[0], "", ConverterEngine.Category.OTHER, "")

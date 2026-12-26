@@ -92,7 +92,7 @@ fun ClipPicker(pieces: SnapshotStateList<ClipPiece>, prefix: String, enabled: Bo
             if (added == 0) error = "Those didn't load — try others."
         }
     }
-    val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(12)) { add(it) }
+    val pick = com.handytools.app.ui.rememberTenzyPicker(12) { add(it) }
     val record = rememberCamera(video = true) { add(listOf(it)) }
 
     Column {

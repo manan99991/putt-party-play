@@ -213,7 +213,7 @@ fun MediaToolScreen() {
 
     val photoPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { u -> if (u != null) loadPhoto(u) }
     val openRoute = com.handytools.app.LocalOpenTool.current
-    val videoPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(10)) { list ->
+    val videoPicker = com.handytools.app.ui.rememberTenzyPicker(10) { list ->
         if (list.size == 1 && LegacyVideo.sendIfOld(ctx, list[0], openRoute)) return@rememberLauncherForActivityResult
         if (list.isNotEmpty()) {
             loadVideo(list.first())

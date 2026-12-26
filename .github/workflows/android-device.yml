@@ -96,7 +96,7 @@ jobs:
           # missing". Proven green with the step in place — android-device.yml run 50503165880, "OK (55 tests)".
           CLASSES=com.handytools.app.ImageToolsDecodeOnDeviceTest,com.handytools.app.AnimateOnDeviceTest,com.handytools.app.StudioOnDeviceTest,com.handytools.app.AutorunsOnDeviceTest,com.handytools.app.FaceFunOnDeviceTest,com.handytools.app.TimeMachineOnDeviceTest,com.handytools.app.ModernVideoOnDeviceTest,com.handytools.app.LegacyVideoOnDeviceTest,com.handytools.app.ReclaimOnDeviceTest
           # 25 Dec: the moments and table checks join the usual set; a dispatch can name its own classes.
-          CLASSES="$CLASSES,com.handytools.app.MomentsOnDeviceTest,com.handytools.app.TablesOnDeviceTest"
+          CLASSES="$CLASSES,com.handytools.app.MomentsOnDeviceTest,com.handytools.app.TablesOnDeviceTest,com.handytools.app.MediaGridOnDeviceTest"
           if [ -n "${{ github.event.inputs.classes }}" ]; then CLASSES="${{ github.event.inputs.classes }}"; fi
           # The parity branch runs the ported tools' output checks only.
           if [ "${{ github.ref_name }}" = "android-parity" ]; then CLASSES=com.handytools.app.ParityOnDeviceTest,com.handytools.app.ParityScreensTest; fi
