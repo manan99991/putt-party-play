@@ -1,60 +1,60 @@
-Test Case '-[HandyToolsTests.EngineTests testTextToolsFixSummarizeActionsStats]' passed (0.021 seconds).
-Test Case '-[HandyToolsTests.EngineTests testThinkBoxDecidesJudgesAndRemembers]' started.
-Test Case '-[HandyToolsTests.EngineTests testThinkBoxDecidesJudgesAndRemembers]' passed (0.011 seconds).
-Test Case '-[HandyToolsTests.EngineTests testThinkBoxReadsWorriesAsWorriesNotTasks]' started.
-Test Case '-[HandyToolsTests.EngineTests testThinkBoxReadsWorriesAsWorriesNotTasks]' passed (0.013 seconds).
-Test Case '-[HandyToolsTests.EngineTests testThinkStepsAreRealActions]' started.
-Test Case '-[HandyToolsTests.EngineTests testThinkStepsAreRealActions]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.EngineTests testTranscriptionCoversTheWholeRecording]' started.
-Test Case '-[HandyToolsTests.EngineTests testTranscriptionCoversTheWholeRecording]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.EngineTests testTranscriptionProgressIsHonest]' started.
-Test Case '-[HandyToolsTests.EngineTests testTranscriptionProgressIsHonest]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.EngineTests testTranscriptionStitchKeepsEveryWindow]' started.
-Test Case '-[HandyToolsTests.EngineTests testTranscriptionStitchKeepsEveryWindow]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.EngineTests testTranscriptTidyRemovesFillersAndBuildsParagraphs]' started.
-Test Case '-[HandyToolsTests.EngineTests testTranscriptTidyRemovesFillersAndBuildsParagraphs]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.EngineTests testTripTrackerAccumulatesAndFiltersNoise]' started.
-Test Case '-[HandyToolsTests.EngineTests testTripTrackerAccumulatesAndFiltersNoise]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.EngineTests testTroyOunceForPreciousMetals]' started.
-Test Case '-[HandyToolsTests.EngineTests testTroyOunceForPreciousMetals]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.EngineTests testUnitPriceComparesAcrossDifferentUnits]' started.
-Test Case '-[HandyToolsTests.EngineTests testUnitPriceComparesAcrossDifferentUnits]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.EngineTests testUntanglePlanBecomesAPictureToShare]' started.
-Test Case '-[HandyToolsTests.EngineTests testUntanglePlanBecomesAPictureToShare]' passed (0.103 seconds).
-Test Case '-[HandyToolsTests.EngineTests testUntanglePlansAroundHowYouFeel]' started.
-Test Case '-[HandyToolsTests.EngineTests testUntanglePlansAroundHowYouFeel]' passed (0.037 seconds).
-Test Case '-[HandyToolsTests.EngineTests testVaultCryptoRoundTripsAndRejectsTampering]' started.
-Test Case '-[HandyToolsTests.EngineTests testVaultCryptoRoundTripsAndRejectsTampering]' passed (0.005 seconds).
-Test Case '-[HandyToolsTests.EngineTests testVideoEngineTrimsConvertsMutesAndMakesGIF]' started.
-Test Case '-[HandyToolsTests.EngineTests testVideoEngineTrimsConvertsMutesAndMakesGIF]' passed (0.392 seconds).
-Test Case '-[HandyToolsTests.EngineTests testVideoFormatFillAndFit]' started.
-Test Case '-[HandyToolsTests.EngineTests testVideoFormatFillAndFit]' passed (0.005 seconds).
-Test Case '-[HandyToolsTests.EngineTests testVideoRecorderMakesARealMovieWithSound]' started.
-Test Case '-[HandyToolsTests.EngineTests testVideoRecorderMakesARealMovieWithSound]' passed (3.870 seconds).
-Test Case '-[HandyToolsTests.EngineTests testVideoReframeMakesExactPlatformSizes]' started.
-Test Case '-[HandyToolsTests.EngineTests testVideoReframeMakesExactPlatformSizes]' passed (0.513 seconds).
-Test Case '-[HandyToolsTests.EngineTests testVideoScenesAndFilmingCoach]' started.
-Test Case '-[HandyToolsTests.EngineTests testVideoScenesAndFilmingCoach]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.EngineTests testWarrantyCountdown]' started.
-Test Case '-[HandyToolsTests.EngineTests testWarrantyCountdown]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.EngineTests testWarrantyNudgeComesWhenYouChose]' started.
-Test Case '-[HandyToolsTests.EngineTests testWarrantyNudgeComesWhenYouChose]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.EngineTests testWeatherWearSaysWhatToWear]' started.
-Test Case '-[HandyToolsTests.EngineTests testWeatherWearSaysWhatToWear]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.EngineTests testWifiPayloadRoundTripsThroughParser]' started.
-Test Case '-[HandyToolsTests.EngineTests testWifiPayloadRoundTripsThroughParser]' passed (0.004 seconds).
-Test Case '-[HandyToolsTests.EngineTests testZipMakerBuildsArchiveTheUnzipReaderOpens]' started.
-Test Case '-[HandyToolsTests.EngineTests testZipMakerBuildsArchiveTheUnzipReaderOpens]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.EngineTests testZipPhotosGetSmallerAndLoseTheirLocation]' started.
-Test Case '-[HandyToolsTests.EngineTests testZipPhotosGetSmallerAndLoseTheirLocation]' passed (0.068 seconds).
-Test Case '-[HandyToolsTests.EntryPointTests testEveryToolIdOpensFromOutside]' started.
-Test Case '-[HandyToolsTests.EntryPointTests testEveryToolIdOpensFromOutside]' passed (0.851 seconds).
-Test Case '-[HandyToolsTests.EntryPointTests testEveryToolTakesEveryKindOfFileItIsOfferedFor]' started.
-2026-12-25 20:13:12.708610-0600 HandyTools[53356:2617101] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
-2026-12-25 20:13:12.708729-0600 HandyTools[53356:2617101] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
-2026-12-25 20:13:22.246489-0600 HandyTools[53356:2618287] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
-2026-12-25 20:13:22.246585-0600 HandyTools[53356:2618287] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
-2026-12-25 20:14:38.561536-0600 HandyTools[53356:2602170] -canOpenURL: failed for URL: "tiktok://" - error: "The operation couldn’t be completed. (OSStatus error -10814.)"
-2026-12-25 20:14:38.562498-0600 HandyTools[53356:2602170] -canOpenURL: failed for URL: "snssdk1233://" - error: "The operation couldn’t be completed. (OSStatus error -10814.)"
-2026-12-25 20:14:39.437677-0600 HandyTools[53356:2602170] -canOpenURL: failed for URL: "tiktok://" - error: "The operation couldn’t be completed. (OSStatus error -10814.)"
-2026-12-25 20:14:39.438081-0600 HandyTools[53356:2602170] -canOpenURL: failed for URL: "snssdk1233://" - error: "The operation couldn’t be completed. (OSStatus error -10814.)"
+Test Case '-[HandyToolsTests.HomePicksTests testFirstVisitShowsTheTwelveStarters]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.HomePicksTests testOneUseIsNotEnoughToMoveIn]' started.
+Test Case '-[HandyToolsTests.HomePicksTests testOneUseIsNotEnoughToMoveIn]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.HomeShelvesTests testBusinessTabOnlyWhenOnAndEveryJobIsReal]' started.
+Test Case '-[HandyToolsTests.HomeShelvesTests testBusinessTabOnlyWhenOnAndEveryJobIsReal]' passed (0.132 seconds).
+Test Case '-[HandyToolsTests.HomeShelvesTests testEveryReadyMadeFlowSitsUnderOneSection]' started.
+Test Case '-[HandyToolsTests.HomeShelvesTests testEveryReadyMadeFlowSitsUnderOneSection]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.HomeShelvesTests testEveryShelfToolExists]' started.
+Test Case '-[HandyToolsTests.HomeShelvesTests testEveryShelfToolExists]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.HomeShelvesTests testEveryTabFitsWithoutScrolling]' started.
+Test Case '-[HandyToolsTests.HomeShelvesTests testEveryTabFitsWithoutScrolling]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.HomeShelvesTests testEveryTabNameFitsOneLine]' started.
+Test Case '-[HandyToolsTests.HomeShelvesTests testEveryTabNameFitsOneLine]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.HomeShelvesTests testEveryTileHasAJobNameThatFitsTwoLines]' started.
+Test Case '-[HandyToolsTests.HomeShelvesTests testEveryTileHasAJobNameThatFitsTwoLines]' passed (0.005 seconds).
+Test Case '-[HandyToolsTests.HomeShelvesTests testEveryToolHasItsOwnTileInATab]' started.
+Test Case '-[HandyToolsTests.HomeShelvesTests testEveryToolHasItsOwnTileInATab]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.HomeShelvesTests testFlashlightAndContactsHaveTiles]' started.
+Test Case '-[HandyToolsTests.HomeShelvesTests testFlashlightAndContactsHaveTiles]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.HomeShelvesTests testNoToolSitsOnTwoShelves]' started.
+Test Case '-[HandyToolsTests.HomeShelvesTests testNoToolSitsOnTwoShelves]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.HomeShelvesTests testWelcomeChoicesOpenARealTab]' started.
+Test Case '-[HandyToolsTests.HomeShelvesTests testWelcomeChoicesOpenARealTab]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.HomeStartersTests testEveryStarterIsARealTool]' started.
+Test Case '-[HandyToolsTests.HomeStartersTests testEveryStarterIsARealTool]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.HomeStartersTests testRecentlyUsedNewestFirstNoRepeats]' started.
+Test Case '-[HandyToolsTests.HomeStartersTests testRecentlyUsedNewestFirstNoRepeats]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.HomeStartersTests testSameAllDay]' started.
+Test Case '-[HandyToolsTests.HomeStartersTests testSameAllDay]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.HomeStartersTests testSkipsWhatIsAlreadyShownAndUnknownTools]' started.
+Test Case '-[HandyToolsTests.HomeStartersTests testSkipsWhatIsAlreadyShownAndUnknownTools]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.HomeStartersTests testThreeDifferentEachDay]' started.
+Test Case '-[HandyToolsTests.HomeStartersTests testThreeDifferentEachDay]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.HorizonSignTests testFiveDegreesEachWayComesOutLevel]' started.
+Test Case '-[HandyToolsTests.HorizonSignTests testFiveDegreesEachWayComesOutLevel]' passed (0.125 seconds).
+Test Case '-[HandyToolsTests.HowToVideosTests testAllThreeFilmsShipAndPlay]' started.
+Test Case '-[HandyToolsTests.HowToVideosTests testAllThreeFilmsShipAndPlay]' passed (0.007 seconds).
+Test Case '-[HandyToolsTests.HowToVideosTests testEachLineIsShort]' started.
+Test Case '-[HandyToolsTests.HowToVideosTests testEachLineIsShort]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.IdentifyRealTests testALivingRoomWithABigTVIsCalledATV]' started.
+Test Case '-[HandyToolsTests.IdentifyRealTests testALivingRoomWithABigTVIsCalledATV]' skipped (0.020 seconds).
+Test Case '-[HandyToolsTests.IdentifyRealTests testDoesTheClassifierWorkOnThisMachine]' started.
+Test Case '-[HandyToolsTests.IdentifyRealTests testDoesTheClassifierWorkOnThisMachine]' passed (0.005 seconds).
+Test Case '-[HandyToolsTests.IdentifyRealTests testTheTVIsFoundByItsShape]' started.
+Test Case '-[HandyToolsTests.IdentifyRealTests testTheTVIsFoundByItsShape]' skipped (0.001 seconds).
+Test Case '-[HandyToolsTests.IdentifyRealTests testWhatEachViewOfTheLivingRoomIsCalled]' started.
+Test Case '-[HandyToolsTests.IdentifyRealTests testWhatEachViewOfTheLivingRoomIsCalled]' skipped (0.001 seconds).
+Test Case '-[HandyToolsTests.IdentifyRealTests testWhatTheClassifierCanNameForATV]' started.
+Test Case '-[HandyToolsTests.IdentifyRealTests testWhatTheClassifierCanNameForATV]' passed (0.016 seconds).
+Test Case '-[HandyToolsTests.InputIntakeMatrixTests testEveryToolIngestsTextAndProducesAResult]' started.
+Test Case '-[HandyToolsTests.InputIntakeMatrixTests testEveryToolIngestsTextAndProducesAResult]' passed (0.029 seconds).
+Test Case '-[HandyToolsTests.InputIntakeMatrixTests testImageExposingToolsIngestViaOCRThenProduceAResult]' started.
+Test Case '-[HandyToolsTests.InputIntakeMatrixTests testImageExposingToolsIngestViaOCRThenProduceAResult]' passed (4.383 seconds).
+Test Case '-[HandyToolsTests.InputIntakeMatrixTests testPasteControlIngestsBothTextAndImage]' started.
+Test Case '-[HandyToolsTests.InputIntakeMatrixTests testPasteControlIngestsBothTextAndImage]' passed (0.097 seconds).
+Test Case '-[HandyToolsTests.InputKitTests testScamCheckTakesScreenshotsAndPhotosNotSpeechOrLocation]' started.
+Test Case '-[HandyToolsTests.InputKitTests testScamCheckTakesScreenshotsAndPhotosNotSpeechOrLocation]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.InputTests testAContactBecomesLinesTheTextStepsCanRead]' started.
+Test Case '-[HandyToolsTests.InputTests testAContactBecomesLinesTheTextStepsCanRead]' passed (0.011 seconds).
+Test Case '-[HandyToolsTests.InputTests testAPdfGivesItsWordsAndItsPages]' started.
