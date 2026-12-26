@@ -1,0 +1,162 @@
+name: iPhone bug hunt
+# The automatic bug hunt (25 Dec, Manan: find whole classes of bugs before he does). Nightly (dispatched by main's
+# bughunt-nightly.yml) and on demand. Four sweeps on a GitHub Mac (never the Mac mini until Manan says so):
+#   1 file matrix  — every corpus file through every way a file comes in, and the page it opens
+#   2 requests     — the 1,243-request Ask set + Manan's own through Home's list and Describe it
+#   3 crawl        — every screen before/after mic, keyboard, search, Share sheet, background, turning; again dark + biggest text
+#   4 monkey       — random taps per tool; crash or a >2 s freeze
+# Out: bughunt-ios.log on ci-logs (the short list) + an artifact with the screenshots. Findings never block a release here.
+on:
+  push:
+    branches: [tenzy-bughunt-ios]
+    paths: [".github/workflows/bughunt-ios.yml", ".github/tools/bughunt/**", ".github/bughunt-ios.trigger"]
+  workflow_dispatch:
+    inputs:
+      monkey_secs: { description: "random-tap seconds per tool", default: "45" }
+      runner: { description: "mac = the Mac mini (only when no release work is queued); empty = GitHub Macs", default: "" }
+      sweeps: { description: "files,requests,audit,crawl,monkey", default: "files,requests,audit,crawl,monkey" }
+permissions: { contents: write }
+concurrency: { group: bughunt-ios, cancel-in-progress: true }
+env:
+  SWEEPS: ${{ inputs.sweeps || 'files,requests,audit,crawl,monkey' }}
+  MONKEY_SECS: ${{ inputs.monkey_secs || '45' }}
+jobs:
+  corpus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: ".github" }
+      - name: Tools to make the files
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg p7zip-full libreoffice-writer libreoffice-calc fonts-noto-cjk fonts-noto-core >/dev/null
+          pip install -q pillow pillow-heif tifffile numpy python-pptx pyarrow
+      - name: Make the corpus
+        run: |
+          timeout 900 python3 .github/tools/bughunt/make-corpus.py corpus --huge-mb 600
+          echo "CORPUS| files done $(date +%T)"
+          mkdir -p corpus-real; timeout 900 python3 -u .github/tools/bughunt/fetch-real.py corpus-real 10 || true; mkdir -p corpus-real; mv corpus-real corpus/real
+          timeout 900 python3 .github/fetch-real-photos.py corpus/realset 12 || true
+          python3 .github/tools/bughunt/make-speech.py corpus/realset corpus || true
+          python3 .github/tools/bughunt/make-menus.py corpus || true
+          python3 .github/tools/bughunt/make-library.py corpus || true
+      - uses: actions/upload-artifact@v4
+        with: { name: bughunt-corpus, path: corpus, retention-days: 3 }
+
+  build:
+    runs-on: ${{ inputs.runner == 'mac' && fromJSON('["self-hosted","tenzy-mac"]') || 'xcode-27' }}
+    timeout-minutes: 120
+    defaults: { run: { working-directory: ios } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          DEV="$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer"; echo "DEVELOPER_DIR=$DEV" >> "$GITHUB_ENV"; DEVELOPER_DIR="$DEV" xcodebuild -version
+      - run: xcodebuild -downloadComponent MetalToolchain || true
+      - name: Generate + resolve
+        run: bash "$GITHUB_WORKSPACE/.github/tools/xcodegen.sh" generate && xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj -scheme HandyTools -derivedDataPath DD
+      - name: Build the app + tests once
+        timeout-minutes: 90
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing -project HandyTools.xcodeproj -scheme HandyTools -destination 'generic/platform=iOS Simulator' -derivedDataPath DD \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO ARCHS=arm64 COMPILER_INDEX_STORE_ENABLE=NO CLANG_ENABLE_CODE_COVERAGE=NO GCC_GENERATE_DEBUGGING_SYMBOLS=NO -enableCodeCoverage NO -skipPackagePluginValidation -skipMacroValidation \
+            2>&1 | tee build.log | grep -E "\.swift:[0-9]+:[0-9]*:? error:|\*\* .*(SUCCEEDED|FAILED)" || true
+          grep -E "\.swift:[0-9]+:[0-9]*:? error:" build.log | sed 's#/Users/runner/work/[^/]*/[^/]*/##' | sort -u | head -20 | sed 's/^/::error::/' || true
+          grep -q "TEST BUILD SUCCEEDED" build.log
+      - run: tar -C DD/Build -czf testbuild.tgz Products
+      - uses: actions/upload-artifact@v4
+        with: { name: bughunt-build, path: ios/testbuild.tgz, retention-days: 1, compression-level: 0 }
+      - name: Publish compile errors
+        if: failure()
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: grep -hE "error:" build.log | sort -u | head -100 > errs.txt; bash ../.github/publish-small.sh bughunt-ios-compile errs.txt || true
+
+  hunt:
+    needs: [corpus, build]
+    runs-on: ${{ inputs.runner == 'mac' && fromJSON('["self-hosted","tenzy-mac"]') || 'xcode-27' }}
+    timeout-minutes: 340
+    defaults: { run: { working-directory: ios } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - run: echo "DEVELOPER_DIR=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@v4
+        with: { name: bughunt-build, path: ios }
+      - uses: actions/download-artifact@v4
+        with: { name: bughunt-corpus, path: ios/corpus }
+      - name: Unpack + boot a clean simulated iPhone (ours only)
+        run: |
+          mkdir -p DD/Build && tar -C DD/Build -xzf testbuild.tgz && rm testbuild.tgz
+          UDID=$(xcrun simctl list devices available -j | python3 -c '
+          import json,sys
+          d=json.load(sys.stdin)["devices"]
+          c=[x for k,v in d.items() if "iOS" in k for x in v if x["name"].startswith("iPhone")]
+          c.sort(key=lambda x:(not x["name"].startswith("iPhone 17 Pro"), not x["name"].startswith("iPhone 16 Pro"), x["name"])); print(" ".join(x["udid"] for x in c))')
+          for u in $UDID; do bash "$GITHUB_WORKSPACE/.github/tools/ours.sh" "$u" && { SIM=$u; break; }; done
+          [ -n "$SIM" ] || { echo "no simulated iPhone of ours"; exit 1; }
+          echo "SIM_UDID=$SIM" >> "$GITHUB_ENV"
+          xcrun simctl erase "$SIM" || true; defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false || true
+          xcrun simctl boot "$SIM" || true; xcrun simctl bootstatus "$SIM" -b
+          for p in camera microphone photos location contacts speech-recognition; do xcrun simctl privacy "$SIM" grant $p com.tenzy.toolkit 2>/dev/null || true; done
+          echo "XCTESTRUN=$(ls $PWD/DD/Build/Products/*.xctestrun | head -1)" >> "$GITHUB_ENV"
+      - name: 1+2 Files, requests, real-photo answers
+        if: contains(env.SWEEPS, 'files') || contains(env.SWEEPS, 'requests')
+        timeout-minutes: 150
+        run: |
+          set +e
+          ls corpus/library >/dev/null 2>&1 && xcrun simctl addmedia "$SIM_UDID" corpus/library/* && echo "library filled: $(ls corpus/library | wc -l) items"
+          ONLY=""; case "$SWEEPS" in *files*) ONLY="$ONLY -only-testing:HandyToolsTests/BugHuntTests/testEveryCorpusFileOpensHonestly -only-testing:HandyToolsTests/BugHuntVaultTests/testEveryCorpusFileOpensFromTheVault";; esac
+          case "$SWEEPS" in *audit*) for t in BugHuntTests/testRealPhotosGetTheRightAnswer BugHuntTests/testMeetingNotesHearsEveryFormat BugHuntTests/testMenusInEveryLanguage RealPhotoAccuracyTests BugHuntOutputTests; do ONLY="$ONLY -only-testing:HandyToolsTests/$t"; done;; esac
+          case "$SWEEPS" in *requests*) ONLY="$ONLY -only-testing:HandyToolsTests/BugHuntTests/testEveryRequestFindsOnlyRelevantTools";; esac
+          TEST_RUNNER_BUGHUNT=1 TEST_RUNNER_BUGHUNT_CORPUS="$PWD/corpus" TEST_RUNNER_BUGHUNT_REAL="$PWD/corpus/real" TEST_RUNNER_REAL_PHOTOS="$PWD/corpus/realset" TEST_RUNNER_BUGHUNT_SHOTS="$PWD/shots" xcodebuild test-without-building -xctestrun "$XCTESTRUN" -destination "id=$SIM_UDID" $ONLY 2>&1 | tee unit.log | grep -aE "BUGHUNT\|SUM|Executed|error: -" | tail -20
+          { echo "run $GITHUB_RUN_ID"; grep -aoE "BUGHUNT\|.*" unit.log; } > part.log; GITHUB_TOKEN="${{ secrets.GITHUB_TOKEN }}" bash ../.github/publish-small.sh bughunt-ios-files part.log || true
+          exit 0
+      - name: 3 Crawl (light, normal text)
+        if: contains(env.SWEEPS, 'crawl')
+        timeout-minutes: 90
+        run: |
+          set +e
+          TEST_RUNNER_BUGHUNT=1 TEST_RUNNER_BUGHUNT_PASS=light TEST_RUNNER_BUGHUNT_SHOTS="$PWD/shots" xcodebuild test-without-building -xctestrun "$XCTESTRUN" -destination "id=$SIM_UDID" \
+            $(for i in 01 02 03 04 05 06 07 08 09 10; do printf -- "-only-testing:HandyToolsUITests/BugHuntUITests/testCrawl%s " $i; done) 2>&1 | tee crawl-light.log | grep -aE "BUGHUNT\|FAIL|Executed" | tail -40
+          { echo "run $GITHUB_RUN_ID"; grep -aoE "BUGHUNT\|.*" crawl-light.log; } > part.log; GITHUB_TOKEN="${{ secrets.GITHUB_TOKEN }}" bash ../.github/publish-small.sh bughunt-ios-crawl-light part.log || true
+          exit 0
+      - name: 3 Crawl again (dark, biggest text)
+        if: contains(env.SWEEPS, 'crawl')
+        timeout-minutes: 90
+        run: |
+          set +e
+          xcrun simctl ui "$SIM_UDID" appearance dark; xcrun simctl ui "$SIM_UDID" content_size accessibility-extra-extra-extra-large
+          TEST_RUNNER_BUGHUNT=1 TEST_RUNNER_BUGHUNT_PASS=dark-bigtext TEST_RUNNER_BUGHUNT_SHOTS="$PWD/shots" xcodebuild test-without-building -xctestrun "$XCTESTRUN" -destination "id=$SIM_UDID" \
+            $(for i in 01 02 03 04 05 06 07 08 09 10; do printf -- "-only-testing:HandyToolsUITests/BugHuntUITests/testCrawl%s " $i; done) 2>&1 | tee crawl-dark.log | grep -aE "BUGHUNT\|FAIL|Executed" | tail -40
+          xcrun simctl ui "$SIM_UDID" appearance light; xcrun simctl ui "$SIM_UDID" content_size large
+          { echo "run $GITHUB_RUN_ID"; grep -aoE "BUGHUNT\|.*" crawl-dark.log; } > part.log; GITHUB_TOKEN="${{ secrets.GITHUB_TOKEN }}" bash ../.github/publish-small.sh bughunt-ios-crawl-dark part.log || true
+          exit 0
+      - name: 4 Monkey
+        if: contains(env.SWEEPS, 'monkey')
+        timeout-minutes: 100
+        run: |
+          set +e
+          TEST_RUNNER_BUGHUNT=1 TEST_RUNNER_BUGHUNT_MONKEY_SECS="$MONKEY_SECS" TEST_RUNNER_BUGHUNT_SHOTS="$PWD/shots" xcodebuild test-without-building -xctestrun "$XCTESTRUN" -destination "id=$SIM_UDID" \
+            $(for i in 01 02 03 04 05 06 07 08 09; do printf -- "-only-testing:HandyToolsUITests/BugHuntUITests/testMonkey%s " $i; done) 2>&1 | tee monkey.log | grep -aE "BUGHUNT\|(FAIL|MONKEY)|Executed" | tail -40
+          ls ~/Library/Logs/DiagnosticReports 2>/dev/null | grep -i HandyTools | sed 's/^/BUGHUNT|FAIL|crash-report|simulator|/' >> monkey.log
+          { echo "run $GITHUB_RUN_ID"; grep -aoE "BUGHUNT\|.*" monkey.log; } > part.log; GITHUB_TOKEN="${{ secrets.GITHUB_TOKEN }}" bash ../.github/publish-small.sh bughunt-ios-monkey part.log || true
+          exit 0
+      - name: The short list
+        if: always()
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          python3 ../.github/tools/bughunt/report.py bughunt-ios.md unit.log crawl-light.log crawl-dark.log monkey.log
+          { echo "commit $GITHUB_SHA run $GITHUB_RUN_ID"; cat bughunt-ios.md; echo; echo "## every file"; grep -ahoE "BUGHUNT\|FILE\|.*" unit.log | sort -u; echo "## every real photo"; grep -ahoE "BUGHUNT\|AUDIT\|.*" unit.log | sort -u; } > bughunt-ios.log
+          cat bughunt-ios.md >> "$GITHUB_STEP_SUMMARY"
+          bash ../.github/publish-small.sh bughunt-ios bughunt-ios.log || true
+          bash ../.github/publish-small.sh bughunt-ios-json bughunt-ios.json || true
+          if [ -d shots ]; then perl -e 'alarm 600; exec @ARGV' bash ../.github/publish-log.sh bughunt-ios-shots "$PWD/shots" || true; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bughunt-ios-findings
+          retention-days: 14
+          path: |
+            ios/bughunt-ios.*
+            ios/shots
+            ios/*.log
