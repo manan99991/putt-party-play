@@ -57424,5 +57424,15 @@
 "tablets": {"de": "Tabletten", "es": "comprimidos", "fr": "comprimés", "hi": "गोलियां", "it": "compresse", "ja": "錠", "pt": "comprimidos", "zh": "片"},
 "then %@": {"de": "dann %@", "es": "luego %@", "fr": "puis %@", "hi": "फिर %@", "it": "poi %@", "ja": "その後 %@", "pt": "depois %@", "zh": "然后 %@"},
 "then %d days off": {"de": "dann %d Tage Pause", "es": "luego %d días sin", "fr": "puis %d jours de pause", "hi": "फिर %d दिन नहीं", "it": "poi %d giorni di pausa", "ja": "その後%d日休み", "pt": "depois %d dias de pausa", "zh": "然后停%d天"},
-"units": {"de": "Einheiten", "es": "unidades", "fr": "unités", "hi": "यूनिट", "it": "unità", "ja": "単位", "pt": "unidades", "zh": "单位"}
+"units": {"de": "Einheiten", "es": "unidades", "fr": "unités", "hi": "यूनिट", "it": "unità", "ja": "単位", "pt": "unidades", "zh": "单位"},
+"When you need it": {"es": "Cuando lo necesites", "fr": "Au besoin", "de": "Bei Bedarf", "it": "Al bisogno", "pt": "Quando precisar", "hi": "ज़रूरत पड़ने पर", "ja": "必要なとき", "zh": "需要时"},
+"None written down yet": {"es": "Nada anotado todavía", "fr": "Rien de noté pour l'instant", "de": "Noch nichts eingetragen", "it": "Ancora niente segnato", "pt": "Nada anotado ainda", "hi": "अभी कुछ नहीं लिखा", "ja": "まだ記録がありません", "zh": "还没有记录"},
+"%d today": {"es": "%d hoy", "fr": "%d aujourd'hui", "de": "%d heute", "it": "%d oggi", "pt": "%d hoje", "hi": "आज %d", "ja": "今日%d回", "zh": "今天%d次"},
+"I took one": {"es": "Tomé una", "fr": "J'en ai pris un", "de": "Eine genommen", "it": "Ne ho presa una", "pt": "Tomei uma", "hi": "मैंने एक ली", "ja": "飲みました", "zh": "我吃了一次"},
+"Last one": {"de": "Letzte", "es": "Última", "fr": "Dernière", "hi": "आखिरी", "it": "Ultima", "ja": "前回", "pt": "Última", "zh": "上次"},
+"Sooner or more than the label says. Ask your pharmacist if you're unsure.": {"de": "Früher oder öfter als auf dem Etikett. Frag im Zweifel deine Apotheke.", "es": "Antes o más de lo que dice la etiqueta. Pregunta a tu farmacéutico si dudas.", "fr": "Plus tôt ou plus que l'étiquette. Demandez à votre pharmacien en cas de doute.", "hi": "लेबल से जल्दी या ज़्यादा। संदेह हो तो फार्मासिस्ट से पूछें।", "it": "Prima o più di quanto dice l'etichetta. Chiedi al farmacista se hai dubbi.", "ja": "ラベルより早い、または多いです。不安なら薬剤師に相談してください。", "pt": "Antes ou mais do que diz o rótulo. Pergunte ao farmacêutico se tiver dúvida.", "zh": "比标签说的更早或更多。不确定请问药剂师。"},
+"just now": {"de": "gerade eben", "es": "ahora mismo", "fr": "à l'instant", "hi": "अभी", "it": "proprio ora", "ja": "たった今", "pt": "agora", "zh": "刚刚"},
+"%d min ago": {"de": "vor %d Min.", "es": "hace %d min", "fr": "il y a %d min", "hi": "%d मिनट पहले", "it": "%d min fa", "ja": "%d分前", "pt": "há %d min", "zh": "%d分钟前"},
+"%d h ago": {"de": "vor %d Std.", "es": "hace %d h", "fr": "il y a %d h", "hi": "%d घंटे पहले", "it": "%d h fa", "ja": "%d時間前", "pt": "há %d h", "zh": "%d小时前"},
+"%d days ago": {"de": "vor %d Tagen", "es": "hace %d días", "fr": "il y a %d jours", "hi": "%d दिन पहले", "it": "%d giorni fa", "ja": "%d日前", "pt": "há %d dias", "zh": "%d天前"}
 }

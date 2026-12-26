@@ -155,6 +155,28 @@ fun MedRemindersScreen() {
                 }
             }
         }
+        // "When I need it": no alerts; how long ago the last one was, and one tap to write the next down.
+        val needed = meds.filter { it.pattern == Pattern.AS_NEEDED && !it.paused }
+        if (needed.isNotEmpty()) {
+            Spacer(Modifier.size(12.dp))
+            Text(I18n.t("When you need it"), fontWeight = FontWeight.SemiBold, fontSize = 17.sp, color = MaterialTheme.colorScheme.onBackground)
+            needed.forEach { m ->
+                val last = MedStore.lastTaken(log, m)
+                val todayCount = log.count { it.medId == m.id && it.taken != null && MedLogic.startOfDay(it.taken) == MedLogic.startOfDay(now) }
+                val tooSoon = m.gapHours?.let { g -> last != null && now - last < g * 3_600_000L } == true || m.maxADay?.let { todayCount >= it } == true
+                Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(m.name, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground, maxLines = 1)
+                        Text(last?.let { I18n.t("Last one") + " " + agoText(now - it) + ", " + timeLabel(it, is24) } ?: I18n.t("None written down yet"), fontSize = 12.sp, color = Handy.palette.textSecondary)
+                        if (todayCount > 0) Text(I18n.t("%d today").replace("%d", "$todayCount"), fontSize = 12.sp, color = Handy.palette.textSecondary)
+                        if (tooSoon) Text(I18n.t("Sooner or more than the label says. Ask your pharmacist if you're unsure."), fontSize = 12.sp, color = Color(0xFFF59E0B))
+                    }
+                    HSecondaryButton("I took one", Modifier.width(132.dp).testTag("med-took")) {
+                        val t = System.currentTimeMillis(); MedStore.setTaken(ctx, m.id, t, true); reload(); HandyHaptics.success(ctx)
+                    }
+                }
+            }
+        }
         val (wTaken, wDue, _) = MedStore.week(meds, log)
         if (wDue > 0) Text(I18n.t("This week") + ": $wTaken / $wDue", fontSize = 13.sp, color = Handy.palette.textSecondary)
 
@@ -183,6 +205,11 @@ fun MedRemindersScreen() {
         Text(I18n.t("Android lets only alarm-clock apps ring at the exact minute, so an alert can arrive a few minutes after its time when the phone is resting."),
             fontSize = 12.sp, color = Handy.palette.textSecondary)
     }
+}
+
+private fun agoText(ms: Long): String {
+    val min = ms / 60_000
+    return when { min < 1 -> I18n.t("just now"); min < 60 -> I18n.t("%d min ago").replace("%d", "$min"); min < 48 * 60 -> I18n.t("%d h ago").replace("%d", "${min / 60}"); else -> I18n.t("%d days ago").replace("%d", "${min / 1440}") }
 }
 
 private fun timeLabel(at: Long, is24: Boolean): String {

@@ -121,6 +121,10 @@ jobs:
           adb exec-out run-as com.tenzy.toolkit tar -c -C files moments > "$RUNNER_TEMP/moments.tar" 2>/dev/null \
             && tar -x -C "$RUNNER_TEMP" -f "$RUNNER_TEMP/moments.tar" && rm -f "$RUNNER_TEMP/moments.tar" || echo "the moments couldn't be pulled"
           echo "moments pulled: $(ls "$RUNNER_TEMP/moments" 2>/dev/null | wc -l)"
+          # Medicine Reminders' screens (made-up medicines only), to look at.
+          adb exec-out run-as com.tenzy.toolkit tar -c -C files medshots > "$RUNNER_TEMP/medshots.tar" 2>/dev/null \
+            && tar -x -C "$RUNNER_TEMP" -f "$RUNNER_TEMP/medshots.tar" && rm -f "$RUNNER_TEMP/medshots.tar" || echo "the medicine screens couldn't be pulled"
+          echo "medicine screens pulled: $(ls "$RUNNER_TEMP/medshots" 2>/dev/null | wc -l)"
           adb logcat -d -v brief 2>/dev/null | grep -E "Animate" | head -40 || true
           echo "---- Media3 / app errors from the device log"
           adb logcat -d -v brief '*:E' 2>/dev/null | grep -E "Transformer|ExportException|media3|AndroidRuntime|com.tenzy" | head -60 || true
@@ -131,6 +135,12 @@ jobs:
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: |
           if [ -n "$(ls -A "$RUNNER_TEMP/animate" 2>/dev/null)" ]; then bash .github/publish-log.sh android-animate "$RUNNER_TEMP/animate" || true; fi
+
+      - name: Publish Medicine Reminders' screens (made-up medicines only)
+        if: always()
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          if [ -n "$(ls -A "$RUNNER_TEMP/medshots" 2>/dev/null)" ]; then bash .github/publish-log.sh android-medshots "$RUNNER_TEMP/medshots" || true; fi
 
       - name: Publish the best moments (made-up portraits only)
         if: always()
