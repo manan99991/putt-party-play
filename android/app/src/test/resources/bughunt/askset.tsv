@@ -1241,8 +1241,8 @@ custom	en	open	whatsapp shrinker on this video	@WhatsApp shrinker
 custom	en	open	dark photo booster	@Dark photo booster
 custom	en	held	expense row from this	@Expense row
 custom	en	open	bill buddy	@Bill buddy
-owner	en	open	I have a bunch of receipts, put them in a spreadsheet	smartruns|+expenseRow|+pullReceipt
-owner	en	open	scan my receipts	smartruns|scan|+expenseRow|+pullReceipt
-owner	en	open	track my expenses from receipt photos	smartruns|+expenseRow|+pullReceipt
-owner	en	open	receipts	smartruns|scan|+expenseRow|+pullReceipt
-owner	en	open	add my receipts to excel every day	smartruns|+expenseRow
+owner	en	open	I have a bunch of receipts, put them in a spreadsheet	warranty|datagrab|smartruns|+expenseRow|+pullReceipt|+addToList
+owner	en	open	scan my receipts	warranty|datagrab|smartruns|scan|+expenseRow|+pullReceipt|+addToList
+owner	en	open	track my expenses from receipt photos	warranty|datagrab|smartruns|+expenseRow|+pullReceipt|+addToList
+owner	en	open	receipts	warranty|datagrab|smartruns|scan|+expenseRow|+pullReceipt|+addToList
+owner	en	open	add my receipts to excel every day	warranty|datagrab|smartruns|+expenseRow|+addToList
