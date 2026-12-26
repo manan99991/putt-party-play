@@ -16,3 +16,4 @@ life: made by us from face-2.
 placed*: made by us (Android tests' located films, with a made-up place added in every spot a phone writes it).
 reel-*: made by us with ffmpeg from face-1/2/3 and harbour-cafe (Beat Reel and trailer tests): family has a dark start, a blurred
   second at 4.5 s and a cheer at 3 s; portrait is stored sideways with a rotation flag; wide60 is 60 fps; scene has no face.
+photo-scenery: made by us with Pillow (Photo Motion tests) — a depth scene: bright distant sky and hills, a near tree and rock in front, no faces.
