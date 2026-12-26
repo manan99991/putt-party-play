@@ -48,3 +48,4 @@ print("LAB| \(files.count) photos; person mistakes \(personWrong); kind mistakes
 exit(personWrong.isEmpty && kindWrong.count * 10 <= files.count ? 0 : 1)
 // run 1798246876
 // run 1798246962
+// run 1798247039

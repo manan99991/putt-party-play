@@ -13,12 +13,18 @@ jobs:
     runs-on: [self-hosted, tenzy-mac]
     timeout-minutes: 20
     steps:
+      - name: Undo a sparse checkout left from an earlier run
+        run: git -C "$GITHUB_WORKSPACE" sparse-checkout disable 2>/dev/null || true
       - uses: actions/checkout@v4
-        with: { fetch-depth: 1, sparse-checkout: "ios/HandyTools/Engines/IdentifyRules.swift\nios/HandyToolsTests/Fixtures/identify\n.github/wit-lab", sparse-checkout-cone-mode: false }
+        # A full checkout: a sparse one stays set in the mini's shared work folder and the next iOS job found no
+        # ios/project.yml (quick look 51874754141). Lesson iPhone 27.
+        with: { fetch-depth: 1 }
       - name: Build and run
         run: |
           set -o pipefail
           xcrun swiftc -O -module-cache-path "$RUNNER_TEMP/witcache" -o "$RUNNER_TEMP/witlab" ios/HandyTools/Engines/IdentifyRules.swift .github/wit-lab/main.swift
           "$RUNNER_TEMP/witlab" ios/HandyToolsTests/Fixtures/identify
       - if: always()
-        run: rm -rf "$RUNNER_TEMP/witlab" "$RUNNER_TEMP/witcache"
+        run: |
+          rm -rf "$RUNNER_TEMP/witlab" "$RUNNER_TEMP/witcache"
+          git sparse-checkout disable 2>/dev/null || true
