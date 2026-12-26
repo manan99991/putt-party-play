@@ -100,7 +100,7 @@ fun NetworkToolScreen() {
         val onWifi = caps?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true
         rows += "Connection" to when {
             onWifi -> "Wi-Fi"
-            caps?.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) == true -> "Mobile data"
+            caps?.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) == true -> com.handytools.app.I18n.t("Mobile data")
             else -> "Not connected"
         }
         @Suppress("DEPRECATION")
@@ -110,7 +110,7 @@ fun NetworkToolScreen() {
                 val rssi = wi.rssi
                 val bars = WifiManager.calculateSignalLevel(rssi, 5)
                 rows += "Signal" to "$rssi dBm  ($bars/4)"
-                if (wi.linkSpeed > 0) rows += "Link speed" to "${wi.linkSpeed} Mbps"
+                if (wi.linkSpeed > 0) rows += com.handytools.app.I18n.t("Link speed") to "${wi.linkSpeed} Mbps"
             }
             val dhcp = wifi.dhcpInfo
             if (dhcp != null) {
@@ -148,7 +148,7 @@ fun NetworkToolScreen() {
             }
             testing = false
             if (result != null) { mbps = result.first; latencyMs = result.second }
-            else speedError = "Couldn't reach the test server. Check your connection and try again."
+            else speedError = com.handytools.app.I18n.t("Couldn't reach the test server. Check your connection and try again.")
         }
     }
 
@@ -178,8 +178,8 @@ fun NetworkToolScreen() {
                                     // A real label instead of a flat "Device": your own phone, the router,
                                     // a hostname when the device publishes one, else just "Device".
                                     val name = when {
-                                        addr == myIpStr -> "This phone"
-                                        addr == gatewayStr -> "Router / gateway"
+                                        addr == myIpStr -> com.handytools.app.I18n.t("This phone")
+                                        addr == gatewayStr -> com.handytools.app.I18n.t("Router / gateway")
                                         host != addr && host.isNotBlank() -> host.substringBefore('.')
                                         else -> "Device"
                                     }
@@ -203,7 +203,7 @@ fun NetworkToolScreen() {
     PowerToolPage("network", tabs, tab, { tab = it }, tabIcons = tabIcons, accent = tabTints.getOrNull(tab)) {
         when (tab) {
             0 -> {
-                NoteText(com.handytools.app.I18n.t("Measures your real download speed and latency by pulling a test file from Cloudflare — the honest number your phone actually gets right now. Uses about 10 MB of data; everything else stays on your device."))
+                NoteText(com.handytools.app.I18n.t("The speed you really get right now. It downloads a test file from Cloudflare, about 10 MB."))
                 Spacer(Modifier.height(14.dp))
                 PreviewBox(minHeight = 160.dp) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -214,7 +214,7 @@ fun NetworkToolScreen() {
                                     Text(com.handytools.app.I18n.t("%.1f").format(mbps), fontSize = 52.sp, fontWeight = FontWeight.ExtraBold, color = HandyColors.Accent)
                                     Text(com.handytools.app.I18n.t(" Mbps"), fontSize = 20.sp, fontWeight = FontWeight.SemiBold, color = Handy.palette.textSecondary, modifier = Modifier.padding(bottom = 8.dp))
                                 }
-                                Text("download · ${latencyMs ?: 0} ms latency", style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
+                                Text(com.handytools.app.I18n.f("Download · answers in %@ ms", latencyMs ?: 0), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
                             }
                             speedError != null -> Text(speedError!!, style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary, modifier = Modifier.padding(horizontal = 20.dp))
                             else -> Text(com.handytools.app.I18n.t("Tap below to measure your real download speed."), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary, modifier = Modifier.padding(horizontal = 20.dp))
@@ -250,7 +250,7 @@ fun NetworkToolScreen() {
                 HPrimaryButton(if (scanning) "Scanning… $progress/254" else "Scan my network", enabled = !scanning) { scan() }
                 Spacer(Modifier.height(12.dp))
                 if (hosts.isNotEmpty()) {
-                    SectionLabel("${hosts.size} device${if (hosts.size == 1) "" else "s"} found")
+                    SectionLabel(com.handytools.app.I18n.f("Devices found: %@", hosts.size))
                     hosts.forEach { h ->
                         Column(Modifier.fillMaxWidth().padding(vertical = 7.dp)) {
                             Text(h.name, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onBackground)

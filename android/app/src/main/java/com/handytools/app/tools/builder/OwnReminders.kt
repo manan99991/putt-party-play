@@ -1,5 +1,6 @@
 package com.handytools.app.tools.builder
 
+import com.handytools.app.tools.SavedList
 import android.Manifest
 import android.app.AlarmManager
 import android.app.NotificationChannel
@@ -52,7 +53,7 @@ import java.util.UUID
  */
 object OwnReminders {
     data class Reminder(val id: String, val text: String, val once: Boolean, val onceAtMs: Long?, val schedule: Schedule,
-                        /** The page a tapped alert opens: the tool that set it. */ val route: String = "builder") {
+                        /** The page a tapped alert opens: the tool that set it. */ val route: String = "mystuff") {
         /** "Fri 27 Nov, 9:00 AM" for a one-off; "Weekdays at 7:30 AM" for a repeat. */
         fun label(uses24h: Boolean, zone: ZoneId = ZoneId.systemDefault()): String =
             if (once && onceAtMs != null) {
@@ -75,31 +76,43 @@ object OwnReminders {
         UUID.randomUUID().toString(), said.text, said.once, said.onceAt?.toInstant()?.toEpochMilli(),
         Schedule(said.hour, said.minute, said.days))
 
+    /** Sets it and hands it to [done], which shows it. When it isn't clear which day is meant, that's asked first, and nothing is set without an answer. */
+    fun set(ctx: Context, said: ReminderWords.Said, done: (Reminder) -> Unit) {
+        fun put(s: ReminderWords.Said) { val r = from(s); add(ctx, r); done(r) }
+        if (!said.unsure) return put(said)
+        fun on(t: java.time.ZonedDateTime) = put(said.copy(onceAt = t, unsure = false))
+        val names = said.maybe.map { it.format(DateTimeFormatter.ofPattern("EEEE d MMMM yyyy")) }; val now = java.time.ZonedDateTime.now()
+        android.app.AlertDialog.Builder(ctx).setTitle(com.handytools.app.I18n.t("Which day do you mean?")).setItems((names + com.handytools.app.I18n.t("Pick another day")).toTypedArray()) { _, i ->
+            said.maybe.getOrNull(i)?.let(::on) ?: android.app.DatePickerDialog(ctx, { _, y, m, d -> on(now.withYear(y).withDayOfMonth(1).withMonth(m + 1).withDayOfMonth(d).withHour(said.hour).withMinute(said.minute).withSecond(0).withNano(0)) }, now.year, now.monthValue - 1, now.dayOfMonth).apply { datePicker.minDate = System.currentTimeMillis() - 1000 }.show()
+        }.setNegativeButton(com.handytools.app.I18n.t("Cancel"), null).show()
+    }
+
     fun load(ctx: Context): List<Reminder> {
-        val raw = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, null) ?: return emptyList()
-        return runCatching {
-            val a = JSONArray(raw)
-            (0 until a.length()).map { i ->
-                val o = a.getJSONObject(i)
+        return SavedList.parse(ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, null), this::one)
+    }
+    private fun one(o: JSONObject): Reminder {
                 val days = o.optJSONArray("days")?.let { d -> (0 until d.length()).map { d.getInt(it) } } ?: emptyList()
-                Reminder(o.getString("id"), o.getString("text"), o.optBoolean("once"), if (o.has("at")) o.getLong("at") else null,
-                    Schedule(o.optInt("hour", 9), o.optInt("minute", 0), days), o.optString("route", "builder"))
-            }
-        }.getOrDefault(emptyList())
+                return Reminder(o.getString("id"), o.getString("text"), o.optBoolean("once"), if (o.has("at")) o.getLong("at") else null,
+                    Schedule(o.optInt("hour", 9), o.optInt("minute", 0), days), o.optString("route", "mystuff").let { if (it == "builder") "mystuff" else it })
     }
 
     private fun save(ctx: Context, all: List<Reminder>) {
         val a = JSONArray()
         all.forEach { r ->
-            a.put(JSONObject().apply {
-                put("id", r.id); put("text", r.text); put("once", r.once); r.onceAtMs?.let { put("at", it) }
-                put("hour", r.schedule.hour); put("minute", r.schedule.minute); put("days", JSONArray(r.schedule.days)); put("route", r.route)
-            })
+            a.put(json(r))
         }
-        ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY, a.toString()).apply()
+        val p = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        p.edit().putString(KEY, SavedList.keeping(p.getString(KEY, null), a, this::one).toString()).apply()
     }
 
     fun add(ctx: Context, r: Reminder) { save(ctx, (load(ctx) + r).takeLast(LIMIT)); sync(ctx) }
+    private fun json(r: Reminder) = JSONObject().apply {
+        put("id", r.id); put("text", r.text); put("once", r.once); r.onceAtMs?.let { put("at", it) }
+        put("hour", r.schedule.hour); put("minute", r.schedule.minute); put("days", JSONArray(r.schedule.days)); put("route", r.route)
+    }
+    /** Taken off by the person: it waits in Recently deleted like everything else. */
+    fun toBin(ctx: Context, r: Reminder) { com.handytools.app.tools.bin.AppBin.keep(ctx, "reminder", r.text, null, whole = json(r)); remove(ctx, r.id) }
+    fun putBack(ctx: Context, o: JSONObject) { val r = one(o); if (load(ctx).none { it.id == r.id }) { save(ctx, load(ctx) + r); sync(ctx) } }
     fun remove(ctx: Context, id: String) { save(ctx, load(ctx).filter { it.id != id }); sync(ctx) }
 
     /** Arm every reminder's next time; one-offs that have passed are dropped. */
@@ -124,7 +137,7 @@ object OwnReminders {
         val nm = ctx.getSystemService(NotificationManager::class.java) ?: return
         nm.createNotificationChannel(NotificationChannel(CHANNEL, I18n.t("Your reminders"), NotificationManager.IMPORTANCE_HIGH))
         val open = PendingIntent.getActivity(ctx, ("own-${r.id}").hashCode(),
-            // 30 Nov (Manan): a tapped alert opens the page that made it — Build, where this reminder lives — not Home.
+            // 30 Nov (Manan): a tapped alert opens the page that made it: My stuff, where this reminder lives, or the tool that set it.
             Intent(ctx, MainActivity::class.java).putExtra("route", r.route).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         val n = NotificationCompat.Builder(ctx, CHANNEL)
@@ -135,7 +148,7 @@ object OwnReminders {
             .setAutoCancel(true)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .build()
-        runCatching { nm.notify(("own-${r.id}").hashCode(), n) }
+        runCatching { com.handytools.app.tools.notice.Notices.send(ctx, com.handytools.app.tools.notice.Notices.Kind.REMINDERS, CHANNEL, ("own-${r.id}").hashCode(), n) }
     }
 }
 

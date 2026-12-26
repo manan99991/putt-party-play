@@ -20,7 +20,7 @@ object Synth {
 
     val styles = listOf(
         Style("upbeat", "Upbeat", "☀️", 118.0, 2, "vivid", "leak"),
-        Style("party", "Party", "🪩", 126.0, 2, "neon", "flare"),
+        Style("party", "Party", "🎉", 126.0, 2, "neon", "flare"),
         Style("chill", "Chill", "🌙", 88.0, 4, "dream", "glow"),
         Style("epic", "Epic", "⚡️", 96.0, 4, "cinema", "vignette"),
     )

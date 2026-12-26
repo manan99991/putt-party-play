@@ -67,7 +67,7 @@ import kotlinx.coroutines.withContext
 import java.io.File
 
 private fun t(s: String) = I18n.t(s)
-private val Danger = Color(0xFFE53935)
+private val Danger get() = com.handytools.app.ui.HandyColors.Danger
 private val Ok = Color(0xFF34B37E)
 
 /** Kept for older callers: the lock's strength words and the plain lock/unlock. */
@@ -111,7 +111,8 @@ fun PdfProtectScreen() {
     var src by remember { mutableStateOf<File?>(null) }
     var name by remember { mutableStateOf("Document") }
     var locked by remember { mutableStateOf(false) }
-    var useMark by remember { mutableStateOf(true) }
+    // Off until it's wanted: someone who only came for a password sent out a contract stamped CONFIDENTIAL.
+    var useMark by remember { mutableStateOf(false) }
     var useLock by remember { mutableStateOf(true) }
     var prot by remember { mutableStateOf(PdfSecureRules.Protection(watermark = t("CONFIDENTIAL"))) }
     var pw by remember { mutableStateOf("") }
@@ -125,6 +126,19 @@ fun PdfProtectScreen() {
     var note by remember { mutableStateOf<String?>(null) }
     var working by remember { mutableStateOf(false) }
     var progress by remember { mutableStateOf(0 to 0) }
+    // 24 Dec: more PDFs done the same way, each read back on its own.
+    var extras by remember { mutableStateOf<List<Pair<String, File>>>(emptyList()) }
+    var moreDone by remember { mutableStateOf<List<File>>(emptyList()) }
+    val more = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenMultipleDocuments()) { uris ->
+        scope.launch {
+            val bad = mutableListOf<String>()
+            for (u in uris) {
+                val n = PdfCore.name(ctx, u); val f = withContext(Dispatchers.IO) { PdfCore.copy(ctx, u) }
+                if (f != null && !withContext(Dispatchers.IO) { PdfSecure.isLocked(ctx, f) }) extras = extras + (n to f) else bad += n
+            }
+            note = if (bad.isEmpty()) null else I18n.f("Couldn't open %@.", bad.joinToString(", "))
+        }
+    }
     val current = PdfSecureRules.current(prot, useMark, useLock, pw)
 
     // The live preview follows every change, a moment after the last one.
@@ -135,7 +149,7 @@ fun PdfProtectScreen() {
         livePreview = withContext(Dispatchers.IO) { PdfSecure.preview(ctx, s, current.copy(burnIn = false), 700) }
     }
 
-    fun reset() { src = null; result = null; resultPreview = null; check = null; pw = ""; pw2 = ""; made = null; note = null; livePreview = null }
+    fun reset() { extras = emptyList(); moreDone = emptyList(); src = null; result = null; resultPreview = null; check = null; pw = ""; pw2 = ""; made = null; note = null; livePreview = null }
 
     PowerToolPage("pdfprotect", compactHeader = src != null) {
         val r = result; val s = src
@@ -158,6 +172,11 @@ fun PdfProtectScreen() {
                         }
                     }
                 }
+                if (moreDone.isNotEmpty()) {
+                    Text("✓ " + I18n.f("%d PDFs protected, each one opened again to check.", moreDone.size + 1), Modifier.testTag("protect-many-done"), fontSize = 13.sp, color = HandyColors.Accent)
+                    HSecondaryButton("Share all", Modifier.fillMaxWidth().testTag("protect-share-all")) { Share.files(ctx, listOf(r) + moreDone, "application/pdf") }
+                }
+                note?.let { Text(t(it), fontSize = 13.sp, color = Danger) }
                 ResultCard(r, "application/pdf", resultPreview,
                     if (a == null) t("The lock is off. Anyone can open this copy.") else t("Protected — checked on the saved file below.")) { reset() }
                 if (a != null && a.openPassword.isNotEmpty()) {
@@ -166,7 +185,7 @@ fun PdfProtectScreen() {
                         fontSize = 12.sp, color = Handy.palette.textSecondary)
                 }
             }
-            s == null -> PdfPicker("Choose a PDF to watermark, lock with a password, block printing and copying — all at once — or unlock.") { uri ->
+            s == null -> PdfPicker("Choose a PDF to watermark, lock with a password, block printing and copying — all at once — or unlock.", unlocks = false) { uri ->
                 scope.launch {
                     val f = withContext(Dispatchers.IO) { PdfCore.copy(ctx, uri) }
                     if (f == null) { note = t("Couldn't open that PDF."); return@launch }
@@ -196,17 +215,17 @@ fun PdfProtectScreen() {
                                 OutlinedTextField(prot.watermark, { prot = prot.copy(watermark = it) }, Modifier.fillMaxWidth().testTag("protect-mark-text"), singleLine = true,
                                     label = { Text(t("Watermark words")) })
                                 ChipRow { PdfSecureRules.quickWords.forEach { w -> HChip(w, prot.watermark == t(w)) { prot = prot.copy(watermark = t(w)) } } }
-                                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                    PdfSecureRules.Style.entries.forEach { st -> Box(Modifier.weight(1f)) { HChip(st.title, prot.style == st) { prot = prot.copy(style = st) } } }
-                                }
+                                ChipRow { PdfSecureRules.Style.entries.forEach { st -> HChip(st.title, prot.style == st) { prot = prot.copy(style = st) } } }
                                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                                     PdfSecureRules.markColors.forEach { c ->
                                         Box(Modifier.size(30.dp).clip(CircleShape).background(Color(0xFF000000 or c.toLong()))
                                             .border(if (prot.color == c) 3.dp else 1.dp, if (prot.color == c) HandyColors.Accent else Handy.palette.border, CircleShape)
-                                            .clickable { prot = prot.copy(color = c) }.semantics { contentDescription = t("Colour") })
+                                            .clickable { prot = prot.copy(color = c) }.semantics { contentDescription = t("Color") })
                                     }
+                                }
+                                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                                     Text(t("Strength"), fontSize = 12.sp, color = Handy.palette.textSecondary)
-                                    Slider(prot.opacity, { prot = prot.copy(opacity = it) }, Modifier.weight(1f), valueRange = 0.08f..0.45f)
+                                    com.handytools.app.ui.HSlider(prot.opacity, { prot = prot.copy(opacity = it) }, Modifier.weight(1f), valueRange = 0.08f..0.45f)
                                 }
                                 OutlinedTextField(prot.recipient, { prot = prot.copy(recipient = it) }, Modifier.fillMaxWidth().testTag("protect-recipient"), singleLine = true,
                                     label = { Text(t("Who is this copy for? (optional)")) })
@@ -224,6 +243,7 @@ fun PdfProtectScreen() {
                                 PwField(pw2, { pw2 = it }, "Type it again", "protect-confirm")
                                 if (pw2.isNotEmpty() && pw2 != pw) Text(t("The two don't match yet."), fontSize = 12.sp, color = Color(0xFFF5A623))
                                 else if (pw.isNotEmpty() && made != pw) Text(t(PdfSecureRules.strength(pw)), fontSize = 12.sp, color = Handy.palette.textSecondary)
+                                else if (pw.isEmpty()) Text(t("Type a password, or switch it off."), Modifier.testTag("protect-need"), fontSize = 12.sp, color = Color(0xFFF5A623))
                                 HSecondaryButton("Make a strong one for me", Modifier.fillMaxWidth().testTag("protect-make")) {
                                     val p = PdfSecureRules.strongPassword(); pw = p; pw2 = p; made = p
                                 }
@@ -231,7 +251,7 @@ fun PdfProtectScreen() {
                                     Row(verticalAlignment = Alignment.CenterVertically) {
                                         Text(made!!, Modifier.weight(1f).testTag("protect-made"), fontFamily = FontFamily.Monospace, fontWeight = FontWeight.SemiBold, fontSize = 17.sp,
                                             color = MaterialTheme.colorScheme.onSurface)
-                                        TextButton({ (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("Tenzy", made)) }) {
+                                        TextButton({ com.handytools.app.tools.LongCopy.copy(ctx, "Tenzy", made) }) {
                                             Text(t("Copy"), color = HandyColors.Accent)
                                         }
                                     }
@@ -249,11 +269,23 @@ fun PdfProtectScreen() {
                             Text(t("Honoured by Adobe, Chrome and other standard PDF apps. Nobody can switch these back on — keep your original."), fontSize = 12.sp, color = Handy.palette.textSecondary)
                         }
                     }
+                    HCard(Modifier.fillMaxWidth()) {
+                        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            extras.forEach { x ->
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Text("📄 " + x.first, Modifier.weight(1f), maxLines = 1, color = MaterialTheme.colorScheme.onSurface)
+                                    TextButton({ extras = extras.filter { it !== x } }) { Text("✕", color = Handy.palette.textSecondary) }
+                                }
+                            }
+                            HSecondaryButton("Do more PDFs the same way", Modifier.fillMaxWidth().testTag("protect-more")) { more.launch(arrayOf("application/pdf")) }
+                            if (extras.isNotEmpty()) Text(I18n.f("%d PDFs get the same password and watermark.", extras.size + 1), fontSize = 12.sp, color = Handy.palette.textSecondary)
+                        }
+                    }
                     val plan = PdfSecureRules.plan(current)
                     Text(if (plan.isEmpty()) t("Turn something on above.") else plan.joinToString(" · ") { t(it) }, Modifier.testTag("protect-summary"),
                         fontSize = 12.sp, color = if (plan.isEmpty()) Color(0xFFF5A623) else MaterialTheme.colorScheme.onSurface)
                 }
-                note?.let { Text(it, fontSize = 13.sp, color = Danger) }
+                note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = Danger) }
                 val ready = if (locked) pw.isNotEmpty() else PdfSecureRules.ready(current, useLock, pw, pw2)
                 if (working) WorkProgress("Protecting every page…", progress.first, progress.second)
                 else HPrimaryButton(if (locked) "Remove password" else "Protect PDF", Modifier.testTag("protect-run"), enabled = ready) {
@@ -275,7 +307,13 @@ fun PdfProtectScreen() {
                             when {
                                 !ok || c == null -> note = t("Couldn't save the PDF — try again.")
                                 p.openPassword.isNotEmpty() && c.opensWithoutPassword -> note = t("The lock didn't take — try again.")
-                                else -> { applied = p; check = c; resultPreview = livePreview ?: withContext(Dispatchers.IO) { PdfSecure.preview(ctx, s, p, 900) }; result = out }
+                                else -> {
+                                    // The others the same way; one that didn't take is said, never handed over as protected.
+                                    val others = if (extras.isEmpty()) emptyList() else withContext(Dispatchers.IO) { PdfSecure.same(ctx, extras, p) }
+                                    moreDone = others.mapNotNull { it.second }
+                                    others.filter { it.second == null }.map { it.first }.takeIf { it.isNotEmpty() }?.let { note = I18n.f("Couldn't protect %@.", it.joinToString(", ")) }
+                                    applied = p; check = c; resultPreview = livePreview ?: withContext(Dispatchers.IO) { PdfSecure.preview(ctx, s, p, 900) }; result = out
+                                }
                             }
                         }
                         working = false

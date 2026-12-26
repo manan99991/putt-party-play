@@ -63,13 +63,7 @@ internal object ShareEngine {
         return "WIFI:T:$t;S:${esc(ssid)};${if (password.isBlank()) "" else "P:${esc(password)};"};"
     }
 
-    fun vcard(name: String, phone: String, email: String): String = buildString {
-        append("BEGIN:VCARD\nVERSION:3.0\n")
-        if (name.isNotBlank()) append("FN:").append(name.trim()).append('\n')
-        if (phone.isNotBlank()) append("TEL:").append(phone.trim()).append('\n')
-        if (email.isNotBlank()) append("EMAIL:").append(email.trim()).append('\n')
-        append("END:VCARD")
-    }
+    fun vcard(name: String, phone: String, email: String): String = com.handytools.app.tools.VCard.of(name, phones = listOf(phone), emails = listOf(email))
 
     fun savePng(ctx: Context, bmp: Bitmap, name: String): Boolean = try {
         val values = ContentValues().apply {
@@ -168,7 +162,7 @@ internal object ShareEngine {
     }
 
     fun copy(ctx: Context, label: String, text: String) {
-        (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText(label, text))
+        com.handytools.app.tools.LongCopy.copy(ctx, label, text)
         // Android 13+ shows its own "Copied" chip; below that, confirm the copy ourselves so it's never silent.
         if (Build.VERSION.SDK_INT < 33) android.widget.Toast.makeText(ctx, com.handytools.app.I18n.t("Copied"), android.widget.Toast.LENGTH_SHORT).show()
     }
@@ -196,12 +190,12 @@ internal object ShareEngine {
                 suggested = wifi.addNetworkSuggestions(listOf(b.build())) == WifiManager.STATUS_NETWORK_SUGGESTIONS_SUCCESS
             } catch (_: Exception) {}
             try { ctx.startActivity(Intent(Settings.Panel.ACTION_WIFI).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (_: Exception) {}
-            return if (suggested) "Handed “${c.ssid}” to Android — pick it in the Wi-Fi panel if it doesn't connect by itself. Password copied."
-            else "Pick “${c.ssid}” in the Wi-Fi panel and paste the password (it's copied)."
+            return if (suggested) com.handytools.app.I18n.f("Handed “%@” to Android — pick it in the Wi-Fi panel if it doesn't connect by itself. Password copied.", c.ssid)
+            else com.handytools.app.I18n.f("Pick “%@” in the Wi-Fi panel and paste the password (it's copied).", c.ssid)
         }
         if (legacyJoin(wifi, c)) return "Joining “${c.ssid}”…"
         try { ctx.startActivity(Intent(Settings.ACTION_WIFI_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (_: Exception) {}
-        return "Couldn't add it automatically — pick “${c.ssid}” in Wi-Fi settings and paste the password (it's copied)."
+        return com.handytools.app.I18n.f("Couldn't add it automatically — pick “%@” in Wi-Fi settings and paste the password (it's copied).", c.ssid)
     }
 
     /** Android 8–9: the old WifiConfiguration route. */

@@ -10,7 +10,7 @@ import java.util.GregorianCalendar
  */
 object VaultLogic {
     private val kinds = listOf(
-        "passport" to "Passport", "driver" to "Driving licence", "driving licen" to "Driving licence", "visa" to "Visa",
+        "passport" to "Passport", "driver" to "Driving license", "driving licen" to "Driving license", "visa" to "Visa",
         "residence permit" to "Residence permit", "identity card" to "ID card", "national id" to "ID card",
         "insurance" to "Insurance card", "membership" to "Membership card", "permit" to "Permit",
     )
@@ -130,4 +130,11 @@ object VaultLogic {
 
     /** Bullets in place of a secret: never fewer than 6 or more than 14, so a short PIN looks like any other. */
     fun mask(secret: String) = "•".repeat(secret.length.coerceIn(6, 14))
+
+    /** What a search shows: every word typed is somewhere in the name or, when [text] gives it, the words. */
+    fun <T> found(items: List<T>, query: String, title: (T) -> String, text: (T) -> String): List<T> {
+        fun plain(s: String) = java.text.Normalizer.normalize(s, java.text.Normalizer.Form.NFD).replace(Regex("[\\u0300-\\u036f]"), "").lowercase()
+        val words = plain(query).split(Regex("\\s+")).filter { it.isNotEmpty() }
+        return if (words.isEmpty()) items else items.filter { i -> val all = plain(title(i) + "\n" + text(i)); words.all { it in all } }
+    }
 }

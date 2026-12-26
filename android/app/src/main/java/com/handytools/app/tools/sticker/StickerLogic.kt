@@ -226,8 +226,8 @@ object StickerLogic {
     /** WhatsApp takes a pack of 3 to 30 stickers. */
     const val PACK_MIN = 3
     const val PACK_MAX = 30
-    const val STATIC_LIMIT = 100 * 1024
-    const val ANIMATED_LIMIT = 500 * 1024
+    const val STATIC_LIMIT = 100_000
+    const val ANIMATED_LIMIT = 500_000
 
     /**
      * Which preset each slot of a WhatsApp pack is drawn in, so even one sticker makes a full pack: the person's own

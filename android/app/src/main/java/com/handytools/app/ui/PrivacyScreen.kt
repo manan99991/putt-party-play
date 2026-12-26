@@ -1,5 +1,6 @@
 package com.handytools.app.ui
 
+import com.handytools.app.tools.health.HealthTools
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -32,51 +33,58 @@ import androidx.compose.ui.unit.dp
 /** The privacy policy, written to be read: what stays, what leaves, in two lists. Same text is hosted at PRIVACY_URL. */
 @Composable
 fun PrivacyScreen() {
-    Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(horizontal = HandyTokens.Gutter)) {
+    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter)) {
         Spacer(Modifier.height(HandyTokens.Space8))
         BackArrow(Modifier.offset(x = (-12).dp))
         Text(com.handytools.app.I18n.t("Privacy"), style = MaterialTheme.typography.headlineMedium)
         Spacer(Modifier.height(HandyTokens.Space4))
-        Text(com.handytools.app.I18n.t("Short version: everything you do in Tenzy stays on this phone."), style = MaterialTheme.typography.bodyLarge, color = Handy.palette.textSecondary)
+        Text(com.handytools.app.I18n.t("Short version: your photos, files, recordings and words stay on this phone."), style = MaterialTheme.typography.bodyLarge, color = Handy.palette.textSecondary)
         Spacer(Modifier.height(HandyTokens.Space24))
+        val t = com.handytools.app.I18n::t
 
-        Block("Stays on your phone", true, listOf(
-            "Photos, videos, PDFs and files you open in a tool, and the results, until you save or share them yourself",
-            "Scans, extracted text, receipts, warranties and invoices you make",
-            "Voice recordings and transcripts, only when you tap record",
-            "Screenshots Memory indexes (the index is built and kept on your phone)",
-            "Alarms, clips, notes and your settings",
-            "Notifications, for 7 days, while Notification Log is on",
-        ), "Stored in the app's private storage. Deleting the app deletes all of it. We can't see it; there is no server.")
+        Block(t("Stays on your phone"), true, listOf(
+            t("Photos, videos, PDFs and files you open, and the results, until you save or share them yourself"),
+            t("Scans, receipts, warranties, invoices, notes and what's in your Vault"),
+            t("Voice recordings and what was said in them"),
+            t(HealthTools.privacyKept),
+            t("The list Tenzy makes to find your photos"),
+        ), t("Kept in the app's private storage. Deleting the app deletes it. We have no server and can't see it."))
 
-        Block("Never collected", true, listOf(
-            "Your name, email, or any account — there isn't one",
-            "Analytics, tracking of what you do inside the app, or crash reports — Tenzy has none",
-            "Your contacts, location, photos or recordings: they are used on your phone to do the job you asked for and are never sent to us",
+        Block(t("Never sent to us"), true, listOf(
+            t("Your name or email. There is no account"),
+            t("What you do in the app. We keep no usage records"),
+            t("Your contacts, location, photos or recordings"),
         ), null)
 
-        Block("No ads", true, listOf(
-            "Tenzy shows no ads at all — free or Pro. There is no ad SDK and no advertising ID is used.",
+        Block(t("What Google's parts send"), false, listOf(
+            t("Reading text, finding faces and objects, and translating use Google ML Kit. The work happens on your phone. ML Kit tells Google the phone model, app version, an installation ID and how well it ran, to fix and improve it."),
+            t("Measuring with the camera runs on Google Play Services for AR (ARCore), provided by Google and governed by the Google Privacy Policy. It can send Google device IDs and how it was used."),
+            t("Neither sends your photos, words or recordings."),
         ), null)
 
-        Block("Payments", false, listOf("Pro is $2.99 a month or $29.99 a year, each with a 7-day free trial, billed by Google Play. We never see your card."), null)
-        Block("Permissions", false, listOf(
-            "Each one is asked for by the tool that needs it, with the reason next to the switch.",
-            "Camera: scanning, codes, Pro Camera, Identify, Color Vision. Microphone: Voice, Hearing Boost, Rest, sound meter.",
-            "Contacts: Clean Up tidies duplicate contacts, only when you open it. Location: compass, GPS Dashboard, Where I Parked and Wi-Fi tools. It stays on your phone.",
-            "Photos and videos: the tools you pick media in. NFC: reading tags in Codes.",
-            "Draw over other apps: the floating buttons (clipboard, screenshot, scratchpad). Notification access: Notification Log only.",
-            "Tenzy uses no Accessibility service.",
+        Block(t("No ads"), true, listOf(
+            t("No ads, free or Pro. No ad code and no advertising ID."),
         ), null)
-        Block("Network use", false, listOf(
-            "See & Read downloads a web page only when you paste its link.",
-            "The speed test downloads a test file from Cloudflare (speed.cloudflare.com) only when you tap start, so Cloudflare sees your IP address like any website you visit.",
-            "Network device scans stay on your own Wi-Fi.",
-            "Ads and purchases, as described above.",
+
+        Block(t("Payments"), false, listOf(t("Pro is billed by Google Play, which shows the price and any free trial before you pay. We never see your card.")), null)
+        Block(t("Permissions"), false, listOf(
+            t("Each one is asked for by the tool that needs it."),
+            t("Camera: scanning, codes, measuring, Pro Camera, Identify, Color Vision and taking a photo in a tool."),
+            t(HealthTools.privacyMic),
+            t("Photos and videos: finding duplicates, big files, screenshots and today's papers. Everything else uses the picker."),
+            t("Contacts: Contacts, Business Cards, birthdays and the weekly copy. Location: compass, GPS Dashboard, Where I Parked and Wi-Fi tools, only while you use them."),
+            t("NFC: reading tags in Codes. Notifications: only the reminders you turn on."),
         ), null)
-        Block("Children", false, listOf("Tenzy isn't for children under 13 and doesn't knowingly collect anything from them."), null)
+        Block(t("Network use"), false, listOf(
+            t("A web page is downloaded only when you give Tenzy its link, or ask Price Watch to keep an eye on it."),
+            t("The speed test downloads a test file from Cloudflare when you tap start, so Cloudflare sees your IP address."),
+            t("Translation languages are downloaded from Google the first time you use them."),
+            t("Device scans and phone-to-phone transfers stay on your own Wi-Fi."),
+        ), null)
+        HealthTools.privacyNote?.let { (title, line) -> Block(t(title), false, listOf(t(line)), null) }
+        Block(t("Children"), false, listOf(t("Tenzy isn't for children under 13 and doesn't knowingly collect anything from them.")), null)
         OpenSourceCredits()
-        Text("Questions: $SUPPORT_EMAIL · Last updated November 5, 2026", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+        Text(com.handytools.app.I18n.f("Questions: %@ · Last updated December 23, 2026", SUPPORT_EMAIL), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
         Spacer(Modifier.height(HandyTokens.Space32))
     }
 }
@@ -107,7 +115,7 @@ private fun OpenSourceCredits() {
         com.handytools.app.I18n.t("Old videos (DVD, WMV, Flash and more) are played with FFmpeg 7.1 (ffmpeg.org), licensed under the LGPL 2.1 and used unchanged as separate libraries. Its source: ffmpeg.org/releases/ffmpeg-7.1.tar.xz. Ask us for the exact build settings."),
         version,
     ), null)
-    Text(com.handytools.app.I18n.t(if (open) "Hide the licence" else "Read the licence"), color = HandyColors.Accent, fontWeight = FontWeight.SemiBold,
+    Text(com.handytools.app.I18n.t(if (open) "Hide the license" else "Read the license"), color = HandyColors.Accent, fontWeight = FontWeight.SemiBold,
         modifier = Modifier.padding(bottom = HandyTokens.Space16).clickable { open = !open })
     if (open) {
         val text = androidx.compose.runtime.remember { runCatching { ctx.assets.open("licenses/FFmpeg-LGPL-2.1.txt").bufferedReader().readText() }.getOrDefault("") }

@@ -49,6 +49,38 @@ class EditShaper(private val length: Double, private val fadeIn: Double, private
 }
 
 /**
+ * Join & Speed's joining: every clip at its own [gains] (so a whispered memo after a loud song doesn't need the volume knob), and
+ * with [blend] seconds each fading into the next. The end of a clip waits here to be mixed with the start of the one after.
+ */
+class JoinShaper(private val gains: List<Float>, private val lengths: List<Double>, private val blend: Double) : AudioCore.Shaper {
+    private var on = -1
+    private var tail = FloatArray(0); private var held = FloatArray(0); private var at = 0; private var fade = 0
+    override fun shape(x: FloatArray, n: Int, ch: Int, rate: Int, piece: Int, atSec: Double): FloatArray {
+        if (piece != on) {
+            if (at < tail.size) held += tail.copyOfRange(at, tail.size)          // shorter than the blend: the rest of the one before
+            on = piece; tail = held; held = FloatArray(0); at = 0
+            // Never more than a third of the shorter clip, so a short one is still heard by itself.
+            val next = lengths.getOrNull(piece + 1)
+            fade = if (next == null || blend <= 0) 0 else (min(blend, min(lengths[piece], next) / 3) * rate).toInt() * ch
+        }
+        val g = if (atSec < 0) 1f else gains.getOrElse(piece) { 1f }; val lead = tail.size / ch
+        val all = held.copyOf(held.size + n); var o = held.size
+        for (i in 0 until n) {
+            var y = x[i] * g; if (g > 1f) y = AudioMath.softLimit(y)
+            if (at < tail.size) {                                                // coming in over the end of the clip before
+                val t = (at / ch).toFloat() / max(1, lead) * (Math.PI.toFloat() / 2)
+                y = AudioMath.softLimit(y * kotlin.math.sin(t) + tail[at] * kotlin.math.cos(t)); at++
+            }
+            all[o++] = y
+        }
+        val give = max(0, all.size - fade)
+        held = all.copyOfRange(give, all.size)
+        return if (give == all.size) all else all.copyOf(give)
+    }
+    override fun flush(ch: Int, rate: Int): FloatArray = if (at < tail.size) held + tail.copyOfRange(at, tail.size) else held
+}
+
+/**
  * Speed without the chipmunk effect: Media3's Sonic time-stretcher (the same one ExoPlayer uses for playback speed),
  * fed our float chunks as 16-bit PCM. Pitch stays natural.
  */

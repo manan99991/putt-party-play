@@ -6,8 +6,6 @@
     <uses-permission android:name="android.permission.VIBRATE" />
     <!-- Normal, install-time permission: puts tool reminders back after the phone restarts. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-    <!-- Volume mixer: DND stream changes need notification policy access on some devices -->
-    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
     <!-- Quick buttons / camera tools -->
     <uses-permission android:name="android.permission.CAMERA" />
     <!-- NFC: normal, install-time permission (no runtime prompt, no Play declaration/review) — lets the
@@ -15,26 +13,23 @@
     <uses-permission android:name="android.permission.NFC" />
     <uses-feature android:name="android.hardware.nfc" android:required="false" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
-    <!-- Find My Phone: keeps hearing claps/whistles with the screen locked, only after the person taps Turn on,
+    <!-- Find My Phone: keeps hearing a whistle with the screen locked, only after the person taps Turn on,
          on-device, nothing recorded. Play Console needs the matching foreground-service declaration (microphone). -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
-    <!-- Sleep Sounds keeps playing with the screen locked (normal, install-time; started only from a tap). -->
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
-    <!-- Free up gigabytes keeps shrinking at full speed after the person leaves (Android 15+: mediaProcessing; before: dataSync);
-         the CPU stays awake only while that run is going (released when it ends). -->
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROCESSING" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
-    <uses-permission android:name="android.permission.WAKE_LOCK" />
     <!-- "If found, please call" sets the lock screen picture directly (normal, install-time). -->
     <uses-permission android:name="android.permission.SET_WALLPAPER" />
-    <uses-permission android:name="android.permission.FLASHLIGHT" />
     <uses-permission android:name="android.permission.INTERNET" />
-    <!-- AdMob advertising id (Android 13+). Required by the Mobile Ads SDK for ad serving on the free tier. -->
-    <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
+    <!-- No ads: these are stripped even if a library tries to add them, so the build can't ask for the advertising ID. -->
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_AD_ID" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_ATTRIBUTION" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_TOPICS" tools:node="remove" />
     <uses-permission android:name="android.permission.READ_CONTACTS" />
     <uses-permission android:name="android.permission.WRITE_CONTACTS" />
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <!-- Without it Android hides where a photo was taken, and a smaller copy would lose the place without a word. Only ever copied from the original to its copy, on the phone. -->
+    <uses-permission android:name="android.permission.ACCESS_MEDIA_LOCATION" />
     <!-- Storage Map and Space Cleaner size up videos too (videos are usually the biggest space user). -->
     <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
@@ -75,6 +70,7 @@
         android:name=".HandyApp"
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:supportsRtl="true"
         android:theme="@style/Theme.HandyTools">
@@ -108,14 +104,21 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <!-- Universal File Viewer: Tenzy appears in "Open with" for ANY file another app hands off,
-                 and in the share sheet. This is the Android-native capability iOS can't offer. -->
+            <!-- Universal File Viewer: Tenzy appears in "Open with" for any FILE another app hands off, and in the share sheet.
+                 Real file types, never "*/*": that also took a tapped date, contact or folder (vnd.android.*). -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:scheme="content" />
                 <data android:scheme="file" />
-                <data android:mimeType="*/*" />
+                <data android:mimeType="application/*" />
+                <data android:mimeType="audio/*" />
+                <data android:mimeType="font/*" />
+                <data android:mimeType="image/*" />
+                <data android:mimeType="message/*" />
+                <data android:mimeType="model/*" />
+                <data android:mimeType="text/*" />
+                <data android:mimeType="video/*" />
             </intent-filter>
             <!-- A shared tool link: the link page hands the tool to the app as tenzy://import?d=... -->
             <intent-filter>
@@ -142,16 +145,55 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="*/*" />
             </intent-filter>
-            <!-- A file opened with no type at all (some file managers send only the content:// or file:// address). -->
+            <!-- A file opened with no type at all (some file managers send only the file:// address). A content:// address with no
+                 type can be anything on the phone, so it isn't taken. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
-                <data android:scheme="content" />
                 <data android:scheme="file" />
             </intent-filter>
         </activity>
 
         <!-- Tool reminders ("run my receipt tool on Fridays at 6"): shows the reminder, and re-arms after a restart. -->
+        <receiver
+            android:name=".tools.sorted.LetterReceiver"
+            android:exported="false" />
+
+        <!-- Tenzy on the phone's Home screen. -->
+        <receiver
+            android:name=".NextUpWidget"
+            android:exported="false"
+            android:label="@string/widget_next_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_next_info" />
+        </receiver>
+        <receiver
+            android:name=".QuickToolsWidget"
+            android:exported="false"
+            android:label="@string/widget_quick_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_quick_info" />
+        </receiver>
+        <receiver
+            android:name=".MyToolsWidget"
+            android:exported="false"
+            android:label="@string/widget_mine_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_mine_info" />
+        </receiver>
+
         <receiver
             android:name=".tools.builder.OwnReminderReceiver"
             android:exported="false" />
@@ -183,10 +225,14 @@
             android:name=".tools.power.BillReminderReceiver"
             android:exported="false" />
 
-        <!-- Medicine Reminders: dose alerts, follow-up nudges, and the Taken / Snooze buttons on each alert. -->
+        <!-- Right after an update: sets the reminders again (in a build without the health tools: clears theirs and tells the person they've stopped). -->
         <receiver
-            android:name=".tools.meds.MedReceiver"
-            android:exported="false" />
+            android:name=".tools.notice.UpdatedReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
 
         <!-- Morning Summary: writes and posts the day's note each morning; re-armed after a restart. -->
         <receiver
@@ -209,9 +255,18 @@
 
         <!-- Measure: ARCore is optional, so the app installs on every phone; Measure checks for it and falls back to the
              on-screen ruler and measuring from a photo. No required uses-feature for AR. -->
+        <!-- Play fetches the cut-out for stickers and scenes along with the app, so it's there before anyone asks. -->
+        <meta-data
+            android:name="com.google.mlkit.vision.DEPENDENCIES"
+            android:value="subject_segment" />
         <meta-data
             android:name="com.google.ar.core"
             android:value="optional" />
+
+        <!-- Contacts: a planned call or visit, and its "leave now" alert (inexact, no exact-alarm permission). -->
+        <receiver
+            android:name=".tools.contacts.ContactPlanReceiver"
+            android:exported="false" />
 
         <!-- Plan My Day: a nudge as each step of the day's plan starts (inexact, no exact-alarm permission). -->
         <receiver
@@ -236,18 +291,27 @@
             </intent-filter>
         </receiver>
 
-        <!-- Mood Diary: the evening question with Good / Bad buttons on it; re-armed after a restart. -->
-        <receiver
-            android:name=".tools.diary.DiaryReceiver"
-            android:exported="false">
-            <intent-filter>
-                <action android:name="android.intent.action.BOOT_COMPLETED" />
-            </intent-filter>
-        </receiver>
+        <!-- Autoruns: the work done at its time with no page open; the notification comes once the result is there. -->
+        <service
+            android:name=".tools.autoruns.AutorunWork"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
 
         <!-- Price Watch: a few times a day, only with a connection and a battery that isn't low (system job scheduler). -->
         <service
             android:name=".tools.pricewatch.PriceWatchJob"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <!-- Search My Photos: reads new photos while the phone charges and isn't in use. -->
+        <service
+            android:name=".tools.memory.MemoryNightJob"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <!-- Lets a job the person started (a video, a batch) finish after they switch apps. -->
+        <service
+            android:name=".tools.KeepGoingJob"
             android:exported="false"
             android:permission="android.permission.BIND_JOB_SERVICE" />
 
@@ -256,12 +320,6 @@
             android:name=".tools.builder.PhotoWatchJob"
             android:exported="true"
             android:permission="android.permission.BIND_JOB_SERVICE" />
-
-        <!-- Sleep Sounds: the mix and the night recorder keep going with the screen locked (ongoing notification with Stop). -->
-        <service
-            android:name=".tools.power.RestService"
-            android:exported="false"
-            android:foregroundServiceType="mediaPlayback|microphone" />
 
         <!-- Warranty & Receipts: a daily 9:00 look for warranties ending and return windows closing (inexact); re-armed after a restart. -->
         <receiver
@@ -276,21 +334,6 @@
         <receiver
             android:name=".tools.power.MeterReceiver"
             android:exported="false" />
-
-        <!-- Sleep Sounds: the nightly bedtime nudge (inexact, no exact-alarm permission); re-armed after a restart. -->
-        <receiver
-            android:name=".tools.power.BedtimeReceiver"
-            android:exported="false">
-            <intent-filter>
-                <action android:name="android.intent.action.BOOT_COMPLETED" />
-            </intent-filter>
-        </receiver>
-
-        <!-- Free up gigabytes: the shrink run carries on with the app closed (ongoing notification with the bar). -->
-        <service
-            android:name=".tools.reclaim.ReclaimService"
-            android:exported="false"
-            android:foregroundServiceType="dataSync|mediaProcessing" />
 
         <service
             android:name=".tools.findphone.FindPhoneService"
@@ -309,9 +352,5 @@
             </intent-filter>
         </service>
 
-        <!-- Google AdMob (publisher pub-2132194732587652). Required by the Mobile Ads SDK or the app crashes on init. -->
-        <meta-data
-            android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-2132194732587652~9873954034" />
     </application>
 </manifest>

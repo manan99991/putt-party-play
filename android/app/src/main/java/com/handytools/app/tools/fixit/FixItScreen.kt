@@ -33,6 +33,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.testTag
+import androidx.compose.foundation.clickable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -76,6 +79,8 @@ fun FixItScreen() {
     var open by remember { mutableStateOf<FixIt.Answer?>(null) }
     var typed by remember { mutableStateOf("") }
     var brand by remember { mutableStateOf("Samsung") }
+    val kept = remember { FixKept.shared(ctx) }
+    val keptChange by kept.changed.collectAsState()
 
     fun run(uri: Uri?) {
         if (uri == null) return
@@ -92,17 +97,17 @@ fun FixItScreen() {
             val r = FixIt.read(got?.second.orEmpty(), hint)
             read = r
             r.kind?.let { kind = it }
-            if (r.picked.size == 1) open = r.picked[0]
+            if (r.picked.size == 1) { kept.open(r.picked[0]); open = r.picked[0] }
             busy = false
         }
     }
     val camera = rememberCamera { run(it) }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { run(it) }
+    val picker = com.handytools.app.tools.rememberLinePhotos(busy = { busy }) { run(it) }
     fun search(q: String) { runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(FixIt.searchUrl(q)))) } }
 
     BackHandler(enabled = open != null || kind != null) { if (open != null) open = null else kind = null }
 
-    PowerToolPage("fixit") {
+    PowerToolPage("fixit", compactHeader = image != null || open != null) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             HPrimaryButton("Photograph", Modifier.weight(1f), enabled = !busy) { camera() }
             HSecondaryButton("From Photos", Modifier.weight(1f), enabled = !busy) { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
@@ -118,7 +123,7 @@ fun FixItScreen() {
         Spacer(Modifier.height(10.dp))
         val o = open
         if (o != null) {
-            AnswerCard(o) { search((read?.brand?.let { "$it " } ?: "") + o.title) }
+            AnswerCard(o, kept, keptChange) { search((read?.brand?.let { "$it " } ?: "") + o.title) }
             TextButton({ open = null; read = null; image = null; kind = null }, Modifier.fillMaxWidth()) { Text(t("Something else"), color = HandyColors.Accent) }
             return@PowerToolPage
         }
@@ -127,7 +132,7 @@ fun FixItScreen() {
                 r.picked.isEmpty() -> Text(t(if (r.kind == null) "I couldn't tell from the photo. What is it?" else "Which one is it?"), fontWeight = FontWeight.SemiBold)
                 r.picked.size > 1 -> {
                     Text(t("It could be one of these:"), fontWeight = FontWeight.SemiBold)
-                    r.picked.forEach { a -> AnswerRow(a) { open = a } }
+                    r.picked.forEach { a -> AnswerRow(a) { kept.open(a); open = a } }
                 }
             }
             Spacer(Modifier.height(8.dp))
@@ -135,6 +140,7 @@ fun FixItScreen() {
         val k = kind
         if (k == null) {
             Text(t("Or pick what needs fixing"), fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(bottom = 8.dp))
+            val before = remember(keptChange) { kept.items.take(6) }
             FixIt.Kind.entries.chunked(2).forEach { pair ->
                 Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     pair.forEach { kk ->
@@ -142,11 +148,24 @@ fun FixItScreen() {
                             Row(Modifier.padding(10.dp).heightIn(min = 40.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Box(Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).background(Color(kk.hex)))
                                 Spacer(Modifier.width(10.dp))
-                                Text(t(kk.title), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 2)
+                                com.handytools.app.ui.WholeWords(t(kk.title), style = androidx.compose.material3.MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, fontWeight = FontWeight.SemiBold))
                             }
                         }
                     }
                     if (pair.size == 1) Spacer(Modifier.weight(1f))
+                }
+            }
+            // Fixes begun or looked at before, to go on with.
+            if (before.isNotEmpty()) {
+                Text(t("Looked at before"), fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 6.dp, bottom = 6.dp))
+                before.forEach { i ->
+                    HCard(Modifier.fillMaxWidth().padding(bottom = 6.dp).testTag("fixit-before"), onClick = { kept.open(i.answer); open = i.answer }) {
+                        Column(Modifier.padding(12.dp).heightIn(min = 32.dp)) {
+                            Text(t(i.answer.title))
+                            Text(if (i.fixed) t("Fixed") else if (i.answer.steps.isEmpty()) java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM).format(java.util.Date(i.at))
+                                else com.handytools.app.I18n.f("%1\$d of %2\$d steps done", i.done.size, i.answer.steps.size), fontSize = 12.sp, color = Handy.palette.textSecondary)
+                        }
+                    }
                 }
             }
         } else {
@@ -163,10 +182,10 @@ fun FixItScreen() {
                     if (hits.isEmpty()) {
                         Text(t("That code isn't in Tenzy's list yet. The maker's page has every code:"), fontSize = 13.sp, color = Handy.palette.textSecondary)
                         Spacer(Modifier.height(6.dp))
-                        HSecondaryButton("Search the maker's fix") { search("$brand $typed error code") }
-                    } else hits.forEach { c -> AnswerRow(c.answer) { open = c.answer } }
-                } else FixIt.codes.filter { it.brand == brand }.forEach { c -> AnswerRow(c.answer) { open = c.answer } }
-            } else FixIt.answers(k).forEach { a -> AnswerRow(a) { open = a } }
+                        HSecondaryButton("Search the maker's fix") { search(com.handytools.app.I18n.f("%@ %@ error code", brand, typed)) }
+                    } else hits.forEach { c -> AnswerRow(c.answer) { kept.open(c.answer); open = c.answer } }
+                } else FixIt.codes.filter { it.brand == brand }.forEach { c -> AnswerRow(c.answer) { kept.open(c.answer); open = c.answer } }
+            } else FixIt.answers(k).forEach { a -> AnswerRow(a) { kept.open(a); open = a } }
         }
     }
 }
@@ -184,7 +203,9 @@ private fun AnswerRow(a: FixIt.Answer, onClick: () -> Unit) {
 }
 
 @Composable
-private fun AnswerCard(a: FixIt.Answer, onSearch: () -> Unit) {
+private fun AnswerCard(a: FixIt.Answer, kept: FixKept, change: Int, onSearch: () -> Unit) {
+    val ctx = LocalContext.current
+    val item = remember(change, a) { kept.item(a) }
     HCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(t(a.title), fontSize = 20.sp, fontWeight = FontWeight.Bold)
@@ -194,12 +215,20 @@ private fun AnswerCard(a: FixIt.Answer, onSearch: () -> Unit) {
             if (a.steps.isNotEmpty()) {
                 Text(t("What to do"), fontWeight = FontWeight.SemiBold)
                 a.steps.forEachIndexed { i, s ->
-                    Row(verticalAlignment = Alignment.Top) {
-                        Box(Modifier.size(22.dp).clip(CircleShape).background(HandyColors.Accent), contentAlignment = Alignment.Center) {
-                            Text("${i + 1}", color = HandyColors.OnAccent, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    val done = item?.done?.contains(i) == true
+                    // A tap ticks the step off, and it stays ticked next time.
+                    Row(Modifier.fillMaxWidth().heightIn(min = 44.dp).clickable { kept.tick(a, i) }.testTag("fixit-step-$i"), verticalAlignment = Alignment.Top) {
+                        Box(Modifier.size(22.dp).clip(CircleShape).background(if (done) HandyColors.Success else HandyColors.Accent), contentAlignment = Alignment.Center) {
+                            Text(if (done) "✓" else "${i + 1}", color = HandyColors.OnAccent, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                         }
                         Spacer(Modifier.width(8.dp))
-                        Text(t(s))
+                        Text(t(s), color = if (done) Handy.palette.textSecondary else androidx.compose.ui.graphics.Color.Unspecified)
+                    }
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    HPrimaryButton(if (item?.fixed == true) "Fixed" else "It's fixed", Modifier.weight(1f).testTag("fixit-fixed"), enabled = item?.fixed != true) { kept.fixed(a) }
+                    HSecondaryButton("Share", Modifier.weight(1f)) {
+                        com.handytools.app.tools.Share.text(ctx, (listOf(t(a.title), t(a.meaning)) + a.steps.mapIndexed { n, x -> "${n + 1}. ${t(x)}" }).joinToString("\n"))
                     }
                 }
             }

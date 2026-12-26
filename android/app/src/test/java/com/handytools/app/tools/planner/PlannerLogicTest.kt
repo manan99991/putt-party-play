@@ -36,4 +36,12 @@ class PlannerLogicTest {
         assertTrue(ics.contains("DTSTART:20261214T150000") && ics.contains("DTSTART;VALUE=DATE:20261214") && ics.contains("LOCATION:High St\\, 2"))
         assertEquals("☐ milk\n☑ eggs", PlannerLogic.checklist(items))
     }
+
+    @Test fun whatCanStillBeRemindedOf() {
+        val at = java.time.LocalDateTime.of(2026, 12, 23, 14, 0); val day = at.toLocalDate()
+        fun e(t: String, due: java.time.LocalDateTime?, timed: Boolean = false, done: Boolean = false) = PlannerLogic.Entry(text = t, list = "x", due = due, hasTime = timed, done = done)
+        val r = PlannerLogic.toRemind(listOf(e("no day", null), e("gone", at.minusHours(1), true), e("done", at.plusDays(1), true, true), e("at four", at.plusHours(2), true),
+            e("tomorrow", day.plusDays(1).atStartOfDay()), e("today", day.atStartOfDay()), e("yesterday", day.minusDays(1).atStartOfDay())), at)
+        org.junit.Assert.assertEquals(listOf("at four" to at.plusHours(2), "tomorrow" to day.plusDays(1).atTime(9, 0), "today" to at.plusHours(1)), r.map { it.first.text to it.second })
+    }
 }

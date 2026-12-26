@@ -50,6 +50,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.handytools.app.I18n
+import com.handytools.app.tools.comeIntoView
 import com.handytools.app.ui.HPrimaryButton
 import com.handytools.app.ui.HSecondaryButton
 import com.handytools.app.ui.Handy
@@ -92,7 +93,7 @@ fun ClipPicker(pieces: SnapshotStateList<ClipPiece>, prefix: String, enabled: Bo
             if (added == 0) error = "Those didn't load — try others."
         }
     }
-    val pick = com.handytools.app.ui.rememberTenzyPicker(12) { add(it) }
+    val pick = com.handytools.app.tools.rememberManyPhotos(12, setOf(com.handytools.app.tools.builder.Kind.IMAGE, com.handytools.app.tools.builder.Kind.VIDEO)) { add(it) }
     val record = rememberCamera(video = true) { add(listOf(it)) }
 
     Column {
@@ -128,9 +129,70 @@ fun ClipPicker(pieces: SnapshotStateList<ClipPiece>, prefix: String, enabled: Bo
 
 /** A finished video playing in place, looping, tall. */
 @Composable
-fun ResultPlayer(file: File, tag: String) {
-    AndroidView(
-        factory = { c -> VideoView(c).apply { setVideoPath(file.absolutePath); setOnPreparedListener { it.isLooping = true; start() } } },
-        modifier = Modifier.fillMaxWidth().aspectRatio(9f / 16f).heightIn(max = 520.dp).clip(RoundedCornerShape(14.dp)).testTag(tag),
-    )
+fun ResultPlayer(file: File, tag: String, tallest: androidx.compose.ui.unit.Dp = 520.dp) {
+    // In the video's own shape; a tap pauses it and plays it again.
+    val shape = remember(file.path) {
+        runCatching {
+            MediaMetadataRetriever().run {
+                setDataSource(file.absolutePath)
+                val w = extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH)!!.toFloat(); val h = extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT)!!.toFloat()
+                val turned = (extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_ROTATION)?.toIntOrNull() ?: 0) % 180 != 0
+                release(); if (turned) h / w else w / h
+            }
+        }.getOrDefault(9f / 16f).coerceIn(0.4f, 2.6f)
+    }
+    androidx.compose.runtime.key(file.path) {
+        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { AndroidView(
+            factory = { c -> VideoView(c).apply {
+                setVideoPath(file.absolutePath); setOnPreparedListener { it.isLooping = true; start() }
+                setOnClickListener { if (isPlaying) pause() else start() }
+            } },
+            modifier = Modifier.heightIn(max = tallest).aspectRatio(shape, matchHeightConstraintsFirst = shape < 0.8f).clip(RoundedCornerShape(14.dp)).testTag(tag),
+        ) }
+    }
+}
+
+/** A video being made: what is happening, how far, how long still, and Stop. The page moves to it, so it's never under the bottom edge. */
+@Composable
+fun MakingVideo(label: String, progress: Double, onStop: () -> Unit) {
+    val began = remember { System.currentTimeMillis() }
+    Column(Modifier.fillMaxWidth().comeIntoView(began, 120).testTag("making-video")) {
+        com.handytools.app.ui.WorkProgress(label, done = (progress.coerceIn(0.0, 1.0) * 10_000).toInt(), total = 10_000, startedAt = began)
+        com.handytools.app.ui.HTextButton(I18n.t("Stop"), Modifier.fillMaxWidth()) { onStop() }
+    }
+}
+
+/** What to do with a finished video: Save it to the phone's videos (and say so), or Share it. */
+@Composable
+fun VideoDone(file: File, name: String, prefix: String, onSaved: () -> Unit = {}) {
+    val ctx = LocalContext.current; val scope = rememberCoroutineScope()
+    var said by remember(file) { mutableStateOf<String?>(null) }; var saving by remember(file) { mutableStateOf(false) }
+    val kept = said == "Saved to your videos (Movies/Tenzy)."
+    HPrimaryButton(I18n.t("Share"), Modifier.fillMaxWidth().testTag("$prefix-share")) { com.handytools.app.tools.Share.file(ctx, file, "video/mp4") }
+    // On to the app it is for: Social Video cuts it to fit and hands it over.
+    com.handytools.app.LocalOpenTool.current?.let { go ->
+        Spacer(Modifier.height(HandyTokens.Space8))
+        HSecondaryButton(I18n.t("Post it"), Modifier.fillMaxWidth().testTag("$prefix-post")) {
+            com.handytools.app.tools.ToolInbox.give(ctx, "post", listOf(androidx.core.content.FileProvider.getUriForFile(ctx, ctx.packageName + ".fileprovider", file))); go("post")
+        }
+    }
+    Spacer(Modifier.height(HandyTokens.Space8))
+    HSecondaryButton(I18n.t(if (kept) "Saved to your videos" else "Save to Photos"), Modifier.fillMaxWidth().testTag("$prefix-save"), enabled = !kept && !saving) {
+        saving = true
+        scope.launch {
+            val ok = withContext(Dispatchers.IO) { com.handytools.app.tools.autoruns.ReadyToPost.saveVideo(ctx, file, "Tenzy $name ${System.currentTimeMillis() / 1000}.mp4", System.currentTimeMillis()) != null }
+            saving = false; if (ok) onSaved(); said = if (ok) "Saved to your videos (Movies/Tenzy)." else "Couldn't save it. Try Share instead."
+        }
+    }
+    said?.let { Text(I18n.t(it), Modifier.padding(top = 6.dp), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
+}
+
+/** The picked video itself, playing in its own shape. */
+@Composable
+fun PlainVideo(u: Uri) {
+    val ctx = LocalContext.current
+    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+        AndroidView(factory = { c -> VideoView(c).apply { setVideoURI(u); setOnPreparedListener { it.isLooping = true; it.setVolume(0f, 0f); start() }; setOnErrorListener { _, _, _ -> true }; setOnClickListener { if (isPlaying) pause() else start() } } },
+            modifier = Modifier.heightIn(max = 300.dp).testTag("fx-plain"))
+    }
 }

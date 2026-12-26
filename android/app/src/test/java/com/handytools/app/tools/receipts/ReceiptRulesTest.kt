@@ -22,4 +22,15 @@ class ReceiptRulesTest {
         assertEquals(listOf("Burger" to 18.0, "Caesar Salad" to 10.5, "Fries" to 6.0), r.items)
         assertEquals(2.76, r.tax!!, 0.001); assertEquals(6.0, r.tip!!, 0.001); assertEquals(43.26, r.total!!, 0.001)
     }
+    @Test fun aHeadingWithoutAPriceDoesntMoveThePrices() {
+        val plain = "CORNER CAFE\nBurger\nSalad\nTax\nDiscount\nTotal\n12.00\n10.00\n1.80\n-3.00\n20.80"
+        val r = ReceiptRules.read(plain); assertEquals(20.80, r.total!!, 0.001); assertEquals(1.80, r.tax!!, 0.001); assertEquals(listOf("Burger" to 12.0, "Salad" to 10.0), r.items)
+        assertEquals("nothing gained, so it's left as the reader gave it", plain, ReceiptRules.best(plain, "x"))
+    }
+    @Test fun rowsComeFromWhereTheWordsStand() {
+        val b = ReceiptRows.Bit("Burger", 50f, 100f, 20f)
+        val t = ReceiptRows.rows(listOf(b, b.copy(text = "Harbour Grill", y = 20f), b.copy(text = "Salad", y = 140f), b.copy(text = "Total", y = 180f), b.copy(text = "Thank you", y = 220f), b.copy(text = "12.00", x = 400f, y = 104f), b.copy(text = "10.00", x = 400f, y = 137f), b.copy(text = "22.00", x = 400f, y = 183f)))
+        assertEquals("Harbour Grill\nBurger  12.00\nSalad  10.00\nTotal  22.00\nThank you", t)
+        assertEquals("the reading that adds up is taken", t, ReceiptRules.best("Harbour Grill\nBurger 2.00\nTotal 22.00", t))
+    }
 }

@@ -185,13 +185,13 @@ enum FileKind: String {
 
     static func of(ext raw: String) -> FileKind {
         let e = raw.lowercased()
-        if ["pdf", "doc", "docx", "pages", "rtf", "key", "keynote", "ppt", "pptx", "xls", "xlsx", "numbers", "epub", "odt", "mobi", "azw", "azw3", "fb2", "prc", "pdb", "eml", "emlx", "msg", "oft", "dat", "tnef", "xps", "oxps", "cbz", "cbr", "cb7", "chm", "docm", "dotx", "xlsm", "xltx", "pptm", "potx", "ppsx"].contains(e) { return .document }
-        if ["jpg", "jpeg", "png", "gif", "heic", "heif", "webp", "tiff", "bmp", "svg", "raw", "dng", "cr2", "nef", "arw"].contains(e) { return .image }
+        if ["pdf", "doc", "docx", "pages", "rtf", "key", "keynote", "ppt", "pptx", "xls", "xlsx", "numbers", "epub", "odt", "mobi", "azw", "azw3", "fb2", "prc", "pdb", "eml", "emlx", "msg", "oft", "dat", "tnef", "xps", "oxps", "cbz", "cbr", "cb7", "chm", "ods", "odp", "docm", "dotx", "xlsm", "xltx", "pptm", "potx", "ppsx"].contains(e) { return .document }
+        if ["jpg", "jpeg", "png", "gif", "heic", "heif", "webp", "tiff", "bmp", "svg", "raw", "dng", "cr2", "nef", "arw", "cr3", "orf", "raf", "rw2", "psd", "ico", "avif", "jxl", "tif", "jpe"].contains(e) { return .image }
         if ["mp4", "mov", "m4v", "avi", "mkv", "webm", "hevc", "3gp", "vob", "mpg", "mpeg", "m2v", "mod", "tod", "wmv", "asf", "flv", "f4v", "rm", "rmvb", "divx", "ogv", "mts", "m2ts", "dv", "mxf"].contains(e) { return .video }
-        if ["mp3", "m4a", "wav", "aac", "flac", "aiff", "ogg", "oga", "caf", "mid", "midi", "kar", "mka"].contains(e) { return .audio }
-        if ["zip", "rar", "7z", "tar", "gz", "bz2", "xz"].contains(e) { return .archive }
+        if ["mp3", "m4a", "wav", "aac", "flac", "aiff", "aif", "ogg", "oga", "caf", "mid", "midi", "kar", "mka", "opus", "wma", "amr", "3ga", "m4b", "ac3", "weba"].contains(e) { return .audio }
+        if ["zip", "rar", "7z", "tar", "gz", "bz2", "xz", "tgz", "iso", "dmg", "zst"].contains(e) { return .archive }
         if ["swift", "js", "ts", "py", "java", "kt", "c", "cpp", "h", "m", "cs", "go", "rb", "php", "rs", "sh", "html", "css", "json", "xml", "yml", "yaml", "sql"].contains(e) { return .code }
-        if ["txt", "md", "csv", "log", "tsv"].contains(e) { return .text }
+        if ["txt", "md", "csv", "log", "tsv", "ics", "vcf", "srt", "vtt", "gpx", "kml"].contains(e) { return .text }
         if ["sqlite", "db", "sqlite3", "plist", "bin", "dat"].contains(e) { return .data }
         return .other
     }

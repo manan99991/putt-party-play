@@ -41,14 +41,17 @@ object SubFinder {
         Service("Google Play", listOf("GOOGLE *", "GOOGLE PLAY", "GOOGLE*"), "https://play.google.com/store/account/subscriptions"),
     )
 
-    data class Charge(val line: String, val name: String, val amount: Double, val date: LocalDate?)
+    data class Charge(val line: String, val name: String, val amount: Double, val date: LocalDate?, val currency: String? = null)
 
     data class Sub(val name: String, val amount: Double, val yearly: Boolean, val lastCharged: LocalDate?, val times: Int,
-                   val cancelUrl: String?, val known: Boolean) {
-        val perYear: Double get() = if (yearly) amount else amount * 12
-        val perMonth: Double get() = if (yearly) amount / 12 else amount
-        /** When it should charge again: a month (or a year) after the last charge. */
-        fun next(): LocalDate? = lastCharged?.let { if (yearly) it.plusYears(1) else it.plusMonths(1) }
+                   val cancelUrl: String?, val known: Boolean,
+                   val every: PayEvery? = null, val currency: String? = null,
+                   /** What it cost before the last rise or drop. */ val was: Double? = null, val byHand: Boolean? = null) {
+        val rate: PayEvery get() = every ?: if (yearly) PayEvery.YEARLY else PayEvery.MONTHLY
+        val perYear: Double get() = amount * rate.perYear
+        val perMonth: Double get() = perYear / 12
+        /** When it should charge again: one rhythm after the last charge. */
+        fun next(): LocalDate? = lastCharged?.let { rate.after(it) }
     }
 
     private val moneyRe = Regex("""(?<![\d.,])-?[$£€]?\s?(\d{1,4}(?:[.,]\d{3})*[.,]\d{2})(?!\d)""")
@@ -107,7 +110,8 @@ object SubFinder {
             val amt = amts.lastOrNull() ?: continue
             val d = date(l, now) ?: (if (i > 0) date(lines[i - 1], now) else null)
             val s = service(l)
-            if (s != null) out += Charge(l, s.name, amt, d) else merchant(l)?.let { out += Charge(l, it, amt, d) }
+            if (s != null) out += Charge(l, s.name, amt, d, currency(l) ?: if (i + 1 < lines.size) currency(lines[i + 1]) else null)
+            else merchant(l)?.let { out += Charge(l, it, amt, d, currency(l)) }
         }
         return out
     }
@@ -135,6 +139,28 @@ object SubFinder {
             val c = group.first()
             subs[c.name] = Sub(c.name, c.amount, false, days.max(), group.size, null, false)
         }
+        // Unknown merchants whose price went up: at least three charges in an even rhythm, never far apart in price.
+        for ((name, group) in others.groupBy { it.name }) {
+            val dated = group.filter { it.date != null }.sortedBy { it.date }
+            if (dated.size < 3) continue
+            val every = PayEvery.rhythm(dated.map { it.date!! }) ?: continue
+            if (every == PayEvery.WEEKLY) continue
+            val lo = dated.minOf { it.amount }; val hi = dated.maxOf { it.amount }
+            if (hi > lo * 1.35) continue
+            val c = dated.last()
+            subs[name] = Sub(name, c.amount, every == PayEvery.YEARLY, c.date, dated.size, null, false)
+        }
+        // How often, in what money, and whether the price changed: from every charge of the same name.
+        for ((name, group) in cs.groupBy { it.name }) {
+            var s = subs[name] ?: continue
+            s = s.copy(currency = group.lastOrNull { it.currency != null }?.currency)
+            PayEvery.rhythm(group.mapNotNull { it.date })?.let { r -> s = s.copy(every = r, yearly = r == PayEvery.YEARLY) }
+            val dated = group.filter { it.date != null }.sortedBy { it.date }
+            // Two plans of one company on the same day aren't a rise.
+            val before = dated.lastOrNull { it.amount != s.amount }?.amount
+            if (dated.map { it.date }.toSet().size == dated.size && before != null && s.every != null) s = s.copy(was = before)
+            subs[name] = s
+        }
         return subs.values.sortedByDescending { it.perYear }
     }
 
@@ -142,6 +168,69 @@ object SubFinder {
         ?: ("https://www.google.com/search?q=" + URLEncoder.encode("how to cancel ${s.name} subscription", "UTF-8"))
 
     fun money(v: Double): String = NumberFormat.getCurrencyInstance().apply { maximumFractionDigits = 2 }.format(v)
+    fun money(v: Double, code: String?): String = code?.let { c ->
+        runCatching { NumberFormat.getCurrencyInstance().apply { currency = java.util.Currency.getInstance(c); maximumFractionDigits = 2 }.format(v) }.getOrNull()
+    } ?: money(v)
+
+    fun localCurrency(): String = runCatching { java.util.Currency.getInstance(java.util.Locale.getDefault()).currencyCode }.getOrDefault("USD")
+
+    /** "$" on a phone in Canada is Canadian; a sign that names one currency is that currency. Null when nothing is printed. */
+    fun currency(line: String, local: String = localCurrency()): String? {
+        val up = line.uppercase()
+        for (c in listOf("USD", "EUR", "GBP", "INR", "CAD", "AUD", "NZD", "JPY", "CNY", "BRL", "MXN", "CHF", "SGD", "ZAR", "AED", "SEK", "NOK", "DKK", "PLN", "CZK", "HUF", "TRY", "KRW", "HKD"))
+            if (Regex("\\b$c\\b").containsMatchIn(up)) return c
+        for ((s, c) in listOf("R$" to "BRL", "A$" to "AUD", "C$" to "CAD", "US$" to "USD", "HK$" to "HKD", "S$" to "SGD", "€" to "EUR", "£" to "GBP", "₹" to "INR", "₩" to "KRW", "₺" to "TRY", "₽" to "RUB"))
+            if (line.contains(s)) return c
+        if (line.contains("¥")) return if (local == "CNY") "CNY" else "JPY"
+        if (line.contains("$")) return if (local in listOf("USD", "CAD", "AUD", "NZD", "MXN", "SGD", "HKD")) local else "USD"
+        return null
+    }
+
+    /** What the whole list costs, a line for each currency, the largest first. */
+    fun totals(subs: List<Sub>): List<Pair<String?, Double>> {
+        val local = localCurrency()
+        return subs.groupBy { it.currency ?: local }.map { (k, v) -> k to v.sumOf { it.perYear } }.sortedByDescending { it.second }
+    }
+
+    /** A new check joined with the list: what was typed in by hand stays, what was corrected stays corrected, new prices are
+     *  taken over and a rise is remembered. */
+    fun joined(old: List<Sub>, new: List<Sub>): List<Sub> {
+        val out = old.toMutableList()
+        for (n in new) {
+            val i = out.indexOfFirst { it.name.equals(n.name, ignoreCase = true) }
+            if (i < 0) { out += n; continue }
+            var o = out[i]
+            // An older statement checked later changes nothing.
+            if (o.lastCharged != null && n.lastCharged != null && n.lastCharged.isBefore(o.lastCharged)) continue
+            o = if (n.amount != o.amount && n.lastCharged != null) o.copy(was = o.amount, amount = n.amount) else if (n.was != null) o.copy(was = n.was) else o
+            o = o.copy(lastCharged = n.lastCharged ?: o.lastCharged, currency = n.currency ?: o.currency, times = maxOf(o.times, n.times))
+            if (o.byHand != true) o = o.copy(every = n.every ?: o.every, yearly = n.yearly)
+            out[i] = o
+        }
+        return out.sortedByDescending { it.perYear }
+    }
+
+    /** The list as text to share. */
+    fun text(subs: List<Sub>, say: (String) -> String = { it }, day: (LocalDate) -> String = { it.toString() }): String =
+        (listOf(say("Subscriptions")) + subs.map { s -> "• ${s.name}: ${money(s.amount, s.currency)} · ${say(s.rate.title)}" + (s.next()?.let { " · " + day(it) } ?: "") } +
+            totals(subs).map { "${say("Total")}: ${money(it.second, it.first)} ${say("a year")}" }).joinToString("\n")
+
+    fun toJson(s: Sub): org.json.JSONObject = org.json.JSONObject().apply {
+        put("name", s.name); put("amount", s.amount); put("yearly", s.yearly); put("times", s.times); put("known", s.known)
+        s.lastCharged?.let { put("lastCharged", it.toString()) }; s.cancelUrl?.let { put("cancelUrl", it) }; s.every?.let { put("every", it.name) }
+        s.currency?.let { put("currency", it) }; s.was?.let { put("was", it) }; s.byHand?.let { put("byHand", it) }
+    }
+    fun fromJson(o: org.json.JSONObject): Sub = Sub(o.getString("name"), o.getDouble("amount"), o.optBoolean("yearly"),
+        o.optString("lastCharged").takeIf { it.isNotEmpty() }?.let { runCatching { LocalDate.parse(it) }.getOrNull() }, o.optInt("times", 1),
+        o.optString("cancelUrl").takeIf { it.isNotEmpty() }, o.optBoolean("known"),
+        o.optString("every").takeIf { it.isNotEmpty() }?.let { e -> PayEvery.values().firstOrNull { it.name == e } },
+        o.optString("currency").takeIf { it.isNotEmpty() }, if (o.has("was")) o.getDouble("was") else null, if (o.has("byHand")) o.getBoolean("byHand") else null)
+
+    /** When to remind of a charge on [next], and how many days before it that is: two days before at 9, else as soon as is still in time. Null when it's too late. */
+    fun reminder(next: LocalDate, now: java.time.LocalDateTime = java.time.LocalDateTime.now()): Pair<java.time.LocalDateTime, Int>? {
+        for (d in listOf(2, 1, 0)) next.minusDays(d.toLong()).atTime(9, 0).let { if (it.isAfter(now)) return it to d }
+        return now.plusHours(1).takeIf { it.toLocalDate() == next }?.let { it to 0 }
+    }
 
     fun daysUntil(d: LocalDate, now: LocalDate = LocalDate.now()) = ChronoUnit.DAYS.between(now, d)
 }

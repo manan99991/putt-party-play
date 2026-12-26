@@ -1,5 +1,7 @@
 package com.handytools.app.tools.power
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -43,6 +45,7 @@ import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import com.handytools.app.I18n
 import com.handytools.app.SafeBitmap
+import com.handytools.app.tools.health.HealthTools
 import com.handytools.app.tools.builder.PriceDeal
 import com.handytools.app.ui.ChipRow
 import com.handytools.app.ui.HCard
@@ -64,11 +67,11 @@ private fun t(s: String) = I18n.t(s)
 private fun money(v: Double) = PriceDeal.money(v)
 
 /** The text a photo holds, read on the phone. */
-private suspend fun readPhoto(ctx: Context, uri: Uri): String? = withContext(Dispatchers.IO) {
+internal suspend fun readPhoto(ctx: Context, uri: Uri): String? = withContext(Dispatchers.IO) {
     runCatching {
         val bmp = SafeBitmap.decode(ctx, uri) ?: return@runCatching null
         val r = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
-        try { r.process(InputImage.fromBitmap(bmp, 0)).await().text } finally { r.close() }
+        try { com.handytools.app.tools.ReadingOrder.of(r.process(InputImage.fromBitmap(bmp, 0)).await()) } finally { r.close() }
     }.getOrNull()
 }
 
@@ -79,21 +82,21 @@ private fun Field(value: String, onChange: (String) -> Unit, label: String, modi
 }
 
 /**
- * Price Check (the iPhone's PriceCheckView, ported 14 Dec): five things a shopper needs in the aisle — which size is
+ * Price Check (the iPhone's PriceCheckView, ported 14 Dec): what a shopper needs in the aisle — which size is
  * really the better deal (true unit price across mixed units, troy ounces for gold), whether the cart still fits the
- * budget, what a stacked sale really costs, how to split the bill to the cent, and what the words on a label mean.
+ * budget, what a stacked sale really costs, and how to split the bill to the cent.
  * All on the phone.
  */
 @Composable
 fun PriceCheckToolScreen() {
     var mode by remember { mutableIntStateOf(0) }
-    PowerToolPage("pricecheck", tabs = listOf("Best deal", "Cart vs budget", "Sale price", "Split the bill", "Decode label"), selected = mode, onTab = { mode = it }) {
+    PowerToolPage("pricecheck", tabs = listOf("Best deal", "Cart vs budget", "Sale price", "Split the bill") + HealthTools.priceTabs, selected = mode, onTab = { mode = it }) {
         when (mode) {
             0 -> ComparePanel()
             1 -> CartPanel()
             2 -> SalePanel()
             3 -> SplitPanel()
-            else -> LabelPanel()
+            else -> HealthTools.PriceTab()
         }
     }
 }
@@ -109,6 +112,7 @@ private fun ComparePanel() {
     var busy by remember { mutableStateOf(false) }
     var note by remember { mutableStateOf<String?>(null) }
     var troyManual by remember { mutableStateOf<Boolean?>(null) }
+    com.handytools.app.tools.AskForWork(rows.map { listOf(it.name, it.price, it.size) }.filter { it[1].isNotBlank() }.takeIf { it.size > 1 })
     val troy = troyManual ?: PriceMath.looksPrecious(rows.map { it.name })
     val usesOz = rows.any { it.size.lowercase().contains("oz") }
     val ranked = PriceMath.rank(rows.map { PriceMath.Entry(it.id, it.name, PriceDeal.price(it.price) ?: 0.0, it.size) }, troy)
@@ -129,7 +133,7 @@ private fun ComparePanel() {
             }
         }
     }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { scan(it) }
+    val picker = com.handytools.app.tools.rememberLinePhotos(busy = { busy }) { scan(it) }
     val camera = rememberCamera { scan(it) }
 
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -138,15 +142,15 @@ private fun ComparePanel() {
             HSecondaryButton("From Photos", Modifier.weight(1f), enabled = !busy) { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
         }
         if (busy) WorkProgress("Reading prices…")
-        note?.let { Text(it, fontSize = 12.sp, color = Handy.palette.textSecondary) }
+        note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 12.sp, color = Handy.palette.textSecondary) }
         rows.forEachIndexed { i, row ->
             val r = ranked.firstOrNull { it.entry.id == row.id }
             HCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Field(row.name, { row.name = it }, "Name (optional) — e.g. Store brand")
+                    Field(row.name, { row.name = it }, "Name (optional)")
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Field(row.price, { row.price = it }, "Price", Modifier.weight(1f), number = true, tag = "price-$i")
-                        Field(row.size, { row.size = it }, "Size — 500g, 1.5L, 12 ct", Modifier.weight(1.4f), tag = "size-$i")
+                        Field(row.size, { row.size = it }, "Size (500g)", Modifier.weight(1.4f), tag = "size-$i")
                     }
                     if (r != null) Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(r.perBase?.let { money(it) + " " + t(r.label) } ?: t(r.label), Modifier.weight(1f).testTag("unit-$i"), fontSize = 13.sp,
@@ -174,42 +178,79 @@ private fun ComparePanel() {
     }
 }
 
-private class CartLine { var name by mutableStateOf(""); var price by mutableStateOf("") }
+private class CartLine(name: String = "", price: String = "", count: Int = 1) { var name by mutableStateOf(name); var price by mutableStateOf(price); var count by mutableStateOf(count) }
 
+/** The cart as it's kept between visits. */
+internal object CartKept {
+    private fun prefs(ctx: android.content.Context) = ctx.getSharedPreferences("pricecheck", 0)
+    fun lines(ctx: android.content.Context): List<Triple<String, String, Int>> = runCatching {
+        val a = org.json.JSONArray(prefs(ctx).getString("cart", "[]")); (0 until a.length()).map { a.getJSONObject(it) }.map { Triple(it.optString("name"), it.optString("price"), it.optInt("count", 1)) } }.getOrDefault(emptyList())
+    fun save(ctx: android.content.Context, l: List<Triple<String, String, Int>>) = prefs(ctx).edit().putString("cart", org.json.JSONArray().apply { l.filter { it.first.isNotBlank() || it.second.isNotBlank() }.forEach { put(org.json.JSONObject().put("name", it.first).put("price", it.second).put("count", it.third)) } }.toString()).apply()
+    fun get(ctx: android.content.Context, k: String) = prefs(ctx).getString(k, "").orEmpty()
+    fun put(ctx: android.content.Context, k: String, v: String) = prefs(ctx).edit().putString(k, v).apply()
+}
+
+/** The cart stays until it's cleared: a call, a glance at a message or closing the app no longer empties it in the aisle. */
 @Composable
 private fun CartPanel() {
-    var budget by remember { mutableStateOf("") }
-    val lines = remember { mutableStateListOf(CartLine()) }
-    val total = lines.sumOf { PriceDeal.price(it.price) ?: 0.0 }
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    var budget by remember { mutableStateOf(CartKept.get(ctx, "budget")) }
+    var tax by remember { mutableStateOf(CartKept.get(ctx, "carttax")) }
+    val lines = remember { mutableStateListOf<CartLine>().also { l -> l.addAll(CartKept.lines(ctx).map { CartLine(it.first, it.second, it.third) }); if (l.isEmpty()) l.add(CartLine()) } }
+    var cleared by remember { mutableStateOf<List<CartLine>>(emptyList()) }
+    val now = lines.map { Triple(it.name, it.price, it.count) }
+    androidx.compose.runtime.LaunchedEffect(now) { CartKept.save(ctx, now) }
+    val goods = lines.sumOf { (PriceDeal.price(it.price) ?: 0.0) * it.count }
+    val taxed = goods * (PriceDeal.price(tax) ?: 0.0) / 100
+    val total = goods + taxed
+    val filled = now.any { it.first.isNotBlank() || it.second.isNotBlank() }
     val b = PriceDeal.price(budget)
     val left = b?.let { it - total }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Field(budget, { budget = it }, "Budget (optional)", number = true, tag = "budget")
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Field(budget, { budget = it; CartKept.put(ctx, "budget", it) }, "Budget (optional)", Modifier.weight(1.4f), number = true, tag = "budget")
+            Field(tax, { tax = it; CartKept.put(ctx, "carttax", it) }, "Tax %", Modifier.weight(1f), number = true, tag = "cart-tax")
+        }
         HCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Row {
                     Text(t("Running total"), Modifier.weight(1f), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
                     Text(money(total), Modifier.testTag("cart-total"), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
                 }
+                if (taxed > 0) Text(t("Includes tax") + " " + money(taxed), fontSize = 12.sp, color = Handy.palette.textSecondary)
                 if (left != null) {
                     Row {
                         Text(t(if (left < 0) "Over budget by" else "Left to spend"), Modifier.weight(1f), fontSize = 13.sp, color = Handy.palette.textSecondary)
                         Text(money(abs(left)), Modifier.testTag("cart-left"), color = if (left < 0) MaterialTheme.colorScheme.error else HandyColors.Accent)
                     }
-                    LinearProgressIndicator(progress = { if (b > 0) (total / b).toFloat().coerceIn(0f, 1f) else 0f }, Modifier.fillMaxWidth(),
+                    com.handytools.app.ui.ThinBar(progress = { if (b > 0) (total / b).toFloat().coerceIn(0f, 1f) else 0f }, Modifier.fillMaxWidth(),
                         color = if (left < 0) MaterialTheme.colorScheme.error else HandyColors.Accent)
                 }
             }
         }
         lines.forEachIndexed { i, line ->
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                 Field(line.name, { line.name = it }, "Item", Modifier.weight(1f))
-                Field(line.price, { line.price = it }, "Price", Modifier.width(110.dp), number = true, tag = "cart-price-$i")
+                Field(line.price, { line.price = it }, "Price", Modifier.width(96.dp), number = true, tag = "cart-price-$i")
+                androidx.compose.foundation.layout.Box {
+                    var open by remember { mutableStateOf(false) }
+                    TextButton({ open = true }, Modifier.width(56.dp).testTag("cart-count-$i")) { Text("× ${line.count}", color = HandyColors.Accent, maxLines = 1) }
+                    androidx.compose.material3.DropdownMenu(open, { open = false }, containerColor = com.handytools.app.tools.menuGround()) {
+                        (1..12).forEach { n -> androidx.compose.material3.DropdownMenuItem(text = { Text("× $n") }, onClick = { line.count = n; open = false }) }
+                    }
+                }
+                androidx.compose.material3.IconButton({ lines.removeAt(i); if (lines.isEmpty()) lines.add(CartLine()) }, Modifier.testTag("cart-remove-$i")) { Text("✕", color = Handy.palette.textSecondary, modifier = Modifier.semantics { contentDescription = t("Remove") }) }
             }
         }
-        Row {
+        com.handytools.app.ui.ChipFlow(Modifier.fillMaxWidth()) {
             TextButton({ lines += CartLine() }, Modifier.testTag("cart-add")) { Text("+ " + t("Add item"), color = HandyColors.Accent) }
-            if (lines.size > 1) TextButton({ lines.removeAt(lines.lastIndex) }) { Text("− " + t("Remove"), color = MaterialTheme.colorScheme.error) }
+            if (filled) {
+                TextButton({
+                    val text = now.filter { it.first.isNotBlank() || it.second.isNotBlank() }.joinToString("\n") { (n, p, c) -> n.ifBlank { t("Item") } + (if (c > 1) " × $c" else "") + "  " + money((PriceDeal.price(p) ?: 0.0) * c) } + (if (taxed > 0) "\n" + t("Tax") + "  " + money(taxed) else "") + "\n" + t("Total") + "  " + money(total)
+                    com.handytools.app.tools.LongCopy.copy(ctx, "Tenzy", text)
+                }) { Text(t("Copy"), color = HandyColors.Accent) }
+                TextButton({ cleared = lines.toList(); lines.clear(); lines.add(CartLine()) }, Modifier.testTag("cart-clear")) { Text(t("Start over"), color = HandyColors.Accent) }
+            } else if (cleared.isNotEmpty()) TextButton({ lines.clear(); lines.addAll(cleared); cleared = emptyList() }, Modifier.testTag("cart-back")) { Text(t("Put it back"), color = HandyColors.Accent) }
         }
     }
 }
@@ -299,51 +340,5 @@ private fun SplitPanel() {
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun LabelPanel() {
-    val ctx = LocalContext.current
-    val scope = rememberCoroutineScope()
-    var busy by remember { mutableStateOf(false) }
-    var result by remember { mutableStateOf<PriceMath.Label?>(null) }
-    var showText by remember { mutableStateOf(false) }
-    fun decode(uri: Uri?) {
-        if (uri == null) return
-        busy = true; result = null
-        scope.launch { result = PriceMath.decodeLabel(readPhoto(ctx, uri) ?: ""); busy = false }
-    }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { decode(it) }
-    val camera = rememberCamera { decode(it) }
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            HPrimaryButton("Take a photo", Modifier.weight(1f).testTag("label-camera"), enabled = !busy) { camera() }
-            HSecondaryButton("From Photos", Modifier.weight(1f), enabled = !busy) { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
-        }
-        if (busy) WorkProgress("Reading the label…")
-        val r = result
-        if (r != null) {
-            r.servingLine { f, a -> I18n.fmt(f, *a) }?.let { n -> HCard(Modifier.fillMaxWidth()) { Text("⚠️ " + n, Modifier.padding(12.dp).testTag("label-serving"), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurface) } }
-            if (r.flags.isEmpty()) Text(t(if (r.rawText.isBlank()) "Couldn't read that — try a straight, well-lit shot of the ingredients list." else "Nothing on our watch-list stood out. Here's what we read below."),
-                fontSize = 13.sp, color = Handy.palette.textSecondary)
-            else {
-                Text(t("On this label"), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
-                r.flags.forEach { f ->
-                    HCard(Modifier.fillMaxWidth().testTag("label-flag")) {
-                        Column(Modifier.padding(10.dp)) {
-                            Text(f.term.split(" ").joinToString(" ") { w -> w.replaceFirstChar { it.uppercase() } }, color = MaterialTheme.colorScheme.onSurface)
-                            Text(t(f.note), fontSize = 12.sp, color = Handy.palette.textSecondary)
-                        }
-                    }
-                }
-                Text(t("Guidance, not medical advice. Always check the label itself for allergens."), fontSize = 11.sp, color = Handy.palette.textSecondary)
-            }
-            if (r.rawText.isNotBlank()) {
-                TextButton({ showText = !showText }) { Text(t("Text we read") + if (showText) " ▲" else " ▼", color = HandyColors.Accent) }
-                if (showText) Text(r.rawText, fontSize = 12.sp, color = Handy.palette.textSecondary)
-            }
-        } else if (!busy) Text(t("Confused by an ingredients list? Snap it and get a plain-language read of the additives, allergens and the serving-size math."),
-            fontSize = 13.sp, color = Handy.palette.textSecondary)
     }
 }

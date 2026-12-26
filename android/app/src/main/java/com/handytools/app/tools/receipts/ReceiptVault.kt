@@ -17,6 +17,7 @@ data class Receipt(
     val id: Long,
     val merchant: String,
     val total: String,
+    /** 0: no day could be read and none was put in. Nothing is counted from today instead. */
     val purchaseMs: Long,
     val warrantyMonths: Int,
     val imagePath: String,
@@ -25,16 +26,17 @@ data class Receipt(
     val returnDays: Int? = null,
     val addedMs: Long = id,
 ) {
+    val dated: Boolean get() = purchaseMs > 0
     val warrantyEndMs: Long
-        get() = Calendar.getInstance().apply { timeInMillis = purchaseMs; add(Calendar.MONTH, warrantyMonths) }.timeInMillis
+        get() = if (!dated) Long.MAX_VALUE else Calendar.getInstance().apply { timeInMillis = purchaseMs; add(Calendar.MONTH, warrantyMonths) }.timeInMillis
 
     fun warrantyEnds(zone: ZoneId = ZoneId.systemDefault()): LocalDate? =
-        if (warrantyMonths <= 0) null else Instant.ofEpochMilli(purchaseMs).atZone(zone).toLocalDate().plusMonths(warrantyMonths.toLong())
+        if (warrantyMonths <= 0 || !dated) null else Instant.ofEpochMilli(purchaseMs).atZone(zone).toLocalDate().plusMonths(warrantyMonths.toLong())
 
     /** Last day to return it: the purchase day + the store's return window. */
     fun returnBy(zone: ZoneId = ZoneId.systemDefault()): LocalDate? {
         val d = returnDays ?: return null
-        if (d <= 0) return null
+        if (d <= 0 || !dated) return null
         return Instant.ofEpochMilli(purchaseMs).atZone(zone).toLocalDate().plusDays(d.toLong())
     }
 
@@ -65,41 +67,33 @@ object ReceiptVault {
             if (n in 1..365) return n
         }
         val m = Regex("""(?:return(?:s)?\s+(?:by|before|until|accepted\s+until)|return\s+deadline:?)\s+(.{4,30})""").find(t) ?: return null
-        val whenDay = dates(m.groupValues[1], today).firstOrNull() ?: return null
+        val whenDay = dates(m.groupValues[1], today.plusYears(3), PaperPlace.dayFirst(text)).firstOrNull() ?: return null
         val days = ChronoUnit.DAYS.between(purchase ?: today, whenDay).toInt()
         return if (days in 1..365) days else null
     }
 
-    private val months = listOf("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec")
-    private val dateRe = Regex(
-        """(?i)\b(\d{4})-(\d{1,2})-(\d{1,2})\b""" +
-            """|\b(\d{1,2})[/.\-](\d{1,2})[/.\-](\d{2,4})\b""" +
-            """|\b(\d{1,2})(?:st|nd|rd|th)?\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?,?\s+(\d{4})\b""" +
-            """|\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})\b"""
-    )
+    private val counts = mapOf("one" to 1, "two" to 2, "three" to 3, "four" to 4, "five" to 5, "ten" to 10)
+    /** "2 YEAR MANUFACTURER WARRANTY", "Warranty: 24 months", "limited warranty 90 days" in months; null when the paper names no length (the iPhone's rule). */
+    fun guessWarrantyMonths(text: String): Int? {
+        val t = text.lowercase().replace("\n", " "); val n = "(\\d{1,3}|one|two|three|four|five|ten)"
+        for (p in listOf("\\b$n[\\s-]*(year|yr|month|mo|day)s?\\b[a-z\\s,&'-]{0,40}\\b(?:warranty|guarantee)", "\\b(?:warranty|guarantee)\\b[a-z\\s,:&'-]{0,30}?\\b$n[\\s-]*(year|yr|month|mo|day)s?\\b")) {
+            val m = Regex(p).find(t) ?: continue
+            val v = m.groupValues[1].toIntOrNull() ?: counts[m.groupValues[1]] ?: continue
+            val k = when (m.groupValues[2][0]) { 'y' -> v * 12; 'm' -> v; else -> Math.round(v / 30.0).toInt() }
+            if (k in 1..300) return k
+        }
+        return null
+    }
 
-    /** Every date written in [text]. "05/06/2026" is read month first, unless that can't be a date. */
-    fun dates(text: String, today: LocalDate = LocalDate.now()): List<LocalDate> = dateRe.findAll(text).mapNotNull { m ->
-        val g = m.groupValues
-        runCatching {
-            when {
-                g[1].isNotEmpty() -> LocalDate.of(g[1].toInt(), g[2].toInt(), g[3].toInt())
-                g[4].isNotEmpty() -> {
-                    var y = g[6].toInt(); if (y < 100) y += 2000
-                    val a = g[4].toInt(); val b = g[5].toInt()
-                    if (a <= 12) LocalDate.of(y, a, b) else LocalDate.of(y, b, a)
-                }
-                g[7].isNotEmpty() -> LocalDate.of(g[9].toInt(), months.indexOf(g[8].lowercase().take(3)) + 1, g[7].toInt())
-                else -> LocalDate.of(g[12].toInt(), months.indexOf(g[10].lowercase().take(3)) + 1, g[11].toInt())
-            }
-        }.getOrNull()
-    }.toList()
+    /** Every date written in [text]. "05/06/2026" is read the way the paper's country writes it, or this phone's region when it doesn't say. */
+    fun dates(text: String, today: LocalDate = LocalDate.now(), dayFirst: Boolean = PaperPlace.dayFirst(text)): List<LocalDate> = PaperPlace.days(text, today, dayFirst)
 
     /** The purchase day: the latest date on the receipt that isn't in the future. */
     fun guessDate(text: String, today: LocalDate = LocalDate.now()): LocalDate? =
         dates(text, today).filter { !it.isAfter(today.plusDays(1)) && it.year >= 1990 }.maxOrNull()
 
-    /** The notable bought lines, for search and the claim pack. */
+    /** What was bought, for search and the claim pack: the lines with a price of their own (an address or a phone number isn't one). */
+    fun items(text: String): List<String> = ReceiptRules.read(text).items.map { it.first }.filter { n -> n.count { it.isLetter() } >= 3 }.take(60).ifEmpty { guessItems(text.lines().map { it.trim() }.filter { it.isNotEmpty() }) }
     fun guessItems(lines: List<String>): List<String> = lines.filter { l ->
         val low = l.lowercase()
         l.count { it.isLetter() } >= 3 && listOf("total", "subtotal", "tax", "change", "cash", "visa", "mastercard", "balance", "receipt", "thank").none { low.contains(it) }

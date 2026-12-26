@@ -25,11 +25,10 @@ class FileTranscriberTest {
         assertEquals(20_000L, FileTranscriber.budgetMs(3_000))   // 3s clip: 2.5x is below the floor
     }
 
-    @Test fun budgetScalesWithLengthThenCapsAtFifteenMinutes() {
+    @Test fun budgetScalesWithLengthAndIsNeverCapped() {
         // ~2.5x the clip in the middle of the range.
         assertEquals(150_000L, FileTranscriber.budgetMs(60_000))        // 1 min → 2.5 min
         assertEquals(600_000L, FileTranscriber.budgetMs(4 * 60_000))    // 4 min → 10 min
-        // Capped at 15 min no matter how long the clip.
-        assertEquals(900_000L, FileTranscriber.budgetMs(60 * 60_000L))  // 1 hour → 15 min cap
+        assertEquals(9_000_000L, FileTranscriber.budgetMs(60 * 60_000L))  // an hour is heard to its end
     }
 }

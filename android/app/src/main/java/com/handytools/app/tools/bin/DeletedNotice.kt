@@ -41,7 +41,9 @@ import kotlinx.coroutines.flow.MutableStateFlow
  */
 object DeletedNotice {
     const val APP = "Moved to Recently deleted. Settings › Recently deleted puts it back for 30 days."
-    const val PHOTOS = "They're in the phone's bin for 30 days — you can get them back from the Gallery or Files app."
+    const val PHOTOS = "They're in the phone's trash for 30 days — you can get them back from the Gallery or Files app."
+    /** Recently deleted is in My stuff now; the sentence, in every language, still named Settings. */
+    fun place(said: String): String = said.replace(I18n.t("Settings") + " ›", I18n.t("My stuff") + " ›")
     val message = MutableStateFlow<String?>(null)
     private const val KEY = "deletednote.snoozedUntil"
 
@@ -58,14 +60,14 @@ fun DeletedNoticeHost() {
     var dontShow by remember(msg) { mutableStateOf(false) }
     val text = msg ?: return
     Box(Modifier.fillMaxSize().padding(16.dp).padding(bottom = 72.dp), contentAlignment = Alignment.BottomCenter) {
-        Surface(shape = RoundedCornerShape(16.dp), tonalElevation = 6.dp, shadowElevation = 6.dp, modifier = Modifier.fillMaxWidth().testTag("deleted-banner")) {
+        Surface(shape = RoundedCornerShape(16.dp), tonalElevation = 6.dp, shadowElevation = 6.dp, color = com.handytools.app.tools.menuGround(), modifier = Modifier.fillMaxWidth().testTag("deleted-banner")) {
             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(I18n.t(text), style = MaterialTheme.typography.bodyMedium)
+                Text(DeletedNotice.place(I18n.t(text)), style = MaterialTheme.typography.bodyMedium)
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Row(Modifier.weight(1f).heightIn(min = 48.dp).clickable { dontShow = !dontShow }.testTag("deleted-dont-show"), verticalAlignment = Alignment.CenterVertically) {
                         Icon(if (dontShow) Icons.Filled.CheckBox else Icons.Filled.CheckBoxOutlineBlank, contentDescription = null, modifier = Modifier.size(20.dp))
                         Spacer(Modifier.size(6.dp))
-                        Text(I18n.t("Don't show this for a month"), style = MaterialTheme.typography.bodySmall, maxLines = 1)
+                        Text(I18n.t("Don't show this for a month"), style = MaterialTheme.typography.bodySmall, maxLines = 2)
                     }
                     TextButton({ if (dontShow) DeletedNotice.snoozeForAMonth(ctx); DeletedNotice.message.value = null }, Modifier.testTag("deleted-ok")) { Text(I18n.t("OK")) }
                 }

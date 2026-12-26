@@ -1,5 +1,6 @@
 package com.handytools.app.tools.measure
 
+import com.handytools.app.tools.SavedList
 import android.Manifest
 import android.app.Activity
 import android.content.Context
@@ -91,14 +92,13 @@ import java.util.UUID
 object MeasureStore {
     data class Saved(val id: String, val name: String, val value: String, val date: Long)
     private fun file(ctx: Context) = File(File(ctx.filesDir, "measure").apply { mkdirs() }, "list.json")
-    fun load(ctx: Context): List<Saved> = runCatching {
-        val a = JSONArray(file(ctx).readText())
-        (0 until a.length()).map { a.getJSONObject(it).let { o -> Saved(o.getString("id"), o.getString("name"), o.getString("value"), o.optLong("date")) } }
-    }.getOrDefault(emptyList())
-    private fun store(ctx: Context, l: List<Saved>) = runCatching {
-        file(ctx).writeText(JSONArray().apply { l.forEach { put(JSONObject().put("id", it.id).put("name", it.name).put("value", it.value).put("date", it.date)) } }.toString())
+    fun load(ctx: Context): List<Saved> = SavedList.read(file(ctx), this::one)
+    private fun one(o: JSONObject) = Saved(o.getString("id"), o.getString("name"), o.getString("value"), o.optLong("date"))
+    private fun store(ctx: Context, l: List<Saved>) {
+        SavedList.write(file(ctx), JSONArray().apply { l.forEach { put(JSONObject().put("id", it.id).put("name", it.name).put("value", it.value).put("date", it.date)) } }, this::one)
     }
     fun add(ctx: Context, name: String, value: String) {
+        com.handytools.app.tools.Handed.over()
         store(ctx, listOf(Saved(UUID.randomUUID().toString(), name.trim().ifEmpty { "Measurement" }, value, System.currentTimeMillis())) + load(ctx))
     }
     fun remove(ctx: Context, s: Saved) {
@@ -163,11 +163,11 @@ fun MeasureScreen() {
                     Text(t(if (ar.support == ArMeasure.Support.READY) "Or without the camera" else "Measure another way"), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         if (ar.support == ArMeasure.Support.READY) {
-                            HSecondaryButton("Ruler on the screen", Modifier.weight(1f).testTag("measure-ruler")) { other = 1 }
+                            HSecondaryButton("Screen ruler", Modifier.weight(1f).testTag("measure-ruler")) { other = 1 }
                             HSecondaryButton("From a photo", Modifier.weight(1f).testTag("measure-photo")) { other = 2 }
                         } else {
-                            HPrimaryButton("Measure from a photo", Modifier.weight(1f).testTag("measure-photo")) { other = 2 }
-                            HSecondaryButton("Ruler on the screen", Modifier.weight(1f).testTag("measure-ruler")) { other = 1 }
+                            HPrimaryButton("From a photo", Modifier.weight(1f).testTag("measure-photo")) { other = 2 }
+                            HSecondaryButton("Screen ruler", Modifier.weight(1f).testTag("measure-ruler")) { other = 1 }
                         }
                     }
                 }
@@ -226,6 +226,7 @@ private fun Measuring(ar: ArMeasure, job: MeasureFlow.Job, metric: Boolean, onBa
         onDispose { lifecycle.lifecycle.removeObserver(obs); view.onPause(); ar.pause() }
     }
     val p = ar.points
+    com.handytools.app.tools.AskForWork(if (p.isEmpty()) null else p.size to closed)
     // A floor closes itself when the next corner lands back on the first one.
     LaunchedEffect(p.size) {
         if (job == MeasureFlow.Job.FLOOR && !closed && p.size >= 4 && MeasureMath.distance(p[0], p.last()) < 0.15f) { ar.undo(); closed = true }
@@ -269,7 +270,7 @@ private fun Measuring(ar: ArMeasure, job: MeasureFlow.Job, metric: Boolean, onBa
             Text(t(text), fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = Color.White, modifier = Modifier.testTag("measure-step"))
         }
         MeasureFlow.readout(job, p, ar.aim, closed, metric)?.let {
-            Text(it, Modifier.align(Alignment.BottomCenter).padding(12.dp).background(Color(0x99000000), RoundedCornerShape(12.dp)).padding(horizontal = 14.dp, vertical = 6.dp),
+            Text(com.handytools.app.I18n.t(it), Modifier.align(Alignment.BottomCenter).padding(12.dp).background(Color(0x99000000), RoundedCornerShape(12.dp)).padding(horizontal = 14.dp, vertical = 6.dp),
                 fontSize = 30.sp, fontWeight = FontWeight.Bold, color = Color.White)
         }
     }
@@ -307,8 +308,8 @@ private fun Measuring(ar: ArMeasure, job: MeasureFlow.Job, metric: Boolean, onBa
                 }
             }
             val summary = MeasureFlow.summary(job, p, metric) { t(it) }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                HChip("Copy", false) { (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager).setPrimaryClip(android.content.ClipData.newPlainText("Measure", summary)); note = "Copied." }
+            com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                HChip("Copy", false) { com.handytools.app.tools.LongCopy.copy(ctx, "Measure", summary); note = "Copied." }
                 HChip("Share", false) { Share.text(ctx, summary) }
                 HChip("Save", false) { name = ""; naming = true }
             }
@@ -374,14 +375,14 @@ private fun BuyCard(p: List<V3>, metric: Boolean) {
             Stepper("${t("Windows")} $windows", { if (windows > 0) windows-- }, { if (windows < 10) windows++ })
             Stepper("${t("Coats of paint")} $coats", { if (coats > 1) coats-- }, { if (coats < 3) coats++ })
             Row2(t("Wall area"), area(n.wallArea)); Row2(t("Paint"), RoomMath.paintText(n, metric)); Row2(t("Flooring (with 10% for cuts)"), area(n.flooring))
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            com.handytools.app.ui.ChipFlow(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(t("Tile size"), fontSize = 12.sp, color = Handy.palette.textSecondary)
                 (if (metric) listOf(0.2, 0.3, 0.6) else listOf(0.1524, 0.3048, 0.6096)).forEach { side ->
                     HChip(if (metric) "${(side * 100).toInt()} cm" else "${Math.round(side / 0.0254)}\"", kotlin.math.abs(tile - side) < 0.001) { tile = side }
                 }
             }
             Row2(t("Tiles (10% spare)"), "${n.tiles}", true)
-            Text(t("Usual numbers: a litre of paint covers about 10 m² per coat; check the can. Doors and windows are taken off the walls."), fontSize = 12.sp, color = Handy.palette.textSecondary)
+            Text(t("Usual numbers: a liter of paint covers about 10 m² per coat; check the can. Doors and windows are taken off the walls."), fontSize = 12.sp, color = Handy.palette.textSecondary)
             HSecondaryButton("Share the shopping list") {
                 Share.text(ctx, listOf("${t("Room")}: ${MeasureFlow.summary(MeasureFlow.Job.FLOOR, p, metric) { t(it) }}", "${t("Paint")} ($coats ${t("coats")}): ${RoomMath.paintText(n, metric)}",
                     "${t("Flooring")}: ${area(n.flooring)}", "${t("Tiles")}: ${n.tiles}").joinToString("\n"))
@@ -393,7 +394,7 @@ private fun BuyCard(p: List<V3>, metric: Boolean) {
 @Composable
 private fun Stepper(label: String, minus: () -> Unit, plus: () -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Text(label, Modifier.weight(1f), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurface)
+        Text(com.handytools.app.I18n.t(label), Modifier.weight(1f), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurface)
         TextButton(minus) { Text("−", fontSize = 20.sp, color = HandyColors.Accent) }
         TextButton(plus) { Text("+", fontSize = 20.sp, color = HandyColors.Accent) }
     }
@@ -411,6 +412,8 @@ internal fun FromPhoto(metric: Boolean, start: Bitmap? = null, onSaved: () -> Un
     var taps by remember { mutableStateOf(listOf<Pair<Float, Float>>()) }
     var box by remember { mutableStateOf(IntSize(1, 1)) }
     var note by remember { mutableStateOf<String?>(null) }
+    com.handytools.app.tools.AskForWork(taps.ifEmpty { null })
+    // One only: the taps are measured on one picture.
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { u: Uri? -> if (u != null) { bmp = SafeBitmap.decode(ctx, u, 2000); taps = emptyList() } }
     val camera = com.handytools.app.ui.rememberCamera { u -> bmp = SafeBitmap.decode(ctx, u, 2000); taps = emptyList() }
     Text(t("Lay a bank card, a sheet of paper or a coin flat next to what you're measuring, and take the photo straight down."), fontSize = 13.sp, color = Handy.palette.textSecondary)
@@ -425,16 +428,20 @@ internal fun FromPhoto(metric: Boolean, start: Bitmap? = null, onSaved: () -> Un
     }
     val step = when (taps.size) { 0 -> when (ref) { 0, 1 -> "Tap one end of the card."; 2, 3 -> "Tap one end of the sheet."; else -> "Tap one side of the coin." }; 1 -> "Tap its other end."; 2 -> "Now tap one end of what you're measuring."; 3 -> "Tap its other end."; else -> "Measured. Tap Start over to measure something else in the photo." }
     Text(t(step), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.testTag("measure-photo-step"))
+    val measured = if (taps.size == 4) MeasureMath.fromPhoto(taps[0], taps[1], MeasureMath.references[ref].second, taps[2], taps[3]) else null
+    // Once measured, the photo shows the numbers drawn on it: exactly the picture Share sends.
+    val marked = remember(b, taps, measured, metric) { measured?.let { MeasurePhoto.annotate(b, taps, MeasureMath.length(it, metric)) } }
     Box(Modifier.fillMaxWidth().aspectRatio(b.width.toFloat() / b.height).clip(RoundedCornerShape(12.dp)).onSizeChanged { box = it }) {
-        Image(b.asImageBitmap(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
+        Image((marked ?: b).asImageBitmap(), null, Modifier.fillMaxSize().testTag(if (marked != null) "measure-photo-marked" else "measure-photo-plain"), contentScale = ContentScale.Fit)
         Canvas(Modifier.fillMaxSize().testTag("measure-photo-canvas").pointerInput(b) {
             detectTapGestures { o -> if (taps.size < 4) taps = taps + (o.x / box.width * b.width to o.y / box.height * b.height) }
         }) {
             val s = this.size.width / b.width
             val pts = taps.map { Offset(it.first * s, it.second * s) }
-            pts.forEachIndexed { i, o -> drawCircle(if (i < 2) Color(0xFF0EA5E9) else HandyColors.Accent, 7.dp.toPx(), o) }
-            if (pts.size >= 2) drawLine(Color(0xFF0EA5E9), pts[0], pts[1], 3.dp.toPx())
-            if (pts.size >= 4) drawLine(HandyColors.Accent, pts[2], pts[3], 3.dp.toPx())
+            if (marked == null) {
+                pts.forEachIndexed { i, o -> drawCircle(if (i < 2) Color(0xFF0EA5E9) else HandyColors.Accent, 7.dp.toPx(), o) }
+                if (pts.size >= 2) drawLine(Color(0xFF0EA5E9), pts[0], pts[1], 3.dp.toPx())
+            }
         }
     }
     if (taps.size == 4) {
@@ -445,7 +452,14 @@ internal fun FromPhoto(metric: Boolean, start: Bitmap? = null, onSaved: () -> Un
                 Row2(t("Length"), MeasureMath.length(m, metric), true, Modifier.testTag("measure-photo-length"))
                 Text(t("Right when the thing and the reference lie flat, side by side, and the photo is taken straight on."), fontSize = 12.sp, color = Handy.palette.textSecondary)
                 WillItFit(m, null, metric)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    HChip("Share picture", false) {
+                        marked?.let { pic ->
+                            val f = java.io.File(ctx.cacheDir, "Measured ${System.currentTimeMillis()}.jpg")
+                            f.outputStream().use { pic.compress(Bitmap.CompressFormat.JPEG, 92, it) }
+                            Share.file(ctx, f, "image/jpeg")
+                        }
+                    }
                     HChip("Share", false) { Share.text(ctx, t("Length") + ": " + MeasureMath.length(m, metric)) }
                     HChip("Save", false) { MeasureStore.add(ctx, t("From a photo"), t("Length") + ": " + MeasureMath.length(m, metric)); note = "Saved to My measurements"; onSaved() }
                 }
@@ -453,7 +467,7 @@ internal fun FromPhoto(metric: Boolean, start: Bitmap? = null, onSaved: () -> Un
             }
         }
     }
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         HChip("Start over", false) { taps = emptyList(); note = null }
         HChip("Another photo", false) { bmp = null; taps = emptyList(); note = null }
     }
@@ -465,5 +479,38 @@ internal fun FromPhoto(metric: Boolean, start: Bitmap? = null, onSaved: () -> Un
 private fun FlowRowRefs(sel: Int, onPick: (Int) -> Unit) {
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         MeasureMath.references.forEachIndexed { i, (n, _) -> HChip(n, sel == i) { onPick(i) } }
+    }
+}
+
+
+/** The photo with what was measured drawn on it (the iPhone's measured photo): the reference in blue, the measured line in lime with its length. */
+object MeasurePhoto {
+    fun annotate(b: Bitmap, taps: List<Pair<Float, Float>>, label: String): Bitmap {
+        val out = b.copy(Bitmap.Config.ARGB_8888, true)
+        val c = android.graphics.Canvas(out)
+        val u = minOf(out.width, out.height).toFloat()
+        val line = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply { strokeWidth = maxOf(3f, u * 0.008f); strokeCap = android.graphics.Paint.Cap.ROUND }
+        val dot = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG)
+        fun seg(i: Int, color: Int) {
+            if (taps.size < i + 2) return
+            val (x1, y1) = taps[i]; val (x2, y2) = taps[i + 1]
+            line.color = android.graphics.Color.WHITE; line.strokeWidth = maxOf(5f, u * 0.013f); c.drawLine(x1, y1, x2, y2, line)
+            line.color = color; line.strokeWidth = maxOf(3f, u * 0.008f); c.drawLine(x1, y1, x2, y2, line)
+            dot.color = color; c.drawCircle(x1, y1, u * 0.012f, dot); c.drawCircle(x2, y2, u * 0.012f, dot)
+        }
+        seg(0, 0xFF0EA5E9.toInt()); seg(2, 0xFFD2FF3A.toInt())
+        if (taps.size >= 4) {
+            val (x1, y1) = taps[2]; val (x2, y2) = taps[3]
+            val text = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+                textSize = maxOf(18f, u * 0.055f); typeface = android.graphics.Typeface.DEFAULT_BOLD; color = 0xFF0B0B10.toInt(); textAlign = android.graphics.Paint.Align.CENTER
+            }
+            val w = text.measureText(label); val h = text.textSize
+            val cx = ((x1 + x2) / 2).coerceIn(w / 2 + h * 0.6f, out.width - w / 2 - h * 0.6f)
+            val cy = ((y1 + y2) / 2 - h * 1.1f).coerceIn(h * 1.2f, out.height - h * 0.4f)
+            val pill = android.graphics.RectF(cx - w / 2 - h * 0.45f, cy - h * 1.05f, cx + w / 2 + h * 0.45f, cy + h * 0.35f)
+            dot.color = 0xFFD2FF3A.toInt(); c.drawRoundRect(pill, h * 0.5f, h * 0.5f, dot)
+            c.drawText(label, cx, cy, text)
+        }
+        return out
     }
 }

@@ -28,8 +28,8 @@ echo "NDK: $NDK"
 TC="$NDK/toolchains/llvm/prebuilt/linux-x86_64"
 
 VIDEO_DECODERS="mpeg1video mpeg2video mpeg4 msmpeg4v1 msmpeg4v2 msmpeg4v3 wmv1 wmv2 wmv3 wmv3image vc1 vc1image flv h263 h263p h264 vp6 vp6a vp6f rv10 rv20 rv30 rv40 dvvideo mjpeg cinepak msvideo1 svq1 svq3 theora indeo3 indeo4 indeo5"
-AUDIO_DECODERS="ac3 eac3 mp1 mp2 mp3 mp1float mp2float mp3float wmav1 wmav2 wmapro wmavoice aac aac_latm dca cook ra_144 ra_288 sipr atrac3 nellymoser vorbis amrnb alac flac pcm_s16le pcm_s16be pcm_u8 pcm_s24le pcm_s24be pcm_s32le pcm_dvd pcm_bluray pcm_alaw pcm_mulaw adpcm_ima_wav adpcm_ms adpcm_swf adpcm_ima_qt"
-DEMUXERS="mpegps mpegts mpegtsraw mpegvideo asf asf_o flv live_flv rm avi dv mov matroska h264 m4v h263 ac3 eac3 dts mp3 wav aac ogg"
+AUDIO_DECODERS="ac3 eac3 mp1 mp2 mp3 mp1float mp2float mp3float wmav1 wmav2 wmapro wmavoice aac aac_latm dca cook ra_144 ra_288 sipr atrac3 nellymoser vorbis amrnb alac flac pcm_s16le pcm_s16be pcm_u8 pcm_s24le pcm_s24be pcm_s32le pcm_dvd pcm_bluray pcm_alaw pcm_mulaw adpcm_ima_wav adpcm_ms adpcm_swf adpcm_ima_qt pcm_s32be pcm_f32be pcm_f64be pcm_f32le pcm_f64le pcm_s8 pcm_s24le_planar mace3 mace6 gsm qdm2"
+DEMUXERS="mpegps mpegts mpegtsraw mpegvideo asf asf_o flv live_flv rm avi dv mov matroska h264 m4v h263 ac3 eac3 dts mp3 wav aac ogg aiff caf"
 PARSERS="mpegvideo mpeg4video mpegaudio ac3 aac aac_latm dca h263 h264 vc1 mjpeg dvd_nav cook rv30 rv40 vorbis flac dvdsub"
 FILTERS="buffer buffersink abuffer abuffersink bwdif yadif format scale null anull aformat aresample"
 

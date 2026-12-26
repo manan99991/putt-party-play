@@ -17,7 +17,7 @@ object PhotoJobsMath {
     val markets = listOf(Market("amazon", "Amazon", 2000, 0.85), Market("ebay", "eBay", 1600, 0.8), Market("etsy", "Etsy", 2000, 0.75), Market("fbm", "Marketplace", 1200, 0.78))
 
     enum class Look(val title: String) { NATURAL("Natural"), VIVID("Vivid"), WARM("Warm"), MONO("Black & white") }
-    enum class ProfileBackground(val title: String) { KEEP("Keep"), BLUR("Blur"), PLAIN("Plain colour") }
+    enum class ProfileBackground(val title: String) { KEEP("Keep"), BLUR("Blur"), PLAIN("Plain color") }
 
     data class Box(val x: Int, val y: Int, val w: Int, val h: Int)
 

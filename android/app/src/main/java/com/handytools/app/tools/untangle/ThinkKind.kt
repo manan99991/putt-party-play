@@ -31,7 +31,7 @@ object ThinkKind {
         val t = raw.trim()
         if (has(t, "(how does (this|it|that) (sound|come across|read|land)|what does (this|she|he|it|that|they) (mean|really mean)|is (this|it|that) (rude|ok|okay|passive|mean|too much|harsh)|(is|are) (he|she|they|my \\w+) (mad|upset|angry|annoyed|annoyed with me)|read between the lines|what'?s the tone|judge (this|the tone))")
             || has(t, "\\b(he|she|they|my (boss|manager|partner|wife|husband|friend|mum|mom|dad|landlord|client)) (said|wrote|texted|replied|messaged|sent)\\b.{0,20}[:\"“]")) return Kind.JUDGE
-        if (has(t, "^(please\\s+)?(re-?word|rewrite|rephrase|reply to|respond to|make (this|it) (sound|more|less|shorter|nicer|polite)|fix (this|my) (message|email|text)|write (a|an|me a) (message|email|text|note|reply))")
+        if (has(t, "^(please\\s+)?(help me\\s+)?(re-?word|rewrite|rephrase|reply to|respond to|make (this|it) (sound|more|less|shorter|nicer|polite)|fix (this|my) (message|email|text)|(write|draft) (a|an|me a|me an|my) (message|email|text|note|reply|apology|thank ?you|complaint|resignation|condolence))")
             || has(t, "^(hi|hey|hello|dear)\\b.{25,}")) return Kind.MESSAGE
         if (isPlaces(t)) return Kind.PLACES
         if (has(t, "^how long (will|does|would|should|do|might)|\\bhow long (it|this|that) (will|would)? ?take|\\bestimate (how long|the time)|\\bhow much time\\b")) return Kind.ESTIMATE

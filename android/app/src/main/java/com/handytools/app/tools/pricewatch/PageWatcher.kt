@@ -41,17 +41,15 @@ object PageWatcher {
 
     private fun prefs(ctx: Context) = ctx.getSharedPreferences("pricewatch", 0)
 
-    fun load(ctx: Context): List<PageWatch> = runCatching {
-        val a = JSONArray(prefs(ctx).getString("pages", "[]"))
-        (0 until a.length()).map { a.getJSONObject(it) }.map { o ->
+    fun load(ctx: Context): List<PageWatch> = com.handytools.app.tools.SavedList.parse(prefs(ctx).getString("pages", null), this::one)
+    private fun one(o: JSONObject): PageWatch {
             val w = o.getJSONObject("watch"); val m = o.optJSONObject("memory") ?: JSONObject()
-            PageWatch(o.getString("id"), o.getString("name"), o.getString("url"),
+            return PageWatch(o.getString("id"), o.getString("name"), o.getString("url"),
                 Watch(runCatching { Condition.valueOf(w.getString("condition")) }.getOrDefault(Condition.BELOW), w.optDouble("value", 0.0), w.optString("near")),
                 Memory(if (m.has("last")) m.getDouble("last") else null, m.optBoolean("armed", true), if (m.has("fired")) m.getLong("fired") else null),
                 if (o.has("checked")) o.getLong("checked") else null, if (o.has("value")) o.getDouble("value") else null,
                 o.optString("problem").ifEmpty { null }, o.optString("etag").ifEmpty { null })
-        }
-    }.getOrDefault(emptyList())
+    }
 
     fun save(ctx: Context, pages: List<PageWatch>) {
         val a = JSONArray()
@@ -61,7 +59,7 @@ object PageWatcher {
                 .put("memory", JSONObject().apply { p.memory.last?.let { put("last", it) }; put("armed", p.memory.armed); p.memory.fired?.let { put("fired", it) } })
                 .apply { p.lastChecked?.let { put("checked", it) }; p.lastValue?.let { put("value", it) }; p.problem?.let { put("problem", it) }; p.etag?.let { put("etag", it) } })
         }
-        prefs(ctx).edit().putString("pages", a.toString()).apply()
+        prefs(ctx).edit().putString("pages", com.handytools.app.tools.SavedList.keeping(prefs(ctx).getString("pages", null), a, this::one).toString()).apply()
         schedule(ctx, pages.isNotEmpty())
     }
 
@@ -79,7 +77,7 @@ object PageWatcher {
         val code = c.responseCode
         when {
             code == 304 -> Fetch.Unchanged
-            code !in 200..299 -> Fetch.Failed("The page didn't open (error $code).")
+            code !in 200..299 -> Fetch.Failed(com.handytools.app.I18n.f("The page didn't open (error %@).", code))
             else -> {
                 val bytes = c.inputStream.use { s -> val out = java.io.ByteArrayOutputStream(); val buf = ByteArray(16_384); var n = 0
                     while (true) { val r = s.read(buf); if (r < 0) break; n += r; if (n > MAX_BYTES) break; out.write(buf, 0, r) }; if (n > MAX_BYTES) null else out.toByteArray() }
@@ -123,7 +121,7 @@ object PageWatcher {
         nm.createNotificationChannel(NotificationChannel(CHANNEL, I18n.t("Price Watch"), NotificationManager.IMPORTANCE_DEFAULT))
         val open = PendingIntent.getActivity(ctx, 7741, Intent(ctx, MainActivity::class.java).putExtra("route", "pricewatch")
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
-        runCatching { nm.notify(("pw" + p.id + (if (test) "t" else "")).hashCode(), NotificationCompat.Builder(ctx, CHANNEL).setSmallIcon(R.drawable.ic_notif)
+        runCatching { com.handytools.app.tools.notice.Notices.send(ctx, com.handytools.app.tools.notice.Notices.Kind.WATCH, CHANNEL, ("pw" + p.id + (if (test) "t" else "")).hashCode(), NotificationCompat.Builder(ctx, CHANNEL).setSmallIcon(R.drawable.ic_notif)
             .setContentTitle((if (test) I18n.t("Test") + " · " else "") + I18n.t("Price Watch")).setContentText(line + " " + I18n.t("Tap to see it."))
             .setStyle(NotificationCompat.BigTextStyle().bigText(line + " " + I18n.t("Tap to see it."))).setContentIntent(open).setAutoCancel(true).build()) }
     }

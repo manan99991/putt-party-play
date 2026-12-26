@@ -59,6 +59,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -108,13 +109,14 @@ suspend fun takeLocal(ctx: Context, uri: Uri): Pair<Uri, String>? = withContext(
 @Composable
 fun rememberSoundPicker(multiple: Boolean = false, onPicked: (List<Uri>) -> Unit): () -> Unit {
     val types = arrayOf("audio/*", "video/*")
+    val sounds = setOf(com.handytools.app.tools.builder.Kind.AUDIO, com.handytools.app.tools.builder.Kind.VIDEO)
     if (multiple) {
-        val l = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { if (it.isNotEmpty()) onPicked(it) }
+        val l = com.handytools.app.tools.rememberManyFiles(sounds) { onPicked(it) }
         return { l.launch(types) }
     }
     val openRoute = com.handytools.app.LocalOpenTool.current
     val ctx = androidx.compose.ui.platform.LocalContext.current
-    val l = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { u -> if (u != null && !com.handytools.app.tools.power.LegacyVideo.sendIfOld(ctx, u, openRoute)) onPicked(listOf(u)) }
+    val l = com.handytools.app.tools.rememberLineFiles(sounds) { u -> if (u != null && !com.handytools.app.tools.power.LegacyVideo.sendIfOld(ctx, u, openRoute)) onPicked(listOf(u)) }
     return { l.launch(types) }
 }
 
@@ -125,21 +127,43 @@ class Recorder(private val ctx: Context) {
     var level by mutableFloatStateOf(0f); private set
     private var rec: MediaRecorder? = null
     private var file: File? = null
-    fun start(): Boolean {
+    /** The recording as it was when the person left the app: kept, and handed on as if they had tapped Stop. */
+    var onLeft: (File) -> Unit = {}
+    fun start(): Boolean { val o = open() ?: return false; return began(o) }
+    /** 26 Dec (bug hunt: 2-4 s freezes): the slow part, opening the microphone, on a background thread; [began] on the screen's. */
+    fun open(): Pair<MediaRecorder, File>? {
         val f = File(File(ctx.cacheDir, "audio-in").apply { mkdirs() }, "rec-${System.currentTimeMillis()}.m4a")
-        val r = runCatching { VoiceAudio.newRecorder(ctx, f).apply { prepare(); start() } }.getOrNull() ?: return false
+        return runCatching { VoiceAudio.newRecorder(ctx, f).apply { prepare(); start() } }.getOrNull()?.let { it to f }
+    }
+    fun began(o: Pair<MediaRecorder, File>): Boolean {
+        val (r, f) = o
         rec = r; file = f; startedAt = System.currentTimeMillis(); recording = true
+        // Leaving the app lets the microphone go; MediaRecorder.stop can take a second, so off the screen's thread (26 Dec: 1.1 s hold in onStop).
+        com.handytools.app.tools.Mic.using(this) {
+            val r2 = rec ?: return@using; val f2 = file; rec = null; recording = false
+            val main = android.os.Handler(android.os.Looper.getMainLooper())
+            Thread { val ok = runCatching { r2.stop() }.isSuccess; runCatching { r2.release() }; val kept = f2?.takeIf { ok && it.length() > 0 }; if (kept != null) main.post { onLeft(kept) } }.start()
+        }
         return true
     }
     fun poll() { level = runCatching { (rec?.maxAmplitude ?: 0) / 32767f }.getOrDefault(0f) }
     fun stop(): File? {
+        com.handytools.app.tools.Mic.done(this)
         val r = rec ?: return null
         rec = null; recording = false
         val ok = runCatching { r.stop() }.isSuccess
         runCatching { r.release() }
         return file?.takeIf { ok && it.length() > 0 }
     }
-    fun cancel() { runCatching { rec?.stop() }; runCatching { rec?.release() }; rec = null; recording = false; file?.delete() }
+    /** Stop with the microphone let go on a background thread (MediaRecorder.stop can take seconds). */
+    suspend fun stopQuietly(): File? {
+        com.handytools.app.tools.Mic.done(this)
+        val r = rec ?: return null
+        rec = null; recording = false
+        val f = file
+        return kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { val ok = runCatching { r.stop() }.isSuccess; runCatching { r.release() }; f?.takeIf { ok && it.length() > 0 } }
+    }
+    fun cancel() { com.handytools.app.tools.Mic.done(this); runCatching { rec?.stop() }; runCatching { rec?.release() }; rec = null; recording = false; file?.delete() }
 }
 
 /**
@@ -153,23 +177,36 @@ fun SoundPickCard(line: String, note: String? = null, multiple: Boolean = false,
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
     val recorder = remember { Recorder(ctx) }
-    DisposableEffect(Unit) { onDispose { if (recorder.recording) recorder.cancel() } }
+    /** Every recording is also a voice note, so leaving the tool before it's done never loses it. */
+    fun keep(f: File) = com.handytools.app.tools.power.VoiceNotes.keep(ctx, f, t("My recording"))
+    DisposableEffect(Unit) { onDispose {
+        if (recorder.recording) recorder.stop()?.let { f -> if (keep(f) != null) android.widget.Toast.makeText(ctx.applicationContext, t("Your recording is kept in Voice, under Saved notes."), android.widget.Toast.LENGTH_LONG).show() }
+    } }
+    recorder.onLeft = { f -> scope.launch { kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { keep(f) }; onFiles(listOf(Uri.fromFile(f) to t("My recording"))) } }
     LaunchedEffect(recorder.recording) { while (recorder.recording) { recorder.poll(); delay(80) } }
     val pick = rememberSoundPicker(multiple) { uris ->
         busy = true; error = null
-        scope.launch {
-            val got = uris.take(50).mapNotNull { takeLocal(ctx, it) }
+        // Not this card's own scope: with several picked, the card is gone by the time the next one is opened.
+        kotlinx.coroutines.MainScope().launch {
+            val got = uris.mapNotNull { takeLocal(ctx, it) }
             busy = false
             if (got.isEmpty()) error = t("Couldn't open that file. Try another one.") else onFiles(got)
         }
     }
-    fun startRec() { if (!recorder.start()) error = t("The microphone is busy. Close other apps that record, then try again.") else HandyHaptics.light(ctx) }
+    fun startRec() {
+        if (busy) return
+        busy = true
+        scope.launch {
+            val o = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { recorder.open() }
+            busy = false
+            if (o == null || !recorder.began(o)) error = t("The microphone is busy. Close other apps that record, then try again.") else HandyHaptics.light(ctx)
+        }
+    }
     val mic = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
         if (ok) startRec() else error = t("Tenzy needs the microphone to record. You can still pick a file.")
     }
     HCard(Modifier.fillMaxWidth()) {
         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(t(line), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
             if (recorder.recording) {
                 var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
                 LaunchedEffect(Unit) { while (true) { now = System.currentTimeMillis(); delay(250) } }
@@ -179,12 +216,14 @@ fun SoundPickCard(line: String, note: String? = null, multiple: Boolean = false,
                     Text(t("Recording") + "  " + AudioMath.clock((now - recorder.startedAt) / 1000.0), fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurface)
                     Spacer(Modifier.width(12.dp))
-                    LinearProgressIndicator(progress = { recorder.level.coerceIn(0f, 1f) }, Modifier.weight(1f).height(6.dp), color = HandyColors.Accent)
+                    com.handytools.app.ui.ThinBar(progress = { recorder.level.coerceIn(0f, 1f) }, Modifier.weight(1f).height(6.dp), color = HandyColors.Accent)
                 }
                 HPrimaryButton("Stop and use it", icon = Icons.Outlined.Stop) {
-                    val f = recorder.stop()
-                    if (f == null) error = t("That recording was too short. Try again.")
-                    else onFiles(listOf(Uri.fromFile(f) to t("My recording")))
+                    scope.launch {
+                        val f = recorder.stopQuietly()
+                        if (f == null) error = t("That recording was too short. Try again.")
+                        else { kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { keep(f) }; onFiles(listOf(Uri.fromFile(f) to t("My recording"))) }
+                    }
                 }
             } else {
                 HPrimaryButton("Record", icon = Icons.Outlined.Mic, enabled = !busy) {
@@ -226,12 +265,13 @@ fun ExampleCard(title: String, before: String, after: String, bars: FloatArray =
                 Text(t("Example"), style = MaterialTheme.typography.labelSmall, color = HandyColors.OnAccent,
                     modifier = Modifier.background(HandyColors.Accent, CircleShape).padding(horizontal = 8.dp, vertical = 2.dp))
                 Spacer(Modifier.width(8.dp))
-                Text(t(title), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(t(title), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
             Bars(bars, Modifier.fillMaxWidth().height(44.dp), highlight)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                Text(t(before), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, maxLines = 1)
-                Text("→  " + t(after), style = MaterialTheme.typography.bodySmall, color = HandyColors.Accent, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                Text(t(before), Modifier.weight(1f, fill = false), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                Spacer(Modifier.width(10.dp))
+                Text("→  " + t(after), Modifier.weight(1f, fill = false), style = MaterialTheme.typography.bodySmall, color = HandyColors.Accent, fontWeight = FontWeight.SemiBold)
             }
         }
     }
@@ -320,13 +360,14 @@ fun ProgressCard(state: AudioJobs.State) {
     HCard(Modifier.fillMaxWidth()) {
         Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                Text(t(state.label), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+                Text(t(state.label), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
                 Text("${(state.progress * 100).toInt()}%", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
             }
-            LinearProgressIndicator(progress = { state.progress.coerceIn(0f, 1f) }, Modifier.fillMaxWidth().height(8.dp), color = HandyColors.Accent)
+            com.handytools.app.ui.ThinBar(progress = { state.progress.coerceIn(0f, 1f) }, Modifier.fillMaxWidth().height(8.dp), color = HandyColors.Accent)
             Text(if (left != null) t("About") + " " + AudioMath.clock(left / 1000.0 + 1) + " " + t("left") else t("Working") + " · " + AudioMath.clock(elapsed / 1000.0),
                 style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
             Text(t("You can leave this page. It keeps going and tells you when it's done."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+            HSecondaryButton("Stop", Modifier.testTag("audio-stop")) { state.cancel() }
         }
     }
 }
@@ -353,12 +394,20 @@ class Player(private val ctx: Context) {
     /** Plays [uri] from [start] to [end] seconds (end ≤ 0 = to the end). */
     fun play(uri: Uri, start: Double = 0.0, end: Double = 0.0) {
         stop()
-        val p = runCatching { MediaPlayer().apply { setDataSource(ctx, uri); prepare() } }.getOrNull() ?: return
-        from = start; to = if (end > 0) end else p.duration / 1000.0
-        if (start > 0) p.seekTo((start * 1000).toInt())
-        p.setOnCompletionListener { stop() }
-        p.start(); mp = p; playing = true
-        h.post(tick)
+        // 26 Dec (bug hunt): readied off the screen's thread (prepare on a long file froze the page for seconds).
+        val p = MediaPlayer(); mp = p; playing = true
+        runCatching {
+            p.setDataSource(ctx, uri)
+            p.setOnPreparedListener { q ->
+                if (mp !== q) return@setOnPreparedListener
+                from = start; to = if (end > 0) end else q.duration / 1000.0
+                if (start > 0) q.seekTo((start * 1000).toInt())
+                q.start(); h.post(tick)
+            }
+            p.setOnErrorListener { q, _, _ -> if (mp === q) stop(); true }
+            p.setOnCompletionListener { stop() }
+            p.prepareAsync()
+        }.onFailure { stop() }
     }
     fun stop() { h.removeCallbacks(tick); runCatching { mp?.stop() }; runCatching { mp?.release() }; mp = null; playing = false; at = null }
 }
@@ -384,7 +433,7 @@ fun PlayRow(file: File, label: String = "Play preview") {
         Column(Modifier.weight(1f)) {
             Text(t(if (p.playing) "Playing…" else label), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
             Spacer(Modifier.height(6.dp))
-            LinearProgressIndicator(progress = { p.position }, Modifier.fillMaxWidth().height(4.dp), color = HandyColors.Accent)
+            com.handytools.app.ui.ThinBar(progress = { p.position }, Modifier.fillMaxWidth().height(4.dp), color = HandyColors.Accent)
         }
     }
 }
@@ -414,6 +463,7 @@ fun ResultCard(result: AudioJobs.Result, again: String, saveLabel: String? = nul
                 Text(t(result.headline), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
             }
             if (result.facts.isNotEmpty()) Text(result.facts.joinToString(" · ") { t(it) }, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+            result.damaged?.let { DamagedPart(it) }
             // Every file is heard before it leaves (a batch shows each one, the first six).
             if (result.files.size == 1) PlayRow(result.files[0]) else result.files.take(6).forEach { PlayRow(it, it.nameWithoutExtension) }
             extra()
@@ -424,12 +474,16 @@ fun ResultCard(result: AudioJobs.Result, again: String, saveLabel: String? = nul
                 if (ok) HandyHaptics.success(ctx)
             }
             HSecondaryButton("Share") { Share.files(ctx, result.files, if (result.files.map { mimeFor(it) }.toSet().size == 1) mimeFor(result.files[0]) else "audio/*") }
-            saved?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
+            saved?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
             Text(t(again), style = MaterialTheme.typography.labelLarge, color = HandyColors.Accent,
                 modifier = Modifier.clickable { onAgain() }.padding(vertical = 6.dp))
         }
     }
 }
+
+/** Part of what it was made from was damaged: said with the result, never left to be found out later. */
+@Composable
+fun DamagedPart(words: String) = Text(words, Modifier.testTag("damaged-part"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
 
 /** A file row: its name and what we know (length, size), with Change. */
 @Composable
@@ -451,7 +505,7 @@ fun FixRow(title: String, detail: String, on: Boolean, enabled: Boolean = true, 
     val ctx = LocalContext.current
     Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
-            Text(t(title), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface.copy(alpha = if (enabled) 1f else 0.5f), maxLines = 1)
+            Text(t(title), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface.copy(alpha = if (enabled) 1f else 0.5f), maxLines = 2)
             Text(detail, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
         }
         Spacer(Modifier.width(8.dp))
@@ -469,7 +523,7 @@ fun ValueSlider(label: String, value: String, v: Float, range: ClosedFloatingPoi
             Text(t(label), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
             Text(value, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
         }
-        Slider(value = v, onValueChange = onChange, valueRange = range)
+        com.handytools.app.ui.HSlider(value = v, onValueChange = onChange, valueRange = range)
     }
 }
 

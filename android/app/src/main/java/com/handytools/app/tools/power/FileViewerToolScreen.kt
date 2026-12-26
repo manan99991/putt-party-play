@@ -68,6 +68,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
@@ -110,12 +111,18 @@ fun FileViewerToolScreen(initialUri: Uri? = null) {
     // This is why a video now plays in-app smoothly (software decode, no 4 GB "converting" wait) with the full video
     // tools, exactly as a shared-in video does: every way in lands on the same FileOptionsScreen. If there's nowhere
     // to route (no nav host), fall back to showing the first file inline here.
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { picked ->
-        if (!picked.isNullOrEmpty()) {
-            if (openTool != null) { com.handytools.app.tools.power.FileArrivals.give(picked); openTool("fileoptions") }
+    fun take(picked: List<Uri>) {
+        if (picked.isNotEmpty()) {
+            // One file with no tools of its own (a sheet, a letter, a zip): it opens here at once. A photo, a video, a PDF or a sound gets its page.
+            val only = picked.singleOrNull()?.takeIf { com.handytools.app.tools.builder.kindOf(com.handytools.app.tools.power.FileArrivals.mimeOf(ctx, it), false).let { k -> k == null || k == com.handytools.app.tools.builder.Kind.TEXT } }
+            if (only != null) { uri = only; meta = null }
+            else if (openTool != null) { com.handytools.app.tools.power.FileArrivals.give(picked); openTool("fileoptions") }
             else { uri = picked.first(); meta = null }
         }
     }
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { picked -> take(picked.orEmpty()) }
+    // A file handed over from another page opens here too.
+    LaunchedEffect(Unit) { take(com.handytools.app.tools.ToolInbox.take(emptySet())) }
 
     LaunchedEffect(uri) {
         val u = uri ?: return@LaunchedEffect
@@ -131,7 +138,7 @@ fun FileViewerToolScreen(initialUri: Uri? = null) {
         val u = uri
         val m = meta
         if (loading) {
-            Box(Modifier.fillMaxWidth().padding(top = HandyTokens.Space24), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = HandyColors.Accent) }
+            Box(Modifier.fillMaxWidth().padding(top = HandyTokens.Space24), contentAlignment = Alignment.Center) { com.handytools.app.ui.Coming() }
         } else if (u != null && m != null) {
             Spacer(Modifier.height(HandyTokens.Space12))
             FileShown(u, m)
@@ -147,19 +154,29 @@ fun FilePreview(uri: Uri) {
     var meta by remember(uri) { mutableStateOf<FileViewer.Meta?>(null) }
     LaunchedEffect(uri) { meta = withContext(Dispatchers.IO) { runCatching { FileViewer.probe(ctx, uri) }.getOrNull() } }
     val m = meta
-    if (m == null) { CircularProgressIndicator(color = HandyColors.Accent); return }
+    if (m == null) { com.handytools.app.ui.Coming(); return }
     FileShown(uri, m)
 }
 
 @Composable
 private fun FileShown(u: Uri, m: FileViewer.Meta) {
+    val ctx = LocalContext.current
+    val empty by androidx.compose.runtime.produceState(false, u) { value = withContext(Dispatchers.IO) { runCatching { ctx.contentResolver.openInputStream(u)!!.use { it.read() } < 0 }.getOrDefault(false) } }
+    if (empty) {
+        HCard(Modifier.fillMaxWidth().testTag("file-empty")) { Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(com.handytools.app.I18n.t(EMPTY), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
+            Text(m.name, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+            Text(com.handytools.app.I18n.t("There is nothing in it, so nothing can be done with it. It may not have downloaded all the way: get it or have it sent again."), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
+        } }
+        return
+    }
     Column {
             HeaderCard(u, m)
             Spacer(Modifier.height(HandyTokens.Space12))
             when (m.kind) {
                 FileViewer.Kind.IMAGE -> ImageRenderer(u)
-                FileViewer.Kind.PDF -> PdfView(u)
-                FileViewer.Kind.TEXT, FileViewer.Kind.JSON, FileViewer.Kind.XML -> TextRenderer(u, m.kind)
+                FileViewer.Kind.PDF -> LockedFirst(u) { PdfView(it) }
+                FileViewer.Kind.TEXT, FileViewer.Kind.JSON, FileViewer.Kind.XML -> { ReadableView(u, m.name); TextRenderer(u, m.kind) }
                 FileViewer.Kind.CSV -> CsvRenderer(u)
                 FileViewer.Kind.ARCHIVE -> ArchiveRenderer(u)
                 FileViewer.Kind.SQLITE -> SqliteRenderer(u)
@@ -168,9 +185,29 @@ private fun FileShown(u: Uri, m: FileViewer.Meta) {
                 FileViewer.Kind.VIDEO -> VideoRenderer(u, m)
                 FileViewer.Kind.EBOOK -> EbookRenderer(u)
                 FileViewer.Kind.DOC -> DocRenderer(u)
-                FileViewer.Kind.BINARY -> BinaryRenderer(u, m.name)
+                FileViewer.Kind.FONT -> FontRenderer(u, m.name)
+                FileViewer.Kind.BINARY -> BinaryRenderer(u, m.name, m.typeLabel)
             }
     }
+}
+
+/** A PDF with a password is asked for it here, and then shown. The file itself stays locked. */
+@Composable
+private fun LockedFirst(u: Uri, show: @Composable (Uri) -> Unit) {
+    val ctx = LocalContext.current
+    var open by remember(u) { mutableStateOf<Uri?>(null) }
+    var locked by remember(u) { mutableStateOf<java.io.File?>(null) }
+    LaunchedEffect(u) {
+        val lock = withContext(Dispatchers.IO) {
+            val shut = try { ctx.contentResolver.openFileDescriptor(u, "r")!!.use { PdfRenderer(it).close() }; false } catch (_: SecurityException) { true } catch (_: Throwable) { false }
+            if (!shut) null else com.handytools.app.tools.pdf.PdfCore.copy(ctx, u)
+        }
+        if (lock == null) open = u else locked = lock
+    }
+    val f = locked; val o = open
+    if (o != null) show(o)
+    else if (f == null) com.handytools.app.ui.Coming()
+    else com.handytools.app.tools.pdf.PdfPassword(f, com.handytools.app.tools.pdf.PdfCore.name(ctx, u), "This PDF is locked. Type its password to read it. The file itself stays locked.") { locked = null; open = it }
 }
 
 /* ---------------- header + actions ---------------- */
@@ -192,7 +229,7 @@ private fun HeaderCard(uri: Uri, m: FileViewer.Meta) {
                 }
             }
             Spacer(Modifier.height(10.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 HChip("↗  Open with", false) { openExternally(ctx, uri, m.mime) }
                 HChip("⇪  Share", false) { shareFile(ctx, uri, m.mime) }
             }
@@ -207,13 +244,14 @@ private fun kindIcon(k: FileViewer.Kind) = when (k) {
     FileViewer.Kind.TEXT, FileViewer.Kind.JSON, FileViewer.Kind.XML, FileViewer.Kind.CSV -> Icons.Outlined.Article
     FileViewer.Kind.EBOOK -> Icons.Outlined.MenuBook
     FileViewer.Kind.DOC -> Icons.Outlined.Description
+    FileViewer.Kind.FONT -> Icons.Outlined.Article
     else -> Icons.Outlined.InsertDriveFile
 }
 
 internal fun openExternally(ctx: android.content.Context, uri: Uri, mime: String) {
     try {
         val i = Intent(Intent.ACTION_VIEW).setDataAndType(uri, mime.ifEmpty { "*/*" }).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
-        ctx.startActivity(Intent.createChooser(i, "Open with").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        ctx.startActivity(Intent.createChooser(i, com.handytools.app.I18n.t("Open with")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     } catch (_: Exception) {}
 }
 
@@ -221,27 +259,23 @@ private fun shareFile(ctx: android.content.Context, uri: Uri, mime: String) {
     try {
         val i = Intent(Intent.ACTION_SEND).putExtra(Intent.EXTRA_STREAM, uri).setType(mime.ifEmpty { "*/*" }).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         ctx.startActivity(Intent.createChooser(i, "Share").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-    } catch (_: Exception) {}
+    } catch (_: Exception) { android.widget.Toast.makeText(ctx, com.handytools.app.I18n.t("Nothing on this phone can take that file."), android.widget.Toast.LENGTH_SHORT).show() }
 }
 
 /* ---------------- a bounded, scrollable mono panel used by text/hex ---------------- */
 
 @Composable
-private fun MonoPanel(text: String, lineNumbers: Boolean = false, maxHeight: Int = 460) {
-    val scrollV = rememberScrollState()
-    val scrollH = rememberScrollState()
-    Box(
+private fun MonoPanel(text: String, fit: Boolean = false, maxHeight: Int = 460) {
+    androidx.compose.foundation.layout.BoxWithConstraints(
         Modifier.fillMaxWidth().heightIn(max = maxHeight.dp).clip(RoundedCornerShape(12.dp))
             .background(MaterialTheme.colorScheme.surface).border(1.dp, Handy.palette.border, RoundedCornerShape(12.dp))
-            .verticalScroll(scrollV)
+            .verticalScroll(rememberScrollState())
     ) {
-        Row(Modifier.horizontalScroll(scrollH).padding(10.dp)) {
-            if (lineNumbers) {
-                val lines = text.count { it == '\n' } + 1
-                Text((1..lines).joinToString("\n"), style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace, color = Handy.palette.textSecondary, textAlign = androidx.compose.ui.text.style.TextAlign.End, modifier = Modifier.padding(end = 10.dp))
-            }
-            Text(text, style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace, color = MaterialTheme.colorScheme.onSurface, softWrap = false)
-        }
+        // Long lines wrap; a table of bytes ([fit]) is set small enough to keep its columns. Nothing runs off the side.
+        val base = MaterialTheme.typography.bodySmall; val scale = androidx.compose.ui.platform.LocalDensity.current.fontScale
+        val size = if (fit) remember(text, maxWidth) { val most = text.lineSequence().take(200).maxOf { it.length }.coerceAtLeast(1); ((maxWidth.value - 20f) / (most * 0.61f) / scale).coerceIn(5f, 12f) } else base.fontSize.value
+        Text(text, Modifier.fillMaxWidth().padding(10.dp), style = base.copy(fontSize = androidx.compose.ui.unit.TextUnit(size, androidx.compose.ui.unit.TextUnitType.Sp)),
+            fontFamily = if (fit) FontFamily.Monospace else null, color = MaterialTheme.colorScheme.onSurface, softWrap = !fit)
     }
 }
 
@@ -269,12 +303,19 @@ private fun ImageRenderer(uri: Uri) {
         contentAlignment = Alignment.Center
     ) {
         when {
-            b != null -> Image(b.asImageBitmap(), "Image preview", Modifier.fillMaxWidth().graphicsLayer(scaleX = scale, scaleY = scale, translationX = ox, translationY = oy))
-            !done -> CircularProgressIndicator(color = HandyColors.Accent)
+            b != null -> Image(b.asImageBitmap(), com.handytools.app.I18n.t("Image preview"), Modifier.fillMaxWidth().graphicsLayer(scaleX = scale, scaleY = scale, translationX = ox, translationY = oy))
+            !done -> com.handytools.app.ui.Coming()
             else -> Text(com.handytools.app.I18n.t("This file looks damaged or uses a very rare format this phone can't open — try “Open with” above."), style = MaterialTheme.typography.bodySmall, color = androidx.compose.ui.graphics.Color.White, modifier = Modifier.padding(24.dp))
         }
     }
     if (b != null) NoteText(com.handytools.app.I18n.t("Pinch to zoom, drag to pan."))
+}
+
+/** Up to [most] bytes of a stream. */
+private fun java.io.InputStream.readNBytesUpTo(most: Int): ByteArray {
+    val out = java.io.ByteArrayOutputStream(); val b = ByteArray(1 shl 16)
+    while (out.size() < most) { val n = read(b); if (n < 0) break; out.write(b, 0, n) }
+    return out.toByteArray()
 }
 
 @Composable
@@ -286,8 +327,15 @@ private fun PdfView(uri: Uri) {
     var problem by remember(uri, page) { mutableStateOf<String?>(null) }
     // Some providers hand over a pipe that PdfRenderer can't seek in. Fall back to a private cache copy.
     val localCopy = remember(uri) { arrayOfNulls<java.io.File>(1) }
+    var form by remember(uri) { mutableStateOf<Boolean?>(null) }
     fun openRenderer(): PdfRenderer? {
-        runCatching { ctx.contentResolver.openFileDescriptor(uri, "r")?.let { return PdfRenderer(it) } }
+        // The phone's own drawing leaves out what was typed into a form, so a filled form looked empty: those are drawn into the page first.
+        if (form == null) form = runCatching { ctx.contentResolver.openInputStream(uri)!!.use { s -> val b = s.readNBytesUpTo(12_000_000); String(b, Charsets.ISO_8859_1).contains("/AcroForm") } }.getOrDefault(false)
+        if (form == true && localCopy[0] == null) runCatching {
+            val f = java.io.File(ctx.cacheDir, "viewer-${System.nanoTime()}.pdf"); ctx.contentResolver.openInputStream(uri)!!.use { i -> f.outputStream().use { o -> i.copyTo(o) } }
+            localCopy[0] = com.handytools.app.tools.pdf.PdfMarkup.drawn(ctx, f)
+        }
+        if (form != true) runCatching { ctx.contentResolver.openFileDescriptor(uri, "r")?.let { return PdfRenderer(it) } }
         return runCatching {
             val f = localCopy[0] ?: java.io.File(ctx.cacheDir, "viewer-${System.nanoTime()}.pdf").also { out ->
                 ctx.contentResolver.openInputStream(uri)?.use { i -> out.outputStream().use { o -> i.copyTo(o) } }
@@ -298,6 +346,7 @@ private fun PdfView(uri: Uri) {
     }
     LaunchedEffect(uri, page) {
         problem = null
+        bmp = null
         bmp = withContext(Dispatchers.IO) {
             val r = openRenderer()
             if (r == null) { problem = "This PDF can't be opened on this phone's viewer."; return@withContext null }
@@ -317,19 +366,19 @@ private fun PdfView(uri: Uri) {
                     }.getOrNull()
                     if (out != null) return@withContext out
                 }
-                problem = "Page ${page + 1} couldn't be drawn here. Use Next to skip it."
+                problem = com.handytools.app.I18n.f("Page %@ couldn't be drawn here. Use Next to skip it.", page + 1)
                 null
             } catch (_: Throwable) {
-                problem = "Page ${page + 1} couldn't be drawn here. Use Next to skip it."
+                problem = com.handytools.app.I18n.f("Page %@ couldn't be drawn here. Use Next to skip it.", page + 1)
                 null
             } finally { runCatching { r.close() } }
         }
     }
     val b = bmp
-    Box(Modifier.fillMaxWidth().heightIn(min = 240.dp, max = 560.dp).clip(RoundedCornerShape(12.dp)).background(HandyColors.SurfaceDark), contentAlignment = Alignment.Center) {
-        if (b != null) Image(b.asImageBitmap(), "PDF page ${page + 1}", Modifier.fillMaxWidth().verticalScroll(rememberScrollState()))
+    Box(Modifier.fillMaxWidth().heightIn(min = 240.dp, max = 560.dp).clip(RoundedCornerShape(12.dp)).background(if (b != null) Color.White else MaterialTheme.colorScheme.surface), contentAlignment = Alignment.Center) {
+        if (b != null) Image(b.asImageBitmap(), "PDF page ${page + 1}", Modifier.testTag("pdf-page").fillMaxWidth().verticalScroll(rememberScrollState()))
         else if (problem != null) Text(problem ?: "", style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary, modifier = Modifier.padding(16.dp))
-        else CircularProgressIndicator(color = HandyColors.Accent)
+        else com.handytools.app.ui.Coming()
     }
     if (count > 0) {
         Spacer(Modifier.height(8.dp))
@@ -351,8 +400,8 @@ private fun TextRenderer(uri: Uri, kind: FileViewer.Kind) {
         text = r.first; truncated = r.second
     }
     val t = text
-    if (t == null) { CircularProgressIndicator(color = HandyColors.Accent); return }
-    MonoPanel(t, lineNumbers = kind == FileViewer.Kind.TEXT)
+    if (t == null) { com.handytools.app.ui.Coming(); return }
+    MonoPanel(t)
     if (truncated) NoteText(com.handytools.app.I18n.t("Showing the first part of a large file."))
 }
 
@@ -362,26 +411,53 @@ private fun CsvRenderer(uri: Uri) {
     var rows by remember(uri) { mutableStateOf<List<List<String>>?>(null) }
     LaunchedEffect(uri) { rows = withContext(Dispatchers.IO) { FileViewer.csvRows(ctx, uri) } }
     val data = rows
-    if (data == null) { CircularProgressIndicator(color = HandyColors.Accent); return }
+    if (data == null) { com.handytools.app.ui.Coming(); return }
+    TableView(data)
+}
+
+/** How a table fits a page [room] wide: each column's share, or null when there are too many to read side by side (then each row is a card). */
+internal fun tableFit(data: List<List<String>>, room: Float): List<Float>? {
+    val rows = data.take(200); val columns = rows.maxOf { it.size }
+    val need = (0 until columns).map { c -> (rows.maxOf { it.getOrNull(c)?.length ?: 0 } * 7.2f + 14f).coerceAtLeast(34f) }
+    if (need.sum() <= room) { val spare = (room - need.sum()) / columns; return need.map { it + spare } }
+    // Words may take two or three lines, numbers and days may not: they keep the width they need.
+    val fixed = (0 until columns).map { c -> rows.drop(1).all { r -> (r.getOrNull(c) ?: "").let { v -> v.isBlank() || v.none { it.isLetter() } } } }
+    val least = need.mapIndexed { c, w -> if (fixed[c]) w else minOf(w, 86f) }
+    if (columns > 6 || least.sum() > room) return null
+    val give = need.indices.sumOf { (need[it] - least[it]).toDouble() }.toFloat()
+    return need.indices.map { least[it] + (room - least.sum()) * (if (give == 0f) 1f / columns else (need[it] - least[it]) / give) }
+}
+
+/** Rows and columns that always fit the page: narrow columns wrap, and a table with many columns shows each row as a card. Never sideways. */
+@Composable
+internal fun TableView(data: List<List<String>>, /** How many rows there are, when only the first came. */ all: Int = 0) {
     if (data.isEmpty()) { NoteText(com.handytools.app.I18n.t("No rows found.")); return }
-    val scrollV = rememberScrollState(); val scrollH = rememberScrollState()
-    Box(Modifier.fillMaxWidth().heightIn(max = 460.dp).clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surface).border(1.dp, Handy.palette.border, RoundedCornerShape(12.dp)).verticalScroll(scrollV)) {
-        Column(Modifier.horizontalScroll(scrollH).padding(8.dp)) {
-            data.forEachIndexed { ri, row ->
-                Row {
-                    row.forEach { cell ->
-                        Text(
-                            cell, style = MaterialTheme.typography.bodySmall,
-                            fontWeight = if (ri == 0) FontWeight.SemiBold else FontWeight.Normal,
-                            color = if (ri == 0) HandyColors.Accent else MaterialTheme.colorScheme.onSurface,
-                            maxLines = 1, modifier = Modifier.width(130.dp).padding(horizontal = 6.dp, vertical = 4.dp)
-                        )
+    val scroll = rememberScrollState(); val scale = androidx.compose.ui.platform.LocalDensity.current.fontScale
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth().heightIn(max = (androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp * 0.62f).dp.coerceAtLeast(300.dp)).clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surface).border(1.dp, Handy.palette.border, RoundedCornerShape(12.dp)).testTag("table-view")) {
+        val fit = remember(data, maxWidth, scale) { tableFit(data, (maxWidth.value - 16f) / scale) }
+        Column(Modifier.verticalScroll(scroll).padding(8.dp)) {
+            if (fit != null) data.take(501).forEachIndexed { ri, row ->
+                Row(Modifier.fillMaxWidth()) {
+                    fit.forEachIndexed { c, w ->
+                        com.handytools.app.ui.WholeWords(row.getOrElse(c) { "" }, Modifier.weight(w).padding(horizontal = 6.dp, vertical = 5.dp),
+                            MaterialTheme.typography.bodySmall.copy(fontWeight = if (ri == 0) FontWeight.SemiBold else FontWeight.Normal),
+                            if (ri == 0) HandyColors.Accent else MaterialTheme.colorScheme.onSurface, maxLines = 4)
                     }
                 }
+            } else data.drop(1).take(500).forEachIndexed { ri, row ->
+                Column(Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 8.dp).testTag("table-card-$ri"), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                    row.forEachIndexed { c, v -> if (v.isNotBlank()) Row {
+                        Text(data[0].getOrElse(c) { "" }, Modifier.weight(0.36f), style = MaterialTheme.typography.bodySmall, color = HandyColors.Accent)
+                        Text(v, Modifier.weight(0.64f), style = MaterialTheme.typography.bodySmall, fontWeight = if (c < 2) FontWeight.SemiBold else FontWeight.Normal, color = MaterialTheme.colorScheme.onSurface)
+                    } }
+                }
+                Box(Modifier.fillMaxWidth().height(1.dp).background(Handy.palette.border))
             }
         }
     }
-    NoteText("${data.size} row${if (data.size == 1) "" else "s"} · scroll sideways for more columns.")
+    val n = (data.size - 1).coerceAtLeast(0)
+    val shown = minOf(n, 500); val whole = maxOf(n, all)
+    NoteText(if (shown < whole) com.handytools.app.I18n.f("Showing the first %@ of %@.", shown, whole) else "$n " + com.handytools.app.I18n.t(if (n == 1) "row" else "rows"))
 }
 
 /** What's inside an archive (the iPhone's, 10 Dec — Manan: "preview all the files inside, select several, save and share
@@ -403,8 +479,8 @@ private fun ArchiveRenderer(uri: Uri) {
     val openRoute = com.handytools.app.LocalOpenTool.current
     LaunchedEffect(uri) { entries = withContext(Dispatchers.IO) { runCatching { FileViewer.zipEntries(ctx, uri) }.getOrNull() ?: emptyList() } }
     val list = entries
-    if (list == null) { CircularProgressIndicator(color = HandyColors.Accent); return }
-    val files = list.filter { !it.isDir }.take(1000)
+    if (list == null) { com.handytools.app.ui.Coming(); return }
+    val every = list.filter { !it.isDir }; val files = every.take(1000)
     fun isPic(n: String) = n.substringAfterLast('.', "").lowercase() in setOf("png", "jpg", "jpeg", "gif", "webp", "bmp", "heic")
     fun isVid(n: String) = n.substringAfterLast('.', "").lowercase() in setOf("mp4", "mov", "m4v", "3gp", "webm", "mkv")
     // Thumbnails for the pictures, made off the main thread, a few at a time.
@@ -423,7 +499,7 @@ private fun ArchiveRenderer(uri: Uri) {
             if (bmp != null) thumbs[e.name] = bmp
         }
     }
-    val picked = files.filter { it.name in selected }
+    val picked = every.filter { it.name in selected }
     val pickedMedia = picked.count { isPic(it.name) || isVid(it.name) }
 
     fun act(kind: String, tree: Uri? = null) {
@@ -464,9 +540,9 @@ private fun ArchiveRenderer(uri: Uri) {
     val pickFolder = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { tree -> if (tree != null) act("folder", tree) }
 
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Text(com.handytools.app.I18n.t("%d files").format(files.size), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary, modifier = Modifier.weight(1f))
-        if (selecting) Text(com.handytools.app.I18n.t(if (selected.size == files.size) "Clear" else "Select all"), color = HandyColors.Accent, fontWeight = FontWeight.SemiBold,
-            modifier = Modifier.clickable { selected = if (selected.size == files.size) emptySet() else files.map { it.name }.toSet() }.padding(8.dp))
+        Text(com.handytools.app.I18n.t("%d files").format(every.size), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary, modifier = Modifier.weight(1f))
+        if (selecting) Text(com.handytools.app.I18n.t(if (selected.size == every.size) "Clear" else "Select all"), color = HandyColors.Accent, fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.clickable { selected = if (selected.size == every.size) emptySet() else every.map { it.name }.toSet() }.padding(8.dp))
         Text(com.handytools.app.I18n.t(if (selecting) "Done" else "Select"), color = HandyColors.Accent, fontWeight = FontWeight.SemiBold,
             modifier = Modifier.clickable { selecting = !selecting; if (!selecting) selected = emptySet() }.padding(8.dp))
     }
@@ -474,6 +550,7 @@ private fun ArchiveRenderer(uri: Uri) {
         style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
     Spacer(Modifier.height(8.dp))
 
+    if (every.size > files.size) NoteText(com.handytools.app.I18n.f("Showing the first %@ of %@; Select all still covers every one.", files.size, every.size))
     // Hold and slide across files to pick (or un-pick) a run in one stroke, like the iPhone.
     val bounds = remember(uri) { mutableMapOf<String, androidx.compose.ui.geometry.Rect>() }
     var origin by remember { mutableStateOf(androidx.compose.ui.geometry.Offset.Zero) }
@@ -552,8 +629,8 @@ private fun ArchiveRenderer(uri: Uri) {
         val pb = peekBmp; val pt = peekText
         when {
             pb != null -> Image(pb.asImageBitmap(), pn, Modifier.fillMaxWidth().heightIn(max = 420.dp).clip(RoundedCornerShape(10.dp)).background(HandyColors.SurfaceDark))
-            pt != null -> MonoPanel(pt.take(60_000), maxHeight = 320)
-            else -> CircularProgressIndicator(color = HandyColors.Accent)
+            pt != null -> { MonoPanel(pt.take(60_000), maxHeight = 320); if (pt.length > 60_000) NoteText(com.handytools.app.I18n.t("Showing the first part of a large file.")) }
+            else -> com.handytools.app.ui.Coming()
         }
     }
 }
@@ -572,7 +649,7 @@ private fun SqliteRenderer(uri: Uri) {
         tables = if (f != null) withContext(Dispatchers.IO) { FileViewer.sqliteTables(f) } else emptyList()
     }
     val tl = tables
-    if (tl == null) { CircularProgressIndicator(color = HandyColors.Accent); return }
+    if (tl == null) { com.handytools.app.ui.Coming(); return }
     if (tl.isEmpty()) { NoteText(com.handytools.app.I18n.t("No readable tables (the file may be encrypted or not a database).")); return }
     SectionLabel("${tl.size} table${if (tl.size == 1) "" else "s"}")
     com.handytools.app.ui.ChipRow {
@@ -581,19 +658,12 @@ private fun SqliteRenderer(uri: Uri) {
     val sel = selected; val f = dbFile
     if (sel != null && f != null) {
         LaunchedEffect(sel) {
-            val r = withContext(Dispatchers.IO) { FileViewer.sqliteRows(f, sel, 100) }
+            val r = withContext(Dispatchers.IO) { FileViewer.sqliteRows(f, sel, 500) }
             cols = r.first; rows = r.second
         }
         Spacer(Modifier.height(8.dp))
         if (cols.isEmpty()) { NoteText(com.handytools.app.I18n.t("(empty)")); return }
-        val sv = rememberScrollState(); val sh = rememberScrollState()
-        Box(Modifier.fillMaxWidth().heightIn(max = 420.dp).clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surface).border(1.dp, Handy.palette.border, RoundedCornerShape(12.dp)).verticalScroll(sv)) {
-            Column(Modifier.horizontalScroll(sh).padding(8.dp)) {
-                Row { cols.forEach { Text(it, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold, color = HandyColors.Accent, maxLines = 1, modifier = Modifier.width(140.dp).padding(horizontal = 6.dp, vertical = 4.dp)) } }
-                rows.forEach { row -> Row { row.forEach { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.width(140.dp).padding(horizontal = 6.dp, vertical = 4.dp)) } } }
-            }
-        }
-        NoteText("First ${rows.size} row${if (rows.size == 1) "" else "s"} of \"$sel\".")
+        TableView(listOf(cols) + rows, tl.firstOrNull { it.first == sel }?.second?.toString()?.toIntOrNull() ?: 0)
     }
 }
 
@@ -609,7 +679,7 @@ private fun ApkRenderer(uri: Uri) {
     }
     val a = info
     if (failed) { NoteText(com.handytools.app.I18n.t("Couldn't parse this APK.")); return }
-    if (a == null) { CircularProgressIndicator(color = HandyColors.Accent); return }
+    if (a == null) { com.handytools.app.ui.Coming(); return }
     HCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(14.dp)) {
             kv("App", a.label); kv("Package", a.pkg); kv("Version", "${a.versionName} (${a.versionCode})")
@@ -660,7 +730,7 @@ private fun VideoRenderer(uri: Uri, m: FileViewer.Meta) {
     val alreadyConverted = remember(uri) { LegacyVideo.available && LegacyJobs.get(uri)?.output != null }
     var old by remember(uri) { mutableStateOf<Boolean?>(if (alreadyConverted) true else null) }
     LaunchedEffect(uri) { if (!alreadyConverted) old = withContext(Dispatchers.IO) { LegacyVideo.needsConvert(ctx, uri, m.name) } }
-    if (old == null && LegacyVideo.available) { CircularProgressIndicator(color = HandyColors.Accent); return }
+    if (old == null && LegacyVideo.available) { com.handytools.app.ui.Coming(); return }
     // Old/odd formats the system decoder can't read: Tenzy's own on-the-fly reader plays them in-app.
     if (old == true) { LegacyVideoPlayer(uri, m.name) { CantPlayCard(uri, m) }; return }
     // 19 Dec: a standard, decodable video (mp4/mov/webm/…) now PLAYS IN-APP on a SurfaceView, hardware-decoded and
@@ -715,7 +785,7 @@ private fun ModernVideoPlayer(uri: Uri, fallback: @Composable () -> Unit) {
                 })
             }
         }, modifier = Modifier.fillMaxWidth())
-        if (state == 0) CircularProgressIndicator(color = HandyColors.Accent)
+        if (state == 0) com.handytools.app.ui.Coming()
         if (state == 2 || state == 3) Icon(Icons.Outlined.PlayArrow, com.handytools.app.I18n.t("Play"), Modifier.size(56.dp), tint = HandyColors.Accent)
     }
     Spacer(Modifier.height(8.dp))
@@ -757,7 +827,7 @@ private fun EbookRenderer(uri: Uri) {
     var text by remember(uri) { mutableStateOf<String?>(null) }
     LaunchedEffect(uri) { text = withContext(Dispatchers.IO) { FileViewer.ebookText(ctx, uri) } }
     val t = text
-    if (t == null) { CircularProgressIndicator(color = HandyColors.Accent); return }
+    if (t == null) { com.handytools.app.ui.Coming(); return }
     Box(
         Modifier.fillMaxWidth().heightIn(max = 520.dp).clip(RoundedCornerShape(12.dp))
             .background(MaterialTheme.colorScheme.surface).border(1.dp, Handy.palette.border, RoundedCornerShape(12.dp))
@@ -772,9 +842,14 @@ private fun EbookRenderer(uri: Uri) {
 private fun DocRenderer(uri: Uri) {
     val ctx = LocalContext.current
     var text by remember(uri) { mutableStateOf<String?>(null) }
-    LaunchedEffect(uri) { text = withContext(Dispatchers.IO) { FileViewer.officeText(ctx, uri) } }
+    var rows by remember(uri) { mutableStateOf<List<List<String>>?>(null) }
+    LaunchedEffect(uri) {
+        val sheet = withContext(Dispatchers.IO) { FileViewer.sheetRows(ctx, uri) }
+        if (!sheet.isNullOrEmpty()) rows = sheet else text = withContext(Dispatchers.IO) { FileViewer.officeText(ctx, uri) }
+    }
+    rows?.let { TableView(it); return }
     val t = text
-    if (t == null) { CircularProgressIndicator(color = HandyColors.Accent); return }
+    if (t == null) { com.handytools.app.ui.Coming(); return }
     Box(
         Modifier.fillMaxWidth().heightIn(max = 520.dp).clip(RoundedCornerShape(12.dp))
             .background(MaterialTheme.colorScheme.surface).border(1.dp, Handy.palette.border, RoundedCornerShape(12.dp))
@@ -786,42 +861,29 @@ private fun DocRenderer(uri: Uri) {
 }
 
 @Composable
-private fun BinaryRenderer(uri: Uri, name: String) {
+private fun BinaryRenderer(uri: Uri, name: String, label: String = "") {
     val ctx = LocalContext.current
-    var showStrings by remember(uri) { mutableStateOf(false) }
-    var hex by remember(uri) { mutableStateOf<String?>(null) }
-    var strings by remember(uri) { mutableStateOf<List<String>?>(null) }
-    var hashes by remember(uri) { mutableStateOf<Map<String, String>?>(null) }
-    var computing by remember(uri) { mutableStateOf(false) }
-    LaunchedEffect(uri) {
-        hex = withContext(Dispatchers.IO) { FileViewer.hexDump(ctx, uri) }
-        strings = withContext(Dispatchers.IO) { FileViewer.strings(ctx, uri) }
+    // 26 Dec (formats-100): an ISO disc lists what's on it; a known kind is named in plain words.
+    val disc by androidx.compose.runtime.produceState<List<FormatReaders.DiscFile>?>(null, uri) {
+        value = if (label == "ISO disc image") withContext(Dispatchers.IO) { FileViewer.isoFiles(ctx, uri) } else null }
+    disc?.takeIf { it.isNotEmpty() }?.let { files ->
+        HCard(Modifier.fillMaxWidth().testTag("viewer-disc")) { Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(com.handytools.app.I18n.t("On this disc") + " · ${files.size}", style = MaterialTheme.typography.titleSmall, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold)
+            files.take(60).forEach { f -> Text(f.path + "  ·  " + android.text.format.Formatter.formatShortFileSize(ctx, f.size), style = MaterialTheme.typography.bodySmall) }
+        } }
+        Spacer(Modifier.height(10.dp))
     }
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        HChip("Hex", !showStrings) { showStrings = false }
-        HChip("Strings", showStrings) { showStrings = true }
-    }
-    Spacer(Modifier.height(8.dp))
-    if (!showStrings) {
-        val h = hex
-        if (h == null) CircularProgressIndicator(color = HandyColors.Accent) else MonoPanel(h)
-    } else {
-        val s = strings
-        if (s == null) CircularProgressIndicator(color = HandyColors.Accent)
-        else MonoPanel(if (s.isEmpty()) "(no printable strings found)" else s.joinToString("\n"))
-    }
+    if (label == "JPEG XL picture") NoteText(com.handytools.app.I18n.t("This phone can't draw JPEG XL pictures yet. Tap Open with to use another app."))
+    // 25 Dec: no hex or byte strings on a page people see. Plain words, and the ways on: Open with (above) or ask for it.
+    HCard(Modifier.fillMaxWidth().testTag("viewer-unknown")) { Column(Modifier.padding(14.dp)) {
+        // 26 Dec: an archive Tenzy can't unpack (7-Zip, RAR) is named as one, with the way on.
+        val packed = name.substringAfterLast('.', "").lowercase() in setOf("7z", "rar", "bz2", "xz", "zst", "cab", "lzh", "arj", "iso")
+        Text(com.handytools.app.I18n.t(if (packed) "Tenzy can't unpack this kind of archive yet." else "Tenzy can't show this kind of file yet."), style = MaterialTheme.typography.bodyMedium, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold)
+        Spacer(Modifier.height(4.dp))
+        Text(com.handytools.app.I18n.t(if (packed) "Tap Open with to unpack it in a files app." else "Tap Open with to use another app on your phone."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+    } }
     Spacer(Modifier.height(10.dp))
     AskForType(name)
-    Spacer(Modifier.height(10.dp))
-    val hh = hashes
-    if (hh == null) {
-        HSecondaryButton(if (computing) "Computing…" else "Compute checksums", enabled = !computing) {
-            computing = true
-        }
-        if (computing) LaunchedEffect(Unit) { hashes = withContext(Dispatchers.IO) { FileViewer.hashes(ctx, uri) }; computing = false }
-    } else {
-        HCard(Modifier.fillMaxWidth()) { Column(Modifier.padding(14.dp)) { hh.forEach { kv(it.key, it.value) } } }
-    }
 }
 
 /* ---------------- tiny shared row ---------------- */
@@ -829,7 +891,7 @@ private fun BinaryRenderer(uri: Uri, name: String) {
 @Composable
 private fun kv(label: String, value: String) {
     Column(Modifier.padding(vertical = 4.dp)) {
-        Text(label, style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
+        Text(com.handytools.app.I18n.t(label), style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
         Text(value, style = MaterialTheme.typography.bodySmall, fontFamily = if (label.contains("SHA") || label.contains("MD5")) FontFamily.Monospace else FontFamily.Default, color = MaterialTheme.colorScheme.onSurface)
     }
 }
@@ -846,4 +908,61 @@ internal fun AskForType(name: String) {
         val subject = "Please support " + (if (ext.isEmpty()) "this file type" else ".$ext files") + " in Tenzy"
         runCatching { ctx.startActivity(Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:" + com.handytools.app.ui.SUPPORT_EMAIL + "?subject=" + Uri.encode(subject))).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
     }
+}
+
+
+/** 26 Dec (formats-100): a font is shown in itself, with the alphabet and a sample line. WOFF is unwrapped first. */
+@Composable
+private fun FontRenderer(uri: Uri, name: String) {
+    val ctx = LocalContext.current
+    val face by androidx.compose.runtime.produceState<android.graphics.Typeface?>(null, uri) {
+        value = withContext(Dispatchers.IO) { runCatching {
+            val raw = ctx.contentResolver.openInputStream(uri)!!.use { it.readNBytesUpTo(30_000_000) }
+            val bytes = if (raw.size > 4 && String(raw, 0, 4, Charsets.ISO_8859_1) == "wOFF") FormatReaders.woffToSfnt(raw) ?: return@runCatching null else raw
+            val f = java.io.File(ctx.cacheDir, "font-" + java.util.UUID.randomUUID() + ".ttf").apply { writeBytes(bytes) }
+            try { android.graphics.Typeface.createFromFile(f).takeIf { it != android.graphics.Typeface.DEFAULT } } finally { f.delete() }
+        }.getOrNull() } }
+    HCard(Modifier.fillMaxWidth().testTag("viewer-font")) { Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        val t = face
+        if (t == null) {
+            Text(com.handytools.app.I18n.t("Tenzy can't show this kind of file yet."), style = MaterialTheme.typography.bodyMedium, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold)
+            Text(com.handytools.app.I18n.t("Tap Open with to use another app on your phone."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+        } else {
+            val fam = androidx.compose.ui.text.font.FontFamily(t)
+            Text("Aa", fontFamily = fam, fontSize = androidx.compose.ui.unit.TextUnit(56f, androidx.compose.ui.unit.TextUnitType.Sp))
+            Text("ABCDEFGHIJKLM NOPQRSTUVWXYZ\nabcdefghijklm nopqrstuvwxyz\n0123456789", fontFamily = fam, style = MaterialTheme.typography.bodyLarge)
+            Text(com.handytools.app.I18n.t("The quick brown fox jumps over the lazy dog."), fontFamily = fam, style = MaterialTheme.typography.titleMedium)
+        }
+    } }
+}
+
+/** 26 Dec (formats-100): calendars, contacts, mail, subtitles and map tracks read as cards, with the one tap that
+ *  lands them where they belong (Calendar, Contacts, Maps). Nothing shows for other text. */
+@Composable
+private fun ReadableView(uri: Uri, name: String) {
+    val ctx = LocalContext.current
+    val r by androidx.compose.runtime.produceState<FormatReaders.Readable?>(null, uri) {
+        value = withContext(Dispatchers.IO) { runCatching {
+            val b = ctx.contentResolver.openInputStream(uri)!!.use { it.readNBytesUpTo(2_000_000) }
+            FormatReaders.readable(name, String(b, Charsets.UTF_8))
+        }.getOrNull() } }
+    val v = r ?: return
+    HCard(Modifier.fillMaxWidth().testTag("viewer-readable")) { Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(com.handytools.app.I18n.t(v.heading), style = MaterialTheme.typography.titleSmall, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold)
+        v.cards.take(40).forEach { c ->
+            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(MaterialTheme.colorScheme.surface).padding(10.dp)) {
+                Text(c.title, style = MaterialTheme.typography.bodyMedium, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold)
+                c.lines.forEach { Text(it, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
+            }
+        }
+        when (v.action) {
+            "calendar" -> com.handytools.app.ui.HPrimaryButton(com.handytools.app.I18n.t("Add to Calendar")) { openExternally(ctx, uri, "text/calendar") }
+            "contacts" -> com.handytools.app.ui.HPrimaryButton(com.handytools.app.I18n.t("Add to Contacts")) { openExternally(ctx, uri, "text/x-vcard") }
+            "map" -> v.cards.firstNotNullOfOrNull { c -> c.lines.firstNotNullOfOrNull { Regex("(-?\\d+\\.\\d+), (-?\\d+\\.\\d+)").find(it) } }?.let { m ->
+                com.handytools.app.ui.HPrimaryButton(com.handytools.app.I18n.t("Show on the map")) {
+                    runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("geo:${m.groupValues[1]},${m.groupValues[2]}?q=${m.groupValues[1]},${m.groupValues[2]}")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+                } }
+        }
+    } }
+    Spacer(Modifier.height(10.dp))
 }

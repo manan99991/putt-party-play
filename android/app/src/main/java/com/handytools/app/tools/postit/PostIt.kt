@@ -6,7 +6,6 @@ import android.content.Context
 import android.content.Intent
 import android.media.MediaMetadataRetriever
 import android.net.Uri
-import androidx.core.content.FileProvider
 import com.handytools.app.tools.builder.VideoSteps
 import java.io.File
 
@@ -86,20 +85,20 @@ object PostIt {
             if (p.splits) {
                 val n = Math.ceil(seconds / m).toInt(); val each = seconds / n
                 parts = (0 until n).map { i -> (i * each) to minOf(seconds, (i + 1) * each) }
-                steps += "Split into $n parts of ${clock(each)}, in order — post them one after another (${p.name} takes up to ${clock(m)})"
+                steps += com.handytools.app.I18n.f("Split into %@ parts of %@, in order — post them one after another (%@ takes up to %@)", n, clock(each), p.name, clock(m))
             } else {
                 keep = m
-                steps += "Keeps the first ${clock(m)} · it's ${clock(seconds)}, ${p.name} takes up to ${clock(m)}"
+                steps += com.handytools.app.I18n.f("Keeps the first %@ · it's %@, %@ takes up to %@", clock(m), clock(seconds), p.name, clock(m))
             }
         }
         p.maxBytes?.let { b ->
             // Shortening shrinks it about in proportion; only shrink when a piece would still be over.
             val longest = parts?.maxOfOrNull { it.second - it.first } ?: keep ?: seconds
             val after = bytes.toDouble() * longest / maxOf(1.0, seconds)
-            if (after > b * 0.97) { under = (b * 0.95).toLong(); steps += "Made small enough for ${p.name}" }
+            if (after > b * 0.97) { under = (b * 0.95).toLong(); steps += com.handytools.app.I18n.f("Made small enough for %@", p.name) }
         }
         val plan = Plan(makeTall, keep, parts, under, steps)
-        return if (plan.nothingToChange) plan.copy(steps = listOf("Already the right shape, length and size for ${p.name}")) else plan
+        return if (plan.nothingToChange) plan.copy(steps = listOf(com.handytools.app.I18n.f("Already the right shape, length and size for %@", p.name))) else plan
     }
 
     /** Apps that need exactly the same work share one made version (TikTok and Shorts, say), in the order picked. */
@@ -143,20 +142,24 @@ object PostIt {
     }.getOrNull()
 
     /** The video ready for [p] — one file, or the pieces in order for Stories and Status. Empty if it couldn't be made. */
-    suspend fun prepare(ctx: Context, uri: Uri, p: Platform, progress: (String) -> Unit = {}): List<File> {
-        val f = facts(ctx, uri) ?: return emptyList()
+    suspend fun prepare(ctx: Context, picked: Uri, p: Platform, part: (Float) -> Unit = {}, progress: (String) -> Unit = {}): List<File> {
+        val f = facts(ctx, picked) ?: return emptyList()
+        // What the gallery hands over is an address, not a file on disk: a video that needed no change was "ready" and then
+        // couldn't be played, kept or posted. From here on it is a file of our own.
+        progress("Getting it ready…")
+        val uri = Uri.fromFile(kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { local(ctx, picked) } ?: return emptyList())
         val plan = plan(p, f.seconds, f.bytes, f.width, f.height)
         var pieces: List<Uri> = listOf(uri)
         if (plan.parts != null) {
             val made = mutableListOf<Uri>()
             plan.parts.forEachIndexed { i, r ->
-                progress("Making part ${i + 1} / ${plan.parts.size}…")
+                progress(com.handytools.app.I18n.f("Making part %@ / %@…", i + 1, plan.parts.size))
                 val t = VideoSteps.trim(ctx, uri, (r.first * 1000).toLong(), (r.second * 1000).toLong()) ?: return emptyList()
                 made += Uri.fromFile(t)
             }
             pieces = made
         } else if (plan.keepSeconds != null) {
-            progress("Cutting it to the right length…")
+            progress(com.handytools.app.I18n.t("Cutting it to the right length…"))
             val t = VideoSteps.trim(ctx, uri, 0L, (minOf(f.seconds, plan.keepSeconds) * 1000).toLong()) ?: return emptyList()
             pieces = listOf(Uri.fromFile(t))
         }
@@ -165,17 +168,59 @@ object PostIt {
             var cur = u
             if (plan.makeTall) {
                 progress("Making it tall…")
-                cur = Uri.fromFile(VideoSteps.vertical(ctx, cur, blurredEdges = true) ?: return emptyList())
+                cur = Uri.fromFile(TallVideo.make(ctx, cur, part) ?: return emptyList()); part(0f)
             }
             val limit = plan.underBytes
             if (limit != null && (cur.path?.let { File(it).length() } ?: 0L) > limit) {
                 progress("Making it small enough…")
-                cur = Uri.fromFile(VideoSteps.shrink(ctx, cur, (limit / 1_000_000L).toInt().coerceAtLeast(1)) ?: return emptyList())
+                cur = Uri.fromFile(VideoSteps.shrink(ctx, cur, limit) ?: return emptyList())
             }
             out += File(cur.path ?: return emptyList())
         }
         return out
     }
+
+    /** The picked video as a file: itself when it already is one, otherwise a copy, made once for every app picked. */
+    fun local(ctx: Context, uri: Uri): File? {
+        if (uri.scheme == "file") return uri.path?.let { File(it) }?.takeIf { it.length() > 0 }
+        val dir = File(ctx.cacheDir, "post").also { it.mkdirs() }
+        val size = runCatching { ctx.contentResolver.openAssetFileDescriptor(uri, "r")?.use { it.length } }.getOrNull() ?: -1L
+        val to = File(dir, "picked-${Integer.toHexString(uri.toString().hashCode())}-$size.mp4")
+        if (size > 0 && to.length() == size) return to
+        dir.listFiles()?.filter { it.name.startsWith("picked-") }?.forEach { it.delete() }      // only the video in hand
+        val ok = runCatching { ctx.contentResolver.openInputStream(uri)?.use { i -> to.outputStream().use { i.copyTo(it) } } }.getOrNull() ?: 0L
+        return if (ok > 0) to else { to.delete(); null }
+    }
+
+    // MARK: - The cover
+
+    /** Pictures along the video to choose a cover from, at the video's own size when [full]. */
+    suspend fun frames(video: File, count: Int = 6): List<android.graphics.Bitmap> = com.handytools.app.tools.power.BestPart.strip(com.handytools.app.HandyApp.instance, Uri.fromFile(video), count)
+
+    /** The video opening on the picture at place [at] of [count] along it: apps show that first picture before it plays. The sound and length stay. */
+    @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
+    suspend fun withCover(ctx: Context, video: File, at: Int, count: Int = 6, progress: (Double) -> Unit = {}): File? {
+        val uri = Uri.fromFile(video)
+        val (w, h) = com.handytools.app.tools.studio.VideoEffects.size(ctx, uri, 1920)
+        val pic = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            val r = android.media.MediaMetadataRetriever()
+            try {
+                r.setDataSource(ctx, uri)
+                val dur = r.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: 0L
+                r.getFrameAtTime(dur * 1000 * (2 * at + 1) / (2 * count), android.media.MediaMetadataRetriever.OPTION_CLOSEST).let { b -> b ?: r.getFrameAtTime(dur * 1000 * (2 * at + 1) / (2 * count), android.media.MediaMetadataRetriever.OPTION_CLOSEST_SYNC) }?.let { android.graphics.Bitmap.createScaledBitmap(it, w, h, true).copy(android.graphics.Bitmap.Config.ARGB_8888, false) }
+            } catch (_: Throwable) { null } finally { runCatching { r.release() } }
+        } ?: return null.also { android.util.Log.w("PostIt", "no picture for the cover") }
+        val overlay = com.handytools.app.tools.studio.TimedOverlay({ t -> if (t < COVER_SECONDS) pic to 1f else null })
+        val effects = listOf<androidx.media3.common.Effect>(
+            androidx.media3.effect.Presentation.createForWidthAndHeight(w, h, androidx.media3.effect.Presentation.LAYOUT_SCALE_TO_FIT_WITH_CROP),
+            androidx.media3.effect.OverlayEffect(com.google.common.collect.ImmutableList.of<androidx.media3.effect.TextureOverlay>(overlay)))
+        val item = androidx.media3.transformer.EditedMediaItem.Builder(com.handytools.app.tools.power.Hidden.film(ctx, uri)).setEffects(androidx.media3.transformer.Effects(emptyList(), effects)).build()
+        val out = File(File(ctx.cacheDir, "post").also { it.mkdirs() }, "cover-$at-${System.currentTimeMillis()}.mp4")
+        val ok = com.handytools.app.tools.studio.Reels.export(ctx, androidx.media3.transformer.Composition.Builder(listOf(androidx.media3.transformer.EditedMediaItemSequence(listOf(item)))).build(), out, progress)
+        if (!ok) android.util.Log.w("PostIt", "the cover wasn't written")
+        return if (ok && out.length() > 0) out else { out.delete(); null }
+    }
+    const val COVER_SECONDS = 0.12
 
     // MARK: - Sending it
 
@@ -184,7 +229,7 @@ object PostIt {
     /** Copies the caption (with the platform's tags). Returns the words copied, "" if there were none. */
     fun copyCaption(ctx: Context, caption: String, p: Platform): String {
         val words = caption(caption, p)
-        if (words.isNotEmpty()) (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager)?.setPrimaryClip(ClipData.newPlainText("caption", words))
+        if (words.isNotEmpty()) com.handytools.app.tools.LongCopy.copy(ctx, "caption", words)
         return words
     }
 
@@ -208,7 +253,7 @@ object PostIt {
      */
     fun send(ctx: Context, parts: List<File>, p: Platform, words: String): Sent {
         if (parts.isEmpty()) return Sent.FAILED
-        val uris = ArrayList(parts.map { FileProvider.getUriForFile(ctx, ctx.packageName + ".fileprovider", it) })
+        val uris = ArrayList(parts.map { com.handytools.app.tools.Share.address(ctx, com.handytools.app.tools.Share.steady(ctx, it)) })
         val i = Intent(if (uris.size > 1) Intent.ACTION_SEND_MULTIPLE else Intent.ACTION_SEND).setType("video/mp4")
             .setPackage(p.pkg).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
         if (uris.size > 1) i.putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris) else i.putExtra(Intent.EXTRA_STREAM, uris[0])

@@ -27,7 +27,7 @@ data class NRect(val l: Float, val t: Float, val r: Float, val b: Float) {
 }
 
 /** One line of words read from a page, with where it sits. */
-data class OcrLine(val text: String, val box: NRect)
+data class OcrLine(val text: String, val box: NRect, /** Each word and where it stands, when the reader said. */ val words: List<Pair<String, NRect>> = emptyList())
 
 object PageMath {
     /** The page's size as shown: a quarter turn swaps width and height. */
@@ -116,10 +116,38 @@ object RedactFinder {
         return false
     }
 
-    /** Boxes over the personal details among a page's lines, a touch bigger than the words so nothing peeks out. */
-    fun find(lines: List<OcrLine>): List<NRect> = lines.filter { l ->
-        looksPersonal(l.text) || email.containsMatchIn(l.text) || labelled.containsMatchIn(l.text) || street.containsMatchIn(l.text)
-    }.map { it.box.inset(-0.004f, -0.003f).clamp() }
+    private val number = Regex("""[+(]{0,2}\d(?:[\d ().\-]*\d)?""")
+    private val day = Regex("""\d{4}-\d{2}-\d{2}|\d{1,2}[.-]\d{1,2}[.-]\d{4}""")
+    private val price = Regex("""\d{1,3}(?:,\d{3})*\.\d{2}|\d+\.\d{2}""")
+    private val code = Regex("""\b(?:account|acct|sort code|routing|iban|swift|ssn|social security|passport|licen[cs]e|member|policy)\b(?:\s*(?:number|no\.?|#|id))?\s*[:#]?\s*((?=[A-Z0-9-]*\d)[A-Z0-9-]{4,}(?: (?:(?=[A-Z0-9-]*\d)[A-Z0-9-]{2,}|(?-i:[A-Z]{4})))*)""", RegexOption.IGNORE_CASE)
+    private const val NAME = "((?:[A-Z][\\p{L}'’-]+)(?: [A-Z]\\.)?(?: [A-Z][\\p{L}'’-]+){1,2})"
+    private val named = listOf(Regex("(?i:\\bdear)\\s+(?:(?:Mr|Mrs|Ms|Miss|Dr)\\.?\\s+)?$NAME"), Regex("\\b(?:Mr|Mrs|Ms|Miss)\\.?\\s+((?:[A-Z][\\p{L}'’-]+)(?: [A-Z][\\p{L}'’-]+)?)"), Regex("(?i:\\b(?:full name|name|tenant|patient|customer|employee|client|holder|insured|applicant))\\s*:\\s*$NAME"),
+        Regex(NAME + "\\s*\\((?i:the )?(?i:tenant|landlord|buyer|seller|employee|employer|client|patient|borrower|lender|customer|contractor|insured)\\)"))
+    private val firm = Regex("""\b(LLC|Inc|Ltd|GmbH|Corp|Company|Bank|Clinic|Homes|Services|Group)\b""")
+
+    /** The people a page names, where it says so itself: "Dear Sam Taylor", "Name: …", "Sam Taylor (tenant)". Not every capitalised pair of words. */
+    fun names(lines: List<OcrLine>): Set<String> = lines.flatMap { l -> named.flatMap { r -> r.findAll(l.text).map { it.groupValues[1].trim() }.toList() } }.filter { !firm.containsMatchIn(it) }.toSet()
+
+    private fun ranges(text: String, names: Collection<String>): List<IntRange> {
+        val out = ArrayList<IntRange>()
+        email.findAll(text).forEach { out += it.range }; street.findAll(text).forEach { out += it.range }
+        code.findAll(text).forEach { m -> m.groups[1]?.let { out += it.range } }
+        number.findAll(text).forEach { m -> if (m.value.count { it.isDigit() } >= 7 && !day.matches(m.value) && !m.value.trim().split(' ').all { price.matches(it) }) out += m.range }
+        for (n in names) { var i = text.indexOf(n, ignoreCase = true); while (i >= 0) { out += i until i + n.length; i = text.indexOf(n, i + n.length, ignoreCase = true) } }
+        return out
+    }
+
+    /** Boxes over the personal details on a page, a touch bigger than the words so nothing peeks out: the number, the address or the name itself, not
+     *  the whole sentence round it (23 Dec: the rent clause was blacked out and the tenant's name stayed). [names]: people named on any page. */
+    fun find(lines: List<OcrLine>, names: Set<String> = names(lines)): List<NRect> = lines.flatMap { l ->
+        val hits = ranges(l.text, names)
+        // Without the words' places the whole line goes; with them, only a line that is a code in itself ("AB12 CDE").
+        val whole = if (l.words.isEmpty()) hits.isNotEmpty() || looksPersonal(l.text) || labelled.containsMatchIn(l.text) else hits.isEmpty() && l.text.count { it.isDigit() } < 7 && looksPersonal(l.text)
+        if (whole) return@flatMap listOf(l.box)
+        // Where each word stands in the line's own text.
+        var at = 0; val spots = l.words.map { (w, b) -> val i = l.text.indexOf(w, at).let { if (it < 0) at else it }; at = i + w.length; (i until i + w.length) to b }
+        hits.mapNotNull { h -> spots.filter { (r, _) -> r.first <= h.last && h.first <= r.last }.map { it.second }.takeIf { it.isNotEmpty() }?.let { bs -> NRect(bs.minOf { it.l }, bs.minOf { it.t }, bs.maxOf { it.r }, bs.maxOf { it.b }) } }
+    }.map { it.inset(-0.004f, -0.003f).clamp() }.distinct()
 
     /** How much of [a] lies inside [b] (0…1). */
     fun covered(a: NRect, b: NRect): Float {
@@ -130,15 +158,37 @@ object RedactFinder {
 
     fun norm(s: String): String = s.lowercase().filter { it.isLetterOrDigit() || it == ' ' }
 
-    /** The words under the boxes (what the person meant to hide), 3 letters or more, once each. */
+    /** How much of [a] lies under the boxes together: two boxes that each cover half of it cover all of it. */
+    fun under(a: NRect, boxes: List<NRect>): Float = minOf(1f, boxes.sumOf { covered(a, it).toDouble() }.toFloat())
+
+    /** A word a fifth or more of which is under black counts as hidden, whole: half a name gives the name away. */
+    const val HIDDEN_SHARE = 0.2f
+
+    /** The words under the boxes (what the person meant to hide), 2 letters or more, once each. */
     fun hiddenWords(lines: List<OcrLine>, boxes: List<NRect>): List<String> =
-        lines.filter { l -> boxes.any { covered(l.box, it) > 0.5f } }
-            .flatMap { it.text.split(Regex("\\s+")).map(::norm) }.filter { it.length >= 3 }.distinct().sorted()
+        lines.flatMap { l -> if (l.words.isEmpty()) (if (under(l.box, boxes) >= HIDDEN_SHARE) l.text.split(Regex("\\s+")) else emptyList()) else l.words.filter { (_, b) -> under(b, boxes) >= HIDDEN_SHARE }.map { it.first } }
+            .map(::norm).map { it.trim() }.filter { it.length >= 2 }.distinct().sorted()
+
+    /** Whether a hidden word stands in [text]: four letters or more anywhere; two or three ("Ann", "Li", "950") as a word of its own, or "Annual" would count. */
+    fun stands(hidden: String, text: String): Boolean {
+        val t = norm(text); val h = norm(hidden).trim()
+        if (h.isEmpty()) return false
+        if (h.length >= 4) return t.replace(" ", "").contains(h.replace(" ", ""))
+        return Regex("(^|\\s)" + Regex.escape(h) + "(\\s|$)").containsMatchIn(t)
+    }
 
     /** Which hidden words can still be found in the finished file's text. */
-    fun stillFound(hidden: List<String>, fileText: String): List<String> {
-        val t = norm(fileText)
-        return hidden.filter { t.contains(it) }
+    fun stillFound(hidden: List<String>, fileText: String): List<String> = hidden.filter { stands(it, fileText) }
+
+    /**
+     * What of a word read from the finished, blacked-out picture may be written back as invisible text, so the page can still be searched:
+     * not a word that comes within half its height of black, nor one that is (or holds) a hidden word the reader made up from what sticks out beside it.
+     */
+    fun mayWriteBack(word: String, box: NRect, boxes: List<NRect>, hidden: Collection<String>): Boolean {
+        val pad = box.height * 0.5f
+        val near = NRect(box.l - pad, box.t - pad, box.r + pad, box.b + pad)
+        if (boxes.any { covered(near, it) > 0f }) return false
+        return hidden.none { stands(it, word) }
     }
 }
 
@@ -216,4 +266,24 @@ data class FormField(
 object Searchable {
     fun hasText(text: String) = text.trim().length >= 20
     fun words(text: String) = text.split(Regex("\\s+")).count { it.isNotBlank() }
+    fun letters(text: String) = text.count { it.isLetterOrDigit() }
+    /** Letters and numbers only, lower case: how a line is looked for in what a page already holds. */
+    fun key(text: String) = text.lowercase().filter { it.isLetterOrDigit() }
+}
+
+/** Annotate's marks sit on the line (the iPhone's 24 Dec Annotate): a sweep across words becomes one box per line, round just the
+ *  words it touched, top to bottom of the letters. With no words under it (a scan, a picture) the sweep stays as drawn. Pure. */
+object LineSnap {
+    fun snap(sweep: NRect, words: List<NRect>): List<NRect> {
+        val hit = words.filter { w -> val cy = (w.t + w.b) / 2; val half = (w.b - w.t) / 2
+            cy >= sweep.t - half && cy <= sweep.b + half && w.r > sweep.l && w.l < sweep.r }
+        if (hit.isEmpty()) return listOf(sweep)
+        // Words whose middles stand within half a letter of each other are one line.
+        val lines = ArrayList<MutableList<NRect>>()
+        for (w in hit.sortedBy { (it.t + it.b) / 2 }) {
+            val last = lines.lastOrNull()
+            if (last != null && kotlin.math.abs((w.t + w.b) / 2 - last.map { (it.t + it.b) / 2 }.average().toFloat()) < (w.b - w.t) * 0.5f) last += w else lines += mutableListOf(w)
+        }
+        return lines.map { l -> NRect(l.minOf { it.l }, l.minOf { it.t }, l.maxOf { it.r }, l.maxOf { it.b }) }
+    }
 }

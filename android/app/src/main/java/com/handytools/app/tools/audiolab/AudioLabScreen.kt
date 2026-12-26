@@ -74,6 +74,7 @@ import kotlin.math.abs
 
 /** Plays the tone generator's sound through the speaker (the iPhone's ToneGenerator). Main thread for start/stop. */
 class TonePlayer {
+    private val main = Handler(Looper.getMainLooper())
     val synth = ToneSynth(RATE.toDouble())
     var playing by mutableStateOf(false)
         private set
@@ -83,15 +84,18 @@ class TonePlayer {
 
     fun start() {
         if (playing) return
-        val min = AudioTrack.getMinBufferSize(RATE, AudioFormat.CHANNEL_OUT_STEREO, AudioFormat.ENCODING_PCM_FLOAT)
-        val t = runCatching {
-            AudioTrack.Builder()
-                .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build())
-                .setAudioFormat(AudioFormat.Builder().setSampleRate(RATE).setEncoding(AudioFormat.ENCODING_PCM_FLOAT).setChannelMask(AudioFormat.CHANNEL_OUT_STEREO).build())
-                .setBufferSizeInBytes(maxOf(min, 4096 * 8)).setTransferMode(AudioTrack.MODE_STREAM).build()
-        }.getOrNull() ?: return
-        track = t; run = true; playing = true
+        run = true; playing = true
+        // 26 Dec (bug hunt: 3 s freezes): the sound output is made on the sound's own thread, never the screen's.
         thread = Thread {
+            val min = AudioTrack.getMinBufferSize(RATE, AudioFormat.CHANNEL_OUT_STEREO, AudioFormat.ENCODING_PCM_FLOAT)
+            val t = runCatching {
+                AudioTrack.Builder()
+                    .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build())
+                    .setAudioFormat(AudioFormat.Builder().setSampleRate(RATE).setEncoding(AudioFormat.ENCODING_PCM_FLOAT).setChannelMask(AudioFormat.CHANNEL_OUT_STEREO).build())
+                    .setBufferSizeInBytes(maxOf(min, 4096 * 8)).setTransferMode(AudioTrack.MODE_STREAM).build()
+            }.getOrNull()
+            if (t == null) { main.post { if (thread === Thread.currentThread()) playing = false }; return@Thread }
+            track = t
             val frames = 1024; val buf = FloatArray(frames * 2)
             runCatching {
                 t.play()
@@ -120,12 +124,12 @@ class MicTuner(private val onPitch: (Pair<Double, Double>?) -> Unit) {
         if (run) return true
         if (ContextCompat.checkSelfPermission(ctx, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) return false
         val rate = 44100
-        val min = AudioRecord.getMinBufferSize(rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
-        if (min <= 0) return false
-        val rec = runCatching { AudioRecord(MediaRecorder.AudioSource.MIC, rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, maxOf(min, 8192) * 2) }.getOrNull() ?: return false
-        if (rec.state != AudioRecord.STATE_INITIALIZED) { rec.release(); return false }
         run = true
+        // 26 Dec (bug hunt: 3 s freezes): the microphone is opened on the tuner's own thread, never the screen's.
         Thread {
+            val min = AudioRecord.getMinBufferSize(rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
+            val rec = if (min <= 0) null else runCatching { AudioRecord(MediaRecorder.AudioSource.MIC, rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, maxOf(min, 8192) * 2) }.getOrNull()
+            if (rec == null || rec.state != AudioRecord.STATE_INITIALIZED) { runCatching { rec?.release() }; run = false; return@Thread }
             val s = ShortArray(4096); val f = FloatArray(4096)
             runCatching {
                 rec.startRecording()
@@ -140,10 +144,11 @@ class MicTuner(private val onPitch: (Pair<Double, Double>?) -> Unit) {
             }
             runCatching { rec.stop() }; runCatching { rec.release() }
         }.apply { name = "audiolab-tuner"; start() }
+        com.handytools.app.tools.Mic.using(this) { stop() }
         return true
     }
 
-    fun stop() { run = false }
+    fun stop() { run = false; com.handytools.app.tools.Mic.done(this) }
 }
 
 /**
@@ -184,6 +189,15 @@ fun AudioLabScreen() {
     fun stopAll() { job?.cancel(); job = null; tone.stop(); tuner.stop(); ejecting = false }
     LaunchedEffect(Unit) { startTuner() }
     DisposableEffect(Unit) { onDispose { job?.cancel(); tone.stop(); tuner.stop() } }
+    // Leaving the app lets the microphone go; coming back to an open tuner starts it again.
+    val owner = androidx.compose.ui.platform.LocalLifecycleOwner.current
+    DisposableEffect(owner) {
+        val o = androidx.lifecycle.LifecycleEventObserver { _, e ->
+            if (e == androidx.lifecycle.Lifecycle.Event.ON_START && kind == 0 && !denied &&
+                ContextCompat.checkSelfPermission(ctx, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) tuner.start(ctx)
+        }
+        owner.lifecycle.addObserver(o); onDispose { owner.lifecycle.removeObserver(o) }
+    }
 
     fun playFor(f: Double, pan: Float, ms: Long) {
         job?.cancel(); tone.synth.hz = f; tone.synth.wave = ToneSynth.Wave.SINE; tone.synth.gain = 0.5f; tone.synth.pan = pan; freq = f
@@ -223,8 +237,9 @@ fun AudioLabScreen() {
                         Box(Modifier.offset(x = w / 2 - 3.dp + (w / 2 - 6.dp) * (c / 50).toFloat()).width(6.dp).height(40.dp)
                             .background(if (inTune) Color(0xFF22C55E) else HandyColors.Accent, CircleShape))
                     }
+                    // Nothing heard yet: a note's outline, not a stray line.
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.Bottom) {
-                        Text(if (heard) n.name else "—", fontSize = 80.sp, fontWeight = FontWeight.Bold, color = if (inTune) Color(0xFF22C55E) else MaterialTheme.colorScheme.onSurface,
+                        Text(if (heard) n.name else "♪", fontSize = 80.sp, fontWeight = FontWeight.Bold, color = if (inTune) Color(0xFF22C55E) else MaterialTheme.colorScheme.onSurface,
                             modifier = Modifier.testTag("audiolab-note"))
                         if (heard) Text("${n.octave}", fontSize = 30.sp, fontWeight = FontWeight.SemiBold, color = Handy.palette.textSecondary)
                     }
@@ -286,7 +301,7 @@ fun AudioLabScreen() {
                 }
                 1 -> {
                     Text(ToneSynth.label(freq), Modifier.fillMaxWidth().testTag("audiolab-freq"), fontSize = 44.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurface)
-                    Slider(ToneSynth.sliderOf(freq).toFloat(), { v -> freq = ToneSynth.hzOf(v.toDouble()); tone.synth.hz = freq },
+                    com.handytools.app.ui.HSlider(ToneSynth.sliderOf(freq).toFloat(), { v -> freq = ToneSynth.hzOf(v.toDouble()); tone.synth.hz = freq },
                         colors = SliderDefaults.colors(thumbColor = HandyColors.Accent, activeTrackColor = HandyColors.Accent))
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         listOf("50" to 50.0, "100" to 100.0, "440" to 440.0, "1k" to 1000.0, "5k" to 5000.0, "10k" to 10000.0, "15k" to 15000.0).forEach { (l, f) ->
@@ -299,11 +314,11 @@ fun AudioLabScreen() {
                     var vol by remember { mutableDoubleStateOf(tone.synth.gain.toDouble()) }
                     var pan by remember { mutableDoubleStateOf(tone.synth.pan.toDouble()) }
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("🔈", fontSize = 14.sp); Slider(vol.toFloat(), { vol = it.toDouble(); tone.synth.gain = it }, Modifier.weight(1f)); Text("🔊", fontSize = 14.sp)
+                        Text("🔈", fontSize = 14.sp); com.handytools.app.ui.HSlider(vol.toFloat(), { vol = it.toDouble(); tone.synth.gain = it }, Modifier.weight(1f)); Text("🔊", fontSize = 14.sp)
                     }
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(t("L"), fontSize = 12.sp, color = Handy.palette.textSecondary)
-                        Slider(pan.toFloat(), { pan = it.toDouble(); tone.synth.pan = it }, Modifier.weight(1f), valueRange = -1f..1f)
+                        com.handytools.app.ui.HSlider(pan.toFloat(), { pan = it.toDouble(); tone.synth.pan = it }, Modifier.weight(1f), valueRange = -1f..1f)
                         Text(t("R"), fontSize = 12.sp, color = Handy.palette.textSecondary)
                     }
                     HPrimaryButton(if (tone.playing) "Stop" else "Play tone", Modifier.testTag("audiolab-play")) {
@@ -318,7 +333,7 @@ fun AudioLabScreen() {
                         HSecondaryButton("Right", Modifier.weight(1f)) { playFor(440.0, 1f, 1200) }
                     }
                     HSecondaryButton("Full sweep 40 Hz → 16 kHz (10 s)") { sweep(40.0, 16000.0, 10.0, 0.6f) }
-                    HSecondaryButton("How high can you hear? 8 → 20 kHz") { sweep(8000.0, 20000.0, 12.0, 0.5f) }
+                    if (com.handytools.app.tools.health.HealthTools.ON) HSecondaryButton("How high can you hear? 8 → 20 kHz") { sweep(8000.0, 20000.0, 12.0, 0.5f) }
                     HSecondaryButton("Bass rattle check — 45 Hz") {
                         job?.cancel(); tone.synth.gain = 0.8f; tone.synth.wave = ToneSynth.Wave.SINE; tone.synth.pan = 0f; tone.synth.hz = 45.0; freq = 45.0; tone.start()
                     }
@@ -326,7 +341,7 @@ fun AudioLabScreen() {
                         Text(ToneSynth.label(freq), Modifier.fillMaxWidth(), textAlign = TextAlign.Center, fontSize = 22.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
                         HPrimaryButton("Stop") { stopAll() }
                     }
-                    Text(t("Left/Right confirms a swapped or dead channel; the sweep exposes buzzes and dropouts. The hearing sweep is a fun check, not a medical test."),
+                    Text(t(if (com.handytools.app.tools.health.HealthTools.ON) "Left/Right confirms a swapped or dead channel; the sweep exposes buzzes and dropouts. The hearing sweep is a fun check, not a medical test." else "Left/Right confirms a swapped or dead channel; the sweep exposes buzzes and dropouts."),
                         fontSize = 12.sp, color = Handy.palette.textSecondary)
                 }
                 else -> {

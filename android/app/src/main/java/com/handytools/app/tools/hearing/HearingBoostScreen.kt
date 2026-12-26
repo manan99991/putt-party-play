@@ -42,7 +42,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
-import com.handytools.app.ads.BannerAd
 import com.handytools.app.ui.Handy
 import com.handytools.app.ui.HandyColors
 import com.handytools.app.ui.HPrimaryButton
@@ -53,7 +52,7 @@ import kotlin.math.min
 import kotlin.math.sqrt
 
 /**
- * Hearing Boost. Live-amplifies the microphone into wired or Bluetooth earbuds so you can hear a
+ * Sound Boost. Live-amplifies the microphone into wired or Bluetooth earbuds so you can hear a
  * quiet talker or a distant TV — plus a level meter. Best with earbuds in (speaker output will
  * feed back). Audio is passed straight through on-device; nothing is recorded or uploaded.
  */
@@ -74,7 +73,7 @@ fun HearingBoostScreen() {
 
     DisposableEffect(Unit) {
         engine.onLevel = { level = it }
-        onDispose { engine.stop() }
+        onDispose { engine.stop(); com.handytools.app.tools.Mic.done(engine) }
     }
     // Keep the live gain in sync with the slider.
     engine.gain = gain
@@ -97,24 +96,24 @@ fun HearingBoostScreen() {
                 contentAlignment = Alignment.BottomCenter
             ) {
                 Box(Modifier.fillMaxWidth().fillMaxHeight(fill).clip(RoundedCornerShape(18.dp)).background(HandyColors.Accent.copy(alpha = 0.6f)))
-                Text(if (running) "Listening" else "Paused", color = Handy.palette.textSecondary, modifier = Modifier.padding(12.dp))
+                Text(if (running) com.handytools.app.I18n.t("Listening") else com.handytools.app.I18n.t("Paused"), color = Handy.palette.textSecondary, modifier = Modifier.padding(12.dp))
             }
 
             Spacer(Modifier.size(20.dp))
-            Text("Boost  ${gain.toInt()}×", fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onBackground)
-            Slider(value = gain, onValueChange = { gain = it }, valueRange = 1f..12f)
+            Text(com.handytools.app.I18n.f("Boost  %@×", gain.toInt()), fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onBackground)
+            com.handytools.app.ui.HSlider(value = gain, onValueChange = { gain = it }, valueRange = 1f..12f)
 
             Spacer(Modifier.size(16.dp))
             HPrimaryButton(if (running) "Stop" else "Start listening") {
-                if (running) { engine.stop(); running = false }
-                else { running = engine.start() }
+                if (running) { engine.stop(); running = false; com.handytools.app.tools.Mic.done(engine) }
+                else { running = engine.start(); if (running) com.handytools.app.tools.Mic.using(engine) { engine.stop(); running = false } }
             }
             if (running) {
                 Spacer(Modifier.size(8.dp))
                 Text(com.handytools.app.I18n.t("Keep earbuds in to avoid feedback."), color = Handy.palette.textSecondary, fontSize = 13.sp)
             }
             Spacer(Modifier.size(12.dp))
-            Text(com.handytools.app.I18n.t("A casual sound amplifier, not a hearing aid or medical device. Keep the volume comfortable to protect your ears, and see a hearing professional if you have trouble hearing."),
+            Text(com.handytools.app.I18n.t(com.handytools.app.tools.health.HealthTools.amplifierNote),
                 color = Handy.palette.textSecondary, fontSize = 12.sp)
         }
     }

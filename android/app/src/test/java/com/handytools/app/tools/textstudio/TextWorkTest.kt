@@ -47,6 +47,14 @@ class TextWorkTest {
         assertTrue(TextWork.instructions(TextWork.Action.REPLY, "Friendlier", "No, sorry").contains("polite no"))
         assertTrue(TextWork.instructions(TextWork.Action.REWRITE, "More formal", "").contains("more formal"))
         assertEquals("Draft a friendlier reply", TextWork.label(TextWork.Action.REPLY, "Friendlier"))
-        assertEquals(listOf(TextWork.Action.REWRITE, TextWork.Action.EXPAND, TextWork.Action.REPLY, TextWork.Action.SUBJECT), TextWork.Action.values().filter { it.needsAI })
+        assertEquals(listOf(TextWork.Action.REWRITE, TextWork.Action.EXPAND, TextWork.Action.REPLY, TextWork.Action.SUBJECT, TextWork.Action.YOURS), TextWork.Action.values().filter { it.needsAI })
+    }
+
+    @Test fun addressesAreNeverFixed() {
+        fun fix(t: String) = TextWork.mechanics(TextWork.fixTypos(t).first, true)
+        org.junit.Assert.assertEquals("See https://dont.com/teh?im=i and write to im.recieve@site.co.uk, or @teh_im.", fix("see https://dont.com/teh?im=i and write to im.recieve@site.co.uk, or @teh_im."))
+        org.junit.Assert.assertEquals("I'm on example.com now. The file is notes.pdf", fix("im on example.com now. teh file is notes.pdf"))
+        org.junit.Assert.assertEquals("two sentences run together are still two", "See you later.Thanks", fix("see you later.thanks"))
+        org.junit.Assert.assertEquals("the same address twice", "A@b.com and a@b.com", fix("A@b.com and a@b.com"))
     }
 }

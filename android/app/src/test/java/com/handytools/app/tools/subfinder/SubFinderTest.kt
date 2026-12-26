@@ -56,4 +56,11 @@ class SubFinderTest {
         assertEquals(LocalDate.of(2025, 12, 20), SubFinder.date("DEC 20 HULU", now))
         assertEquals(LocalDate.of(2026, 11, 5), SubFinder.date("2026-11-05 Spotify", now))
     }
+
+    @Test fun aChargeComingUpSoonIsStillRemindedOf() {
+        val next = java.time.LocalDate.of(2026, 12, 25); fun at(d: Int, h: Int) = java.time.LocalDateTime.of(2026, 12, d, h, 0)
+        org.junit.Assert.assertEquals(at(23, 9) to 2, SubFinder.reminder(next, at(20, 12))); org.junit.Assert.assertEquals("two days before has passed", at(24, 9) to 1, SubFinder.reminder(next, at(23, 10)))
+        org.junit.Assert.assertEquals(at(25, 9) to 0, SubFinder.reminder(next, at(24, 10))); org.junit.Assert.assertEquals(at(25, 11) to 0, SubFinder.reminder(next, at(25, 10)))
+        org.junit.Assert.assertNull("no time left", SubFinder.reminder(next, java.time.LocalDateTime.of(2026, 12, 25, 23, 30)))
+    }
 }

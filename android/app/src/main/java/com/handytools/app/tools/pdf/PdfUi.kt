@@ -43,6 +43,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
@@ -110,6 +111,15 @@ fun MarksLayer(marks: List<Mark>, size: IntSize, live: Mark? = null) {
                     val p = Path(); m.pts.forEachIndexed { i, (x, y) -> if (i == 0) p.moveTo(x * w, y * h) else p.lineTo(x * w, y * h) }
                     drawPath(p, Color(m.color), style = Stroke((m.width * w).coerceAtLeast(1.5f), cap = StrokeCap.Round, join = StrokeJoin.Round))
                 }
+                is Mark.Line -> { val y = (if (m.strike) (m.rect.t + m.rect.b) / 2 else m.rect.b) * h
+                    drawLine(Color(m.color), Offset(m.rect.l * w, y), Offset(m.rect.r * w, y), (m.width * w).coerceAtLeast(1.5f), StrokeCap.Round) }
+                is Mark.Frame -> drawRect(Color(m.color), Offset(m.rect.l * w, m.rect.t * h), androidx.compose.ui.geometry.Size(m.rect.width * w, m.rect.height * h), style = Stroke((m.width * w).coerceAtLeast(1.5f)))
+                is Mark.Arrow -> { val a = Offset(m.x1 * w, m.y1 * h); val e = Offset(m.x2 * w, m.y2 * h); val sw = (m.width * w).coerceAtLeast(1.5f)
+                    drawLine(Color(m.color), a, e, sw, StrokeCap.Round)
+                    ArrowHead.barbs(a.x, a.y, e.x, e.y, maxOf(10f, sw * 4f)).forEach { (x, y) -> drawLine(Color(m.color), e, Offset(x, y), sw, StrokeCap.Round) } }
+                is Mark.Words -> drawContext.canvas.nativeCanvas.apply {
+                    val pt = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply { color = m.color; textSize = m.size * w; typeface = android.graphics.Typeface.SANS_SERIF }
+                    m.text.lines().forEachIndexed { k, line -> drawText(line, m.x * w, m.y * h + pt.textSize * (1 + k * 1.2f) - pt.textSize * 0.2f, pt) } }
                 is Mark.Picture -> Unit
             }
         }

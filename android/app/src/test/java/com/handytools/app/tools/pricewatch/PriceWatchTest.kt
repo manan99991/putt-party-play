@@ -63,4 +63,13 @@ class PriceWatchTest {
         assertNull(PageReader.url("not a link")); assertNull(PageReader.url(""))
         assertEquals("example.com", PageReader.host("https://www.example.com/x?y"))
     }
+
+    // 23 Dec: a page with no price was watched all the same, and the test notice said "example.com is 0".
+    @Test fun aPageWithNoPriceHasNoPrice() {
+        val page = "Example Domain. This domain is for use in documentation examples since 2013. Page 1 of 1."
+        org.junit.Assert.assertNull(PageReader.bestValue(page, Watch(Condition.CHANGES))); org.junit.Assert.assertNull(PageReader.bestValue(page, Watch(Condition.BELOW, 50.0)))
+        org.junit.Assert.assertEquals("a rate has no sign", 1.0845, PageReader.bestValue("EUR to USD 1.0845 today", Watch(Condition.ABOVE, 1.1))!!, 1e-9)
+        org.junit.Assert.assertTrue(NumberReader.sample(Watch(Condition.BELOW, 50.0), null) in 1.0..49.99); org.junit.Assert.assertTrue(NumberReader.sample(Watch(Condition.CHANGES), null) > 0)
+        org.junit.Assert.assertEquals(45.0, NumberReader.sample(Watch(Condition.BELOW, 50.0), 45.0), 0.0); org.junit.Assert.assertTrue(NumberReader.sample(Watch(Condition.ABOVE, 100.0), 80.0) > 100)
+    }
 }

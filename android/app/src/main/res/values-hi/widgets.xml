@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_next_name">अगला</string>
+    <string name="widget_next_about">Tenzy आपको आगे क्या याद दिलाएगा।</string>
+    <string name="widget_quick_name">झटपट टूल</string>
+    <string name="widget_quick_about">चार काम, बस एक टैप दूर।</string>
+    <string name="widget_mine_name">मेरे टूल</string>
+    <string name="widget_mine_about">आपके बनाए टूल, बस एक टैप दूर।</string>
+</resources>

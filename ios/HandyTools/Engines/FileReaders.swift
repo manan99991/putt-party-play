@@ -61,7 +61,7 @@ enum FileReaders {
         "js", "mjs", "ts", "tsx", "jsx", "css", "scss", "sass", "less", "haml", "dart", "groovy", "gradle", "scala", "r", "jl", "nim",
         "sh", "bash", "zsh", "ps1", "bat", "cmd", "vb", "bas", "pas", "f", "for", "f90", "ada", "lisp", "clj", "ex", "exs", "erl",
         "sql", "tcl", "ahk", "as", "aspx", "bicep", "coffee", "nsi", "rbp", "wat", "xq", "xquery", "mk", "makefile", "cmake", "dockerfile",
-        "json", "geojson", "xml", "plist", "svg", "srt", "vtt", "ass", "lrc", "tex", "bib", "rst", "adoc", "org", "diff", "patch",
+        "json", "geojson", "xml", "plist", "svg", "srt", "vtt", "gpx", "kml", "ass", "lrc", "tex", "bib", "rst", "adoc", "org", "diff", "patch",
     ]
     /// Office files Apple's viewer reads once they carry the base type's ending (macro/template variants are the same inside).
     static let officeAlias: [String: String] = [
@@ -143,6 +143,12 @@ enum FileReaders {
             if LegacyVideo.canConvert(url) { return .convertible(kind: legacyVideoName(ext)) }
             return .notYet(kind: legacyVideoName(ext))
         }
+        // 26 Dec (formats-100): a font shows itself; an ISO disc lists its files, each openable.
+        if FormatExtras.fontExts.contains(ext) || FormatExtras.isFont(head) {
+            if let img = FormatExtras.fontSheet(url) { return .image(img) }
+            return info(url, kind: "Font", "This font couldn't be read. It may be damaged, or a WOFF2 web font Tenzy can't unpack yet.")
+        }
+        if ext == "iso" || FormatExtras.isISO(url), let e = FormatExtras.isoEntries(url), !e.isEmpty { return .archive(e, kind: "ISO disc image") }
         if quickLookExts.contains(ext) { return .quickLook(url) }
         if let img = imageIO(url) { return .image(img) }                                       // PSD, TGA, EXR, JP2, AVIF, RAW, ICO, DDS…
         if head.starts(with: rarMagic), case .failure(.locked) = rar(url) {
@@ -740,7 +746,7 @@ extension FileReaders {
         add(["r00", "cab", "arj", "lzh", "lha", "wim", "xar", "zipx"], "Packed with a method Tenzy can't unpack yet (split RAR parts, CAB and similar).")
         add(["zst", "zstd", "tzst", "lz4", "lz5", "z", "taz"], "Compressed with a method Tenzy can't unpack yet.")
         add(["cpio", "ar", "deb", "udeb", "rpm"], "Software package — listing its files is being built.")
-        add(["apfs", "cramfs", "dmg", "ext4", "fat", "hfs", "iso", "ntfs", "qcow", "qcow2", "simg", "squashfs", "udf", "vdi", "vhd", "vhdx", "avhdx", "vmdk"],
+        add(["apfs", "cramfs", "dmg", "ext4", "fat", "hfs", "ntfs", "qcow", "qcow2", "simg", "squashfs", "udf", "vdi", "vhd", "vhdx", "avhdx", "vmdk"],
             "Disk image — Tenzy shows its type and size; browsing what's inside isn't built yet.")
         add(["dylib", "elf", "sys"], "A computer program — Tenzy shows what kind and its details; programs can't run on a phone.")
         add(["imy", "ota"], "Old phone ringtone code — player being built.")
@@ -761,7 +767,7 @@ extension FileReaders {
             || ["eml", "emlx", "mht", "mhtml", "db", "sqlite", "sqlite3", "db3", "pbm", "pgm", "ppm", "pnm", "pam", "xps", "oxps", "opus", "cbz",
                 "zip", "jar", "apk", "aab", "ipa", "tar", "tgz", "gz", "gzip", "xz", "txz", "html", "htm", "xhtml", "text",
                 "msg", "oft", "dat", "tnef", "rar", "cbr", "7z", "cb7", "bz2", "bzip2", "tbz", "tbz2", "mid", "midi", "kar", "smf",
-                "ogg", "oga", "mkv", "mka", "mk3d", "webm", "chm"].contains(ext) { return .reads }
+                "ogg", "oga", "mkv", "mka", "mk3d", "webm", "chm", "ttf", "otf", "ttc", "woff", "iso"].contains(ext) { return .reads }
         if quickLookExts.contains(ext) { return .apple }
         if let t = UTType(filenameExtension: ext) {
             let images = (CGImageSourceCopyTypeIdentifiers() as? [String]) ?? []

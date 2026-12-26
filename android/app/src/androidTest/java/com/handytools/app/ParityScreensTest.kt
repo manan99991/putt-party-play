@@ -52,14 +52,15 @@ class ParityScreensTest {
         val p = UntangleSession.plan!!
         // The feeling shaped the plan: a gentle start and care first, the trip out before work, rests built in.
         val real = p.steps.filter { !it.isRest }
-        assertEquals(listOf(DayPlan.Kind.GET_UP, DayPlan.Kind.CARE, DayPlan.Kind.HYGIENE, DayPlan.Kind.GROCERIES, DayPlan.Kind.WORK), real.map { it.kind })
+        val health = com.handytools.app.tools.health.HealthTools.ON
+        assertEquals(listOfNotNull(DayPlan.Kind.GET_UP, if (health) DayPlan.Kind.CARE else null, DayPlan.Kind.HYGIENE, DayPlan.Kind.GROCERIES, DayPlan.Kind.WORK), real.map { it.kind })
         // On the page: one card per step, the finish time, the care note and the shopping list.
         assertEquals(p.steps.size, rule.onAllNodesWithTag("untangle-step").fetchSemanticsNodes().size)
         val doneBy = rule.onNodeWithTag("untangle-doneby").fetchSemanticsNode().config[SemanticsProperties.Text].joinToString { it.text }
         assertTrue(doneBy, doneBy.startsWith("Done by"))
         rule.onNodeWithText("Two-minute start").performScrollTo().assertIsDisplayed()
-        rule.onNodeWithText("Rest, water and something light to eat").performScrollTo().assertIsDisplayed()
-        rule.onAllNodesWithText("Not a diagnosis", substring = true).fetchSemanticsNodes().let { assertEquals(1, it.size) }
+        if (health) rule.onNodeWithText("Rest, water and something light to eat").performScrollTo().assertIsDisplayed()
+        rule.onAllNodesWithText("Not a diagnosis", substring = true).fetchSemanticsNodes().let { assertEquals("care advice only with the health tools", if (health) 1 else 0, it.size) }
         rule.onNodeWithText("0%").assertExists()
 
         // Done on the step that's on now: progress moves and everything after starts sooner.
@@ -69,7 +70,7 @@ class ParityScreensTest {
         val q = UntangleSession.plan!!
         assertEquals(DayPlan.Status.DONE, q.steps.first().status)
         assertTrue("finish moved: $finishBefore → ${q.finishAt}", !q.finishAt.isAfter(finishBefore))
-        rule.onNodeWithText("20%").assertExists()
+        rule.onNodeWithText(if (health) "20%" else "25%").assertExists()
 
         // The groceries step opened shows its list.
         rule.onNodeWithText("Groceries: milk, eggs, bread").performScrollTo().performClick()
@@ -127,9 +128,11 @@ class ParityScreensTest {
         rule.waitUntil(20_000) { rule.onAllNodesWithTag("seeread-magnified").fetchSemanticsNodes().isNotEmpty() }
         rule.onNodeWithTag("seeread-freeze").performScrollTo().performClick()
         rule.onNodeWithContentDescription("Yellow on black").performScrollTo().performClick()
-        rule.waitForIdle(); Thread.sleep(800); rule.waitForIdle()
-        val img = rule.onNodeWithTag("seeread-magnified").captureToImage()
-        val px = IntArray(img.width * img.height); img.readPixels(px)
+        // Waits for the new look and says how long it took: on a busy phone the frozen picture is drawn again a little later.
+        val began = System.currentTimeMillis(); var img = rule.onNodeWithTag("seeread-magnified").captureToImage(); var px = IntArray(img.width * img.height)
+        fun blue(): Int { rule.waitForIdle(); img = rule.onNodeWithTag("seeread-magnified").captureToImage(); px = IntArray(img.width * img.height); img.readPixels(px); return (img.height / 4 * img.width until img.height * 3 / 4 * img.width step 97).count { (px[it] and 255) > 45 } }
+        while (blue() > px.size / 97 / 200 && System.currentTimeMillis() - began < 15_000) Thread.sleep(200)
+        log("seeread look changed after ${System.currentTimeMillis() - began} ms")
         var off = 0; var yellow = 0
         // The middle band only: the "Frozen" note sits top-left and the Light and Save buttons over the bottom, on top of the picture.
         val band = (img.height * 20 / 100 * img.width) until (img.height * 75 / 100 * img.width)

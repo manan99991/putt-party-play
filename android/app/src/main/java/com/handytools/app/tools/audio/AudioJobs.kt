@@ -33,7 +33,9 @@ import java.io.File
 object AudioJobs {
     /** What a finished run made. [files] are ready to play, save and share; [text] is for the notes tools. */
     data class Result(val files: List<File>, val mime: String, val headline: String, val facts: List<String> = emptyList(),
-                      val text: String? = null, val extra: Any? = null)
+                      val text: String? = null, val extra: Any? = null,
+                      /** What of the person's own files went into it, so a damaged stretch is told; [damaged] is what is said about it. */
+                      val used: List<AudioCore.Piece> = emptyList(), val damaged: String? = null)
 
     class State(val tool: String) {
         var running by mutableStateOf(false); internal set
@@ -52,10 +54,6 @@ object AudioJobs {
     private val states = HashMap<String, State>()
 
     fun state(tool: String): State = synchronized(states) { states.getOrPut(tool) { State(tool) } }
-    /** Any audio job (meeting notes, transcripts, conversions) still running: the long-job service stays while one is. */
-    fun anyRunning(): Boolean = synchronized(states) { states.values.any { it.running } }
-    /** The running one, for the service's notification. */
-    fun runningOne(): State? = synchronized(states) { states.values.firstOrNull { it.running } }
 
     /**
      * Runs [work] off the main thread for [tool]. [work] reports 0…1 through its argument and returns the [Result], or
@@ -67,9 +65,8 @@ object AudioJobs {
         val app = ctx.applicationContext
         s.result = null; s.error = null; s.progress = 0f; s.label = label
         s.startedAt = System.currentTimeMillis(); s.running = true
-        // 26 Dec owner rule: same pace in the background, and it runs to the end: the long-job service keeps the app at full speed.
-        com.handytools.app.tools.reclaim.ReclaimService.start(app)
         var lastTick = 0L
+        com.handytools.app.tools.KeepGoing.begin(app, "audio-$tool")
         s.job = scope.launch {
             val me = this
             val cancelled = { !me.isActive }
@@ -78,19 +75,19 @@ object AudioJobs {
                     // At most 5 updates a second, so the page never drowns in redraws.
                     val now = System.currentTimeMillis()
                     if (now - lastTick > 200 || p >= 1f) { lastTick = now; s.progress = p }
-                }, cancelled)
+                }, cancelled).let { r -> if (r.used.isEmpty()) r else r.copy(damaged = listOfNotNull(r.damaged, com.handytools.app.tools.Hollow.say(app, r.used.map { com.handytools.app.tools.Hollow.Used(it.uri, (it.startSec * 1000).toLong(), (it.endSec * 1000).toLong()) }, sound = true)).joinToString(" ").ifEmpty { null }) }
             }
             withContext(Dispatchers.Main) {
                 s.running = false
-                outcome.onSuccess { s.result = it; s.progress = 1f; notifyIfAway(app, route, title, it.headline) }
+                outcome.onSuccess { com.handytools.app.tools.Trouble.over(); s.result = it; s.progress = 1f; notifyIfAway(app, route, title, it.headline) }
                 outcome.onFailure { e ->
                     if (e is kotlinx.coroutines.CancellationException) { s.progress = 0f; return@onFailure }
-                    s.error = (e as? AudioCore.Failure)?.userMessage ?: AudioCore.CANT_WRITE
+                    s.error = com.handytools.app.tools.Trouble.take() ?: (e as? AudioCore.Failure)?.userMessage ?: AudioCore.CANT_WRITE
                     s.progress = 0f
                     notifyIfAway(app, route, title, I18n.t("Didn't finish. Open it to see why."))
                 }
             }
-        }
+        }.also { it.invokeOnCompletion { com.handytools.app.tools.KeepGoing.end("audio-$tool") } }
     }
 
     private fun inForeground(): Boolean = runCatching {
@@ -110,7 +107,7 @@ object AudioJobs {
             val pi = PendingIntent.getActivity(ctx, tool.hashCode(), open, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
             val n = NotificationCompat.Builder(ctx, "audio-done").setSmallIcon(R.drawable.ic_notif)
                 .setContentTitle(I18n.t(title)).setContentText(line).setContentIntent(pi).setAutoCancel(true).build()
-            nm.notify(7100 + (tool.hashCode() and 0xFF), n)
+            com.handytools.app.tools.notice.Notices.send(ctx, com.handytools.app.tools.notice.Notices.Kind.JOBS, "audio-done", 7100 + (tool.hashCode() and 0xFF), n)
         }
     }
 }

@@ -15,7 +15,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -40,32 +39,36 @@ import java.io.File
 @Composable
 fun TrailerScreen() {
     val ctx = LocalContext.current
-    val scope = rememberCoroutineScope()
-    val pieces = remember { mutableStateListOf<ClipPiece>() }
+    // Kept by the app, so a job carries on when this page is closed.
+    val page = com.handytools.app.tools.rememberKeptPage("trailer")
+    val scope = page.scope
+    val pieces = page.keep("pieces") { mutableStateListOf<ClipPiece>() }
     val defaults = remember { TrailerMaker.defaultLines() }
-    var title by remember { mutableStateOf("") }
-    val lines = remember { mutableStateListOf(*defaults.toTypedArray()) }
-    var working by remember { mutableStateOf<Job?>(null) }
-    var progress by remember { mutableStateOf(0.0) }
-    var result by remember { mutableStateOf<File?>(null) }
-    var error by remember { mutableStateOf<String?>(null) }
+    var title by page.keep("title") { mutableStateOf("") }
+    val lines = page.keep("lines") { mutableStateListOf(*defaults.toTypedArray()) }
+    var working by page.keep("working") { mutableStateOf<Job?>(null) }
+    var progress by page.keep("progress") { mutableStateOf(0.0) }
+    var result by page.keep("result") { mutableStateOf<File?>(null) }
+    page.hold { com.handytools.app.tools.KeptPage.Made(listOfNotNull(result)) }
+    var error by page.keep("error") { mutableStateOf<String?>(null) }
 
     fun make() {
         error = null; progress = 0.0
         val uris = pieces.map { it.uri }; val name = title; val said = lines.toList()
-        working = scope.launch {
+        working = page.long {
             val out = TrailerMaker.make(ctx, uris, name, said) { p -> progress = p }
             working = null
-            if (out == null) error = "Couldn't make the trailer — try other clips." else result = out
+            if (out == null) error = com.handytools.app.tools.PhoneRoom.why(ctx, "Couldn't make the trailer — try other clips.") else result = out
         }
     }
 
     PowerToolPage("trailer") {
+        com.handytools.app.tools.AskForWork(if (result != null || working != null || title.isBlank() && lines.toList() == defaults) null else listOf(title, lines.toList()))
         val done = result
         if (done != null) {
             ResultPlayer(done, "trailer-result")
             Spacer(Modifier.height(HandyTokens.Space12))
-            HPrimaryButton(I18n.t("Share"), Modifier.testTag("trailer-share")) { Share.file(ctx, done, "video/mp4") }
+            VideoDone(done, "trailer", "trailer") { page.saved() }
             HTextButton(I18n.t("Change the title or lines"), Modifier.fillMaxWidth()) { result = null }
             return@PowerToolPage
         }
@@ -78,7 +81,7 @@ fun TrailerScreen() {
                 placeholder = { Text(I18n.t("The Adventure")) })
             Spacer(Modifier.height(HandyTokens.Space16))
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text(I18n.t("What the narrator says"), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(I18n.t("What the narrator says"), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 if (lines.toList() != defaults) HTextButton(I18n.t("Reset")) { lines.clear(); lines.addAll(defaults) }
             }
             Spacer(Modifier.height(HandyTokens.Space8))
@@ -89,12 +92,9 @@ fun TrailerScreen() {
                 }
             }
             Spacer(Modifier.height(HandyTokens.Space16))
-            HPrimaryButton(I18n.t("Make my trailer"), Modifier.testTag("trailer-make"), enabled = working == null) { make() }
+            if (working == null) HPrimaryButton(I18n.t("Make my trailer"), Modifier.testTag("trailer-make"), enabled = working == null) { make() }
             if (working != null) {
-                Spacer(Modifier.height(HandyTokens.Space8))
-                LinearProgressIndicator(progress = { progress.toFloat().coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
-                Text(I18n.t("Making your trailer…"), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
-                HTextButton(I18n.t("Stop"), Modifier.fillMaxWidth()) { working?.cancel(); working = null }
+                MakingVideo("Making your trailer…", progress) { working?.cancel(); working = null }
             }
         }
         error?.let { Spacer(Modifier.height(HandyTokens.Space8)); Text(I18n.t(it), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }

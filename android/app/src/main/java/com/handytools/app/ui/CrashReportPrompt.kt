@@ -27,7 +27,7 @@ fun CrashReportPrompt() {
         text = { Text(com.handytools.app.I18n.t("A crash report was saved on this phone. Send it so the bug can be fixed? Nothing is uploaded unless you tap Send.")) },
         confirmButton = {
             TextButton(onClick = {
-                runCatching { ctx.startActivity(Intent.createChooser(CrashReporter.shareIntent(ctx), "Send crash report")) }
+                runCatching { ctx.startActivity(Intent.createChooser(CrashReporter.shareIntent(ctx), com.handytools.app.I18n.t("Send crash report"))) }
                 CrashReporter.clear(ctx)
                 show = false
             }) { Text(com.handytools.app.I18n.t("Send report")) }

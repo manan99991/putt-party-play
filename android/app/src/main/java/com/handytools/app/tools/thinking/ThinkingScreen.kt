@@ -92,14 +92,15 @@ fun ThinkingScreen() {
         }
     }
 
-    PowerToolPage("thinking") {
+    PowerToolPage("thinking", compactHeader = answer != null) {
+        com.handytools.app.tools.AskForWork(answer?.let { listOf(it, board, broken) } ?: input.trim().ifEmpty { null })
         val a = answer
         if (a == null) {
             OutlinedTextField(
                 value = input,
                 onValueChange = { input = it },
                 label = { Text(I18n.t("What's on your mind?")) },
-                placeholder = { Text(I18n.t("\"money, debts, overwhelmed\", \"should I take the new job?\", \"call mum, pay rent, book dentist\"")) },
+                placeholder = { Text(I18n.t("\"money, debts, overwhelmed\", \"should I take the new job?\", \"call mom, pay rent, book dentist\"")) },
                 minLines = 5,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 150.dp).testTag("think-input")
             )
@@ -156,7 +157,7 @@ private fun AnswerView(
 
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(I18n.t(a.kind.label), style = MaterialTheme.typography.labelMedium, color = accent, modifier = Modifier.weight(1f))
-        HSecondaryButton(I18n.t("New")) { onNew() }
+        com.handytools.app.ui.HTextButton("New") { onNew() }
     }
     Spacer(Modifier.size(8.dp))
 
@@ -180,10 +181,10 @@ private fun AnswerView(
     // Headline card.
     HCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp)) {
-            Text(a.headline, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text(I18n.t(a.headline), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             if (a.understood.isNotEmpty()) {
                 Spacer(Modifier.size(4.dp))
-                Text(a.understood, color = secondary)
+                Text(I18n.t(a.understood), color = secondary)
             }
             if (a.support == null) a.tone?.let { t ->
                 Spacer(Modifier.size(6.dp))
@@ -224,12 +225,12 @@ private fun AnswerView(
     for (s in a.sections) {
         HCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp)) {
-                Text(s.title, fontWeight = FontWeight.Bold)
+                Text(I18n.t(s.title), fontWeight = FontWeight.Bold)
                 for (b in s.bullets) {
                     Spacer(Modifier.size(6.dp))
                     Row {
                         Text("•  ", color = accent)
-                        Text(b)
+                        Text(I18n.t(b))
                     }
                 }
             }
@@ -256,6 +257,11 @@ private fun AnswerView(
         Spacer(Modifier.size(12.dp))
     }
 
+    a.web?.let { q ->
+        com.handytools.app.ui.HPrimaryButton(I18n.t("Search the web"), Modifier.fillMaxWidth().testTag("think-web")) { open(ctx, "https://www.google.com/search?q=" + Uri.encode(q)) }
+        Spacer(Modifier.size(12.dp))
+    }
+
     // Decision board — tap a reason to make it matter more or less, add your own; the lean updates.
     if (board.isNotEmpty()) {
         DecisionBoard(ctx, board, accent, onWeigh, onAdd)
@@ -270,14 +276,14 @@ private fun AnswerView(
                     Spacer(Modifier.size(8.dp))
                     Row(verticalAlignment = Alignment.Top) {
                         Text("${i + 1}", color = accent, fontWeight = FontWeight.Bold, modifier = Modifier.padding(end = 10.dp))
-                        Column(Modifier.weight(1f)) { Text(s.text) }
+                        Column(Modifier.weight(1f)) { Text(I18n.t(s.text)) }
                         s.minutes?.let { Text("$it ${I18n.t("min")}", style = MaterialTheme.typography.bodySmall, color = secondary) }
                     }
                     broken[s.text]?.let { smalls ->
                         for (b in smalls) {
                             Row(Modifier.padding(start = 24.dp, top = 4.dp)) {
                                 Text("◦  ", color = accent)
-                                Column(Modifier.weight(1f)) { Text(b.text, style = MaterialTheme.typography.bodySmall) }
+                                Column(Modifier.weight(1f)) { Text(I18n.t(b.text), style = MaterialTheme.typography.bodySmall) }
                                 b.minutes?.let { Text("$it ${I18n.t("min")}", style = MaterialTheme.typography.bodySmall, color = secondary) }
                             }
                         }
@@ -301,7 +307,7 @@ private fun AnswerView(
         Text(I18n.t("Ask next"), style = MaterialTheme.typography.labelMedium, color = secondary)
         for (q in a.followUps) {
             Spacer(Modifier.size(6.dp))
-            HSecondaryButton(q, Modifier.fillMaxWidth()) { onFollowUp(q) }
+            HSecondaryButton(I18n.t(q), Modifier.fillMaxWidth()) { onFollowUp(q) }
         }
         Spacer(Modifier.size(12.dp))
     }
@@ -319,7 +325,7 @@ private fun RecommendationCard(a: ThinkBrain.Answer, accent: Color) {
         Column(Modifier.padding(16.dp)) {
             Text(I18n.t("What I'd do"), fontWeight = FontWeight.Bold, color = accent)
             Spacer(Modifier.size(4.dp))
-            Text(a.recommendation)
+            Text(I18n.t(a.recommendation))
         }
     }
     Spacer(Modifier.size(12.dp))
@@ -337,7 +343,7 @@ private fun DecisionBoard(
     val lean = ThinkBrain.lean(board)
     val border = Handy.palette.border
     Text(
-        if (lean != null) "${I18n.t("Leaning")}: ${lean.first.name} (+${lean.second})"
+        if (lean != null) "${I18n.t("Leaning")}: ${I18n.t(lean.first.name)} (+${lean.second})"
         else I18n.t("Even so far — tap a reason to make it matter more, or add your own"),
         fontWeight = FontWeight.Bold, color = accent
     )
@@ -346,7 +352,7 @@ private fun DecisionBoard(
         HCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(12.dp)) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    Text(o.name, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                    Text(I18n.t(o.name), fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
                     Text(if (o.score >= 0) "+${o.score}" else "${o.score}", fontWeight = FontWeight.Bold, color = if (o.score >= 0) GREEN else RED)
                 }
                 o.pros.forEachIndexed { pi, p -> PointRow(p, true, accent, border) { onWeigh(oi, true, pi) } }
@@ -415,8 +421,7 @@ private fun open(ctx: Context, url: String) {
 }
 
 private fun copy(ctx: Context, text: String) {
-    val cm = ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-    cm.setPrimaryClip(ClipData.newPlainText("Tenzy", text))
+    com.handytools.app.tools.LongCopy.copy(ctx, "Tenzy", text)
     Toast.makeText(ctx, I18n.t("Copied"), Toast.LENGTH_SHORT).show()
 }
 

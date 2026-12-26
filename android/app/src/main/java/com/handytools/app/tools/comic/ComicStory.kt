@@ -39,7 +39,7 @@ object ComicStory {
         Story("Diet: Day One", listOf("New me. No sugar. I am a machine.", "Just looking. Looking is zero calories.", "These are for... my future self.", "Diet starts Monday. Which Monday? Unclear.")),
         Story("Gym Legend", listOf("Today, I lift the heavy one.", "It's... heavier... than it looks!", "I meant to do this. It's a new move.", "Great workout. Bought the smoothie. Same thing.")),
         Story("You're On Mute", listOf("As I was saying, this quarter was huge—", "—and that's why I deserve a raise!", "Wait. Was I on mute this whole time?", "So... any questions? About nothing? Great.")),
-        Story("Chef of the Year", listOf("Tonight, I cook like a TV chef.", "Smoke means flavour. Everyone knows that.", "Plot twist: it's a foam dish now.", "Dinner is served. I made a phone call.")),
+        Story("Chef of the Year", listOf("Tonight, I cook like a TV chef.", "Smoke means flavor. Everyone knows that.", "Plot twist: it's a foam dish now.", "Dinner is served. I made a phone call.")),
         Story("The Real Boss", listOf("Today I'm getting serious work done.", "Excuse me, I'm in a meeting.", "The cat just emailed my boss. Twice.", "Got demoted. The cat got my chair.")),
         Story("Selfie Mode", listOf("One perfect selfie. That's all I ask.", "Who invited you? This is MY moment.", "Still filming. Still fabulous.", "Posted it. 400 likes. Worth it.")),
         Story("Flat-Pack Fury", listOf("Instructions are for people with doubts.", "Where does this go? Nowhere. Perfect.", "It's not crooked. It's modern art.", "...and that's the 'easy assembly' feature.")),

@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -73,6 +74,7 @@ fun ComicScreen() {
     val photos = remember { mutableStateListOf<Bitmap>() }
     val panels = remember { mutableStateListOf<Bitmap>() }
     val words = remember { mutableStateListOf<String>() }
+    var focus by remember { mutableStateOf<List<ComicStrip.Spot?>>(emptyList()) }
     var title by remember { mutableStateOf("") }
     var storyMode by remember { mutableStateOf(true) }
     var story by remember { mutableStateOf<ComicStory.Story?>(null) }
@@ -91,18 +93,18 @@ fun ComicScreen() {
             val single = src.size == 1 && storyMode
             val s = if (single) ComicStory.write(story?.title) else null
             val inked = withContext(Dispatchers.Default) {
-                val base = if (single) ComicStrip.storyCrops(src[0]) else src
-                base.map { ComicStrip.ink(it) }
+                val base = if (single) ComicStrip.storyCrops(src[0], ComicStrip.faces(src[0])) else src
+                base.map { ComicStrip.ink(it) to ComicStrip.faces(it) }
             }
-            panels.clear(); panels.addAll(inked)
+            panels.clear(); panels.addAll(inked.map { it.first }); focus = inked.map { it.second }
             words.clear()
             if (s != null) { story = s; title = s.title; words.addAll(s.lines) } else { story = null; repeat(inked.size) { words.add("") } }
             inking = false
         }
     }
 
-    val picker = com.handytools.app.ui.rememberTenzyPicker(4) { uris: List<Uri> ->
-        if (uris.isEmpty()) return@rememberTenzyPicker
+    val picker = com.handytools.app.tools.rememberManyPhotos(4) { uris: List<Uri> ->
+        if (uris.isEmpty()) return@rememberManyPhotos
         scope.launch {
             val imgs = withContext(Dispatchers.IO) { uris.take(4).mapNotNull { SafeBitmap.decode(ctx, it, 1400) } }
             if (imgs.isEmpty()) { note = t("Couldn't open those photos — try others."); return@launch }
@@ -115,29 +117,30 @@ fun ComicScreen() {
         if (panels.isEmpty()) { preview = null; return@LaunchedEffect }
         delay(200)
         val p = panels.toList(); val w = words.toList(); val ti = title; val f = format
-        preview = withContext(Dispatchers.Default) { ComicStrip.render(p, w, ti, f.w / 2, f.h / 2) }
+        preview = withContext(Dispatchers.Default) { ComicStrip.render(p, w, ti, f.w / 2, f.h / 2, focus) }
     }
 
     PowerToolPage("comicstrip") {
+        com.handytools.app.tools.AskForWork(if (panels.isEmpty()) null else listOf(panels.size, title, words.toList(), format))
         if (panels.isEmpty()) {
             HCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text("💥", fontSize = 52.sp)
-                    Text(t("Pick 1 to 4 photos. Each becomes a comic panel and you add what everyone's saying. One photo makes a funny four-panel story."),
-                        style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
                     HPrimaryButton("Choose photos", Modifier.fillMaxWidth().testTag("comic-pick")) { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
                     if (inking) NoteText(t("Drawing your panels…"))
-                    note?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
+                    note?.let { Text(com.handytools.app.I18n.t(it), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
                 }
             }
             return@PowerToolPage
         }
         Box(Modifier.fillMaxWidth().heightIn(max = 420.dp), contentAlignment = Alignment.Center) {
             Box(Modifier.aspectRatio(format.w.toFloat() / format.h).clip(RoundedCornerShape(12.dp)).background(Color.White).testTag("comic-preview")) {
-                (result?.first ?: preview)?.let { Image(it.asImageBitmap(), t("Your comic"), Modifier.fillMaxWidth(), contentScale = ContentScale.Fit) }
+                (result?.first ?: preview)?.let { Image(it.asImageBitmap(), t("Your comic"), Modifier.fillMaxSize().testTag("comic-picture"), contentScale = ContentScale.Fit) }
+                // Not a white sheet while the first drawing is on its way.
+                if (preview == null || inking) Box(Modifier.fillMaxSize().background(Color.White.copy(alpha = 0.7f)), contentAlignment = Alignment.Center) { androidx.compose.material3.CircularProgressIndicator(color = Color(0xFF4C1D95)) }
             }
         }
-        if (inking) NoteText(t("Drawing your panels…"))
+        if (inking || preview == null) NoteText(t("Drawing your panels…"))
         if (photos.size == 1) {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 HChip(t("Funny story · 4 panels"), storyMode) { storyMode = !storyMode; ink(photos.toList()) }
@@ -152,7 +155,7 @@ fun ComicScreen() {
             OutlinedTextField(words[i], { words[i] = it.take(90); result = null }, Modifier.fillMaxWidth().testTag("comic-words-$i"),
                 label = { Text("${t("Panel")} ${i + 1} — ${t("what are they saying?")}") })
         }
-        note?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
+        note?.let { Text(com.handytools.app.I18n.t(it), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
         val r = result
         if (r != null) {
             Text(t("Your comic is ready"), style = MaterialTheme.typography.titleSmall, color = HandyColors.Success)
@@ -170,7 +173,7 @@ fun ComicScreen() {
                 scope.launch {
                     val out = withContext(Dispatchers.Default) {
                         runCatching {
-                            val b = ComicStrip.render(p, w, ti, f.w, f.h)
+                            val b = ComicStrip.render(p, w, ti, f.w, f.h, focus)
                             val file = File(ctx.cacheDir, "Tenzy comic.jpg"); file.outputStream().use { b.compress(Bitmap.CompressFormat.JPEG, 92, it) }
                             b to file
                         }.getOrNull()

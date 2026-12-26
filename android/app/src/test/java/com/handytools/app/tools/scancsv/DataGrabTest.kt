@@ -51,4 +51,13 @@ class DataGrabTest {
         assertEquals(listOf("Total", "8.37"), rows.last())
         assertEquals(6, rows.size)
     }
+    /** What can't be right is named, cell by cell; a sheet that's right names nothing. */
+    @Test fun doubtfulCellsAreNamed() {
+        val head = listOf("Item", "Units", "Price", "Total"); fun r(vararg s: String) = s.toList()
+        val right = listOf(head, r("Oak plank", "4", "18.50", "74.00"), r("Screws", "200", "0.06", "12.00"), r("Varnish", "2", "24.99", "49.98"), r("Sandpaper", "15", "0.80", "12.00"), r("Glue", "1", "7.35", "7.35"))
+        org.junit.Assert.assertEquals(emptyList<String>(), DataGrab.doubts(right, true)); org.junit.Assert.assertEquals(emptyList<String>(), DataGrab.doubts(listOf(listOf("Order", "Amount"), listOf("A", "$1,204.50"), listOf("B", "3.310,00"), listOf("C", "$88.00")), true))
+        fun with(i: Int, c: Int, v: String) = right.mapIndexed { a, l -> if (a == i) l.mapIndexed { b, x -> if (b == c) v else x } else l }
+        org.junit.Assert.assertEquals(listOf("Varnish · Total"), DataGrab.doubts(with(3, 3, "94.98"), true)); org.junit.Assert.assertEquals(listOf("Oak plank · Price"), DataGrab.doubts(with(1, 2, "18.50 18.50"), true)); org.junit.Assert.assertEquals(listOf("Screws · Price"), DataGrab.doubts(with(2, 2, ""), true))
+        org.junit.Assert.assertEquals("Oak plank", TablePlaces.lettered("0ak plank")); org.junit.Assert.assertEquals("0ml", TablePlaces.lettered("0ml")); org.junit.Assert.assertEquals("0.80", TablePlaces.lettered("0.80"))
+    }
 }

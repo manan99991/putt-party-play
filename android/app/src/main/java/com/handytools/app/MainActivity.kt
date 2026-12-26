@@ -4,6 +4,12 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -12,6 +18,8 @@ import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.LaunchedEffect
@@ -25,32 +33,21 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.handytools.app.ads.Interstitials
-import com.handytools.app.tools.alarm.AlarmListScreen
-import com.handytools.app.tools.alarm.AlarmRingPreview
-import com.handytools.app.tools.clipboard.ClipboardScreen
 import com.handytools.app.tools.scancsv.ScanCsvScreen
 import com.handytools.app.tools.invoice.QuickInvoiceScreen
 import com.handytools.app.tools.receipts.ReceiptKeeperScreen
 import com.handytools.app.tools.gifmaker.GifMakerScreen
 import com.handytools.app.tools.parked.ParkedScreen
 import com.handytools.app.tools.hearing.HearingBoostScreen
-import com.handytools.app.tools.ai.AiScreen
 import com.handytools.app.tools.lens.LensScreen
 import com.handytools.app.tools.memory.MemoryScreen
 import com.handytools.app.tools.sorted.SortedScreen
 import com.handytools.app.tools.storage.StorageScreen
 import com.handytools.app.tools.myphone.MyPhoneScreen
 import com.handytools.app.tools.texttools.TextToolsScreen
-import com.handytools.app.tools.translate.TranslateScreen
-import com.handytools.app.tools.timers.TimersScreen
 import com.handytools.app.tools.wallet.WalletScreen
-import com.handytools.app.tools.notifhistory.NotifHistoryScreen
-import com.handytools.app.tools.ocr.ScreenTextScreen
 import com.handytools.app.tools.quick.QuickButtonsScreen
-import com.handytools.app.tools.screenshot.ScreenshotScreen
 import com.handytools.app.tools.shortcut.WebShortcutScreen
-import com.handytools.app.ui.ComingSoonScreen
 import com.handytools.app.ui.HandyTheme
 import com.handytools.app.ui.HomeScreen
 import com.handytools.app.ui.GroupScreen
@@ -64,7 +61,7 @@ import com.handytools.app.ui.SettingsScreen
 import com.handytools.app.ui.PaywallScreen
 
 /** Lets a tool open another tool's route (e.g. Instruments → the folded-in Flashlight). Mirrors
- *  LocalRemoveAds; null when no navigator is in scope. */
+ *  LocalOpenPaywall; null when no navigator is in scope. */
 val LocalOpenTool = androidx.compose.runtime.staticCompositionLocalOf<((String) -> Unit)?> { null }
 
 class MainActivity : ComponentActivity() {
@@ -107,16 +104,20 @@ class MainActivity : ComponentActivity() {
         } catch (_: Throwable) { }
     }
 
+    /** Left the app (not just a permission question over it): anything listening or recording stops and lets the microphone go. */
+    override fun onStop() {
+        if (!isChangingConfigurations) com.handytools.app.tools.Mic.releaseAll()
+        super.onStop()
+    }
+
     override fun onPause() {
         RatingAsk.detach(this)
-        com.handytools.app.tools.ShareCheck.onPause()
         super.onPause()
     }
 
     override fun onResume() {
         super.onResume()
         RatingAsk.attach(this)
-        com.handytools.app.tools.ShareCheck.onResume()
         // Never over a CI screenshot or QA route: those runs must show the app's own screens.
         if (intent?.getStringExtra("route") == null) checkForUpdate()
     }
@@ -129,47 +130,57 @@ class MainActivity : ComponentActivity() {
         sharedText = extractSharedText(intent)
         sharedMime = sharedType(intent)
         // 14 Dec: every file that comes in (Open with, Share, Share of several, any type) lands on the file page.
+        // Coming back after the phone closed Tenzy to save memory: what was there before, kept on disk, not what first opened it.
         val arrived = com.handytools.app.tools.power.FileArrivals.from(intent)
-        if (arrived.isNotEmpty()) com.handytools.app.tools.power.FileArrivals.give(arrived, intent?.type)
-        Interstitials.preload(this)
+        if (savedInstanceState == null) { if (com.handytools.app.tools.power.FileArrivals.uris.isEmpty()) com.handytools.app.tools.power.ArrivalsKept.clear(this) }
+        else if (com.handytools.app.tools.power.FileArrivals.uris.isEmpty()) com.handytools.app.tools.power.FileArrivals.restore(this)
+        if (arrived.isNotEmpty() && (savedInstanceState == null || com.handytools.app.tools.power.FileArrivals.uris.isEmpty())) com.handytools.app.tools.power.FileArrivals.give(arrived, intent?.type)
         intent.getStringExtra("tool")?.let { id ->                                   // a tapped tool reminder or "run on this new photo"
             com.handytools.app.tools.builder.ToolReminders.pendingPhoto = intent.getStringExtra("photo")?.let { android.net.Uri.parse(it) }?.takeIf { it.scheme == "content" }
             com.handytools.app.tools.builder.ToolReminders.pending = id
         }
-        intent.getStringExtra("autorun")?.let { com.handytools.app.tools.autoruns.Autoruns.pending = it }   // a tapped autorun notification
+        intent.getStringExtra("autorun")?.let { com.handytools.app.tools.autoruns.Autoruns.pendingReady = intent.getBooleanExtra("ready", false); com.handytools.app.tools.autoruns.Autoruns.pending = it }   // a tapped autorun notification
         importTool(intent)
+        if (intent.getBooleanExtra("findBig", false)) com.handytools.app.tools.reclaim.ShrinkOpen.find = true   // a tapped "lots of big videos" reminder starts the search
         if (intent.hasExtra("doctab")) com.handytools.app.tools.power.DocsOpenTab.tab = intent.getIntExtra("doctab", 0)   // a tapped bill reminder opens the Scan tab
-        val routeExtra = intent.getStringExtra("route")
+        val routeExtra = landing(intent.getStringExtra("route"))
         // Pro-preview unlock exists ONLY for the CI screenshot capture and is compiled out of
         // release builds, so a crafted intent can never grant entitlement on a shipped app.
         if (routeExtra == "homepro" && com.handytools.app.BuildConfig.DEBUG) HandyApp.instance.billing.setPreviewPremium(true)
-        val startRoute = routeExtra ?: if (arrived.isNotEmpty()) "fileoptions" else if (sharedText != null) "sharetool" else if (!Onboarding.seen(this)) "onboarding" else "home"
+        // A notification or shortcut for a Pro tool, tapped with the app closed, meets the same wall as one tapped with it open;
+        // and an old shortcut to a page that's gone opens Home.
+        if (savedInstanceState == null) com.handytools.app.tools.bin.DeletedNotice.message.value = null      // left from before the app was closed
+        val direct = routeExtra?.takeIf { it !in GONE && !com.handytools.app.ui.ToolGate.locked(it) }
+        if (savedInstanceState == null && routeExtra != null && direct == null && routeExtra !in GONE) pendingRoute = routeExtra
+        val startRoute = direct ?: if (routeExtra != null) "home" else if (arrived.isNotEmpty()) "fileoptions" else if (sharedText != null) "sharetool" else if (!Onboarding.seen(this)) "onboarding" else "home"
 
         setContent {
             // The nav controller is created OUTSIDE HandyTheme so it survives a theme switch: HandyTheme
             // rebuilds its content under key(theme) to re-skin every surface, and if the controller lived
             // inside that block a theme change would recreate it and bounce you back to home (which made
             // theme switches look like they did nothing). Hoisted here, the back stack is preserved.
-            val nav = rememberNavController()
+            val nav = rememberNavController(); val full = remember { com.handytools.app.ui.FullPages() }
+            // An old shortcut or alert can name a page this version doesn't have: Home opens instead of the app closing.
+            fun go(r: String) { runCatching { nav.navigate(r) { launchSingleTop = true } }.onFailure { runCatching { nav.navigate("home") { launchSingleTop = true } } } }
             // iPhone-style payment wall: a Pro tool opened by a free user goes to its unlock screen
             // instead of the tool. One choke point so every path — grid, search, the Settings map,
             // group tiles and warm deep links — is covered.
             val openTool: (String) -> Unit = { r ->
                 com.handytools.app.tools.autoruns.ToolDays.note(this@MainActivity, r)   // which days each tool is used: the habit an autorun offer is built on
-                if (com.handytools.app.ui.ToolGate.locked(r)) nav.navigate("lock/$r") else nav.navigate(r)
+                go(if (com.handytools.app.ui.ToolGate.locked(r)) "lock/$r" else r)
             }
             HandyTheme {
                 androidx.compose.runtime.CompositionLocalProvider(
-                    com.handytools.app.ads.LocalRemoveAds provides { nav.navigate("paywall") },
-                    LocalOpenTool provides { r: String -> openTool(r) }
-                ) {
-                com.handytools.app.tools.ShareCheckDialog()
+                    com.handytools.app.ui.LocalOpenPaywall provides { nav.navigate("paywall") },
+                    LocalOpenTool provides { r: String -> openTool(r) },
+                    com.handytools.app.ui.LocalFullPages provides full
+                ) { com.handytools.app.ui.FullPageHost(full) {
                 // A warm deep link (route delivered via onNewIntent) navigates here. launchSingleTop
                 // avoids stacking duplicates when the same route is re-opened.
                 LaunchedEffect(pendingRoute) {
                     pendingRoute?.let { r ->
-                        if (com.handytools.app.ui.ToolGate.locked(r)) nav.navigate("lock/$r")
-                        else nav.navigate(r) { launchSingleTop = true }
+                        com.handytools.app.tools.LookFirst.outside(this@MainActivity, samePage = nav.currentDestination?.route == r)
+                        if (com.handytools.app.ui.ToolGate.locked(r)) go("lock/$r") else if (r !in GONE) go(r)
                         pendingRoute = null
                     }
                 }
@@ -177,6 +188,18 @@ class MainActivity : ComponentActivity() {
                 // nothing else took (buttons, fields, lists keep theirs), so it never gets in the way.
                 val focus = androidx.compose.ui.platform.LocalFocusManager.current
                 val keyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
+                // Where the person is, told the moment it changes: files handed to a tool wait only for that tool, and
+                // "2 of 5 · Next one" shows only on the page the five were picked on.
+                androidx.compose.runtime.DisposableEffect(nav) {
+                    val l = androidx.navigation.NavController.OnDestinationChangedListener { c, d, _ ->
+                        com.handytools.app.tools.PickLine.page = c.currentBackStackEntry?.id; com.handytools.app.tools.LookFirst.here = c.currentBackStackEntry?.id; com.handytools.app.tools.ToolInbox.at(d.route)
+                    }
+                    nav.addOnDestinationChangedListener(l); onDispose { nav.removeOnDestinationChangedListener(l) }
+                }
+                androidx.compose.foundation.layout.Column(Modifier.fillMaxSize()) {
+                val line = com.handytools.app.tools.PickLine.showing != null
+                // With the strip up, it stands on the phone's bar, so the page above leaves no second gap for it.
+                androidx.compose.foundation.layout.Box(Modifier.weight(1f).then(if (line) Modifier.consumeWindowInsets(androidx.compose.foundation.layout.WindowInsets.navigationBars) else Modifier)) {
                 NavHost(
                     nav, startDestination = startRoute,
                     modifier = Modifier.pointerInput(Unit) {
@@ -197,7 +220,7 @@ class MainActivity : ComponentActivity() {
                 ) {
                     composable("home") { HomeScreen(onOpen = { openTool(it) }) }
                     // CI screenshot route: home in Pro state (no ad strip) for the store split slide.
-                    composable("homepro") { HomeScreen(onOpen = { openTool(it) }) }
+                    if (com.handytools.app.BuildConfig.DEBUG) composable("homepro") { HomeScreen(onOpen = { openTool(it) }) }
                     composable(
                         "lock/{route}",
                         arguments = listOf(androidx.navigation.navArgument("route") { type = androidx.navigation.NavType.StringType })
@@ -211,23 +234,19 @@ class MainActivity : ComponentActivity() {
                     }
                     composable("onboarding") { OnboardingScreen(onDone = { Onboarding.markSeen(this@MainActivity); nav.navigate("home") { popUpTo("onboarding") { inclusive = true } } }, onSeePro = { nav.navigate("paywall") }) }
                     composable("settings") { SettingsScreen(onOpen = { openTool(it) }) }
-                    composable("alltools") { com.handytools.app.ui.AllToolsScreen(onOpen = { openTool(it) }) }
+                    composable("alltools") { com.handytools.app.ui.AllHelpersScreen(onOpen = { openTool(it) }, onBack = { if (!nav.popBackStack()) go("home") }) }
                     composable("privacy") { PrivacyScreen() }
-                    composable("recentlydeleted") { com.handytools.app.tools.bin.RecentlyDeletedScreen() }
-                    composable("onboarding2") { OnboardingScreen(startPage = 1, onDone = { nav.navigate("home") }, onSeePro = { nav.navigate("paywall") }) }
-                    composable("onboarding3") { OnboardingScreen(startPage = 2, onDone = { nav.navigate("home") }, onSeePro = { nav.navigate("paywall") }) }
+                    composable("ask") { com.handytools.app.tools.ask.AskStuffScreen { r -> if (r == "sheets" || r == "results") { com.handytools.app.ui.HomeAsk.list = r; com.handytools.app.ui.HomeAsk.tab = 1; go("home") } else openTool(r) } }
+                    composable("recentlydeleted") { UnderClock { com.handytools.app.tools.bin.RecentlyDeletedScreen() } }
+                    if (com.handytools.app.BuildConfig.DEBUG) composable("onboarding2") { OnboardingScreen(startPage = 1, onDone = { nav.navigate("home") }, onSeePro = { nav.navigate("paywall") }) }
+                    if (com.handytools.app.BuildConfig.DEBUG) composable("onboarding3") { OnboardingScreen(startPage = 2, onDone = { nav.navigate("home") }, onSeePro = { nav.navigate("paywall") }) }
                     composable("paywall") {
                         // Sheet over the home grid; dismissing pops back.
                         HomeScreen(onOpen = { openTool(it) })
                         PaywallScreen(onBack = { if (!nav.popBackStack()) nav.navigate("home") })
                     }
-                    composable("clipboard") { ClipboardScreen() }
-                    composable("screenshot") { ScreenshotScreen() }
                     composable("quick") { QuickButtonsScreen() }
                     composable("shortcut") { WebShortcutScreen(initialUrl = sharedUrl) }
-                    composable("alarm") { AlarmListScreen(onUpgrade = { nav.navigate("paywall") }) }
-                    composable("ocr") { ScreenTextScreen() }
-                    composable("notifs") { NotifHistoryScreen() }
                     composable("scancsv") { ScanCsvScreen() }
                     composable("invoice") { QuickInvoiceScreen(onUpgrade = { nav.navigate("paywall") }) }
                     composable("receipts") { ReceiptKeeperScreen() }
@@ -272,7 +291,6 @@ class MainActivity : ComponentActivity() {
                     composable("network") { com.handytools.app.tools.power.NetworkToolScreen() }
                     composable("identify") { com.handytools.app.tools.power.IdentifyToolScreen() }
                     composable("gpsdash") { com.handytools.app.tools.power.GpsDashboardToolScreen() }
-                    composable("rest") { com.handytools.app.tools.power.RestToolScreen() }
                     composable("pricecheck") { com.handytools.app.tools.power.PriceCheckToolScreen() }
                     composable("stitch") { com.handytools.app.tools.power.StitchToolScreen() }
                     composable("colorvision") { com.handytools.app.tools.power.ColorVisionToolScreen() }
@@ -306,9 +324,7 @@ class MainActivity : ComponentActivity() {
                     composable("video") { com.handytools.app.tools.power.VideoHubScreen(initialUri = sharedFileUri) }
                     composable("audiostudio") { com.handytools.app.tools.audio.AudioHubScreen("audiostudio") { openTool(it) } }
                     composable("speechnotes") { com.handytools.app.tools.audio.AudioHubScreen("speechnotes") { openTool(it) } }
-                    composable("timer") { TimersScreen() }
                     composable("wallet") { WalletScreen() }
-                    composable("medreminder") { com.handytools.app.tools.meds.MedRemindersScreen() }
                     composable("pdfpages") { com.handytools.app.tools.pdf.PdfPagesScreen() }
                     composable("pdfconvert") { com.handytools.app.tools.pdf.PdfConvertScreen() }
                     composable("pdfprotect") { com.handytools.app.tools.pdf.PdfProtectScreen() }
@@ -322,8 +338,8 @@ class MainActivity : ComponentActivity() {
                     composable("fitit") { com.handytools.app.tools.fitit.FitItScreen() }
                     composable("vault") { com.handytools.app.tools.vault.VaultScreen() }
                     composable("scenes") { com.handytools.app.tools.scenes.ScenesScreen() }
-                    composable("daydiary") { com.handytools.app.tools.diary.DayDiaryScreen() }
-                    composable("daydiary-month") { com.handytools.app.tools.diary.MonthlyReviewScreen { if (!nav.popBackStack()) nav.navigate("home") } }
+                    with(com.handytools.app.tools.health.HealthTools) { routes { if (!nav.popBackStack()) nav.navigate("home") } }   // none in a build without them
+                    composable("oldmedicines") { UnderClock { com.handytools.app.tools.notice.OldMedicinesScreen() } }
                     composable("pricewatch") { com.handytools.app.tools.pricewatch.PriceWatchScreen() }
                     composable("mileage") { com.handytools.app.tools.business.MileageScreen() }
                     composable("pricelist") { com.handytools.app.tools.business.PriceListScreen() }
@@ -333,6 +349,7 @@ class MainActivity : ComponentActivity() {
                     composable("memory") { MemoryScreen() }
                     composable("lens") { LensScreen() }
                     composable("shrinkvideos") { com.handytools.app.tools.shrink.ShrinkScreen(videos = true) }
+                    composable("billdue") { com.handytools.app.tools.power.BillDueScreen(onOpen = { openTool(it) }) }
                     composable("shrinkphotos") { com.handytools.app.tools.shrink.ShrinkScreen(videos = false) }
                     composable("storage") { StorageScreen(onOpen = { openTool(it) }) }
                     // Group launchers: one tile that opens a list of its folded-in tools.
@@ -341,7 +358,7 @@ class MainActivity : ComponentActivity() {
                     composable("myphone") { MyPhoneScreen() }
                     composable("texttools") { TextToolsScreen() }
                     composable("thinking") { com.handytools.app.tools.thinking.ThinkingScreen() }
-                    composable("builder") { com.handytools.app.tools.builder.BuilderScreen() }
+                    composable("builder") { UnderClock { com.handytools.app.tools.builder.BuilderScreen() } }
                     // Home › Start with what you have: the picked file, then every tool for it.
                     // 14 Dec: the file page — Open first, then every tool for that kind of file — from every way a file comes in:
                     // the Home tiles ("have"), Open with and Share (one file or several, any type).
@@ -349,48 +366,48 @@ class MainActivity : ComponentActivity() {
                     // Each file of several, and each file inside a ZIP or other archive: its own page (its own place in Back).
                     val fileOne: (android.net.Uri) -> Unit = { u -> com.handytools.app.tools.power.FileArrivals.one = u; nav.navigate(com.handytools.app.tools.power.FileArrivals.page(u)) }
                     composable("have") {
-                        com.handytools.app.tools.power.FileOptionsScreen(com.handytools.app.tools.power.FileArrivals.uris, fileOpen, { nav.navigate("fileopenall") }, fileOne)
+                        UnderClock { com.handytools.app.tools.power.FileOptionsScreen(com.handytools.app.tools.power.FileArrivals.uris, fileOpen, { nav.navigate("fileopenall") }, fileOne) }
                     }
                     composable("fileoptions") {
-                        com.handytools.app.tools.power.FileOptionsScreen(com.handytools.app.tools.power.FileArrivals.uris, fileOpen, { nav.navigate("fileopenall") }, fileOne)
+                        UnderClock { com.handytools.app.tools.power.FileOptionsScreen(com.handytools.app.tools.power.FileArrivals.uris, fileOpen, { nav.navigate("fileopenall") }, fileOne) }
                     }
                     composable("fileone") {
-                        com.handytools.app.tools.power.FileOptionsScreen(listOfNotNull(com.handytools.app.tools.power.FileArrivals.one), fileOpen, { }, fileOne)
+                        UnderClock { com.handytools.app.tools.power.FileOptionsScreen(listOfNotNull(com.handytools.app.tools.power.FileArrivals.one), fileOpen, { }, fileOne) }
                     }
                     composable("filepage/{i}", arguments = listOf(androidx.navigation.navArgument("i") { type = androidx.navigation.NavType.IntType })) { entry ->
                         val u = com.handytools.app.tools.power.FileArrivals.pageAt(entry.arguments?.getInt("i") ?: -1)
-                        com.handytools.app.tools.power.FileOptionsScreen(listOfNotNull(u), fileOpen, { }, fileOne)
+                        UnderClock { com.handytools.app.tools.power.FileOptionsScreen(listOfNotNull(u), fileOpen, { }, fileOne) }
                     }
                     composable("fileopen") { com.handytools.app.tools.power.FileViewerToolScreen(initialUri = com.handytools.app.tools.power.FileArrivals.opening) }
-                    composable("fileopenall") { com.handytools.app.tools.power.OpenAllScreen(com.handytools.app.tools.power.FileArrivals.uris) }
-                    composable("sharetool") {
+                    composable("fileopenall") { UnderClock { com.handytools.app.tools.power.OpenAllScreen(com.handytools.app.tools.power.FileArrivals.uris) } }
+                    composable("sharetool") { UnderClock {
                         // A shared file can still just be opened; a shared link can still become a home-screen shortcut, as before.
                         if (sharedFileUri != null) com.handytools.app.tools.builder.ShareToToolScreen(uri = sharedFileUri, mime = sharedMime, onOpenInstead = { nav.navigate("fileviewer") })
-                        else com.handytools.app.tools.builder.ShareToToolScreen(uri = null, text = sharedText, otherWay = if (sharedUrl != null) "Make a home-screen shortcut for this link" else "Go to Tenzy",
+                        else com.handytools.app.tools.builder.ShareToToolScreen(uri = null, text = sharedText, otherWay = if (sharedUrl != null) com.handytools.app.I18n.t("Make a home-screen shortcut for this link") else com.handytools.app.I18n.t("Go to Tenzy"),
                             onOpenInstead = { nav.navigate(if (sharedUrl != null) "shortcut" else "home") })
-                    }
-                    // New catalog tools not yet ported to Android show a placeholder (never shipped
-                    // to Play until real). Existing routes above keep their real screens.
-                    val ported = setOf("pdfsign", "pdfform", "pdfredact", "pdfannotate", "pdfsearchable", "fitit", "vault", "scenes", "daydiary", "pricewatch", "mileage", "pricelist", "scansort", "more", "quick", "clipboard", "ocr", "shortcut", "alarm", "scratchpad", "flash", "timer", "measure", "wallet", "imgconvert", "audiotext", "pdftools", "translate", "exif", "scan", "vidcompress", "qr", "magnifier", "bgremove", "sorted", "memory", "lens", "contacts", "spaceclean", "shrink", "storage", "myphone", "texttools", "thinking", "shield", "scancsv", "invoice", "voicerec", "idphoto", "redact", "receipts", "gifmaker", "animate", "post", "beatreel", "trailer", "funny", "videofx", "sendany", "parked", "findphone", "details", "terms", "accident", "fixit", "inventory", "parksign", "subfinder", "billsplit", "collage", "meme", "faceemoji", "comicstrip", "netscout", "network", "identify", "gpsdash", "rest", "pricecheck", "stitch", "colorvision", "procam", "signfill", "hearing", "heartrate", "audiocut", "capture", "documents", "media", "cleanup", "voice", "instruments", "flashlight", "safety", "share", "fileviewer", "docs", "converter", "codes", "scrubber",
-                        "audioconvert", "audiocompress", "audiostudio", "speechnotes", "ringtone", "audioedit", "audiomix",
-                        "audioclean", "audiotags", "soundboard", "meetingnotes")
-                    // The tools Android was missing (ui/ParityTools.kt) each have a real page above; a placeholder registered after it
-                    // would replace it.
-                    val parity = com.handytools.app.ui.PARITY_TOOLS.map { it.route }.toSet()
-                    TOOLS.map { it.route }.filter { it !in ported && it !in parity }.distinct().forEach { r ->
-                        composable(r) {
-                            if (r.startsWith("ai_")) AiScreen(r)
-                            else ComingSoonScreen(TOOLS.first { it.route == r }.name)
-                        }
-                    }
-                    // CI screenshot route: static ring preview, no alarm or service involved.
-                    composable("ring") { AlarmRingPreview() }
+                    } }
                 }
+                }
+                com.handytools.app.tools.PickLineBar()
+                }
+                // Someone who had medicines saved is told once, before anything else, that the reminders have stopped.
+                com.handytools.app.tools.notice.OldMedicinesNotice { nav.navigate("oldmedicines") { launchSingleTop = true } }
+                // What a tool made, seen before it's saved or shared.
+                com.handytools.app.tools.LookFirstHost()
                 // After any delete: where it went and that it can come back (overlays every screen).
+                // It belongs to the page the delete was on: going to another page puts it away, so it never covers someone else's work.
+                val here by nav.currentBackStackEntryAsState()
+                val shownOn = remember { arrayOfNulls<String>(1) }
+                LaunchedEffect(here?.id) {
+                    if (shownOn[0] != null && here != null && shownOn[0] != here?.id) com.handytools.app.tools.bin.DeletedNotice.message.value = null
+                    shownOn[0] = here?.id ?: shownOn[0]
+                }
                 com.handytools.app.tools.bin.DeletedNoticeHost()
                 // Offer to send a crash report saved from a previous run (overlays the start screen).
                 com.handytools.app.ui.CrashReportPrompt()
-                }
+                com.handytools.app.ui.OutsideHost()
+                com.handytools.app.tools.builder.ToolOffer { nav.navigate("builder") { launchSingleTop = true } }
+                } }
             }
         }
     }
@@ -405,8 +422,7 @@ class MainActivity : ComponentActivity() {
         }
         val link = i?.data?.takeIf { i.action == Intent.ACTION_VIEW && it.scheme == "tenzy" && it.host == "import" } ?: return
         val tool = runCatching { com.handytools.app.tools.builder.ToolLink.chain(link.toString()) }.getOrNull() ?: return
-        com.handytools.app.tools.builder.ChainStore.save(this, com.handytools.app.tools.builder.ChainStore.load(this) + tool)
-        i.putExtra("route", "builder")
+        com.handytools.app.tools.builder.ToolOffer.arrived = tool        // shown first, with Add and Not now
         i.data = null                 // so the same link is never read twice if the screen is rebuilt
     }
 
@@ -423,10 +439,11 @@ class MainActivity : ComponentActivity() {
             com.handytools.app.tools.builder.ToolReminders.pendingPhoto = intent.getStringExtra("photo")?.let { android.net.Uri.parse(it) }?.takeIf { it.scheme == "content" }
             com.handytools.app.tools.builder.ToolReminders.pending = id
         }
-        intent.getStringExtra("autorun")?.let { com.handytools.app.tools.autoruns.Autoruns.pending = it }   // a tapped autorun notification
+        intent.getStringExtra("autorun")?.let { com.handytools.app.tools.autoruns.Autoruns.pendingReady = intent.getBooleanExtra("ready", false); com.handytools.app.tools.autoruns.Autoruns.pending = it }   // a tapped autorun notification
         importTool(intent)
+        if (intent.getBooleanExtra("findBig", false)) com.handytools.app.tools.reclaim.ShrinkOpen.find = true   // a tapped "lots of big videos" reminder starts the search
         if (intent.hasExtra("doctab")) com.handytools.app.tools.power.DocsOpenTab.tab = intent.getIntExtra("doctab", 0)   // a tapped bill reminder opens the Scan tab
-        val routeExtra = intent.getStringExtra("route")
+        val routeExtra = landing(intent.getStringExtra("route"))
         if (routeExtra == "homepro" && com.handytools.app.BuildConfig.DEBUG) HandyApp.instance.billing.setPreviewPremium(true)
         val arrived = com.handytools.app.tools.power.FileArrivals.from(intent)
         if (arrived.isNotEmpty()) com.handytools.app.tools.power.FileArrivals.give(arrived, intent.type)
@@ -444,6 +461,8 @@ class MainActivity : ComponentActivity() {
     /** The type of a shared file: what the sending app said, or what the phone knows about the file. */
     private fun sharedType(i: Intent?): String? {
         if (i?.action != Intent.ACTION_SEND) return null
+        // 25 Dec: what the file is comes from its first bytes, not its name or the sender's type (an MP4 called .webm is a video).
+        extractFileUri(i)?.let { u -> runCatching { com.handytools.app.tools.power.FileArrivals.mimeOf(this, u) }.getOrNull()?.takeIf { it != "application/octet-stream" }?.let { return it } }
         val said = i.type?.takeIf { !it.endsWith("/*") && it != "*/*" }
         return said ?: extractFileUri(i)?.let { runCatching { contentResolver.getType(it) }.getOrNull() } ?: i.type
     }
@@ -472,3 +491,19 @@ class MainActivity : ComponentActivity() {
         }
     }
 }
+
+/** Room for the clock at the top and the phone's own buttons at the bottom, for pages that don't make it themselves. */
+@androidx.compose.runtime.Composable
+internal fun UnderClock(content: @androidx.compose.runtime.Composable () -> Unit) =
+    androidx.compose.foundation.layout.Box(Modifier.statusBarsPadding().navigationBarsPadding().imePadding()) { content() }
+
+/** An alert or icon left by an earlier version, for a page this one doesn't have: the medicine ones open the notice and the saved list. */
+private fun MainActivity.landing(route: String?): String? =
+    (if (!com.handytools.app.tools.health.HealthTools.ON && route == com.handytools.app.tools.notice.OldMedicines.OLD_ROUTE && com.handytools.app.tools.notice.OldMedicines.saved(this)) "oldmedicines"
+     else if (com.handytools.app.tools.health.HealthTools.ON && route == "oldmedicines") com.handytools.app.tools.notice.OldMedicines.OLD_ROUTE      // a notice left by a build without them
+     else if (route == "mystuff") "home".also { com.handytools.app.ui.HomeAsk.tab = 1 }
+     else route)
+        .also { if (it == "oldmedicines") com.handytools.app.tools.notice.OldMedicines.read(this) }      // that page is the notice
+
+/** Pages earlier versions had. Google keeps what they needed (exact alarms, drawing over apps, reading notifications) for other kinds of app. */
+private val GONE = setOf("clipboard", "screenshot", "alarm", "ocr", "notifs", "timer", "ring") + com.handytools.app.tools.health.HealthTools.gone

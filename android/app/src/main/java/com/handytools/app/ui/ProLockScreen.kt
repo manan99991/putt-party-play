@@ -1,5 +1,10 @@
 package com.handytools.app.ui
 
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -27,14 +32,23 @@ import androidx.compose.ui.unit.dp
 /** The unlock screen a free user lands on when they open a Pro tool — iPhone-style: it names the
  *  tool, says it's part of Pro, and offers the one upgrade that unlocks every Pro tool. Never a
  *  dead end: "Not now" takes them straight back. */
+/** On a tool that needs Pro, wherever tools are listed. Nothing for someone who has it. */
+@Composable
+fun ProMark() {
+    if (com.handytools.app.ToolsOpen.watch()) return
+    Text(com.handytools.app.I18n.t("PRO"), Modifier.padding(horizontal = 6.dp).background(HandyColors.Accent, androidx.compose.foundation.shape.RoundedCornerShape(50)).padding(horizontal = 8.dp, vertical = 2.dp).testTag("pro-mark"),
+        color = HandyColors.OnAccent, style = MaterialTheme.typography.labelSmall, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, maxLines = 1)
+}
+
 @Composable
 fun ProLockScreen(route: String, onBack: () -> Unit, onPro: () -> Unit) {
     val tool = (TOOLS + SCANSORT_TOOLS + MORE_TOOLS).firstOrNull { it.route == route }
     // Test report TZ-04: the paywall says the job the person tapped ("Test my internet"), not the tool's inner name.
     val name = HomeShelves.jobName(route)?.let { com.handytools.app.I18n.t(it) } ?: tool?.name ?: "This tool"
     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
-        IconButton(onClick = onBack, modifier = Modifier.align(Alignment.TopStart).statusBarsPadding().padding(4.dp)) {
-            Icon(Icons.Outlined.ArrowBack, "Back", tint = MaterialTheme.colorScheme.onBackground)
+        Box(Modifier.align(Alignment.TopStart).statusBarsPadding().padding(horizontal = HandyTokens.Gutter, vertical = 6.dp).size(40.dp).glass(20.dp).clickable(onClick = onBack)
+            .semantics { contentDescription = com.handytools.app.I18n.t("Back") }, contentAlignment = Alignment.Center) {
+            Icon(Icons.Outlined.Close, null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onBackground)
         }
         Column(
             Modifier.align(Alignment.Center).fillMaxWidth().padding(HandyTokens.Gutter),

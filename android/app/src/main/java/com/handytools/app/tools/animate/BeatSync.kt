@@ -61,10 +61,13 @@ object BeatSync {
             var monoSeen = 0L
             val stride = max(1, srcRate / targetRate)         // simple decimation to the analysis rate
             var inDone = false; var outDone = false; var strideCount = 0
+            val still = com.handytools.app.tools.StillMoving(); var steps = 0L
             while (!outDone) {
+                if (still.stuck(steps)) { com.handytools.app.tools.Trouble.stood(ctx, listOf(uri)); return null }
                 if (!inDone) {
                     val ii = dec.dequeueInputBuffer(10_000)
                     if (ii >= 0) {
+                        steps++
                         val ib = dec.getInputBuffer(ii)!!
                         val sz = ex.readSampleData(ib, 0)
                         if (sz < 0) { dec.queueInputBuffer(ii, 0, 0, 0, MediaCodec.BUFFER_FLAG_END_OF_STREAM); inDone = true }
@@ -73,6 +76,7 @@ object BeatSync {
                 }
                 val oi = dec.dequeueOutputBuffer(info, 10_000)
                 if (oi >= 0) {
+                    steps++
                     val ob = dec.getOutputBuffer(oi)
                     if (ob != null && info.size > 0) {
                         ob.position(info.offset); ob.limit(info.offset + info.size)
@@ -225,10 +229,13 @@ object BeatSync {
         val info = MediaCodec.BufferInfo()
         var fed = 0L; var inDone = false; var outDone = false
         try {
+            val still = com.handytools.app.tools.StillMoving(); var steps = 0L
             while (!outDone) {
+                if (still.stuck(steps)) throw java.io.IOException("the encoder stands still")
                 if (!inDone) {
                     val ii = enc.dequeueInputBuffer(10_000)
                     if (ii >= 0) {
+                        steps++
                         val ib = enc.getInputBuffer(ii)!!; ib.clear()
                         val remaining = totalSamples - fed
                         if (remaining <= 0L) {
@@ -249,6 +256,7 @@ object BeatSync {
                 while (true) {
                     if (oi == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) { onFormat(enc.outputFormat) }
                     else if (oi >= 0) {
+                        steps++
                         val ob = enc.getOutputBuffer(oi)!!
                         if (info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG != 0) info.size = 0
                         if (info.size > 0) { ob.position(info.offset); ob.limit(info.offset + info.size); onSample(ob, info) }
