@@ -47,7 +47,9 @@ object DamagedFile {
     /** What is wrong with [u], in words for the page; null when it can be used. */
     fun why(ctx: Context, u: Uri, mime: String, name: String): String? = when {
         mime == "image/svg+xml" -> null
-        mime.startsWith("image/") -> if (com.handytools.app.SafeBitmap.decode(ctx, u, 64) == null) unread(ctx, u, mime, name, PHOTO, PHOTO_KIND) else if (DamagedPhoto.looks(ctx, u)) DamagedPhoto.SAY else null
+        // formats-100: a Photoshop picture is read by Tenzy's own reader; JPEG XL isn't damaged, just a kind this phone can't draw.
+        mime == "image/jxl" -> null
+        mime.startsWith("image/") -> if (com.handytools.app.SafeBitmap.decode(ctx, u, 64) == null && com.handytools.app.tools.power.FileViewer.psdBitmap(ctx, u) == null) unread(ctx, u, mime, name, PHOTO, PHOTO_KIND) else if (DamagedPhoto.looks(ctx, u)) DamagedPhoto.SAY else null
         mime == "application/pdf" -> pdf(ctx, u) ?: if (endsWhole(ctx, u)) null else CUT
         mime.startsWith("video/") -> if (com.handytools.app.tools.power.LegacyVideo.looksOld(ctx, u) || plays(ctx, u)) stops(ctx, u, mime) else unread(ctx, u, mime, name, VIDEO, VIDEO_KIND)
         mime.startsWith("audio/") && "mid" !in mime -> if (com.handytools.app.tools.power.LegacyVideo.looksOld(ctx, u) || com.handytools.app.tools.power.LegacyVideo.soundToConvert(ctx, u) || plays(ctx, u)) stops(ctx, u, mime) else unread(ctx, u, mime, name, SOUND, SOUND_KIND)
