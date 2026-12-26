@@ -92,7 +92,9 @@ object FileViewer {
             // Non-zip archives: recognised and given real metadata/hex + "Open with" an extractor, but
             // not browsed inline yet (that lands with the archive-library pass).
             startsWith(h, 0x1F, 0x8B) -> return archive(ctx, uri, name, size, "application/gzip", if (ext in setOf("tgz", "taz") || name.lowercase().endsWith(".tar.gz")) "Gzipped TAR" else com.handytools.app.I18n.t("Gzip archive"))
-            startsWith(h, 0x37, 0x7A, 0xBC, 0xAF) -> return Meta(name, size, "application/x-7z-compressed", Kind.BINARY, com.handytools.app.I18n.t("7-Zip archive"), "open with an extractor to unpack")
+            // 26 Dec: 7-Zip is unpacked by Tenzy itself (SevenZip.kt); a locked one says so.
+            startsWith(h, 0x37, 0x7A, 0xBC, 0xAF) -> return if (sevenLocked(ctx, uri)) Meta(name, size, "application/x-7z-compressed", Kind.BINARY, com.handytools.app.I18n.t("7-Zip archive"), com.handytools.app.I18n.t("Locked with a password"))
+                else archive(ctx, uri, name, size, "application/x-7z-compressed", com.handytools.app.I18n.t("7-Zip archive"))
             startsWith(h, 0x52, 0x61, 0x72, 0x21) -> return Meta(name, size, "application/vnd.rar", Kind.BINARY, "RAR archive", "open with an extractor to unpack")
             startsWith(h, 0x42, 0x5A, 0x68) -> return Meta(name, size, "application/x-bzip2", Kind.BINARY, com.handytools.app.I18n.t("Bzip2 archive"), "open with an extractor to unpack")
             startsWith(h, 0xFD, 0x37, 0x7A, 0x58) -> return Meta(name, size, "application/x-xz", Kind.BINARY, "XZ archive", "open with an extractor to unpack")
@@ -312,6 +314,7 @@ object FileViewer {
                     else visit(displayName(ctx, uri).removeSuffix(".gz").removeSuffix(".GZ").removeSuffix(".gzip").ifEmpty { "file" }, -1, false, gz)
                 }
                 isTar(head) -> walkTar(bin, visit)
+                SevenZip.is7z(head) -> { if (sizeOf(ctx, uri) > 400_000_000L) throw SevenZip.Unsupported("too big to unpack on the phone"); SevenZip.walk(bin.readBytes(), visit) }
                 else -> ZipInputStream(bin).use { zis ->
                     var e = zis.nextEntry
                     while (e != null) {
@@ -322,6 +325,8 @@ object FileViewer {
             }
         }
     }
+
+    private fun sevenLocked(ctx: Context, uri: Uri): Boolean = runCatching { walkArchive(ctx, uri) { _, _, _, _ -> false }; false }.getOrElse { it is SevenZip.Locked }
 
     private fun peek(b: java.io.BufferedInputStream, n: Int): ByteArray {
         b.mark(n + 16)

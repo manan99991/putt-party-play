@@ -18,6 +18,7 @@ import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -81,8 +82,12 @@ class ToolsBOnDeviceTest {
         open = ActivityScenario.launch<MainActivity>(Intent(ctx, MainActivity::class.java).putExtra("route", route))
         rule.waitForIdle()
     }
-    private fun there(tag: String) = rule.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
-    private fun says(t: String) = rule.onAllNodesWithText(t, substring = true, ignoreCase = true, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+    private fun thereNow(tag: String) = rule.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+    private fun there(tag: String) = thereNow(tag) || run { bring(androidx.compose.ui.test.hasTestTag(tag)); thereNow(tag) }
+    private fun saysNow(t: String) = rule.onAllNodesWithText(t, substring = true, ignoreCase = true, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+    /** On a lazy page (the accident kit) what's further down isn't built until it's scrolled to: bring it in first. */
+    private fun bring(m: androidx.compose.ui.test.SemanticsMatcher) { runCatching { val l = rule.onAllNodes(androidx.compose.ui.test.hasScrollToNodeAction()); if (l.fetchSemanticsNodes().isNotEmpty()) l.onFirst().performScrollToNode(m) } }
+    private fun says(t: String) = saysNow(t) || run { bring(hasText(t, substring = true, ignoreCase = true)); saysNow(t) }
     /** A choice carries its name for screen readers, not as text. */
     private fun chip(t: String) = rule.onAllNodes(androidx.compose.ui.test.hasContentDescription(t))
     private fun exactly(t: String) = chip(t).fetchSemanticsNodes().isNotEmpty()
@@ -326,7 +331,7 @@ class ToolsBOnDeviceTest {
 
     @Test fun theAccidentReportIsKeptAndTheLastOneComesBack() {
         val dir = File(ctx.filesDir, "accident"); val before = File(ctx.filesDir, "accident-before"); dir.deleteRecursively(); before.deleteRecursively()
-        fun name(v: String) { val n = rule.onAllNodes(hasSetTextAction().and(hasText("Name"))).onFirst(); n.performScrollTo(); n.performTextReplacement(v); rule.waitForIdle() }
+        fun name(v: String) { bring(hasSetTextAction().and(hasText("Name"))); val n = rule.onAllNodes(hasSetTextAction().and(hasText("Name"))).onFirst(); runCatching { n.performScrollTo() }; n.performTextReplacement(v); rule.waitForIdle() }
         try {
             go("accident", file("cat.jpg")); until { there("accident-text") }; name("John Sample"); until { File(dir, "report.json").readText().contains("John Sample") }
             go("accident"); until { says("Everything from before is still here") }; assertTrue(says("John Sample")); assertEquals("its photo too", 1, dir.listFiles()!!.count { it.name.endsWith(".jpg") }); rule.onNodeWithTag("accident-text").performScrollTo(); shot("accident-2-kept")

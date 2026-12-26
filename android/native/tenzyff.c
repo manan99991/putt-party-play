@@ -86,7 +86,8 @@ Reader *tff_open(const char *path) {
     if (avformat_find_stream_info(r->fmt, NULL) < 0) goto fail;
 
     r->vi = av_find_best_stream(r->fmt, AVMEDIA_TYPE_VIDEO, -1, -1, NULL, 0);
-    if (r->vi < 0) goto fail;
+    // 26 Dec: sound only (AIFF, CAF, WMA): no picture, the sound alone is converted (outW = outH = 0 says so).
+    if (r->vi < 0) { r->vi = -1; goto sound; }
     AVStream *vs = r->fmt->streams[r->vi];
     const AVCodec *vd = avcodec_find_decoder(vs->codecpar->codec_id);
     if (!vd) goto fail;
@@ -105,6 +106,7 @@ Reader *tff_open(const char *path) {
     r->outW = w < 2 ? 2 : w / 2 * 2;
     r->outH = r->srcH < 2 ? 2 : r->srcH / 2 * 2;
 
+sound:
     r->ai = av_find_best_stream(r->fmt, AVMEDIA_TYPE_AUDIO, -1, r->vi, NULL, 0);
     if (r->ai >= 0) {
         AVStream *as = r->fmt->streams[r->ai];
@@ -115,6 +117,7 @@ Reader *tff_open(const char *path) {
         if (!ok) { avcodec_free_context(&r->ac); r->ai = -1; }
         else r->atb = as->time_base;
     }
+    if (r->vi < 0 && !r->ac) goto fail;   // neither a picture nor a sound it can read
     av_channel_layout_default(&r->outLayout, 2);
 
     r->start = r->fmt->start_time != AV_NOPTS_VALUE ? (double)r->fmt->start_time / AV_TIME_BASE : 0;
@@ -255,9 +258,9 @@ int tff_next(Reader *r, uint8_t *video, int64_t videoSize, uint8_t *audio, int64
         switch (r->stage) {
         case 0: {
             int e = av_read_frame(r->fmt, r->pkt);
-            if (e < 0) { r->stage = 1; if (r->vc) avcodec_send_packet(r->vc, NULL); r->cur = 1; continue; }
+            if (e < 0) { r->stage = 1; if (r->vc) { avcodec_send_packet(r->vc, NULL); r->cur = 1; } continue; }
             now_progress(r);
-            if (r->pkt->stream_index == r->vi) { if (avcodec_send_packet(r->vc, r->pkt) >= 0) r->cur = 1; }
+            if (r->vi >= 0 && r->pkt->stream_index == r->vi) { if (avcodec_send_packet(r->vc, r->pkt) >= 0) r->cur = 1; }
             else if (r->pkt->stream_index == r->ai && r->ac) { if (avcodec_send_packet(r->ac, r->pkt) >= 0) r->cur = 2; }
             av_packet_unref(r->pkt);
             continue;
@@ -281,7 +284,7 @@ int tff_next(Reader *r, uint8_t *video, int64_t videoSize, uint8_t *audio, int64
         default:
             r->progress = 1;
             out[2] = 1000;
-            return r->videoFrames > 0 ? 0 : -1;
+            return (r->videoFrames > 0 || (!r->vc && r->audioSamples > 0)) ? 0 : -1;
         }
     }
 }

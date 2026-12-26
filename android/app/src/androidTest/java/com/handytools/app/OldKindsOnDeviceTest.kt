@@ -59,13 +59,30 @@ class OldKindsOnDeviceTest {
         }
     }
 
+    /** AIFF, CAF and WMA become an M4A through the same FFmpeg reader as old video, about as long as the original (2 s). */
+    @Test fun soundThePhoneCantPlayBecomesAnM4a() {
+        val bad = ArrayList<String>()
+        for (name in listOf("tone.aiff", "tone.caf", "tone.wma")) {
+            val u = uri(name)
+            if (!com.handytools.app.tools.power.LegacyVideo.soundToConvert(ctx, u)) { bad += "$name not seen as sound to convert"; continue }
+            val src = File(ctx.cacheDir, "oldkinds/$name"); val out = File(ctx.cacheDir, "oldkinds/${name.substringBefore('.')}.m4a")
+            val r = runCatching { com.handytools.app.tools.power.LegacyVideo.convert(src, out, {}, { false }) }
+            val ms = com.handytools.app.tools.power.LegacyVideo.durationMs(out)
+            log("$name -> m4a ${out.length()} bytes, $ms ms ${r.exceptionOrNull()?.message ?: ""}")
+            if (r.isFailure || ms !in 1_500..2_600) bad += "$name: ${r.exceptionOrNull()?.message ?: "length $ms ms"}"
+        }
+        assertEquals(emptyList<String>(), bad)
+    }
+
     @Test fun oldWordAndExcelAreRead() {
         val doc = uri("letter.doc"); val xls = uri("costs.xls")
         assertEquals(FileViewer.Kind.DOC, FileViewer.probe(ctx, doc).kind); assertEquals(FileViewer.Kind.DOC, FileViewer.probe(ctx, xls).kind)
         val t = FileViewer.officeText(ctx, doc); log("doc=" + t.replace('\n', '/'))
         assertTrue(t, t.contains("Paint the fence: \$120"))
         assertEquals(listOf(listOf("Item", "Cost"), listOf("Paint", "120")), FileViewer.sheetRows(ctx, xls)?.take(2))
-        val z = FileViewer.probe(ctx, uri("bundle.7z")); assertEquals("7-Zip archive", z.typeLabel)
+        val zu = uri("bundle.7z"); val z = FileViewer.probe(ctx, zu); assertEquals("7-Zip archive", z.typeLabel); assertEquals(FileViewer.Kind.ARCHIVE, z.kind)
+        assertEquals(listOf("trip/note.txt", "trip/photo.bin"), FileViewer.zipEntries(ctx, zu).filter { !it.isDir }.map { it.name }.sorted())
+        assertEquals("hello from seven zip", String(FileViewer.zipEntryBytes(ctx, zu, "trip/note.txt")!!).lines().first())
         val p = uri("really-zip.pdf"); assertEquals("application/zip", FileArrivals.mimeOf(ctx, p)); assertEquals(null, fault(p))
     }
 

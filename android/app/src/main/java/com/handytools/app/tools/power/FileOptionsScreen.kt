@@ -193,6 +193,8 @@ fun FileOptionsScreen(uris: List<Uri>, onOpen: (Uri) -> Unit, onOpenAll: () -> U
         val probed = withContext(Dispatchers.IO) { runCatching { FileViewer.probe(ctx, u) }.getOrNull() }
         // Old video (VOB, MPEG-2, WMV, Flash, Real, camcorder) this phone can't play: made into an MP4 first.
         if (probed?.kind == FileViewer.Kind.VIDEO) old = withContext(Dispatchers.IO) { LegacyVideo.needsConvert(ctx, u, probed.name) }
+        // 26 Dec: sound the phone can't play (AIFF, CAF, WMA): made into an M4A first, the same way.
+        if (probed?.kind == FileViewer.Kind.AUDIO) old = withContext(Dispatchers.IO) { LegacyVideo.soundNeedsConvert(ctx, u) }
         meta = probed
         // A text file: its words, so the text tools can run on them.
         val k = meta?.kind
@@ -246,7 +248,7 @@ fun FileOptionsScreen(uris: List<Uri>, onOpen: (Uri) -> Unit, onOpenAll: () -> U
         }
         return
     }
-    if (kind == Kind.VIDEO && old) { OldVideoPage(u, m, line, onOpen); return }
+    if ((kind == Kind.VIDEO || kind == Kind.AUDIO) && old) { OldVideoPage(u, m, line, onOpen, sound = kind == Kind.AUDIO); return }
     if (kind != null) {
         // The share-to-tool page, with Open put first.
         val toolMime = when (kind) { Kind.IMAGE -> if (mime.startsWith("image/")) mime else "image/*"; Kind.VIDEO -> if (mime.startsWith("video/")) mime else "video/*"
@@ -315,13 +317,13 @@ private fun WrongNote(what: String, u: Uri) {
  * then the same page as any video, where every video tool gets the MP4. If it can't be read, the ways on.
  */
 @Composable
-private fun OldVideoPage(u: Uri, m: FileViewer.Meta, line: String, onOpen: (Uri) -> Unit) {
+private fun OldVideoPage(u: Uri, m: FileViewer.Meta, line: String, onOpen: (Uri) -> Unit, sound: Boolean = false) {
     val ctx = LocalContext.current
     val job = remember(u) { LegacyJobs.start(ctx, u, m.name, "fileoptions") }
     val out = job.output
     if (out != null) {
         val mp4 = remember(out) { LegacyJobs.shareable(ctx, out) }
-        com.handytools.app.tools.builder.ShareToToolScreen(uri = mp4, mime = "video/mp4", otherWay = "Open with another app", head = { FileHead(u, m) },
+        com.handytools.app.tools.builder.ShareToToolScreen(uri = mp4, mime = if (sound) "audio/mp4" else "video/mp4", otherWay = "Open with another app", head = { FileHead(u, m) },
             onOpenInstead = { openExternally(ctx, u, m.mime) }, openFirst = { onOpen(u) }, openLine = line)
         return
     }
@@ -330,7 +332,7 @@ private fun OldVideoPage(u: Uri, m: FileViewer.Meta, line: String, onOpen: (Uri)
         OpenFirstRow(line) { onOpen(u) }
         if (!job.failed) {
             LegacyConvertCard(job, m.name.substringAfterLast('.', ""))
-            Text(I18n.t("Getting your video ready for this tool — it's made into an MP4 on your phone first."),
+            Text(I18n.t(if (sound) "Getting your recording ready — it's made into an M4A on your phone first." else "Getting your video ready for this tool — it's made into an MP4 on your phone first."),
                 style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
         }
         OptionRow(Icons.Outlined.OpenInNew, "Open with another app", "Send it to an app made for it", Modifier.testTag("file-open-with")) { openExternally(ctx, u, m.mime) }

@@ -33,7 +33,10 @@ class DamagedVideoOnDeviceTest {
                 "Trim" to { VideoMake.trim(ctx, u, 0, 2_000) { } }, "Mute" to { VideoMake.mute(ctx, u) { } }, "To MP4" to { VideoMake.mp4(ctx, u) { } },
                 "Trim, step" to { VideoSteps.trim(ctx, u, 0, 2_000) }, "Mute, step" to { VideoSteps.mute(ctx, u) }, "To MP4, step" to { VideoSteps.toMp4(ctx, u) })
             for ((name, job) in jobs) {
-                val f = try { runBlocking { job() } } catch (e: Throwable) { wrong += "${src.name} $name crashed: $e"; continue }
+                // 26 Dec: a job that never ends (run 51875810444 sat here 3.5 h) is a failure with its name, not a hung run.
+                val f = try { runBlocking { kotlinx.coroutines.withTimeout(180_000) { kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { job() } } } }
+                    catch (e: kotlinx.coroutines.TimeoutCancellationException) { android.util.Log.i("NEWWORK", "NEWWORK|damaged|${src.name} $name HUNG"); wrong += "${src.name} $name never finished (3 min)"; continue }
+                    catch (e: Throwable) { wrong += "${src.name} $name crashed: $e"; continue }
                 val said = DamagedFile.why(ctx, u, "video/mp4", src.name)
                 android.util.Log.i("NEWWORK", "NEWWORK|damaged|${src.name} $name: ${f?.let { "${pictures(it)} pictures, ${it.length()} bytes" } ?: "nothing, says: $said"} ${VideoMake.takeNote() ?: ""}")
                 // Noise inside the pictures (noisy.mp4) passes every quick look, so the page can only give its general "couldn't" line: in 1.0.27's list (25 Dec), not hidden.

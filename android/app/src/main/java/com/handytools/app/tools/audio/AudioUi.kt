@@ -138,7 +138,12 @@ class Recorder(private val ctx: Context) {
     fun began(o: Pair<MediaRecorder, File>): Boolean {
         val (r, f) = o
         rec = r; file = f; startedAt = System.currentTimeMillis(); recording = true
-        com.handytools.app.tools.Mic.using(this) { val kept = stop(); if (kept != null) onLeft(kept) }
+        // Leaving the app lets the microphone go; MediaRecorder.stop can take a second, so off the screen's thread (26 Dec: 1.1 s hold in onStop).
+        com.handytools.app.tools.Mic.using(this) {
+            val r2 = rec ?: return@using; val f2 = file; rec = null; recording = false
+            val main = android.os.Handler(android.os.Looper.getMainLooper())
+            Thread { val ok = runCatching { r2.stop() }.isSuccess; runCatching { r2.release() }; val kept = f2?.takeIf { ok && it.length() > 0 }; if (kept != null) main.post { onLeft(kept) } }.start()
+        }
         return true
     }
     fun poll() { level = runCatching { (rec?.maxAmplitude ?: 0) / 32767f }.getOrDefault(0f) }

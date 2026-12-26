@@ -192,168 +192,184 @@ fun AccidentKitScreen() {
     val picker = com.handytools.app.tools.rememberManyPhotos(20) { list -> list.forEach { handle(it, "scene") } }
     fun take(kind: String) { shot = kind; camera() }
 
-    PowerToolPage("accident") {
-        // First, safety
-        HCard { Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(t("First, safety"), fontWeight = FontWeight.SemiBold)
-            safety.forEachIndexed { i, s ->
-                Row(Modifier.fillMaxWidth().clickable { checks = if (i in checks) checks - i else checks + i }, verticalAlignment = Alignment.Top) {
-                    Text(if (i in checks) "✓" else "○", color = if (i in checks) HandyColors.Success else Handy.palette.textSecondary, fontWeight = FontWeight.Bold)
-                    Spacer(Modifier.size(10.dp))
-                    Text(t(s))
-                }
-            }
-            HPrimaryButton(t("Call") + " " + emergency) { com.handytools.app.ui.Outside.open(ctx, Intent(Intent.ACTION_DIAL, Uri.parse("tel:$emergency"))) }
-            BigToggle(t("Someone is hurt"), report.injuries) { report = report.copy(injuries = it); pdf = null; preview = null }
-        } }
-        Spacer(Modifier.height(10.dp))
-        // The other driver
-        HCard { Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(t("The other driver"), fontWeight = FontWeight.SemiBold)
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                HCompactButton(t("Scan license (back)")) { take("licence") }
-                HCompactButton(t("Insurance card")) { take("insurance") }
-                HCompactButton(t("Number plate")) { take("plate") }
-            }
-            Field("Name", other.name) { setOther(other.copy(name = it)) }
-            Field("Phone", other.phone, KeyboardType.Phone) { setOther(other.copy(phone = it)) }
-            Field("License number", other.licence) { setOther(other.copy(licence = it)) }
-            Field("Insurer", other.insurer) { setOther(other.copy(insurer = it)) }
-            Field("Policy number", other.policy) { setOther(other.copy(policy = it)) }
-            Field("Plate", other.plate) { setOther(other.copy(plate = it)) }
-            Field("Car (make, model, color)", other.car) { setOther(other.copy(car = it)) }
-            DamagePicker("Where is it damaged?", other.damage) { setOther(other.copy(damage = it)) }
-        } }
-        // The third car and any more.
-        report.others.forEachIndexed { i, d ->
-            fun setD(n: AccidentKit.Driver) { report = report.copy(others = report.others.toMutableList().also { l -> if (i < l.size) l[i] = n }); pdf = null; preview = null }
-            Spacer(Modifier.height(10.dp))
-            HCard { Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(t("Another driver") + (if (report.others.size > 1) " ${i + 2}" else ""), fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
-                    androidx.compose.material3.IconButton({ report = report.copy(others = report.others.filterIndexed { k, _ -> k != i }); pdf = null; preview = null }) {
-                        androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Filled.Delete, t("Delete"), tint = Handy.palette.textSecondary)
+    // 26 Dec (bug hunt: 1.4-5 s holds under taps): the long form is a lazy list, so only what is on screen is laid out.
+    PowerToolPage("accident", lazy = {
+        item { Column(Modifier.fillMaxWidth().padding(horizontal = com.handytools.app.ui.HandyTokens.Gutter)) {
+            // First, safety
+            HCard { Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(t("First, safety"), fontWeight = FontWeight.SemiBold)
+                safety.forEachIndexed { i, s ->
+                    Row(Modifier.fillMaxWidth().clickable { checks = if (i in checks) checks - i else checks + i }, verticalAlignment = Alignment.Top) {
+                        Text(if (i in checks) "✓" else "○", color = if (i in checks) HandyColors.Success else Handy.palette.textSecondary, fontWeight = FontWeight.Bold)
+                        Spacer(Modifier.size(10.dp))
+                        Text(t(s))
                     }
                 }
-                Field("Name", d.name) { setD(d.copy(name = it)) }
-                Field("Phone", d.phone, KeyboardType.Phone) { setD(d.copy(phone = it)) }
-                Field("License number", d.licence) { setD(d.copy(licence = it)) }
-                Field("Insurer", d.insurer) { setD(d.copy(insurer = it)) }
-                Field("Policy number", d.policy) { setD(d.copy(policy = it)) }
-                Field("Plate", d.plate) { setD(d.copy(plate = it)) }
-                Field("Car (make, model, color)", d.car) { setD(d.copy(car = it)) }
-                DamagePicker("Where is it damaged?", d.damage) { setD(d.copy(damage = it)) }
+                HPrimaryButton(t("Call") + " " + emergency) { com.handytools.app.ui.Outside.open(ctx, Intent(Intent.ACTION_DIAL, Uri.parse("tel:$emergency"))) }
+                BigToggle(t("Someone is hurt"), report.injuries) { report = report.copy(injuries = it); pdf = null; preview = null }
             } }
-        }
-        Spacer(Modifier.height(8.dp))
-        HSecondaryButton("Another car", Modifier.fillMaxWidth().testTag("accident-add-car")) { report = report.copy(others = report.others + AccidentKit.Driver()) }
-        Spacer(Modifier.height(10.dp))
-        // Your own side: typed once, there next time.
-        HCard { Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(t("Your car"), fontWeight = FontWeight.SemiBold)
-            DamagePicker("Where is it damaged?", report.mine.damage) { report = report.copy(mine = report.mine.copy(damage = it)); pdf = null; preview = null }
-            TextButton({ showMine = !showMine }, Modifier.testTag("accident-mine")) { Text(t("Your details") + if (showMine) "  ▴" else "  ▾", color = HandyColors.Accent) }
-            if (showMine) {
-                val m = report.mine
-                fun setM(n: AccidentKit.Driver) { report = report.copy(mine = n); pdf = null; preview = null; AccidentDraft.myDetails(myFolder, n) }
-                Field("Name", m.name) { setM(m.copy(name = it)) }
-                Field("Phone", m.phone, KeyboardType.Phone) { setM(m.copy(phone = it)) }
-                Field("License number", m.licence) { setM(m.copy(licence = it)) }
-                Field("Insurer", m.insurer) { setM(m.copy(insurer = it)) }
-                Field("Policy number", m.policy) { setM(m.copy(policy = it)) }
-                Field("Plate", m.plate) { setM(m.copy(plate = it)) }
-                Field("Car (make, model, color)", m.car) { setM(m.copy(car = it)) }
-                Text(t("Kept on your phone for the next report."), fontSize = 11.sp, color = Handy.palette.textSecondary)
-            }
+            Spacer(Modifier.height(10.dp))
+            // The other driver
+            HCard { Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(t("The other driver"), fontWeight = FontWeight.SemiBold)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    HCompactButton(t("Scan license (back)")) { take("licence") }
+                    HCompactButton(t("Insurance card")) { take("insurance") }
+                    HCompactButton(t("Number plate")) { take("plate") }
+                }
+                Field("Name", other.name) { setOther(other.copy(name = it)) }
+                Field("Phone", other.phone, KeyboardType.Phone) { setOther(other.copy(phone = it)) }
+                Field("License number", other.licence) { setOther(other.copy(licence = it)) }
+                Field("Insurer", other.insurer) { setOther(other.copy(insurer = it)) }
+                Field("Policy number", other.policy) { setOther(other.copy(policy = it)) }
+                Field("Plate", other.plate) { setOther(other.copy(plate = it)) }
+                Field("Car (make, model, color)", other.car) { setOther(other.copy(car = it)) }
+                DamagePicker("Where is it damaged?", other.damage) { setOther(other.copy(damage = it)) }
+            } }
         } }
-        Spacer(Modifier.height(10.dp))
-        HCard { Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(t("Sketch"), fontWeight = FontWeight.SemiBold)
-            report.sketch?.let { sk -> val img = remember(sk) { sk.asImageBitmap() }
-                Image(img, t("Sketch"), contentScale = ContentScale.Fit, modifier = Modifier.fillMaxWidth().heightIn(max = 220.dp).clip(RoundedCornerShape(8.dp))) }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                HSecondaryButton(if (report.sketch == null) "Draw what happened" else "Draw it again", Modifier.weight(1f).testTag("accident-sketch")) { drawing = true }
-                if (report.sketch != null) HCompactButton(t("Take the sketch out")) { report = report.copy(sketch = null); pdf = null; preview = null }
+        item { Column(Modifier.fillMaxWidth().padding(horizontal = com.handytools.app.ui.HandyTokens.Gutter)) {
+            // The third car and any more.
+            report.others.forEachIndexed { i, d ->
+                fun setD(n: AccidentKit.Driver) { report = report.copy(others = report.others.toMutableList().also { l -> if (i < l.size) l[i] = n }); pdf = null; preview = null }
+                Spacer(Modifier.height(10.dp))
+                HCard { Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(t("Another driver") + (if (report.others.size > 1) " ${i + 2}" else ""), fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                        androidx.compose.material3.IconButton({ report = report.copy(others = report.others.filterIndexed { k, _ -> k != i }); pdf = null; preview = null }) {
+                            androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Filled.Delete, t("Delete"), tint = Handy.palette.textSecondary)
+                        }
+                    }
+                    Field("Name", d.name) { setD(d.copy(name = it)) }
+                    Field("Phone", d.phone, KeyboardType.Phone) { setD(d.copy(phone = it)) }
+                    Field("License number", d.licence) { setD(d.copy(licence = it)) }
+                    Field("Insurer", d.insurer) { setD(d.copy(insurer = it)) }
+                    Field("Policy number", d.policy) { setD(d.copy(policy = it)) }
+                    Field("Plate", d.plate) { setD(d.copy(plate = it)) }
+                    Field("Car (make, model, color)", d.car) { setD(d.copy(car = it)) }
+                    DamagePicker("Where is it damaged?", d.damage) { setD(d.copy(damage = it)) }
+                } }
             }
+            Spacer(Modifier.height(8.dp))
         } }
-        Spacer(Modifier.height(10.dp))
-        // Photos of the scene
-        HCard { Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(t("Photos of the scene"), fontWeight = FontWeight.SemiBold)
-            Text(t("Both cars from all sides, the damage up close, the road, signs and anything that shows what happened."),
-                fontSize = 13.sp, color = Handy.palette.textSecondary)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                HSecondaryButton("Take a photo", Modifier.weight(1f), enabled = !busy) { take("scene") }
-                HSecondaryButton("From Photos", Modifier.weight(1f), enabled = !busy) { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+        item { Column(Modifier.fillMaxWidth().padding(horizontal = com.handytools.app.ui.HandyTokens.Gutter)) {
+            HSecondaryButton("Another car", Modifier.fillMaxWidth().testTag("accident-add-car")) { report = report.copy(others = report.others + AccidentKit.Driver()) }
+            Spacer(Modifier.height(10.dp))
+            // Your own side: typed once, there next time.
+            HCard { Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(t("Your car"), fontWeight = FontWeight.SemiBold)
+                DamagePicker("Where is it damaged?", report.mine.damage) { report = report.copy(mine = report.mine.copy(damage = it)); pdf = null; preview = null }
+                TextButton({ showMine = !showMine }, Modifier.testTag("accident-mine")) { Text(t("Your details") + if (showMine) "  ▴" else "  ▾", color = HandyColors.Accent) }
+                if (showMine) {
+                    val m = report.mine
+                    fun setM(n: AccidentKit.Driver) { report = report.copy(mine = n); pdf = null; preview = null; AccidentDraft.myDetails(myFolder, n) }
+                    Field("Name", m.name) { setM(m.copy(name = it)) }
+                    Field("Phone", m.phone, KeyboardType.Phone) { setM(m.copy(phone = it)) }
+                    Field("License number", m.licence) { setM(m.copy(licence = it)) }
+                    Field("Insurer", m.insurer) { setM(m.copy(insurer = it)) }
+                    Field("Policy number", m.policy) { setM(m.copy(policy = it)) }
+                    Field("Plate", m.plate) { setM(m.copy(plate = it)) }
+                    Field("Car (make, model, color)", m.car) { setM(m.copy(car = it)) }
+                    Text(t("Kept on your phone for the next report."), fontSize = 11.sp, color = Handy.palette.textSecondary)
+                }
+            } }
+        } }
+        item { Column(Modifier.fillMaxWidth().padding(horizontal = com.handytools.app.ui.HandyTokens.Gutter)) {
+            Spacer(Modifier.height(10.dp))
+            HCard { Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(t("Sketch"), fontWeight = FontWeight.SemiBold)
+                report.sketch?.let { sk -> val img = remember(sk) { sk.asImageBitmap() }
+                    Image(img, t("Sketch"), contentScale = ContentScale.Fit, modifier = Modifier.fillMaxWidth().heightIn(max = 220.dp).clip(RoundedCornerShape(8.dp))) }
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    HSecondaryButton(if (report.sketch == null) "Draw what happened" else "Draw it again", Modifier.weight(1f).testTag("accident-sketch")) { drawing = true }
+                    if (report.sketch != null) HCompactButton(t("Take the sketch out")) { report = report.copy(sketch = null); pdf = null; preview = null }
+                }
+            } }
+        } }
+        item { Column(Modifier.fillMaxWidth().padding(horizontal = com.handytools.app.ui.HandyTokens.Gutter)) {
+            Spacer(Modifier.height(10.dp))
+            // Photos of the scene
+            HCard { Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(t("Photos of the scene"), fontWeight = FontWeight.SemiBold)
+                Text(t("Both cars from all sides, the damage up close, the road, signs and anything that shows what happened."),
+                    fontSize = 13.sp, color = Handy.palette.textSecondary)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    HSecondaryButton("Take a photo", Modifier.weight(1f), enabled = !busy) { take("scene") }
+                    HSecondaryButton("From Photos", Modifier.weight(1f), enabled = !busy) { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+                }
+                if (photos.isNotEmpty()) FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    photos.forEach { p ->
+                        val thumb = remember(p) { p.asImageBitmap() }
+                        Image(thumb, null, contentScale = ContentScale.Crop, modifier = Modifier.size(72.dp).clip(RoundedCornerShape(8.dp)))
+                    }
+                }
+            } }
+        } }
+        item { Column(Modifier.fillMaxWidth().padding(horizontal = com.handytools.app.ui.HandyTokens.Gutter)) {
+            Spacer(Modifier.height(10.dp))
+            // Where and when
+            HCard { Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(t("Where and when"), fontWeight = FontWeight.SemiBold)
+                Text(DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(report.whenMillis)))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) { Field("Place", report.place) { report = report.copy(place = it) } }
+                    if (locating) CircularProgressIndicator(Modifier.padding(start = 8.dp).size(20.dp), strokeWidth = 2.dp)
+                    else TextButton({ locateAsking() }) { Text(t("Use my location"), color = HandyColors.Accent, fontSize = 13.sp) }
+                }
+                Field("Police report number", report.police) { report = report.copy(police = it) }
+                Field("Witness name and phone", report.witness) { report = report.copy(witness = it) }
+                OutlinedTextField(report.notes, { report = report.copy(notes = it) }, label = { Text(t("What happened")) },
+                    minLines = 3, modifier = Modifier.fillMaxWidth())
+            } }
+        } }
+        item { Column(Modifier.fillMaxWidth().padding(horizontal = com.handytools.app.ui.HandyTokens.Gutter)) {
+            note?.let { Text(t(it), fontSize = 13.sp, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = 8.dp)) }
+            if (busy) Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp); Spacer(Modifier.size(8.dp)); Text(t("Reading…"), fontSize = 13.sp)
             }
-            if (photos.isNotEmpty()) FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                photos.forEach { p ->
-                    val thumb = remember(p) { p.asImageBitmap() }
-                    Image(thumb, null, contentScale = ContentScale.Crop, modifier = Modifier.size(72.dp).clip(RoundedCornerShape(8.dp)))
+            Spacer(Modifier.height(12.dp))
+            if (other.isEmpty && photos.isEmpty()) Text(t("Take a photo or fill in the other driver first. Then Tenzy can make the report."), fontSize = 13.sp, color = Handy.palette.textSecondary, modifier = Modifier.padding(bottom = 6.dp))
+            HPrimaryButton("Make the report", enabled = !busy && !(other.isEmpty && photos.isEmpty())) {
+                val f = File(ctx.cacheDir, "Accident report " + LocalDate.now() + ".pdf")
+                busy = true; note = null; pdf = null; preview = null
+                scope.launch {
+                    val made = withContext(Dispatchers.Default) { AccidentKit.write(whole, f, { I18n.t(it) }) }
+                    if (made == null) note = "The report couldn't be written: the phone may be full. Send the details as text now, and make it again when there's room."
+                    else {
+                        preview = withContext(Dispatchers.IO) { runCatching {
+                            ParcelFileDescriptor.open(f, ParcelFileDescriptor.MODE_READ_ONLY).use { fd -> PdfRenderer(fd).use { r -> r.openPage(0).use { p ->
+                                Bitmap.createBitmap(p.width * 2, p.height * 2, Bitmap.Config.ARGB_8888).also { b -> b.eraseColor(android.graphics.Color.WHITE)
+                                    p.render(b, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY) } } } }
+                        }.getOrNull() }
+                        pdf = f
+                        if (made.withoutPhotos) note = "Your phone is nearly full, so this report has the facts but not the photos. Send the photos from your gallery, or free some space and make it again."
+                    }
+                    busy = false
                 }
             }
-        } }
-        Spacer(Modifier.height(10.dp))
-        // Where and when
-        HCard { Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(t("Where and when"), fontWeight = FontWeight.SemiBold)
-            Text(DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(report.whenMillis)))
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) { Field("Place", report.place) { report = report.copy(place = it) } }
-                if (locating) CircularProgressIndicator(Modifier.padding(start = 8.dp).size(20.dp), strokeWidth = 2.dp)
-                else TextButton({ locateAsking() }) { Text(t("Use my location"), color = HandyColors.Accent, fontSize = 13.sp) }
+            preview?.let {
+                Spacer(Modifier.height(8.dp))
+                Image(it.asImageBitmap(), null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxWidth().heightIn(max = 360.dp).clip(RoundedCornerShape(10.dp)))
             }
-            Field("Police report number", report.police) { report = report.copy(police = it) }
-            Field("Witness name and phone", report.witness) { report = report.copy(witness = it) }
-            OutlinedTextField(report.notes, { report = report.copy(notes = it) }, label = { Text(t("What happened")) },
-                minLines = 3, modifier = Modifier.fillMaxWidth())
-        } }
-        note?.let { Text(t(it), fontSize = 13.sp, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = 8.dp)) }
-        if (busy) Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp); Spacer(Modifier.size(8.dp)); Text(t("Reading…"), fontSize = 13.sp)
-        }
-        Spacer(Modifier.height(12.dp))
-        if (other.isEmpty && photos.isEmpty()) Text(t("Take a photo or fill in the other driver first. Then Tenzy can make the report."), fontSize = 13.sp, color = Handy.palette.textSecondary, modifier = Modifier.padding(bottom = 6.dp))
-        HPrimaryButton("Make the report", enabled = !busy && !(other.isEmpty && photos.isEmpty())) {
-            val f = File(ctx.cacheDir, "Accident report " + LocalDate.now() + ".pdf")
-            busy = true; note = null; pdf = null; preview = null
-            scope.launch {
-                val made = withContext(Dispatchers.Default) { AccidentKit.write(whole, f, { I18n.t(it) }) }
-                if (made == null) note = "The report couldn't be written: the phone may be full. Send the details as text now, and make it again when there's room."
-                else {
-                    preview = withContext(Dispatchers.IO) { runCatching {
-                        ParcelFileDescriptor.open(f, ParcelFileDescriptor.MODE_READ_ONLY).use { fd -> PdfRenderer(fd).use { r -> r.openPage(0).use { p ->
-                            Bitmap.createBitmap(p.width * 2, p.height * 2, Bitmap.Config.ARGB_8888).also { b -> b.eraseColor(android.graphics.Color.WHITE)
-                                p.render(b, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY) } } } }
-                    }.getOrNull() }
-                    pdf = f
-                    if (made.withoutPhotos) note = "Your phone is nearly full, so this report has the facts but not the photos. Send the photos from your gallery, or free some space and make it again."
+            pdf?.let { f -> Spacer(Modifier.height(8.dp)); HPrimaryButton("Send the report") { Share.file(ctx, f, "application/pdf") } }
+            if (!whole.isEmpty) {
+                Spacer(Modifier.height(8.dp))
+                HSecondaryButton("Send the details as text", Modifier.testTag("accident-text")) { Share.text(ctx, AccidentKit.text(whole) { I18n.t(it) }) }
+            }
+            if (askNew) HCard(Modifier.padding(top = 10.dp)) { Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(t("Start a new report?"), fontWeight = FontWeight.SemiBold)
+                Text(t("This one is kept, and you can bring it back until you start another."), fontSize = 13.sp, color = Handy.palette.textSecondary)
+                HPrimaryButton("Start a new report", Modifier.testTag("accident-new-yes")) {
+                    // What was typed in the last half second goes with it.
+                    draft.save(whole, names.toList()); draft.startOver(); report = AccidentKit.Report(mine = AccidentDraft.myDetails(myFolder) ?: AccidentKit.Driver()); photos.clear(); names.clear(); pdf = null; preview = null; note = null; askNew = false; canBringBack = draft.canBringBack
                 }
-                busy = false
-            }
-        }
-        preview?.let {
-            Spacer(Modifier.height(8.dp))
-            Image(it.asImageBitmap(), null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxWidth().heightIn(max = 360.dp).clip(RoundedCornerShape(10.dp)))
-        }
-        pdf?.let { f -> Spacer(Modifier.height(8.dp)); HPrimaryButton("Send the report") { Share.file(ctx, f, "application/pdf") } }
-        if (!whole.isEmpty) {
-            Spacer(Modifier.height(8.dp))
-            HSecondaryButton("Send the details as text", Modifier.testTag("accident-text")) { Share.text(ctx, AccidentKit.text(whole) { I18n.t(it) }) }
-        }
-        if (askNew) HCard(Modifier.padding(top = 10.dp)) { Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(t("Start a new report?"), fontWeight = FontWeight.SemiBold)
-            Text(t("This one is kept, and you can bring it back until you start another."), fontSize = 13.sp, color = Handy.palette.textSecondary)
-            HPrimaryButton("Start a new report", Modifier.testTag("accident-new-yes")) {
-                // What was typed in the last half second goes with it.
-                draft.save(whole, names.toList()); draft.startOver(); report = AccidentKit.Report(mine = AccidentDraft.myDetails(myFolder) ?: AccidentKit.Driver()); photos.clear(); names.clear(); pdf = null; preview = null; note = null; askNew = false; canBringBack = draft.canBringBack
-            }
-            TextButton({ askNew = false }) { Text(t("Cancel"), color = HandyColors.Accent) }
+                TextButton({ askNew = false }) { Text(t("Cancel"), color = HandyColors.Accent) }
+            } }
+            else if (!whole.isEmpty) TextButton({ askNew = true }, Modifier.testTag("accident-new")) { Text(t("Start a new report"), color = HandyColors.Accent) }
+            else if (canBringBack) TextButton({ draft.bringBack(); scope.launch { open() } }, Modifier.testTag("accident-back")) { Text(t("Bring back the last report"), color = HandyColors.Accent) }
+            NoteText(t("Everything stays on your phone until you send the report."))
         } }
-        else if (!whole.isEmpty) TextButton({ askNew = true }, Modifier.testTag("accident-new")) { Text(t("Start a new report"), color = HandyColors.Accent) }
-        else if (canBringBack) TextButton({ draft.bringBack(); scope.launch { open() } }, Modifier.testTag("accident-back")) { Text(t("Bring back the last report"), color = HandyColors.Accent) }
-        NoteText(t("Everything stays on your phone until you send the report."))
-    }
+        item { Spacer(Modifier.height(20.dp)) }
+    }) {}
     if (drawing) SketchDialog(listOf(t("Me")) + (0..report.others.size).map { if (it == 0) t("Other") else t("Other") + " ${it + 1}" }, { drawing = false }) { b ->
         report = report.copy(sketch = b); pdf = null; preview = null
     }

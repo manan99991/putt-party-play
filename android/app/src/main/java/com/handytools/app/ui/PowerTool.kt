@@ -73,6 +73,8 @@ fun PowerToolPage(
     accent: Color? = null,
     // Once a tool is busy with a file, its big header card steps aside so the work fits one screen (the name stays in the bar).
     compactHeader: Boolean = false,
+    /** A long page (many boxes to fill in) as a lazy list: only what is on screen is laid out. [content] is then unused. */
+    lazy: (androidx.compose.foundation.lazy.LazyListScope.() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     // Resolve this screen's own metadata. Fall back to a route-named header (no icon/art) rather than
@@ -100,7 +102,7 @@ fun PowerToolPage(
                 MaterialTheme.colorScheme.onBackground, maxLines = if (androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.25f) 2 else 1, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
         }
         // The keyboard takes its room from the page, not from inside its scroll: then a box that's being typed in, and what's under it, is brought above the keys.
-        Column(Modifier.weight(1f).fillMaxWidth().consumeWindowInsets(WindowInsets.navigationBars).imePadding().verticalScroll(rememberScrollState())) {
+        val head: @Composable () -> Unit = { Column(Modifier.fillMaxWidth()) {
             if (compactHeader) Spacer(Modifier.height(8.dp))
             // With large text the picture gives its room to the work, but the one line stays.
             else if (largeText) Text(com.handytools.app.I18n.t(tool.blurb), Modifier.fillMaxWidth().padding(horizontal = HandyTokens.Gutter).padding(top = 4.dp, bottom = 10.dp),
@@ -124,6 +126,13 @@ fun PowerToolPage(
                         textAlign = androidx.compose.ui.text.style.TextAlign.Center)
                 }
             }
+        } }
+        if (lazy != null) androidx.compose.foundation.lazy.LazyColumn(Modifier.weight(1f).fillMaxWidth().consumeWindowInsets(WindowInsets.navigationBars).imePadding()) {
+            item { head() }
+            lazy()
+        }
+        else Column(Modifier.weight(1f).fillMaxWidth().consumeWindowInsets(WindowInsets.navigationBars).imePadding().verticalScroll(rememberScrollState())) {
+            head()
             PowerToolBody(tabs, selected, onTab, tabIcons, content)
         }
         NavBarSpace()

@@ -96,8 +96,8 @@ class ScreensSteadyOnDeviceTest {
         }.apply { isDaemon = true; start() }
     }
 
-    /** The bug hunt's own bar: more than 120 skipped frames (~1.9 s) is a freeze. Every hold over 0.7 s is still logged with its stack. */
-    private val HUNT_BAR_MS = 1_900L
+    /** The owner's rule is "never freeze": over 1 s holding the screen fails. Every hold over 0.7 s is still logged with its stack. */
+    private val HUNT_BAR_MS = 1_000L
     @Test fun randomTapsNeverFreezeTheScreen() {
         com.handytools.app.ui.Onboarding.markSeen(ctx)
         val bad = ArrayList<String>()
