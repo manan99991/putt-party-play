@@ -88,9 +88,15 @@ object MenuOcr {
         // Cyrillic read by the Latin reader comes out as look-alikes with capitals inside words ("CoIAHKa", "IleTbMeHH").
         val words = readText.split(' ').filter { w -> w.count { it.isLetter() } >= 3 }
         val garbled = words.isNotEmpty() && words.count { w -> w.drop(1).any { it.isUpperCase() } && w.any { it.isLowerCase() } }.toDouble() / words.size > 0.25
-        if (ctx != null && !accented && script == "latin") {
+        // A Korean or Japanese reader can "win" on a Thai page with a few made-up letters (26 Dec: "planeiwi11월"):
+        // a read with little of its own script counts as no native read at all.
+        val native = readText.filter { it.isLetter() }.let { t -> if (t.isEmpty()) 0.0 else t.count { c -> val v = c.code
+            when (script) { "ko" -> v in 0xAC00..0xD7AF; "hi" -> v in 0x0900..0x097F; "zh", "ja" -> isCjk(v); else -> true } }.toDouble() / t.length }
+        // Which of the two: Cyrillic read by the Latin reader shows capitals inside words; Thai shows odd accents.
+        val tries = if (garbled) listOf("rus") else listOf("tha", "rus")
+        if (ctx != null && !accented && (script == "latin" || native < 0.3)) {
             var bestTess = 0.0
-            for (l in TessReader.SCRIPTS) {
+            for (l in tries) {
                 val next = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { TessReader.read(ctx, page, l) }
                 val sure = if (next.isEmpty()) 0.0 else next.map { it.confidence.toDouble() }.average()
                 val need = if (garbled) 0.25 else 0.5
@@ -141,6 +147,8 @@ object MenuOcr {
 
     /** How far the writing leans, in degrees (positive = rising to the right on screen is negative y): the median lean of
      *  the long lines, from their corner points (slope is stored per page width/height, so it's turned back to pixels). */
+    private fun isCjk(v: Int) = v in 0x3040..0x30FF || v in 0x3400..0x9FFF || v in 0xF900..0xFAFF
+
     fun tiltDegrees(b: List<MenuReader.Box>, pw: Int, ph: Int): Double {
         val long = b.filter { it.rect.w > 0.15 && it.slope != 0.0 }.map { Math.toDegrees(kotlin.math.atan(it.slope * ph / pw)) }.sorted()
         return if (long.size < 3) 0.0 else long[long.size / 2]
