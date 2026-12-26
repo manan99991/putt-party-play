@@ -76,6 +76,13 @@ extension RunningList {
         return "\(base) (\(n)).\(ext)"
     }
 
+    static let chosenKey = "expense.sheet.file"
+    /// The expense sheet's file ("Expenses.csv") once the person has picked or made one; nil until then.
+    static var chosenExpenseSheet: String? {
+        get { AppGroup.defaults.string(forKey: chosenKey).flatMap { $0.isEmpty ? nil : $0 } }
+        set { AppGroup.defaults.set(newValue, forKey: chosenKey) }
+    }
+
     private static let redirectKey = "sheets.redirect"
     private static var redirects: [String: String] {
         get { AppGroup.defaults.dictionary(forKey: redirectKey) as? [String: String] ?? [:] }
@@ -85,6 +92,9 @@ extension RunningList {
     /// The file a helper adds to for this sheet name pattern: this period's sheet, or the newer one the person
     /// started for the same period ("start a new one").
     static func target(pattern: String?, day: Date = Date()) -> String {
+        // The expense sheet the person picked or made (26 Dec: "Expenses.xlsx"): every receipt helper fills that one —
+        // the tool, the ready-made tools, Build your own, the Share sheet and the daily autorun alike.
+        if (pattern ?? defaultName) == defaultName, let chosen = chosenExpenseSheet { return chosen }
         let file = ChainName.file(pattern: pattern ?? defaultName, tool: "List", day: day, ext: "csv")
         if let r = redirects[file], FileManager.default.fileExists(atPath: url(r).path) { return r }
         return file

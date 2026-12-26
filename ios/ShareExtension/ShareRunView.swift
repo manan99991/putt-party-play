@@ -265,6 +265,7 @@ final class ShareModel: ObservableObject {
         case .nothingFound(.businessCard): return L("Make a contact needs a phone number or an email, and didn't find one.")
         case .nothingFound(let b): return LF(b.takes == .text ? "%@ didn't find anything in that text." : "%@ didn't find anything in it.", L(b.title))
         case .failed(let b): return LF("%@ couldn't finish on this one.", L(b.title))
+        case .review: return L("This receipt needs a quick look before it goes in your sheet. Tap Open in Tenzy: it opens on the receipt, ready to fix and add.")
         }
     }
 

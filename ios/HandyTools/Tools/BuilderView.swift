@@ -3088,6 +3088,11 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
     @State private var runNotes: [String] = []        // said while it works: how long it usually takes, a low battery
     @State private var runSerial = 0
     @State private var scamChecked: String?
+    /// A receipt held back for a look (26 Dec): shown as the editable card, with "Add to sheet" right there.
+    @State private var reviewKey: String?
+    /// The run waiting for the first-time sheet choice.
+    @State private var sheetFirst: (() -> Void)?
+    @State private var pickingSheetFolder = false
     /// A video waiting for you to pick its part (tools that keep a stretch: stories, reels, first minute).
     @State private var choosing: URL?
     @State private var partRange: ClosedRange<Double>?
@@ -3457,6 +3462,20 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                     output(result).id(result.identity)
                     if case .text = result { NotRight(tool: chain.name) }      // files have it beside Save and Share
                     otherLooks
+                }
+                Color.clear.frame(height: 0)
+                    .sheet(isPresented: Binding(get: { sheetFirst != nil }, set: { if !$0 { sheetFirst = nil } })) {
+                        SheetChooser(pickFolder: {
+                            let next = sheetFirst; sheetFirst = nil
+                            ExpenseSheet.choose(ExpenseSheet.freshName(taken: Set(RunningList.all().map(\.file))))
+                            next?(); DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) { pickingSheetFolder = true }
+                        }) { file in let next = sheetFirst; sheetFirst = nil; ExpenseSheet.choose(file); next?() }
+                    }
+                    .fileImporter(isPresented: $pickingSheetFolder, allowedContentTypes: [.folder]) { res in
+                        if case .success(let u) = res { ExpenseSheet.remember(folder: u) }
+                    }
+                if !busy, let k = reviewKey, let held = DataGrab.recalled(k) {
+                    ReceiptResult(receipt: held, photo: inputPhoto ?? initial.flatMap(ToolHandoff.image)).id(k)
                 }
                 if !batch.isEmpty { batchView }
                 sendOn
@@ -4407,6 +4426,10 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
             if chain.combine == true { let one = SampleAssets.pdf(); runMany(count: 2, noun: "PDF") { _ in .file(one, ext: "pdf") } }
             else { go(.file(SampleAssets.pdf(), ext: "pdf")) }
         default:
+            // A test can hand the tool one of its own photos ("-samplefile <path>"): the receipt tests use their receipts.
+            if let u = FileLanding.testURLs("-samplefile")?.first, let d = try? Data(contentsOf: u) {
+                go(.file(d, ext: u.pathExtension.isEmpty ? "jpg" : u.pathExtension.lowercased())); return
+            }
             let doc = first.map { reads.contains($0) } ?? false
             // The paper that fits the job: a card for a contact tool, a poster for an event, a shelf for a deal…
             let job = chain.steps.first { [.businessCard, .calendarEvent, .priceCompare, .actionItems, .wifiQr, .returnBy].contains($0.block) }?.block
@@ -4436,9 +4459,14 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
     /// `from`: go on where the last run of this tool stopped, keeping what its finished steps made.
     private func go(_ input: ChainPayload, from: ChainRunner.Checkpoint? = nil) {
         if needsSignatureFirst({ go(input, from: from) }) { return }
+        // The first receipt into a sheet: pick one or make Expenses.xlsx, then the run goes on by itself.
+        if sheetFile != nil, chain.steps.last?.settings["list"].map({ $0 == RunningList.defaultName }) ?? true, !ExpenseSheet.chosen,
+           !Launch.uitest || Launch.args.contains("-askSheet") {
+            sheetFirst = { go(input, from: from) }; return
+        }
         markedWith = watermarkWords
         runTask?.cancel()   // one job at a time: a new one replaces the old, so what's shown is always what was picked
-        busy = true; result = nil; message = nil; report = nil; batch = []; outbox = nil; progressValue = 0; watchLine = nil
+        busy = true; result = nil; message = nil; report = nil; batch = []; outbox = nil; progressValue = 0; watchLine = nil; reviewKey = nil
         // The photo as it came in, for the before/after on the finish. A picture handed over in memory (shared, pasted)
         // is kept as a JPEG of the same pixels.
         // Decoding and re-encoding the photo happens off the main thread at the start of the run (5 Dec: three decodes and
@@ -4491,6 +4519,11 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                 // what was skipped and why, and what (if anything) couldn't finish.
                 report = multiStep ? rep : nil
                 lastStepInput = rep.finalInput
+                if case .review(let k)? = rep.stopper {
+                    // Not a stop: the receipt to fix and add, in place. No step log, no raw text read from the photo.
+                    reviewKey = k; report = nil; result = nil; message = nil   // nothing is sent or kept until it's added
+                    return
+                }
                 if case .text(let t)? = rep.finalInput { scamChecked = t } else { scamChecked = nil }
                 if let p = rep.result {
                     result = p
@@ -4591,6 +4624,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
             let tail = b.takes == .image ? " " + L("Try a clearer or closer photo.") : ""
             return LF("%1$@ works best with %2$@.", L(b.title), L(b.needs)) + tail
         case .failed(let b): return LF("%@ couldn't finish. Give it another go.", L(b.title))
+        case .review(let key): return DataGrab.heldWords(key)
         }
     }
 
@@ -4599,6 +4633,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
     static func bestEffortNote(_ f: ChainRunner.Failure) -> String {
         switch f {
         case .invalid(let s): return L(s)
+        case .review(let key): return DataGrab.heldWords(key)
         case .wrongInput, .nothingFound, .failed:
             // The step card above ("Here's how far it got") already explains why the last step
             // stopped — don't repeat that reason here, just introduce the result it still produced.

@@ -22,6 +22,9 @@ struct TenzyApp: App {
     @AppStorage(Localizer.key) private var language = ""
 
     init() {
+        // The Excel copy of the expense sheet (in the folder picked in Files) follows every change, whoever made it.
+        RunningList.didWrite = { ExpenseSheet.mirror($0) }
+        if Launch.uitest, Launch.args.contains("-askSheet") { RunningList.chosenExpenseSheet = nil }   // the first-time choice, tested
         if Launch.uitest { FreezeWatch.shared.start() }   // the "no freeze" gate: records the worst main-thread stall for the UI test to read
         Diagnostics.shared.start()
         CrashReports.start()                 // iPhone's own crash and freeze reports, kept on the phone (Settings › Help)
@@ -128,7 +131,7 @@ struct TenzyApp: App {
                 Task { await Launch.settled(); await RecordingSafety.rescue() }      // a recording Tenzy was closed in the middle of
                 FileLanding.runTestHooks()   // UI tests only: a file handed in the way each door does
                 if Launch.shownAt == nil { Launch.shownAt = Date() }
-                Task { await Launch.settled(); TenzyShortcuts.updateAppShortcutParameters() }   // Siri learns every tool name, in the chosen language
+                Task { await Launch.settled(); TenzyShortcuts.updateAppShortcutParameters(); _ = await Task.detached(priority: .utility) { ExpenseSheet.mirror(ExpenseSheet.file) }.value }   // Siri learns every tool name, in the chosen language
             }
             .onOpenURL { url in
                 // A file opened in Tenzy from the Share sheet / "Open in…" (Files, Downloads, Mail, Safari…):

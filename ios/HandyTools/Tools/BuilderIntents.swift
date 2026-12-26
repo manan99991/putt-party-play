@@ -59,6 +59,7 @@ enum ToolIntentSupport {
         case .wrongInput(let b): return LF("%1$@ needs %2$@.", L(b.title), L(b.takes.label))
         case .nothingFound(let b): return LF("%@ didn't find anything to work with.", L(b.title))
         case .failed(let b): return LF("%@ couldn't finish.", L(b.title))
+        case .review: return L("This receipt needs a quick look before it goes in your sheet. Open Tenzy to check it and add it.")
         }
     }
 
