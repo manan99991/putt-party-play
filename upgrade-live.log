@@ -1,26 +1,4 @@
-commit 6cf0cfe3bde48c650aa3643435b81de02659afb3 run 51924886233 (still running, 09:31:46)
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-ENTRY|fixit|image|good|PASS|0.265|
-ENTRY|fixit|image|damaged|PASS|0.117|
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-ENTRY|medreminder|image|good|PASS|0.568|
-ENTRY|medreminder|image|damaged|PASS|0.124|
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-ENTRY|qrwifi|image|good|PASS|0.089|
-ENTRY|qrwifi|image|damaged|PASS|0.091|
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-ENTRY|terms|image|good|PASS|0.193|
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+commit 6cf0cfe3bde48c650aa3643435b81de02659afb3 run 51924886233 (still running, 09:34:48)
 UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
 UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
 UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
@@ -1499,3 +1477,25 @@ Test Case '-[HandyToolsUITests.KeptWorkUITests testAPDFTurnedIntoPhotosIsThereAf
 Test Case '-[HandyToolsUITests.KeptWorkUITests testAPhotoFixedIsThereAfterBack]' started.
 Test Case '-[HandyToolsUITests.KeptWorkUITests testAPhotoFixedIsThereAfterBack]' passed (19.431 seconds).
 Test Case '-[HandyToolsUITests.KeptWorkUITests testAPhotoThatCouldntBeCheckedIsNeverCalledClean]' started.
+Test Case '-[HandyToolsUITests.KeptWorkUITests testAPhotoThatCouldntBeCheckedIsNeverCalledClean]' passed (13.274 seconds).
+Test Case '-[HandyToolsUITests.KeptWorkUITests testRedactBoxesAreStillThereAfterBack]' started.
+Test Case '-[HandyToolsUITests.KeptWorkUITests testRedactBoxesAreStillThereAfterBack]' passed (19.348 seconds).
+	 Executed 4 tests, with 0 failures (0 unexpected) in 71.657 (71.661) seconds
+Test Case '-[HandyToolsUITests.ManyReceiptsUITests testAlert]' started.
+Test Case '-[HandyToolsUITests.ManyReceiptsUITests testAlert]' passed (13.898 seconds).
+Test Case '-[HandyToolsUITests.ManyReceiptsUITests testDrop]' started.
+Test Case '-[HandyToolsUITests.ManyReceiptsUITests testDrop]' passed (15.564 seconds).
+Test Case '-[HandyToolsUITests.ManyReceiptsUITests testOpenIn]' started.
+Test Case '-[HandyToolsUITests.ManyReceiptsUITests testOpenIn]' passed (21.143 seconds).
+Test Case '-[HandyToolsUITests.ManyReceiptsUITests testPicturesOfTheJourney]' started.
+Test Case '-[HandyToolsUITests.ManyReceiptsUITests testPicturesOfTheJourney]' skipped (0.061 seconds).
+Test Case '-[HandyToolsUITests.ManyReceiptsUITests testShareSheet]' started.
+Test Case '-[HandyToolsUITests.ManyReceiptsUITests testShareSheet]' passed (19.111 seconds).
+	 Executed 5 tests, with 1 test skipped and 0 failures (0 unexpected) in 69.776 (69.781) seconds
+Test Case '-[HandyToolsUITests.MedFrequencyUITests testLinkFromAnotherPhoneAddsInOneTap]' started.
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/MedFrequencyUITests.swift:99: error: -[HandyToolsUITests.MedFrequencyUITests testLinkFromAnotherPhoneAddsInOneTap] : XCTAssertTrue failed - the link didn't open Add these medicines
+<unknown>:0: error: -[HandyToolsUITests.MedFrequencyUITests testLinkFromAnotherPhoneAddsInOneTap] : Failed to tap "offer-add" Button: No matches found for Elements matching predicate '"offer-add" IN identifiers' from input {(
+Test Case '-[HandyToolsUITests.MedFrequencyUITests testLinkFromAnotherPhoneAddsInOneTap]' failed (35.032 seconds).
+Test Case '-[HandyToolsUITests.MedFrequencyUITests testSendTheListOpensTheShareSheetAndQR]' started.
+Test Case '-[HandyToolsUITests.MedFrequencyUITests testSendTheListOpensTheShareSheetAndQR]' passed (23.604 seconds).
+Test Case '-[HandyToolsUITests.MedFrequencyUITests testSkyriziEveryThreeMonths]' started.
