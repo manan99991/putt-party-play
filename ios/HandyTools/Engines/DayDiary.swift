@@ -240,12 +240,13 @@ final class DiaryStore {
         let fileKey = folder.appendingPathComponent(".key")
         let found = Self.decide(keychain: keychainRead("datakey"), file: try? Data(contentsOf: fileKey), fileThere: fm.fileExists(atPath: fileKey.path))
         switch found {
-        case .use(let d): kept = SymmetricKey(data: d)
+        case .use(let d): kept = SymmetricKey(data: d); remember(d)
         case .wait: return nil
         case .make:
             let k = SymmetricKey(size: .bits256)
             let raw = k.withUnsafeBytes { Data($0) }
-            guard keychainSet("datakey", raw)
+            remember(raw)
+            guard keychainAdd("datakey", raw)
                     || (try? raw.write(to: fileKey, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])) != nil else { return nil }
             kept = k
         }
@@ -263,7 +264,63 @@ final class DiaryStore {
     }
 
     private func seal(_ d: Data) -> Data? { key().flatMap { k in try? AES.GCM.seal(d, using: k).combined } }
-    private func open(_ d: Data) -> Data? { key().flatMap { k in (try? AES.GCM.SealedBox(combined: d)).flatMap { try? AES.GCM.open($0, using: k) } } }
+    private func open(_ d: Data) -> Data? {
+        guard let box = try? AES.GCM.SealedBox(combined: d) else { return nil }
+        if let k = key(), let p = try? AES.GCM.open(box, using: k) { return p }
+        // 26 Dec: 1.2.69 could replace the key (a reminder answered before the first unlock), so days sealed with the
+        // earlier key looked gone. Every key this diary has ever used is kept and tried.
+        for raw in oldKeys() { if let p = try? AES.GCM.open(box, using: SymmetricKey(data: raw)) { return p } }
+        return nil
+    }
+
+    // MARK: every key ever used (never deleted)
+
+    private var keysFile: URL { folder.appendingPathComponent(".keys") }
+    func oldKeys() -> [Data] {
+        var out: [Data] = []
+        for blob in [keychainGet("datakeys"), try? Data(contentsOf: keysFile), try? Data(contentsOf: folder.appendingPathComponent(".key"))] {
+            guard let blob else { continue }
+            var i = 0
+            while i + 32 <= blob.count { let k = blob.subdata(in: i..<(i + 32)); if !out.contains(k) { out.append(k) }; i += 32 }
+        }
+        return out
+    }
+    private func remember(_ raw: Data) {
+        guard raw.count == 32 else { return }
+        var all = oldKeys()
+        if all.contains(raw) { return }
+        all.append(raw)
+        let blob = all.reduce(Data(), +)
+        keychainSet("datakeys", blob)
+        try? blob.write(to: keysFile, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+    }
+
+    /// Days that are on the phone but open with no key this diary has. Never deleted: kept in case the key comes back
+    /// (for example from an encrypted backup of the phone).
+    func lockedDays() -> [String] {
+        guard key() != nil else { return [] }
+        return allKeys().filter { k in (try? Data(contentsOf: url(k))).map { open($0) == nil } ?? false }.sorted()
+    }
+
+    /// At launch: a day sealed with an earlier key is sealed again with today's, after a copy of the file as it was is
+    /// kept in "Before" (never removed). Returns how many came back.
+    @discardableResult
+    func recoverOldDays() -> Int {
+        guard let k = key() else { return 0 }
+        let before = folder.appendingPathComponent("Before", isDirectory: true)
+        var back = 0
+        for name in allKeys() {
+            guard let raw = try? Data(contentsOf: url(name)), let box = try? AES.GCM.SealedBox(combined: raw),
+                  (try? AES.GCM.open(box, using: k)) == nil, let plain = open(raw),
+                  let sealed = try? AES.GCM.seal(plain, using: k).combined else { continue }
+            try? fm.createDirectory(at: before, withIntermediateDirectories: true)
+            let copy = before.appendingPathComponent(name + ".day")
+            if !fm.fileExists(atPath: copy.path) { try? raw.write(to: copy, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication]) }
+            guard fm.fileExists(atPath: copy.path) else { continue }
+            if (try? sealed.write(to: url(name), options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])) != nil { back += 1 }
+        }
+        return back
+    }
 
     // MARK: days
 
@@ -271,7 +328,11 @@ final class DiaryStore {
 
     func day(_ key: String) -> DayDiary.Day? {
         guard let raw = try? Data(contentsOf: url(key)), let plain = open(raw) else { return nil }
-        return try? JSONDecoder().decode(DayDiary.Day.self, from: plain)
+        guard var d = try? JSONDecoder().decode(DayDiary.Day.self, from: plain) else {
+            SafeList.putAside(plain, name: "DiaryDay-\(key)", in: folder.appendingPathComponent("Unreadable", isDirectory: true)); return nil
+        }
+        if d.key.isEmpty { d.key = key }
+        return d
     }
 
     func allKeys() -> Set<String> {
@@ -390,6 +451,13 @@ final class DiaryStore {
         return SecItemCopyMatching(q as CFDictionary, &out) == errSecSuccess ? out as? Data : nil
     }
 
+    /// Adds only: never deletes what's there (the diary key is never replaced).
+    private func keychainAdd(_ account: String, _ data: Data) -> Bool {
+        let q: [String: Any] = [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service, kSecAttrAccount as String: account,
+                                kSecValueData as String: data, kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlock]
+        return SecItemAdd(q as CFDictionary, nil) == errSecSuccess
+    }
+
     @discardableResult
     private func keychainSet(_ account: String, _ data: Data) -> Bool {
         let q: [String: Any] = [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service, kSecAttrAccount as String: account]
@@ -398,5 +466,34 @@ final class DiaryStore {
         add[kSecValueData as String] = data
         add[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlock   // moves with an encrypted backup to a new phone
         return SecItemAdd(add as CFDictionary, nil) == errSecSuccess
+    }
+}
+
+// 26 Dec: a day is read field by field. A field that's missing or of another shape gets its default, so a day saved by an
+// older or newer Tenzy is never dropped (owner rule: no saved thing is ever lost on an update).
+extension DayDiary.Note {
+    enum K: String, CodingKey { case id, at, mood, audio, seconds, transcript }
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: K.self)
+        self.init(id: (try? c.decodeIfPresent(UUID.self, forKey: .id)) ?? UUID(),
+                  at: (try? c.decodeIfPresent(Date.self, forKey: .at)) ?? Date(timeIntervalSince1970: 0),
+                  mood: (try? c.decodeIfPresent(DayDiary.Mood.self, forKey: .mood)) ?? .good,
+                  audio: (try? c.decodeIfPresent(String.self, forKey: .audio)) ?? nil,
+                  seconds: (try? c.decodeIfPresent(Double.self, forKey: .seconds)) ?? 0,
+                  transcript: (try? c.decodeIfPresent(String.self, forKey: .transcript)) ?? nil)
+    }
+}
+
+extension DayDiary.Day {
+    enum K: String, CodingKey { case key, mood, notes, updated, level, did }
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: K.self)
+        let notes = ((try? c.decodeIfPresent([SafeList.Maybe<DayDiary.Note>].self, forKey: .notes)) ?? nil)?.compactMap(\.value) ?? []
+        self.init(key: (try? c.decodeIfPresent(String.self, forKey: .key)) ?? "",
+                  mood: (try? c.decodeIfPresent(DayDiary.Mood.self, forKey: .mood)) ?? notes.last?.mood ?? .good,
+                  notes: notes,
+                  updated: (try? c.decodeIfPresent(Date.self, forKey: .updated)) ?? Date(timeIntervalSince1970: 0),
+                  level: (try? c.decodeIfPresent(Int.self, forKey: .level)) ?? nil,
+                  did: (try? c.decodeIfPresent([String].self, forKey: .did)) ?? nil)
     }
 }

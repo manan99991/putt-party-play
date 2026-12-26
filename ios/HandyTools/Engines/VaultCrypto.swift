@@ -5,7 +5,7 @@ import LocalAuthentication
 
 /// Real encryption for the Vault: every item is sealed with AES-GCM under a 256-bit key that lives
 /// only in this device's Keychain and can only be read after Face ID / Touch ID / passcode
-/// (`WhenPasscodeSetThisDeviceOnly` + biometry-gated access control). No passcode → no vault.
+/// (after first unlock, this device only, behind Face ID / passcode; see unlockKey). No passcode → no vault.
 /// Backups and other devices never see a usable key, so the files are noise anywhere else.
 enum VaultCrypto {
     static let service = "com.tenzy.vault.key"
@@ -51,29 +51,50 @@ enum VaultCrypto {
         // NOT pass kSecUseOperationPrompt, so iOS does not evaluate biometrics a second time.
         try await authenticate(ctx, reason: reason)
 
-        var q: [String: Any] = [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service, kSecAttrAccount as String: account,
+        // 26 Dec: the first key was kept "only while a passcode is set": turning the passcode off made iOS delete it, and
+        // every vault item with it. The same key bytes now live in a second item, kept after first unlock on this device
+        // only, still behind Face ID / passcode. The old item is never deleted (nothing needs re-sealing: same key).
+        switch read(account2, ctx) {
+        case .success(let k): return k
+        case .failure(let e): if case .keychain(let st) = e, st == errSecItemNotFound {} else { throw e }
+        }
+        switch read(account, ctx) {
+        case .success(let k):
+            _ = add(k.withUnsafeBytes { Data($0) }, ctx)        // best effort: the old item still works if this fails
+            return k
+        case .failure(let e):
+            guard case .keychain(let st) = e, st == errSecItemNotFound else { throw e }
+            let key = SymmetricKey(size: .bits256)
+            let st2 = add(key.withUnsafeBytes { Data($0) }, ctx)
+            guard st2 == errSecSuccess else { throw VaultError.keychain(st2) }
+            return key
+        }
+    }
+
+    static let account2 = "master-afu"
+    /// The access class for the vault key: survives the passcode being turned off; never leaves this phone.
+    static let keyAccessible = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
+
+    private static func read(_ acct: String, _ ctx: LAContext) -> Result<SymmetricKey, VaultError> {
+        let q: [String: Any] = [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service, kSecAttrAccount as String: acct,
                                 kSecReturnData as String: true, kSecUseAuthenticationContext as String: ctx]
         var out: CFTypeRef?
         let status = SecItemCopyMatching(q as CFDictionary, &out)
         switch status {
         case errSecSuccess:
-            guard let d = out as? Data, d.count == 32 else { throw VaultError.corrupt }
-            return SymmetricKey(data: d)
-        case errSecItemNotFound:
-            // first run: generate and store behind biometry (falls back to passcode)
-            let key = SymmetricKey(size: .bits256)
-            let data = key.withUnsafeBytes { Data($0) }
-            guard let ac = SecAccessControlCreateWithFlags(nil, kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly, [.userPresence], nil) else { throw VaultError.keychain(-1) }
-            q = [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service, kSecAttrAccount as String: account,
-                 kSecValueData as String: data, kSecAttrAccessControl as String: ac, kSecUseAuthenticationContext as String: ctx]
-            let add = SecItemAdd(q as CFDictionary, nil)
-            guard add == errSecSuccess else { throw VaultError.keychain(add) }
-            return key
-        case errSecUserCanceled, errSecAuthFailed:
-            throw VaultError.cancelled
-        default:
-            throw VaultError.keychain(status)
+            guard let d = out as? Data, d.count == 32 else { return .failure(.corrupt) }
+            return .success(SymmetricKey(data: d))
+        case errSecUserCanceled, errSecAuthFailed: return .failure(.cancelled)
+        default: return .failure(.keychain(status))
         }
+    }
+
+    /// Add-only: never deletes or replaces a key that's there.
+    private static func add(_ data: Data, _ ctx: LAContext) -> OSStatus {
+        guard let ac = SecAccessControlCreateWithFlags(nil, keyAccessible, [.userPresence], nil) else { return -1 }
+        let q: [String: Any] = [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service, kSecAttrAccount as String: account2,
+                                kSecValueData as String: data, kSecAttrAccessControl as String: ac, kSecUseAuthenticationContext as String: ctx]
+        return SecItemAdd(q as CFDictionary, nil)
     }
 
     // MARK: sealing

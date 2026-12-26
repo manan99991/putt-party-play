@@ -196,7 +196,7 @@ enum PhotoFinder {
         return dir.appendingPathComponent("photo-finder-v4.json")   // v4: readings that lost their text to a failed classifier are redone
     }
     static func loadCache() -> [String: Seen] {
-        (try? Data(contentsOf: cacheURL)).flatMap { try? JSONDecoder().decode([String: Seen].self, from: $0) } ?? [:]
+        (try? Data(contentsOf: cacheURL)).flatMap { try? SafeList.decodeMap([String: Seen].self, from: $0) } ?? [:]
     }
     static func saveCache(_ c: [String: Seen]) {
         if let d = try? JSONEncoder().encode(c) { try? d.write(to: cacheURL, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication]) }

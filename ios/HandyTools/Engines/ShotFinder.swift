@@ -11,7 +11,7 @@ enum ShotFinder {
     struct Seen: Codable { var m: Double; var s: Double?; var g: Data }
 
     private static var file: URL { FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("shot-looks.json") }
-    static func load() -> [String: Seen] { (try? Data(contentsOf: file)).flatMap { try? JSONDecoder().decode([String: Seen].self, from: $0) } ?? [:] }
+    static func load() -> [String: Seen] { (try? Data(contentsOf: file)).flatMap { try? SafeList.decodeMap([String: Seen].self, from: $0) } ?? [:] }
     static func save(_ c: [String: Seen]) {
         try? FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
         if let d = try? JSONEncoder().encode(c) { try? d.write(to: file, options: .atomic) }

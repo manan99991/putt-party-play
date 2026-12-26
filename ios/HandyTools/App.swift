@@ -92,6 +92,8 @@ struct TenzyApp: App {
                 }
                 // A button outside the app (Control Center, Lock Screen, a Shortcuts automation) asked for something.
                 if p == .active { OutsideActions.run() }
+                // Diary days sealed with an earlier key are sealed again with today's (a copy of each is kept first), off the main thread.
+                if p == .active, !Launch.uitest { Task.detached(priority: .userInitiated) { DataGuard.onLaunch(); DiaryStore.shared.recoverOldDays() } }
                 // The "Next up" widget gets what's coming up when Tenzy opens and as it's left, whatever was changed in between.
                 if p != .inactive, !Launch.uitest { Task(priority: .utility) { await NextUpFeed.refresh() } }
                 // Automatic parking: a drive that ended while Tenzy wasn't watching gets its spot now (29 Nov).

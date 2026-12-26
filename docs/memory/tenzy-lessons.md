@@ -4,6 +4,20 @@ description: Tenzy failures (iPhone and Android), their causes and the rule that
 ---
 # Tenzy lessons
 
+## RULE 0 (owner, 26 Dec): no saved thing is ever lost, on an app update or otherwise
+What failed: "My days" on 1.2.72 showed only 25 Dec; earlier days gone. 1.2.69's diary key could be replaced (a reminder answered before the phone's first unlock deleted the Keychain key and stored a new one), so days sealed with the old key no longer opened; and lists read all-or-nothing could come back empty and be saved over.
+The rule, for every store on both platforms:
+- Every store has a version and a tested migration path; a copy is kept before any migration or overwrite (Android: SafeStore.write keeps .prev1/.prev2; Room db copied per app version, last 3; iOS: SafeList puts the file aside before a tolerant read; diary keeps a Before/ copy before re-sealing).
+- A failed read never wipes or overwrites: keep the raw data and read item by item (iOS SafeList.decode / decodeMap; field-by-field decoders with defaults; Android per-field opt* reads).
+- A key is never replaced or deleted: add-only Keychain writes; every key ever used is kept ("datakeys" + .keys) and tried.
+- Data lives in Application Support / filesDir (backed up, never in Caches).
+- Android Room: exportSchema = true, schemas committed, no fallbackToDestructiveMigration; a version bump needs a Migration and a MigrationTestHelper test.
+- Upgrade tests seed exact data from earlier releases (DiaryUpgradeTests: 1.2.69 shapes and keys) and run in every build check; a red one blocks the ship.
+- Every new app version first copies every store (files, settings, databases) to Backups/<old version> (DataGuard, iOS and Android; last 2 kept), then runs each store's migration chain step by step; a failed step leaves the store and retries next launch.
+- A saved struct never gains a non-optional field without its own init(from:): .github/store-shapes/<release>.json snapshots every released shape and store-shapes.py fails the check otherwise. Snapshot each release: `python3 .github/tools/store-shapes.py snap <version> <commit>`.
+- No key iOS deletes with the passcode (no WhenPasscodeSet): the vault key now lives after-first-unlock, this device only, behind Face ID/passcode; the old item is kept.
+Enforced by .github/tools/lessons-check.sh (rule 0 block).
+
 Each line: what failed, why, the rule now (and the check that enforces it).
 
 ## iPhone

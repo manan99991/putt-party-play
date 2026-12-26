@@ -59,7 +59,7 @@ object PageWatcher {
                 .put("memory", JSONObject().apply { p.memory.last?.let { put("last", it) }; put("armed", p.memory.armed); p.memory.fired?.let { put("fired", it) } })
                 .apply { p.lastChecked?.let { put("checked", it) }; p.lastValue?.let { put("value", it) }; p.problem?.let { put("problem", it) }; p.etag?.let { put("etag", it) } })
         }
-        prefs(ctx).edit().putString("pages", com.handytools.app.tools.SavedList.keeping(prefs(ctx).getString("pages", null), a, this::one).toString()).apply()
+        com.handytools.app.data.SafeStore.putPrefs(prefs(ctx), "pages", com.handytools.app.tools.SavedList.keeping(prefs(ctx).getString("pages", null), a, this::one).toString())
         schedule(ctx, pages.isNotEmpty())
     }
 

@@ -226,8 +226,7 @@ object SafetyEngine {
 
     fun loadHistory(ctx: Context): List<HistoryItem> = try {
         val arr = JSONArray(prefs(ctx).getString("items", "[]") ?: "[]")
-        (0 until arr.length()).map { i ->
-            val o = arr.getJSONObject(i)
+        com.handytools.app.data.SafeStore.each(arr) { o ->
             HistoryItem(
                 runCatching { Kind.valueOf(o.getString("kind")) }.getOrDefault(Kind.MESSAGE),
                 o.getString("input"),
@@ -246,7 +245,7 @@ object SafetyEngine {
                 put("kind", h.kind.name); put("input", h.input.take(400)); put("verdict", h.verdict.name); put("score", h.score); put("time", h.timeMs)
             })
         }
-        prefs(ctx).edit().putString("items", arr.toString()).apply()
+        com.handytools.app.data.SafeStore.putPrefs(prefs(ctx), "items", arr.toString())
         return list
     }
 

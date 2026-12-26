@@ -372,8 +372,7 @@ data class Chain(val id: String, val name: String, val steps: List<Step>, val fi
 
         fun fromJson(o: JSONObject): Chain? = try {
             val arr = o.getJSONArray("steps")
-            val steps = (0 until arr.length()).map { i ->
-                val s = arr.getJSONObject(i)
+            val steps = com.handytools.app.data.SafeStore.each(arr) { s ->
                 val b = Block.byId(s.getString("block")) ?: return null   // a block this phone doesn't have
                 val st = s.optJSONObject("settings")
                 val map = HashMap<String, String>()

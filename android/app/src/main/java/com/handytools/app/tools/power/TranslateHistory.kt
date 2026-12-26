@@ -17,7 +17,7 @@ object TranslateHistory {
 
     fun file(ctx: Context) = File(ctx.filesDir, "translations-kept.json")
     fun all(ctx: Context): List<Item> = runCatching { JSONArray(file(ctx).readText()).let { a -> (0 until a.length()).mapNotNull { a.optJSONObject(it)?.let(Item::of) } } }.getOrDefault(emptyList())
-    private fun save(ctx: Context, list: List<Item>) { file(ctx).writeText(JSONArray().apply { list.forEach { put(it.json()) } }.toString()); changed.value++ }
+    private fun save(ctx: Context, list: List<Item>) { runCatching { com.handytools.app.data.SafeStore.write(file(ctx), JSONArray().apply { list.forEach { put(it.json()) } }.toString()) }; changed.value++ }
 
     /** The same again moves to the top with its star; past [most] the oldest without a star goes. Pure. */
     fun added(list: List<Item>, i: Item, most: Int = MOST): List<Item> {
