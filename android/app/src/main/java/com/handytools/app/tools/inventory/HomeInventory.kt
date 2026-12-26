@@ -1,5 +1,6 @@
 package com.handytools.app.tools.inventory
 
+import com.handytools.app.tools.SavedList
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -40,19 +41,21 @@ object HomeInventory {
         return rooms to items.sumOf { it.value ?: 0.0 }
     }
 
+    /** The list as rows for a spreadsheet, which is what most insurers' claim forms ask for. */
+    fun rows(items: List<Item>, tr: (String) -> String): List<List<String>> = listOf(listOf("Room", "Item", "Value", "Serial", "Added").map(tr)) +
+        items.sortedWith(compareBy<Item> { it.room }.thenBy { it.name }).map { i -> listOf(tr(i.room), i.name,
+            i.value?.let { if (it == Math.rint(it)) it.toLong().toString() else String.format(java.util.Locale.US, "%.2f", it) } ?: "", i.serial,
+            java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(Date(i.added))) }
+
     fun money(v: Double): String = NumberFormat.getCurrencyInstance().apply { maximumFractionDigits = 2 }.format(v)
 
     fun folder(ctx: Context) = File(ctx.filesDir, "inventory").apply { mkdirs() }
     private fun list(ctx: Context) = File(folder(ctx), "items.json")
 
-    fun load(ctx: Context): List<Item> = runCatching {
-        val a = JSONArray(list(ctx).readText())
-        (0 until a.length()).map { k ->
-            val o = a.getJSONObject(k)
+    fun load(ctx: Context): List<Item> = SavedList.read(list(ctx), this::one)
+    private fun one(o: JSONObject) =
             Item(o.getString("id"), o.getString("room"), o.getString("name"), if (o.has("value")) o.getDouble("value") else null,
                 o.getString("photo"), o.optString("serial"), o.optLong("added"))
-        }
-    }.getOrDefault(emptyList())
 
     fun save(ctx: Context, items: List<Item>) {
         val a = JSONArray()
@@ -60,7 +63,7 @@ object HomeInventory {
             put("id", i.id); put("room", i.room); put("name", i.name); i.value?.let { put("value", it) }
             put("photo", i.photo); put("serial", i.serial); put("added", i.added)
         }) }
-        runCatching { list(ctx).writeText(a.toString()) }
+        SavedList.write(list(ctx), a, this::one)
     }
 
     fun store(ctx: Context, bmp: Bitmap): String? = runCatching {
@@ -73,7 +76,11 @@ object HomeInventory {
 
     fun image(ctx: Context, name: String): Bitmap? = runCatching { BitmapFactory.decodeFile(File(folder(ctx), name).path) }.getOrNull()
 
-    fun deletePhoto(ctx: Context, name: String) { runCatching { File(folder(ctx), name).delete() } }
+    /** Off the list and into Recently deleted with its photo, where it stays 30 days. */
+    fun remove(ctx: Context, i: Item) {
+        com.handytools.app.tools.bin.AppBin.keep(ctx, "item", i.name, list(ctx), "id", i.id, listOf(File(folder(ctx), i.photo)))
+        save(ctx, load(ctx).filter { it.id != i.id })
+    }
 
     /** The insurance PDF: a summary page, then every item with its photo, three to a page. `tr` translates fixed words. */
     fun pdf(ctx: Context, items: List<Item>, out: File, tr: (String) -> String) {
@@ -111,7 +118,7 @@ object HomeInventory {
             text(tr("Added") + " " + DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(i.added)), 284f, top + 92f, 11f, grey = true, c = c)
         }
         doc.finishPage(page)
-        out.outputStream().use { doc.writeTo(it) }
+        out.outputStream().use { doc.writeTo(it) }; com.handytools.app.tools.fitit.PdfShrink.light(out)
         doc.close()
     }
 }

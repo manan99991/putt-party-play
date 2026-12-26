@@ -45,7 +45,6 @@ import kotlin.math.sin
 object FindPhoneSettings {
     private const val P = "findphone"
     fun prefs(ctx: Context) = ctx.getSharedPreferences(P, 0)
-    fun claps(ctx: Context) = prefs(ctx).getBoolean("claps", true)
     fun whistle(ctx: Context) = prefs(ctx).getBoolean("whistle", true)
     fun sensitivity(ctx: Context) = prefs(ctx).getFloat("sens", 1f).toDouble()
     fun hours(ctx: Context) = prefs(ctx).getInt("hours", 8)
@@ -56,7 +55,7 @@ object FindPhoneSettings {
 
 /**
  * Find My Phone's listener (twin of iOS FindPhone). A foreground service of type microphone, so it keeps hearing with
- * the screen locked; the ongoing notification says it's listening and has a Turn off button. On a clap pattern or a
+ * the screen locked; the ongoing notification says it's listening and has a Turn off button. On a
  * whistle it rings on the alarm stream (heard on silent), buzzes and strobes the light until "Found it". Phone Guard
  * rings if the phone is picked up or unplugged, and only the screen lock (PIN, pattern or fingerprint) stops it.
  * Everything is heard on the phone; nothing is recorded or kept.
@@ -69,7 +68,7 @@ class FindPhoneService : Service() {
         private val _mode = MutableStateFlow(Mode.OFF)
         val mode: StateFlow<Mode> = _mode
         private val _reason = MutableStateFlow<String?>(null)
-        /** "claps", "whistle", "moved" or "unplugged". */
+        /** "whistle", "moved" or "unplugged". */
         val reason: StateFlow<String?> = _reason
         private val _until = MutableStateFlow<Long?>(null)
         val until: StateFlow<Long?> = _until
@@ -155,8 +154,8 @@ class FindPhoneService : Service() {
         val off = PendingIntent.getService(this, 7302, Intent(this, FindPhoneService::class.java).setAction(ACTION_STOP), PendingIntent.FLAG_IMMUTABLE)
         val n = NotificationCompat.Builder(this, HandyApp.CH_TOOLS)
             .setSmallIcon(R.drawable.ic_notif)
-            .setContentTitle(I18n.t("Find My Phone is listening"))
-            .setContentText(I18n.t("Clap 3 times or whistle and your phone rings."))
+            .setContentTitle(I18n.t(if (FindPhoneSettings.whistle(this)) "Find My Phone is listening" else "Find My Phone is on"))
+            .setContentText(I18n.t(if (FindPhoneSettings.whistle(this)) "Whistle and your phone rings." else "Phone Guard is on."))
             .setOngoing(true).setContentIntent(open)
             .addAction(0, I18n.t("Turn off"), off)
             .build()
@@ -167,6 +166,7 @@ class FindPhoneService : Service() {
     @SuppressLint("MissingPermission")
     private fun startListening() {
         stopListening()
+        if (!FindPhoneSettings.whistle(this)) return      // only guarding: the movement and charger sensors do it, so the microphone stays off
         val rate = 44_100
         val minBuf = AudioRecord.getMinBufferSize(rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_FLOAT)
         if (minBuf <= 0) { stopAll(); return }
@@ -175,8 +175,7 @@ class FindPhoneService : Service() {
         }.getOrNull()
         if (rec == null || rec.state != AudioRecord.STATE_INITIALIZED) { rec?.release(); stopAll(); return }
         val sens = FindPhoneSettings.sensitivity(this)
-        val claps = if (FindPhoneSettings.claps(this)) PhoneFinder.Claps(rate.toDouble(), sensitivity = sens) else null
-        val whistle = if (FindPhoneSettings.whistle(this)) PhoneFinder.Whistle(rate.toDouble(), sens) else null
+        val whistle = PhoneFinder.Whistle(rate.toDouble(), sens)
         record = rec
         paused = false
         rec.startRecording()
@@ -187,11 +186,9 @@ class FindPhoneService : Service() {
                 if (n <= 0) { if (n < 0) break else continue }
                 if (paused) continue
                 val x = if (n == buf.size) buf.copyOf() else buf.copyOf(n)
-                val byClap = claps?.feed(x) ?: false
-                val byWhistle = whistle?.feed(x) ?: false
-                if (byClap || byWhistle) {
+                if (whistle.feed(x)) {
                     paused = true
-                    main.post { heard(if (byClap) "claps" else "whistle") }
+                    main.post { heard("whistle") }
                 }
             }
         }.apply { isDaemon = true; name = "findphone-ear"; start() }
@@ -221,7 +218,6 @@ class FindPhoneService : Service() {
         val body = when (how) {
             "moved" -> I18n.t("Someone picked up your phone.")
             "unplugged" -> I18n.t("Someone unplugged your phone.")
-            "claps" -> I18n.t("Tenzy heard you clap.") + " " + I18n.t("Tap to stop the ringing.")
             else -> I18n.t("Tenzy heard you whistle.") + " " + I18n.t("Tap to stop the ringing.")
         }
         val b = NotificationCompat.Builder(this, HandyApp.CH_ALARM)

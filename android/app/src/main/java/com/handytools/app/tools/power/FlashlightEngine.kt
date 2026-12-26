@@ -72,16 +72,16 @@ internal object FlMorse {
 
     /** "SOS" -> "... --- ...". Unknown characters are skipped. */
     fun encode(msg: String): String =
-        msg.uppercase().map { TABLE[it] ?: "" }.filter { it.isNotEmpty() }.joinToString(" ")
+        java.text.Normalizer.normalize(msg, java.text.Normalizer.Form.NFD).uppercase().map { TABLE[it] ?: "" }.filter { it.isNotEmpty() }.joinToString(" ")
 
-    /** (on, millis) steps for a code string. Dot 200, dash 600, gap 200, letter gap 400, word gap 800. */
+    /** (on, millis) steps for a code string. Dot 200, dash 600, gap 200, letter gap 600, word gap 1400: three and seven dots, as Morse is read (each part is what's still missing after the gap before it). É is sent as E. */
     fun sequence(code: String): List<Pair<Boolean, Long>> {
         val seq = ArrayList<Pair<Boolean, Long>>()
         for (ch in code) when (ch) {
             '.' -> { seq.add(true to 200L); seq.add(false to 200L) }
             '-' -> { seq.add(true to 600L); seq.add(false to 200L) }
             ' ' -> seq.add(false to 400L)
-            '/' -> seq.add(false to 800L)
+            '/' -> seq.add(false to 400L)
         }
         return seq
     }

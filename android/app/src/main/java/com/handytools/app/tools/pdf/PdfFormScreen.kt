@@ -73,7 +73,7 @@ object MyDetailsStore {
 /**
  * Fill a Form (the iPhone's Fill a Form): every field of a PDF form as a simple row — text, checkboxes, choices — plus
  * "Fill from My details" for the name, address, email, phone and dates forms always ask. The answers go into the
- * form's own fields, so it stays a working form. A flat PDF with no fields is sent to Sign to type on it.
+ * form's own fields, so it stays a working form. A flat or scanned form has its printed blanks found, and the answers typed on them.
  */
 @Composable
 fun PdfFormScreen() {
@@ -92,6 +92,9 @@ fun PdfFormScreen() {
     var result by remember { mutableStateOf<File?>(null) }
     var preview by remember { mutableStateOf<Bitmap?>(null) }
     var filled by remember { mutableStateOf(0) }
+    // The printed blanks of a form that has no fields, found by reading its pages.
+    var blanks by remember { mutableStateOf<List<FormBlanks.Blank>>(emptyList()) }
+    var looking by remember { mutableStateOf(false) }
     val today = remember { DateFormat.getDateInstance(DateFormat.SHORT).format(Date()) }
 
     fun fillFromMe(): Int {
@@ -102,13 +105,14 @@ fun PdfFormScreen() {
         return n
     }
 
-    PowerToolPage("pdfform") {
+    PowerToolPage("pdfform", compactHeader = src != null) {
+        com.handytools.app.tools.AskBeforeLeaving(result == null && src != null && values.values.any { it.isNotBlank() })
         val r = result; val s = src
         when {
             r != null -> {
                 Text(I18n.t("Filled") + " — " + countLine(filled, "1 answer", "answers"), fontSize = 13.sp, color = Color(0xFF22C55E))
                 Spacer(Modifier.height(8.dp))
-                ResultCard(r, "application/pdf", preview, I18n.t("It's still a working form — you or anyone can change the answers later.")) { result = null; preview = null }
+                ResultCard(r, "application/pdf", preview, I18n.t(if (blanks.isEmpty()) "It's still a working form — you or anyone can change the answers later." else "The answers are typed onto the page. Check each one is on its line, then sign it with Sign if it needs that.")) { result = null; preview = null; src = null; blanks = emptyList(); looking = false; fields = emptyList(); values.clear() }
                 HTextButton(I18n.t("Keep editing")) { result = null; preview = null }
             }
             s == null -> {
@@ -118,13 +122,23 @@ fun PdfFormScreen() {
                         if (f == null) { note = I18n.t("Couldn't open that PDF."); return@launch }
                         val list = withContext(Dispatchers.IO) { runCatching { PdfMarkup.fields(ctx, f) } }
                         if (list.exceptionOrNull() is PdfMarkup.Locked) { note = I18n.t("That PDF is password-locked — take the lock off with Lock a PDF first."); return@launch }
-                        fields = list.getOrDefault(emptyList()); values.clear()
-                        first = withContext(Dispatchers.IO) { PdfCore.render(f, 0, 900) }
+                        fields = list.getOrDefault(emptyList()); values.clear(); blanks = emptyList(); looking = fields.isEmpty()
+                        first = withContext(Dispatchers.IO) { PdfCore.render(PdfMarkup.drawn(ctx, f), 0, 900) }
                         name = PdfCore.name(ctx, uri); src = f; note = null
+                        if (looking) {
+                            val found = withContext(Dispatchers.Default) { runCatching { FormBlanks.read(f) }.getOrDefault(emptyList()) }
+                            if (src === f) { blanks = found; fields = found.mapIndexed { i, b -> FormField("blank-$i", b.page, b.label, FormField.Kind.TEXT, "") } }
+                            looking = false
+                        }
                     }
                 }
-                note?.let { Text(it, fontSize = 13.sp, color = Color(0xFFE53935), modifier = Modifier.padding(top = 8.dp)) }
+                note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = com.handytools.app.ui.HandyColors.Danger, modifier = Modifier.padding(top = 8.dp)) }
                 ExampleCard("Every box of the form as a simple row — your name, address and today's date filled in one tap.") { FormExample() }
+            }
+            looking -> {
+                first?.let { PageImage(it, 260) }
+                Spacer(Modifier.height(8.dp))
+                WorkProgress("Looking for the blanks to fill…")
             }
             fields.isEmpty() -> {
                 first?.let { PageImage(it, 260) }
@@ -133,11 +147,12 @@ fun PdfFormScreen() {
                 Text(I18n.t("You can still fill it: open Sign a PDF and type anywhere on the page, then add your signature."), fontSize = 13.sp, color = Handy.palette.textSecondary)
                 Spacer(Modifier.height(10.dp))
                 HPrimaryButton("Type on it with Sign a PDF") { openTool?.invoke("pdfsign") }
-                HTextButton(I18n.t("Choose a different PDF")) { src = null; fields = emptyList() }
+                HTextButton(I18n.t("Choose a different PDF")) { src = null; blanks = emptyList(); looking = false; fields = emptyList() }
             }
             else -> {
                 first?.let { PageImage(it, 200) }
                 Text("${fields.size} " + I18n.t(if (fields.size == 1) "field" else "fields"), fontSize = 12.sp, color = Handy.palette.textSecondary)
+                if (blanks.isNotEmpty()) Text(I18n.t("This form has no real boxes, so Tenzy found its printed blanks. Your answers are typed onto the page."), fontSize = 12.sp, color = Handy.palette.textSecondary)
                 Spacer(Modifier.height(8.dp))
                 HCard(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(12.dp)) {
@@ -168,7 +183,7 @@ fun PdfFormScreen() {
                         }
                     }
                 }
-                note?.let { Text(it, fontSize = 13.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(vertical = 6.dp)) }
+                note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(vertical = 6.dp)) }
                 val multiPage = fields.any { it.page > 0 }
                 fields.forEach { f -> FieldRow(f, values[f.id] ?: f.value, multiPage) { values[f.id] = it } }
                 Spacer(Modifier.height(12.dp))
@@ -176,19 +191,20 @@ fun PdfFormScreen() {
                 HPrimaryButton(if (working) "Working…" else "Fill & preview", enabled = !working, modifier = Modifier.testTag("form-go")) {
                     working = true
                     val vals = values.toMap()
+                    val flat = blanks; val answers = fields.map { vals[it.id].orEmpty() }
                     val firstPage = fields.firstOrNull { vals[it.id] != null }?.page ?: 0
                     scope.launch {
                         val out = PdfCore.out(ctx, safeBase(name, "Form") + " (filled).pdf")
-                        val ok = withContext(Dispatchers.IO) { PdfMarkup.fill(ctx, s, out, vals) }
+                        val ok = withContext(Dispatchers.IO) { if (flat.isEmpty()) PdfMarkup.fill(ctx, s, out, vals) else FormBlanks.type(ctx, s, out, flat, answers) }
                         // Check the REAL output by reopening it: how many answers it now holds, and the page it shows.
-                        val back = if (ok) withContext(Dispatchers.IO) { runCatching { PdfMarkup.fields(ctx, out) }.getOrDefault(emptyList()) } else emptyList()
-                        preview = if (ok) withContext(Dispatchers.IO) { PdfCore.render(out, firstPage, 900) } else null
+                        val back = if (ok && flat.isEmpty()) withContext(Dispatchers.IO) { runCatching { PdfMarkup.fields(ctx, out) }.getOrDefault(emptyList()) } else emptyList()
+                        preview = if (ok) withContext(Dispatchers.IO) { PdfCore.render(PdfMarkup.drawn(ctx, out), firstPage, 900) } else null
                         working = false
                         if (!ok || preview == null) { note = I18n.t("Couldn't save the form — try again."); return@launch }
-                        filled = back.count { it.value.isNotEmpty() }; result = out
+                        filled = if (flat.isEmpty()) back.count { it.value.isNotEmpty() } else answers.count { it.isNotBlank() }; result = out
                     }
                 }
-                HTextButton(I18n.t("Choose a different PDF")) { src = null; fields = emptyList(); values.clear() }
+                HTextButton(I18n.t("Choose a different PDF")) { src = null; blanks = emptyList(); looking = false; fields = emptyList(); values.clear() }
             }
         }
     }
@@ -210,16 +226,16 @@ private fun FieldRow(f: FormField, value: String, multiPage: Boolean, onChange: 
     val label = f.name + if (multiPage) " · " + I18n.t("page") + " ${f.page + 1}" else ""
     Column(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
         when (f.kind) {
-            FormField.Kind.TEXT -> OutlinedTextField(value, onChange, label = { Text(label) }, singleLine = !f.multiline,
-                minLines = if (f.multiline) 2 else 1, modifier = Modifier.fillMaxWidth())
+            FormField.Kind.TEXT -> OutlinedTextField(value, onChange, label = { Text(com.handytools.app.I18n.t(label)) }, singleLine = !f.multiline,
+                minLines = if (f.multiline) 2 else 1, modifier = Modifier.fillMaxWidth().testTag("form-" + f.id))
             FormField.Kind.CHECKBOX -> Row(Modifier.fillMaxWidth().clickable { onChange(if (value.isEmpty()) "1" else "") }, verticalAlignment = Alignment.CenterVertically) {
                 Checkbox(value.isNotEmpty(), { onChange(if (it) "1" else "") })
-                Text(label, color = MaterialTheme.colorScheme.onBackground)
+                Text(com.handytools.app.I18n.t(label), color = MaterialTheme.colorScheme.onBackground)
             }
-            FormField.Kind.CHOICE -> if (f.options.isEmpty()) OutlinedTextField(value, onChange, label = { Text(label) }, singleLine = true, modifier = Modifier.fillMaxWidth())
+            FormField.Kind.CHOICE -> if (f.options.isEmpty()) OutlinedTextField(value, onChange, label = { Text(com.handytools.app.I18n.t(label)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
             else {
                 var open by remember { mutableStateOf(false) }
-                Text(label, fontSize = 12.sp, color = Handy.palette.textSecondary)
+                Text(com.handytools.app.I18n.t(label), fontSize = 12.sp, color = Handy.palette.textSecondary)
                 Column {
                     HSecondaryButton(value.ifEmpty { I18n.t("Choose…") }) { open = true }
                     DropdownMenu(open, { open = false }) {

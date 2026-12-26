@@ -1,12 +1,14 @@
 package com.handytools.app.tools.untangle
 
+import androidx.compose.material.icons.outlined.DragHandle
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
+import androidx.compose.ui.input.pointer.pointerInput
 import android.Manifest
 import android.app.AlarmManager
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
-import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
@@ -103,6 +105,8 @@ object UntangleSession {
     var startIn by mutableStateOf(0)
     var nudges by mutableStateOf(false)
     var note by mutableStateOf<String?>(null)
+    /** What was typed reads as a worry, a decision or a question: offered to Think it through instead of a plan. */
+    var think by mutableStateOf<String?>(null)
 }
 
 /** A notification as each step starts ("Time for: Shower"), rebuilt whenever the plan re-times (the iPhone's UntangleCheckIns). */
@@ -152,7 +156,7 @@ class UntangleReceiver : BroadcastReceiver() {
 private suspend fun readText(ctx: Context, uri: Uri): String {
     val bmp = withContext(Dispatchers.IO) { SafeBitmap.decode(ctx, uri, 2600) } ?: return ""
     val r = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
-    return try { r.process(InputImage.fromBitmap(bmp, 0)).await().textBlocks.joinToString("\n") { it.text } } catch (_: Throwable) { "" } finally { r.close() }
+    return try { com.handytools.app.tools.ReadingOrder.of(r.process(InputImage.fromBitmap(bmp, 0)).await()) } catch (_: Throwable) { "" } finally { r.close() }
 }
 
 /**
@@ -174,16 +178,25 @@ fun UntangleScreen() {
     var card by remember { mutableStateOf<Bitmap?>(null) }
     var tick by remember { mutableStateOf(LocalDateTime.now()) }
     LaunchedEffect(Unit) { while (true) { delay(30_000); tick = LocalDateTime.now() } }
+    // Today's plan and what was typed are there again after the app has been closed.
+    val kept = remember { ctx.getSharedPreferences("untangle", 0) }
+    LaunchedEffect(Unit) { if (s.plan == null && s.input.isEmpty()) PlanKept.read(kept.getString("day", "").orEmpty()).let { (words, plan) -> s.input = words; s.plan = plan } }
+    LaunchedEffect(s.input, s.plan) { delay(400); kept.edit().putString("day", PlanKept.write(s.input, s.plan)).apply() }
     LaunchedEffect(Unit) { if (s.plan == null && DayPlan.isLate(LocalDateTime.now())) s.startIn = DayPlan.TOMORROW }
 
     val voice = remember { AskDictation(ctx) { words -> s.input = words } }
+    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { voice.stop() } }
     val mic = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok -> if (ok) voice.start() else error = t("Microphone access is off. Turn it on in Settings › Apps › Tenzy.") }
     val notifAsk = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok -> notifOff = !ok }
 
-    fun build() {
+    fun build(anyway: Boolean = false) {
         error = null
         val text = s.input.trim()
         if (text.isEmpty()) return
+        // "life, overwhelming, money, debts" is not six 20-minute tasks (the iPhone's rule): a worry, a decision, a
+        // question or a message goes to Think it through, which answers it.
+        s.think = null
+        if (!anyway && ThinkKind.forThinking(ThinkKind.kind(text) { com.handytools.app.tools.builder.ThinkingPlaces.isPlaces(it) })) { s.plan = null; s.think = text; return }
         val start = DayPlan.startDate(s.startIn, LocalDateTime.now())
         var p = DayPlan.make(text, s.detail, s.energy, start)
         if (p.steps.isEmpty()) { error = t("Tell me at least one thing you need to do — even a small one."); return }
@@ -211,27 +224,44 @@ fun UntangleScreen() {
             else s.input = if (s.input.isEmpty()) text else s.input + "\n" + text
         }
     }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { u -> if (u != null) readShot(u) }
+    val picker = com.handytools.app.tools.rememberLinePhotos(busy = { reading }) { u -> if (u != null) readShot(u) }
 
     PowerToolPage("untangle", compactHeader = s.plan != null) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             // ---- What's on your plate
             OutlinedTextField(s.input, { s.input = it }, Modifier.fillMaxWidth().heightIn(min = if (s.plan == null) 130.dp else 70.dp).testTag("untangle-input"),
-                placeholder = { Text(t("Everything you need to do today, and how you feel — e.g. \"Shower, groceries, office work, not feeling well\""), fontSize = 13.sp) })
+                placeholder = { Text(t(if (com.handytools.app.tools.health.HealthTools.ON) "Everything you need to do today, and how you feel — e.g. \"Shower, groceries, office work, not feeling well\"" else "Everything you need to do today, in any order — e.g. \"Shower, groceries, office work, tired today\""), fontSize = 13.sp) })
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 if (voice.available) HChip(if (voice.running) "Stop" else "Talk", voice.running) {
                     if (voice.running) voice.stop() else mic.launch(Manifest.permission.RECORD_AUDIO)
                 }
                 HChip("Screenshot", false) { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
                 HChip("Paste", false) {
-                    val clip = ctx.getSystemService(ClipboardManager::class.java)?.primaryClip?.getItemAt(0)?.coerceToText(ctx)?.toString().orEmpty()
-                    if (clip.isNotBlank()) s.input = if (s.input.isEmpty()) clip else s.input + "\n" + clip
+                    error = null
+                    scope.launch {
+                        when (val clip = com.handytools.app.tools.Pasted.words(ctx)) {
+                            null -> error = t(com.handytools.app.tools.Pasted.EMPTY)
+                            "" -> error = t(com.handytools.app.tools.Pasted.NO_WORDS)
+                            else -> s.input = if (s.input.isEmpty()) clip else s.input + "\n" + clip
+                        }
+                    }
                 }
                 if (s.input.isNotEmpty()) HChip("Clear", false) { s.input = ""; s.plan = null; UntangleCheckIns.cancelAll(ctx); s.nudges = false }
             }
             if (voice.running) Text(t("Listening… say everything you need to do, and how you feel."), fontSize = 12.sp, color = HandyColors.Accent)
             if (reading) WorkProgress("Reading your screenshot…")
-            error?.let { Text(it, fontSize = 13.sp, color = MaterialTheme.colorScheme.error) }
+            error?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = MaterialTheme.colorScheme.error) }
+            s.think?.let { words ->
+                val openTool = com.handytools.app.LocalOpenTool.current
+                HCard(Modifier.fillMaxWidth().testTag("untangle-think")) {
+                    Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(t("This reads like a worry, a decision or a question, not a to-do list."), fontWeight = FontWeight.SemiBold)
+                        Text(t("Think it through answers it with you: options, what matters, a next step."), fontSize = 12.sp, color = Handy.palette.textSecondary)
+                        HPrimaryButton(t("Think it through"), Modifier.fillMaxWidth().testTag("untangle-think-go")) { ThinkSeed.text = words; openTool?.invoke("thinking") }
+                        TextButton({ build(anyway = true) }, Modifier.testTag("untangle-plan-anyway")) { Text(t("Plan it as a to-do list anyway"), color = HandyColors.Accent) }
+                    }
+                }
+            }
             if (s.plan == null) HPrimaryButton("Make my plan", Modifier.testTag("untangle-make"), enabled = s.input.isNotBlank()) { voice.stop(); build() }
             else HSecondaryButton("Re-plan", Modifier.testTag("untangle-replan"), enabled = s.input.isNotBlank()) { voice.stop(); build() }
 
@@ -259,7 +289,7 @@ fun UntangleScreen() {
                 DayPlan.Detail.entries.forEach { d -> HChip(d.title, s.detail == d) { s.detail = d; build() } }
             }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                HChip("Read my mood", s.energy == null) { s.energy = null; build() }
+                HChip(if (com.handytools.app.tools.health.HealthTools.ON) "Read my mood" else "From my words", s.energy == null) { s.energy = null; build() }
                 DayPlan.Energy.entries.forEach { e -> HChip(e.title, s.energy == e) { s.energy = e; build() } }
             }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -268,18 +298,39 @@ fun UntangleScreen() {
                     HChip(when (m) { DayPlan.TOMORROW -> "Tomorrow, 8 AM"; 0 -> "Start now"; else -> t("Start in") + " " + DayPlan.duration(m) }, s.startIn == m) { s.startIn = m; build() }
                 }
             }
-            p.careNote?.let { c ->
+            if (com.handytools.app.tools.health.HealthTools.ON) p.careNote?.let { c ->
                 HCard(Modifier.fillMaxWidth()) { Text("🩺 " + t(c), Modifier.padding(12.dp), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurface) }
             }
             // ---- Steps
             val current = p.remaining.firstOrNull()?.id
-            p.steps.forEach { st ->
+            p.steps.forEach { st -> androidx.compose.runtime.key(st.id) {
+                var dragged by remember { mutableStateOf(0f) }
+                val rowPx = with(androidx.compose.ui.platform.LocalDensity.current) { 64.dp.toPx() }
+                DayPlan.free(st, p)?.let { m -> Text(I18n.f("Free: %@", DayPlan.cardDuration(m)), fontSize = 12.sp, color = HandyColors.Accent, modifier = Modifier.testTag("untangle-free")) }
+                if (!st.isRest && (st.status == DayPlan.Status.TODO || st.status == DayPlan.Status.DOING)) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    TextButton({ update { DayPlan.setLength(it, st.id, DayPlan.nudge(st.minutes, false)) } }, enabled = st.minutes > 5, modifier = Modifier.testTag("untangle-less")) { Text("−", color = HandyColors.Accent) }
+                    Text(DayPlan.cardDuration(st.minutes), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurface)
+                    TextButton({ update { DayPlan.setLength(it, st.id, DayPlan.nudge(st.minutes, true)) } }, enabled = st.minutes < 720, modifier = Modifier.testTag("untangle-more")) { Text("+", color = HandyColors.Accent) }
+                    if (st.fixedAt == null) {
+                        TextButton({ update { DayPlan.move(it, st.id, true, LocalDateTime.now()) } }) { Text("↑", color = Handy.palette.textSecondary) }
+                        TextButton({ update { DayPlan.move(it, st.id, false, LocalDateTime.now()) } }) { Text("↓", color = Handy.palette.textSecondary) }
+                        // Drag to order: hold the handle and move it up or down; each row's height moves it one place.
+                        androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Outlined.DragHandle, t("Drag to order"), tint = Handy.palette.textSecondary,
+                            modifier = Modifier.testTag("untangle-drag").size(40.dp).padding(8.dp).pointerInput(st.id) {
+                                detectVerticalDragGestures(onDragEnd = { dragged = 0f }, onDragCancel = { dragged = 0f }) { ch, dy ->
+                                    ch.consume(); dragged += dy
+                                    val by = (dragged / rowPx).toInt()
+                                    if (by != 0) { update { DayPlan.drag(it, st.id, by, LocalDateTime.now()) }; dragged -= by * rowPx }
+                                }
+                            })
+                    }
+                }
                 StepCard(st, st.id == current, st.id in expanded,
                     onToggle = { expanded = if (st.id in expanded) expanded - st.id else expanded + st.id },
                     onDone = { update { DayPlan.markDone(it, st.id, LocalDateTime.now()) } },
                     onMore = { update { DayPlan.extend(it, st.id, 10, LocalDateTime.now()) } },
                     onSkip = { update { DayPlan.skip(it, st.id, LocalDateTime.now()) } })
-            }
+            } }
             // ---- Footer
             HPrimaryButton("Add the plan to my calendar, with alerts", Modifier.testTag("untangle-calendar")) {
                 val f = File(File(ctx.cacheDir, "untangle").apply { mkdirs() }, "My plan.ics").also { it.writeText(DayPlan.ics(p, LocalDateTime.now())) }
@@ -346,7 +397,7 @@ private fun StepCard(st: DayPlan.Step, current: Boolean, expanded: Boolean, onTo
                     val trip = if (st.tripMinutes > 0) " (${t("incl.")} ${st.tripMinutes} ${t("min travel")})" else ""
                     Text("${tf.format(st.start)} · ${DayPlan.duration(st.totalMinutes)}$trip", fontSize = 11.sp, color = Handy.palette.textSecondary)
                 }
-                if (current) Text(t("Now"), fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color.White,
+                if (current) Text(t("Now"), fontSize = 11.sp, fontWeight = FontWeight.Bold, color = HandyColors.OnAccent,
                     modifier = Modifier.background(HandyColors.Accent, CircleShape).padding(horizontal = 8.dp, vertical = 3.dp))
             }
             if (open && !st.isRest && st.status != DayPlan.Status.SKIPPED) {
@@ -363,11 +414,11 @@ private fun StepCard(st: DayPlan.Step, current: Boolean, expanded: Boolean, onTo
                     // Maps searches near wherever the phone is; nothing about the plan is sent.
                     TextButton({ runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("geo:0,0?q=" + Uri.encode(q))).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
                         .onFailure { runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://www.google.com/maps/search/" + Uri.encode(q))).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } } }) {
-                        Text("📍 " + t(if (q == "pharmacy") "Pharmacies near me" else "Stores near me"), color = HandyColors.Accent)
+                        Text("📍 " + t(if (com.handytools.app.tools.health.HealthTools.ON && q == "pharmacy") "Pharmacies near me" else "Stores near me"), color = HandyColors.Accent)
                     }
                 }
                 Text("✨ " + t(st.feel), fontSize = 12.sp, fontStyle = FontStyle.Italic, color = MaterialTheme.colorScheme.onSurface)
-                if (st.status != DayPlan.Status.DONE) Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                if (st.status != DayPlan.Status.DONE) com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                     HChip("Done", false, onClick = onDone)
                     HChip("+10 min", false, onClick = onMore)
                     TextButton(onSkip) { Text(t("Skip"), color = HandyColors.Accent) }

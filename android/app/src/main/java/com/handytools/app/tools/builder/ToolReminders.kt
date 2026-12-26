@@ -102,7 +102,7 @@ object ToolReminders {
             .setContentIntent(open)
             .setAutoCancel(true)
             .build()
-        runCatching { nm.notify(key, n) }
+        runCatching { com.handytools.app.tools.notice.Notices.send(ctx, com.handytools.app.tools.notice.Notices.Kind.REMINDERS, CHANNEL, key, n) }
     }
 }
 
@@ -113,7 +113,7 @@ class ToolReminderReceiver : BroadcastReceiver() {
             intent.getStringExtra("tool")?.let { ToolReminders.show(ctx, it) }
             ToolReminders.resync(ctx)
             PhotoWatch.arm(ctx)
-            if (intent.action == Intent.ACTION_BOOT_COMPLETED) { com.handytools.app.tools.meds.MedAlarms.sync(ctx); OwnReminders.sync(ctx); com.handytools.app.tools.autoruns.Autoruns.sync(ctx) }
+            if (intent.action == Intent.ACTION_BOOT_COMPLETED) { com.handytools.app.tools.sorted.LetterStore.sync(ctx); com.handytools.app.tools.health.HealthTools.boot(ctx); OwnReminders.sync(ctx); com.handytools.app.tools.autoruns.Autoruns.sync(ctx) }
         }
     }
 }
@@ -159,8 +159,8 @@ fun ScheduleCard(schedule: Schedule?, onChange: (Schedule?) -> Unit) {
                 }
                 Text(schedule.label(uses24h), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
                 Text(
-                    if (allowed) "Your phone shows a reminder around that time. Tap it and this tool opens, ready to run."
-                    else "Notifications are off for Tenzy. Turn them on in Settings to get this reminder.",
+                    if (allowed) com.handytools.app.I18n.t("Your phone shows a reminder around that time. Tap it and this tool opens, ready to run.")
+                    else com.handytools.app.I18n.t("Notifications are off for Tenzy. Turn them on in Settings to get this reminder."),
                     style = MaterialTheme.typography.bodySmall, color = if (allowed) Handy.palette.textSecondary else MaterialTheme.colorScheme.error)
             }
         }
@@ -197,8 +197,8 @@ fun AutoRunCard(auto: String, onChange: (String) -> Unit) {
                 }
             }
             if (auto.isNotEmpty()) Text(
-                if (photosOk && notifOk) (if (auto == AutoRun.SCREENSHOT) "When you take a screenshot" else "When you take a photo") + ", Tenzy shows a notification. Tap it and this tool runs on that picture. Nothing runs until you tap."
-                else "Tenzy needs to see all your photos and to send notifications for this. Allow both in Settings, then save this tool again.",
+                if (photosOk && notifOk) com.handytools.app.I18n.t(if (auto == AutoRun.SCREENSHOT) com.handytools.app.I18n.t("When you take a screenshot, Tenzy shows a notification. Tap it and this tool runs on that picture. Nothing runs until you tap.") else com.handytools.app.I18n.t("When you take a photo, Tenzy shows a notification. Tap it and this tool runs on that picture. Nothing runs until you tap."))
+                else com.handytools.app.I18n.t("Tenzy needs to see all your photos and to send notifications for this. Allow both in Settings, then save this tool again."),
                 style = MaterialTheme.typography.bodySmall, color = if (photosOk && notifOk) Handy.palette.textSecondary else MaterialTheme.colorScheme.error)
         }
     }

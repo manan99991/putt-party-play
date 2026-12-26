@@ -19,10 +19,10 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -55,25 +55,32 @@ import java.io.File
 @Composable
 fun VideoEffectsScreen() {
     val ctx = LocalContext.current
-    val scope = rememberCoroutineScope()
-    var source by remember { mutableStateOf<Uri?>(null) }
-    var recipe by remember { mutableStateOf(VideoEffects.Recipe()) }
-    var tab by remember { mutableStateOf("faces") }
-    var preview by remember { mutableStateOf<Pair<VideoEffects.Recipe, File>?>(null) }
-    var saved by remember { mutableStateOf<File?>(null) }
-    var tall by remember { mutableStateOf<File?>(null) }
-    var keptAt by remember { mutableStateOf<Uri?>(null) }
-    var working by remember { mutableStateOf<Job?>(null) }
-    var progress by remember { mutableStateOf(0.0) }
-    var error by remember { mutableStateOf<String?>(null) }
-    var songName by remember { mutableStateOf<String?>(null) }
+    // Kept by the app, so a job carries on when this page is closed.
+    val page = com.handytools.app.tools.rememberKeptPage("videofx")
+    val scope = page.scope
+    var source by page.keep("source") { mutableStateOf<Uri?>(null) }
+    var recipe by page.keep("recipe") { mutableStateOf(VideoEffects.Recipe()) }
+    var tab by page.keep("tab") { mutableStateOf("vibes") }
+    var preview by page.keep("preview") { mutableStateOf<Pair<VideoEffects.Recipe, File>?>(null) }
+    var saved by page.keep("saved") { mutableStateOf<File?>(null) }
+    var tall by page.keep("tall") { mutableStateOf<File?>(null) }
+    var keptAt by page.keep("keptAt") { mutableStateOf<Uri?>(null) }
+    page.hold { com.handytools.app.tools.KeptPage.Made(listOfNotNull(saved.takeIf { keptAt == null }, tall)) }
+    var working by page.keep("working") { mutableStateOf<Job?>(null) }
+    var progress by page.keep("progress") { mutableStateOf(0.0) }
+    var error by page.keep("error") { mutableStateOf<String?>(null) }
+    var songName by page.keep("songName") { mutableStateOf<String?>(null) }
 
+    var arrived by remember { mutableStateOf<Uri?>(null) }
+    fun picked(u: Uri) { arrived = u }
     val openRoute = com.handytools.app.LocalOpenTool.current
-    val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { it?.let { u -> if (!com.handytools.app.tools.power.LegacyVideo.sendIfOld(ctx, u, openRoute)) { source = u; preview = null; saved = null } } }
+    val pick = com.handytools.app.tools.rememberLinePhotos(setOf(com.handytools.app.tools.builder.Kind.IMAGE, com.handytools.app.tools.builder.Kind.VIDEO), busy = { working != null }) { it?.let { u -> if (!com.handytools.app.tools.power.LegacyVideo.sendIfOld(ctx, u, openRoute)) picked(u) } }
     val record = rememberCamera(video = true) { source = it; preview = null; saved = null }
+    // One only: the video gets one backdrop.
     val pickPhoto = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) {
         it?.let { u -> recipe = recipe.copy(background = "photo", backdrop = u.toString()) }
     }
+    // One only: one song plays under the video.
     val pickSong = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { u ->
         if (u != null) {
             runCatching { ctx.contentResolver.takePersistableUriPermission(u, Intent.FLAG_GRANT_READ_URI_PERMISSION) }
@@ -82,29 +89,48 @@ fun VideoEffectsScreen() {
         }
     }
 
+    // True while the finished video is being made (a preview can be dropped at any time, the finished one only with Stop).
+    var saving by page.keep("saving") { mutableStateOf(false) }
     fun run(full: Boolean) {
         val u = source ?: return
         error = null; progress = 0.0
         val r = recipe
-        working = scope.launch {
+        saving = full
+        val work: suspend kotlinx.coroutines.CoroutineScope.() -> Unit = {
             val out = VideoEffects.make(ctx, u, r, preview = !full, progress = { p -> progress = p })
             working = null
             VideoEffects.lastSoundProblem?.let { error = it }
             when {
-                out == null -> error = "Couldn't put the effects on this video — try another."
+                out == null -> error = com.handytools.app.tools.PhoneRoom.why(ctx, "Couldn't put the effects on this video — try another.")
                 full -> { saved = out; tall = null; keptAt = null }
                 else -> preview = r to out
             }
+            saving = false
         }
+        working = if (full) page.long(work) else scope.launch(block = work)
+    }
+    // Every change shows itself: the first seconds are made again a moment after the last tap.
+    LaunchedEffect(source, recipe, saved) {
+        if (source == null || saved != null || saving || recipe.isPlain || preview?.first == recipe) return@LaunchedEffect
+        kotlinx.coroutines.delay(900)
+        working?.cancel(); working = null
+        run(false)
+    }
+    /** A photo becomes a short moving clip first, then everything works on it as on a video. */
+    fun use(u: Uri) {
+        preview = null; saved = null
+        if (!(ctx.contentResolver.getType(u) ?: "").startsWith("image/")) { source = u; return }
+        error = null
+        scope.launch { val c = Reels.photoClip(ctx, u); if (c == null) error = "That photo couldn't be opened. Try another." else source = Uri.fromFile(c) }
     }
 
+    LaunchedEffect(arrived) { arrived?.let { arrived = null; use(it) } }
+
     PowerToolPage("videofx") {
+        com.handytools.app.tools.AskForWork(if (source == null || recipe.isPlain || saved != null || saving) null else recipe)
         val u = source
         if (u == null) {
-            Text(I18n.t("Funny faces, a new background, music, looks and words — then save it or post it anywhere."),
-                style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
-            Spacer(Modifier.height(HandyTokens.Space12))
-            HPrimaryButton(I18n.t("Choose a video"), Modifier.testTag("fx-pick")) { pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly)) }
+            HPrimaryButton(I18n.t("Choose a video or photo"), Modifier.testTag("fx-pick")) { pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo)) }
             Spacer(Modifier.height(HandyTokens.Space8))
             HSecondaryButton(I18n.t("Record one now"), Modifier.testTag("tool-record")) { record() }
             return@PowerToolPage
@@ -128,7 +154,7 @@ fun VideoEffectsScreen() {
                 Spacer(Modifier.height(HandyTokens.Space8))
                 HSecondaryButton(I18n.t("Make it tall for TikTok, Reels, Shorts"), Modifier.fillMaxWidth().testTag("fx-tall"), enabled = working == null) {
                     error = null; progress = 0.0
-                    working = scope.launch {
+                    working = page.long {
                         val out = ReadyToPost.make(ctx, Uri.fromFile(done), look = "none") { p -> progress = p }
                         working = null
                         if (out == null) error = "Couldn't make it tall — share it as it is." else { tall = out; keptAt = null }
@@ -139,7 +165,8 @@ fun VideoEffectsScreen() {
                     color = Handy.palette.textSecondary, modifier = Modifier.testTag("fx-tall-ready"))
             }
             if (working != null) {
-                LinearProgressIndicator(progress = { progress.toFloat().coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
+                com.handytools.app.ui.ThinBar(progress = { progress.toFloat().coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
+                HTextButton(I18n.t("Stop"), Modifier.fillMaxWidth().testTag("fx-tall-stop")) { working?.cancel(); working = null }
             }
             HTextButton(I18n.t("Change the video"), Modifier.fillMaxWidth()) { saved = null; tall = null; keptAt = null }
             error?.let { Text(I18n.t(it), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
@@ -149,16 +176,48 @@ fun VideoEffectsScreen() {
         // The preview of the first seconds, once made for exactly these choices.
         preview?.takeIf { it.first == recipe }?.let { (_, f) -> ResultPlayer(f, "fx-preview"); Spacer(Modifier.height(HandyTokens.Space8)) }
 
-        Text("${I18n.t("How much")}: ${I18n.t(strength(recipe.amount))}", style = MaterialTheme.typography.bodyMedium)
-        Slider(recipe.amount, { recipe = recipe.copy(amount = it) }, Modifier.fillMaxWidth().testTag("fx-amount"))
+        // Nothing on it yet: the video as it is, so it's plain what the choices below are for.
+        if (recipe.isPlain) androidx.compose.runtime.key(u) { com.handytools.app.tools.studio.PlainVideo(u); Spacer(Modifier.height(HandyTokens.Space8)) }
+        if (!recipe.isPlain) Text("${I18n.t("How much")}: ${I18n.t(strength(recipe.amount))}", style = MaterialTheme.typography.bodyMedium)
+        if (!recipe.isPlain) com.handytools.app.ui.HSlider(recipe.amount, { recipe = recipe.copy(amount = it) }, Modifier.fillMaxWidth().testTag("fx-amount"))
 
-        val tabs = listOf("era" to "Time Machine", "faces" to "Faces", "background" to "Background", "scene" to "Scene", "music" to "Music", "look" to "Look", "light" to "Light",
-            "motion" to "Motion", "texture" to "Texture", "words" to "Words")
+        // What's on the video now: tap one to take it off, the rest stay.
+        val on = VideoEffects.applied(recipe)
+        if (on.isNotEmpty()) {
+            FlowRow(Modifier.fillMaxWidth().testTag("fx-applied"), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                on.forEach { (c, without) -> Box(Modifier.testTag("fx-off-${c.id}")) { HChip("${c.emoji} ${I18n.t(c.name)}  ✕", selected = true) { recipe = without } } }
+            }
+            Spacer(Modifier.height(HandyTokens.Space12))
+        }
+
+        val tabs = listOf("vibes" to "Vibes", "scene" to "Scenes", "era" to "Time Machine", "faces" to "Faces", "background" to "Background", "music" to "Music", "look" to "Look",
+            "light" to "Light", "motion" to "Motion", "texture" to "Texture", "sparkle" to "Sparkle", "words" to "Words", "celebrate" to "Celebrate")
         FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             tabs.forEach { (id, name) -> Box(Modifier.testTag("fx-tab-$id").semantics { selected = tab == id }) { HChip(I18n.t(name), selected = tab == id) { tab = id } } }
         }
         Spacer(Modifier.height(HandyTokens.Space12))
         when (tab) {
+            "vibes" -> FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                val now = VideoEffects.vibeOf(recipe)?.id
+                VideoEffects.vibes.forEach { v ->
+                    Box(Modifier.testTag("fx-vibe-${v.id}")) { HChip("${v.emoji} ${I18n.t(v.name)}", selected = now == v.id) { recipe = VideoEffects.withVibe(recipe, v) } }
+                }
+            }
+            "celebrate" -> {
+                FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    CelebrateThemes.themes.forEach { th ->
+                        Box(Modifier.testTag("fx-fest-${th.id}")) {
+                            HChip("${th.emoji} ${I18n.t(th.name)}", selected = recipe.sparkle == "fest:${th.id}") {
+                                // The greeting goes on with it, unless they've written their own words.
+                                val greetings = CelebrateThemes.themes.map { I18n.t(it.greeting) }
+                                recipe = recipe.copy(sparkle = "fest:${th.id}", words = if (recipe.words.isBlank() || recipe.words in greetings) I18n.t(th.greeting) else recipe.words)
+                            }
+                        }
+                    }
+                }
+                Spacer(Modifier.height(HandyTokens.Space8))
+                Text(I18n.t("Decorations and a greeting. Change the greeting under Words."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+            }
             "era" -> {
                 FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     TimeMachine.eras.forEach { e ->
@@ -230,12 +289,12 @@ fun VideoEffectsScreen() {
                     Text(I18n.t("Music and the video's own sound"), style = MaterialTheme.typography.bodyMedium)
                     Row(Modifier.fillMaxWidth()) {
                         Text(I18n.t("Music"), style = MaterialTheme.typography.bodySmall)
-                        Slider(recipe.keep.toFloat(), { recipe = recipe.copy(keep = it.toDouble()) }, Modifier.weight(1f).testTag("fx-music-mix"))
+                        com.handytools.app.ui.HSlider(recipe.keep.toFloat(), { recipe = recipe.copy(keep = it.toDouble()) }, Modifier.weight(1f).testTag("fx-music-mix"))
                         Text(I18n.t("Video"), style = MaterialTheme.typography.bodySmall)
                     }
                 }
                 Spacer(Modifier.height(HandyTokens.Space8))
-                Text(I18n.t(if (recipe.music == "file") "Your own song, from Files. Post it only where you have the right to use that music — apps can mute videos with music they recognise."
+                Text(I18n.t(if (recipe.music == "file") "Your own song, from Files. Post it only where you have the right to use that music — apps can mute videos with music they recognize."
                             else "Tenzy makes this music on your phone. It's yours to post anywhere."),
                     style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
             }
@@ -252,6 +311,7 @@ fun VideoEffectsScreen() {
                     "light" -> VideoEffects.lights to recipe.light
                     "motion" -> VideoEffects.motions to recipe.motion
                     "texture" -> VideoEffects.textures to recipe.texture
+                    "sparkle" -> VideoEffects.sparkles to recipe.sparkle
                     else -> VideoEffects.looks to recipe.look
                 }
                 FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -260,7 +320,7 @@ fun VideoEffectsScreen() {
                             HChip("${c.emoji} ${I18n.t(c.name)}", selected = now == c.id) {
                                 recipe = when (tab) {
                                     "light" -> recipe.copy(light = c.id); "motion" -> recipe.copy(motion = c.id)
-                                    "texture" -> recipe.copy(texture = c.id); else -> recipe.copy(look = c.id)
+                                    "texture" -> recipe.copy(texture = c.id); "sparkle" -> recipe.copy(sparkle = c.id); else -> recipe.copy(look = c.id)
                                 }
                             }
                         }
@@ -271,13 +331,13 @@ fun VideoEffectsScreen() {
         Spacer(Modifier.height(HandyTokens.Space16))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
             HSecondaryButton(I18n.t("Preview"), Modifier.weight(1f).testTag("fx-preview-make"), enabled = working == null && !recipe.isPlain && preview?.first != recipe) { run(false) }
-            HPrimaryButton(I18n.t("Save the video"), Modifier.weight(1f).testTag("fx-save"), enabled = working == null && !recipe.isPlain) { run(true) }
+            HPrimaryButton(I18n.t("Save the video"), Modifier.weight(1f).testTag("fx-save"), enabled = !saving && !recipe.isPlain) { working?.cancel(); run(true) }
         }
         if (working != null) {
             Spacer(Modifier.height(HandyTokens.Space8))
-            LinearProgressIndicator(progress = { progress.toFloat().coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
-            Text(I18n.t("Putting the effects on…"), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
-            HTextButton(I18n.t("Stop"), Modifier.fillMaxWidth()) { working?.cancel(); working = null }
+            com.handytools.app.ui.ThinBar(progress = { progress.toFloat().coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
+            Text(I18n.t(if (saving) "Making your video…" else "Making a quick preview…"), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+            HTextButton(I18n.t("Stop"), Modifier.fillMaxWidth()) { working?.cancel(); working = null; saving = false }
         }
         HTextButton(I18n.t("Choose another video"), Modifier.fillMaxWidth()) { source = null; preview = null }
         error?.let { Spacer(Modifier.height(HandyTokens.Space8)); Text(I18n.t(it), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }

@@ -11,6 +11,7 @@ import com.handytools.app.tools.power.MediaEngine
 import com.handytools.app.tools.power.ScrubberEngine
 import com.handytools.app.tools.power.VoiceText
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
 import java.text.SimpleDateFormat
@@ -19,7 +20,8 @@ import java.util.Locale
 import java.util.TimeZone
 
 sealed class Payload {
-    class Pic(val bmp: Bitmap) : Payload()
+    /** [from] and [size]: the file it was opened from, when it was. */
+    class Pic(val bmp: Bitmap, val from: android.net.Uri? = null, val size: Long = 0) : Payload()
     class Words(val text: String) : Payload()
     class Doc(val bytes: ByteArray, val ext: String) : Payload()
     /** A video stays a file (it is far too big to hold in memory); steps hand its location along. */
@@ -39,54 +41,32 @@ sealed class Payload {
 }
 
 sealed class Outcome {
-    class Done(val value: Payload) : Outcome()
-    class Stopped(val why: String) : Outcome()
+    /** [bare]: a hiding step that found nothing to hide. The copy is clean, but nobody may think something was covered. */
+    /** [doubt]: what has to be looked at again in a result that was read off a picture. */
+    class Done(val value: Payload, val bare: Boolean = false, val doubt: String? = null, /** Said with the result: what is missing from a damaged recording or clip, or what was left out. */ val damaged: String? = null) : Outcome()
+    /** [empty]: there was nothing in it to find, which isn't the same as going wrong. */
+    class Stopped(val why: String, val empty: Boolean = false) : Outcome()
 }
 
 object ChainRunner {
     /** One PDF with a page per picture. "auto" makes each page the shape of its picture (long side 842 pt);
      * "a4"/"letter" fit each picture, centred with a margin, onto a fixed A4 or US-Letter page. */
     fun onePdf(pages: List<android.graphics.Bitmap>, onePage: Boolean = false, pageSize: String = "auto"): ByteArray {
-        val fixed: Pair<Int, Int>? = when (pageSize) { "a4" -> 595 to 842; "letter" -> 612 to 792; else -> null }
-        val doc = android.graphics.pdf.PdfDocument()
         if (onePage && pages.size > 1) {
             // Every picture on one A4-shaped sheet, stacked top to bottom, each as large as fits (both sides of an ID).
-            val w = 595; val h = 842
-            val page = doc.startPage(android.graphics.pdf.PdfDocument.PageInfo.Builder(w, h, 1).create())
+            val w = 1240; val h = 1754
+            val sheet = android.graphics.Bitmap.createBitmap(w, h, android.graphics.Bitmap.Config.ARGB_8888); val canvas = android.graphics.Canvas(sheet).apply { drawColor(android.graphics.Color.WHITE) }
             val paint = android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG)
-            TextTidy.slots(pages.size, w.toFloat(), h.toFloat(), 34f).forEachIndexed { i, s ->
+            TextTidy.slots(pages.size, w.toFloat(), h.toFloat(), 71f).forEachIndexed { i, s ->
                 val bmp = pages[i]
                 val k = minOf((s[2] - s[0]) / bmp.width, (s[3] - s[1]) / bmp.height)
                 val bw = bmp.width * k; val bh = bmp.height * k
                 val cx = (s[0] + s[2]) / 2f; val cy = (s[1] + s[3]) / 2f
-                page.canvas.drawBitmap(bmp, null, android.graphics.RectF(cx - bw / 2f, cy - bh / 2f, cx + bw / 2f, cy + bh / 2f), paint)
+                canvas.drawBitmap(bmp, null, android.graphics.RectF(cx - bw / 2f, cy - bh / 2f, cx + bw / 2f, cy + bh / 2f), paint)
             }
-            doc.finishPage(page)
-            val out = java.io.ByteArrayOutputStream(); doc.writeTo(out); doc.close()
-            return out.toByteArray()
+            return JpegPdf.make(listOf(JpegPdf.page(sheet)), "auto").also { sheet.recycle() }
         }
-        pages.forEachIndexed { i, bmp ->
-            val paint = android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG)
-            if (fixed != null) {
-                val (pw, ph) = fixed
-                val page = doc.startPage(android.graphics.pdf.PdfDocument.PageInfo.Builder(pw, ph, i + 1).create())
-                page.canvas.drawColor(android.graphics.Color.WHITE)
-                val margin = 24f
-                val k = minOf((pw - 2 * margin) / bmp.width, (ph - 2 * margin) / bmp.height)
-                val bw = bmp.width * k; val bh = bmp.height * k
-                val left = (pw - bw) / 2f; val top = (ph - bh) / 2f
-                page.canvas.drawBitmap(bmp, null, android.graphics.RectF(left, top, left + bw, top + bh), paint)
-                doc.finishPage(page)
-            } else {
-                val scale = 842f / maxOf(bmp.width, bmp.height)
-                val w = (bmp.width * scale).toInt().coerceAtLeast(1); val h = (bmp.height * scale).toInt().coerceAtLeast(1)
-                val page = doc.startPage(android.graphics.pdf.PdfDocument.PageInfo.Builder(w, h, i + 1).create())
-                page.canvas.drawBitmap(bmp, null, android.graphics.Rect(0, 0, w, h), paint)
-                doc.finishPage(page)
-            }
-        }
-        val out = java.io.ByteArrayOutputStream(); doc.writeTo(out); doc.close()
-        return out.toByteArray()
+        return JpegPdf.make(pages.map { JpegPdf.page(it) }, pageSize)
     }
 
     /**
@@ -136,23 +116,77 @@ object ChainRunner {
     /** Runs every step in order; a step that cannot produce anything stops the chain and names itself. */
     /** @param dryRun true while the builder previews on sample data, so a step that keeps something (a running list) doesn't save it. */
     suspend fun run(chain: Chain, input: Payload, dryRun: Boolean = false): Outcome {
-        chain.problem(input.kind)?.let { return Outcome.Stopped(it) }
-        var v = input
-        for (s in chain.steps) when (val r = apply(s, v, dryRun)) {
-            is Outcome.Done -> v = r.value
-            is Outcome.Stopped -> return r
+        val r = report(chain, input, dryRun = dryRun)
+        return r.result?.takeIf { r.completed }?.let { v -> Outcome.Done(v, doubt = r.lines.firstNotNullOfOrNull { (it.mark as? Mark.Doubt)?.why }, damaged = r.damaged) } ?: Outcome.Stopped(r.why ?: "Stopped.")
+    }
+
+    /** What happened to each step, for the person to see. */
+    sealed class Mark {
+        /** Done, with something in it to look at again. */ class Doubt(val why: String) : Mark()
+        object Ran : Mark(); object Bare : Mark(); object Skipped : Mark()
+        /** Its "only if" didn't hold this time. */ class NotNeeded(val rule: StepRule) : Mark()
+        class Stopped(val why: String) : Mark()
+    }
+    class Line(val block: Block, val mark: Mark)
+    /** Where a run stands after a finished step, with everything made so far, so it can go on from there. */
+    class Checkpoint(val next: Int, val value: Payload, val lines: List<Line>, val size: Long, val damaged: String? = null)
+    class Report(val lines: List<Line>, val result: Payload?, val completed: Boolean, val why: String? = null, val checkpoint: Checkpoint? = null, val damaged: String? = null) {
+        /** Said with the result, wherever it's shown. */
+        val caution: String? get() = damaged ?: if (lines.any { it.mark is Mark.Bare }) "No faces or personal text were found, so nothing was covered. Check it before you share it." else lines.firstNotNullOfOrNull { (it.mark as? Mark.Doubt)?.why }
+    }
+
+    /**
+     * Runs the steps and keeps a record of each (the iPhone's runReport). A "find…" step that finds nothing is skipped and the next steps
+     * still run; the last step, a step that changes the kind of thing, or a real failure stops the run. [from]: go on where an earlier run
+     * stopped, without doing the finished steps again. [told] hears where it stands after every step, so a stopped run can go on too.
+     */
+    suspend fun report(chain: Chain, input: Payload, from: Checkpoint? = null, dryRun: Boolean = false, told: (Checkpoint) -> Unit = {}): Report {
+        chain.problem(input.kind)?.let { return Report(emptyList(), null, false, it) }
+        // A checkpoint from a tool that has since been changed is no use: start again.
+        val start = from?.takeIf { it.next < chain.steps.size && chain.steps[it.next].gives(it.value.kind) != null }
+        var v = start?.value ?: input; val lines = ArrayList(start?.lines.orEmpty()); var damaged = start?.damaged
+        val size = start?.size ?: StepChecks.bytes(input)
+        for (i in (start?.next ?: 0) until chain.steps.size) {
+            kotlin.coroutines.coroutineContext.ensureActive()
+            val s = StepReading.ready(chain.steps, i)
+            val rule = s.only?.takeIf { !it.isBlank }
+            if (rule != null && !StepChecks.holds(rule, v, if (v === input) size else 0)) lines += Line(s.block, Mark.NotNeeded(rule))
+            else when (val r = perform(s, v, dryRun)) {
+                is Outcome.Done -> { v = r.value; damaged = damaged ?: r.damaged; lines += Line(s.block, if (r.doubt != null) Mark.Doubt(r.doubt) else if (r.bare) Mark.Bare else Mark.Ran) }
+                is Outcome.Stopped -> {
+                    val why = com.handytools.app.tools.Trouble.take() ?: r.why
+                    kotlin.coroutines.coroutineContext.ensureActive()
+                    if (r.empty && i < chain.steps.size - 1 && (s.block.takes == s.block.gives || s.each)) lines += Line(s.block, Mark.Skipped)
+                    else {
+                        val at = if (i > 0) Checkpoint(i, v, lines.toList(), size, damaged) else null
+                        return Report(lines + Line(s.block, Mark.Stopped(why)), v.takeIf { it !== input }, false, why, at)
+                    }
+                }
+            }
+            if (i < chain.steps.size - 1) told(Checkpoint(i + 1, v, lines.toList(), size, damaged))
         }
-        return Outcome.Done(v)
+        // Nothing had to be done: what comes back is the very file that was given.
+        return Report(lines, if (v === input) StepChecks.asGiven(input) else v, true, damaged = damaged)
+    }
+
+    /** A step as the tool has it: once, or on every page or line. */
+    private suspend fun perform(step: Step, input: Payload, dryRun: Boolean): Outcome = when {
+        !step.each || !step.canRepeat -> apply(step, input, dryRun)
+        input is Payload.Words -> StepChecks.onLines(step, input.text, dryRun)
+        input is Payload.Doc && input.kind == Kind.PDF -> StepChecks.onPages(step, input.bytes, dryRun)
+        else -> apply(step, input, dryRun)
     }
 
     suspend fun apply(step: Step, raw: Payload, dryRun: Boolean = false): Outcome = withContext(Dispatchers.Default) {
         val b = step.block
         fun none() = Outcome.Stopped(
-            if (b.takes == Kind.TEXT) "${b.title} didn't find anything in that text." else "${b.title} didn't find anything in it. Try a clearer or closer picture.")
-        fun fail() = Outcome.Stopped("${b.title} couldn't finish. Try again.")
+            if (b.takes == Kind.TEXT) com.handytools.app.I18n.f("%@ didn't find anything in that text.", b.title) else com.handytools.app.I18n.f("%@ didn't find anything in it. Try a clearer or closer picture.", b.title), empty = true)
+        // A damaged video is said to be damaged, in plain words, never "try again".
+        fun fail() = Outcome.Stopped((raw as? Payload.Clip)?.let { c -> runCatching { com.handytools.app.tools.DamagedFile.why(com.handytools.app.HandyApp.instance, c.uri, com.handytools.app.HandyApp.instance.contentResolver.getType(c.uri) ?: "video/mp4", "") }.getOrNull() }?.let { com.handytools.app.I18n.t(it) }
+            ?: com.handytools.app.I18n.f("%@ couldn't finish. Try again.", b.title))
 
         // A step this phone can't do says so plainly instead of failing halfway.
-        ExtraSteps.unavailable(com.handytools.app.HandyApp.instance, b)?.let { return@withContext Outcome.Stopped("${b.title} isn't available on this phone. $it") }
+        ExtraSteps.unavailable(com.handytools.app.HandyApp.instance, b)?.let { return@withContext Outcome.Stopped(com.handytools.app.I18n.f("%@ isn't available on this phone. %@", b.title, it)) }
 
         // A photo saved as bytes by an earlier step is opened again for the next one.
         val input = if (b.takes == Kind.IMAGE && raw is Payload.Doc && raw.kind == Kind.PHOTO_FILE)
@@ -162,8 +196,7 @@ object ChainRunner {
         try {
             when {
                 b == Block.READ_TEXT && input is Payload.Pic -> {
-                    val r = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
-                    val text = try { r.process(InputImage.fromBitmap(input.bmp, 0)).await().text.trim() } finally { r.close() }
+                    val text = StepReading.photo(step, input.bmp)
                     if (text.isEmpty()) none() else Outcome.Done(Payload.Words(text))
                 }
                 b == Block.PULL_RECEIPT && input is Payload.Words -> {
@@ -174,16 +207,14 @@ object ChainRunner {
                     TextTidy.chatLink(input.text, step.settings["cc"] ?: TextTidy.callingCode(java.util.Locale.getDefault().country))?.let { Outcome.Done(Payload.Words(it)) } ?: none()
                 b == Block.VIDEO_SHRINK && input is Payload.Clip ->
                     // Re-encoded to fit the limit. The new file carries no location or camera details from the original.
-                    VideoSteps.shrink(com.handytools.app.HandyApp.instance, input.uri, TextTidy.videoLimit(step.settings["mb"]))?.let { Outcome.Done(Payload.Clip(android.net.Uri.fromFile(it))) } ?: fail()
+                    VideoSteps.shrink(com.handytools.app.HandyApp.instance, input.uri, com.handytools.app.tools.Bytes.of(TextTidy.videoLimit(step.settings["mb"])))?.let { Outcome.Done(Payload.Clip(android.net.Uri.fromFile(it))) } ?: fail()
                 b == Block.VIDEO_MUTE && input is Payload.Clip ->
                     VideoSteps.mute(com.handytools.app.HandyApp.instance, input.uri)?.let { Outcome.Done(Payload.Clip(android.net.Uri.fromFile(it))) } ?: fail()
                 b == Block.VIDEO_STILL && input is Payload.Clip ->
-                    // 25 Dec: the best MOMENT (smiles, open eyes, a well-shot face, the action, the loudest instant), not just the sharpest frame.
-                    (com.handytools.app.tools.power.MomentFinder.bestFrame(com.handytools.app.HandyApp.instance, input.uri)
-                        ?: MediaEngine.videoFrame(com.handytools.app.HandyApp.instance, input.uri))?.let { Outcome.Done(Payload.Pic(it)) } ?: fail()
+                    MediaEngine.videoFrame(com.handytools.app.HandyApp.instance, input.uri)?.let { Outcome.Done(Payload.Pic(it)) } ?: fail()
                 b == Block.VIDEO_AUDIO && input is Payload.Clip ->
-                    VideoSteps.audio(com.handytools.app.HandyApp.instance, input.uri)?.let { Outcome.Done(Payload.Doc(it, "m4a")) }
-                        ?: Outcome.Stopped("Keep only the sound didn't find any sound in that video.")
+                    VideoSteps.audio(com.handytools.app.HandyApp.instance, input.uri)?.let { Outcome.Done(Payload.Doc(it, "m4a"), damaged = withContext(Dispatchers.IO) { com.handytools.app.tools.Hollow.say(com.handytools.app.HandyApp.instance, listOf(com.handytools.app.tools.Hollow.Used(input.uri)), sound = true) }) }
+                        ?: Outcome.Stopped(com.handytools.app.I18n.t("Keep only the sound didn't find any sound in that video."))
                 b == Block.PRICE_COMPARE && input is Payload.Words ->
                     PriceDeal.bestDeal(input.text)?.let { Outcome.Done(Payload.Words(it)) } ?: none()
                 b == Block.DESCRIBE && input is Payload.Pic -> {
@@ -196,7 +227,7 @@ object ChainRunner {
                     val faces = try { ScrubberEngine.detectFaces(input.bmp).size } catch (_: Throwable) { 0 }
                     val words = try {
                         val r = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
-                        try { r.process(image).await().text.trim() } finally { r.close() }
+                        try { com.handytools.app.tools.ReadingOrder.of(r.process(image).await()).trim() } finally { r.close() }
                     } catch (_: Throwable) { "" }
                     val line = PriceDeal.describe(labels, faces, words)
                     if (line.isEmpty()) none() else Outcome.Done(Payload.Words(line))
@@ -219,9 +250,7 @@ object ChainRunner {
                 b == Block.PASSPORT_PHOTO && input is Payload.Pic -> {
                     // Cut the person out and centre them on white at the official size. Without the cut-out model, crop instead: still a usable photo.
                     val (w, h) = PriceDeal.passportSize(step.settings["country"])
-                    val seg = com.google.mlkit.vision.segmentation.subject.SubjectSegmentation.getClient(
-                        com.google.mlkit.vision.segmentation.subject.SubjectSegmenterOptions.Builder().enableForegroundBitmap().build())
-                    val fg = try { seg.process(InputImage.fromBitmap(input.bmp, 0)).await().foregroundBitmap } catch (_: Throwable) { null } finally { runCatching { seg.close() } }
+                    val fg = (com.handytools.app.tools.cutout.Cutout.now(com.handytools.app.HandyApp.instance, input.bmp) as? com.handytools.app.tools.cutout.Cutout.Result.Cut)?.bitmap
                     val photo = if (fg != null) MediaEngine.composeIdPhoto(fg, w, h) else MediaEngine.centreCrop(input.bmp, w, h)
                     Outcome.Done(Payload.Doc(MediaEngine.jpeg(photo, 95), "jpg"))
                 }
@@ -236,25 +265,21 @@ object ChainRunner {
                     if (lines.isEmpty()) none() else Outcome.Done(Payload.Words(lines))
                 }
                 b == Block.CUTOUT && input is Payload.Pic -> {
-                    // Google's on-device cut-out. Its model is a one-time download; without it the step says so plainly.
-                    val seg = com.google.mlkit.vision.segmentation.subject.SubjectSegmentation.getClient(
-                        com.google.mlkit.vision.segmentation.subject.SubjectSegmenterOptions.Builder().enableForegroundBitmap().build())
-                    try {
-                        val fg = seg.process(InputImage.fromBitmap(input.bmp, 0)).await().foregroundBitmap
-                        if (fg == null) none() else Outcome.Done(Payload.Pic(fg))
-                    } catch (_: Throwable) {
-                        Outcome.Stopped("Cut out subject needs a one-time download that isn't on this phone yet. Open Media Studio, remove a background once while online, then run this again.")
-                    } finally { runCatching { seg.close() } }
+                    // Waits for the cut-out's one download, and cuts people out without it.
+                    when (val r = com.handytools.app.tools.cutout.Cutout.now(com.handytools.app.HandyApp.instance, input.bmp)) {
+                        is com.handytools.app.tools.cutout.Cutout.Result.Cut -> Outcome.Done(Payload.Pic(r.bitmap))
+                        else -> Outcome.Stopped(com.handytools.app.tools.cutout.Cutout.message(r) ?: "The photo couldn't be cut out. Try again.")
+                    }
                 }
                 b == Block.RETURN_BY && input is Payload.Words -> {
-                    // The last day to take it back, counted from the date on the receipt (today if it shows none), as a calendar entry.
+                    // The last day to take it back, counted from the date on the receipt (from today if it shows none, and then the entry says so), as a calendar entry.
                     val r = CaptureClassifier.classify(input.text)
                     val days = TextTidy.returnDays(step.settings["days"])
                     val due = TextTidy.returnDeadline(r.purchaseMs, days, System.currentTimeMillis())
                     when {
                         r.total.isBlank() && r.items.isEmpty() && r.purchaseMs == null -> none()
-                        due <= System.currentTimeMillis() -> Outcome.Stopped("The $days-day return window for this receipt has already ended.")
-                        else -> Outcome.Done(Payload.Doc(ics(TextTidy.returnTitle(r.merchant), due, due + 1_800_000L, "").toByteArray(), "ics"))
+                        due <= System.currentTimeMillis() -> Outcome.Stopped(com.handytools.app.I18n.f("The %@-day return window for this receipt has already ended.", days))
+                        else -> Outcome.Done(Payload.Doc(ics(TextTidy.returnTitle(r.merchant) + if (r.purchaseMs == null) " · " + com.handytools.app.I18n.t("Check the date") else "", due, due + 1_800_000L, "").toByteArray(), "ics"))
                     }
                 }
                 b == Block.WIFI_QR && input is Payload.Words -> {
@@ -264,27 +289,28 @@ object ChainRunner {
                 }
                 b == Block.CONTACT_QR && input is Payload.Words -> {
                     // Only what is in the text goes into the code, so you choose what the other person gets.
-                    val c = CaptureClassifier.classify(input.text)
-                    if (c.phone.isBlank() && c.email.isBlank()) Outcome.Stopped("Contact as a QR code needs a phone number or an email, and didn't find one.")
-                    else com.handytools.app.tools.power.CodesEngine.qrStyled(vcard(c.name, c.title, c.company, c.phone, c.email), step.settings["style"])?.let { Outcome.Done(Payload.Pic(it)) } ?: fail()
+                    val c = CaptureClassifier.contact(input.text)
+                    if (c.phones.isEmpty() && c.emails.isEmpty()) Outcome.Stopped(com.handytools.app.I18n.t("Contact as a QR code needs a phone number or an email, and didn't find one."))
+                    else com.handytools.app.tools.power.CodesEngine.qrStyled(com.handytools.app.tools.cards.CardReader.vcard(c), step.settings["style"])?.let { Outcome.Done(Payload.Pic(it)) } ?: fail()
                 }
                 b == Block.EXPENSE_ROW && input is Payload.Words -> {
                     val r = CaptureClassifier.classify(input.text)
-                    if (r.total.isBlank() && r.items.isEmpty()) none() else Outcome.Done(Payload.Words(TextTidy.expenseRow(r.purchaseMs, r.merchant, r.total)))
+                    // A total nothing on the receipt bears out isn't written down as if it were right: its place stays empty.
+                    if (r.total.isBlank() && r.items.isEmpty()) none() else Outcome.Done(Payload.Words(TextTidy.expenseRow(r.purchaseMs, r.merchant, if (r.check) "" else r.total, r.tax)))
                 }
                 b == Block.ADD_TO_LIST && input is Payload.Words -> {
                     // Every run adds to the same sheet (one per month by default) and hands back the whole sheet.
                     val name = TextTidy.fileName(step.settings["list"] ?: TextTidy.DEFAULT_LIST, "List", ext = "csv")
                     val file = runCatching { java.io.File(java.io.File(com.handytools.app.HandyApp.instance.filesDir, "lists").also { it.mkdirs() }, name) }.getOrNull()
                     val old = if (dryRun) "" else runCatching { file?.takeIf { it.exists() }?.readText() ?: "" }.getOrDefault("")
-                    val merged = TextTidy.mergedList(old, input.text)
+                    val merged = TextTidy.mergedList(old, if ('\t' in input.text) StepReading.sheet(input.text) else input.text)
                     if (merged.isEmpty()) none()
                     else if (!dryRun && (file == null || runCatching { file.writeText(merged) }.isFailure)) fail()
                     else Outcome.Done(Payload.Doc(merged.toByteArray(), "csv"))
                 }
                 b == Block.SUMMARIZE && input is Payload.Words -> {
                     val n = (step.settings["sentences"]?.toIntOrNull() ?: 3).coerceAtLeast(1)
-                    val s = VoiceText.sentences(input.text).take(n)
+                    val s = VoiceText.sumUp(input.text, n)
                     if (s.isEmpty()) none() else Outcome.Done(Payload.Words(TextTidy.summaryText(s, step.settings["format"] == "bullets")))
                 }
                 b == Block.ACTION_ITEMS && input is Payload.Words -> {
@@ -303,7 +329,7 @@ object ChainRunner {
                 b == Block.MAKE_QR && input is Payload.Words ->
                     if (input.text.isBlank()) none()
                     else com.handytools.app.tools.power.CodesEngine.qrStyled(input.text.trim(), step.settings["style"], correction = TextTidy.qrCorrection(step.settings["sturdiness"]))?.let { Outcome.Done(Payload.Pic(it)) }
-                        ?: Outcome.Stopped("Make a QR code couldn't fit that much text into one code. Try something shorter.")
+                        ?: Outcome.Stopped(com.handytools.app.I18n.t("Make a QR code couldn't fit that much text into one code. Try something shorter."))
                 b == Block.PHOTO_PDF && input is Payload.Pic -> {
                     Outcome.Done(Payload.Doc(onePdf(listOf(input.bmp), pageSize = step.settings["pagesize"] ?: "auto"), "pdf"))
                 }
@@ -312,10 +338,11 @@ object ChainRunner {
                 b == Block.PULL_DETAILS && input is Payload.Words ->
                     TextTidy.details(input.text).let { if (it.isEmpty()) none() else Outcome.Done(Payload.Words(it.text)) }
                 b == Block.MAKE_TABLE && input is Payload.Words ->
-                    TextTidy.tableCsv(input.text).let { if (it.isEmpty()) none() else Outcome.Done(Payload.Doc(it.toByteArray(), "csv")) }
+                    StepReading.sheet(input.text).let { if (it.isEmpty()) none() else { val d = com.handytools.app.tools.scancsv.DataGrab.doubts(com.handytools.app.tools.scancsv.DataGrab.tableRows(input.text).first, true)
+                        Outcome.Done(Payload.Doc(it.toByteArray(), "csv"), doubt = if (d.isEmpty()) null else com.handytools.app.I18n.f("Look at these cells again before you use the sheet: %@.", d.joinToString(", "))) } }
                 b == Block.SHRINK && input is Payload.Pic -> {
                     val mb = step.settings["mb"]?.toDoubleOrNull() ?: 2.0
-                    val e = MediaEngine.shrinkToBytes(input.bmp, (mb.coerceAtLeast(0.01) * 1_048_576).toLong())
+                    val e = com.handytools.app.tools.power.Smaller.photo(input.bmp, com.handytools.app.tools.Bytes.of(mb.coerceAtLeast(0.01)), input.size)
                     Outcome.Done(Payload.Doc(e.bytes, "jpg"))
                 }
                 b == Block.STAMP && input is Payload.Pic -> {
@@ -325,16 +352,16 @@ object ChainRunner {
                     val sig = if (spots.any { it.mark == StampPlan.SIG }) StampBook.signature(ctx) else null
                     val name = StampBook.name(ctx).trim()
                     when {
-                        spots.isEmpty() -> Outcome.Stopped("Sign and stamp has nothing to place. Turn on the signature, your name or the date.")
-                        spots.any { it.mark == StampPlan.SIG } && sig == null -> Outcome.Stopped("Sign and stamp needs your signature. Edit the tool and draw it.")
-                        spots.any { it.mark == StampPlan.NAME } && name.isEmpty() -> Outcome.Stopped("Sign and stamp needs your name. Edit the tool and type it in.")
+                        spots.isEmpty() -> Outcome.Stopped(com.handytools.app.I18n.t("Sign and stamp has nothing to place. Turn on the signature, your name or the date."))
+                        spots.any { it.mark == StampPlan.SIG } && sig == null -> Outcome.Stopped(com.handytools.app.I18n.t("Sign and stamp needs your signature. Edit the tool and draw it."))
+                        spots.any { it.mark == StampPlan.NAME } && name.isEmpty() -> Outcome.Stopped(com.handytools.app.I18n.t("Sign and stamp needs your name. Edit the tool and type it in."))
                         else -> Outcome.Done(Payload.Pic(StampBook.render(input.bmp, spots, sig, name, java.util.Date())))
                     }
                 }
                 b == Block.WATERMARK && input is Payload.Pic -> {
                     // Repeats the line diagonally across the whole picture, see-through, so it can't be cropped away.
                     // The date is stamped at run time, so a copy made today can't be passed off later.
-                    val line = TextTidy.watermarkLine(step.settings["text"] ?: "", java.util.Date())
+                    val line = TextTidy.watermarkLine(step.settings["text"] ?: "", java.util.Date(), step.settings["date"] != "no")
                     val out = input.bmp.copy(android.graphics.Bitmap.Config.ARGB_8888, true)
                     val c = android.graphics.Canvas(out)
                     val size = maxOf(14f, minOf(out.width, out.height) / 20f)
@@ -352,7 +379,7 @@ object ChainRunner {
                     Outcome.Done(Payload.Pic(out))
                 }
                 b == Block.RESIZE_PHOTO && input is Payload.Pic -> {
-                    val px = TextTidy.pixels(step.settings["size"] ?: "") ?: return@withContext Outcome.Stopped("Exact pixel size needs a size like 600x600.")
+                    val px = TextTidy.pixels(step.settings["size"] ?: "") ?: return@withContext Outcome.Stopped(com.handytools.app.I18n.t("Exact pixel size needs a size like 600x600."))
                     // Scale to cover the exact size and trim the overflow evenly, so nothing is stretched.
                     val (w, h) = px
                     // A cut-out (see-through around the item) sits whole on a backdrop, as the iPhone; any other photo fills the size.
@@ -368,28 +395,30 @@ object ChainRunner {
                     if (step.settings["format"].equals("PNG", true)) Outcome.Done(Payload.Doc(MediaEngine.png(input.bmp), "png"))
                     else Outcome.Done(Payload.Doc(MediaEngine.jpeg(input.bmp, 90), "jpg"))
                 b == Block.HIDE_SENSITIVE && input is Payload.Pic -> {
-                    val rects = ArrayList<Rect>(ScrubberEngine.detectFaces(input.bmp))
-                    rects.addAll(personalText(input.bmp))
+                    // The same finder as the Hide faces and location page, so the same letter comes out the same both ways.
+                    val rects = ArrayList<Rect>(if (step.covers == "words") emptyList() else ScrubberEngine.detectFaces(input.bmp))
+                    when (step.covers) { "all", "words" -> rects.addAll(ScrubberEngine.detectText(input.bmp)); "numbers" -> rects.addAll(personalText(input.bmp)); else -> {} }
                     val style = when (step.settings["style"]) { "pixelate" -> ScrubberEngine.HideStyle.PIXELATE; "emoji" -> ScrubberEngine.HideStyle.EMOJI; else -> ScrubberEngine.HideStyle.BLOCK }
                     val out = if (rects.isEmpty()) input.bmp else ScrubberEngine.scrub(input.bmp, rects, style)
-                    Outcome.Done(Payload.Doc(MediaEngine.jpeg(out, 92), "jpg"))
+                    Outcome.Done(Payload.Doc(MediaEngine.jpeg(out, 92), "jpg"), bare = rects.isEmpty())
                 }
                 b == Block.BUSINESS_CARD && input is Payload.Words -> {
-                    val c = CaptureClassifier.classify(input.text)
+                    // The Business cards page's own reader: every number and address on the card, not only the first.
+                    val c = CaptureClassifier.contact(input.text)
                     // A contact with only a name can't be saved or sent by most apps, so it needs a way to reach the person.
-                    if (c.phone.isBlank() && c.email.isBlank()) Outcome.Stopped("Make a contact needs a phone number or an email, and didn't find one. Try a business card or a signature.")
-                    else Outcome.Done(Payload.Doc(vcard(c.name, c.title, c.company, c.phone, c.email).toByteArray(), "vcf"))
+                    if (c.phones.isEmpty() && c.emails.isEmpty()) Outcome.Stopped(com.handytools.app.I18n.t("Make a contact needs a phone number or an email, and didn't find one. Try a business card or a signature."))
+                    else Outcome.Done(Payload.Doc((com.handytools.app.tools.cards.CardReader.vcard(c) + "\n").toByteArray(), "vcf"))
                 }
                 b == Block.CALENDAR_EVENT && input is Payload.Words -> {
-                    val c = CaptureClassifier.classify(input.text)
+                    val c = CaptureClassifier.asEvent(input.text)
                     val start = c.startMs
-                    if (start == null) none()
+                    if (start == null) { if (c.unsureDay) Outcome.Stopped(com.handytools.app.I18n.t("It isn't clear which day is meant. Write the date itself, like “12 December”, and try again.")) else none() }
                     else Outcome.Done(Payload.Doc(ics(c.event.ifBlank { "Event" }, start, c.endMs, c.venue).toByteArray(), "ics"))
                 }
                 // The newer steps (recordings, PDFs, links, codes, translating, more video) live in ExtraSteps.
-                else -> ExtraSteps.apply(step, input, dryRun) ?: Outcome.Stopped("${b.title} can't use that input.")
+                else -> ExtraSteps.apply(step, input, dryRun) ?: Outcome.Stopped(com.handytools.app.I18n.f("%@ can't use that input.", b.title))
             }
-        } catch (_: Exception) { fail() }
+        } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (_: Exception) { fail() }
     }
 
     /** Only text that looks personal (long digit runs, emails) is covered, so the rest of the photo stays readable. */
@@ -402,26 +431,18 @@ object ChainRunner {
         } catch (_: Exception) { emptyList() } finally { r.close() }
     }
 
-    private fun vcard(name: String, title: String, company: String, phone: String, email: String) = buildString {
-        append("BEGIN:VCARD\nVERSION:3.0\n")
-        append("FN:").append(name.ifBlank { email.ifBlank { phone } }).append('\n')
-        if (company.isNotBlank()) append("ORG:").append(company).append('\n')
-        if (title.isNotBlank()) append("TITLE:").append(title).append('\n')
-        if (phone.isNotBlank()) append("TEL:").append(phone).append('\n')
-        if (email.isNotBlank()) append("EMAIL:").append(email).append('\n')
-        append("END:VCARD\n")
-    }
-
     private fun ics(title: String, start: Long, end: Long?, where: String): String {
         val f = SimpleDateFormat("yyyyMMdd'T'HHmmss'Z'", Locale.US).apply { timeZone = TimeZone.getTimeZone("UTC") }
+        // Commas, semicolons and line ends have a meaning of their own in a calendar file.
+        fun plain(s: String) = s.replace("\\", "\\\\").replace(",", "\\,").replace(";", "\\;").replace(Regex("\r?\n"), "\\n")
         return buildString {
             append("BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Tenzy//EN\nBEGIN:VEVENT\n")
             append("UID:").append(start).append("@tenzy\n")
             append("DTSTAMP:").append(f.format(Date())).append('\n')
             append("DTSTART:").append(f.format(Date(start))).append('\n')
             append("DTEND:").append(f.format(Date(end ?: (start + 3_600_000L)))).append('\n')
-            append("SUMMARY:").append(title).append('\n')
-            if (where.isNotBlank()) append("LOCATION:").append(where).append('\n')
+            append("SUMMARY:").append(plain(title)).append('\n')
+            if (where.isNotBlank()) append("LOCATION:").append(plain(where)).append('\n')
             append("END:VEVENT\nEND:VCALENDAR\n")
         }
     }

@@ -56,7 +56,7 @@ fun AudioConvertScreen() {
     var srcIsMp3 by remember { mutableStateOf(false) }
     var format by remember { mutableStateOf(AudioMath.Format.M4A) }
     var purpose by remember { mutableStateOf<String?>(null) }
-    val formats = remember { AudioMath.Format.values().filter { it != AudioMath.Format.OGG || AudioCore.canOpus } }
+    val formats = remember { AudioMath.Format.values().filter { (it != AudioMath.Format.OGG || AudioCore.canOpus) && (it != AudioMath.Format.FLAC || AudioCore.canFlac) } }
     DisposableEffect(Unit) { onDispose { job.clear() } }
     LaunchedEffect(Unit) { AudioInbox.take("audioconvert")?.let { files = listOf(it); job.clear() } }
     LaunchedEffect(files) {
@@ -93,7 +93,7 @@ fun AudioConvertScreen() {
             }
             if (failed > 0) facts += "$failed " + t("couldn't be read")
             if (silent) facts += t("There's no sound in this recording — it was made with the sound off, so this file is silent.")
-            AudioJobs.Result(made, target.mime, if (made.size == 1) "Converted — play it below, then save or share." else "${made.size} " + t("converted"), facts)
+            AudioJobs.Result(made, target.mime, if (made.size == 1) "Converted — play it below, then save or share." else "${made.size} " + t("converted"), facts, used = list.map { AudioCore.Piece(it.first) })
         }
     }
 

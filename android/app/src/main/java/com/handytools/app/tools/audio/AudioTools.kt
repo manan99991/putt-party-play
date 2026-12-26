@@ -48,22 +48,22 @@ private val AUDIO = Color(0xFF8B5CF6)
 
 /** The iPhone's audio tools on Android: one tile each in Home's Audio tab (Meeting Notes in Words), same ids as the iPhone. */
 val AUDIO_TOOLS = listOf(
-    HTool("audioedit", "Trim & Fade", "Trim a recording, cut the silences", 0, 0,
+    HTool("audioedit", "Trim & Fade", "Cut the silences and fade the ends", 0, 0,
         listOf("audio editor","edit audio","trim audio","cut audio","shorten audio","crop audio","fade","fade in","fade out","silence","remove silence","cut silence","dead air","gap"),
         about = "Keep the part you want, cut the long pauses, make it sound even.", tint = AUDIO, vicon = Icons.Outlined.ContentCut),
-    HTool("ringtone", "Ringtone", "Trim a clip into a ringtone", 0, 0,
+    HTool("ringtone", "Ringtone", "From any song or clip you have", 0, 0,
         listOf("ringtone","ring tone","ringtones","custom ringtone","make a ringtone","phone ringtone","song to ringtone","alarm sound","notification sound"),
         about = "The best 30 seconds of any song or video, set as your ringtone.", tint = AUDIO, vicon = Icons.Outlined.NotificationsActive),
     HTool("audiomix", "Join & Speed", "Join clips, change the speed", 0, 0,
         listOf("join audio","merge audio","combine audio","join clips","stitch","append","speed up audio","slow down audio","playback speed","faster","slower","2x","lecture speed"),
         about = "Join recordings into one, or play a lecture faster or slower without the chipmunk effect.", tint = AUDIO, vicon = Icons.Outlined.Speed),
-    HTool("audioclean", "Audio Cleanup", "Make a recording clearer", 0, 0,
+    HTool("audioclean", "Audio Cleanup", "Less noise, clearer voices", 0, 0,
         listOf("audio cleanup","clean up audio","clean audio","noise reduction","reduce noise","background noise","remove noise","hiss","hum","rumble","clearer","clearer voice","voice clarity","boost volume","normalize audio","even out volume","louder","noisy recording"),
         about = "Push down hiss, cut rumble and hum, and bring a quiet clip up to an even level.", tint = AUDIO, vicon = Icons.Outlined.AutoFixHigh),
-    HTool("audiocompress", "Compress Audio", "Shrink a recording to email it", 0, 0,
+    HTool("audiocompress", "Compress Audio", "Small enough to email", 0, 0,
         listOf("compress audio","shrink audio","smaller audio","audio too big","file too large","email a recording","reduce audio size","make smaller","bitrate","voice memo size"),
         about = "Make a recording small enough to email or message.", tint = AUDIO, vicon = Icons.Outlined.Compress),
-    HTool("audioconvert", "Audio Convert", "Change a recording's file type", 0, 0,
+    HTool("audioconvert", "Audio Convert", "For when it won't play somewhere", 0, 0,
         listOf("audio convert","audio converter","audio format","convert audio","extract audio","audio from video","video to audio","m4a","wav","ogg","opus","aac","mp3 to m4a","change audio format","sound file","audio file","music file"),
         about = "Swap audio between M4A, WAV and OGG — one file or a batch — picked by what it's for.", tint = AUDIO, vicon = Icons.Outlined.SwapHoriz),
     HTool("audiotags", "Name My Audio", "Names a song or recording and gives it a cover", 0, 0,
@@ -72,7 +72,7 @@ val AUDIO_TOOLS = listOf(
     HTool("soundboard", "Change a Voice", "Chipmunk, robot, giant, alien and more", 0, 0,
         listOf("soundboard","voice changer","change my voice","change voice","robot voice","alien voice","monster voice","chipmunk","helium","giant","deep voice","funny voice","voice effect","voice fx","disguise","prank"),
         about = "Record or pick a voice and hear it as a chipmunk, a robot, a giant and more.", tint = AUDIO, vicon = Icons.Outlined.TheaterComedy),
-    HTool("meetingnotes", "Meeting Notes", "Notes and to-dos from a meeting", 0, 0,
+    HTool("meetingnotes", "Meeting Notes", "What was said, and who does what", 0, 0,
         listOf("meeting notes","meeting","meeting minutes","minutes","recap","meeting recap","action items","meeting recording","record a meeting","call notes","interview","standup","stand-up","follow-up email","follow up email"),
         about = "A recorded meeting as a summary, the to-dos and a follow-up email. On your phone.", tint = Color(0xFF06B6D4), vicon = Icons.Outlined.Groups),
     HTool("speechnotes", "Notes from Speech", "Live notes, or notes from a recording", 0, 0,
@@ -118,14 +118,15 @@ fun AudioHubScreen(hub: String, open: (String) -> Unit) {
                         Spacer(Modifier.width(12.dp))
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                             Text(t(j.title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
-                            Text(t(j.line), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, maxLines = 2,
-                                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
-                            Text("↳ " + t(j.gets), style = MaterialTheme.typography.bodySmall, color = HandyColors.Accent, maxLines = 1)
+                            Text(t(j.line), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                            Text("↳ " + t(j.gets), style = MaterialTheme.typography.bodySmall, color = HandyColors.Accent)
                         }
                         Icon(Icons.AutoMirrored.Outlined.ArrowForward, null, tint = Handy.palette.textSecondary)
                     }
                 }
             }
+            // Notes from Speech: the latest five from both, each opening on its own page.
+            if (hub == "speechnotes") SavedNotesList(null, most = 5)
         }
     }
 }

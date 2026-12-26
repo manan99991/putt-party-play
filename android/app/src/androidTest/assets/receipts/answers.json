@@ -1,0 +1,178 @@
+[
+{
+"file": "in_sweets.jpg",
+"shop": "ANNAPURNA SWEETS & SAVOURIES",
+"date": "2026-12-05",
+"currency": "INR",
+"total": "1065.76",
+"tax": "50.76"
+},
+{
+"file": "in_lakh.jpg",
+"shop": "SHREE BALAJI ELECTRONICS",
+"date": "2026-11-08",
+"currency": "INR",
+"total": "106576.00",
+"tax": ""
+},
+{
+"file": "in_hindi.jpg",
+"shop": "अन्नपूर्णा किराना स्टोर",
+"date": "2026-12-07",
+"currency": "INR",
+"total": "1183.35",
+"tax": "56.35"
+},
+{
+"file": "de_baeckerei.jpg",
+"shop": "Bäckerei Löwenherz GmbH",
+"date": "2026-12-03",
+"currency": "EUR",
+"total": "16.55",
+"tax": "1.48"
+},
+{
+"file": "de_technik.jpg",
+"shop": "ELEKTRO BRANDT",
+"date": "2026-11-09",
+"currency": "EUR",
+"total": "1065.76",
+"tax": "170.16"
+},
+{
+"file": "fr_maison.jpg",
+"shop": "MAISON DUVALLON",
+"date": "2026-12-04",
+"currency": "EUR",
+"total": "1065.76",
+"tax": "177.63"
+},
+{
+"file": "es_tapas.jpg",
+"shop": "BAR EL OLIVO",
+"date": "2026-12-06",
+"currency": "EUR",
+"total": "28.10",
+"tax": "2.55"
+},
+{
+"file": "it_scontrino.jpg",
+"shop": "TRATTORIA DA MARISA",
+"date": "2026-12-02",
+"currency": "EUR",
+"total": "44.00",
+"tax": "4.00"
+},
+{
+"file": "br_padaria.jpg",
+"shop": "PADARIA SOL NASCENTE",
+"date": "2026-12-03",
+"currency": "BRL",
+"total": "1234.50",
+"tax": ""
+},
+{
+"file": "pt_livraria.jpg",
+"shop": "LIVRARIA DO CARMO",
+"date": "2026-12-05",
+"currency": "EUR",
+"total": "26.30",
+"tax": "1.49"
+},
+{
+"file": "jp_shokudo.jpg",
+"shop": "さくら食堂",
+"date": "2026-12-05",
+"currency": "JPY",
+"total": "2937.00",
+"tax": "267.00"
+},
+{
+"file": "cn_chaguan.jpg",
+"shop": "明月茶馆",
+"date": "2026-12-04",
+"currency": "CNY",
+"total": "128.50",
+"tax": ""
+},
+{
+"file": "gb_grocer.jpg",
+"shop": "HARTLEY GREENGROCERS LTD",
+"date": "2026-12-05",
+"currency": "GBP",
+"total": "77.14",
+"tax": ""
+},
+{
+"file": "us_thermal.jpg",
+"shop": "MILLBROOK DINER",
+"date": "2026-12-05",
+"currency": "USD",
+"total": "27.66",
+"tax": "1.93"
+},
+{
+"file": "ch_uhren.jpg",
+"shop": "SPORTHAUS ALPENBLICK",
+"date": "2026-12-11",
+"currency": "CHF",
+"total": "1065.75",
+"tax": "79.86"
+},
+{
+"file": "au_surf.jpg",
+"shop": "COOGEE SURF & SWIM",
+"date": "2026-12-04",
+"currency": "AUD",
+"total": "78.45",
+"tax": "7.13"
+},
+{
+"file": "ca_cafe.jpg",
+"shop": "MAPLE & RYE CAFE",
+"date": "2026-12-03",
+"currency": "CAD",
+"total": "11.30",
+"tax": "1.30"
+},
+{
+"file": "in_faded.jpg",
+"shop": "KRISHNA MEDICALS",
+"date": "2026-12-09",
+"currency": "INR",
+"total": "2648.00",
+"tax": ""
+},
+{
+"file": "ft_2041.jpg",
+"shop": "GREENFIELD HARDWARE",
+"date": "2026-11-28",
+"currency": "USD",
+"total": "186.38",
+"tax": "13.41"
+},
+{
+"file": "ft_2042.jpg",
+"shop": "Bäckerei Löwenherz GmbH",
+"date": "2026-12-03",
+"currency": "EUR",
+"total": "16.55",
+"tax": "1.48"
+},
+{
+"file": "ft_2043.jpg",
+"shop": "ANNAPURNA SWEETS & SAVOURIES",
+"date": "2026-12-05",
+"currency": "INR",
+"total": "1065.76",
+"tax": "50.76"
+},
+{
+"file": "ft_2044.jpg",
+"shop": "THE REALLY VERY LONG NAMED INTERNATIONAL",
+"date": "2026-12-19",
+"currency": "USD",
+"total": "118.45",
+"tax": ""
+}
+]

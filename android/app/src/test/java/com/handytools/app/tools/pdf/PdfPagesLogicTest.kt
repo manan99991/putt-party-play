@@ -56,4 +56,20 @@ class PdfPagesLogicTest {
         // original() ignores the edits and rebuilds straight from the source pages present.
         assertEquals(PdfPages.start(4), PdfPages.original(keys))
     }
+
+    /** 24 Dec (iPhone Group B): tick many, then turn, move, copy or remove them; split every so many pages; page numbers. */
+    @Test fun tickedPagesMoveTurnCopyRemoveTogether() {
+        val s = PdfPages.start(6)
+        assertEquals(listOf(2, 4, 0, 1, 3, 5), PdfPages.moved(s, listOf(4, 2), 0).map { it.page })
+        assertEquals(listOf(0, 1, 3, 2, 4, 5), PdfPages.moved(s, listOf(2), 4).map { it.page })
+        assertEquals(listOf(1, 3, 0, 2, 4, 5), PdfPages.moved(s, listOf(0, 2), 4).map { it.page })
+        assertEquals(listOf(0, 90, 0, 90, 0, 0), PdfPages.turned(s, setOf(1, 3)).map { it.turn })
+        assertEquals(List(6) { 90 }, PdfPages.turned(s, emptySet()).map { it.turn })
+        assertEquals(listOf(0, 1, 1, 2, 3, 4, 5), PdfPages.copied(s, setOf(1)).map { it.page })
+        assertEquals(listOf(0, 2, 4, 5), PdfPages.removed(s, setOf(1, 3)).map { it.page })
+        assertEquals(listOf(0..4, 5..9, 10..11), PdfPages.runs(12, 5))
+        assertEquals(12, PdfPages.runs(12, 1).size)
+        assertEquals("Doc – pages 1-5", PdfPages.runName("Doc", 0..4)); assertEquals("Doc – page 12", PdfPages.runName("Doc", 11..11))
+        assertEquals("3 / 12", PdfPages.numberText(PdfPages.Numbers.OF_ALL, 2, 12)); assertEquals("3", PdfPages.numberText(PdfPages.Numbers.PLAIN, 2, 12))
+    }
 }

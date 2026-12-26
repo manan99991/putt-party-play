@@ -32,7 +32,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import com.handytools.app.ads.BannerAd
 import com.handytools.app.tools.Share
 import com.handytools.app.ui.HCard
 import com.handytools.app.ui.HSecondaryButton
@@ -53,13 +52,13 @@ fun MyPhoneScreen() {
             sections.forEach { s ->
                 HCard(Modifier.fillMaxWidth().padding(bottom = 10.dp)) {
                     Column(Modifier.padding(16.dp)) {
-                        Text(s.title, style = MaterialTheme.typography.titleMedium)
+                        Text(com.handytools.app.I18n.t(s.title), style = MaterialTheme.typography.titleMedium)
                         Spacer(Modifier.size(8.dp))
                         s.rows.forEach { (label, value) ->
                             Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                                Text(label, color = Handy.palette.textSecondary, modifier = Modifier.weight(1f))
+                                Text(com.handytools.app.I18n.t(label), color = Handy.palette.textSecondary, modifier = Modifier.weight(1f))
                                 Spacer(Modifier.size(10.dp))
-                                Text(value, style = MaterialTheme.typography.bodyMedium)
+                                Text(com.handytools.app.I18n.t(value), style = MaterialTheme.typography.bodyMedium)
                             }
                         }
                     }
@@ -71,7 +70,7 @@ fun MyPhoneScreen() {
         HSecondaryButton("Refresh", modifier = Modifier.fillMaxWidth()) { sections = collect(ctx) }
         Spacer(Modifier.size(8.dp))
         HSecondaryButton("Copy summary", modifier = Modifier.fillMaxWidth()) {
-            Share.text(ctx, sections.joinToString("\n\n") { s -> s.title + "\n" + s.rows.joinToString("\n") { "${it.first}: ${it.second}" } })
+            Share.text(ctx, sections.joinToString("\n\n") { s -> com.handytools.app.I18n.t(s.title) + "\n" + s.rows.joinToString("\n") { "${com.handytools.app.I18n.t(it.first)}: ${com.handytools.app.I18n.t(it.second)}" } })
         }
     }
 }
@@ -91,13 +90,13 @@ private fun collect(ctx: Context): List<Section> {
             BatteryManager.BATTERY_HEALTH_GOOD -> "Good"
             BatteryManager.BATTERY_HEALTH_OVERHEAT -> "Overheating"
             BatteryManager.BATTERY_HEALTH_DEAD -> "Dead"
-            BatteryManager.BATTERY_HEALTH_OVER_VOLTAGE -> "Over voltage"
+            BatteryManager.BATTERY_HEALTH_OVER_VOLTAGE -> com.handytools.app.I18n.t("Over voltage")
             BatteryManager.BATTERY_HEALTH_COLD -> "Cold"
             else -> "Unknown"
         }
         val rows = ArrayList<Pair<String, String>>()
         if (pct != null) rows.add("Charge" to "$pct%")
-        rows.add("Status" to if (charging) "Charging" else "On battery")
+        rows.add("Status" to if (charging) "Charging" else com.handytools.app.I18n.t("On battery"))
         rows.add("Health" to health)
         if (tempC != null) rows.add("Temperature" to "%.1f°C".format(tempC))
         out.add(Section("Battery", rows))
@@ -123,7 +122,7 @@ private fun collect(ctx: Context): List<Section> {
         out.add(Section("Memory (RAM)", listOf(
             "Available" to human(mi.availMem),
             "Total" to human(mi.totalMem),
-            "Low memory" to if (mi.lowMemory) "Yes" else "No"
+            com.handytools.app.I18n.t("Low memory") to if (mi.lowMemory) "Yes" else "No"
         )))
     }
 

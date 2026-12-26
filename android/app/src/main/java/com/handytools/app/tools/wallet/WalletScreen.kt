@@ -1,5 +1,6 @@
 package com.handytools.app.tools.wallet
 
+import com.handytools.app.tools.SavedList
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Color
@@ -30,6 +31,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import kotlinx.coroutines.launch
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -43,7 +47,7 @@ import androidx.compose.ui.unit.dp
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.MultiFormatWriter
 import com.handytools.app.Limits
-import com.handytools.app.ads.BannerAd
+import com.handytools.app.ui.NavBarSpace
 import com.handytools.app.ui.HPrimaryButton
 import com.handytools.app.ui.HTextButton
 import com.handytools.app.ui.Handy
@@ -62,13 +66,13 @@ fun WalletScreen() {
     var cards by remember { mutableStateOf(WalletStore.load(ctx)) }
     var adding by remember { mutableStateOf(false) }
     var showing by remember { mutableStateOf<Card?>(null) }
-    val premium by HandyApp.instance.billing.isPremium.collectAsState()
+    val premium = com.handytools.app.ToolsOpen.watch()
     val atLimit = !premium && cards.size >= Limits.FREE_WALLET_CARDS
 
     Column(Modifier.fillMaxSize().statusBarsPadding().padding(20.dp)) {
-        ToolHeader("Card Wallet", "Every loyalty barcode, ready to scan.")
+        ToolHeader("Keep my cards", "Every loyalty barcode, ready to scan.", art = "cards")
         Spacer(Modifier.size(12.dp))
-        LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (cards.isNotEmpty()) LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             items(cards) { c ->
                 Row(
                     Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface, RoundedCornerShape(12.dp))
@@ -84,29 +88,57 @@ fun WalletScreen() {
                 }
             }
         }
-        if (atLimit) Text("Free keeps ${Limits.FREE_WALLET_CARDS} cards. Go Pro for unlimited.",
+        if (atLimit) Text(com.handytools.app.I18n.f("Free keeps %@ cards. Go Pro for unlimited.", Limits.FREE_WALLET_CARDS),
             style = MaterialTheme.typography.bodySmall, color = HandyColors.Accent, modifier = Modifier.padding(vertical = 8.dp))
         HPrimaryButton("Add a card", enabled = !atLimit, modifier = Modifier.fillMaxWidth()) { adding = true }
+        if (cards.isEmpty()) com.handytools.app.ui.ExampleCard("Photograph the barcode once, or type its number. At the checkout, tap the card and its barcode fills the screen.") {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Outlined.CreditCard, null, tint = HandyColors.Accent)
+                Spacer(Modifier.size(12.dp))
+                Column { Text("Corner Coffee", style = MaterialTheme.typography.titleMedium); Text("6120 4471 8802", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
+            }
+        }
         Spacer(Modifier.size(8.dp))
-        BannerAd()
+        NavBarSpace()
     }
 
-    if (adding) AddCardDialog(onDismiss = { adding = false }) { c ->
-        cards = cards + c; WalletStore.save(ctx, cards); adding = false
+    // The number comes from a photo of the card, or is typed.
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    var found by remember { mutableStateOf<com.handytools.app.tools.power.CodesEngine.Decoded?>(null) }
+    var note by remember { mutableStateOf<String?>(null) }
+    fun read(uri: android.net.Uri) { note = "Reading…"; scope.launch {
+        found = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { com.handytools.app.tools.power.CodesEngine.decodeUri(ctx, uri) }
+        note = if (found == null) "No barcode was found in that photo. Fill the frame with it and try again, or type the number." else null
+    } }
+    val camera = com.handytools.app.ui.rememberCamera { read(it) }
+    // One only: a card has one barcode, and each card gets its own name.
+    val photo = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia()) { it?.let(::read) }
+    if (adding) AddCardDialog(found, note, onCamera = camera,
+        onPhoto = { photo.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly)) },
+        onDismiss = { adding = false; found = null; note = null }) { c ->
+        cards = cards + c; WalletStore.save(ctx, cards); adding = false; found = null; note = null
     }
     showing?.let { c -> CardDialog(c) { showing = null } }
 }
 
 @Composable
-private fun AddCardDialog(onDismiss: () -> Unit, onSave: (Card) -> Unit) {
+private fun AddCardDialog(found: com.handytools.app.tools.power.CodesEngine.Decoded?, note: String?, onCamera: () -> Unit, onPhoto: () -> Unit, onDismiss: () -> Unit, onSave: (Card) -> Unit) {
     var name by remember { mutableStateOf("") }
     var code by remember { mutableStateOf("") }
     var qr by remember { mutableStateOf(false) }
-    AlertDialog(
-        onDismissRequest = onDismiss,
+    androidx.compose.runtime.LaunchedEffect(found) { found?.let { code = it.raw; qr = it.isQr } }
+    var asking by remember { mutableStateOf(false) }
+    if (asking) com.handytools.app.tools.LeaveQuestion({ asking = false }, onDismiss)
+    else AlertDialog(
+        onDismissRequest = { if (name.isBlank() && code.isBlank()) onDismiss() else asking = true },
         title = { Text(com.handytools.app.I18n.t("Add card")) },
         text = {
-            Column {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                HPrimaryButton("Take a photo", onClick = onCamera)
+                Spacer(Modifier.size(8.dp))
+                com.handytools.app.ui.HSecondaryButton("From Photos", onClick = onPhoto)
+                Text(com.handytools.app.I18n.t(note ?: if (found != null) "Got the number. Now name the card." else "A photo of the barcode fills in the number."),
+                    Modifier.padding(vertical = 8.dp), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                 OutlinedTextField(name, { name = it }, label = { Text(com.handytools.app.I18n.t("Card name")) }, singleLine = true)
                 Spacer(Modifier.size(8.dp))
                 OutlinedTextField(code, { code = it }, label = { Text(com.handytools.app.I18n.t("Card number / code")) }, singleLine = true)
@@ -154,13 +186,11 @@ object Barcodes {
 
 object WalletStore {
     private fun prefs(ctx: Context) = ctx.getSharedPreferences("wallet", 0)
-    fun load(ctx: Context): List<Card> = runCatching {
-        val arr = JSONArray(prefs(ctx).getString("cards", "[]"))
-        (0 until arr.length()).map { val o = arr.getJSONObject(it); Card(o.getString("name"), o.getString("code"), o.getBoolean("qr")) }
-    }.getOrDefault(emptyList())
+    fun load(ctx: Context): List<Card> = SavedList.parse(prefs(ctx).getString("cards", null), this::one)
+    private fun one(o: JSONObject) = Card(o.getString("name"), o.getString("code"), o.getBoolean("qr"))
     fun save(ctx: Context, cards: List<Card>) {
         val arr = JSONArray()
         cards.forEach { arr.put(JSONObject().put("name", it.name).put("code", it.code).put("qr", it.qr)) }
-        prefs(ctx).edit().putString("cards", arr.toString()).apply()
+        prefs(ctx).edit().putString("cards", SavedList.keeping(prefs(ctx).getString("cards", null), arr, this::one).toString()).apply()
     }
 }

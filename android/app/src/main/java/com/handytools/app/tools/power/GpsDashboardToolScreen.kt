@@ -88,7 +88,7 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
 private fun t(s: String) = I18n.t(s)
-private val Danger = Color(0xFFE53935)
+private val Danger get() = com.handytools.app.ui.HandyColors.Danger
 
 /** The fixes the page and the HUD share, with the trip counting under them. */
 object GpsFeed {
@@ -149,7 +149,7 @@ object GpsMeter {
         val away = walk(ctx)?.let { " " + I18n.fmt("Your car is %@ away.", it) } ?: ""
         val (title, body) = if (end) t("Parking time is up") to t("Your meter just ran out.") + away + " " + t("Tap for walking directions.")
             else I18n.fmt(if (left == 1) "Parking ends in %d minute" else "Parking ends in %d minutes", left) to t("Time to head back.") + away + " " + t("Tap for walking directions.")
-        val open = PendingIntent.getActivity(ctx, 7473, Intent(ctx, MainActivity::class.java).putExtra("route", "gpsdash")
+        val open = PendingIntent.getActivity(ctx, 7473, Intent(ctx, MainActivity::class.java).putExtra("route", "parked")
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         runCatching {
             nm.notify(if (end) 7475 else 7474, NotificationCompat.Builder(ctx, "gpsdash").setSmallIcon(R.drawable.ic_notif)
@@ -218,7 +218,6 @@ fun GpsDashboardToolScreen() {
             // 1) Find the car again.
             Section("Find my car", "Drop a pin where you parked, then get walking directions back to it.")
             ParkCard(openTool)
-            MeterCard()
             // 2) Your exact spot.
             Section("My location", "Your exact coordinates — copy them or text them to someone meeting you.")
             HCard(Modifier.fillMaxWidth()) {
@@ -230,7 +229,7 @@ fun GpsDashboardToolScreen() {
                         Text(GpsMath.dms(f.latitude, f.longitude), fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = Handy.palette.textSecondary)
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             HSecondaryButton(if (copied) "Copied" else "Copy", Modifier.weight(1f).testTag("gps-copy")) {
-                                (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("Tenzy", GpsMath.decimal(f.latitude, f.longitude)))
+                                com.handytools.app.tools.LongCopy.copy(ctx, "Tenzy", GpsMath.decimal(f.latitude, f.longitude))
                                 copied = true; HandyHaptics.success(ctx)
                             }
                             HSecondaryButton("Send my location", Modifier.weight(1f).testTag("gps-send")) {
@@ -326,7 +325,7 @@ private fun TripCard(metric: Boolean) {
     }
 }
 
-/** Find my car: the saved spot and how far it is, opening Find my car to park or walk back. */
+/** Find my car: the saved spot, how far it is and the meter if one runs. Parking itself has one page, Where I Parked, and this opens it. */
 @Composable
 private fun ParkCard(openTool: ((String) -> Unit)?) {
     val ctx = LocalContext.current
@@ -347,13 +346,17 @@ private fun ParkCard(openTool: ((String) -> Unit)?) {
                 Text(t("Leaving the car? Save the spot and Tenzy walks you back to it later."), fontSize = 12.sp, color = Handy.palette.textSecondary)
                 HPrimaryButton("Park here — remember this spot", Modifier.testTag("gps-park")) { openTool?.invoke("parked") }
             }
+            val ends = GpsMeter.ends(ctx)
+            TextButton({ openTool?.invoke("parked") }, Modifier.testTag("gps-meter-open")) {
+                Text("⏱ " + (if (ends != null) t("Runs out at") + " " + Instant.ofEpochMilli(ends).atZone(ZoneId.systemDefault()).toLocalTime().format(DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT)) else t("Parking meter")), color = HandyColors.Accent)
+            }
         }
     }
 }
 
 /** Paid parking: when it runs out and a heads-up before. Set once; Test run shows the alert. */
 @Composable
-private fun MeterCard() {
+internal fun MeterCard() {
     val ctx = LocalContext.current
     var ends by remember { mutableLongStateOf(GpsMeter.ends(ctx) ?: 0L) }
     var lead by remember { mutableIntStateOf(GpsMeter.lead(ctx)) }
@@ -389,7 +392,7 @@ private fun MeterCard() {
                     }, c.hour, c.minute, android.text.format.DateFormat.is24HourFormat(ctx)).show()
                 }, Modifier.testTag("gps-meter-at")) { Text(t("Or runs out at…"), color = HandyColors.Accent) }
             }
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            com.handytools.app.ui.ChipFlow(verticalAlignment = Alignment.CenterVertically) {
                 Text(t("Remind me"), fontSize = 12.sp, color = Handy.palette.textSecondary)
                 Box(Modifier.size(8.dp))
                 ChipRow { GpsMath.meterLeads.forEach { m -> HChip("$m " + t("min before"), lead == m) { lead = m; GpsMeter.setLead(ctx, m) } } }
@@ -409,7 +412,7 @@ private fun Hud(metric: Boolean, onClose: () -> Unit) {
     var mirrored by remember { mutableStateOf(true) }
     val fix by GpsFeed.fix
     GpsFeed.tripTick.intValue   // read so the page redraws on every fix
-    Dialog(onClose, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+    com.handytools.app.ui.SolidDialog(onClose, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
         val view = LocalView.current
         DisposableEffect(Unit) {
             val w = (view.parent as? DialogWindowProvider)?.window

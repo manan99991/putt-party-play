@@ -72,11 +72,12 @@ object MemoryEngine {
      */
     suspend fun index(ctx: Context, limit: Int = DEFAULT_LIMIT, shouldPause: () -> Boolean = { ThermalGuard.busy(ctx) }, onProgress: (Float) -> Unit): List<MemEntry> = withContext(Dispatchers.IO) {
         val cache = loadCache(ctx).associateBy { key(it) }
-        val refs = mediaRefs(ctx, limit)
+        // The newest are read first, [limit] at a time; what was read before stays, and pending() counts all the rest.
+        val refs = mediaRefs(ctx, Int.MAX_VALUE)
         val liveKeys = refs.mapTo(HashSet()) { key(it.video, it.id) }
         val merged = HashMap(cache.filterKeys { liveKeys.contains(it) })
         // New, changed, or an old text-only entry that never got labels.
-        val todo = refs.filter { r -> val h = merged[key(r.video, r.id)]; h == null || h.date != r.date || h.labels.isEmpty() }
+        val todo = refs.filter { r -> val h = merged[key(r.video, r.id)]; h == null || h.date != r.date || h.labels.isEmpty() }.take(limit)
         if (todo.isEmpty()) {
             val snap = merged.values.sortedByDescending { it.date }
             onProgress(1f); saveCache(ctx, snap); return@withContext snap
@@ -92,11 +93,14 @@ object MemoryEngine {
                 val image = if (r.video) frame?.let { InputImage.fromBitmap(it, 0) }
                             else runCatching { InputImage.fromFilePath(ctx, uri) }.getOrNull()
                 if (image == null) { frame?.recycle(); onProgress((i + 1).toFloat() / total); continue }  // unreadable — retried later
-                val text = runCatching { ocr.process(image).await().text }.getOrNull() ?: ""
-                val labels = runCatching { labeler.process(image).await() }.getOrNull()
+                // One that isn't read in ten seconds is passed over and tried again next time; nothing waits behind it.
+                var late = false
+                val text = kotlinx.coroutines.withTimeoutOrNull(10_000) { runCatching { ocr.process(image).await().text }.getOrDefault("") } ?: "".also { late = true }
+                if (late) { onProgress((i + 1).toFloat() / total); continue }
+                val labels = kotlinx.coroutines.withTimeoutOrNull(10_000) { runCatching { labeler.process(image).await() }.getOrDefault(emptyList()) }.also { late = it == null }
                     ?.filter { it.confidence >= 0.5f }?.sortedByDescending { it.confidence }?.take(6)?.map { MemLabel(it.text, it.confidence) } ?: emptyList()
                 merged[key(r.video, r.id)] = MemEntry(r.id, r.date, text, labels, r.video)
-                frame?.recycle()
+                if (!late) frame?.recycle()
                 if (i % 12 == 11) saveCache(ctx, merged.values.sortedByDescending { it.date })   // persist so we never lose work
                 onProgress((i + 1).toFloat() / total)
             }
@@ -109,7 +113,7 @@ object MemoryEngine {
     }
 
     /** How many photos/videos still need reading, so the UI can show the backlog and offer to continue. */
-    fun pending(ctx: Context, limit: Int = DEFAULT_LIMIT): Int {
+    fun pending(ctx: Context, limit: Int = Int.MAX_VALUE): Int {
         val cache = loadCache(ctx).associateBy { key(it) }
         return mediaRefs(ctx, limit).count { r -> val h = cache[key(r.video, r.id)]; h == null || h.date != r.date || h.labels.isEmpty() }
     }

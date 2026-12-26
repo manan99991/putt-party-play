@@ -30,8 +30,8 @@ internal data class SavedPassage(val name: String, val uri: String, val passage:
  */
 internal object WordFinder {
     private const val PREFS = "wordfinder"
-    private const val MAX_DOCS = 400
-    private const val MAX_TEXT = 2_000_000
+    internal const val MAX_DOCS = 5_000
+    private const val MAX_TEXT = 20_000_000
     private val supportedExt = setOf("txt", "md", "csv", "log", "json", "docx", "xlsx", "pptx", "pdf")
 
     /** Process-level cache so switching tabs/screens doesn't re-index. */
@@ -98,7 +98,7 @@ internal object WordFinder {
                 }
             }
         } catch (_: Exception) {}
-        if (depth < 5) dirs.forEach { id ->
+        if (depth < 20) dirs.forEach { id ->
             if (out.size < MAX_DOCS) listChildren(ctx, tree, DocumentsContract.buildChildDocumentsUriUsingTree(tree, id), out, depth + 1)
         }
     }
@@ -273,19 +273,18 @@ internal object WordFinder {
                 PDDocument.load(ins).use { doc ->
                     val stripper = PDFTextStripper()
                     stripper.startPage = 1
-                    stripper.endPage = minOf(doc.numberOfPages, 150)
                     text = stripper.getText(doc) ?: ""
                 }
             }
         } catch (_: Throwable) { text = "" }
         if (text.isNotBlank() && text.count { it.isLetterOrDigit() } > 20) return text.take(MAX_TEXT) to false
-        // Scanned PDF: no text layer. Best effort — OCR the first few pages on-device.
+        // Scanned PDF: no text layer, so every page is read on the phone.
         val ocr = StringBuilder()
         try {
             val recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
             try {
                 val pages = DocEngine.pdfPageCount(ctx, uri)
-                for (i in 0 until minOf(pages, 6)) {
+                for (i in 0 until pages) {
                     val bmp: Bitmap = DocEngine.renderPdfPage(ctx, uri, i, 1400) ?: continue
                     val t = recognizer.process(InputImage.fromBitmap(bmp, 0)).await().text
                     bmp.recycle()

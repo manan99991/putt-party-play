@@ -5,6 +5,7 @@ import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.YearMonth
 import java.time.temporal.TemporalAdjusters
+import com.handytools.app.tools.receipts.PaperDates
 import kotlin.math.abs
 import kotlin.math.max
 
@@ -22,7 +23,7 @@ object BoardReader {
         val minX get() = x; val maxX get() = x + w; val minY get() = y; val maxY get() = y + h; val midX get() = x + w / 2; val midY get() = y + h / 2
     }
 
-    data class Item(val text: String, val section: String = "", val done: Boolean = false, val person: String? = null, val due: LocalDateTime? = null, val include: Boolean = true)
+    data class Item(val text: String, val section: String = "", val done: Boolean = false, val person: String? = null, val due: LocalDateTime? = null, val include: Boolean = true, val hasTime: Boolean = false)
     data class Event(val title: String, val date: LocalDateTime?, val hasTime: Boolean = false, val place: String = "", val include: Boolean = true)
     data class PersonDay(val person: String, val day: String, val what: String)
 
@@ -85,6 +86,8 @@ object BoardReader {
             if (s[0] in doneMarks) done = true
             boxed = true; s = s.drop(1).trim()
         }
+        // An empty "[ ]" the phone read as "J", "[J", "[1" or "L]" in front of the words (23 Dec: "J Buy paint").
+        Regex("""^(?:[\[({|][^\w\s]?[JLIl1|]?[\])}|]?|[JL][\])|])\s+(?=[\p{L}\d])""").find(s)?.let { if (s.length > it.value.length + 2) { boxed = true; s = s.substring(it.value.length) } }
         if (s.length > 3 && "oO0D".contains(s[0]) && s[1] == ' ') { boxed = true; s = s.drop(2) }
         // An empty box read as "(o" / "[0" run into the word ("(omilk"): on the phone's text recognition a drawn "[ ]"
         // often comes back so. Only when no closing bracket follows in that word, so "(optional) milk" stays.
@@ -94,12 +97,15 @@ object BoardReader {
         }
         Regex("""^\(?\d{1,2}[.)]\s+""").find(s)?.let { s = s.substring(it.range.last + 1); boxed = true }
         if (s.isNotEmpty() && s.last() in doneMarks) { done = true; s = s.dropLast(1) }
+        // "paint -2 cans": the dash between words stands on its own.
+        s = s.replace(Regex("(?<=\\p{L}) [-–—](?=\\d+ \\p{L})"), " - ")
         return Triple(s.trim { it.isWhitespace() || it == ':' }, done, boxed)
     }
 
     fun isHeading(raw: String, height: Double, median: Double): Boolean {
         val t = raw.trim()
         val letters = t.filter { it.isLetter() }
+        if (weekday(t) != null) return true
         if (letters.length < 3 || t.split(' ').filter { it.isNotEmpty() }.size > 5) return false
         if (t.isNotEmpty() && (t[0] in doneMarks || t[0] in boxMarks)) return false
         val caps = letters == letters.uppercase() && letters != letters.lowercase()
@@ -123,23 +129,58 @@ object BoardReader {
         return cols.sortedBy { c -> c.minOf { it.minX } }.map { c -> c.sortedBy { it.minY } }
     }
 
-    fun lists(lines: List<Line>, now: LocalDateTime): Board {
+    /** Rows that start with a day ("Mon Dec 28   Dentist 9:30"), read as one piece or as two side by side: events, and the lines that are left. */
+    private fun agenda(lines: List<Line>, now: LocalDateTime): Pair<List<Event>, List<Line>> {
+        val events = ArrayList<Event>(); val used = HashSet<Line>()
+        for (l in lines.sortedBy { it.minY }) {
+            if (l in used) continue
+            val row = lines.filter { it !in used && it.minX >= l.minX && abs(it.midY - l.midY) < 0.6 * max(l.h, it.h) }.sortedBy { it.minX }
+            if (row.firstOrNull() !== l) continue
+            val all = row.joinToString("  ") { it.text.trim() }
+            val d = PaperDates.all(all, now.toLocalDate()).firstOrNull() ?: continue
+            val head = all.substring(0, d.range.first).trim().trim(',', '.')
+            if (head.isNotEmpty() && weekday(head) == null) continue
+            var title = all.substring(d.range.last + 1).trim()
+            if (title.count { it.isLetter() } < 2) continue
+            val t = time(title)?.takeIf { x -> title.substring(x.third).any { it == ':' || it.isLetter() } }
+            if (t != null) title = title.removeRange(t.third)
+            title = title.trim { it.isWhitespace() || it in "@-–—,:|•" }.removeSuffix(" at").trim()
+            events += Event(title.ifEmpty { all }, if (t != null) d.day.atTime(t.first, t.second) else d.day.atStartOfDay(), hasTime = t != null)
+            used += row
+        }
+        // One such row in a list of jobs is a job with a date; two or more are a plan for the week.
+        return if (events.size < 2) emptyList<Event>() to lines else { val top = used.minOf { it.minY }; events to lines.filter { it !in used && (it.midY > top || item(it.text).third) } }   // a title over the plan isn't a job
+    }
+
+    fun lists(all: List<Line>, now: LocalDateTime): Board {
+        // A bare "J" or "L" in front of two or more lines is their boxes, not two people called J.
+        val bare = Regex("^[JL]\\s+(?=\\p{L})"); val boxes = all.any { bare.containsMatchIn(it.text.trim()) } && all.count { bare.containsMatchIn(it.text.trim()) || item(it.text).third } >= 2
+        val (events, lines) = agenda(if (boxes) all.map { it.copy(text = it.text.trim().replace(bare, "☐ ")) } else all, now)
         val heights = lines.map { it.h }.sorted()
         val median = if (heights.isEmpty()) 0.0 else heights[heights.size / 2]
         val sections = ArrayList<String>(); val tasks = ArrayList<Item>()
         for (col in columns(lines)) {
-            var section = ""
+            var section = ""; var day: LocalDate? = null
             for (l in col) {
-                if (isHeading(l.text, l.h, median)) { section = l.text.trim { it == ':' || it == ' ' }; sections.add(section); continue }
+                // Jobs written under "Saturday" are for that Saturday.
+                if (isHeading(l.text, l.h, median)) { section = l.text.trim { it == ':' || it == ' ' }; sections.add(section); day = weekday(section)?.let { nextDay(weekdays[it], now.toLocalDate()) }; continue }
                 val (text, done, _) = item(l.text)
                 if (text.count { it.isLetter() } < 2) continue
-                tasks.add(Item(text, section, done, due = due(text, now)))
+                val (d, timed) = whenIn(text, now, day)
+                tasks.add(Item(text, section, done, due = d, hasTime = timed))
             }
         }
-        return Board(Kind.LISTS, sections, tasks)
+        return Board(Kind.LISTS, sections, tasks, events)
     }
 
-    /** "by Friday", "tomorrow", "today" in a task → its due date. */
+    /** When a job is for, and whether it has a time: the day in its own words, else [under] (the day it's written under), else today for a time still to come. */
+    fun whenIn(s: String, now: LocalDateTime, under: LocalDate? = null): Pair<LocalDateTime?, Boolean> {
+        val t = PaperDates.timeIn(s)
+        val day = due(s, now)?.toLocalDate() ?: under ?: t?.let { now.toLocalDate().takeIf { d -> d.atTime(t).isAfter(now) } } ?: return null to false
+        return (if (t != null) day.atTime(t) else day.atStartOfDay()) to (t != null)
+    }
+
+    /** "by Friday", "tomorrow", "today", "by Dec 30", "12/30" in a task: the day it's due. */
     fun due(s: String, now: LocalDateTime): LocalDateTime? {
         val low = s.lowercase()
         val today = now.toLocalDate()
@@ -151,7 +192,7 @@ object BoardReader {
             if (Regex("\\b$n[a-z]*\\b").containsMatchIn(low) && Regex("\\b(by|on|due|before)\\s+$n").containsMatchIn(low))
                 return today.with(TemporalAdjusters.next(days[i])).atStartOfDay()
         }
-        return null
+        return PaperDates.all(s, today).firstOrNull()?.day?.atStartOfDay()
     }
 
     /** Which month a calendar shows: the one where the day numbers sit under the right weekdays (Mon = 0). */

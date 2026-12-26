@@ -27,32 +27,32 @@ object SmartRuns {
      *  many of its things in two weeks make it worth offering on their own. */
     enum class Kind(val id: String, val title: String, val line: String, val section: Section, val looksAt: Media, val color: Long,
                     val habitTools: Set<String>, val threshold: Int) {
-        RECEIPTS("receipts", "Today's receipts into my expense sheet",
-            "Finds the receipts you photographed or saved as PDFs today and adds each one to your expense sheet — shop, date, total, tax — after you look them over.",
+        RECEIPTS("receipts", "New receipts into my expense sheet",
+            "Finds receipts in your photos, screenshots and PDFs that aren't in your expense sheet yet. You look each one over, then it goes in. One you add or skip never comes back.",
             Section.MONEY, Media.PHOTOS_AND_PDFS, 0xFF10B981, setOf("receipts", "sorted"), 8),
-        DRIVES("drives", "Today's drives into my mileage log",
-            "Lists the drives your phone noticed today — when, from where to where, how far. Tap which were for work and they go into your mileage log with the IRS rate.",
+        DRIVES("drives", "My drives into my mileage log",
+            "Lists the drives your phone noticed and you haven't sorted yet — when, from where to where, how far. Tap which were for work and they go into your mileage log with the IRS rate.",
             Section.MONEY, Media.RECORDS, 0xFF0EA5E9, setOf("gpsdash"), 6),
         OVERDUE_INVOICES("overdueInvoices", "Nudge me about overdue invoices",
             "When an invoice passes its pay-by day, a reminder email is ready — the invoice attached, the right tone for how late it is. You read it and tap Send.",
             Section.MONEY, Media.RECORDS, 0xFFEF4444, setOf("invoice"), 2),
-        HEAVY_VIDEOS("heavyVideos", "Make today's heavy videos smaller",
-            "Re-saves today's big videos in a smaller format that looks the same, checks every one frame by frame, and shows how much space you'd get back.",
+        HEAVY_VIDEOS("heavyVideos", "Make new heavy videos smaller",
+            "Re-saves your new big videos in a smaller format that looks the same, checks every one frame by frame, and shows how much space you'd get back.",
             Section.MEDIA, Media.VIDEOS, 0xFF8B5CF6, setOf("media", "converter"), 4),
         TIDY_PHOTOS("tidyPhotos", "Tidy up screenshots, duplicates and bursts",
-            "Finds old screenshots you won't need, copies of the same photo and the hidden extra frames of bursts — keeping receipts, tickets, codes, favourites and the best copy — and shows how much space they'd free.",
+            "Finds old screenshots you won't need, copies of the same photo and the hidden extra frames of bursts — keeping receipts, tickets, codes, favorites and the best copy — and shows how much space they'd free.",
             Section.CARE, Media.PHOTOS, 0xFF14B8A6, setOf("cleanup", "storage"), 200),
-        READY_TO_POST("readyToPost", "Get today's best videos ready to post",
-            "Picks today's best clips, gives them your look and the tall size Reels, TikTok and Shorts want, ready for you to watch and post.",
+        READY_TO_POST("readyToPost", "Get my best new videos ready to post",
+            "Picks the best of your new clips, gives them your look and the tall size Reels, TikTok and Shorts want, ready for you to watch and post.",
             Section.MEDIA, Media.VIDEOS, 0xFFEC4899, setOf("videofx", "beatreel"), 10),
-        DAY_COLLAGE("dayCollage", "Today's photos as one collage",
-            "Picks the best photos of the people you took today — sharp, no repeats — and lays them out as one beautiful picture to keep or send.",
+        DAY_COLLAGE("dayCollage", "My newest photos as one collage",
+            "Picks the best photos of people you took since the last one — sharp, no repeats — and lays them out as one beautiful picture to keep or send.",
             Section.MEDIA, Media.PHOTOS, 0xFFF59E0B, setOf("stitch", "memory"), 30),
         BUSINESS_CARDS("businessCards", "Business cards into my contacts",
-            "Reads the business cards you photographed today and turns each into a contact, skipping anyone you already have.",
+            "Reads new photos of business cards and turns each into a contact, skipping anyone you already have.",
             Section.MONEY, Media.PHOTOS, 0xFF3B82F6, setOf("wallet"), 5),
-        PAPER_PDFS("paperPDFs", "Today's paper into searchable PDFs",
-            "Turns the letters, bills and forms you photographed today into clean, flat PDFs you can search — pages taken together become one file, named from what it says.",
+        PAPER_PDFS("paperPDFs", "New paper into searchable PDFs",
+            "Turns new photos of letters, bills and forms into clean, flat PDFs you can search — pages taken together become one file, named from what it says.",
             Section.MONEY, Media.PHOTOS, 0xFF6366F1, setOf("docs", "pdfconvert"), 6),
         WEEK_FILM("weekFilm", "My week, as one short film",
             "Once a week, picks the best moments — sharp photos of your people, the liveliest seconds of your clips — and cuts them into one tall film, day by day, with a title. Watch it, add your music, keep it.",
@@ -61,7 +61,7 @@ object SmartRuns {
             "Saves a copy of every contact to Files each week and tells you if anyone has disappeared since the last copy — one tap brings back a contact deleted by mistake.",
             Section.CARE, Media.RECORDS, 0xFF0891B2, setOf("cleanup"), 1000000),
         VOICE_NOTES("voiceNotes", "Voice memos into written notes",
-            "Listens to the voice memos you saved today — on your phone, nothing sent anywhere — and writes each one up: what it's about, the key points, and the to-dos with who and when, ready for Reminders.",
+            "Listens to your new voice memos — on your phone, nothing sent anywhere — and writes each one up: what it's about, the key points, and the to-dos with who and when, ready for Reminders.",
             Section.MONEY, Media.AUDIO, 0xFF7C3AED, setOf("voice"), 1000000),
         ;
         /** Comes back once a week, not every day. */
@@ -95,6 +95,9 @@ object SmartRuns {
         val start = max(lastRun ?: (now - 24L * 3600_000), floor)
         return min(start, now)..now
     }
+
+    /** What an autorun looks at when the person opens it themselves: since the last run, and never less than the last 24 hours. */
+    fun openedWindow(lastRun: Long?, now: Long): LongRange = min(window(lastRun, now).first, now - 24L * 3600_000)..now
 
     private fun dow(weekday: Int): DayOfWeek = DayOfWeek.of(((weekday.coerceIn(1, 7) + 5) % 7) + 1)   // 1 Sunday → SUNDAY
 
@@ -179,6 +182,18 @@ object SmartRuns {
 
     /** The bar a re-saved video must clear on every checked frame to count as "looks the same". */
     const val SAME_PICTURE_DB = 38.0
+    /** The least a deliberately smaller VIDEO may match its original on its worst checked frame (the iPhone's floor, 21 Dec). Below
+     *  [SAME_PICTURE_DB] it is a touch softer, and the page says so beside Preview and Keep; below this it's never offered. */
+    const val VIDEO_FLOOR_DB = 30.0
+
+    /** The bitrates to try for a smaller video, best looking first, aiming at about 55% then 40% of the original size. [bytes] and
+     *  [seconds] are the original's; [soundBps] is its sound, which is copied as it is. Always well under the original's own
+     *  picture bitrate, so a copy can't come out the same size. Pure. */
+    fun smallerBitrates(bytes: Long, seconds: Double, soundBps: Int = 128_000): List<Int> {
+        if (bytes <= 0 || seconds <= 0) return emptyList()
+        val total = bytes * 8.0 / seconds
+        return listOf(0.55, 0.40).map { max(150_000.0, total * it - soundBps).roundToInt() }.filter { it < total * 0.8 }.distinct()
+    }
 
     /** A smaller video is offered only when it saves real space: at least 20% and at least 10 MB. */
     fun worthIt(original: Long, smaller: Long): Boolean =

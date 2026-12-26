@@ -38,8 +38,8 @@ object FixIt {
                urgency = Urgency.StopNow, steps = listOf("Slow down and avoid hard acceleration.", "Stop driving as soon as it's safe.", "Get it checked before driving far; a garage reads the fault code in minutes."), icon = "engine.combustion.fill"),
         Answer(id = "car-engine", title = "Check engine (amber engine)", meaning = "The engine or emissions system found a fault. Often minor, like a loose fuel cap.",
                urgency = Urgency.Soon, steps = listOf("Check the fuel cap is tight; the light can take a few drives to go out.", "Drive gently and watch for it flashing (then stop).", "Book a check: any garage or parts shop can read the fault code."), icon = "engine.combustion"),
-        Answer(id = "car-tyre", title = "Tyre pressure (horseshoe with !)", meaning = "One or more tyres are low on air.",
-               urgency = Urgency.Soon, steps = listOf("Look at all four tyres for one that's flat or damaged.", "At the next stop, check the pressures and inflate to the numbers on the driver's door sticker.", "If one keeps losing air, have it checked for a puncture."), icon = "tirepressure"),
+        Answer(id = "car-tyre", title = "Tire pressure (horseshoe with !)", meaning = "One or more tires are low on air.",
+               urgency = Urgency.Soon, steps = listOf("Look at all four tires for one that's flat or damaged.", "At the next stop, check the pressures and inflate to the numbers on the driver's door sticker.", "If one keeps losing air, have it checked for a puncture."), icon = "tirepressure"),
         Answer(id = "car-abs", title = "ABS (amber ABS)", meaning = "The anti-lock brakes are off. Your normal brakes still work, but wheels can lock in a hard stop.",
                urgency = Urgency.Soon, steps = listOf("Leave more distance and brake gently, especially in the wet.", "Have the ABS checked soon."), icon = "abs.brakesignal"),
         Answer(id = "car-airbag", title = "Airbag (person with circle)", meaning = "The airbag system has a fault and may not go off in a crash.",
@@ -55,12 +55,16 @@ object FixIt {
         Answer(id = "car-fuel", title = "Low fuel (fuel pump)", meaning = "You're on the reserve.", urgency = Urgency.Soon, steps = listOf("Fill up soon; most cars have 30–50 miles left, less in older cars."), icon = "fuelpump.fill"),
         Answer(id = "car-washer", title = "Washer fluid low", meaning = "The windscreen washer fluid is low.", urgency = Urgency.Info, steps = listOf("Top up with screenwash (not just water in freezing weather)."), icon = "windshield.front.and.fluid.and.spray"),
         Answer(id = "car-service", title = "Service due (spanner)", meaning = "The car is due its routine service.", urgency = Urgency.Info, steps = listOf("Book a service; the car's handbook says how to reset the light afterwards."), icon = "wrench.and.screwdriver.fill"),
+        Answer(id = "car-adblue", title = "AdBlue or DEF low (blue drop, diesels)", meaning = "The fluid that cleans the exhaust is running out. When it's empty, the car won't start again.",
+               urgency = Urgency.Soon, steps = listOf("Buy AdBlue or DEF at a fuel station and fill it into its own cap, usually blue.", "Never put it in the fuel tank. If that happens, don't start the engine and call a garage.", "The light can take a few miles to go out."), icon = "drop.fill"),
+        Answer(id = "car-turtle", title = "Reduced power (turtle, electric cars)", meaning = "The car limits its power, mostly because the battery is very low, very cold or very hot.",
+               urgency = Urgency.Soon, steps = listOf("Drive gently to a charger.", "If the battery isn't low, let the car stand for a while, then try again.", "If it stays on, have it checked."), icon = "tortoise.fill"),
         Answer(id = "car-belt", title = "Seat belt", meaning = "Someone isn't buckled in, or a bag on a seat is being read as a person.", urgency = Urgency.Info, steps = listOf("Buckle up, or move the heavy bag off the seat."), icon = "figure.seated.seatbelt"),
     )
 
     val router: List<Answer> = listOf(
         Answer(id = "router-internet", title = "Internet light red, orange or off", meaning = "The router can't reach your provider. The problem is the line or the provider, not your phone.",
-               urgency = Urgency.Soon, steps = listOf("Check your provider's outage page or app (use mobile data).", "Turn the router (and modem, if separate) off at the wall for 30 seconds.", "Turn the modem on first, wait 2 minutes, then the router.", "Check the cable from the wall socket is pushed in firmly at both ends.", "Still red after 10 minutes? Call your provider with the light colours to hand."), icon = "globe"),
+               urgency = Urgency.Soon, steps = listOf("Check your provider's outage page or app (use mobile data).", "Turn the router (and modem, if separate) off at the wall for 30 seconds.", "Turn the modem on first, wait 2 minutes, then the router.", "Check the cable from the wall socket is pushed in firmly at both ends.", "Still red after 10 minutes? Call your provider with the light colors to hand."), icon = "globe"),
         Answer(id = "router-wifi", title = "Wi‑Fi light off, or no network to join", meaning = "The router's Wi‑Fi radio is off or the router is still starting.",
                urgency = Urgency.Soon, steps = listOf("Look for a Wi‑Fi or WLAN button on the router and press it once.", "Restart the router at the wall and give it 3 minutes.", "Your network name and password are usually on a sticker on the router's back."), icon = "wifi.slash"),
         Answer(id = "router-slow", title = "All green but slow or dropping", meaning = "The connection works, but something is slowing it down.",
@@ -72,14 +76,14 @@ object FixIt {
     val plants: List<Answer> = listOf(
         Answer(id = "plant-yellow", title = "Leaves turning yellow", meaning = "Most often too much water. Old bottom leaves yellowing one at a time is normal.", urgency = Urgency.Soon,
                steps = listOf("Push a finger into the soil: if it's damp 3 cm down, don't water.", "Water only when the top few cm are dry, and empty the saucer after.", "Make sure the pot has a drainage hole."), icon = "leaf.fill"),
-        Answer(id = "plant-crispy", title = "Brown, crispy tips", meaning = "Dry air, not enough water, or too much fertiliser.", urgency = Urgency.Info,
-               steps = listOf("Water deeply when the top of the soil is dry.", "Move it away from radiators and air conditioning.", "Flush the pot with plenty of water once to wash out fertiliser salts.", "Trim the brown tips with clean scissors."), icon = "leaf.fill"),
+        Answer(id = "plant-crispy", title = "Brown, crispy tips", meaning = "Dry air, not enough water, or too much fertilizer.", urgency = Urgency.Info,
+               steps = listOf("Water deeply when the top of the soil is dry.", "Move it away from radiators and air conditioning.", "Flush the pot with plenty of water once to wash out fertilizer salts.", "Trim the brown tips with clean scissors."), icon = "leaf.fill"),
         Answer(id = "plant-droop-dry", title = "Drooping, soil dry", meaning = "Thirsty.", urgency = Urgency.Soon,
                steps = listOf("Water slowly until it runs out of the bottom.", "Very dry soil: stand the pot in a bowl of water for 20 minutes.", "It should perk up within a day."), icon = "drop.fill"),
         Answer(id = "plant-droop-wet", title = "Drooping, soil wet", meaning = "The roots may be rotting from too much water.", urgency = Urgency.Soon,
                steps = listOf("Ease it out of the pot and look at the roots: healthy ones are firm and pale.", "Cut off brown, mushy roots with clean scissors.", "Repot in fresh, dry potting mix with a drainage hole, and water less."), icon = "exclamationmark.triangle.fill"),
         Answer(id = "plant-powder", title = "White powder on leaves", meaning = "Powdery mildew, a fungus that likes still, damp air.", urgency = Urgency.Soon,
-               steps = listOf("Remove the worst leaves.", "Give it more air and light; water the soil, not the leaves.", "Spray with 1 teaspoon of baking soda and a drop of washing-up liquid in 1 litre of water, weekly."), icon = "aqi.low"),
+               steps = listOf("Remove the worst leaves.", "Give it more air and light; water the soil, not the leaves.", "Spray with 1 teaspoon of baking soda and a drop of washing-up liquid in 1 liter of water, weekly."), icon = "aqi.low"),
         Answer(id = "plant-bugs", title = "Sticky leaves or tiny bugs", meaning = "Aphids, scale or mealybugs.", urgency = Urgency.Soon,
                steps = listOf("Move it away from your other plants.", "Wipe leaves (tops and undersides) with soapy water on a cloth.", "Dab white fluffy bugs with rubbing alcohol on a cotton bud.", "Repeat every few days for 2 weeks."), icon = "ant.fill"),
         Answer(id = "plant-leggy", title = "Long, pale, stretched stems", meaning = "Not enough light.", urgency = Urgency.Info,
@@ -90,7 +94,7 @@ object FixIt {
 
     val laundry: List<Answer> = listOf(
         Answer(id = "lab-tub", title = "Tub with water (dots or a number)", meaning = "Machine washable. The number or dots is the most heat it takes: 1 dot about 30 °C, 2 dots 40 °C, 3 dots 50 °C. A hand in the tub means hand wash; a cross means don't wash.", urgency = Urgency.Info, steps = listOf("Lines under the tub mean a gentler cycle: one line synthetics, two lines delicates or wool."), icon = "drop.fill"),
-        Answer(id = "lab-triangle", title = "Triangle", meaning = "Bleach. Plain triangle: any bleach. Two stripes inside: only colour-safe, non-chlorine bleach. Crossed out: no bleach.", urgency = Urgency.Info, steps = listOf(), icon = "triangle"),
+        Answer(id = "lab-triangle", title = "Triangle", meaning = "Bleach. Plain triangle: any bleach. Two stripes inside: only color-safe, non-chlorine bleach. Crossed out: no bleach.", urgency = Urgency.Info, steps = listOf(), icon = "triangle"),
         Answer(id = "lab-square-circle", title = "Square with a circle", meaning = "Tumble dryer. Dots inside are the heat: one dot low, two dots normal. Crossed out: don't tumble dry.", urgency = Urgency.Info, steps = listOf(), icon = "square"),
         Answer(id = "lab-square-lines", title = "Square with lines, no circle", meaning = "Dry it naturally. A curved line at the top: hang on a line. Three lines down: drip dry. One flat line across: dry flat (knits).", urgency = Urgency.Info, steps = listOf(), icon = "square.split.1x2"),
         Answer(id = "lab-iron", title = "Iron", meaning = "Dots are the heat: one dot low (silk, synthetics), two dots medium (wool), three dots hot (cotton, linen). Crossed out: don't iron.", urgency = Urgency.Info, steps = listOf(), icon = "flame"),
@@ -120,6 +124,15 @@ object FixIt {
         add(Code("Bosch", listOf("E15"), a("bosch-e15", "Bosch E15: water in the base", "The leak sensor in the base found water, so it stopped.", listOf("Turn it off and unplug it.", "Tip it back gently (or soak up the water in the base tray) so the float drops.", "Use less detergent and check the door seal and hoses for leaks.", "Leave it a few hours to dry, then try again."), Urgency.StopNow)))
         add(Code("Bosch", listOf("E24", "E25"), a("bosch-e24", "Bosch E24 / E25: not draining", "The water can't drain out.", listOf("Turn it off.", "Take out the filter at the bottom of the tub and rinse it.", "Lift the little cover beside the filter and clear anything stuck in the pump.", "Check the drain hose isn't kinked, and the sink drain it goes into isn't blocked."))))
         add(Code("Bosch", listOf("E22"), a("bosch-e22", "Bosch E22: filter blocked", "The filter at the bottom of the tub is clogged.", listOf("Twist out the filter, rinse it under the tap and scrub the mesh.", "Put it back firmly and run the cycle again."))))
+        add(Code("Whirlpool", listOf("F8E1", "LOFL", "LF", "LO"), a("whi-f8e1", "Whirlpool F8 E1 / LO FL: not enough water", "The water comes in too slowly or not at all.", noWater)))
+        add(Code("Whirlpool", listOf("F9E1"), a("whi-f9e1", "Whirlpool F9 E1: draining too slowly", "The water takes too long to drain out.", noDrain)))
+        add(Code("Whirlpool", listOf("F5E2"), a("whi-f5e2", "Whirlpool F5 E2: door isn't locked", "The door isn't shut or the lock can't latch.", door)))
+        add(Code("Whirlpool", listOf("SUD", "SD"), a("whi-sud", "Whirlpool Sud: too many suds", "There's too much foam inside.", suds, Urgency.Info)))
+        add(Code("Whirlpool", listOf("LOC", "LC"), a("whi-lc", "Whirlpool LC: controls are locked", "Not a fault: the buttons are locked.", listOf("Hold the button with the lock on it for 3 seconds."), Urgency.Info)))
+        add(Code("Miele", listOf("F11"), a("mie-f11", "Miele F11: not draining", "The water can't drain out.", listOf("Turn the machine off.", "Straighten the drain hose if it's kinked.", "Take out the filters, rinse them, and clear anything from under them.", "Put them back firmly and run the cycle again."))))
+        add(Code("Miele", listOf("F12", "F13", "F132"), a("mie-f13", "Miele F12 / F13: no water coming in", "The machine can't fill with water.", noWater)))
+        add(Code("Miele", listOf("F33"), a("mie-f33", "Miele F33: door isn't closed", "Something keeps the door from closing.", door)))
+        add(Code("Miele", listOf("F70"), a("mie-f70", "Miele F70: leak protection", "The waterproof system found water and stopped the machine.", listOf("Turn the machine off and close the water tap.", "Look for water under it and at the hoses.", "Don't use it again until it has been repaired."), Urgency.StopNow)))
     }
     val stains: List<Answer> = run {
         val last = listOf("Check the care label first, and test anything new on a hidden seam.", "Don't put it in the dryer or iron it until the stain is gone: heat sets it for good.")
@@ -130,7 +143,7 @@ object FixIt {
             s("stain-grease", "Grease, oil or butter", listOf("Blot off what you can.", "Sprinkle baking soda or cornflour, leave 15 minutes, brush off.", "Work in a drop of washing-up liquid, then wash in the warmest water the label allows.")),
             s("stain-blood", "Blood", listOf("Use cold water only: hot water cooks it into the fabric.", "Rinse from the back, then rub with soap or a little hydrogen peroxide on white fabric only.", "Wash cold.")),
             s("stain-grass", "Grass", listOf("Rub in liquid detergent (an enzyme or 'bio' one works best).", "Leave 15 minutes, or dab with white vinegar.", "Wash as warm as the label allows.")),
-            s("stain-ink", "Ink (ballpoint)", listOf("Put a paper towel under it.", "Dab rubbing alcohol or hand sanitiser on with a cotton ball; the ink moves into the towel.", "Keep moving to a clean bit of towel, then rinse and wash.")),
+            s("stain-ink", "Ink (ballpoint)", listOf("Put a paper towel under it.", "Dab rubbing alcohol or hand sanitizer on with a cotton ball; the ink moves into the towel.", "Keep moving to a clean bit of towel, then rinse and wash.")),
             s("stain-makeup", "Makeup or foundation", listOf("Dab on micellar water or a drop of washing-up liquid.", "Work it in gently with your finger, rinse cold.", "Wash as usual.")),
             s("stain-tomato", "Tomato sauce or ketchup", listOf("Scrape off the excess with a spoon.", "Rinse from the back with cold water.", "Rub in liquid detergent, leave 10 minutes, wash.")),
             s("stain-chocolate", "Chocolate", listOf("Let it harden, then scrape off what you can.", "Rinse from the back with cold water.", "Rub in detergent and wash.")),
@@ -139,7 +152,7 @@ object FixIt {
         )
     }
 
-    val brands = listOf("Samsung", "LG", "Bosch")
+    val brands = listOf("Samsung", "LG", "Bosch", "Whirlpool", "Miele")
 
     fun answers(k: Kind): List<Answer> = when (k) {
         Kind.Car -> carLights
@@ -158,6 +171,9 @@ object FixIt {
         val brand = brands.firstOrNull { up.contains(it.uppercase()) }
         val tokens = up.split(Regex("[^\\p{L}\\p{N}]+")).filter { it.isNotEmpty() && it.length <= 4 }.toSet()
         val seen = tokens.toMutableSet()
+        // "F8 E1" is shown in two halves.
+        val row = up.split(Regex("[^\\p{L}\\p{N}]+")).filter { it.isNotEmpty() }
+        for ((a, b) in row.zipWithNext()) if (a.length + b.length <= 4 && a.length >= 2 && b.length >= 2) seen += a + b
         for (t in tokens) { seen += t.replace("0", "O"); seen += t.replace("O", "0"); seen += t.replace("5", "S") }
         var found = codes.filter { c -> c.codes.any { it in seen } }
         if (brand != null) { val mine = found.filter { it.brand == brand }; if (mine.isNotEmpty()) found = mine }

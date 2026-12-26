@@ -94,7 +94,7 @@ fun RingtoneScreen() {
             AudioCore.render(ctx, listOf(AudioCore.Piece(f.first, s, s + len)), out, AudioMath.Format.M4A, bitRate = 160_000,
                 shaper = EditShaper(len, if (fade) 0.6 else 0.0, if (fade) min(2.0, len / 4) else 0.0), cancelled = cancelled, progress = report)
             AudioJobs.Result(listOf(out), "audio/mp4", "Ringtone ready — play it, then add it to your phone.",
-                listOf(AudioMath.clock(s) + " – " + AudioMath.clock(s + len), t(k.title)), extra = k)
+                listOf(AudioMath.clock(s) + " – " + AudioMath.clock(s + len), t(k.title)), extra = k, used = listOf(AudioCore.Piece(f.first, s, s + len)))
         }
     }
 
@@ -136,12 +136,12 @@ fun RingtoneScreen() {
                         HCard(Modifier.fillMaxWidth()) {
                             Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 Caption(t("Reading the clip…"))
-                                LinearProgressIndicator(progress = { reading }, Modifier.fillMaxWidth(), color = HandyColors.Accent)
+                                com.handytools.app.ui.ThinBar(progress = { reading }, Modifier.fillMaxWidth(), color = HandyColors.Accent)
                             }
                         }
                     }
                     if (analysis != null) {
-                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             HChip("Ringtone · up to 30 s", kind == Tones.Kind.RINGTONE) { kind = Tones.Kind.RINGTONE; job.clear(); if (autoPicked) pickBest() }
                             HChip("Alert · up to 10 s", kind == Tones.Kind.ALERT) {
                                 kind = Tones.Kind.ALERT; job.clear(); length = min(length, AudioMath.MAX_ALERT_SECONDS); if (autoPicked) pickBest()

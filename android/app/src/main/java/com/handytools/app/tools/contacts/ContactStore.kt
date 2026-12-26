@@ -229,7 +229,7 @@ object ContactStore {
             val open = PendingIntent.getActivity(ctx, 7791 + i, Intent(ctx, MainActivity::class.java).putExtra("route", "contacts")
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
             runCatching {
-                nm.notify(7800 + (p.id.hashCode() and 0xFF), NotificationCompat.Builder(ctx, CHANNEL).setSmallIcon(R.drawable.ic_notif)
+                com.handytools.app.tools.notice.Notices.send(ctx, com.handytools.app.tools.notice.Notices.Kind.CONTACTS, CHANNEL, 7800 + (p.id.hashCode() and 0xFF), NotificationCompat.Builder(ctx, CHANNEL).setSmallIcon(R.drawable.ic_notif)
                     .setContentTitle((if (test) I18n.t("Test") + " · " else "") + title).setContentText(body)
                     .setStyle(NotificationCompat.BigTextStyle().bigText(body)).setContentIntent(open).setAutoCancel(true).build())
             }

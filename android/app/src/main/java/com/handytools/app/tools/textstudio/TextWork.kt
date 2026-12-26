@@ -41,6 +41,18 @@ object TextWork {
 
     fun words(text: String): List<String> = text.lowercase().split(Regex("[^\\p{L}\\p{N}']+")).filter { it.length > 3 && it !in stop }
 
+    private val asks = Regex("(?i)\\b(please|can you|could you|would you|need you to|let me know|deadline|due|by (monday|tuesday|wednesday|thursday|friday|saturday|sunday|tomorrow|tonight|noon|end of))\\b|\\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|tomorrow|tonight)\\b|\\d{1,2}(:\\d{2})?\\s?[ap]\\.?m\\b|\\d{1,2}:\\d{2}")
+    /** About half as long, and never without what was asked: a question, a request, a date or a time always stays (the iPhone's rule). */
+    fun shorten(text: String): String {
+        val all = sentences(text); val n = max(1, all.size / 2)
+        if (all.size < 2) return text.trim()
+        val keep = all.indices.filter { i -> all[i].contains("?") || asks.containsMatchIn(all[i]) || com.handytools.app.tools.receipts.PaperDates.all(all[i]).isNotEmpty() }.toMutableSet()
+        if (keep.size < n) { val best = summarize(text, n).toSet(); for (i in all.indices) if (keep.size < n && all[i] in best) keep += i }
+        // "Hi Sam," goes with the first line that stays.
+        val hello = Regex("(?i)^\\s*((hi|hello|hey|dear)\\b[^,.!?\\n]{0,30}[,!])").find(text)?.groupValues?.get(1)?.takeIf { h -> keep.none { all[it].startsWith(h) } }
+        return (hello?.let { "$it\n\n" } ?: "") + keep.sorted().joinToString(" ") { all[it].trim() }
+    }
+
     /** Picks [count] real sentences by the distinct topic words each carries, never two that say the same thing. */
     fun summarize(text: String, count: Int = 3): List<String> {
         val sents = sentences(text)
@@ -93,8 +105,22 @@ object TextWork {
 
     fun bullets(text: String): String = sentences(text).joinToString("\n") { "• $it" }
 
+    /** Web and email addresses, file names and @handles: never "fixed" (dont.com became don't.com, and jane@site.com became Jane@site.Com). */
+    val addresses = Regex("""\S*(?:://|@|\b\w[\w-]*\.[A-Za-z]{2,}\b)\S*""")
+    private fun aroundAddresses(s: String, work: (String) -> String): String {
+        val kept = addresses.findAll(s).filter { m -> "://" in m.value || "@" in m.value || looksLikeAddress(m.value) }.map { it.value }.toList()
+        if (kept.isEmpty()) return work(s)
+        // Held as a mark and a letter without capitals, so a sentence that starts with an address still counts as started.
+        var held = s; kept.forEachIndexed { i, a -> held = held.replaceFirst(a, "\uE000${(0x3400 + i).toChar()}") }
+        var out = work(held); kept.forEachIndexed { i, a -> out = out.replace("\uE000${(0x3400 + i).toChar()}", a) }
+        return out
+    }
+    /** "example.com" or "notes.txt", not two sentences run together ("later.Thanks"). */
+    private fun looksLikeAddress(w: String): Boolean = Regex("""(?:^|[/(<"'])(?:www\.)?[\w-]+(?:\.[\w-]+)*\.(?:com|org|net|edu|gov|io|co|app|dev|ai|me|info|biz|tv|us|uk|ca|au|in|de|fr|es|it|pt|br|jp|cn|eu|nl|ch|pdf|docx?|xlsx?|pptx?|txt|csv|jpe?g|png|mp[34]|zip)\b""", RegexOption.IGNORE_CASE).containsMatchIn(w)
+
     /** Spacing, punctuation, "i" → "I" (English only) and capitals after a full stop. */
-    fun mechanics(input: String, english: Boolean): String {
+    fun mechanics(input: String, english: Boolean): String = aroundAddresses(input) { mechanicsOf(it, english) }
+    private fun mechanicsOf(input: String, english: Boolean): String {
         var s = input.replace(Regex(" {2,}"), " ").replace(Regex(" +([,.!?;:])"), "$1")
         if (english) s = s.replace(Regex("""\bi\b"""), "I")
         return capitalizeSentences(s)
@@ -120,14 +146,14 @@ object TextWork {
     /** Known typos put right, keeping capitals; returns the text and how many were fixed. */
     fun fixTypos(text: String): Pair<String, Int> {
         var n = 0
-        val out = Regex("[A-Za-z']+").replace(text) { m ->
+        val out = aroundAddresses(text) { t -> Regex("[A-Za-z']+").replace(t) { m ->
             val w = m.value
             val fix = typos[w.lowercase()]
             if (fix == null || fix == w.lowercase()) w else {
                 n++
                 if (w[0].isUpperCase() && fix[0].isLowerCase()) fix.replaceFirstChar { it.uppercaseChar() } else fix
             }
-        }
+        } }
         return out to n
     }
 
@@ -151,7 +177,7 @@ object TextWork {
 
     enum class Action(val title: String, val needsAI: Boolean) {
         FIX("Fix", false), REWRITE("Rewrite", true), SHORTEN("Shorten", false), EXPAND("Expand", true), BULLETS("Bullets", false),
-        SUMMARIZE("Summarize", false), REPLY("Reply", true), SUBJECT("Subject line", true)
+        SUMMARIZE("Summarize", false), REPLY("Reply", true), SUBJECT("Subject line", true), YOURS("Your way", true)
     }
     val tones = listOf("Clearer", "Friendlier", "More formal", "More casual", "Confident", "Apologetic", "Neutral")
     val answers = listOf("Yes", "Yes, but later", "No, sorry", "Ask for details", "Thank them")
@@ -165,10 +191,12 @@ object TextWork {
         Action.SUMMARIZE -> "Summarize this"
         Action.REPLY -> "Draft a " + tone.lowercase() + " reply"
         Action.SUBJECT -> "Suggest subject lines"
+        Action.YOURS -> "Do it my way"
     }
 
     /** What the phone's AI is asked for each job (the iPhone's instructions, word for word). */
-    fun instructions(a: Action, tone: String, answer: String): String = when (a) {
+    fun instructions(a: Action, tone: String, answer: String, wish: String = ""): String = when (a) {
+        Action.YOURS -> "Rewrite the user's text the way they ask: \"${wish.trim()}\". Keep every fact, name, number and date; invent nothing. Return only the finished text."
         Action.FIX -> "Correct spelling, grammar and punctuation. Keep the author's words, tone and formatting. Return only the corrected text."
         Action.REWRITE -> "Rewrite the text to be ${tone.lowercase()} while keeping its meaning and the author's voice. Return only the rewritten text."
         Action.SHORTEN -> "Cut the text to about half its length without losing any fact, name, number or request. Return only the shorter text."

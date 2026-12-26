@@ -27,7 +27,6 @@ import androidx.media3.transformer.VideoEncoderSettings
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
-import kotlinx.coroutines.withTimeoutOrNull
 import java.io.File
 import kotlin.coroutines.resume
 import kotlin.math.max
@@ -117,37 +116,19 @@ object HeavyVideos {
     }
 
     /** [uri] encoded again at [bitrate] in [mime] (sound kept as it is), into the cache. null if the phone couldn't. */
-    suspend fun encode(ctx: Context, uri: Uri, bitrate: Int, mime: String, progress: (Double) -> Unit = {}, constant: Boolean = false): File? {
+    suspend fun encode(ctx: Context, uri: Uri, bitrate: Int, mime: String, progress: (Double) -> Unit = {}, constant: Boolean = false, /** Smaller frame sides by this factor ("Smallest"), or null for the same size. */ scale: Float? = null,
+               /** The sound written again as high-quality AAC, for a film whose own sound can't be copied as it is (the iPhone's fallback, 25 Dec). */ aac: Boolean = false): File? {
         val out = File(File(ctx.cacheDir, "autoruns").also { it.mkdirs() }, "smaller-${System.nanoTime()}.mp4")
-        val ok = withContext(Dispatchers.Main) {
-            withTimeoutOrNull(30 * 60_000L) {
-                suspendCancellableCoroutine<Boolean> { cont ->
-                    val ticker = Handler(Looper.getMainLooper())
-                    val listener = object : Transformer.Listener {
-                        override fun onCompleted(composition: Composition, exportResult: ExportResult) { ticker.removeCallbacksAndMessages(null); if (cont.isActive) cont.resume(true) }
-                        override fun onError(composition: Composition, exportResult: ExportResult, exportException: ExportException) { ticker.removeCallbacksAndMessages(null); if (cont.isActive) cont.resume(false) }
-                    }
-                    val t = try {
-                        val enc = DefaultEncoderFactory.Builder(ctx)
-                            .setRequestedVideoEncoderSettings(VideoEncoderSettings.Builder().setBitrate(bitrate)
-                                .apply { if (constant) setBitrateMode(android.media.MediaCodecInfo.EncoderCapabilities.BITRATE_MODE_CBR) }.build())
-                            .setEnableFallback(true).build()
-                        Transformer.Builder(ctx).setVideoMimeType(mime).setEncoderFactory(enc).addListener(listener).build()
-                    } catch (_: Throwable) { cont.resume(false); return@suspendCancellableCoroutine }
-                    cont.invokeOnCancellation { ticker.removeCallbacksAndMessages(null); runCatching { t.cancel() } }
-                    try { t.start(EditedMediaItem.Builder(MediaItem.fromUri(uri)).build(), out.absolutePath) }
-                    catch (_: Throwable) { if (cont.isActive) cont.resume(false); return@suspendCancellableCoroutine }
-                    val holder = ProgressHolder()
-                    ticker.post(object : Runnable {
-                        override fun run() {
-                            if (!cont.isActive) return
-                            if (t.getProgress(holder) == Transformer.PROGRESS_STATE_AVAILABLE) progress(holder.progress / 100.0)
-                            ticker.postDelayed(this, 300)
-                        }
-                    })
-                }
-            } ?: false
-        }
+        val ok = com.handytools.app.tools.power.VideoJob.run(ctx, listOf(uri), out, { progress(it.toDouble()) }) { l ->
+            val enc = DefaultEncoderFactory.Builder(ctx)
+                .setRequestedVideoEncoderSettings(VideoEncoderSettings.Builder().setBitrate(bitrate)
+                    .apply { if (constant) setBitrateMode(android.media.MediaCodecInfo.EncoderCapabilities.BITRATE_MODE_CBR) }.build())
+                .setEnableFallback(true).build()
+            val looks = if (scale != null && scale < 1f) listOf<androidx.media3.common.Effect>(androidx.media3.effect.ScaleAndRotateTransformation.Builder().setScale(scale, scale).build()) else emptyList()
+            // An audio step, even one that changes nothing, makes the sound be decoded and written again rather than copied.
+            val sounds = if (aac) listOf<androidx.media3.common.audio.AudioProcessor>(androidx.media3.common.audio.SonicAudioProcessor()) else emptyList()
+            com.handytools.app.tools.power.VideoJob.builder(ctx).setVideoMimeType(mime).apply { if (aac) setAudioMimeType(MimeTypes.AUDIO_AAC) }.setEncoderFactory(enc).addListener(l).build().also { it.start(EditedMediaItem.Builder(com.handytools.app.tools.power.Hidden.film(ctx, uri)).apply { if (looks.isNotEmpty() || sounds.isNotEmpty()) setEffects(androidx.media3.transformer.Effects(sounds, looks)) }.build(), out.absolutePath) }
+        } == null
         return if (ok && out.length() > 0) out else { out.delete(); null }
     }
 
@@ -177,17 +158,19 @@ object HeavyVideos {
         } catch (_: Exception) { 0.0 } finally { runCatching { a.release() }; runCatching { b.release() } }
     }
 
-    /** A smaller copy of [item] that looks the same and saves real space, or null (the reason in [why]). */
+    /** A smaller copy of [item] that saves real space, made and checked exactly as Shrink Videos does; null with the reason in [why]. */
     suspend fun prepare(ctx: Context, item: Item, progress: (Double) -> Unit, why: (String) -> Unit = {}): Smaller? {
-        val file = resave(ctx, item.uri, item.width, item.height) { p -> progress(p * 0.9) } ?: run { why("This phone couldn't re-save it."); return null }
-        val size = file.length()
-        if (!SmartRuns.worthIt(item.bytes, size)) { file.delete(); why("It's already about as small as it can be."); return null }
-        val worst = worstMatch(ctx, item.uri, file, item.seconds)
+        var lost: String? = null
+        val made = com.handytools.app.tools.shrink.ShrinkEngine.video(ctx, com.handytools.app.tools.shrink.ShrinkEngine.Item(item.uri, item.bytes, item.name, item.created,
+            (item.seconds * 1000).toLong(), item.width, item.height, null, "video/mp4"), left = { lost = it }) { p -> progress(p.toDouble()) }
         progress(1.0)
-        if (worst < SmartRuns.SAME_PICTURE_DB) { file.delete(); why("Smaller, it wouldn't look the same."); return null }
-        return Smaller(item, file, size, worst)
+        if (made == null) { why(com.handytools.app.I18n.t(lost ?: "It couldn't get smaller without looking worse.")); return null }
+        return Smaller(item, made.file, made.after, made.worstDb)
     }
 
+    /** For the tests: a gallery that doesn't take this one. */
+    @Volatile internal var refuse: (Smaller) -> Boolean = { false }
+
     /** Saves the smaller copy beside the original in the phone's videos, with the original's date. The saved copy's uri. */
-    fun save(ctx: Context, s: Smaller): Uri? = ReadyToPost.saveVideo(ctx, s.file, s.item.name.substringBeforeLast('.') + " (smaller).mp4", s.item.created)
+    fun save(ctx: Context, s: Smaller): Uri? = if (refuse(s)) null else ReadyToPost.saveVideo(ctx, s.file, s.item.name.substringBeforeLast('.') + " (smaller).mp4", s.item.created)?.takeIf { com.handytools.app.tools.shrink.Keepsake.arrived(ctx, s.file, it) }
 }

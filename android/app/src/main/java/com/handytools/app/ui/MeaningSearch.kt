@@ -75,7 +75,7 @@ object MeaningSearch {
         }
         val forms = q.map { w ->
             val f = HashMap<String, Double>(); f[w] = 1.0
-            for (s in synonyms(w) + (pairFamily[w] ?: emptySet())) for (t in words(s)) f.putIfAbsent(t, 0.75)
+            for (s in synonyms(w) + (pairFamily[w] ?: emptySet())) for (t in words(s)) f.putIfAbsent(t, 0.55)
             if (w !in vocab && w.length >= 4) {
                 val near = vocab.filter { kotlin.math.abs(it.length - w.length) <= 2 }.map { it to distance(it, w) }.filter { it.second <= slips(w.length) }
                 near.minOfOrNull { it.second }?.let { best ->
@@ -110,7 +110,7 @@ object MeaningSearch {
         val sorted = hits.sortedWith(compareByDescending<Hit> { it.score }.thenBy { it.id })
         val top = sorted.firstOrNull()?.score ?: return emptyList()
         // Only real answers: a result far weaker than the best one is noise, not a suggestion.
-        return sorted.filter { it.score >= maxOf(1.0, top * 0.35) }
+        return sorted.filter { it.score >= maxOf(1.0, top * 0.45) }
     }
 
     /** Everyday families (the iPhone's SearchSynonyms, the groups that matter most for finding a tool). */
@@ -123,7 +123,7 @@ object MeaningSearch {
         listOf("scan", "scanner", "digitize"),
         listOf("join", "merge", "combine", "stitch"),
         listOf("park", "parked", "parking", "car"),
-        listOf("lost", "misplaced", "clap", "whistle", "find my phone", "where is my phone"),
+        listOf("lost", "misplaced", "whistle", "find my phone", "where is my phone"),
         listOf("translate", "translation", "language"),
         listOf("remove", "erase", "delete", "clean"),
         listOf("background", "backdrop", "bg"),

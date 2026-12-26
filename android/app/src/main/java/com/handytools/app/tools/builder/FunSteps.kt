@@ -14,8 +14,6 @@ import android.text.Layout
 import android.text.StaticLayout
 import android.text.TextPaint
 import com.google.mlkit.vision.common.InputImage
-import com.google.mlkit.vision.segmentation.subject.SubjectSegmentation
-import com.google.mlkit.vision.segmentation.subject.SubjectSegmenterOptions
 import com.handytools.app.HandyApp
 import com.handytools.app.tools.gifmaker.GifEncoder
 import com.handytools.app.tools.power.MediaEngine
@@ -37,32 +35,26 @@ object FunSteps {
         val b = step.block
         val ctx: Context = HandyApp.instance
         fun stop(why: String): Outcome = Outcome.Stopped(why)
-        fun fail(): Outcome = Outcome.Stopped("${b.title} couldn't finish. Try again.")
+        fun fail(): Outcome = Outcome.Stopped(com.handytools.app.I18n.f("%@ couldn't finish. Try again.", b.title))
         return when {
             b == Block.STICKER && input is Payload.Pic -> {
-                // Google's on-device cut-out. Its model is a one-time download; without it the step says so plainly.
-                val seg = SubjectSegmentation.getClient(SubjectSegmenterOptions.Builder().enableForegroundBitmap().build())
-                try {
-                    val cut = seg.process(InputImage.fromBitmap(input.bmp, 0)).await().foregroundBitmap
-                    val made = cut?.let { sticker(it) }
+                when (val r = com.handytools.app.tools.cutout.Cutout.now(ctx, input.bmp)) {
                     // Saved as a PNG so the see-through background survives being shared.
-                    if (made == null) stop("Make a sticker couldn't find a person, pet or object to cut out. Try a photo where it stands clear of the background.")
-                    else Outcome.Done(Payload.Doc(MediaEngine.png(made), "png"))
-                } catch (_: Throwable) {
-                    stop("Make a sticker needs a one-time download that isn't on this phone yet. Open Media Studio, remove a background once while online, then run this again.")
-                } finally { runCatching { seg.close() } }
+                    is com.handytools.app.tools.cutout.Cutout.Result.Cut -> sticker(r.bitmap)?.let { Outcome.Done(Payload.Doc(MediaEngine.png(it), "png")) } ?: fail()
+                    else -> stop(com.handytools.app.tools.cutout.Cutout.message(r) ?: "The photo couldn't be cut out. Try again.")
+                }
             }
 
             b == Block.EMOJI_FACES && input is Payload.Pic -> {
                 val faces = ScrubberEngine.detectFaces(input.bmp)
-                if (faces.isEmpty()) stop("Emoji over faces didn't find a face in that photo. Try one where the face is clear and turned to the camera.")
+                if (faces.isEmpty()) stop(com.handytools.app.I18n.t("Emoji over faces didn't find a face in that photo. Try one where the face is clear and turned to the camera."))
                 else Outcome.Done(Payload.Pic(emojiOver(input.bmp, faces, TextTidy.faceEmoji(step.settings["emoji"]))))
             }
 
             b == Block.MEME && input is Payload.Pic -> {
                 var top = TextTidy.memeText(step.settings["top"].orEmpty()); var bottom = TextTidy.memeText(step.settings["bottom"].orEmpty())
                 if (dryRun && top.isEmpty() && bottom.isEmpty()) { top = "TOP LINE"; bottom = "BOTTOM LINE" }
-                if (top.isEmpty() && bottom.isEmpty()) stop("Add meme text needs some words. Type a top or a bottom line, then run it again.")
+                if (top.isEmpty() && bottom.isEmpty()) stop(com.handytools.app.I18n.t("Add meme text needs some words. Type a top or a bottom line, then run it again."))
                 else Outcome.Done(Payload.Pic(meme(input.bmp, top, bottom, step.settings["style"])))
             }
 
@@ -72,15 +64,30 @@ object FunSteps {
                 val src = java.io.File(java.io.File(ctx.cacheDir, "extra-steps").also { it.mkdirs() }, "voice-${System.nanoTime()}.${input.ext.lowercase().ifEmpty { "m4a" }}").also { it.writeBytes(input.bytes) }
                 try {
                     val voice = step.settings["voice"] ?: "chipmunk"
-                    val wav = withContext(Dispatchers.Default) { revoiceIn(src, voice) ?: revoice(src, TextTidy.voiceRate(voice)) }
-                    if (wav == null) stop("Change the voice couldn't read that recording. Try another one.") else Outcome.Done(Payload.Doc(wav, "wav"))
+                    val wav = withContext(Dispatchers.Default) { if (com.handytools.app.tools.power.VoiceAudio.durationMs(src) > 600_000) long(ctx, src, voice) else (revoiceIn(src, voice) ?: revoice(src, TextTidy.voiceRate(voice)))?.let { Payload.Doc(it, "wav") } }
+                    if (wav == null) stop(com.handytools.app.I18n.t("Change the voice couldn't read that recording. Try another one.")) else Outcome.Done(wav, damaged = withContext(Dispatchers.IO) { com.handytools.app.tools.Hollow.say(ctx, listOf(com.handytools.app.tools.Hollow.Used(android.net.Uri.fromFile(src))), sound = true) })
                 } finally { src.delete() }
             }
 
             b == Block.EMOJI_MOSAIC && input is Payload.Pic -> mosaic(input.bmp, step.settings["style"])?.let { Outcome.Done(Payload.Pic(it)) } ?: fail()
 
             b == Block.VIDEO_SPEED && input is Payload.Clip ->
-                VideoSteps.speed(ctx, input.uri, TextTidy.speedRate(step.settings["speed"]))?.let { Outcome.Done(Payload.Clip(Uri.fromFile(it))) } ?: fail()
+                if (dryRun) Outcome.Done(input) else {
+                    RunProgress.begin()
+                    try { VideoSteps.speed(ctx, input.uri, TextTidy.speedRate(step.settings["speed"])) { RunProgress.set(it.toDouble()) } } finally { RunProgress.end() }?.let { Outcome.Done(Payload.Clip(Uri.fromFile(it)), damaged = withContext(Dispatchers.IO) { com.handytools.app.tools.power.Pace.silent(ctx, input.uri, TextTidy.speedRate(step.settings["speed"])) }) } ?: fail()
+                }
+
+            // The same decorations and words as the iPhone's Celebrate; an empty choice means the next festival coming up.
+            b == Block.VIDEO_CELEBRATE && input is Payload.Clip -> {
+                if (dryRun) Outcome.Done(input) else {
+                    RunProgress.begin()
+                    val made: java.io.File? = try {
+                        com.handytools.app.tools.studio.CelebrateVideo.forStep(ctx, input.uri, step.settings["theme"], step.settings["text"], step.settings["words"] != "0",
+                            { com.handytools.app.I18n.t(it) }) { p -> RunProgress.set(p) }
+                    } finally { RunProgress.end() }
+                    if (made != null) Outcome.Done(Payload.Clip(Uri.fromFile(made))) else fail()
+                }
+            }
 
             // The video goes on as it is: the finish is Post it's own card, which makes it ready for the platform and opens the app.
             b == Block.POST_TO && input is Payload.Clip -> Outcome.Done(input)
@@ -223,9 +230,21 @@ object FunSteps {
 
     // ------------------------------------------------------------------ voices
 
+    /** More than ten minutes: made stretch by stretch into an .m4a, all of it (as a .wav it wouldn't fit in the phone's memory). */
+    private fun long(ctx: android.content.Context, src: java.io.File, voice: String): Payload.Doc? {
+        val out = java.io.File(src.path + ".m4a")
+        return try {
+            if (com.handytools.app.tools.studio.Voices.characters[voice] != null) com.handytools.app.tools.audio.VoiceRender.render(ctx, android.net.Uri.fromFile(src), voice, out, { false }) { }
+            else { val (pcm, rate) = com.handytools.app.tools.power.FileTranscriber.monoPcm(src) ?: return null; val wav = java.io.File(src.path + ".wav")
+                try { wav.outputStream().use { o -> o.write(TextTidy.wavHeader(Math.round(rate * TextTidy.voiceRate(voice)).toInt(), 1, pcm.length().coerceAtMost(Int.MAX_VALUE - 100L).toInt())); pcm.inputStream().use { it.copyTo(o) } }
+                    com.handytools.app.tools.audio.AudioCore.render(ctx, listOf(com.handytools.app.tools.audio.AudioCore.Piece(android.net.Uri.fromFile(wav))), out, com.handytools.app.tools.audio.AudioMath.Format.M4A) } finally { pcm.delete(); wav.delete() } }
+            Payload.Doc(out.readBytes(), "m4a")
+        } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (_: Throwable) { null } finally { out.delete() }
+    }
+
     /**
      * The recording in one of the nineteen voices (pitch moved, words kept at their pace, the voice's room and
-     * character), as the bytes of a .wav file. At most the first ten minutes. Null if it can't be read or rendered,
+     * character), as the bytes of a .wav file. Up to ten minutes; [long] does more. Null if it can't be read or rendered,
      * so the caller falls back to plain faster-or-slower playback.
      */
     fun revoiceIn(src: java.io.File, voice: String): ByteArray? {
@@ -243,7 +262,7 @@ object FunSteps {
         } catch (_: Throwable) { null } finally { pcm.delete() }
     }
 
-    /** The recording played faster (higher, like a chipmunk) or slower (deeper), as the bytes of a .wav file. At most the first ten minutes. */
+    /** The recording played faster (higher, like a chipmunk) or slower (deeper), as the bytes of a .wav file. Up to ten minutes; [long] does more. */
     fun revoice(src: java.io.File, rate: Double): ByteArray? {
         if (rate <= 0.0) return null
         val (pcm, sampleRate) = com.handytools.app.tools.power.FileTranscriber.monoPcm(src) ?: return null
@@ -400,7 +419,8 @@ object FunSteps {
      * (slightly larger, touching) for a wall of emoji.
      */
     fun mosaic(src: Bitmap, style: String? = null, cell: Int = 28): Bitmap? {
-        val look = TextTidy.mosaicLook(style)
+        // An emoji this phone can't draw would be an empty box in the picture.
+        val look = TextTidy.mosaicLook(style).let { l -> l.copy(emojis = l.emojis.filter { com.handytools.app.ui.OldEmoji.has(it) }) }
         val (cols, rows) = TextTidy.mosaicGrid(src.width.toDouble(), src.height.toDouble(), look.long)
         if (cols <= 0 || rows <= 0) return null
         val pal = palette(look.emojis)

@@ -137,14 +137,6 @@ If your browser warned that the connection "isn't private/secure", that's expect
             return wifi ?: other
         }
 
-        fun prettySize(bytes: Long): String {
-            if (bytes <= 0) return ""
-            val kb = bytes / 1024.0
-            return when {
-                kb < 1024 -> "%.0f KB".format(kb)
-                kb < 1024 * 1024 -> "%.1f MB".format(kb / 1024)
-                else -> "%.1f GB".format(kb / 1024 / 1024)
-            }
-        }
+        fun prettySize(bytes: Long): String = if (bytes <= 0) "" else com.handytools.app.tools.Bytes.said(bytes)
     }
 }

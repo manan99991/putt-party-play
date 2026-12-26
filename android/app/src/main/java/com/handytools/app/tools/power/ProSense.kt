@@ -40,7 +40,7 @@ object ProSense {
     }
 
     enum class Scene(val title: String, val button: String, val why: String) {
-        SUNSET("Sunset spotted", "Take the best sunset shot", "Warmer colour and a slightly darker exposure so the sky keeps its glow."),
+        SUNSET("Sunset spotted", "Take the best sunset shot", "Warmer color and a slightly darker exposure so the sky keeps its glow."),
         STARS("Night sky spotted", "Take the best night-sky shot", "Long exposure and focus set to the far distance."),
         NIGHT("It's dark — night mode", "Take the best night photo", "Brighter exposure; the phone stacks frames to keep it clean."),
         PORTRAIT("Portrait spotted", "Take the best portrait", "Focus and exposure follow the face."),
@@ -48,12 +48,12 @@ object ProSense {
         PET("Pet spotted", "Take the best pet photo", "Faster shutter so a moving pet stays sharp."),
         FOOD("Food spotted", "Take the best food photo", "A touch brighter and warmer, so it looks as good as it tastes."),
         DOCUMENT("Page spotted", "Take the clearest page photo", "Sharp, even exposure so every word reads."),
-        SNOW_BEACH("Bright snow or beach", "Take the best bright-scene shot", "Brighter exposure so white looks white, not grey."),
+        SNOW_BEACH("Bright snow or beach", "Take the best bright-scene shot", "Brighter exposure so white looks white, not gray."),
         BACKLIT("Strong light behind", "Take the best shot into the light", "Exposure lifted so your subject isn't a dark shape."),
         ACTION("Movement spotted", "Freeze the action", "Shutter never slower than 1/500 s — motion freezes."),
         LANDSCAPE("Landscape spotted", "Take the best landscape", "Slightly darker exposure to keep detail in the sky."),
         CLOSEUP("Close-up spotted", "Take the best close-up", "Focus on the nearest detail."),
-        INDOOR("Indoor light", "Take the best indoor photo", "Exposure and colour balanced for indoor light."),
+        INDOOR("Indoor light", "Take the best indoor photo", "Exposure and color balanced for indoor light."),
         EVERYDAY("Ready", "Take the best photo", "The camera's own best automatic settings.");
 
         val looks: List<Look> get() = when (this) {
@@ -115,7 +115,7 @@ object ProSense {
                 else -> "Tap their face to lock focus, then shoot."
             }
             Scene.GROUP -> "Everyone in? Leave a little room around the edges."
-            Scene.SUNSET -> if (s.highlights > 0.15) "The sun is very bright — I've darkened it to keep the colours." else "Put the horizon on the lower line for more sky."
+            Scene.SUNSET -> if (s.highlights > 0.15) "The sun is very bright — I've darkened it to keep the colors." else "Put the horizon on the lower line for more sky."
             Scene.STARS -> "Rest the phone on something still — this one takes a few seconds."
             Scene.NIGHT -> "Hold still for a moment after you tap."
             Scene.PET -> "Get down to their eye level for the best shot."
@@ -268,7 +268,7 @@ object FilmingCoach {
         if (r.clipped > 0.12) return "The bright part is blown out — tap it to expose for it."
         if (r.upright && !r.recording && r.scene != VideoScene.VLOG) return "Turn the phone sideways for a video that fills TVs and YouTube."
         if (r.recording && r.seconds > 0 && r.seconds < 3) return "Keep going — clips under 3 seconds feel too short."
-        if (r.scene == VideoScene.INTERVIEW && !r.recording) return "Get close: the mic is on the phone, so 1 metre from the speaker sounds best."
+        if (r.scene == VideoScene.INTERVIEW && !r.recording) return "Get close: the mic is on the phone, so 1 meter from the speaker sounds best."
         return null
     }
 
@@ -290,7 +290,7 @@ object ShotGuide {
             Shot("Rear right corner", "Bumper and wing at an angle"),
             Shot("Passenger side", "Step back until the whole side fits"),
             Shot("Front right corner", "Bumper and wing at an angle"),
-            Shot("Wheels and tyres", "Close up on any scuffed rim"),
+            Shot("Wheels and tires", "Close up on any scuffed rim"),
             Shot("Dashboard: mileage and fuel", "Engine on, so the numbers show"),
             Shot("Inside: seats and floor", "Any stains or tears"),
             Shot("Any damage close up", "Fill the frame with the scratch or dent"))),

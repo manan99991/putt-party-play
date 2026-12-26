@@ -154,18 +154,28 @@ object LegacyVideo {
         return true
     }
 
+    /** 26 Dec: sound the phone can't play but Tenzy converts (AIFF, CAF, WMA), by its first bytes. Cheap. */
+    fun soundToConvert(ctx: Context, uri: Uri): Boolean {
+        if (!available) return false
+        val h = runCatching { ctx.contentResolver.openInputStream(uri)?.use { i -> val b = ByteArray(FileSniff.HEAD); var n = 0; while (n < b.size) { val r = i.read(b, n, b.size - n); if (r < 0) break; n += r }; b.copyOf(n) } }.getOrNull() ?: return false
+        return FileSniff.mime(h) in setOf("audio/aiff", "audio/x-caf", "audio/x-ms-wma")
+    }
+    /** Sound to convert that the phone can't already play. Reads the file (off the main thread). */
+    fun soundNeedsConvert(ctx: Context, uri: Uri): Boolean = soundToConvert(ctx, uri) && runCatching {
+        val p = android.media.MediaPlayer(); try { p.setDataSource(ctx, uri); p.prepare(); p.duration <= 0 } finally { p.release() } }.getOrDefault(true)
+
     /** MPEG program stream / elementary stream, ASF (WMV), FLV or RealMedia by their first bytes. */
     fun sniffOld(ctx: Context, uri: Uri): Boolean {
         val h = runCatching { ctx.contentResolver.openInputStream(uri)?.use { i -> ByteArray(16).also { b -> i.read(b) } } }.getOrNull() ?: return false
         fun at(vararg s: Int) = s.indices.all { (h[it].toInt() and 0xFF) == s[it] }
-        return at(0, 0, 1, 0xBA) || at(0, 0, 1, 0xB3) || at(0x30, 0x26, 0xB2, 0x75, 0x8E, 0x66, 0xCF, 0x11) || at(0x46, 0x4C, 0x56, 0x01) || at(0x2E, 0x52, 0x4D, 0x46)
+        return at(0, 0, 1, 0xBA) || at(0, 0, 1, 0xB3) || at(0x30, 0x26, 0xB2, 0x75, 0x8E, 0x66, 0xCF, 0x11) && !soundToConvert(ctx, uri) || at(0x46, 0x4C, 0x56, 0x01) || at(0x2E, 0x52, 0x4D, 0x46)
     }
 
     /** The finished MP4 for a source, kept so the same file opened twice converts once. */
     fun cachedOutput(ctx: Context, name: String, size: Long): File {
         val dir = File(ctx.cacheDir, "converted").apply { mkdirs() }
         val base = name.substringBeforeLast('.', name).replace(Regex("[/\\\\:*?\"<>|]"), "_").ifBlank { "Video" }
-        return File(dir, "$base-$size.mp4")
+        return File(dir, "$base-$size." + (if (name.substringAfterLast('.', "").lowercase() in setOf("aif", "aiff", "aifc", "caf", "wma")) "m4a" else "mp4"))
     }
 
     class Stats(val frames: Int, val deinterlaced: Long, val audioBytes: Long, val width: Int, val height: Int)
@@ -196,6 +206,8 @@ object LegacyVideo {
         var ok = false
         try {
             val info = LegacyNative.info(h)
+            // 26 Dec: sound only (AIFF, CAF, WMA): made into an M4A (AAC), the same reader, no picture.
+            if (info[0] == 0L) { val bytes = sound(h, dst, progress, cancelled); ok = true; progress(1f); return Stats(0, 0, bytes, 0, 0) }
             val hasAudio = info[2] == 1L
             val list = MediaCodecList(MediaCodecList.REGULAR_CODECS)
             fun fmt(w: Int, hh: Int) = MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_AVC, w, hh).apply {
@@ -270,8 +282,40 @@ object LegacyVideo {
         }
     }
 
+    /** The sound alone into an M4A. Throws on failure; the caller removes a half-written file. */
+    private fun sound(h: Long, dst: File, progress: (Float) -> Unit, cancelled: () -> Boolean): Long {
+        val af = MediaFormat.createAudioFormat(MediaFormat.MIMETYPE_AUDIO_AAC, 48_000, 2).apply {
+            setInteger(MediaFormat.KEY_AAC_PROFILE, MediaCodecInfo.CodecProfileLevel.AACObjectLC)
+            setInteger(MediaFormat.KEY_BIT_RATE, 192_000); setInteger(MediaFormat.KEY_MAX_INPUT_SIZE, 64 * 1024)
+        }
+        val a = MediaCodec.createEncoderByType(MediaFormat.MIMETYPE_AUDIO_AAC)
+        var m: MediaMuxer? = null
+        try {
+            a.configure(af, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE); a.start()
+            val muxer = MediaMuxer(dst.path, MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4); m = muxer
+            val mux = Mux(muxer, 1, soundOnly = true)
+            val vBuf = ByteBuffer.allocateDirect(16).order(ByteOrder.nativeOrder())
+            val aBuf = ByteBuffer.allocateDirect(512 * 1024).order(ByteOrder.nativeOrder())
+            val out = LongArray(4); var bytes = 0L; var last = 0L
+            while (true) {
+                if (cancelled()) throw IOException("cancelled")
+                val rc = LegacyNative.next(h, vBuf, aBuf, out)
+                progress((out[2] / 1000f).coerceIn(0f, 0.99f))
+                if (rc == 0) break
+                if (rc != 2) throw IOException("decode failed")
+                feedAudio(a, aBuf, out[1].toInt(), out[0], mux, null); bytes += out[1]; last = out[0]
+                drain(a, Mux.AUDIO, mux, false)
+            }
+            if (bytes == 0L) throw IOException("no sound")
+            endOfStream(a, last + 100_000); drain(a, Mux.AUDIO, mux, true)
+            if (!mux.started) throw IOException("encoder gave nothing")
+            muxer.stop()
+            return bytes
+        } finally { runCatching { a.stop() }; runCatching { a.release() }; runCatching { m?.release() } }
+    }
+
     /** Starts the muxer once every track's format is known; samples that come earlier wait. */
-    private class Mux(val muxer: MediaMuxer, val expect: Int) {
+    private class Mux(val muxer: MediaMuxer, val expect: Int, val soundOnly: Boolean = false) {
         companion object { const val VIDEO = 0; const val AUDIO = 1 }
         var started = false
         private val track = intArrayOf(-1, -1)
@@ -279,7 +323,7 @@ object LegacyVideo {
         fun format(kind: Int, f: MediaFormat) {
             if (track[kind] >= 0 || started) return
             track[kind] = muxer.addTrack(f)
-            if (track[VIDEO] >= 0 && (expect == 1 || track[AUDIO] >= 0)) {
+            if ((soundOnly && track[AUDIO] >= 0) || (track[VIDEO] >= 0 && (expect == 1 || track[AUDIO] >= 0))) {
                 muxer.start(); started = true
                 for ((k, b, i) in waiting) muxer.writeSampleData(track[k], b, i)
                 waiting.clear()
@@ -299,7 +343,7 @@ object LegacyVideo {
         while (true) {
             val i = enc.dequeueOutputBuffer(bi, if (toEnd) 10_000 else 0)
             when {
-                i == MediaCodec.INFO_TRY_AGAIN_LATER -> { if (!toEnd || ++idle > 500) return }
+                i == MediaCodec.INFO_TRY_AGAIN_LATER -> { if (!toEnd || ++idle > 3_000) return }
                 i == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED -> mux.format(kind, enc.outputFormat)
                 i >= 0 -> {
                     idle = 0
@@ -314,9 +358,11 @@ object LegacyVideo {
     }
 
     private fun inputIndex(enc: MediaCodec, kind: Int, mux: Mux, other: MediaCodec?, cancelled: () -> Boolean = { false }): Int {
+        val still = com.handytools.app.tools.StillMoving()
         while (true) {
             val i = enc.dequeueInputBuffer(10_000)
             if (i >= 0) return i
+            if (still.stuck(0)) throw IOException("the encoder stands still")
             if (cancelled()) throw IOException("cancelled")
             drain(enc, kind, mux, false)
             other?.let { drain(it, 1 - kind, mux, false) }
@@ -351,7 +397,7 @@ object LegacyVideo {
         }
     }
 
-    private fun feedAudio(enc: MediaCodec, pcm: ByteBuffer, bytes: Int, ptsUs: Long, mux: Mux, other: MediaCodec) {
+    private fun feedAudio(enc: MediaCodec, pcm: ByteBuffer, bytes: Int, ptsUs: Long, mux: Mux, other: MediaCodec?) {
         var done = 0
         while (done < bytes) {
             val i = inputIndex(enc, Mux.AUDIO, mux, other)
@@ -415,7 +461,8 @@ object LegacyJobs {
                 if (src != null && uri.scheme != "file") src.delete()
                 if (ok) {
                     job.output = out
-                    DoneNotice.finished(app, route, "Your video", "Your video is ready to play. Tap to see it.")
+                    if (out.extension == "m4a") DoneNotice.finished(app, route, "Your recording", "Your recording is ready to play. Tap to hear it.")
+                    else DoneNotice.finished(app, route, "Your video", "Your video is ready to play. Tap to see it.")
                 } else if (!job.cancel) job.failed = true
             }
             return job
@@ -428,17 +475,17 @@ object LegacyJobs {
 
 /** The card while an old video becomes an MP4: what's happening, a live bar and the time left. */
 @Composable
-fun LegacyConvertCard(job: LegacyJobs.Job, ext: String) {
+fun LegacyConvertCard(job: LegacyJobs.Job, ext: String, sound: Boolean = ext.lowercase() in setOf("aif", "aiff", "aifc", "caf", "wma")) {
     HCard(Modifier.fillMaxWidth().testTag("file-converting")) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Outlined.Movie, null, Modifier.size(22.dp), tint = HandyColors.Accent)
                 Spacer(Modifier.width(8.dp))
-                Text(I18n.t(LegacyVideo.kindName(ext)), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                Text(I18n.t(if (sound) ext.uppercase() + " audio" else LegacyVideo.kindName(ext)), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
             }
-            Text(I18n.t("This phone can't play this kind of video on its own, so Tenzy is turning it into an MP4 on your phone."),
+            Text(I18n.t(if (sound) "This phone can't play this kind of recording on its own, so Tenzy is turning it into an M4A on your phone." else "This phone can't play this kind of video on its own, so Tenzy is turning it into an MP4 on your phone."),
                 style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
-            WorkProgress("Making it an MP4…", (job.progress * 1000).toInt(), 1000, job.started)
+            WorkProgress(if (sound) "Making it an M4A…" else "Making it an MP4…", (job.progress * 1000).toInt(), 1000, job.started)
         }
     }
 }

@@ -22,7 +22,7 @@ object DocsOpenTab { var tab: Int? by mutableStateOf(null) }
  */
 @Composable
 fun DocsCaptureToolScreen() {
-    var tab by remember { mutableIntStateOf(0) }
+    var tab by remember { mutableIntStateOf(DocsOpenTab.tab?.takeIf { it in 0..3 } ?: 0) }      // the asked-for tab from the first moment, so a file goes to it
     val scan = remember { DocScanState() }
     val merge = remember { DocMergeState() }
     val finder = remember { DocFinderState() }
@@ -33,7 +33,7 @@ fun DocsCaptureToolScreen() {
         Color(0xFF06B6D4), // Merge & split
         Color(0xFFF59E0B), // Word Finder
     )
-    PowerToolPage("docs", listOf("Capture", "Scan", "Merge & split", "Word Finder"), tab, { tab = it }, accent = tabTints.getOrNull(tab)) {
+    PowerToolPage("docs", listOf("Capture", "Scan", com.handytools.app.I18n.t("Merge & split"), com.handytools.app.I18n.t("Word Finder")), tab, { tab = it }, accent = tabTints.getOrNull(tab)) {
         when (tab) {
             0 -> CapturePanel()
             1 -> DocScanPanel(scan)

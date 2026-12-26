@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.FilterChip
@@ -89,8 +90,8 @@ fun FaceEmojiScreen() {
     var result by remember { mutableStateOf<Pair<Bitmap, File>?>(null) }
     var note by remember { mutableStateOf<String?>(null) }
 
-    fun onPicked(uri: Uri?) {
-        if (uri == null) return
+    val picker = com.handytools.app.tools.rememberLinePhotos(busy = { finding || working }) { uri: Uri? ->
+        if (uri == null) return@rememberLinePhotos
         note = null; result = null; covers = emptyList(); finding = true
         scope.launch {
             val b = withContext(Dispatchers.IO) { ScrubberEngine.loadBitmap(ctx, uri, 3000) }
@@ -104,20 +105,17 @@ fun FaceEmojiScreen() {
             addMode = covers.isEmpty(); finding = false
         }
     }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { onPicked(it) }
 
-    PowerToolPage("faceemoji") {
+    PowerToolPage("faceemoji", compactHeader = photo != null) {
+        com.handytools.app.tools.AskForWork(covers.ifEmpty { null })
         val img = photo
         if (img == null) {
             HCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text("🙈", fontSize = 52.sp)
-                    Text(t("Pick a photo. Tenzy finds the faces — tap to choose which get an emoji. Great for kids' photos before posting."),
-                        style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
                     HPrimaryButton("Choose a photo", Modifier.fillMaxWidth().testTag("faceemoji-pick")) { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
-                    com.handytools.app.tools.power.SuggestedPhotos(com.handytools.app.tools.power.PhotoKinds.Kind.PEOPLE) { onPicked(it) }
                     if (finding) NoteText(t("Finding faces…"))
-                    note?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
+                    note?.let { Text(com.handytools.app.I18n.t(it), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
                 }
             }
             return@PowerToolPage
@@ -145,7 +143,9 @@ fun FaceEmojiScreen() {
                         .clickable { covers = FaceEmoji.tap(covers, c.id, current); focused = covers.firstOrNull { it.id == c.id && it.emoji != null }?.id; result = null }
                         .testTag("faceemoji-face"), contentAlignment = Alignment.Center) {
                         if (c.emoji != null) {
-                            Text(c.emoji, fontSize = with(d) { (max(w, h) * 1.2f * scale).toSp() })
+                            // As wide as it is: held inside the tap area its right and lower edge were cut off.
+                            Text(c.emoji, fontSize = with(d) { (max(w, h) * 1.2f * scale).toSp() }, style = androidx.compose.ui.text.TextStyle(), softWrap = false, overflow = androidx.compose.ui.text.style.TextOverflow.Visible,
+                                modifier = Modifier.wrapContentSize(unbounded = true).testTag("faceemoji-emoji"))
                             if (focused == c.id) Box(Modifier.size(with(d) { side.toDp() }).border(3.dp, MaterialTheme.colorScheme.primary, CircleShape))
                         } else Box(Modifier.size(with(d) { w.toDp() }, with(d) { h.toDp() }).border(2.dp, Color.White, RoundedCornerShape(6.dp)))
                     }
@@ -174,7 +174,7 @@ fun FaceEmojiScreen() {
             OutlinedButton({ focused = null; covers = covers.map { if (it.emoji != null) it.copy(emoji = current) else it }; result = null }) { Text(t("Same emoji on all")) }
             FilterChip(addMode, { addMode = !addMode }, label = { Text(t("Add by tapping")) }, modifier = Modifier.testTag("faceemoji-add"))
         }
-        note?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
+        note?.let { Text(com.handytools.app.I18n.t(it), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
         val r = result
         if (r != null) {
             Text(t("Your photo is ready"), style = MaterialTheme.typography.titleSmall, color = HandyColors.Success)

@@ -23,6 +23,7 @@ object SceneArt {
     const val H = 1350
 
     private fun emoji(c: Canvas, e: String, x: Float, y: Float, size: Float, rotate: Float = 0f) {
+        if (!com.handytools.app.ui.OldEmoji.has(e)) return
         val p = Paint(Paint.ANTI_ALIAS_FLAG).apply { textSize = size; textAlign = Paint.Align.CENTER }
         c.save(); c.rotate(rotate, x, y); c.drawText(e, x, y + size * 0.35f, p); c.restore()
     }

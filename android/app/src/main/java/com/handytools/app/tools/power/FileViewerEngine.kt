@@ -51,14 +51,7 @@ object FileViewer {
         return try { ctx.contentResolver.openFileDescriptor(uri, "r")?.use { it.statSize } ?: -1L } catch (_: Exception) { -1L }
     }
 
-    fun humanSize(bytes: Long): String {
-        if (bytes < 0) return "unknown size"
-        if (bytes < 1024) return "$bytes B"
-        val u = arrayOf("KB", "MB", "GB", "TB")
-        var v = bytes.toDouble(); var i = -1
-        while (v >= 1024 && i < u.size - 1) { v /= 1024; i++ }
-        return String.format("%.1f %s", v, u[i])
-    }
+    fun humanSize(bytes: Long): String = if (bytes < 0) "unknown size" else com.handytools.app.tools.Bytes.said(bytes)
 
     private fun header(ctx: Context, uri: Uri, n: Int = 64): ByteArray =
         try {
@@ -89,7 +82,7 @@ object FileViewer {
             startsWith(h, 0x89, 0x50, 0x4E, 0x47) -> return img(ctx, uri, name, size, "image/png", "PNG image")
             startsWith(h, 0xFF, 0xD8, 0xFF) -> return img(ctx, uri, name, size, "image/jpeg", "JPEG image")
             startsWith(h, 0x47, 0x49, 0x46, 0x38) -> return img(ctx, uri, name, size, "image/gif", "GIF image")
-            startsWith(h, 0x42, 0x4D) && ext == "bmp" -> return img(ctx, uri, name, size, "image/bmp", "Bitmap image")
+            startsWith(h, 0x42, 0x4D) && ext == "bmp" -> return img(ctx, uri, name, size, "image/bmp", com.handytools.app.I18n.t("Bitmap image"))
             h.size >= 12 && startsWith(h, 0x52, 0x49, 0x46, 0x46) && h[8].toInt() == 0x57 && h[9].toInt() == 0x45 ->
                 return img(ctx, uri, name, size, "image/webp", "WebP image")
             String(h.copyOf(minOf(16, h.size))).startsWith("SQLite format 3") ->
@@ -98,21 +91,43 @@ object FileViewer {
                 return zipFamily(ctx, uri, name, size, ext)
             // Non-zip archives: recognised and given real metadata/hex + "Open with" an extractor, but
             // not browsed inline yet (that lands with the archive-library pass).
-            startsWith(h, 0x1F, 0x8B) -> return archive(ctx, uri, name, size, "application/gzip", if (ext in setOf("tgz", "taz") || name.lowercase().endsWith(".tar.gz")) "Gzipped TAR" else "Gzip archive")
-            startsWith(h, 0x37, 0x7A, 0xBC, 0xAF) -> return Meta(name, size, "application/x-7z-compressed", Kind.BINARY, "7-Zip archive", "open with an extractor to unpack")
+            startsWith(h, 0x1F, 0x8B) -> return archive(ctx, uri, name, size, "application/gzip", if (ext in setOf("tgz", "taz") || name.lowercase().endsWith(".tar.gz")) "Gzipped TAR" else com.handytools.app.I18n.t("Gzip archive"))
+            // 26 Dec: 7-Zip is unpacked by Tenzy itself (SevenZip.kt); a locked one says so.
+            startsWith(h, 0x37, 0x7A, 0xBC, 0xAF) -> return if (sevenLocked(ctx, uri)) Meta(name, size, "application/x-7z-compressed", Kind.BINARY, com.handytools.app.I18n.t("7-Zip archive"), com.handytools.app.I18n.t("Locked with a password"))
+                else archive(ctx, uri, name, size, "application/x-7z-compressed", com.handytools.app.I18n.t("7-Zip archive"))
             startsWith(h, 0x52, 0x61, 0x72, 0x21) -> return Meta(name, size, "application/vnd.rar", Kind.BINARY, "RAR archive", "open with an extractor to unpack")
-            startsWith(h, 0x42, 0x5A, 0x68) -> return Meta(name, size, "application/x-bzip2", Kind.BINARY, "Bzip2 archive", "open with an extractor to unpack")
+            startsWith(h, 0x42, 0x5A, 0x68) -> return Meta(name, size, "application/x-bzip2", Kind.BINARY, com.handytools.app.I18n.t("Bzip2 archive"), "open with an extractor to unpack")
             startsWith(h, 0xFD, 0x37, 0x7A, 0x58) -> return Meta(name, size, "application/x-xz", Kind.BINARY, "XZ archive", "open with an extractor to unpack")
-            startsWith(h, 0x28, 0xB5, 0x2F, 0xFD) -> return Meta(name, size, "application/zstd", Kind.BINARY, "Zstandard archive", "open with an extractor to unpack")
-            startsWith(h, 0x4D, 0x5A) -> return Meta(name, size, "application/x-msdownload", Kind.BINARY, "Windows executable (PE)", "can't run on Android — showing its bytes") // MZ
+            startsWith(h, 0x28, 0xB5, 0x2F, 0xFD) -> return Meta(name, size, "application/zstd", Kind.BINARY, com.handytools.app.I18n.t("Zstandard archive"), "open with an extractor to unpack")
+            startsWith(h, 0x4D, 0x5A) -> return Meta(name, size, "application/x-msdownload", Kind.BINARY, com.handytools.app.I18n.t("Windows executable (PE)"), "can't run on Android — showing its bytes") // MZ
             startsWith(h, 0x7F, 0x45, 0x4C, 0x46) -> return Meta(name, size, "application/x-elf", Kind.BINARY, "ELF executable", null) // .ELF
             // 14 Dec: old video by its first bytes (DVD/MPEG program stream, MPEG video, Windows Media, Flash, RealMedia), so a
             // .vob sent as application/octet-stream or with no name is still a video page (LegacyVideo converts it).
+            // 26 Dec: Word 97-2003 and Excel 97-2003 by their first bytes, read on the page (OldOffice), never raw data.
+            OldOffice.isCompound(h) -> {
+                val k = runCatching { ctx.contentResolver.openInputStream(uri)?.use { i -> if (size in 1L..80_000_000L) OldOffice.kind(i.readBytes()) else null } }.getOrNull() ?: ext.takeIf { it in setOf("doc", "xls", "ppt", "dot", "xlt") }
+                return when (k) {
+                    "doc", "dot" -> Meta(name, size, "application/msword", Kind.DOC, com.handytools.app.I18n.t("Word document"), null)
+                    "xls", "xlt" -> Meta(name, size, "application/vnd.ms-excel", Kind.DOC, com.handytools.app.I18n.t("Excel spreadsheet"), null)
+                    "ppt" -> Meta(name, size, "application/vnd.ms-powerpoint", Kind.BINARY, "PowerPoint deck", null)
+                    else -> Meta(name, size, "application/x-ole-storage", Kind.BINARY, "${ext.uppercase().ifEmpty { "Office" }} file", null)
+                }
+            }
+            // 26 Dec: a WMA is sound, though it shares its first bytes with WMV video.
+            FileSniff.corrected(declared, header(ctx, uri, FileSniff.HEAD)) == "audio/x-ms-wma" -> return Meta(name, size, "audio/x-ms-wma", Kind.AUDIO, "WMA audio", null)
             ext !in AUDIO_EXT && (startsWith(h, 0, 0, 1, 0xBA) || startsWith(h, 0, 0, 1, 0xB3) || startsWith(h, 0x30, 0x26, 0xB2, 0x75, 0x8E, 0x66, 0xCF, 0x11)
                 || startsWith(h, 0x46, 0x4C, 0x56, 0x01) || startsWith(h, 0x2E, 0x52, 0x4D, 0x46)) ->
                 return Meta(name, size, declared.takeIf { it.startsWith("video/") } ?: "video/*", Kind.VIDEO, LegacyVideo.kindName(ext), null)
         }
 
+        // 25 Dec: sound and video by their first bytes too (an MP4 called .webm or .bin, an MP3 called .dat), before the name is trusted.
+        FileSniff.corrected(declared, header(ctx, uri, FileSniff.HEAD)).let { m ->
+            // 26 Dec: an MP4 (or WebM) holding only sound is a recording, so the sound tools are offered for it.
+            if (m.startsWith("video/") && (FileSniff.mime(h) != null || FileSniff.isMp4(h)) && soundOnly(ctx, uri)) { val a = soundKind(m); return Meta(name, size, a, Kind.AUDIO, audioLabel(a), null) }
+            if (m.startsWith("video/") && (FileSniff.mime(h) != null || FileSniff.isMp4(h))) return Meta(name, size, m, Kind.VIDEO, videoLabel(m), null)
+            if (m.startsWith("audio/") && FileSniff.mime(h) != null) return Meta(name, size, m, Kind.AUDIO, audioLabel(m), null)
+            if (m.startsWith("image/") && FileSniff.mime(h) != null) return img(ctx, uri, name, size, m, if (ext in RAW_EXT) "${ext.uppercase()} camera RAW" else m.substringAfter('/').uppercase() + " image")
+        }
         if (ext == "tar" || isTar(header(ctx, uri, 512))) return archive(ctx, uri, name, size, "application/x-tar", "TAR archive")
 
         // --- by declared MIME / extension ---
@@ -121,7 +136,7 @@ object FileViewer {
         if (declared.startsWith("image/") || ext in IMAGE_EXT) return img(ctx, uri, name, size, declared.ifEmpty { "image/*" }, (ext.uppercase().ifEmpty { "Image" }) + " image")
         if (declared.startsWith("audio/") || ext in AUDIO_EXT) return Meta(name, size, declared.ifEmpty { "audio/*" }, Kind.AUDIO, (ext.uppercase().ifEmpty { "Audio" }) + " audio", null)
         if (declared.startsWith("video/") || ext in VIDEO_EXT || ext in LegacyVideo.EXTS) return Meta(name, size, declared.ifEmpty { "video/*" }, Kind.VIDEO, (ext.uppercase().ifEmpty { "Video" }) + " video", null)
-        if (ext == "apk") return Meta(name, size, "application/vnd.android.package-archive", Kind.APK, "Android app (APK)", null)
+        if (ext == "apk") return Meta(name, size, "application/vnd.android.package-archive", Kind.APK, com.handytools.app.I18n.t("Android app (APK)"), null)
         if (ext in SQLITE_EXT) return Meta(name, size, "application/x-sqlite3", Kind.SQLITE, "SQLite database", null)
         if (ext == "json") return Meta(name, size, "application/json", Kind.JSON, "JSON data", null)
         if (ext == "xml" || declared.endsWith("xml")) return Meta(name, size, "application/xml", Kind.XML, "XML document", null)
@@ -143,8 +158,19 @@ object FileViewer {
             }
         }
         return Meta(name, size, declared.ifEmpty { "application/octet-stream" }, Kind.BINARY,
-            if (ext.isEmpty()) "Unknown binary" else "${ext.uppercase()} file", null)
+            if (ext.isEmpty()) com.handytools.app.I18n.t("Unknown binary") else "${ext.uppercase()} file", null)
     }
+
+    /** A video file with sound in it and no picture (an MP4 saved from a voice app). Reads the file's track list. */
+    fun soundOnly(ctx: Context, uri: Uri): Boolean {
+        val x = android.media.MediaExtractor()
+        return try { x.setDataSource(ctx, uri, null)
+            val kinds = (0 until x.trackCount).map { x.getTrackFormat(it).getString(android.media.MediaFormat.KEY_MIME).orEmpty() }
+            kinds.none { it.startsWith("video/") } && kinds.any { it.startsWith("audio/") }
+        } catch (_: Throwable) { false } finally { x.release() }
+    }
+    /** The sound kind of the same container. */
+    fun soundKind(video: String): String = when (video) { "video/webm" -> "audio/webm"; "video/x-matroska" -> "audio/x-matroska"; else -> "audio/mp4" }
 
     private fun img(ctx: Context, uri: Uri, name: String, size: Long, mime: String, label: String): Meta {
         val dim = try {
@@ -153,7 +179,7 @@ object FileViewer {
             val bytes = ctx.contentResolver.openInputStream(uri)?.use { it.readBytes() }
             val o = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
             if (bytes != null) android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size, o)
-            if (o.outWidth > 0) "${o.outWidth} × ${o.outHeight}px" else null
+            if (o.outWidth > 0) "${o.outWidth} × ${o.outHeight}px" else bytes?.let { TiffLite.size(it) }?.let { (w, hh) -> "$w × ${hh}px" }
         } catch (_: Exception) { null }
         return Meta(name, size, mime, Kind.IMAGE, label, dim)
     }
@@ -171,11 +197,11 @@ object FileViewer {
 
     private fun zipFamily(ctx: Context, uri: Uri, name: String, size: Long, ext: String): Meta {
         val label = when (ext) {
-            "apk" -> "Android app (APK)"
-            "jar" -> "Java archive (JAR)"
+            "apk" -> com.handytools.app.I18n.t("Android app (APK)")
+            "jar" -> com.handytools.app.I18n.t("Java archive (JAR)")
             "epub" -> "EPUB book"
-            "docx" -> "Word document"
-            "xlsx" -> "Excel spreadsheet"
+            "docx" -> com.handytools.app.I18n.t("Word document")
+            "xlsx" -> com.handytools.app.I18n.t("Excel spreadsheet")
             "pptx" -> "PowerPoint deck"
             "odt", "ods", "odp" -> "OpenDocument file"
             else -> "ZIP archive"
@@ -210,8 +236,11 @@ object FileViewer {
         return text to truncated
     }
 
-    fun csvRows(ctx: Context, uri: Uri, maxBytes: Int = 1_000_000): List<List<String>> {
-        val text = String(readBytes(ctx, uri, maxBytes), Charsets.UTF_8)
+    fun csvRows(ctx: Context, uri: Uri, maxBytes: Int = 30_000_000): List<List<String>> {
+        return table(String(readBytes(ctx, uri, maxBytes), Charsets.UTF_8))
+    }
+    /** The cells of a csv, tsv or the like. */
+    fun table(text: String): List<List<String>> {
         // Auto-detect the delimiter from the first line (handles csv / tsv / psv / ssv).
         val firstLine = text.lineSequence().firstOrNull { it.isNotBlank() } ?: ""
         val sep = listOf('\t', '|', ';', ',').maxByOrNull { c -> firstLine.count { it == c } } ?: ','
@@ -238,7 +267,7 @@ object FileViewer {
         return sb.toString()
     }
 
-    fun strings(ctx: Context, uri: Uri, min: Int = 4, maxBytes: Int = 1_000_000): List<String> {
+    fun strings(ctx: Context, uri: Uri, min: Int = 4, maxBytes: Int = 4_000_000): List<String> {
         val b = readBytes(ctx, uri, maxBytes)
         val out = ArrayList<String>()
         val cur = StringBuilder()
@@ -246,7 +275,7 @@ object FileViewer {
             val c = byte.toInt() and 0xFF
             if (c in 0x20..0x7E) cur.append(c.toChar())
             else { if (cur.length >= min) out.add(cur.toString()); cur.setLength(0) }
-            if (out.size >= 2000) break
+            if (out.size >= 5000) { out.add("— " + com.handytools.app.I18n.t("Showing the first part of a large file.") + " —"); cur.setLength(0); break }
         }
         if (cur.length >= min) out.add(cur.toString())
         return out
@@ -285,6 +314,7 @@ object FileViewer {
                     else visit(displayName(ctx, uri).removeSuffix(".gz").removeSuffix(".GZ").removeSuffix(".gzip").ifEmpty { "file" }, -1, false, gz)
                 }
                 isTar(head) -> walkTar(bin, visit)
+                SevenZip.is7z(head) -> { if (sizeOf(ctx, uri) > 400_000_000L) throw SevenZip.Unsupported("too big to unpack on the phone"); SevenZip.walk(bin.readBytes(), visit) }
                 else -> ZipInputStream(bin).use { zis ->
                     var e = zis.nextEntry
                     while (e != null) {
@@ -295,6 +325,8 @@ object FileViewer {
             }
         }
     }
+
+    private fun sevenLocked(ctx: Context, uri: Uri): Boolean = runCatching { walkArchive(ctx, uri) { _, _, _, _ -> false }; false }.getOrElse { it is SevenZip.Locked }
 
     private fun peek(b: java.io.BufferedInputStream, n: Int): ByteArray {
         b.mark(n + 16)
@@ -346,7 +378,7 @@ object FileViewer {
 
     fun zipEntries(ctx: Context, uri: Uri): List<ZEntry> {
         val out = ArrayList<ZEntry>()
-        walkArchive(ctx, uri) { name, size, dir, _ -> out.add(ZEntry(name, size, dir)); out.size < 5000 }
+        walkArchive(ctx, uri) { name, size, dir, _ -> out.add(ZEntry(name, size, dir)); out.size < 200_000 }
         return out.sortedWith(compareBy({ !it.isDir }, { it.name }))
     }
 
@@ -532,9 +564,9 @@ object FileViewer {
     }
 
     private fun textLabel(ext: String): String = when (ext) {
-        "md" -> "Markdown"; "log" -> "Log file"; "kt" -> "Kotlin source"; "java" -> "Java source"
-        "py" -> "Python source"; "js", "ts" -> "JavaScript/TS source"; "html", "htm" -> "HTML"
-        "css" -> "CSS"; "sh" -> "Shell script"; "yml", "yaml" -> "YAML"; "ini", "cfg", "conf" -> "Config"
+        "md" -> "Markdown"; "log" -> com.handytools.app.I18n.t("Log file"); "kt" -> com.handytools.app.I18n.t("Kotlin source"); "java" -> com.handytools.app.I18n.t("Java source")
+        "py" -> com.handytools.app.I18n.t("Python source"); "js", "ts" -> "JavaScript/TS source"; "html", "htm" -> "HTML"
+        "css" -> "CSS"; "sh" -> com.handytools.app.I18n.t("Shell script"); "yml", "yaml" -> "YAML"; "ini", "cfg", "conf" -> "Config"
         "" -> "Text"; else -> "${ext.uppercase()} text"
     }
 
@@ -562,7 +594,6 @@ object FileViewer {
                 else -> field.append(c)
             }
             i++
-            if (rows.size >= 1000) break
         }
         if (field.isNotEmpty() || row.isNotEmpty()) { row.add(field.toString()); rows.add(ArrayList(row)) }
         return rows
@@ -627,16 +658,18 @@ object FileViewer {
         return best
     }
 
+    private val PART get() = "\n\n— " + com.handytools.app.I18n.t("Showing the first part of a large file.") + " —"
+
     /** EPUB (and other zip e-books): pull the readable text out of the XHTML, in spine/name order. */
     fun ebookText(ctx: Context, uri: Uri): String {
         return try {
             val entries = zipEntries(ctx, uri).filter { !it.isDir && it.name.substringAfterLast('.', "").lowercase() in setOf("xhtml", "html", "htm") }
             if (entries.isEmpty()) return "(no readable text found — this e-book format isn't supported yet; try “Open with” a reader app)"
             val sb = StringBuilder()
-            for (e in entries.take(300)) {
+            for (e in entries) {
                 val bytes = zipEntryBytes(ctx, uri, e.name, 2_000_000) ?: continue
                 sb.append(stripHtml(String(bytes, Charsets.UTF_8))).append("\n\n")
-                if (sb.length > 2_000_000) break
+                if (sb.length > 2_000_000) { sb.append(PART); break }
             }
             sb.toString().trim().ifEmpty { "(this e-book had no extractable text)" }
         } catch (_: Exception) { "(couldn't read this e-book)" }
@@ -665,9 +698,19 @@ object FileViewer {
         } else null
     }.getOrNull()
 
+    /** The first sheet of an Excel file as rows of cells: words, numbers and dates as a person reads them. Null when it isn't one. */
+    fun sheetRows(ctx: Context, uri: Uri, most: Int = 1_100_000): List<List<String>>? = runCatching {
+        oldOffice(ctx, uri)?.let { return OldOffice.xlsRows(it, most) }
+        fun part(n: String) = zipEntryBytes(ctx, uri, n, 60_000_000)?.toString(Charsets.UTF_8)
+        val names = zipEntries(ctx, uri).map { it.name }
+        val sheet = names.filter { it.startsWith("xl/worksheets/sheet", true) && it.endsWith(".xml", true) }.minByOrNull { Regex("(\\d+)\\.xml").find(it)?.groupValues?.get(1)?.toIntOrNull() ?: 99 } ?: return null
+        SheetXml.rows(part(sheet) ?: return null, part("xl/sharedStrings.xml"), part("xl/styles.xml"), most)
+    }.getOrNull()
+
     /** Word / PowerPoint / Excel / OpenDocument: pull the readable text out of the right XML parts and
      *  return it in reading order. Keeps the File Viewer's promise — read the content, don't just list it. */
     fun officeText(ctx: Context, uri: Uri): String {
+        oldOffice(ctx, uri)?.let { b -> return OldOffice.docText(b)?.takeIf { it.isNotBlank() } ?: "(this document had no extractable text)" }
         return try {
             val ext = displayName(ctx, uri).substringAfterLast('.', "").lowercase()
             val names = zipEntries(ctx, uri).filter { !it.isDir }.map { it.name }
@@ -685,11 +728,15 @@ object FileViewer {
                 val bytes = zipEntryBytes(ctx, uri, n, 4_000_000) ?: continue
                 if (ext == "pptx" && parts.size > 1) sb.append("— Slide ${idx + 1} —\n")
                 sb.append(stripOfficeXml(String(bytes, Charsets.UTF_8))).append("\n\n")
-                if (sb.length > 2_000_000) break
+                if (sb.length > 2_000_000) { sb.append(PART); break }
             }
             sb.toString().trim().ifEmpty { "(this document had no extractable text)" }
         } catch (_: Exception) { "(couldn't read this document)" }
     }
+
+    /** A Word or Excel 97-2003 file's bytes (null for anything else, or one too big to read whole). */
+    private fun oldOffice(ctx: Context, uri: Uri): ByteArray? = if (!OldOffice.isCompound(header(ctx, uri, 8)) || sizeOf(ctx, uri) > 80_000_000) null
+        else runCatching { ctx.contentResolver.openInputStream(uri)?.use { it.readBytes() } }.getOrNull()
 
     private fun slideNum(path: String): Int =
         Regex("slide(\\d+)\\.xml", RegexOption.IGNORE_CASE).find(path)?.groupValues?.get(1)?.toIntOrNull() ?: 0
@@ -723,7 +770,7 @@ object FileViewer {
         "ods" to "application/vnd.oasis.opendocument.spreadsheet",
         "odp" to "application/vnd.oasis.opendocument.presentation")
     private val CSV_EXT = setOf("csv", "tsv", "psv", "ssv")
-    private val AUDIO_EXT = setOf("mp3", "wav", "ogg", "oga", "m4a", "flac", "aac", "opus", "amr", "mid", "midi", "mka", "3ga", "ota", "imy")
+    private val AUDIO_EXT = setOf("mp3", "wav", "ogg", "oga", "m4a", "flac", "aac", "opus", "amr", "mid", "midi", "mka", "3ga", "ota", "imy", "wma", "aif", "aiff", "aifc", "caf", "weba")
     private val VIDEO_EXT = setOf("mp4", "mkv", "webm", "avi", "mov", "3gp", "m4v", "ts")
     private val SQLITE_EXT = setOf("db", "sqlite", "sqlite3", "db3")
     private val ARCHIVE_LABEL = mapOf(
@@ -745,4 +792,7 @@ object FileViewer {
         "gitignore", "lua", "swift", "dart", "scala", "pl", "r", "ada", "ahk", "as", "aspx", "bas", "bicep",
         "coffee", "cs", "f", "for", "f90", "haml", "lisp", "m", "makefile", "mk", "nim", "nsi", "pas", "ps1",
         "tcl", "vb", "wat", "xq", "xquery")
+
+    private fun videoLabel(m: String) = when (m) { "video/mp4" -> "MP4 video"; "video/quicktime" -> "MOV video"; "video/webm" -> "WebM video"; "video/x-matroska" -> "MKV video"; "video/x-msvideo" -> "AVI video"; "video/x-flv" -> "Flash video"; "video/mpeg" -> "MPEG video"; "video/x-ms-wmv" -> "Windows Media video"; else -> "Video" }
+    private fun audioLabel(m: String) = when (m) { "audio/aiff" -> "AIFF audio"; "audio/x-caf" -> "CAF audio"; "audio/x-ms-wma" -> "WMA audio"; "audio/webm" -> "WebM audio"; "audio/mpeg" -> "MP3 audio"; "audio/mp4" -> "M4A audio"; "audio/wav" -> "WAV audio"; "audio/flac" -> "FLAC audio"; "audio/ogg" -> "OGG audio"; "audio/amr" -> "AMR audio"; else -> "Audio" }
 }
