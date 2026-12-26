@@ -146,7 +146,7 @@ enum ReelAnalyzer {
     /// Faces (0…1 of the upright picture, top-left origin) and how much the biggest one smiles.
     static func facesIn(_ cg: CGImage) -> ([CGRect], Double) {
         let req = VNDetectFaceRectanglesRequest()
-        try? VNImageRequestHandler(cgImage: cg, options: [:]).perform([req])
+        try? VNImageRequestHandler(cgImage: cg, options: [:]).look([req])
         let boxes = (req.results ?? []).filter { $0.confidence > 0.5 }.map { r -> CGRect in
             let b = r.boundingBox
             return CGRect(x: b.minX, y: 1 - b.maxY, width: b.width, height: b.height)
@@ -199,7 +199,7 @@ enum ReelAnalyzer {
         for f in [0.2, 0.5, 0.8] {
             guard let cg = try? await g.image(at: CMTime(seconds: d * f, preferredTimescale: 600)).image else { continue }
             let req = VNClassifyImageRequest()
-            try? VNImageRequestHandler(cgImage: cg, options: [:]).perform([req])
+            try? VNImageRequestHandler(cgImage: cg, options: [:]).look([req])
             for o in (req.results ?? []).prefix(12) where o.confidence > 0.15 { score[o.identifier, default: 0] += o.confidence }
         }
         return score.sorted { $0.value > $1.value }.prefix(8).map { $0.key.replacingOccurrences(of: "_", with: " ") }
