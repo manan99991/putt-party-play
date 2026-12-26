@@ -127,7 +127,7 @@ struct WhatIsItModel: Sendable {
         let mr = flat.map { row in row.contains("#money") || row.contains("#thousand") || zip(row, row.dropFirst()).contains { (currency.contains($0) && $1.hasPrefix("#")) || (currency.contains($1) && $0.hasPrefix("#")) } }
         let priced = Double(mr.filter { $0 }.count)
         f["moneyRows"] = priced / n; f["moneyMany"] = cap(log1p(priced), 3.2)
-        f["moneyEnd"] = Double(zip(mr, flat).filter { m, row in m && (row.last!.hasPrefix("#") || currency.contains(row.last!)) }.count) / n
+        f["moneyEnd"] = Double(zip(mr, flat).filter { m, row in m && (row.last.map { $0.hasPrefix("#") || currency.contains($0) } ?? false) }.count) / n
         func count(_ k: Set<String>) -> Double { Double(all.filter { k.contains($0) }.count) }
         f["currency"] = cap(count(currency), 4); f["percent"] = cap(count(["%"]), 4); f["dates"] = cap(count(["#date"]), 5); f["times"] = cap(count(["#time", "#range"]), 8)
         f["longNumber"] = cap(count(["#0++"]), 3); f["at"] = cap(count(["@"]), 2)
@@ -146,7 +146,7 @@ struct WhatIsItModel: Sendable {
         f["question"] = cap(times("?", in: raw) + times("？", in: raw) + times("¿", in: raw), 3); f["equals"] = cap(times("=", in: raw), 4)
         f["mrz"] = (raw.contains("<<") || raw.contains("«")) && Double(chars.filter { $0 == "<" }.count + 2 * chars.filter { $0 == "«" }.count) >= 6 ? 1 : 0
         let hs = lines.isEmpty ? [0.02] : lines.map(\.h).sorted(), med = hs[hs.count / 2]
-        f["title"] = cap(max(0, hs.last! / max(med, 1e-6) - 1), 4); f["small"] = 1 - cap(med, 0.05); f["big"] = cap(hs.last!, 0.25)
+        f["title"] = cap(max(0, (hs.last ?? 0) / max(med, 1e-6) - 1), 4); f["small"] = 1 - cap(med, 0.05); f["big"] = cap(hs.last ?? 0, 0.25)
         f["cover"] = cap(lines.reduce(0) { $0 + $1.w * $1.h }, 0.5)
         let x0 = lines.map(\.x).min() ?? 0, x1 = lines.map { $0.x + $0.w }.max() ?? 1, y0 = lines.map(\.y).min() ?? 0, y1 = lines.map { $0.y + $0.h }.max() ?? 1
         let shape = (x1 - x0) * page.aspect / max(1e-3, y1 - y0); f["narrow"] = shape < 0.55 ? 1 : 0; f["tall"] = cap(1 / max(shape, 0.05), 4); f["wide"] = cap(shape, 3)
@@ -170,7 +170,7 @@ struct WhatIsItModel: Sendable {
                     if u.count >= 5, u[0] != "#" { for j in 0..<(u.count - 3) { var s = String.UnicodeScalarView(); s.append(contentsOf: u[j..<(j + 4)]); add("c" + String(s), 0.5) } }
                 }
             }
-            if row.count > 1 { add("r" + (row[0].last ?? "") + "|" + (row.last!.last ?? "")) }
+            if row.count > 1 { add("r" + (row[0].last ?? "") + "|" + (row.last?.last ?? "")) }
         }
         let norm = bag.isEmpty ? 1 : bag.values.reduce(0) { $0 + $1 * $1 }.squareRoot()
         return (bag.mapValues { $0 / norm * 4 }, marks.map { f[$0] ?? 0 })

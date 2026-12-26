@@ -553,7 +553,7 @@ object TextTidy {
 
     /** Emojis "Emoji over faces" offers. The first is the default. */
     val FACE_EMOJIS = listOf("😀", "😎", "🤡", "🐶", "🐱", "👽", "🤖", "🎃")
-    fun faceEmoji(setting: String?): String = if (setting in FACE_EMOJIS) setting!! else FACE_EMOJIS[0]
+    fun faceEmoji(setting: String?): String = (setting?.takeIf { it in FACE_EMOJIS } ?: FACE_EMOJIS[0])
 
     /** A line of meme text as it is drawn: capitals, one line's worth of spaces, at most 120 characters. */
     fun memeText(raw: String): String = raw.uppercase().split(Regex("\\s+")).filter { it.isNotEmpty() }.joinToString(" ").take(120)

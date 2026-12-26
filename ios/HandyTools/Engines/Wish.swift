@@ -200,7 +200,7 @@ extension Wish {
     /// Every language Tenzy translates into, by its name in each of the app's nine languages, as the phone itself writes them ("auf Deutsch", "en español", "英語で").
     private static let tongues: Set<String> = Set(["en", "es", "fr", "de", "it", "pt", "hi", "ja", "zh"].flatMap { l in ChainText.languages.compactMap { Locale(identifier: l).localizedString(forLanguageCode: $0.code)?.lowercased() } }.filter { ($0.count >= 5 || $0.unicodeScalars.contains { $0.value > 0x24F }) && !$0.contains("(") })
     private static func names(_ raw: String) -> Bool {
-        let s = raw.lowercased(); if s.contains(where: { $0.unicodeScalars.first!.value > 0x2E80 }) { return tongues.contains { $0.unicodeScalars.first!.value > 0x2E80 && s.contains($0) } }
+        let s = raw.lowercased(); if s.contains(where: { ($0.unicodeScalars.first?.value ?? 0) > 0x2E80 }) { return tongues.contains { ($0.unicodeScalars.first?.value ?? 0) > 0x2E80 && s.contains($0) } }
         return s.split { !$0.isLetter && !$0.unicodeScalars.contains { $0.properties.generalCategory == .nonspacingMark || $0.properties.generalCategory == .spacingMark } }.contains { tongues.contains(String($0)) }
     }
     private static func length(_ s: String) -> Bool { Rx.of(#"\b\d+ ?(?:s|secs?|seconds?|mins?|minutes?)\b|\b\d+:\d\d\b"#).hit(s) }

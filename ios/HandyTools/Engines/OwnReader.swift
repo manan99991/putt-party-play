@@ -23,11 +23,13 @@ final class OwnReader: @unchecked Sendable {
     private var piece: [[UInt32]: Int] = [:], score: [Float] = [], longest = 1, unknown: Float = 0
     private var names: [String: [String]] = [:], twins: [(Int, Int, Float)] = [], family: [[String: String]] = [], takes: [String: String] = [:], gives: [String: String] = [:], d = 0, layers = 0
     private var items: [String] { names["item"] ?? [] }
+    /// A table the reader needs; init refuses a model missing the ones it names, so the empty stand-in is never read.
+    private func tab(_ k: String) -> Table { t[k] ?? Table(rows: 0, cols: 0) }
 
     init?(numbers: Data, pieces: String, labels: String) {
         var at = 0; let raw = [UInt8](numbers)
         func int() -> Int { defer { at += 4 }; return Int(Int32(bitPattern: UInt32(raw[at]) | UInt32(raw[at + 1]) << 8 | UInt32(raw[at + 2]) << 16 | UInt32(raw[at + 3]) << 24)) }
-        func floats(_ n: Int) -> [Float] { defer { at += n * 4 }; return [Float](unsafeUninitializedCapacity: n) { p, c in raw.withUnsafeBytes { memcpy(p.baseAddress!, $0.baseAddress! + at, n * 4) }; c = n } }
+        func floats(_ n: Int) -> [Float] { defer { at += n * 4 }; return [Float](unsafeUninitializedCapacity: n) { p, c in raw.withUnsafeBytes { if let to = p.baseAddress, let from = $0.baseAddress { memcpy(to, from + at, n * 4) } }; c = n } }
         guard raw.count > 8, int() == 0x3152_5A54 else { return nil }
         for _ in 0..<int() {
             let l = int(); let name = String(decoding: raw[at..<at + l], as: UTF8.self); at += l; let r = int(), c = int()
@@ -49,6 +51,7 @@ final class OwnReader: @unchecked Sendable {
         family = (names["family"] ?? []).map { Dictionary(uniqueKeysWithValues: $0.split(separator: " ").compactMap { let p = $0.split(separator: "="); return p.count == 2 ? (String(p[0]), String(p[1])) : nil }) }
         for l in names["hands"] ?? [] { let p = l.split(separator: " ").map(String.init); if p.count == 3 { takes[p[0]] = p[1]; gives[p[0]] = p[2] } }
         guard let q = t["q"], q.rows == it.count else { return nil }
+        guard (["E.word_embeddings.weight", "E.position_embeddings.weight", "off", "bf", "on", "bo"] + ["key", "pool", "tag", "pos", "route", "start", "want"].flatMap { [$0 + ".weight", $0 + ".bias"] }).allSatisfy({ t[$0] != nil }), names["tag"] != nil, names["route"] != nil else { return nil }
         d = q.cols; while t["L\(layers).output.dense.weight"] != nil { layers += 1 }
     }
     convenience init?(folder: Bundle) {
@@ -80,14 +83,14 @@ final class OwnReader: @unchecked Sendable {
 
     /// x (n rows) through a layer: weights times each row, plus the bias.
     private func lin(_ x: [Float], _ n: Int, _ name: String) -> [Float] {
-        let w = t[name + ".weight"]!, b = t[name + ".bias"]!.f; var turned = [Float](repeating: 0, count: w.f.count), o = [Float](repeating: 0, count: n * w.rows)
+        let w = tab(name + ".weight"), b = tab(name + ".bias").f; var turned = [Float](repeating: 0, count: w.f.count), o = [Float](repeating: 0, count: n * w.rows)
         vDSP_mtrans(w.f, 1, &turned, 1, vDSP_Length(w.cols), vDSP_Length(w.rows))
         vDSP_mmul(x, 1, turned, 1, &o, 1, vDSP_Length(n), vDSP_Length(w.rows), vDSP_Length(w.cols))
         for i in 0..<n { for r in 0..<w.rows { o[i * w.rows + r] += b[r] } }
         return o
     }
     private func norm(_ x: inout [Float], _ n: Int, _ name: String, _ eps: Float) {
-        let w = t[name + ".weight"]!.f, b = t[name + ".bias"]!.f, c = w.count
+        let w = tab(name + ".weight").f, b = tab(name + ".bias").f, c = w.count
         for i in 0..<n {
             var m: Float = 0; for j in 0..<c { m += x[i * c + j] }; m /= Float(c)
             var s: Float = 0; for j in 0..<c { let e = x[i * c + j] - m; s += e * e }
@@ -100,9 +103,9 @@ final class OwnReader: @unchecked Sendable {
     /// `kind`, `count`, `shows`: what the thing in hand is, in the agreed names; an unknown name counts as "none". No kind: nothing in hand.
     func read(_ words: String, kind: String? = nil, count: String = "1", shows: [String] = []) -> Heard {
         let marks = Set(names["mark"] ?? [])
-        let head = kind == nil || kind == "none" ? "no file" : ([kind!, count] + shows.map { marks.contains($0) ? $0 : "none" }).joined(separator: " ")
+        let head = kind == nil || kind == "none" ? "no file" : ([kind ?? "none", count] + shows.map { marks.contains($0) ? $0 : "none" }).joined(separator: " ")
         let (a, _) = cut(head, 24), (w, place) = cut(words, 72); let ids = [0] + a + [2] + w + [2], n = ids.count
-        let e = t["E.word_embeddings.weight"]!, p = t["E.position_embeddings.weight"]!.f; var h = [Float](repeating: 0, count: n * d)
+        let e = tab("E.word_embeddings.weight"), p = tab("E.position_embeddings.weight").f; var h = [Float](repeating: 0, count: n * d)
         for i in 0..<n { let r = ids[i], s = e.scale[r]; for z in 0..<d { h[i * d + z] = Float(e.b[r * d + z]) * s + p[i * d + z] } }
         norm(&h, n, "E.LayerNorm", 1e-12); let hd = d / Self.heads, root = 1 / Float(hd).squareRoot()
         for l in 0..<layers {
@@ -114,14 +117,14 @@ final class OwnReader: @unchecked Sendable {
             var o = lin(c, n, "L\(l).attention.output.dense"); for i in o.indices { o[i] += h[i] }; norm(&o, n, "L\(l).attention.output.LayerNorm", 1e-12)
             var f = lin(o, n, "L\(l).intermediate.dense"); gelu(&f); h = lin(f, n, "L\(l).output.dense"); for i in h.indices { h[i] += o[i] }; norm(&h, n, "L\(l).output.LayerNorm", 1e-12)
         }
-        let I = items.count, key = lin(h, n, "key"), q = t["q"]!.f, rd = 1 / Float(d).squareRoot(); var c = [Float](repeating: 0, count: I * d), look = [Float](repeating: 0, count: n)
+        let I = items.count, key = lin(h, n, "key"), q = tab("q").f, rd = 1 / Float(d).squareRoot(); var c = [Float](repeating: 0, count: I * d), look = [Float](repeating: 0, count: n)
         for i in 0..<I { for j in 0..<n { var x: Float = 0; for z in 0..<d { x += q[i * d + z] * key[j * d + z] }; look[j] = x * rd }; soft(&look, 0, n); for j in 0..<n { let g = look[j]; for z in 0..<d { c[i * d + z] += g * h[j * d + z] } } }
         var mix = lin(c, I, "mix.0"); gelu(&mix); norm(&mix, I, "mix.2", 1e-5); let order = lin(mix, I, "pos")
-        func each(_ w: String, _ b: String) -> [Float] { let f = t[w]!.f, k = t[b]!.f; return (0..<I).map { i in var x = k[i]; for z in 0..<d { x += mix[i * d + z] * f[i * d + z] }; return x } }
+        func each(_ w: String, _ b: String) -> [Float] { let f = tab(w).f, k = tab(b).f; return (0..<I).map { i in var x = k[i]; for z in 0..<d { x += mix[i * d + z] * f[i * d + z] }; return x } }
         let on = each("on", "bo"), off = each("off", "bf")
         var pool = lin(h, n, "pool"); soft(&pool, 0, n); var g = Array(h[0..<d]); for j in 0..<n { for z in 0..<d { g[z] += pool[j] * h[j * d + z] } }
         var top = lin(g, 1, "top.0"); gelu(&top); var want = lin(top, 1, "want"); soft(&want, 0, want.count)
-        let start = lin(top, 1, "start"), route = lin(top, 1, "route"), tag = lin(h, n, "tag"), tags = names["tag"]!, routes = names["route"]!
+        let start = lin(top, 1, "start"), route = lin(top, 1, "route"), tag = lin(h, n, "tag"), tags = names["tag"] ?? [], routes = names["route"] ?? []
         func most(_ x: ArraySlice<Float>) -> Int { x.indices.max { x[$0] < x[$1] }! - x.startIndex }
         var out = Heard(); out.want = names["want"]![most(want[...])]; out.wantChance = want.max()!; out.start = names["start"]![most(start[...])]
         out.values = values(words, place, place.indices.map { i in let o = (a.count + 2 + i) * tags.count; return most(tag[o..<o + tags.count]) }).map { (tags[$0.0], $0.1..<$0.2) }

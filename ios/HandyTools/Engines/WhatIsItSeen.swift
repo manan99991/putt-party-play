@@ -117,7 +117,7 @@ extension WhatIsItEyes {
         guard samples.count >= Int(rate), let format = AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: rate, channels: 1, interleaved: false),
               let all = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(samples.count)), let to = all.floatChannelData?[0],
               let q = try? SNClassifySoundRequest(classifierIdentifier: .version1) else { return nil }
-        samples.withUnsafeBufferPointer { to.update(from: $0.baseAddress!, count: samples.count) }
+        samples.withUnsafeBufferPointer { if let from = $0.baseAddress { to.update(from: from, count: samples.count) } }
         all.frameLength = AVAudioFrameCount(samples.count)
         let an = SNAudioStreamAnalyzer(format: format), ear = Ear()
         guard (try? an.add(q, withObserver: ear)) != nil else { return nil }

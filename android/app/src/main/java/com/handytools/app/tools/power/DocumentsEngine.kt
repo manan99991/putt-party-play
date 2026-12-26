@@ -318,7 +318,7 @@ internal object DocEngine {
             var best: File? = null
             for (edge in listOf(2200, 1700, 1300, 1000, 800, 650, 500, 380, 300)) {
                 val f = renderPrepared(ctx, prepared, edge, watermark) ?: continue
-                if (best != null && best !== f) best!!.delete()
+                if (best != null && best !== f) best?.delete()
                 best = f
                 if (f.length() <= targetBytes) return f to true
             }

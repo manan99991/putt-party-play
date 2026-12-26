@@ -34,7 +34,7 @@ object ArrivalsKept {
                 if (u.authority == ctx.packageName + ".fileprovider" || held != null) return@forEachIndexed
                 runCatching {
                     val f = File(File(into, "$i").also { it.mkdirs() }, MediaEngine.displayName(ctx, u).replace('/', '_').ifBlank { "file" }.takeLast(120))
-                    ctx.contentResolver.openInputStream(u)!!.use { s -> f.outputStream().use { o ->
+                    (ctx.contentResolver.openInputStream(u) ?: throw java.io.FileNotFoundException("this file can\'t be opened")).use { s -> f.outputStream().use { o ->
                         val b = ByteArray(1 shl 16)
                         while (true) { val n = s.read(b); if (n < 0) break; used += n; if (used > MOST || batch != now || dir(ctx).usableSpace < 200L * 1024 * 1024) { f.delete(); return@thread }; o.write(b, 0, n) }
                     } }
@@ -60,7 +60,7 @@ object ArrivalsKept {
     @Synchronized fun read(ctx: Context): Was? { return runCatching {
         val o = JSONObject(list(ctx).readText()); val c = o.optJSONObject("copies") ?: JSONObject()
         fun now(s: String): Uri? = if (s.isBlank()) null else c.optString(s).takeIf { it.isNotBlank() && File(it).exists() }?.let { com.handytools.app.tools.Share.address(ctx, File(it)) }
-            ?: Uri.parse(s).takeIf { u -> runCatching { ctx.contentResolver.openInputStream(u)!!.close() }.isSuccess }
+            ?: Uri.parse(s).takeIf { u -> runCatching { (ctx.contentResolver.openInputStream(u) ?: throw java.io.FileNotFoundException("this file can\'t be opened")).close() }.isSuccess }
         fun all(k: String) = o.optJSONArray(k)?.let { a -> (0 until a.length()).map { a.getString(it) } }.orEmpty()
         val uris = all("uris").mapNotNull(::now); if (uris.isEmpty()) return@runCatching null
         Was(uris, now(o.optString("one")), now(o.optString("opening")), all("pages").map { now(it) ?: Uri.EMPTY })

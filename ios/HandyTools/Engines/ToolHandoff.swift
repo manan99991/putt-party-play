@@ -88,7 +88,7 @@ final class ToolHandoff {
     nonisolated static func suited(_ tool: String, _ p: ChainPayload) async -> [ChainPayload] {
         await OffPool.run {
             if forPDF.contains(tool), let img = image(p) { return DocEngine.pdf(images: [img.resized(maxDimension: 2400)], ocr: [nil], options: DocEngine.PDFOptions()).map { [.file($0, ext: "pdf")] } ?? [] }
-            guard case .file(let d, let ext) = p, ext.lowercased() == "pdf", let doc = PDFDocument(data: d), !doc.isLocked, doc.pageCount > 0 else { return [] }
+            guard case .file(let d, let ext) = p, ext.lowercased() == "pdf", let doc = Guarded.pdf(data: d), !doc.isLocked, doc.pageCount > 0 else { return [] }
             let pages = min(doc.pageCount, forPictures.contains(tool) ? 6 : 40)
             if forWords.contains(tool) {
                 let words = (0..<pages).compactMap { doc.page(at: $0)?.string }.joined(separator: "\n\n").trimmingCharacters(in: .whitespacesAndNewlines)

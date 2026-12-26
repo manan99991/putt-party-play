@@ -36,7 +36,7 @@ object MemoryAnswer {
             val hit: String? = when {
                 has("how much", "price", "cost", "total", "paid", "owe") -> (lines.firstOrNull { it.contains(Regex("\\b(grand )?total\\b", RegexOption.IGNORE_CASE)) && !it.contains("sub", true) && money.containsMatchIn(it) }
                     ?: lines.lastOrNull { money.containsMatchIn(it) })?.let { l -> money.findAll(l).last().value }
-                has("when", "what date", "what day", "expire", "expiry") -> (lines.firstOrNull { l -> date.containsMatchIn(l) && MemoryEngine.tokens(question).any { it in l.lowercase() } } ?: lines.firstOrNull { date.containsMatchIn(it) })?.let { date.find(it)!!.value }
+                has("when", "what date", "what day", "expire", "expiry") -> (lines.firstOrNull { l -> date.containsMatchIn(l) && MemoryEngine.tokens(question).any { it in l.lowercase() } } ?: lines.firstOrNull { date.containsMatchIn(it) })?.let { date.find(it)?.value }
                 has("phone", "number to call", "call") -> lines.firstNotNullOfOrNull { phone.find(it)?.value }
                 has("password", "wifi", "wi-fi", "code") -> lines.firstOrNull { it.contains(Regex("pass(word|code)?|key|pin", RegexOption.IGNORE_CASE)) && it.contains(":") }?.substringAfter(":")?.trim()?.ifEmpty { null }
                 else -> null

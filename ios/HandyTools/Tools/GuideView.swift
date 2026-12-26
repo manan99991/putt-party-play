@@ -281,7 +281,7 @@ struct GuideView: View {
             wishing = false
             Diagnostics.shared.crumb("Page: asked, \(w.want.rawValue)")
             switch w.want {
-            case .do where w.plan != nil && w.cannot.isEmpty: planned = w.plan; path.append(.chain(w.plan!.id))
+            case .do where w.plan != nil && w.cannot.isEmpty: planned = w.plan; if let p = w.plan { path.append(.chain(p.id)) }
             case .open where w.jobs.isEmpty: path.append(.open)
             case .do where w.sure && w.cannot.isEmpty && w.jobs.count == 1: start(w.jobs[0])
             default: withAnimation { answered = w }

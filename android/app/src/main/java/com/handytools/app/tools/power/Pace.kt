@@ -199,7 +199,7 @@ object Pace {
             x.seekTo(at, MediaExtractor.SEEK_TO_PREVIOUS_SYNC)
             try {
                 // Dolby Vision opens as the HEVC it's built on where a phone has nothing better.
-                val mime = f.getString(MediaFormat.KEY_MIME)!!
+                val mime = f.getString(MediaFormat.KEY_MIME).orEmpty()
                 c = try { MediaCodec.createDecoderByType(mime) } catch (e: Exception) { if (mime != MimeTypes.VIDEO_DOLBY_VISION) throw e; f.setString(MediaFormat.KEY_MIME, MimeTypes.VIDEO_H265); MediaCodec.createDecoderByType(MimeTypes.VIDEO_H265) }
                 room = android.media.ImageReader.newInstance(f.whole(MediaFormat.KEY_WIDTH), f.whole(MediaFormat.KEY_HEIGHT), android.graphics.ImageFormat.PRIVATE, 2)
                 c!!.configure(f, room!!.surface, null, 0); c!!.start()
@@ -207,7 +207,7 @@ object Pace {
             val d = c!!
             val info = MediaCodec.BufferInfo(); var fed = 0; var got = 0; var all = false; var moved = android.os.SystemClock.uptimeMillis()
             while (true) {
-                if (!all) { val i = d.dequeueInputBuffer(5_000); if (i >= 0) { val b = d.getInputBuffer(i)!!; val t = x.sampleTime; val n = if (fed >= 300 || x.sampleTrackIndex < 0 || fed > 0 && t > at + 1) -1 else x.readSampleData(b, 0)
+                if (!all) { val i = d.dequeueInputBuffer(5_000); if (i >= 0) { val b = d.getInputBuffer(i) ?: throw java.io.IOException("the media decoder gave no buffer"); val t = x.sampleTime; val n = if (fed >= 300 || x.sampleTrackIndex < 0 || fed > 0 && t > at + 1) -1 else x.readSampleData(b, 0)
                     if (n < 0) { d.queueInputBuffer(i, 0, 0, 0, MediaCodec.BUFFER_FLAG_END_OF_STREAM); all = true } else { d.queueInputBuffer(i, 0, n, t.coerceAtLeast(0), 0); fed++; x.advance() }; moved = android.os.SystemClock.uptimeMillis() } }
                 val o = d.dequeueOutputBuffer(info, 5_000)
                 if (o >= 0) { val last = info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM != 0; if (!last || info.size > 0) got++; d.releaseOutputBuffer(o, false); moved = android.os.SystemClock.uptimeMillis(); if (last) break }

@@ -161,7 +161,7 @@ enum ReelAnalyzer {
 
     /// How loud the clip's own sound is through it, 0…1 against its own loudest, every quarter second.
     static func loudness(_ a: AVAsset, _ track: AVAssetTrack, length: Double) async -> [(t: Double, v: Double)] {
-        guard let r = try? AVAssetReader(asset: a) else { return [] }
+        guard let r = try? Guarded.reader(asset: a) else { return [] }
         let o = AVAssetReaderTrackOutput(track: track, outputSettings: [AVFormatIDKey: kAudioFormatLinearPCM, AVLinearPCMBitDepthKey: 16,
                                                                        AVLinearPCMIsFloatKey: false, AVLinearPCMIsNonInterleaved: false,
                                                                        AVSampleRateKey: 8000, AVNumberOfChannelsKey: 1])
@@ -174,7 +174,7 @@ enum ReelAnalyzer {
             guard let bb = CMSampleBufferGetDataBuffer(sb) else { continue }
             let len = CMBlockBufferGetDataLength(bb)
             var data = [Int16](repeating: 0, count: len / 2)
-            _ = data.withUnsafeMutableBytes { CMBlockBufferCopyDataBytes(bb, atOffset: 0, dataLength: len, destination: $0.baseAddress!) }
+            _ = data.withUnsafeMutableBytes { raw -> OSStatus in guard let to = raw.baseAddress else { return kCMBlockBufferBadPointerParameterErr }; return CMBlockBufferCopyDataBytes(bb, atOffset: 0, dataLength: len, destination: to) }
             for s in data {
                 let x = Double(s) / 32768; acc += x * x; n += 1
                 if n == win { rms.append(sqrt(acc / Double(win))); acc = 0; n = 0 }

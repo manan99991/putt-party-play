@@ -282,7 +282,7 @@ internal const val EMPTY = "This file is empty"
 /** Why a file can't be used as it is: [GONE] (the sender's permission ended), a damaged photo, a locked PDF. Null: nothing wrong. */
 internal fun fault(ctx: Context, u: Uri): String? {
     val mime = runCatching { FileArrivals.mimeOf(ctx, u) }.getOrDefault("")
-    val first = runCatching { ctx.contentResolver.openInputStream(u)!!.use { it.read() } }.getOrNull() ?: return GONE
+    val first = runCatching { (ctx.contentResolver.openInputStream(u) ?: throw java.io.FileNotFoundException("this file can\'t be opened")).use { it.read() } }.getOrNull() ?: return GONE
     if (first < 0) return EMPTY
     val name = runCatching { FileViewer.displayName(ctx, u) }.getOrDefault("")
     return com.handytools.app.tools.DamagedFile.why(ctx, u, mime, name)

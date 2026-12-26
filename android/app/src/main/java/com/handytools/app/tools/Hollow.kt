@@ -43,7 +43,7 @@ object Hollow {
     private fun look(ctx: Context, uri: Uri, kind: String, from: Long, to: Long): List<Pair<Long, Long>> {
         val x = MediaExtractor()
         try {
-            if (uri.scheme == "file") x.setDataSource(uri.path!!) else x.setDataSource(ctx, uri, null)
+            if (uri.scheme == "file") x.setDataSource(uri.path.orEmpty()) else x.setDataSource(ctx, uri, null)
             val t = (0 until x.trackCount).firstOrNull { x.getTrackFormat(it).getString(MediaFormat.KEY_MIME).orEmpty().startsWith(kind) } ?: return emptyList()
             val f = x.getTrackFormat(t); val long = if (f.containsKey(MediaFormat.KEY_DURATION)) f.getLong(MediaFormat.KEY_DURATION) / 1000 else 0L
             val mime = f.getString(MediaFormat.KEY_MIME).orEmpty()
@@ -78,7 +78,7 @@ object Hollow {
     /** MP4 and its kin, and WebM, list their pieces with their times. The rest are one long run of bytes. */
     private fun boxed(ctx: Context, uri: Uri): Boolean = open(ctx, uri).use { s -> val h = ByteArray(12); var n = 0; while (n < 12) { val k = s.read(h, n, 12 - n); if (k < 0) break; n += k }
         String(h, 4, 4, Charsets.ISO_8859_1) == "ftyp" || h[0] == 0x1A.toByte() && h[1] == 0x45.toByte() }
-    private fun open(ctx: Context, uri: Uri): java.io.InputStream = if (uri.scheme == "file") java.io.File(uri.path!!).inputStream() else ctx.contentResolver.openInputStream(uri)!!
+    private fun open(ctx: Context, uri: Uri): java.io.InputStream = if (uri.scheme == "file") java.io.File(uri.path.orEmpty()).inputStream() else (ctx.contentResolver.openInputStream(uri) ?: throw java.io.FileNotFoundException("this file can\'t be opened"))
 
     /** MP3, AAC, OGG, FLAC: a long run of zeros, told as a time by where it is in the file. */
     private fun streamed(ctx: Context, uri: Uri, long: Long): List<Pair<Long, Long>> {

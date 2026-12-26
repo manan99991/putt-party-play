@@ -143,7 +143,7 @@ object SubFinder {
         for ((name, group) in others.groupBy { it.name }) {
             val dated = group.filter { it.date != null }.sortedBy { it.date }
             if (dated.size < 3) continue
-            val every = PayEvery.rhythm(dated.map { it.date!! }) ?: continue
+            val every = PayEvery.rhythm(dated.mapNotNull { it.date }) ?: continue
             if (every == PayEvery.WEEKLY) continue
             val lo = dated.minOf { it.amount }; val hi = dated.maxOf { it.amount }
             if (hi > lo * 1.35) continue

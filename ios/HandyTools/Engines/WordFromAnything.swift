@@ -71,7 +71,7 @@ enum WordFromAnything {
         await OffPool.run { paragraphs(ChainText.readPage(img).ocr.sorted { $0.box.minY < $1.box.minY }.map { Line(text: $0.text, x: $0.box.minX, y: $0.box.minY, h: $0.box.height, right: $0.box.maxX) }) }
     }
     private static func pdf(_ d: Data, _ progress: @escaping @Sendable (Double) -> Void) async -> [Block] {
-        guard let doc = PDFDocument(data: d), !doc.isLocked else { return [] }
+        guard let doc = Guarded.pdf(data: d), !doc.isLocked else { return [] }
         let held = Carried(v: doc), n = doc.pageCount; var out: [Block] = []
         for i in 0..<n {
             if Task.isCancelled { return [] }

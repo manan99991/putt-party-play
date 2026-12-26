@@ -29,7 +29,7 @@ internal object ManyRun {
     suspend fun asFile(ctx: Context, p: Payload): Payload = if (p !is Payload.Clip || p.uri.scheme == "file") p else withContext(Dispatchers.IO) {
         runCatching {
             val f = java.io.File(java.io.File(ctx.cacheDir, "video-steps").also { it.mkdirs() }, "in-${System.nanoTime()}.mp4")
-            ctx.contentResolver.openInputStream(p.uri)!!.use { i -> f.outputStream().use { i.copyTo(it) } }
+            (ctx.contentResolver.openInputStream(p.uri) ?: throw java.io.FileNotFoundException("this file can\'t be opened")).use { i -> f.outputStream().use { i.copyTo(it) } }
             Payload.Clip(Uri.fromFile(f))
         }.getOrDefault(p)
     }

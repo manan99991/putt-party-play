@@ -55,7 +55,7 @@ enum WhatIsItEyes {
     /// Its first page with words on it (of the first three). Typed: the words are in the file. Scanned: the page is read like a photo.
     static func pdf(_ d: Data) async -> WhatIsIt.Look? {
         await Deadline.wait(for: .vision, 15) { await OffPool.run { () -> WhatIsIt.Look? in
-            guard let doc = PDFDocument(data: d) else { return nil }
+            guard let doc = Guarded.pdf(data: d) else { return nil }
             var l = WhatIsIt.Look(type: .pdf); l.pages = doc.pageCount
             if doc.isLocked { l.state = .locked; return l }
             for i in 0..<min(3, doc.pageCount) {

@@ -198,7 +198,7 @@ enum ReelRenderer {
     /// A smaller copy for the live preview (the same frames, drawn at a size the phone plays smoothly).
     static func previewItem(_ b: Built) -> AVPlayerItem {
         let item = AVPlayerItem(asset: b.composition)
-        let vc = b.video.mutableCopy() as! AVMutableVideoComposition
+        guard let vc = b.video.mutableCopy() as? AVMutableVideoComposition else { return item }
         let k = min(1, 720 / min(b.scene.size.width, b.scene.size.height))
         vc.renderSize = CGSize(width: (b.scene.size.width * k).rounded(), height: (b.scene.size.height * k).rounded())
         vc.renderScale = 1

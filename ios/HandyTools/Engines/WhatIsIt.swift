@@ -44,7 +44,7 @@ enum WhatIsIt {
         /// Words that were given as words (pasted, typed, shared).
         var text = ""
         init(type: RealType = .photo) { self.type = type }
-        var words: Int { pieces.reduce(0) { $0 + WhatIsItModel.tokens($1.text).filter { !Self.notWords.contains($0.unicodeScalars.first!) }.count } }
+        var words: Int { pieces.reduce(0) { $0 + WhatIsItModel.tokens($1.text).filter { !Self.notWords.contains($0.unicodeScalars.first ?? " ") }.count } }
         private static let notWords = Set("#$€£¥₹%".unicodeScalars)
         var tall: Bool { height > width * 1.05 }
     }
@@ -201,7 +201,7 @@ enum WhatIsIt {
         if l.type == .link { surely(.webLink); return }
         if l.type == .email { surely(l.scam ? .scamLike : .email); return }
         if l.scam { surely(.scamLike); return }
-        let lines = t.split(whereSeparator: \.isNewline).map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }, tokens = WhatIsItModel.tokens(t), words = tokens.filter { !"#$€£¥₹%".unicodeScalars.contains($0.unicodeScalars.first!) }
+        let lines = t.split(whereSeparator: \.isNewline).map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }, tokens = WhatIsItModel.tokens(t), words = tokens.filter { !"#$€£¥₹%".unicodeScalars.contains($0.unicodeScalars.first ?? " ") }
         if lines.count == 1 {
             if let n = tracking(t) { surely(.trackingNumber, n); return }
             if link(t) { surely(.webLink); return }
@@ -250,7 +250,7 @@ enum WhatIsIt {
         guard !t.contains(where: \.isWhitespace), !t.contains("@") || t.lowercased().hasPrefix("http") else { return false }
         let low = t.lowercased(); if low.hasPrefix("http://") || low.hasPrefix("https://") || low.hasPrefix("www.") { return true }
         let host = low.split(separator: "/").first.map(String.init) ?? "", parts = host.split(separator: ".")
-        return parts.count >= 2 && host.contains(".") && (2...12).contains(parts.last!.count) && parts.last!.allSatisfy { $0.isASCII && $0.isLetter } && parts.allSatisfy { $0.allSatisfy { ($0.isASCII && ($0.isLetter || $0.isNumber)) || $0 == "-" } } && (low.contains("/") || known.contains(String(parts.last!)))
+        return parts.count >= 2 && host.contains(".") && (2...12).contains(parts.last?.count ?? 0) && (parts.last ?? "").allSatisfy { $0.isASCII && $0.isLetter } && parts.allSatisfy { $0.allSatisfy { ($0.isASCII && ($0.isLetter || $0.isNumber)) || $0 == "-" } } && (low.contains("/") || known.contains(String(parts.last!)))
     }
     private static let known: Set<String> = Set("com org net io co uk de fr es it pt br in jp cn eu us ca au app dev info biz gov edu me tv shop online example".split(separator: " ").map(String.init))
     static func number(_ t: String) -> Bool {
@@ -307,12 +307,12 @@ struct Joining: Sendable {
     static let shared: Joining? = WhatIsItModel.file("json").flatMap(Joining.init)
     static let base = ["one", "body", "few", "none", "cover", "tall", "face", "faces", "pet", "qr", "bar", "screen", "wide", "dose", "seat", "money", "tag", "contact", "card"]
     // Layout cues (26 Dec): the same patterns as cues() in .github/what-lab/train/fit.py; keep both in step.
-    private static let dose = try! NSRegularExpression(pattern: #"\b\d+(?:[.,]\d+)?\s?(?:mg|mcg|ml|iu)\b|\b(?:tablets?|capsules?|comprim[eé]s?|comprimidos?|compresse|tabletten|kapseln|dosage|dose)\b|錠|カプセル|片"#, options: .caseInsensitive)
-    private static let seat = try! NSRegularExpression(pattern: #"\b(?:seat|row|gate|platform|sitz|reihe|fila|asiento|rang|posto|coach|car|wagen|voiture)\s*:?\s*\w{1,4}\b|座|席"#, options: .caseInsensitive)
-    private static let date = try! NSRegularExpression(pattern: #"\b\d{1,2}[./-]\d{1,2}[./-]\d{2,4}\b"#), time = try! NSRegularExpression(pattern: #"\b\d{1,2}[:h]\d{2}\b"#)
-    private static let contact = try! NSRegularExpression(pattern: #"[\w.+-]+@[\w-]+\.\w+|\bwww\.|\b(?:tel|phone|mob|fax|t|m)\s*[.:]\s*\+?\d|\+\d{1,3}[\s\d()-]{7,}"#, options: .caseInsensitive)
-    private static let money = try! NSRegularExpression(pattern: #"[$€£¥₹]\s?\d|\d(?:[.,]\d{2})?\s?(?:[$€£¥₹]|eur|usd|kr|zł|円|元)(?!\w)"#, options: .caseInsensitive)
-    private static let email = try! NSRegularExpression(pattern: #"[\w.+-]+@[\w-]+\.\w+"#), web = try! NSRegularExpression(pattern: #"\bwww\.|\.(com|net|org|de|fr|es|it)\b"#, options: .caseInsensitive), phone = try! NSRegularExpression(pattern: #"\+?\d[\d\s()./-]{7,}\d"#)
+    private static let dose = Guarded.regex(pattern: #"\b\d+(?:[.,]\d+)?\s?(?:mg|mcg|ml|iu)\b|\b(?:tablets?|capsules?|comprim[eé]s?|comprimidos?|compresse|tabletten|kapseln|dosage|dose)\b|錠|カプセル|片"#, options: .caseInsensitive)
+    private static let seat = Guarded.regex(pattern: #"\b(?:seat|row|gate|platform|sitz|reihe|fila|asiento|rang|posto|coach|car|wagen|voiture)\s*:?\s*\w{1,4}\b|座|席"#, options: .caseInsensitive)
+    private static let date = Guarded.regex(pattern: #"\b\d{1,2}[./-]\d{1,2}[./-]\d{2,4}\b"#), time = Guarded.regex(pattern: #"\b\d{1,2}[:h]\d{2}\b"#)
+    private static let contact = Guarded.regex(pattern: #"[\w.+-]+@[\w-]+\.\w+|\bwww\.|\b(?:tel|phone|mob|fax|t|m)\s*[.:]\s*\+?\d|\+\d{1,3}[\s\d()-]{7,}"#, options: .caseInsensitive)
+    private static let money = Guarded.regex(pattern: #"[$€£¥₹]\s?\d|\d(?:[.,]\d{2})?\s?(?:[$€£¥₹]|eur|usd|kr|zł|円|元)(?!\w)"#, options: .caseInsensitive)
+    private static let email = Guarded.regex(pattern: #"[\w.+-]+@[\w-]+\.\w+"#), web = Guarded.regex(pattern: #"\bwww\.|\.(com|net|org|de|fr|es|it)\b"#, options: .caseInsensitive), phone = Guarded.regex(pattern: #"\+?\d[\d\s()./-]{7,}\d"#)
     /// A business card (26 Dec): a small card shape, few words, two kinds of contact (e-mail, web, phone), one line bigger than the rest. Same as card() in fit.py.
     static func card(_ texts: [String], words: Double, aspect: Double, tall: Double) -> Double {
         let t = texts.joined(separator: "\n"), r = NSRange(t.startIndex..., in: t)

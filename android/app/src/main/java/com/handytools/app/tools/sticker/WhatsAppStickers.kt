@@ -160,7 +160,7 @@ class StickerPackProvider : ContentProvider() {
                     for (i in 0 until arr.length()) {
                         val s = arr.getJSONObject(i)
                         val em = s.optJSONArray("emoji")
-                        val list = (0 until (em?.length() ?: 0)).map { em!!.getString(it) }
+                        val list = (0 until (em?.length() ?: 0)).mapNotNull { em?.getString(it) }
                         c.addRow(arrayOf<Any>(s.getString("file"), list.joinToString(","), "Sticker"))
                     }
                 }

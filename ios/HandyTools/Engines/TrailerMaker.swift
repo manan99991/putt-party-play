@@ -247,7 +247,7 @@ extension Trailer {
                         if used[c]?.contains(where: { $0.overlaps(r) }) == true { sc -= clip.photo ? 0.1 : 0.8 }
                         sc -= 0.3 * Double(count[c] ?? 0)
                         if list.last?.clip == c && clips.count > 1 { sc -= 0.5 }
-                        if best == nil || sc > best!.0 { best = (sc, c, from) }
+                        if best.map({ sc > $0.0 }) ?? true { best = (sc, c, from) }
                     }
                 }
                 guard let b = best else { continue }

@@ -226,7 +226,7 @@ enum ReelDirector {
                     // Stretching a short clip into slow motion beyond what it has: a little less good.
                     if fits < need - 0.01 { sc -= 0.15 }
                     sc += rng.next(0, take == 0 ? 0.02 : 0.35)
-                    if best == nil || sc > best!.score { best = (sc, c, from) }
+                    if best.map({ sc > $0.score }) ?? true { best = (sc, c, from) }
                     if clip.photo { break }
                 }
             }
@@ -268,7 +268,7 @@ enum ReelDirector {
             let l = min(style.transitionBeats * p, 0.4 * shots[i].duration, 0.4 * shots[i - 1].duration, 1.2)
             shots[i].overlap = max(0.12, l)
         }
-        let reelEnd = shots.last!.end
+        guard let reelEnd = shots.last?.end else { return nil }
         let ring = 1.4
         let fps = clips.contains { $0.fps >= 50 } || style.id == "sports" ? 60 : 30
         return Plan(shots: shots, total: reelEnd + ring, beats: beats.times.filter { $0 <= reelEnd + 0.001 }, drop: dropTime,

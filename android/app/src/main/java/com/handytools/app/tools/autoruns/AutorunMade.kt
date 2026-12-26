@@ -70,7 +70,7 @@ object AutorunMade {
         val v = android.content.ContentValues().apply { put(android.provider.MediaStore.MediaColumns.DISPLAY_NAME, f.name); put(android.provider.MediaStore.MediaColumns.MIME_TYPE, "application/pdf")
             put(android.provider.MediaStore.MediaColumns.RELATIVE_PATH, "Download/Tenzy") }
         val u = cr.insert(android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI, v) ?: return false
-        val ok = runCatching { cr.openOutputStream(u)!!.use { o -> f.inputStream().use { it.copyTo(o) } }; cr.openInputStream(u)!!.use { it.readBytes().size.toLong() } == f.length() }.getOrDefault(false)
+        val ok = runCatching { (cr.openOutputStream(u) ?: throw java.io.FileNotFoundException("this file can\'t be opened")).use { o -> f.inputStream().use { it.copyTo(o) } }; (cr.openInputStream(u) ?: throw java.io.FileNotFoundException("this file can\'t be opened")).use { it.readBytes().size.toLong() } == f.length() }.getOrDefault(false)
         if (!ok) runCatching { cr.delete(u, null, null) }
         return ok
     }
@@ -151,9 +151,9 @@ object AutorunMade {
     fun load(ctx: Context, k: SmartRuns.Kind): Made? = prefs(ctx).getString(k.id, null)?.let { s -> runCatching { read(JSONObject(s)) }.getOrNull() }
     fun clear(ctx: Context, k: SmartRuns.Kind) { prefs(ctx).edit().remove(k.id).commit() }
 
-    private fun strings(a: JSONArray?) = (0 until (a?.length() ?: 0)).map { a!!.getString(it) }
+    private fun strings(a: JSONArray?) = (0 until (a?.length() ?: 0)).mapNotNull { a?.getString(it) }
     private fun arr(l: List<String>) = JSONArray().apply { l.forEach { put(it) } }
-    private fun <T> list(a: JSONArray?, f: (JSONObject) -> T) = (0 until (a?.length() ?: 0)).map { f(a!!.getJSONObject(it)) }
+    private fun <T : Any> list(a: JSONArray?, f: (JSONObject) -> T) = (0 until (a?.length() ?: 0)).mapNotNull { a?.getJSONObject(it)?.let(f) }
     private fun item(i: HeavyVideos.Item) = JSONObject().put("uri", i.uri.toString()).put("name", i.name).put("bytes", i.bytes).put("seconds", i.seconds).put("w", i.width).put("h", i.height).put("created", i.created)
     private fun item(o: JSONObject) = HeavyVideos.Item(Uri.parse(o.getString("uri")), o.getString("name"), o.getLong("bytes"), o.getDouble("seconds"), o.getInt("w"), o.getInt("h"), o.getLong("created"))
 

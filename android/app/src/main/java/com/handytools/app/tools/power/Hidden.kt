@@ -15,7 +15,7 @@ object Hidden {
     class Shown(val us: Long)
     /** Null when everything in the file is shown, give or take the few hundredths every encoder needs at the ends. */
     fun of(ctx: Context, uri: Uri): Shown? = runCatching {
-        if (uri.scheme == "file") java.io.FileInputStream(uri.path!!).use { read(it.channel) } else ctx.contentResolver.openFileDescriptor(uri, "r")?.use { d -> java.io.FileInputStream(d.fileDescriptor).use { read(it.channel) } }
+        if (uri.scheme == "file") java.io.FileInputStream(uri.path.orEmpty()).use { read(it.channel) } else ctx.contentResolver.openFileDescriptor(uri, "r")?.use { d -> java.io.FileInputStream(d.fileDescriptor).use { read(it.channel) } }
     }.getOrElse { android.util.Log.w("Hidden", "not looked at: ${it.message}"); null }
 
     /** A film as an export reads it: only what it shows, up to the last picture before the cut. */

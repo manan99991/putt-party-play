@@ -61,7 +61,7 @@ object ReceiptRows {
     /** The words of each receipt in the photo: usually one. */
     fun parts(t: Text): List<String> {
         val lines = t.textBlocks.flatMap { it.lines }.filter { it.boundingBox != null && it.text.isNotBlank() }
-        val spots = lines.map { l -> l.boundingBox!!.let { Spot(l.text, it.left, it.top, it.right, it.bottom) } }
+        val spots = lines.map { l -> (l.boundingBox ?: android.graphics.Rect()).let { Spot(l.text, it.left, it.top, it.right, it.bottom) } }
         val groups = apart(spots); if (groups.size < 2) return listOf(text(t))
         return groups.map { g -> val mine = lines.filterIndexed { i, _ -> spots[i] in g }; inRows(mine, mine.joinToString("\n") { it.text }) }
     }
@@ -78,10 +78,10 @@ object ReceiptRows {
     private fun inRows(lines: List<Text.Line>, plain: String): String = (if (lines.size < 2) plain else ReceiptRules.best(plain, rows(bits(lines)))) + if (ReceiptMoney.tooBlurred(lines.map { it.confidence })) "\n" + ReceiptMoney.BLURRED else ""
     internal fun bits(lines: List<Text.Line>): List<Bit> {
         // How crooked the photo is: the middle one of the longer lines' own slopes.
-        val slopes = lines.sortedByDescending { it.boundingBox!!.width() }.take(9).mapNotNull { l -> l.cornerPoints?.takeIf { it.size == 4 }?.let { atan2((it[1].y - it[0].y).toDouble(), (it[1].x - it[0].x).toDouble()) } }.sorted()
+        val slopes = lines.sortedByDescending { (it.boundingBox ?: android.graphics.Rect()).width() }.take(9).mapNotNull { l -> l.cornerPoints?.takeIf { it.size == 4 }?.let { atan2((it[1].y - it[0].y).toDouble(), (it[1].x - it[0].x).toDouble()) } }.sorted()
         val a = -(slopes.getOrNull(slopes.size / 2) ?: 0.0); val c = cos(a).toFloat(); val s = sin(a).toFloat()
         return lines.map { l ->
-            val p = l.cornerPoints?.takeIf { it.size == 4 }; val b = l.boundingBox!!
+            val p = l.cornerPoints?.takeIf { it.size == 4 }; val b = (l.boundingBox ?: android.graphics.Rect())
             val x = p?.let { q -> q.sumOf { it.x } / 4f } ?: b.exactCenterX(); val y = p?.let { q -> q.sumOf { it.y } / 4f } ?: b.exactCenterY()
             val h = p?.let { q -> kotlin.math.hypot((q[3].x - q[0].x).toDouble(), (q[3].y - q[0].y).toDouble()).toFloat() } ?: b.height().toFloat()
             Bit(l.text, x * c - y * s, x * s + y * c, h.coerceAtLeast(1f))

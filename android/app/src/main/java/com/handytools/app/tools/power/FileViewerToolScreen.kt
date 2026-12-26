@@ -161,7 +161,7 @@ fun FilePreview(uri: Uri) {
 @Composable
 private fun FileShown(u: Uri, m: FileViewer.Meta) {
     val ctx = LocalContext.current
-    val empty by androidx.compose.runtime.produceState(false, u) { value = withContext(Dispatchers.IO) { runCatching { ctx.contentResolver.openInputStream(u)!!.use { it.read() } < 0 }.getOrDefault(false) } }
+    val empty by androidx.compose.runtime.produceState(false, u) { value = withContext(Dispatchers.IO) { runCatching { (ctx.contentResolver.openInputStream(u) ?: throw java.io.FileNotFoundException("this file can\'t be opened")).use { it.read() } < 0 }.getOrDefault(false) } }
     if (empty) {
         HCard(Modifier.fillMaxWidth().testTag("file-empty")) { Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(com.handytools.app.I18n.t(EMPTY), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
@@ -199,7 +199,7 @@ private fun LockedFirst(u: Uri, show: @Composable (Uri) -> Unit) {
     var locked by remember(u) { mutableStateOf<java.io.File?>(null) }
     LaunchedEffect(u) {
         val lock = withContext(Dispatchers.IO) {
-            val shut = try { ctx.contentResolver.openFileDescriptor(u, "r")!!.use { PdfRenderer(it).close() }; false } catch (_: SecurityException) { true } catch (_: Throwable) { false }
+            val shut = try { (ctx.contentResolver.openFileDescriptor(u, "r") ?: throw java.io.FileNotFoundException("this file can\'t be opened")).use { PdfRenderer(it).close() }; false } catch (_: SecurityException) { true } catch (_: Throwable) { false }
             if (!shut) null else com.handytools.app.tools.pdf.PdfCore.copy(ctx, u)
         }
         if (lock == null) open = u else locked = lock
@@ -330,9 +330,9 @@ private fun PdfView(uri: Uri) {
     var form by remember(uri) { mutableStateOf<Boolean?>(null) }
     fun openRenderer(): PdfRenderer? {
         // The phone's own drawing leaves out what was typed into a form, so a filled form looked empty: those are drawn into the page first.
-        if (form == null) form = runCatching { ctx.contentResolver.openInputStream(uri)!!.use { s -> val b = s.readNBytesUpTo(12_000_000); String(b, Charsets.ISO_8859_1).contains("/AcroForm") } }.getOrDefault(false)
+        if (form == null) form = runCatching { (ctx.contentResolver.openInputStream(uri) ?: throw java.io.FileNotFoundException("this file can\'t be opened")).use { s -> val b = s.readNBytesUpTo(12_000_000); String(b, Charsets.ISO_8859_1).contains("/AcroForm") } }.getOrDefault(false)
         if (form == true && localCopy[0] == null) runCatching {
-            val f = java.io.File(ctx.cacheDir, "viewer-${System.nanoTime()}.pdf"); ctx.contentResolver.openInputStream(uri)!!.use { i -> f.outputStream().use { o -> i.copyTo(o) } }
+            val f = java.io.File(ctx.cacheDir, "viewer-${System.nanoTime()}.pdf"); (ctx.contentResolver.openInputStream(uri) ?: throw java.io.FileNotFoundException("this file can\'t be opened")).use { i -> f.outputStream().use { o -> i.copyTo(o) } }
             localCopy[0] = com.handytools.app.tools.pdf.PdfMarkup.drawn(ctx, f)
         }
         if (form != true) runCatching { ctx.contentResolver.openFileDescriptor(uri, "r")?.let { return PdfRenderer(it) } }
@@ -917,7 +917,7 @@ private fun FontRenderer(uri: Uri, name: String) {
     val ctx = LocalContext.current
     val face by androidx.compose.runtime.produceState<android.graphics.Typeface?>(null, uri) {
         value = withContext(Dispatchers.IO) { runCatching {
-            val raw = ctx.contentResolver.openInputStream(uri)!!.use { it.readNBytesUpTo(30_000_000) }
+            val raw = (ctx.contentResolver.openInputStream(uri) ?: throw java.io.FileNotFoundException("this file can\'t be opened")).use { it.readNBytesUpTo(30_000_000) }
             val bytes = if (raw.size > 4 && String(raw, 0, 4, Charsets.ISO_8859_1) == "wOFF") FormatReaders.woffToSfnt(raw) ?: return@runCatching null else raw
             val f = java.io.File(ctx.cacheDir, "font-" + java.util.UUID.randomUUID() + ".ttf").apply { writeBytes(bytes) }
             try { android.graphics.Typeface.createFromFile(f).takeIf { it != android.graphics.Typeface.DEFAULT } } finally { f.delete() }
@@ -943,7 +943,7 @@ private fun ReadableView(uri: Uri, name: String) {
     val ctx = LocalContext.current
     val r by androidx.compose.runtime.produceState<FormatReaders.Readable?>(null, uri) {
         value = withContext(Dispatchers.IO) { runCatching {
-            val b = ctx.contentResolver.openInputStream(uri)!!.use { it.readNBytesUpTo(2_000_000) }
+            val b = (ctx.contentResolver.openInputStream(uri) ?: throw java.io.FileNotFoundException("this file can\'t be opened")).use { it.readNBytesUpTo(2_000_000) }
             FormatReaders.readable(name, String(b, Charsets.UTF_8))
         }.getOrNull() } }
     val v = r ?: return

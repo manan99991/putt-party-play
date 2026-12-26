@@ -56,4 +56,15 @@ enum Guarded {
         if let u = (asset as? AVURLAsset)?.url, !usable(u) { throw Refused(why: "That file is empty or can't be read.") }
         return try AVAssetReader(asset: asset)
     }
+    /// A pattern compiled once, without `try!`: a pattern that won't compile matches nothing (and says so in the log)
+    /// instead of stopping the app. Same labels as NSRegularExpression(pattern:options:).
+    static func regex(pattern: String, options: NSRegularExpression.Options = []) -> NSRegularExpression {
+        if let r = try? NSRegularExpression(pattern: pattern, options: options) { return r }
+        NSLog("Guarded.regex: pattern didn't compile, matching nothing: %@", String(pattern.prefix(80)))
+        return never
+    }
+    private static let never: NSRegularExpression = {
+        // "(?!)" always compiles; the fallback only exists so the line stays free of crash points.
+        (try? NSRegularExpression(pattern: "(?!)")) ?? NSRegularExpression()
+    }()
 }

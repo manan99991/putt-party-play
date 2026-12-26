@@ -57,7 +57,7 @@ fun AudioNameMany(files: List<Pair<Uri, String>>, again: () -> Unit) {
         }
     }
     fun save() {
-        val todo = rows.filter { it.tags != null }.map { it to it.tags!!.copy(title = it.title.trim().ifBlank { it.was }, artist = it.artist.trim()) }
+        val todo = rows.mapNotNull { r -> r.tags?.let { t -> r to t.copy(title = r.title.trim().ifBlank { r.was }, artist = r.artist.trim()) } }
         AudioJobs.start(ctx, "audiotags.all", t("Saving"), "Name My Audio", route = "audiotags") { report, _ ->
             val made = ArrayList<java.io.File>(); val not = ArrayList<String>()
             todo.forEachIndexed { i, (r, tags) ->
