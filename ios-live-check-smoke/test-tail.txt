@@ -1,40 +1,38 @@
-    t =    65.66s     Requesting snapshot of accessibility hierarchy for app with pid 82364
-    t =    65.77s     Swipe up Target Application 'com.tenzy.toolkit'
-    t =    65.77s         Wait for com.tenzy.toolkit to idle
-    t =    65.78s         Find the Target Application 'com.tenzy.toolkit'
-    t =    65.81s         Check for interrupting elements affecting "Tenzy" Application
-    t =    65.87s         Synthesize event
-    t =    66.32s         Wait for com.tenzy.toolkit to idle
-    t =    66.83s     Requesting snapshot of accessibility hierarchy for app with pid 82364
-    t =    67.17s     Requesting snapshot of accessibility hierarchy for app with pid 82364
-    t =    67.24s     Terminate com.tenzy.toolkit:82364
-    t =    68.25s SMOKE pdfsearchable
-SMOKE| pdfsearchable opening at 2026-12-25 22:37:17 +0000
-    t =    68.25s     Checking existence of `Alert (First Match)`
-    t =    68.39s     Open com.tenzy.toolkit
-    t =    68.40s         Launch com.tenzy.toolkit
-2026-12-25 22:37:17.486 xcodebuild[21926:69423] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-25 22:37:17.486 xcodebuild[21926:69423] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    69.09s             Setting up automation session
-    t =    77.80s             Wait for com.tenzy.toolkit to idle
-    t =    82.09s     Wait for com.tenzy.toolkit to become Running Foreground
-    t =    83.10s     Requesting snapshot of accessibility hierarchy for app with pid 83031
-    t =    84.28s     Requesting snapshot of accessibility hierarchy for app with pid 83031
-    t =    84.37s     Swipe up Target Application 'com.tenzy.toolkit'
-    t =    84.37s         Wait for com.tenzy.toolkit to idle
-    t =    84.38s         Find the Target Application 'com.tenzy.toolkit'
-    t =    84.41s         Check for interrupting elements affecting "Tenzy" Application
-    t =    84.51s         Synthesize event
-    t =    84.95s         Wait for com.tenzy.toolkit to idle
-    t =    85.56s     Requesting snapshot of accessibility hierarchy for app with pid 83031
-    t =    85.88s     Requesting snapshot of accessibility hierarchy for app with pid 83031
-    t =    85.96s     Terminate com.tenzy.toolkit:83031
-    t =    86.99s SMOKE pdfform
-SMOKE| pdfform opening at 2026-12-25 22:37:36 +0000
-    t =    86.99s     Checking existence of `Alert (First Match)`
-    t =    87.13s     Open com.tenzy.toolkit
-    t =    87.13s         Launch com.tenzy.toolkit
-2026-12-25 22:37:36.197 xcodebuild[21926:69423] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-25 22:37:36.197 xcodebuild[21926:69423] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    87.66s             Setting up automation session
-    t =    95.96s             Wait for com.tenzy.toolkit to idle
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test-without-building -derivedDataPath DD -xctestrun DD/Build/Products/HandyTools_iphonesimulator27.3-arm64.xctestrun -destination id=4532F19D-D0BE-41A3-A9C3-E6CEE53F3CE3 -resultBundlePath TestResults-smoke.xcresult "-only-testing:HandyToolsUITests/ToolSmokeTests" "-only-testing:HandyToolsUITests/SendSheetTests" "-only-testing:HandyToolsUITests/FreezeGateTests" "-only-testing:HandyToolsUITests/NoInstantTimerTests"
+
+Writing result bundle at path:
+	/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/TestResults-smoke.xcresult
+
+2026-12-26 00:34:08.071076-0600 HandyToolsUITests-Runner[38867:3273487] [Default] Running tests...
+objc[38867]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.3.64.0.3c1t01/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.3.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10a10c310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.3.64.0.3c1t01/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.3.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1057bc398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[38867]: Class AXSpringBoardUtilities is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.3.64.0.3c1t01/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.3.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle/SpringBoardUIServices (0x22dea1ea0) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.3.64.0.3c1t01/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.3.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardFoundation.axbundle/SpringBoardFoundation (0x10867c438). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+Test Suite 'Selected tests' started at 2026-12-26 00:34:37.336.
+Test Suite 'HandyToolsUITests.xctest' started at 2026-12-26 00:34:37.472.
+Test Suite 'FreezeGateTests' started at 2026-12-26 00:34:37.476.
+Test Case '-[HandyToolsUITests.FreezeGateTests testColdLaunchToFirstPaintNeverHangs]' started.
+    t =     0.04s Start Test at 2026-12-26 00:34:37.511
+    t =     1.33s Set Up
+    t =     1.54s Checking existence of `Alert (First Match)`
+    t =     6.93s Open com.tenzy.toolkit
+    t =     6.94s     Launch com.tenzy.toolkit
+2026-12-26 00:34:45.961 xcodebuild[38658:3270276] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 00:34:45.962 xcodebuild[38658:3270276] [MT] IDELaunchParametersSnapshot: no debugger version
+<unknown>:0: error: -[HandyToolsUITests.FreezeGateTests testColdLaunchToFirstPaintNeverHangs] : Application 'com.tenzy.toolkit' does not have a process ID
+    t =   113.90s Tear Down
+Test Case '-[HandyToolsUITests.FreezeGateTests testColdLaunchToFirstPaintNeverHangs]' failed (115.847 seconds).
+Test Case '-[HandyToolsUITests.FreezeGateTests testFileOptionsNeverFreezes]' started.
+    t =     0.02s Start Test at 2026-12-26 00:36:33.378
+    t =     0.49s Set Up
+    t =     0.77s         Checking existence of `Alert (First Match)`
+    t =     2.93s         Open com.tenzy.toolkit
+    t =     2.93s             Launch com.tenzy.toolkit
+2026-12-26 00:36:36.465 xcodebuild[38658:3270276] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 00:36:36.466 xcodebuild[38658:3270276] [MT] IDELaunchParametersSnapshot: no debugger version
+<unknown>:0: error: -[HandyToolsUITests.FreezeGateTests testFileOptionsNeverFreezes] : Application 'com.tenzy.toolkit' does not have a process ID
+    t =    81.49s Tear Down
+Test Case '-[HandyToolsUITests.FreezeGateTests testFileOptionsNeverFreezes]' failed (82.078 seconds).
+Test Case '-[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes]' started.
+    t =     0.00s Start Test at 2026-12-26 00:37:55.452
+    t =     0.33s Set Up
+    t =     0.38s                 Checking existence of `Alert (First Match)`

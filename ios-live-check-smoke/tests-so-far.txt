@@ -1,43 +1,7 @@
 Test Case '-[HandyToolsUITests.FreezeGateTests testColdLaunchToFirstPaintNeverHangs]' started.
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:80: error: -[HandyToolsUITests.FreezeGateTests testColdLaunchToFirstPaintNeverHangs] : XCTAssertLessThan failed: ("5357") is not less than ("1800") - startup: the main thread was blocked 5357 ms (bar 1800 ms) during launch — a startup freeze; stalls: 3792 ms at 3794, 239 ms at 4090, 514 ms at 5059, 5357 ms at 10455, 230 ms at 11245; Mac load 309.3, 250.7, 220.0
-Test Case '-[HandyToolsUITests.FreezeGateTests testColdLaunchToFirstPaintNeverHangs]' failed (34.451 seconds).
+<unknown>:0: error: -[HandyToolsUITests.FreezeGateTests testColdLaunchToFirstPaintNeverHangs] : Application 'com.tenzy.toolkit' does not have a process ID
+Test Case '-[HandyToolsUITests.FreezeGateTests testColdLaunchToFirstPaintNeverHangs]' failed (115.847 seconds).
 Test Case '-[HandyToolsUITests.FreezeGateTests testFileOptionsNeverFreezes]' started.
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:60: error: -[HandyToolsUITests.FreezeGateTests testFileOptionsNeverFreezes] : XCTAssertLessThan failed: ("2882") is not less than ("1800") - fileviewer: the main thread was blocked 2882 ms (bar 1800 ms) — a freeze; stalls: 2882 ms at 2884, 303 ms at 3238; Mac load 333.5, 258.9, 223.5
-Test Case '-[HandyToolsUITests.FreezeGateTests testFileOptionsNeverFreezes]' failed (18.371 seconds).
+<unknown>:0: error: -[HandyToolsUITests.FreezeGateTests testFileOptionsNeverFreezes] : Application 'com.tenzy.toolkit' does not have a process ID
+Test Case '-[HandyToolsUITests.FreezeGateTests testFileOptionsNeverFreezes]' failed (82.078 seconds).
 Test Case '-[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes]' started.
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:56: error: -[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes] : XCTAssertLessThan failed: ("2565") is not less than ("1800") - cleaner: the main thread was blocked 2565 ms (bar 1800 ms) — a freeze; stalls: 2565 ms at 2567, 221 ms at 2819, 168 ms at 5404; Mac load 323.6, 262.6, 225.9
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:56: error: -[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes] : XCTAssertLessThan failed: ("3739") is not less than ("1800") - shrinkvideos: the main thread was blocked 3739 ms (bar 1800 ms) — a freeze; stalls: 3739 ms at 3740, 161 ms at 3962; Mac load 315.4, 289.1, 244.7
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:56: error: -[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes] : XCTAssertLessThan failed: ("4417") is not less than ("1800") - shrinkphotos: the main thread was blocked 4417 ms (bar 1800 ms) — a freeze; stalls: 4417 ms at 4418, 1125 ms at 5586, 253 ms at 5878, 853 ms at 6771, 614 ms at 9616, 741 ms at 10405, 695 ms at 12673, 346 ms at 13059; Mac load 286.9, 284.6, 244.3
-Test Case '-[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes]' failed (251.330 seconds).
-Test Case '-[HandyToolsUITests.FreezeGateTests testHomeNeverFreezes]' started.
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:45: error: -[HandyToolsUITests.FreezeGateTests testHomeNeverFreezes] : XCTAssertLessThan failed: ("2190") is not less than ("1800") - home: the main thread was blocked 2190 ms (bar 1800 ms) — a freeze; stalls: 2190 ms at 2191, 285 ms at 2528, 152 ms at 6421; Mac load 287.8, 285.0, 245.6
-Test Case '-[HandyToolsUITests.FreezeGateTests testHomeNeverFreezes]' failed (19.318 seconds).
-Test Case '-[HandyToolsUITests.FreezeGateTests testPhoneHubNeverFreezes]' started.
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:48: error: -[HandyToolsUITests.FreezeGateTests testPhoneHubNeverFreezes] : XCTAssertLessThan failed: ("2325") is not less than ("1800") - category-phone: the main thread was blocked 2325 ms (bar 1800 ms) — a freeze; stalls: 2325 ms at 2326, 548 ms at 2938, 1922 ms at 4894, 1802 ms at 8823, 176 ms at 9462, 285 ms at 9786, 238 ms at 10576, 420 ms at 11235, 353 ms at 11787; Mac load 257.2, 278.2, 244.1
-Test Case '-[HandyToolsUITests.FreezeGateTests testPhoneHubNeverFreezes]' failed (23.562 seconds).
-Test Case '-[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze]' started.
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:51: error: -[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze] : XCTAssertLessThan failed: ("3141") is not less than ("1800") - contacts: the main thread was blocked 3141 ms (bar 1800 ms) — a freeze; stalls: 3141 ms at 3142, 354 ms at 3532, 263 ms at 3935, 193 ms at 6385, 205 ms at 12164; Mac load 220.8, 268.1, 241.5
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:51: error: -[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze] : XCTAssertLessThan failed: ("2608") is not less than ("1800") - findphone: the main thread was blocked 2608 ms (bar 1800 ms) — a freeze; stalls: 2608 ms at 2609, 341 ms at 2991; Mac load 198.3, 259.9, 239.1
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:51: error: -[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze] : XCTAssertLessThan failed: ("2993") is not less than ("1800") - gpsdash: the main thread was blocked 2993 ms (bar 1800 ms) — a freeze; stalls: 2993 ms at 2994, 248 ms at 3286, 262 ms at 3591, 218 ms at 6056, 156 ms at 11671; Mac load 194.3, 253.9, 237.6
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:51: error: -[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze] : XCTAssertLessThan failed: ("3776") is not less than ("1800") - vault: the main thread was blocked 3776 ms (bar 1800 ms) — a freeze; stalls: 3776 ms at 3777, 289 ms at 4124, 1030 ms at 7609, 160 ms at 8298, 240 ms at 8578; Mac load 188.9, 248.8, 236.1
-Test Case '-[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze]' failed (89.024 seconds).
-Test Case '-[HandyToolsUITests.NoInstantTimerTests testOpeningAToolNeverShowsATimerOrStuckSpinner]' started.
-Test Case '-[HandyToolsUITests.NoInstantTimerTests testOpeningAToolNeverShowsATimerOrStuckSpinner]' passed (376.689 seconds).
-Test Case '-[HandyToolsUITests.SendSheetTests testDuplicateRowsGoAndComeBack]' started.
-Test Case '-[HandyToolsUITests.SendSheetTests testDuplicateRowsGoAndComeBack]' passed (18.902 seconds).
-Test Case '-[HandyToolsUITests.SendSheetTests testFromAReceiptJustAdded]' started.
-Test Case '-[HandyToolsUITests.SendSheetTests testFromAReceiptJustAdded]' passed (80.096 seconds).
-Test Case '-[HandyToolsUITests.SendSheetTests testFromItsOwnPage]' started.
-Test Case '-[HandyToolsUITests.SendSheetTests testFromItsOwnPage]' passed (40.188 seconds).
-Test Case '-[HandyToolsUITests.SendSheetTests testFromMyStuff]' started.
-Test Case '-[HandyToolsUITests.SendSheetTests testFromMyStuff]' passed (56.805 seconds).
-Test Case '-[HandyToolsUITests.SendSheetTests testFromMyTools]' started.
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/SendSheetTests.swift:31: error: -[HandyToolsUITests.SendSheetTests testFromMyTools] : XCTAssertTrue failed - it didn't close, or another one was under it (My tools)
-Test Case '-[HandyToolsUITests.SendSheetTests testFromMyTools]' failed (99.116 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart1]' started.
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart1]' passed (211.571 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart2]' started.
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart2]' passed (161.335 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart3]' started.
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart3]' passed (160.361 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart4]' started.
