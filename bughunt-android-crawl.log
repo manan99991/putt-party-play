@@ -178,8 +178,9 @@ BUGHUNT|FAIL|size-change|dark-bigtext · sorted|after going to the background an
 BUGHUNT|FAIL|size-change|dark-bigtext · sorted|after turning the phone and back 7 things changed size: null #1 1080×2072→1080×1252; null #2 1080×2072→1080×1252; null #3 1080×2072→1080×1252; null #4 1080×2072→1080×1252|shot=dark-bigtext-sorted-size-change-10.png
 BUGHUNT|CRAWL|dark-bigtext|gpsdash
 BUGHUNT|CRAWL|dark-bigtext|procam
-BUGHUNT|FAIL|size-change|dark-bigtext · procam|after turning the phone and back 6 things changed size: null #1 1080×2400→974×1299; null #2 1080×2400→974×1299; null #6 1080×2400→974×1299; null #3 1080×2400→974×1299|shot=dark-bigtext-procam-size-change-11.png
-BUGHUNT|FAIL lines expected:<0> but was:<11>
+BUGHUNT|FAIL|size-change|dark-bigtext · procam|after going to the background and back 6 things changed size: null #11 1080×2400→974×1299; null #1 1080×2400→974×1299; null #2 1080×2400→974×1299; null #5 1080×2400→974×1299|shot=dark-bigtext-procam-size-change-11.png
+BUGHUNT|FAIL|size-change|dark-bigtext · procam|after turning the phone and back 6 things changed size: null #1 1080×2400→974×1299; null #2 1080×2400→974×1299; null #6 1080×2400→974×1299; null #3 1080×2400→974×1299|shot=dark-bigtext-procam-size-change-12.png
+BUGHUNT|FAIL lines expected:<0> but was:<12>
 BUGHUNT|CRAWL|dark-bigtext|fileviewer
 BUGHUNT|CRAWL|dark-bigtext|cleanup
 BUGHUNT|CRAWL|dark-bigtext|share
