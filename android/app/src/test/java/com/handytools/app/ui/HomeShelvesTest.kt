@@ -54,6 +54,14 @@ class HomeShelvesTest {
         HomeShelves.all.flatMap { it.tools }.forEach { assertTrue("$it isn't a screen", it in routes) }
     }
 
+    @Test fun welcomeOpensTheShelfContainingTheRequestedTool() {
+        fun tools(choice: WelcomeChoice) = HomeShelves.tabs(false)
+            .single { it.id == WelcomeChoice.homeTab(setOf(choice)) }.tools
+        assertTrue("parked" in tools(WelcomeChoice.CAR))
+        assertTrue("gpsdash" in tools(WelcomeChoice.CAR))
+        assertTrue("contacts" in tools(WelcomeChoice.CONTACTS))
+    }
+
     @Test fun welcomeChoicesOpenARealTab() {
         val ids = HomeShelves.tabs(true).map { it.id }.toSet()
         WelcomeChoice.values().forEach { assertTrue("$it opens ${it.homeTab}, which Home doesn't have", it.homeTab in ids) }
