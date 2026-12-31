@@ -398,7 +398,7 @@
  {
   "class": "size-change",
   "where": "dark-bigtext · home",
-  "why": "after going to the background and back 80 things changed size: null #36 314×185→1080×2400; null #37 1080×2400→126×126; null #34 314×185→1080×2400; null #35 314×185→1080×2400",
+  "why": "after going to the background and back 111 things changed size: null #36 314×185→126×126; null Most loved#4 524×43→524×104; null #37 1080×2400→178×147; null Most loved#5 524×43→524×104",
   "shot": "dark-bigtext-home-size-change-1.png"
  },
  {
@@ -434,7 +434,7 @@
  {
   "class": "size-change",
   "where": "dark-bigtext · pricelist",
-  "why": "after going to the background and back 52 things changed size: null #36 826×106→445×232; null #37 209×148→826×106; null #34 444×232→1080×2400; null #32 1080×2400→209×21",
+  "why": "after going to the background and back 68 things changed size: null #36 826×106→445×232; null #37 209×148→826×106; null #34 444×232→1080×2400; null #32 1080×2400→209×21",
   "shot": "dark-bigtext-pricelist-size-change-7.png"
  },
  {
@@ -650,583 +650,571 @@
  {
   "class": "freeze",
   "where": "monkey · accident",
-  "why": "the screen froze ~2 s (185 frames skipped)",
+  "why": "the screen froze ~2 s (172 frames skipped)",
   "shot": ""
  },
  {
   "class": "freeze",
   "where": "monkey · animate",
-  "why": "the screen froze ~2 s (154 frames skipped)",
+  "why": "the screen froze ~2 s (161 frames skipped)",
   "shot": ""
  },
  {
   "class": "freeze",
   "where": "monkey · audioclean",
-  "why": "the screen froze ~2 s (186 frames skipped)",
+  "why": "the screen froze ~2 s (145 frames skipped)",
   "shot": ""
  },
  {
   "class": "freeze",
   "where": "monkey · audiocompress",
-  "why": "the screen froze ~2 s (179 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · audioconvert",
-  "why": "the screen froze ~2 s (182 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · audioedit",
-  "why": "the screen froze ~2 s (187 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · audiolab",
-  "why": "the screen froze ~3 s (194 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · audiomix",
-  "why": "the screen froze ~3 s (193 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · audiostudio",
-  "why": "the screen froze ~2 s (158 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · audiotags",
-  "why": "the screen froze ~3 s (193 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · autoruns",
-  "why": "the screen froze ~2 s (156 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · beatreel",
-  "why": "the screen froze ~2 s (152 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · billsplit",
-  "why": "the screen froze ~2 s (169 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · brief",
-  "why": "the screen froze ~4 s (308 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · cards",
-  "why": "the screen froze ~2 s (162 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · cleanup",
-  "why": "the screen froze ~2 s (182 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · codes",
-  "why": "the screen froze ~2 s (176 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · collage",
-  "why": "the screen froze ~2 s (187 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · colorvision",
-  "why": "the screen froze ~3 s (193 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · comicstrip",
-  "why": "the screen froze ~5 s (357 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · contacts",
-  "why": "the screen froze ~3 s (216 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · converter",
-  "why": "the screen froze ~3 s (188 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · details",
-  "why": "the screen froze ~3 s (188 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · docs",
-  "why": "the screen froze ~2 s (163 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · faceemoji",
-  "why": "the screen froze ~6 s (404 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · fileviewer",
-  "why": "the screen froze ~4 s (266 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · findphone",
-  "why": "the screen froze ~2 s (163 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · fitit",
-  "why": "the screen froze ~5 s (314 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · fixit",
-  "why": "the screen froze ~5 s (353 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · flashlight",
-  "why": "the screen froze ~2 s (174 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · funny",
-  "why": "the screen froze ~2 s (145 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · gifmaker",
-  "why": "the screen froze ~2 s (147 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · gpsdash",
-  "why": "the screen froze ~4 s (291 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · hearing",
-  "why": "the screen froze ~5 s (326 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · identify",
-  "why": "the screen froze ~2 s (143 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · instruments",
-  "why": "the screen froze ~3 s (237 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · inventory",
-  "why": "the screen froze ~2 s (156 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · invoice",
-  "why": "the screen froze ~2 s (167 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · lens",
-  "why": "the screen froze ~2 s (158 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · measure",
-  "why": "the screen froze ~3 s (189 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · media",
-  "why": "the screen froze ~2 s (185 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · meetingnotes",
-  "why": "the screen froze ~2 s (185 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · meme",
-  "why": "the screen froze ~2 s (178 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · memory",
-  "why": "the screen froze ~2 s (158 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · menu",
-  "why": "the screen froze ~2 s (174 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · mileage",
-  "why": "the screen froze ~2 s (165 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · more",
-  "why": "the screen froze ~2 s (153 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · myphone",
-  "why": "the screen froze ~2 s (153 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · network",
-  "why": "the screen froze ~2 s (168 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · parked",
-  "why": "the screen froze ~2 s (174 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · parksign",
-  "why": "the screen froze ~2 s (181 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · pdfannotate",
-  "why": "the screen froze ~2 s (155 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · pdfconvert",
-  "why": "the screen froze ~2 s (150 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · pdfform",
-  "why": "the screen froze ~2 s (169 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · pdfpages",
-  "why": "the screen froze ~2 s (149 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · pdfprotect",
-  "why": "the screen froze ~4 s (269 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · pdfredact",
-  "why": "the screen froze ~2 s (151 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · pdfsearchable",
-  "why": "the screen froze ~2 s (165 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · pdfsign",
-  "why": "the screen froze ~2 s (158 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · planner",
-  "why": "the screen froze ~2 s (164 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · post",
-  "why": "the screen froze ~3 s (204 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · pricecheck",
-  "why": "the screen froze ~2 s (180 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · pricelist",
-  "why": "the screen froze ~3 s (236 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · pricewatch",
-  "why": "the screen froze ~2 s (156 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · procam",
-  "why": "the screen froze ~2 s (154 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · quick",
-  "why": "the screen froze ~2 s (150 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · receipts",
-  "why": "the screen froze ~5 s (332 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · reclaim",
-  "why": "the screen froze ~2 s (141 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · ringtone",
-  "why": "the screen froze ~2 s (145 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · safety",
-  "why": "the screen froze ~2 s (148 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · scancsv",
   "why": "the screen froze ~2 s (142 frames skipped)",
   "shot": ""
  },
  {
   "class": "freeze",
-  "where": "monkey · scansort",
-  "why": "the screen froze ~2 s (143 frames skipped)",
+  "where": "monkey · audioconvert",
+  "why": "the screen froze ~2 s (187 frames skipped)",
   "shot": ""
  },
  {
   "class": "freeze",
-  "where": "monkey · scenes",
-  "why": "the screen froze ~2 s (154 frames skipped)",
+  "where": "monkey · audioedit",
+  "why": "the screen froze ~2 s (147 frames skipped)",
   "shot": ""
  },
  {
   "class": "freeze",
-  "where": "monkey · scrubber",
+  "where": "monkey · audiolab",
   "why": "the screen froze ~2 s (146 frames skipped)",
   "shot": ""
  },
  {
   "class": "freeze",
-  "where": "monkey · seeread",
-  "why": "the screen froze ~2 s (156 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · share",
-  "why": "the screen froze ~7 s (442 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · shrinkphotos",
+  "where": "monkey · audiomix",
   "why": "the screen froze ~2 s (152 frames skipped)",
   "shot": ""
  },
  {
   "class": "freeze",
-  "where": "monkey · shrinkvideos",
-  "why": "the screen froze ~2 s (158 frames skipped)",
+  "where": "monkey · audiostudio",
+  "why": "the screen froze ~2 s (137 frames skipped)",
   "shot": ""
  },
  {
   "class": "freeze",
-  "where": "monkey · sorted",
-  "why": "the screen froze ~2 s (186 frames skipped)",
+  "where": "monkey · audiotags",
+  "why": "the screen froze ~2 s (150 frames skipped)",
   "shot": ""
  },
  {
   "class": "freeze",
-  "where": "monkey · soundboard",
-  "why": "the screen froze ~7 s (459 frames skipped)",
+  "where": "monkey · autoruns",
+  "why": "the screen froze ~2 s (128 frames skipped)",
   "shot": ""
  },
  {
   "class": "freeze",
-  "where": "monkey · speechnotes",
-  "why": "the screen froze ~2 s (181 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · sticker",
-  "why": "the screen froze ~2 s (165 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · stitch",
-  "why": "the screen froze ~2 s (159 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · storage",
+  "where": "monkey · beatreel",
   "why": "the screen froze ~2 s (147 frames skipped)",
   "shot": ""
  },
  {
   "class": "freeze",
-  "where": "monkey · subfinder",
-  "why": "the screen froze ~3 s (189 frames skipped)",
+  "where": "monkey · billsplit",
+  "why": "the screen froze ~3 s (232 frames skipped)",
   "shot": ""
  },
  {
   "class": "freeze",
-  "where": "monkey · terms",
-  "why": "the screen froze ~2 s (160 frames skipped)",
+  "where": "monkey · brief",
+  "why": "the screen froze ~2 s (139 frames skipped)",
   "shot": ""
  },
  {
   "class": "freeze",
-  "where": "monkey · textstudio",
-  "why": "the screen froze ~3 s (206 frames skipped)",
+  "where": "monkey · cards",
+  "why": "the screen froze ~2 s (152 frames skipped)",
   "shot": ""
  },
  {
   "class": "freeze",
-  "where": "monkey · texttools",
-  "why": "the screen froze ~2 s (156 frames skipped)",
+  "where": "monkey · cleanup",
+  "why": "the screen froze ~3 s (226 frames skipped)",
   "shot": ""
  },
  {
   "class": "freeze",
-  "where": "monkey · thinking",
+  "where": "monkey · codes",
+  "why": "the screen froze ~2 s (144 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · collage",
+  "why": "the screen froze ~5 s (315 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · colorvision",
   "why": "the screen froze ~2 s (147 frames skipped)",
   "shot": ""
  },
  {
   "class": "freeze",
-  "where": "monkey · trailer",
-  "why": "the screen froze ~2 s (151 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · translate",
-  "why": "the screen froze ~2 s (174 frames skipped)",
-  "shot": ""
- },
- {
-  "class": "freeze",
-  "where": "monkey · untangle",
+  "where": "monkey · comicstrip",
   "why": "the screen froze ~2 s (145 frames skipped)",
   "shot": ""
  },
  {
   "class": "freeze",
-  "where": "monkey · vault",
-  "why": "the screen froze ~2 s (163 frames skipped)",
+  "where": "monkey · contacts",
+  "why": "the screen froze ~2 s (165 frames skipped)",
   "shot": ""
  },
  {
   "class": "freeze",
-  "where": "monkey · video",
+  "where": "monkey · converter",
+  "why": "the screen froze ~2 s (143 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · details",
+  "why": "the screen froze ~2 s (151 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · docs",
+  "why": "the screen froze ~2 s (160 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · faceemoji",
+  "why": "the screen froze ~3 s (235 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · fileviewer",
+  "why": "the screen froze ~2 s (136 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · findphone",
+  "why": "the screen froze ~2 s (161 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · fitit",
+  "why": "the screen froze ~2 s (141 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · fixit",
+  "why": "the screen froze ~2 s (169 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · flashlight",
+  "why": "the screen froze ~3 s (235 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · funny",
+  "why": "the screen froze ~2 s (146 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · gifmaker",
   "why": "the screen froze ~2 s (154 frames skipped)",
   "shot": ""
  },
  {
   "class": "freeze",
-  "where": "monkey · videofx",
+  "where": "monkey · gpsdash",
+  "why": "the screen froze ~2 s (185 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · hearing",
+  "why": "the screen froze ~2 s (150 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · identify",
+  "why": "the screen froze ~2 s (152 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · instruments",
+  "why": "the screen froze ~2 s (151 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · inventory",
+  "why": "the screen froze ~2 s (163 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · invoice",
+  "why": "the screen froze ~2 s (154 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · lens",
+  "why": "the screen froze ~2 s (149 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · measure",
+  "why": "the screen froze ~2 s (149 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · media",
+  "why": "the screen froze ~4 s (251 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · meetingnotes",
+  "why": "the screen froze ~2 s (146 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · meme",
+  "why": "the screen froze ~2 s (144 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · memory",
+  "why": "the screen froze ~2 s (154 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · menu",
+  "why": "the screen froze ~3 s (220 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · mileage",
+  "why": "the screen froze ~2 s (158 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · more",
+  "why": "the screen froze ~2 s (141 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · myphone",
+  "why": "the screen froze ~2 s (141 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · network",
+  "why": "the screen froze ~2 s (151 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · parked",
   "why": "the screen froze ~2 s (157 frames skipped)",
   "shot": ""
  },
  {
   "class": "freeze",
-  "where": "monkey · voice",
-  "why": "the screen froze ~2 s (186 frames skipped)",
+  "where": "monkey · parksign",
+  "why": "the screen froze ~2 s (147 frames skipped)",
   "shot": ""
  },
  {
   "class": "freeze",
-  "where": "monkey · zipmaker",
+  "where": "monkey · pdfannotate",
+  "why": "the screen froze ~2 s (147 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · pdfconvert",
+  "why": "the screen froze ~2 s (140 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · pdfform",
+  "why": "the screen froze ~2 s (157 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · pdfpages",
+  "why": "the screen froze ~2 s (135 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · pdfprotect",
+  "why": "the screen froze ~2 s (135 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · pdfredact",
+  "why": "the screen froze ~2 s (142 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · pdfsearchable",
+  "why": "the screen froze ~2 s (134 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · pdfsign",
+  "why": "the screen froze ~2 s (149 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · planner",
+  "why": "the screen froze ~2 s (147 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · post",
+  "why": "the screen froze ~2 s (176 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · pricecheck",
+  "why": "the screen froze ~2 s (168 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · pricelist",
+  "why": "the screen froze ~2 s (185 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · pricewatch",
+  "why": "the screen froze ~2 s (141 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · procam",
+  "why": "the screen froze ~2 s (147 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · quick",
+  "why": "the screen froze ~2 s (139 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · receipts",
   "why": "the screen froze ~2 s (156 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · reclaim",
+  "why": "the screen froze ~2 s (143 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · ringtone",
+  "why": "the screen froze ~2 s (153 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · safety",
+  "why": "the screen froze ~2 s (164 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · scancsv",
+  "why": "the screen froze ~2 s (147 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · scansort",
+  "why": "the screen froze ~2 s (144 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · scenes",
+  "why": "the screen froze ~2 s (153 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · scrubber",
+  "why": "the screen froze ~2 s (150 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · seeread",
+  "why": "the screen froze ~2 s (157 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · share",
+  "why": "the screen froze ~2 s (166 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · shrinkphotos",
+  "why": "the screen froze ~2 s (145 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · shrinkvideos",
+  "why": "the screen froze ~2 s (147 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · sorted",
+  "why": "the screen froze ~2 s (152 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · soundboard",
+  "why": "the screen froze ~4 s (306 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · speechnotes",
+  "why": "the screen froze ~2 s (147 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · sticker",
+  "why": "the screen froze ~2 s (159 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · stitch",
+  "why": "the screen froze ~2 s (149 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · storage",
+  "why": "the screen froze ~3 s (219 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · subfinder",
+  "why": "the screen froze ~2 s (151 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · terms",
+  "why": "the screen froze ~2 s (151 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · textstudio",
+  "why": "the screen froze ~2 s (141 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · texttools",
+  "why": "the screen froze ~3 s (212 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · thinking",
+  "why": "the screen froze ~2 s (143 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · trailer",
+  "why": "the screen froze ~2 s (142 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · translate",
+  "why": "the screen froze ~2 s (163 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · untangle",
+  "why": "the screen froze ~2 s (138 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · vault",
+  "why": "the screen froze ~2 s (154 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · video",
+  "why": "the screen froze ~2 s (141 frames skipped)",
+  "shot": ""
+ },
+ {
+  "class": "freeze",
+  "where": "monkey · videofx",
+  "why": "the screen froze ~2 s (147 frames skipped)",
   "shot": ""
  }
 ]
