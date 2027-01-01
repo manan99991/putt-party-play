@@ -146,7 +146,7 @@ BUGHUNT|CRAWL|light|identify
 BUGHUNT|CRAWL|light|colorvision
 BUGHUNT|FAIL lines expected:<0> but was:<12>
 BUGHUNT|CRAWL|dark-bigtext|home
-BUGHUNT|FAIL|size-change|dark-bigtext · home|after going to the background and back 111 things changed size: null #36 314×185→126×126; null Most loved#4 524×43→524×104; null #37 1080×2400→178×147; null Most loved#5 524×43→524×104|shot=dark-bigtext-home-size-change-1.png
+BUGHUNT|FAIL|size-change|dark-bigtext · home|after going to the background and back 80 things changed size: null #36 314×185→1080×2400; null #37 1080×2400→126×126; null #34 314×185→1080×2400; null #35 314×185→1080×2400|shot=dark-bigtext-home-size-change-1.png
 BUGHUNT|FAIL|size-change|dark-bigtext · home|after turning the phone and back 80 things changed size: null #36 314×185→1080×2400; null #37 1080×2400→126×126; null #34 314×185→1080×2400; null #35 314×185→1080×2400|shot=dark-bigtext-home-size-change-2.png
 BUGHUNT|CRAWL|dark-bigtext|media
 BUGHUNT|CRAWL|dark-bigtext|safety
@@ -167,7 +167,7 @@ BUGHUNT|CRAWL|dark-bigtext|pdfconvert
 BUGHUNT|CRAWL|dark-bigtext|pdfredact
 BUGHUNT|CRAWL|dark-bigtext|vault
 BUGHUNT|CRAWL|dark-bigtext|pricelist
-BUGHUNT|FAIL|size-change|dark-bigtext · pricelist|after going to the background and back 68 things changed size: null #36 826×106→445×232; null #37 209×148→826×106; null #34 444×232→1080×2400; null #32 1080×2400→209×21|shot=dark-bigtext-pricelist-size-change-7.png
+BUGHUNT|FAIL|size-change|dark-bigtext · pricelist|after going to the background and back 43 things changed size: null #30 209×148→445×232; null #31 910×143→826×106; null #5 209×148→444×232; null #6 209×148→445×232|shot=dark-bigtext-pricelist-size-change-7.png
 BUGHUNT|FAIL|size-change|dark-bigtext · pricelist|after turning the phone and back 43 things changed size: null #30 209×148→445×232; null #31 910×143→826×106; null #5 209×148→444×232; null #6 209×148→445×232|shot=dark-bigtext-pricelist-size-change-8.png
 BUGHUNT|CRAWL|dark-bigtext|audiomix
 BUGHUNT|CRAWL|dark-bigtext|audiotags
